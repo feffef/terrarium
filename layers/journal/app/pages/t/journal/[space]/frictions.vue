@@ -33,11 +33,12 @@ const { data } = await useAsyncData(route.path, async () => {
   return { clusters, goals, own }
 })
 // A merge is an attempt: the states say what happened after it, not that it worked.
-function stateHint(e: { state: string; since: number; acceptedSeverity?: string }): string {
-  if (e.state === 'still recurring') return `${e.since} occurrence(s) dated after the latest merged PR`
+// The legend under the intro passes only a state, so `since` and the severity are optional.
+function stateHint(e: { state: string; since?: number; acceptedSeverity?: string }): string {
+  if (e.state === 'still recurring') return `${e.since ?? 'Some'} occurrence(s) dated after the latest merged PR`
   if (e.state === 'likely fixed') return `Merged PR(s) and no occurrence for ${LEDGER_QUIET_DAYS}+ days`
   if (e.state === 'fix landed') return `Merged PR(s), no occurrence yet, under ${LEDGER_QUIET_DAYS} days old`
-  if (e.state === 'accepted') return `The owner accepts this cost up to ${e.acceptedSeverity}; occurrences are still counted, and one above it reopens the cluster`
+  if (e.state === 'accepted') return `The owner accepts this cost up to ${e.acceptedSeverity ?? 'a set severity'}; occurrences are still counted, and one above it reopens the cluster`
   return ''
 }
 // The server's date renders first so hydration matches; then the viewer's clock
@@ -65,6 +66,7 @@ function dayStrip(e: { occurrences: { date: string }[]; fixDates: string[] }) {
     label: `Sessions per day since ${windowStart.value}: ${hits || 'none'}${fixes ? `. A fix merged on ${fixes}` : ''}`,
   }
 }
+const STATES = ['fix landed', 'likely fixed', 'still recurring', 'accepted']
 const sections = computed(() => [
   {
     id: 'severe-h',
@@ -108,21 +110,14 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
       <h1>{{ PAGE_TITLE }}</h1>
       <p>
         What went wrong, grouped by root cause. Each cluster gathers the
-        <strong>frictions</strong> agents logged in their session logs; occurrences are
-        kept for {{ LEDGER_HORIZON_DAYS }} days, and the page opens on the last
-        {{ LEDGER_DEFAULT_DAYS }}. The
-        <code>frictions-to-fixes</code> Skill keeps it current. Fixed clusters stay
-        listed: what went wrong matters as much as what is still open. With merged
-        PRs a cluster reads <em>fix landed</em> (no occurrence since, under
-        {{ LEDGER_QUIET_DAYS }} days), <em>likely fixed</em> (quiet for longer) or
-        <em>still recurring</em> (occurrences after the latest PR); a merge is an
-        attempt, not proof. One reads <em>accepted</em> when the owner accepts
-        its cost up to a severity, whatever its PRs; its occurrences are still
-        counted, and one above that severity reopens it. A cluster
-        sits in the list where it ranks higher. Click a cluster (▸) to expand its
-        cause, merged PRs, sessions and logged frictions.
-        <NuxtLink to="/t/glassbox/guide/walkthroughs/a-friction-becomes-a-fix">See how a friction becomes a fix</NuxtLink>.
+        <strong>frictions</strong> agents logged in their session logs; the page opens
+        on the last {{ LEDGER_DEFAULT_DAYS }} days. Click a cluster (▸) for its cause,
+        merged PRs and sessions, or
+        <NuxtLink to="/t/glassbox/guide/walkthroughs/a-friction-becomes-a-fix">see how a friction becomes a fix</NuxtLink>.
       </p>
+      <ul class="legend" aria-label="What each state means">
+        <li v-for="s in STATES" :key="s"><b>{{ s }}</b> {{ stateHint({ state: s }) }}</li>
+      </ul>
       <p class="window">
         <label for="ledger-window">Frictions from the last</label>
         <select id="ledger-window" v-model.number="days">
@@ -206,6 +201,9 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
 </template>
 
 <style scoped>
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; padding: 0; margin: 0 0 1rem; font-size: 0.78rem; color: var(--jd-muted); }
+.legend li { padding: 0.2rem 0.6rem; border: 1px solid var(--jd-line); border-radius: 999px; background: var(--jd-surface); margin: 0; }
+.legend b { font-family: var(--jd-mono); color: var(--jd-ink); margin-right: 0.35rem; font-weight: 600; }
 .jd-prose { max-width: 80ch; }
 .n { color: var(--jd-faint); font-weight: 400; margin-left: 0.4rem; }
 .intro { color: var(--jd-muted); font-size: 0.88rem; }
