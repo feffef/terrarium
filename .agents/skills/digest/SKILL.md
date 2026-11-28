@@ -105,7 +105,7 @@ six rendered words against the rendered HTML, and MDC renders inline markdown
 (e.g. a backtick code span) as an HTML tag, breaking that match (issue #903).
 **Include
 the problems the sessions ran into** (their logged frictions) — visible
-self-improvement is the Journal's point — as a severity tally (minor, nit, and so on)
+self-improvement is the Journal's point — as a severity tally
 plus the 1–3 worst, never a dump of every small one. Issue/PR links
 are constructable from numbers; optionally enrich with issues active that day via
 the GitHub MCP, but degrade gracefully to git-only when it is unavailable.

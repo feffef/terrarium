@@ -39,6 +39,12 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       </p>
     </article>
 
+    <section v-if="skill.auditSummary" class="block">
+      <div class="section-head"><h2>Audit summary</h2></div>
+      <p class="panel-intro">What the most recent audit concluded about this Skill.</p>
+      <JournalSkillAuditLine :audit="skill.auditSummary" />
+    </section>
+
     <section class="block">
       <div class="section-head">
         <h2>Recent sessions</h2>
@@ -55,12 +61,6 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       <button v-if="!showAllSessions && allSessions.length > CAP" type="button" class="show-all" @click="showAllSessions = true">
         Show all {{ allSessions.length }}
       </button>
-    </section>
-
-    <section v-if="skill.auditSummary" class="block">
-      <div class="section-head"><h2>Audit summary</h2></div>
-      <p class="panel-intro">What the most recent audit concluded about this Skill.</p>
-      <JournalSkillAuditLine :audit="skill.auditSummary" />
     </section>
 
     <details v-if="allObservations.length" class="block observations">
