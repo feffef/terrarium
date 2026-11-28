@@ -409,12 +409,11 @@ export function digestMonths<T extends { date: string }>(
   const months: { key: string; label: string; items: T[] }[] = []
   for (const e of entries) {
     const key = e.date.slice(0, 7)
-    let month = months.at(-1)
-    if (month?.key !== key) {
+    if (months.at(-1)?.key !== key) {
       const label = new Date(`${key}-01T00:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-      months.push((month = { key, label, items: [] }))
+      months.push({ key, label, items: [] })
     }
-    month.items.push(e)
+    months.at(-1)!.items.push(e)
   }
   return months
 }

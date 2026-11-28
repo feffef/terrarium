@@ -882,7 +882,7 @@ describe('journal Tenant', async () => {
     expect(oldest.slice(0, 7)).not.toBe(dates.at(-1)!.slice(0, 7)) // else nothing is closed to open
     const html = await $fetch<string>('/t/journal/archived')
     expect(html).toContain(`id="digest-${oldest}"`) // a closed month's rows still ship
-    expect(html).not.toContain('digests</button>') // no Show-all fold here
+    expect(html).not.toMatch(/Show all \d+ digests/) // no Show-all fold here
     const route = `/t/journal/archived#digest-${oldest}`
     await withRendered('/t/journal/archived', async (page) => {
       const heads = page.locator('.mhead button')
