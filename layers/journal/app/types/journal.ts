@@ -89,4 +89,6 @@ export interface NoteItem {
   session: string
   date: string
   anchor: string
+  // The Skill that started the note's session; set on ideas only.
+  trigger?: string
 }

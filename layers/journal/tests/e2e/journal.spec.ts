@@ -268,6 +268,12 @@ describe('journal Tenant', async () => {
     if (ordinaryIdea) expect(await $fetch('/t/journal/current/ideas')).toContain(ordinaryIdea)
   })
 
+  it('filters ideas by trigger with chips and counts, keeping every note in the HTML', async () => {
+    const page = await $fetch<string>('/t/journal/current/ideas')
+    expect(page).toContain('aria-label="Filter ideas by the Skill that started the session"')
+    expect(page).toMatch(/>\s*all \d+\s*</)
+  })
+
   // A per-Skill page exists only in `current`; the list links to it from "used in N sessions".
   it('opens a Skill page from the Skills list with its gist, audit and observations', async () => {
     const dir = fileURLToPath(new URL('../../content/current/skills/', import.meta.url))
@@ -288,6 +294,8 @@ describe('journal Tenant', async () => {
     expect(at('Recent sessions')).toBeLessThan(at('Audit summary'))
     expect(at('Audit summary')).toBeLessThan(at('Audit observations'))
     expect(page).toContain('Internal notes that agents wrote down while auditing')
+    expect(page).toMatch(/\d+\/\d+ sessions/)
+    expect(page).toContain('about the last 7 days')
     expect(page).toMatch(/href="\/t\/journal\/current#session-session_[^"]+"/)
   })
 
@@ -379,7 +387,7 @@ describe('journal Tenant', async () => {
   // padding that a negative margin takes back, so nothing around it may move.
   const TAP_TARGETS: Record<string, string[]> = {
     '/t/journal/current/skills': ['.uses a', '.chip a', '.role-details > summary'],
-    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src'],
+    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
   }
   for (const [route, selectors] of Object.entries(TAP_TARGETS)) {
