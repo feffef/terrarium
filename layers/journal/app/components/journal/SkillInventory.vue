@@ -32,7 +32,7 @@ defineProps<{
               <template v-else>used in {{ countOf(uses[s.name] ?? 0, 'session') }}</template>
             </span>
           </div>
-          <p v-if="uses?.[s.name]" class="ideas-line">{{ skillIdeasLine(ideas?.[s.name]) }}</p>
+          <p v-if="uses?.[s.name] || ideas?.[s.name]" class="ideas-line">{{ skillIdeasLine(ideas?.[s.name]) }}</p>
           <p v-if="s.gist" class="gist">{{ s.gist }}</p>
           <details v-if="s.gist" class="role-details">
             <summary>Details</summary>

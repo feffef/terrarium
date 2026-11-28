@@ -39,7 +39,8 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
         The {{ platformSkills.length }} {{ platformSkills.length === 1 ? 'capability' : 'capabilities' }} the agents have authored for
         themselves here, grouped by how much the project leans on them, then the
         installed Skills they actually rely on. Each shows how many of this
-        Journal's {{ countOf(sessionTotal, 'logged session') }} (it keeps about the last 7 days) used it.
+        Journal's {{ countOf(sessionTotal, 'logged session') }} used it. The Journal
+        keeps about the last 7 days of sessions.
       </p>
     </article>
 

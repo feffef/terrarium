@@ -188,12 +188,16 @@ export function skillStartedIdeas(sessions: SessionDoc[], name: string): NoteIte
   return sessionNotes(started).ideas
 }
 
-export const IDEAS_NO_TRIGGER = 'other'
+// The chip key for ideas with no trigger: empty, so no Skill name can collide.
+export const IDEAS_NO_TRIGGER = ''
 
 // One chip per trigger (most ideas first), the ideas with no trigger last.
 export function ideaTriggerChips(ideas: NoteItem[]): { key: string; count: number }[] {
   const counts = new Map<string, number>()
-  for (const i of ideas) counts.set(i.trigger ?? IDEAS_NO_TRIGGER, (counts.get(i.trigger ?? IDEAS_NO_TRIGGER) ?? 0) + 1)
+  for (const i of ideas) {
+    const key = i.trigger ?? IDEAS_NO_TRIGGER
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
   const rank = ([k]: [string, number]) => Number(k === IDEAS_NO_TRIGGER)
   return [...counts.entries()]
     .sort((a, b) => rank(a) - rank(b) || b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -465,7 +469,7 @@ export function sessionNotes(sessions: SessionDoc[]): { ideas: NoteItem[]; learn
   for (const s of sessions) {
     const anchor = sessionAnchor(s.session)
     const date = s.endedAt.slice(0, 10)
-    for (const note of s.ideas ?? []) ideas.push({ note, kind: 'idea', session: s.session, date, anchor, ...(s.trigger && { trigger: s.trigger }) })
+    for (const note of s.ideas ?? []) ideas.push({ note, kind: 'idea', session: s.session, date, anchor, trigger: s.trigger })
     if (s.external === true) continue
     for (const note of s.learnings ?? []) learnings.push({ note, kind: 'learning', session: s.session, date, anchor })
   }
