@@ -260,6 +260,8 @@ describe('tinkerfund Tenant', async () => {
       const side = page.locator('.side')
       const titles = () => page.locator('.grid h3').allTextContents()
       expect(await titles()).toHaveLength(7)
+      expect(await side.getByRole('slider', { name: 'Minimum Reward price' }).count()).toBe(1)
+      expect(await side.getByRole('slider', { name: 'Maximum Reward price' }).count()).toBe(1)
       await side.getByLabel('Ending soon').check()
       await expect.poll(() => new URL(page.url()).search).toBe('?soon=1')
       expect(await titles()).toEqual(['Last-Minute Lamp'])
@@ -284,6 +286,8 @@ describe('tinkerfund Tenant', async () => {
       expect(await scrollWidth(page)).toBeLessThanOrEqual(390)
       await page.getByRole('button', { name: 'Filters' }).click()
       const drawer = page.getByRole('dialog', { name: 'Filters' })
+      expect(await drawer.getByRole('slider', { name: 'Minimum Reward price' }).count()).toBe(1)
+      expect(await drawer.getByRole('slider', { name: 'Maximum Reward price' }).count()).toBe(1)
       await drawer.getByLabel('On Deal').check()
       await expect.poll(() => new URL(page.url()).search).toBe('?deal=1')
       // The Stapler's own Promotion, and the qa bundle that lists it and the Lamp (issue #1389).
