@@ -15,6 +15,11 @@ describe('opensOnWord', () => {
     expect(opensOnWord(body('I'))).toBe(false)
   })
 
+  it('skips a contraction on a one-letter word but not a longer one', () => {
+    expect(opensOnWord(body("I'm sure."))).toBe(false)
+    expect(opensOnWord(body("It's sure."))).toBe(true)
+  })
+
   it('is false for digits, quotes, links, code and non-paragraphs', () => {
     expect(opensOnWord(body('4 of 13 closed.'))).toBe(false)
     expect(opensOnWord(body('“Quoted” opening.'))).toBe(false)
