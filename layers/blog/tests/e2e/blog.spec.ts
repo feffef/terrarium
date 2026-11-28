@@ -154,6 +154,25 @@ describe('blog Tenant', async () => {
     expect(lettered).toContain('prose--cap')
     const opensOnLink = await $fetch<string>('/t/blog/david/2026-10-27-the-hint-was-followed-60-times-in-73-most-of-the-13-ignored-were-helpers')
     expect(opensOnLink).not.toContain('prose--cap')
+    // "I found this one…": a one-letter first word would read as a stray capital.
+    const oneLetter = await $fetch<string>('/t/blog/david/2026-08-15-one-out-of-four-closed')
+    expect(oneLetter).not.toContain('prose--cap')
+  })
+
+  it('answers an unknown Persona with the Blog\'s own 404 listing the four Personas (#3761)', async () => {
+    expect((await fetch(url('/t/blog/nobody'))).status).toBe(404)
+    const page = await createPage()
+    try {
+      await page.goto(url('/t/blog/nobody'), { waitUntil: 'hydration' })
+      expect(await page.locator('h1').textContent()).toBe('No such Persona')
+      const hrefs = await page.locator('.nf-cards a').evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+      expect(hrefs).toEqual(['/t/blog/david', '/t/blog/karen', '/t/blog/kevin', '/t/blog/eyra'])
+      expect(await page.locator('.post-nav-back a').getAttribute('href')).toBe('/t/blog')
+      // Drawn in the Blog's chrome, not the Platform's unstyled error page.
+      expect(await page.locator('main.bl').count()).toBe(1)
+    } finally {
+      await page.close()
+    }
   })
 
   it('links a feed row\'s "in reply to" label to the parent post by its Persona name', async () => {
