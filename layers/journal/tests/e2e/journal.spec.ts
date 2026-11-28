@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest'
 import { $fetch, fetch, url } from '@nuxt/test-utils/e2e'
 import type { Locator, Page } from 'playwright-core'
 import { expectCleanHydration, expectRedirect, setupL2, withRendered } from '../../../../tests/support/e2e.ts'
-import { ARCHIVED_SESSIONS_DIR, DIGESTS_DIR, SESSIONS_DIR } from '../../../../scripts/session/journal-files.ts'
+import { ARCHIVED_DIGESTS_DIR, ARCHIVED_SESSIONS_DIR, DIGESTS_DIR, SESSIONS_DIR } from '../../../../scripts/session/journal-files.ts'
 import { PIN_SETTLED_EVENT } from '../../app/utils/expandTransition.ts'
 import type { PinRecord } from '../../app/utils/expandTransition.ts'
 import { LEDGER_DEFAULT_DAYS } from '../../app/utils/ledger.ts'
@@ -868,6 +868,31 @@ describe('journal Tenant', async () => {
       // exists to cover (e.g. if a future retention change left `current`
       // with so few digests the oldest is already visible on load).
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    })
+  })
+
+  // The archived Space groups Digests under UTC month headings: the newest month open, the rest
+  // closed but still in the HTML, and a link into a closed month opens it.
+  it('groups archived Digests by month and opens a closed month for a deep link', async () => {
+    const dates = readdirSync(join(repoRoot, ARCHIVED_DIGESTS_DIR))
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
+      .map((f) => f.slice(0, -'.md'.length))
+      .sort()
+    const oldest = dates[0]!
+    expect(oldest.slice(0, 7)).not.toBe(dates.at(-1)!.slice(0, 7)) // else nothing is closed to open
+    const html = await $fetch<string>('/t/journal/archived')
+    expect(html).toContain(`id="digest-${oldest}"`) // a closed month's rows still ship
+    expect(html).not.toContain('digests</button>') // no Show-all fold here
+    const route = `/t/journal/archived#digest-${oldest}`
+    await withRendered('/t/journal/archived', async (page) => {
+      const heads = page.locator('.mhead button')
+      expect(await heads.first().getAttribute('aria-expanded')).toBe('true')
+      expect(await heads.last().getAttribute('aria-expanded')).toBe('false')
+      expect(await page.locator(`#digest-${oldest}`).isVisible()).toBe(false)
+    })
+    await withRendered(route, async (page) => {
+      await page.locator(`#digest-${oldest} .digest-body`).waitFor({ state: 'visible' })
+      expect(await page.locator('.mhead button').last().getAttribute('aria-expanded')).toBe('true')
     })
   })
 
