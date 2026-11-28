@@ -7,7 +7,7 @@ import type { Importance, SkillDoc } from '../../types/journal'
 defineProps<{
   groups: { importance: Importance; skills: SkillDoc[] }[]
   uses?: Record<string, number>
-  // Sessions the Skill started that logged ideas, and those ideas; shown only beside a use count.
+  // Sessions the Skill started that logged ideas, and those ideas.
   ideas?: Record<string, { sessions: number; ideas: number }>
   // Where each Skill's own page lives; absent means no links (the archived Space has none).
   pageBase?: string
