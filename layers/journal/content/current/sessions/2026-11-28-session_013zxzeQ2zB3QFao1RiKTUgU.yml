@@ -1,0 +1,203 @@
+schemaVersion: 1
+session: session_013zxzeQ2zB3QFao1RiKTUgU
+startedAt: 2026-11-28T16:03:09Z
+endedAt: 2026-11-28T16:09:23Z
+kind: autonomous
+goal: Visitor loop over the Tinkerfund shop
+status: completed
+outcome: "Three visitors reported; 2 bug issues filed (#3755, #3756), ideas and learnings logged"
+summary: "Scheduled visitor-loop run (all work scheduler-instructed; nothing human-initiated). Focus row 4 = tinkerfund. Built and served the production preview, wrote a context file, dispatched three sonnet visitors (blind first-time, informed content editor, informed UI tester); each covered roughly 16-22 pages. Yield per lens: blind 9 findings/3 ideas, editor 10 findings/3 ideas, UI tester 5 findings/3 ideas. Checked each candidate bug against source and page: filed #3755 (price range sliders unnamed on Discover and category pages) and #3756 (Sheep Counter Update #3 says under a day left while about 40h remained; unfunded Reward cards still show Est. delivery). Dropped as not reproduced: the editor's Soap Bar Update #1/#2 contradiction (dates are consistent) and the UI tester's 404 stray bullet (no such text in the page). Footer and crumb tap targets (14px inline links) left as an idea, since inline links and PR #3568 already covered table links. Filter misses: the blind visitor's Inventors-index and Account-banner items and the UI tester's Discover count/chips were already logged and were let through as ideas duplicates. Retros: UI tester: context.md omitted Discover/Inventors/Search/Cart/Deals and the hidden mobile header search needs :visible; editor: same page-list gap, plus relative-dated fixtures make contradictions hard to source; blind: 'roughly 10-20 pages, go deeper' did not say listing pages are not depth, so its first crawl filled the queue with category pages and needed a second script."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch origin main before reading docs/agents/git-conventions.md; the doc's hook reminder arrived only after the command.
+    solution: Add fetch to the read-only exemptions in CLAUDE.md, or make the visitor-loop step 1 say it needs no read.
+    severity: nit
+  - description: Filed two issues before reading docs/agents/triage-labels.md (its hook fired after); labels used (needs-triage) were right anyway.
+    solution: Mention the labels doc in visitor-loop step 4 next to the issue-tracker pointer.
+    severity: nit
+  - description: Context file's page list omitted top-level shop routes (discover, inventors, search, cart, deals, account, category); two visitors had to guess them.
+    solution: In .agents/skills/visitor-loop/SKILL.md step 2, tell the run to also list the focus's non-content routes (from app/pages) in the pages section.
+    severity: minor
+  - description: UI tester lost a run to a hidden 390px header search input (page.fill timed out); brief gives no warning.
+    solution: Add to docs/agents/verifying-ui-changes.md or visitor-brief.md that mobile scripts use locator('input[type=search]:visible').
+    severity: nit
+  - description: Visitors cannot tell fixture-versus-clock contradictions for relative-dated Updates, so the editor reported a derived inference as a finding.
+    solution: In visitor-brief.md tell informed visitors to read the fixture yaml (published offsets) before reporting a date contradiction.
+    severity: nit
+  - description: The first ideas.ts duplicates check missed three items (home count, Inventors index, account banner) that visitors re-raised; the retro of the blind visitor never arrived in time.
+    solution: Include logged ideas in the blind visitor's report filter in step 3 only; acceptable as is.
+    severity: nit
+  - description: The first ideas.ts duplicates check missed three items (home count, Inventors index, account banner) that visitors re-raised.
+    solution: Include logged ideas in the blind visitor's report filter in step 3 only; acceptable as is.
+    severity: nit
+  - description: Blind visitor's first crawl spent its page cap on category listing pages because the brief does not say to prefer detail pages.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md add "prefer detail pages over listing and filter pages".
+    severity: nit
+durationSec: 374
+models:
+  claude-sonnet-5-5: 60
+toolCounts:
+  Bash: 21
+  Skill: 3
+  Agent: 3
+  mcp__github__issue_write: 2
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: issue bodies start with the session header
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR; issues only
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log authored via close-session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "skipped: read no Tinkerfund glossary before reviewing its content"
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 201
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 14.6
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 194
+    toolCalls: 12
+    modelCalls: 12
+    tokenShare: 19.2
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 192
+    toolCalls: 13
+    modelCalls: 11
+    tokenShare: 15.3
+gitBranch: claude/lucid-heisenberg-sv952n
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: visitor-loop
+learnings:
+  - "Tinkerfund fixtures use relative dates (published: -20h, end: +20h in layers/tinkerfund/content/prod/updates/*.yml and campaign pages), so wording like 'under a day remaining' can be false at every visit time; check the offsets, not the rendered clock."
+  - At 390px the Tinkerfund header search input is hidden behind a button; scripts must use locator('input[type=search]:visible').first(), not fill('input').
+  - list-open-issues.ts prints JSON with label objects; area labels filter via .labels[].name, and 'area:tinkerfund' had no open issues on 2026-11-28.
+ideas:
+  - "[blind + content editor + UI tester] /t/tinkerfund/prod/inventors: the index shows only names and campaign counts; add each Inventor's one-line bio, city and funded/unfunded tally (data already on inventor pages) so visitors meet the best writing on the site without opening 19 pages."
+  - "[content editor] /t/tinkerfund/prod: the 'Just launched' row holds campaigns with 24 days left and 145% funding; retitle it 'Newest Campaigns' or select by launch within about 7 days so the label is true."
+  - "[content editor] /t/tinkerfund/prod: the Ended row's Pocket Sundial card quotes a shipping-delay reply; quote the 'Arrived today. Pressed snooze at 07:00' comment instead so the one funded card reads as success."
+  - "[content editor] /t/tinkerfund/prod/how-it-works: 'Prices are in euros and include everything there is to include' is evasive; write 'Prices are in euros and include shipping', and add a short 'Finding things' paragraph naming Inventors, Categories and Search."
+  - "[content editor] /t/tinkerfund/prod/how-it-works: add a 'Why do so many Campaigns fail?' section listing the Unfunded Campaigns with their closing lines; the post-mortems are the shop's signature voice and live nowhere together."
+  - "[content editor] upcoming Campaign pages such as /t/tinkerfund/prod/campaigns/snowflake-comparison-kit show 'No Updates yet' and 'No comments yet'; add one pre-launch Inventor Update and a Q&A comment so the Notify me button has a reason."
+  - "[blind] /t/tinkerfund/prod: the first screen never says the inventions are deliberately useless except a small 'Demo shop' strip; add a one-line premise card with an example pitch so a cold visitor gets the joke."
+  - "[blind + content editor] /t/tinkerfund/prod/how-it-works: 'Every invention on Tinkerfund is original, and every one of them was built to solve a problem its inventor considered important.' is bland; open with the joke ('Tinkerfund is where inventors raise money for things nobody asked for')."
+  - "[blind] /t/tinkerfund/prod/cart: 'Domestic' shipping zone never says domestic to what while the account address is Berlin; name it ('Germany (domestic)')."
+  - "[blind] /t/tinkerfund/prod/inventors/henrik-aalto: the stats line '3 campaigns · 1 funded, 1 unfunded' omits the live third; add '1 live'."
+  - "[UI tester] /t/tinkerfund/prod: 'See all 23' repeats as link text in three sections; make each specific ('See all 23 Live Campaigns') for screen-reader link lists."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/*: gallery buttons read 'FIG. 1/2/3'; name them by content ('Fig. 1: the mug on its base') for screen readers."
+  - "[UI tester + blind] /t/tinkerfund/prod and campaign pages: the footer link 'the Terrarium' measures 14px high at 390px and the breadcrumbs 13px; add min-height 24px if inline-link exemption is not wanted."
+  - "[blind] /t/tinkerfund/prod/campaigns/*: page text opens with about 60 lines of figure SVG labels; give the figures aria-hidden plus one title so text-only and screen-reader users skip them."
+landedBy: Stop
