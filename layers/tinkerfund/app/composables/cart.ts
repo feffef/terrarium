@@ -4,6 +4,8 @@ import type { Ref } from 'vue'
 export interface TinkerfundBacking {
   slug: string
   state: CampaignState
+  /** An Ended Campaign that missed its goal: its Rewards will not be delivered. */
+  unfunded?: boolean
   /** Why the Cart turned the last add away, keyed `reward:<id>`, `addon:<id>` or `bonus`. */
   refusals: Record<string, string>
   add: (request: TinkerfundCartRequest) => void

@@ -62,7 +62,7 @@ function addToCart(request: TinkerfundCartRequest) {
   refusals.value = message ? { [key]: message } : {}
   if (!message) drawer.value?.show(request)
 }
-const backing = computed<TinkerfundBacking>(() => ({ slug: slug.value, state: status.value.state, refusals: refusals.value, add: addToCart }))
+const backing = computed<TinkerfundBacking>(() => ({ slug: slug.value, state: status.value.state, unfunded: status.value.outcome === 'unfunded', refusals: refusals.value, add: addToCart }))
 </script>
 
 <template>

@@ -43,8 +43,8 @@ function add() {
       <li v-if="stock.label" :class="{ scarce: stock.soldOut }">{{ stock.label }}</li>
       <li v-if="reward.limit">{{ tinkerfundLimitNotice(reward.limit) }}</li>
       <li>{{ ships }}</li>
-      <li>Est. delivery {{ formatTinkerfundMonth(resolveTinkerfundOffset(reward.delivery, now), locale) }}</li>
-      <li>{{ reward.claimed.toLocaleString(locale) }} claimed</li>
+      <li v-if="!backing.unfunded">Est. delivery {{ formatTinkerfundMonth(resolveTinkerfundOffset(reward.delivery, now), locale) }}</li>
+      <li>{{ reward.claimed.toLocaleString(locale) }} {{ backing.unfunded ? 'pledged' : 'claimed' }}</li>
     </ul>
     <form @submit.prevent="add">
       <fieldset :disabled="!open">

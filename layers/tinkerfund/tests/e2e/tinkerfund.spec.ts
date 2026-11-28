@@ -244,6 +244,9 @@ describe('tinkerfund Tenant', async () => {
       const hammock = await page('indoor-hammock')
       expect(hammock).toContain('Backed by Hugo M., Ida N. and 90 others')
       expect(hammock).not.toContain('Recently backed')
+      // An Unfunded Campaign's Rewards will not be delivered, so no delivery date and nothing "claimed".
+      expect(hammock).toMatch(/\d+ pledged</)
+      expect(hammock).not.toMatch(/Est\. delivery|\d+ claimed</)
       expect(campaignOnly(await page('one-button-keypad'))).not.toMatch(/Backed by |Recently backed/)
 
       // Story #1387: hand-picked row first, then the category's rest, Live and Upcoming before Ended.
