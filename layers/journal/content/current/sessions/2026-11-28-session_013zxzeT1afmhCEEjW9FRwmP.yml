@@ -1,0 +1,134 @@
+schemaVersion: 1
+session: session_013zxzeT1afmhCEEjW9FRwmP
+startedAt: 2026-11-28T17:05:46Z
+endedAt: 2026-11-28T17:11:52Z
+kind: autonomous
+goal: Weekly harvest of ideas and learnings into Seedlings
+status: completed
+outcome: Five Seedlings filed (#3758-#3762), 13 clusters checked, 5 passed, 8 dropped; retro found nothing new
+summary: "Scheduled harvest run, no human prompt. Extracted 115 entries (65 ideas, 50 learnings) from the last 7 days, read the whole list and the 1521-line digest, then clustered. Five product clusters passed (three Tinkerfund, Blog, Journal) and were filed as Seedlings 3758 to 3762, each with its stored keys verified. Dropped: Midden, Atlas, Glass Box guide and homepage clusters (already filed, rejected or ruled), three workflow clusters (guard import test, removed SubagentStop hook, scripts and checks that retire nothing or are held by the Ledger) and the learnings, which already have homes or are single-session facts. Retro: the one candidate, unclear check-clusters error text, is already held by open issue 3704, so no retro Seedling."
+prs: []
+docsRead:
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: scheduled run
+  - name: retro
+    reason: step 5, read directly
+  - name: close-session
+    reason: session closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran list-merges-since and git log before reading docs/agents/git-conventions.md; the hook reminder arrived only after the command.
+    solution: The hint fires after the call, so exempt read-only list-merges-since from the git trigger or say so in the harvest Skill.
+    severity: nit
+  - description: Called issue_read before reading docs/agents/github-integration.md; the hook reminder came after the call. Calls were correct anyway.
+    solution: Name github-integration.md in harvest step 3 next to the digest reads.
+    severity: nit
+  - description: check-clusters rejected the sessions count twice without saying which count was right, and a cluster overlap I made had to be found by hand.
+    solution: Print the expected count in the error (already filed as issue 3704).
+    severity: minor
+durationSec: 367
+models:
+  claude-sonnet-5-5: 78
+toolCounts:
+  Bash: 29
+  Read: 7
+  mcp__github__issue_read: 4
+  mcp__github__issue_write: 5
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/retro/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/retro/SKILL.md
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed Seedlings ready-for-human, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every issue body
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/triage-labels.md
+gitBranch: claude/eager-cerf-72otd0
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: harvest
+landedBy: Stop
