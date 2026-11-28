@@ -35,7 +35,7 @@ const { data } = await useAsyncData(route.path, async () => {
 // A merge is an attempt: the states say what happened after it, not that it worked.
 // The legend under the intro passes only a state, so `since` and the severity are optional.
 function stateHint(e: { state: string; since?: number; acceptedSeverity?: string }): string {
-  if (e.state === 'still recurring') return `${e.since ?? 'Occurrences'} ${e.since === undefined ? 'dated' : 'occurrence(s) dated'} after the latest merged PR`
+  if (e.state === 'still recurring') return `${e.since === undefined ? 'Occurrences' : `${e.since} occurrence(s)`} dated after the latest merged PR`
   if (e.state === 'likely fixed') return `Merged PR(s) and no occurrence for ${LEDGER_QUIET_DAYS}+ days`
   if (e.state === 'fix landed') return `Merged PR(s), no occurrence yet, under ${LEDGER_QUIET_DAYS} days old`
   if (e.state === 'accepted') return `The owner accepts this cost up to ${e.acceptedSeverity ?? 'a chosen severity'}; occurrences are still counted, and one above it reopens the cluster`
