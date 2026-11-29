@@ -36,11 +36,6 @@ fixes:
     date: "2026-11-20"
     summary: "prune-friction-ledger.ts drops related links that name an entry it deletes, so a prune or move no longer leaves a dangling link for ledger-content.spec to fail on."
 occurrences:
-  - session: session_013zxzeP4m4R15EP9UBBmzfR
-    date: "2026-11-14"
-    severity: nit
-    description: "Two YAML edits (term definitions, run entry) failed validation because an unquoted colon starts a mapping; found only by running validate:content."
-    solution: "Glass Box term and run-entry docs could say to quote any scalar holding a colon."
   - session: session_013zxzePak78Sud7pyRQMjeV
     date: "2026-11-15"
     severity: minor

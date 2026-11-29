@@ -33,21 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSQbFaEpMZykiSinsq
-    date: "2026-11-14"
-    severity: minor
-    description: "The fact-check subagent flagged 'stack and five other decisions left open' as wrong; I had copied it from a session outcome without checking the design docs."
-    solution: "Verify claims against primary sources before writing, not only afterwards."
-  - session: session_013zxzeT5pQrVtuNLAzUQRaP
-    date: "2026-11-14"
-    severity: minor
-    description: "I relayed the explore agent's claim that no fix landed for #3297; the owner asked if I read their comment, and I only then verified it with git log."
-    solution: "Verify an explore agent's historical claims against git before putting them into a grilling question, as clear-backlog section 2 already says."
-  - session: session_013zxzeT6JgNuWiqXaqyMFpF
-    date: "2026-11-14"
-    severity: nit
-    description: "Asked the grilling questions without verifying the explore agents' picks against their sources, as the skill requires."
-    solution: "Spot-check each pick's cited source before asking; I told the owner which claims were unverified."
   - session: session_013zxzeSECfNzcU6b53GPzxG
     date: "2026-11-15"
     severity: minor

@@ -14,16 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzeT5pQrVtuNLAzUQRaP
-    date: "2026-11-14"
-    severity: minor
-    description: "The SubagentStart hook made every review subagent run two echo rule-use calls, which eight of eleven agents named as overhead on diffs of 9 to 14 lines."
-    solution: "Skip the rule-use echo for a subagent that reads no rules, or for a review of a prose-only diff."
-  - session: session_013zxzeT3bxsaccpcz9P65Ra
-    date: "2026-11-14"
-    severity: minor
-    description: "The rule-use echo hook asked every read-only subagent for two Bash calls, and read-first hook nudges fired after the action; 8 of 10 retros named it."
-    solution: "Run the rule-use echo once, and skip it for read-only reviewers."
   - session: session_013zxzeSECfNzcU6b53GPzxG
     date: "2026-11-15"
     severity: minor

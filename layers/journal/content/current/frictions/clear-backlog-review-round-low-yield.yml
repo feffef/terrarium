@@ -2,7 +2,8 @@ name: clear-backlog-review-round-low-yield
 surface: safe
 summary: The first review round of clear-backlog branches mostly re-found nits, or its Spec reviewer repeated the Standards findings, at a large subagent cost.
 cause: "Each branch gets a Standards and a Spec reviewer in round one by rule; the gate and unit specs caught the real failures, and the reviewers raised nits or each other's findings. Signals: 'round-1 reviews re-found only nits', 'Spec findings duplicated Standards', 'same as Standards'."
-status: open
+status: tracked
+ref: "#3774"
 related:
   - entry: followup-review-overcost
     rule: That entry is a review that cost far more than it found on a tiny first push or small follow-up; here a normal first round on larger branches found little.
