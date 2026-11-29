@@ -28,6 +28,38 @@ describe('every scripts/hooks/*-guard.ts is wired', () => {
   })
 })
 
+// A fail-closed guard that imports scripts/session/ cannot run while that code
+// is broken, so the session cannot repair it (#3773).
+describe('fail-closed Edit/Write/Bash guards stay off scripts/session/', () => {
+  const entry = [
+    'hook-io',
+    'gate-edit-guard',
+    'workflow-edit-guard',
+    'subagent-background-guard',
+    'double-background-guard',
+    'create-session-repo-guard',
+    'github-search-fields-guard',
+  ].map((n) => join(root, 'scripts/hooks', `${n}.ts`))
+  entry.push(join(root, 'scripts/lib/transcript-jsonl.ts'))
+
+  it('import nothing under scripts/session/ or shared/, directly or through another repo file', () => {
+    const seen = new Set<string>()
+    const bad: string[] = []
+    const visit = (file: string) => {
+      if (seen.has(file)) return
+      seen.add(file)
+      const text = readFileSync(file, 'utf8')
+      for (const m of text.matchAll(/(?:from|import)\s*\(?\s*'(\.[^']*)'/g)) {
+        const target = resolve(dirname(file), m[1]!)
+        if (/\/(scripts\/session|shared)\//.test(target)) bad.push(`${file} -> ${m[1]}`)
+        else visit(target)
+      }
+    }
+    entry.forEach(visit)
+    expect(bad).toEqual([])
+  })
+})
+
 describe('every hook runs tsx directly (docs/agents/guards.md)', () => {
   const all: string[] = Object.values(settings.hooks).flatMap((groups) =>
     (groups as { hooks: { command: string }[] }[]).flatMap((g) => g.hooks.map((c) => c.command)),
