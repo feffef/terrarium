@@ -355,7 +355,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
             <span v-show="stampOpen" role="note" class="find-stamp-def">{{ conditionMeta(find.condition).definition }}</span>
             <NuxtLink :to="find.url" class="find-title">{{ find.title }}</NuxtLink>
             <span class="scroll-well find-well"><span class="find-note scroll-box"><MiddenGlossedText :text="find.catalogNote" /></span></span>
-            <NuxtLink :to="find.url" class="find-title find-more">Read the full find →</NuxtLink>
+            <NuxtLink :to="find.url" class="find-more">Read the full find →</NuxtLink>
             <span class="find-meta">{{ digSeasonOf(find.stratum)?.label ?? find.stratum }}</span>
           </div>
         </HomeShowcase>
@@ -878,10 +878,15 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
 }
 .find-more {
   align-self: flex-start;
+  padding-block: 4px;
+  margin-block: -4px;
   font-family: var(--midden-typewriter);
   font-size: 0.78rem;
-  font-weight: 400;
   color: var(--midden-accent);
+  text-decoration: none;
+}
+.find-more:hover {
+  text-decoration: underline;
 }
 .find-note {
   font-family: var(--midden-serif);
@@ -908,7 +913,8 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   color: var(--midden-faint);
 }
 /* Pulls the ring back in over the tap-target padding. */
-.root .find-title:focus-visible {
+.root .find-title:focus-visible,
+.root .find-more:focus-visible {
   outline-offset: -1px;
 }
 .find-title:hover {
