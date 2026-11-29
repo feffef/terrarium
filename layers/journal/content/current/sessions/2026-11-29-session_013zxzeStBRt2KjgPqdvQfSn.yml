@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStBRt2KjgPqdvQfSn
 startedAt: 2026-11-29T13:34:02Z
-endedAt: 2026-11-29T14:29:16Z
+endedAt: 2026-11-29T14:32:39Z
 kind: interactive
 goal: Clear 7 harvested Seedling issues (Tinkerfund, Glass Box, homepage) through to merged PRs
 status: in-review
-outcome: "7 Seedlings approved and built on 5 PRs: 2 merged, 1 awaiting CI, 2 (Tinkerfund wording, homepage) wait for a human merge"
-summary: "The owner ran /clear-backlog and asked for 5 to 7 Seedlings. I listed the 11 open Seedlings, asked how to choose, and the owner picked 7 clustered on Tinkerfund plus the nearest Glass Box and homepage ones (#3758, #3759, #3760, #3724, #3678, #3676, #3723), and chose to include the sweep's normal set too, which turned out to be empty. Explore agents triaged all 7; several had wrong premises (a tagline shared by two cards, a rejected repeat of #3383, a nonexistent city field, a wrong check name). Two grilling rounds and a screenshot round shaped the scope: the owner cut #3758 down, kept the Midden note and dropped the Glass Box label change, so #3723 shrank to one link. The owner's Q6 and Q7 answers contradicted each other on a row retitle; I caught it and asked again. Human-instructed: every scope decision and the green light for each Seedling came from the owner's answers. Agent-initiated: the label ready-for-agent after those answers, the decision to build #3759 in parallel instead of after #3758 (their shared file was no longer touched), and the qa-Space scope of #3758, which I never asked the owner about. Five branches were built and reviewed (one Standards and one Spec round each; the homepage branch needed a fix for a smoke-test selector clash). Two Glass Box branches passed their gates: PRs 3785 and 3786 merged through merge-pr.ts after green CI and my verdict comments; the Tinkerfund wording branch is open as PR 3787 (green CI, but it waits for a human merge because the index card, new section and comments are observed by no test (ADR-0004); it also carries an open judgement call: Upcoming comments dated before launch); the Tinkerfund accessibility branch is open as PR 3788 (a reviewer's late excerpt-line defect on a reverted Glass Box edit was refuted from the pinned-revision check); the homepage branch is open as PR 3789 and waits for a human merge because its copy and link are observed by no test (ADR-0004). It is the owner's to merge; the decisions.md line about the earlier rejection of #3383 was not written. Open at this log: merging, the other four PRs, and the retro (section 5)."
+outcome: "7 Seedlings approved and built on 5 PRs: 3 merged, 2 (Tinkerfund wording, homepage) wait for the owner's merge"
+summary: "The owner ran /clear-backlog and asked for 5 to 7 Seedlings. I listed the 11 open Seedlings, asked how to choose, and the owner picked 7 clustered on Tinkerfund plus the nearest Glass Box and homepage ones (#3758, #3759, #3760, #3724, #3678, #3676, #3723), and chose to include the sweep's normal set too, which turned out to be empty. Explore agents triaged all 7; several had wrong premises (a tagline shared by two cards, a rejected repeat of #3383, a nonexistent city field, a wrong check name). Two grilling rounds and a screenshot round shaped the scope: the owner cut #3758 down, kept the Midden note and dropped the Glass Box label change, so #3723 shrank to one link. The owner's Q6 and Q7 answers contradicted each other on a row retitle; I caught it and asked again. Human-instructed: every scope decision and the green light for each Seedling came from the owner's answers. Agent-initiated: the label ready-for-agent after those answers, the decision to build #3759 in parallel instead of after #3758 (their shared file was no longer touched), and the qa-Space scope of #3758, which I never asked the owner about. Five branches were built and reviewed (one Standards and one Spec round each; the homepage branch needed a fix for a smoke-test selector clash). Two Glass Box branches passed their gates: PRs 3785 and 3786 merged through merge-pr.ts after green CI and my verdict comments; the Tinkerfund wording branch is open as PR 3787 (green CI, but it waits for a human merge because the index card, new section and comments are observed by no test (ADR-0004); it also carries an open judgement call: Upcoming comments dated before launch); the Tinkerfund accessibility branch merged as PR 3788 (a reviewer's late excerpt-line defect on a reverted Glass Box edit was refuted from the pinned-revision check); the homepage branch is open as PR 3789 and waits for a human merge because its copy and link are observed by no test (ADR-0004). It is the owner's to merge; the decisions.md line about the earlier rejection of #3383 was not written. Open at this log: merging, the other four PRs, and the retro (section 5)."
 prs:
   - "3785"
   - "3786"
@@ -142,28 +142,46 @@ frictions:
   - description: Fast-forwarding the session branch to origin/main made the Stop hook report 5 unpushed commits that were not mine, costing an extra check and a push.
     solution: Make the Stop hook count against origin/main, or document merge --ff-only on a session branch in git-conventions.md.
     severity: nit
-durationSec: 3314
+  - description: "Retro, Tinkerfund builder: after its first hand-back the session cwd moved to the main checkout, so a preview screenshot showed stale content; rules() has no line telling a resumed agent to re-anchor on its worktree (builder unverified; it did not read the workflow file)."
+    solution: In rules() of .claude/workflows/clear-backlog-build.js, tell a resumed agent to run pnpm and preview commands as cd <worktree> && ..., and state the no-cd exception beyond the gate.
+    severity: minor
+  - description: "Retro, Tinkerfund builder: ADR-0006, ADR-0016 and git-conventions read hooks arrived after its first edit or command, added turns and found nothing relevant."
+    solution: Narrow the paths of the ADR-0006 and ADR-0016 rules so a content-and-component task in a Tenant layer does not load them.
+    severity: nit
+  - description: "Retro, Spec reviewer: the reviewer brief says to open screenshots, but builders record none for content and logic items, so the Spec axis can only read the diff and cannot check the claimed results."
+    solution: In reviewPrompt() of .claude/workflows/clear-backlog-build.js, tell reviewers to mark a missing screenshot unverified, or make screenshots a build requirement for visitor-facing items.
+    severity: minor
+  - description: "Retro, Standards reviewer: the brief points to section 3 of the clear-backlog Skill for its output shape, but the Standards brief sits in section 4, which it was told not to read, so it inferred the shape; the first turn also had two hand-off channels."
+    solution: Put the Standards sub-agent brief in reviewPrompt() in .claude/workflows/clear-backlog-build.js and name one hand-off channel.
+    severity: minor
+  - description: "Review value, my own assessment: across 5 branches the review round found one real defect (the homepage link reusing find-title broke the smoke selector, found by both reviewers) and otherwise only nits; the doc-only Glass Box branches cost a re-check each for a wording nit."
+    solution: "Keep the loop, since the one defect would have reached CI; let a doc-only branch under 10 lines skip the re-check of nits the builder fixes, via small: true."
+    severity: nit
+  - description: A builder edited a Glass Box page pinned to a revision, which failed the gate, and reverted it after review; HEAD moved after review and the re-check had to be run by me, with the reviewer raising a false defect.
+    solution: Say in the build brief or the glassbox-lesson Skill that a pinned page is never edited to follow a code change, and have rules() ask a builder to name any file outside the brief before the first commit.
+    severity: minor
+durationSec: 3517
 models:
-  claude-sonnet-5-5: 283
+  claude-sonnet-5-5: 309
 toolCounts:
-  Skill: 9
+  Skill: 10
   Grep: 1
   Read: 18
-  Bash: 70
+  Bash: 74
   Workflow: 2
   ToolSearch: 5
   PushNotification: 4
   mcp__github__issue_write: 7
   SendUserFile: 1
-  SendMessage: 16
+  SendMessage: 19
   mcp__github__create_pull_request: 5
   mcp__claude-code-remote__subscribe_pr_activity: 5
   Write: 1
-  Edit: 20
-  ReadNotifications: 6
-  mcp__github__add_issue_comment: 2
-  mcp__claude-code-remote__unsubscribe_pr_activity: 2
-  mcp__github__update_pull_request: 1
+  Edit: 23
+  ReadNotifications: 8
+  mcp__github__add_issue_comment: 3
+  mcp__claude-code-remote__unsubscribe_pr_activity: 3
+  mcp__github__update_pull_request: 2
 filesEdited:
   - app/pages/index.vue
   - layers/tinkerfund/app/components/tinkerfund/Figure.vue
@@ -559,6 +577,19 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/implement/SKILL.md
@@ -582,19 +613,6 @@ ruleUse:
         trigger: docs/adr/0027-prune-trials.md
     reported: []
   - by: general-purpose
-    subagent: 9
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 10
     answered: false
     loads:
@@ -607,8 +625,34 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 13
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -639,33 +683,33 @@ ruleUse:
         trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
     reported: []
   - by: workflow-subagent
-    subagent: 12
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 13
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 16
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -711,7 +755,7 @@ ruleUse:
         trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/index.vue
     reported: []
   - by: workflow-subagent
-    subagent: 15
+    subagent: 17
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -733,7 +777,7 @@ ruleUse:
         trigger: layers/tinkerfund/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 16
+    subagent: 18
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -779,7 +823,7 @@ ruleUse:
         trigger: docs/adr/0006-runtime-routing-path-prefix.md
     reported: []
   - by: workflow-subagent
-    subagent: 17
+    subagent: 19
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -792,7 +836,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 18
+    subagent: 20
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -826,32 +870,6 @@ ruleUse:
         trigger: layers/glassbox/content/workshop/pages/index.md
     reported: []
   - by: workflow-subagent
-    subagent: 19
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 20
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 21
     answered: false
     loads:
@@ -866,6 +884,32 @@ ruleUse:
     reported: []
   - by: workflow-subagent
     subagent: 22
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 23
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 24
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -899,33 +943,33 @@ ruleUse:
         trigger: docs/adr/0027-prune-trials.md
     reported: []
   - by: workflow-subagent
-    subagent: 23
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 24
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 25
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 27
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -965,7 +1009,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 26
+    subagent: 28
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1010,7 +1054,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 27
+    subagent: 29
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1053,7 +1097,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 28
+    subagent: 30
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1086,7 +1130,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 29
+    subagent: 31
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1129,7 +1173,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 30
+    subagent: 32
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1184,7 +1228,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 31
+    subagent: 33
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1228,49 +1272,49 @@ subagents:
     durationSec: 556
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: a05a4a13e53de8db5
     model: claude-sonnet-5-5
     durationSec: 1342
     toolCalls: 61
     modelCalls: 36
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: general-purpose
     task: a0fe9009decada15e
     model: claude-sonnet-5-5
     durationSec: 625
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: a38dda13570680f49
     model: claude-sonnet-5-5
     durationSec: 1312
     toolCalls: 74
     modelCalls: 51
-    tokenShare: 7.1
+    tokenShare: 6.6
   - type: general-purpose
     task: a6d3db5182ca9fe0b
     model: claude-sonnet-5-5
-    durationSec: 1118
-    toolCalls: 109
-    modelCalls: 57
-    tokenShare: 9.9
+    durationSec: 1620
+    toolCalls: 110
+    modelCalls: 58
+    tokenShare: 10.3
   - type: general-purpose
     task: a8d1abe607cb51ab3
     model: claude-sonnet-5-5
     durationSec: 630
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: a91f6bd8c0f1f76ea
     model: claude-sonnet-5-5
     durationSec: 989
     toolCalls: 38
     modelCalls: 21
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: general-purpose
     task: a989e08581b960149
     model: claude-sonnet-5-5
@@ -1279,33 +1323,47 @@ subagents:
     modelCalls: 5
     tokenShare: 0.8
   - type: general-purpose
+    task: aabb36bcde078d1f0
+    model: claude-sonnet-5-5
+    durationSec: 1330
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 1
+  - type: general-purpose
     task: ad1b023572d1e698b
     model: claude-sonnet-5-5
     durationSec: 869
     toolCalls: 40
     modelCalls: 26
-    tokenShare: 2.7
+    tokenShare: 2.5
+  - type: general-purpose
+    task: ae98a5f0047b0b052
+    model: claude-sonnet-5-5
+    durationSec: 1330
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 1
   - type: general-purpose
     task: af4429b0a9ad4f3a2
     model: claude-sonnet-5-5
     durationSec: 557
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: Standards glassbox-lesson-rename-url-note r1
     model: claude-sonnet-5-5
     durationSec: 22
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build homepage-copy-and-find-link
     model: claude-sonnet-5-5
     durationSec: 180
     toolCalls: 38
     modelCalls: 22
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: Standards homepage-copy-and-find-link r1
     model: claude-sonnet-5-5
@@ -1326,7 +1384,7 @@ subagents:
     durationSec: 537
     toolCalls: 57
     modelCalls: 36
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: workflow-subagent
     task: Spec tinkerfund-accessibility r1
     model: claude-sonnet-5-5
@@ -1340,7 +1398,7 @@ subagents:
     durationSec: 290
     toolCalls: 85
     modelCalls: 40
-    tokenShare: 5.2
+    tokenShare: 4.8
   - type: workflow-subagent
     task: Spec homepage-copy-and-find-link r1
     model: claude-sonnet-5-5
@@ -1354,7 +1412,7 @@ subagents:
     durationSec: 117
     toolCalls: 31
     modelCalls: 15
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: Standards tinkerfund-accessibility r1
     model: claude-sonnet-5-5
@@ -1382,7 +1440,7 @@ subagents:
     durationSec: 73
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Spec tinkerfund-wording-and-inventors r1
     model: claude-sonnet-5-5
@@ -1403,49 +1461,49 @@ subagents:
     durationSec: 98
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: "triage #3723"
     model: claude-sonnet-5-5
     durationSec: 90
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: "triage #3760"
     model: claude-sonnet-5-5
     durationSec: 130
     toolCalls: 25
     modelCalls: 15
-    tokenShare: 2.1
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #3758"
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 16
     modelCalls: 8
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: "triage #3678"
     model: claude-sonnet-5-5
     durationSec: 82
     toolCalls: 18
     modelCalls: 9
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #3724"
     model: claude-sonnet-5-5
     durationSec: 101
     toolCalls: 21
     modelCalls: 11
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: workflow-subagent
     task: "triage #3759"
     model: claude-sonnet-5-5
     durationSec: 102
     toolCalls: 26
     modelCalls: 11
-    tokenShare: 1.7
+    tokenShare: 1.6
 gitBranch: ccr-be7f2e31-4wf8m7
 entrypoint: remote_mobile
 cliVersion: 2.1.332
