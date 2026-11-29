@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSjSaBBU2LWJNdDRS2
 startedAt: 2026-11-28T22:08:55Z
-endedAt: 2026-11-29T05:59:05Z
+endedAt: 2026-11-29T06:05:42Z
 kind: interactive
 goal: Build five related Journal and Blog Seedlings from the backlog
-status: in-review
-outcome: "Four PRs for five Seedlings: three merged, the last needed a conflict fix and is being re-gated"
-summary: "Human-instructed: the owner ran /clear-backlog and asked for five roughly related Seedlings. I (agent) proposed four themes; the owner picked \"Journal four + Blog\" (#3700, #3701, #3702, #3762, #3761), answered 14 grilling questions (all my picks), approved six rough dev samples, then approved the nine real-build screenshots and chose to fix the stale trigger schema comment inside the skill-page PR (accepting a human merge). Agent-initiated: the explore run, the branch grouping, relabelling the five issues ready-for-agent with decision comments after the owner's answers, the review rounds and the gates. Four branches were built and reviewed by the clear-backlog-build workflow: skill-page ideas plus window (#3769, Human-only schema comment, waits for the owner), archived Digest months (#3770), plain words (#3771, template and CSS only with no test that fails if it regresses, so likely a human merge under ADR-0004), Blog Persona 404 and drop cap (#3772). Dropped from the Blog Seedling by the owner: the stories link move, a stories strip and two unnamed process posts; from #3762: the Recent activity cap, which already existed. What surprised me: the Seedling's premise (tie ideas to Skills used) was wrong, since three boilerplate Skills hold most ideas, so the tie became the session's trigger field. After CI went green I merged #3770 (verdict comment posted, merge-pr.ts). #3772 merged the same way after its gate went green. #3769 (gate green) and #3771 wait for the owner's merge. The retro replies are in (recorded as Frictions) and all four worktrees were removed. The owner then said \"You merge\" for the two waiting PRs (human instruction): I merged #3769 with the owner's word as the Human-only waiver. #3771 had gone conflicting after the sibling merges (the predicted overlap in skills/[name].vue), so I merged main into its branch (kept the audit summary first, the Ideas section from main and the collapsed observations), re-ran typecheck and the Journal e2e (48 pass) and started a fresh gate. Still open: that gate, pushing the merge, CI and merging #3771, after which this log becomes completed."
+status: completed
+outcome: All four PRs merged and all five Seedlings closed
+summary: "Human-instructed: the owner ran /clear-backlog and asked for five roughly related Seedlings. I (agent) proposed four themes; the owner picked \"Journal four + Blog\" (#3700, #3701, #3702, #3762, #3761), answered 14 grilling questions (all my picks), approved six rough dev samples, then approved the nine real-build screenshots and chose to fix the stale trigger schema comment inside the skill-page PR (accepting a human merge). Agent-initiated: the explore run, the branch grouping, relabelling the five issues ready-for-agent with decision comments after the owner's answers, the review rounds and the gates. Four branches were built and reviewed by the clear-backlog-build workflow: skill-page ideas plus window (#3769, Human-only schema comment, waits for the owner), archived Digest months (#3770), plain words (#3771, template and CSS only with no test that fails if it regresses, so likely a human merge under ADR-0004), Blog Persona 404 and drop cap (#3772). Dropped from the Blog Seedling by the owner: the stories link move, a stories strip and two unnamed process posts; from #3762: the Recent activity cap, which already existed. What surprised me: the Seedling's premise (tie ideas to Skills used) was wrong, since three boilerplate Skills hold most ideas, so the tie became the session's trigger field. After CI went green I merged #3770 (verdict comment posted, merge-pr.ts). #3772 merged the same way after its gate went green. #3769 (gate green) and #3771 wait for the owner's merge. The retro replies are in (recorded as Frictions) and all four worktrees were removed. The owner then said \"You merge\" for the two waiting PRs (human instruction): I merged #3769 with the owner's word as the Human-only waiver. #3771 had gone conflicting after the sibling merges (the predicted overlap in skills/[name].vue), so I merged main into its branch (kept the audit summary first, the Ideas section from main and the collapsed observations), re-ran typecheck and the Journal e2e (48 pass) and ran a fresh gate and a fresh code-review on the merged head, then merged it with the owner's word after CI went green. All four PRs are merged, the five Seedling issues are closed and no worktree is left."
 prs:
   - "3769"
   - "3770"
@@ -99,6 +99,8 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/tenant-layers.md
     reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
 skillsUsed:
   - name: clear-backlog
     reason: the whole run
@@ -111,6 +113,8 @@ skillsUsed:
   - name: close-session
     reason: (no reason given)
   - name: log-session
+    reason: (no reason given)
+  - name: code-review
     reason: (no reason given)
   - name: tdd
     reason: (no reason given)
@@ -151,32 +155,34 @@ frictions:
   - description: PR 3771 went conflicting after PRs 3769 and 3770 merged, though the overlap was predicted; it cost a hand-resolved merge, a typecheck, e2e and a second full gate.
     solution: When grouping branches that share a file, build them in sequence or merge the sibling first, instead of gating both from the same base.
     severity: minor
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/plain-words-merge"
-    solution: Push each, or remove it if its work is meant to be dropped.
-    severity: minor
-durationSec: 28209
+  - description: My first code-review call on the merged head omitted the head sha from its args, so the Review-call sha guard blocked it and I repeated the call.
+    solution: Copy the args that verdict-line --review-call prints whole into the first call, as its own output tells you.
+    severity: nit
+durationSec: 28607
 models:
-  claude-sonnet-5-5: 374
+  claude-sonnet-5-5: 420
 toolCounts:
   Grep: 3
   Read: 39
-  Bash: 86
+  Bash: 96
   AskUserQuestion: 2
-  Skill: 7
+  Skill: 10
   Workflow: 3
-  ToolSearch: 5
+  ToolSearch: 6
   PushNotification: 4
   SendUserFile: 2
   mcp__github__issue_write: 5
-  mcp__github__add_issue_comment: 8
+  mcp__github__add_issue_comment: 9
   SendMessage: 26
   mcp__github__list_pull_requests: 1
   mcp__github__create_pull_request: 4
   mcp__claude-code-remote__subscribe_pr_activity: 4
   Write: 1
-  ReadNotifications: 6
-  mcp__github__pull_request_read: 5
-  Edit: 14
+  ReadNotifications: 8
+  mcp__github__pull_request_read: 6
+  Edit: 17
+  Agent: 2
+  mcp__github__update_pull_request: 1
 filesEdited:
   - layers/journal/app/pages/t/journal/[space]/skills/[name].vue
   - layers/blog/tests/unit/drop-cap.spec.ts
@@ -262,6 +268,7 @@ docsReadBySubagents:
   - .agents/skills/implement/SKILL.md
   - layers/blog/GLOSSARY.md
   - docs/agents/tenant-layers.md
+  - docs/adr/0010-digests-derived-append-only-journal-pages.md
   - docs/adr/0010-digests.md
   - .agents/skills/digest/SKILL.md
   - .agents/skills/triage/SKILL.md
@@ -417,6 +424,32 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/implement/SKILL.md
@@ -456,7 +489,7 @@ ruleUse:
         via: hint
     reported: []
   - by: general-purpose
-    subagent: 3
+    subagent: 5
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -469,7 +502,7 @@ ruleUse:
         via: start
     reported: []
   - by: general-purpose
-    subagent: 4
+    subagent: 6
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -527,44 +560,6 @@ ruleUse:
         trigger: shared/schemas/session.ts
     reported: []
   - by: general-purpose
-    subagent: 5
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: general-purpose
-    subagent: 6
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0021.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/tenant-glossary.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/adr-0008.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/glossary-terms.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-    reported: []
-  - by: general-purpose
     subagent: 7
     answered: false
     loads:
@@ -589,9 +584,47 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
     reported: []
   - by: general-purpose
     subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -640,7 +673,7 @@ ruleUse:
         trigger: docs/adr/0008-self-documentation-tenant-is-a-journal.md
     reported: []
   - by: general-purpose
-    subagent: 10
+    subagent: 12
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -692,7 +725,7 @@ ruleUse:
         trigger: layers/journal/app/pages/t/journal/[space]/frictions.vue
     reported: []
   - by: general-purpose
-    subagent: 11
+    subagent: 13
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -709,32 +742,6 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/code-review/SKILL.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 12
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 13
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 14
@@ -800,6 +807,32 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/implement/SKILL.md
@@ -839,7 +872,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 19
+    subagent: 21
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -852,7 +885,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 20
+    subagent: 22
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -904,44 +937,6 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 21
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 22
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0021.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/tenant-glossary.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/adr-0008.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-      - rule: .claude/rules/glossary-terms.md
-        via: native
-        trigger: layers/journal/GLOSSARY.md
-    reported: []
-  - by: workflow-subagent
     subagent: 23
     answered: false
     loads:
@@ -966,9 +961,47 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
     reported: []
   - by: workflow-subagent
     subagent: 25
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 27
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1017,7 +1050,7 @@ ruleUse:
         trigger: docs/adr/0008-self-documentation-tenant-is-a-journal.md
     reported: []
   - by: workflow-subagent
-    subagent: 26
+    subagent: 28
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1069,7 +1102,7 @@ ruleUse:
         trigger: layers/journal/app/pages/t/journal/[space]/frictions.vue
     reported: []
   - by: workflow-subagent
-    subagent: 27
+    subagent: 29
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1088,7 +1121,7 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 28
+    subagent: 30
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1143,7 +1176,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 29
+    subagent: 31
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1197,7 +1230,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 30
+    subagent: 32
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1246,7 +1279,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 31
+    subagent: 33
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1297,7 +1330,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 32
+    subagent: 34
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1347,26 +1380,38 @@ ruleUse:
     reported: []
 subagents:
   - type: general-purpose
+    task: "Standards review of #3771 merge head"
+    durationSec: 24
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 0.8
+  - type: general-purpose
+    task: "Spec review of #3771 merge head"
+    durationSec: 24
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 0.7
+  - type: general-purpose
     task: a12520aa268477a95
     model: claude-sonnet-5-5
     durationSec: 10760
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 2
+    tokenShare: 1.8
   - type: general-purpose
     task: a30aa204f0c1e270c
     model: claude-sonnet-5-5
     durationSec: 476
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: a342f2a34c5dd9747
     model: claude-sonnet-5-5
     durationSec: 10738
     toolCalls: 65
     modelCalls: 39
-    tokenShare: 4.9
+    tokenShare: 4.6
   - type: general-purpose
     task: a5b65a5acd34c90b9
     model: claude-sonnet-5-5
@@ -1380,21 +1425,21 @@ subagents:
     durationSec: 11099
     toolCalls: 108
     modelCalls: 54
-    tokenShare: 9.3
+    tokenShare: 8.6
   - type: general-purpose
     task: aae7038c1d6d1dc8c
     model: claude-sonnet-5-5
     durationSec: 523
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: ab5028719e178b2c4
     model: claude-sonnet-5-5
     durationSec: 10760
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: ac011b1e5fd5d9594
     model: claude-sonnet-5-5
@@ -1408,28 +1453,28 @@ subagents:
     durationSec: 301
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: ac7a84349eaf5641d
     model: claude-sonnet-5-5
     durationSec: 10445
     toolCalls: 70
     modelCalls: 37
-    tokenShare: 6.7
+    tokenShare: 6.2
   - type: general-purpose
     task: ad42dd0bc91d99077
     model: claude-sonnet-5-5
     durationSec: 10442
     toolCalls: 99
     modelCalls: 45
-    tokenShare: 6.8
+    tokenShare: 6.3
   - type: general-purpose
     task: af36ee7019f1ebb47
     model: claude-sonnet-5-5
     durationSec: 78
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards journal-skill-page-trigger-ideas r2
     model: claude-sonnet-5-5
@@ -1450,14 +1495,14 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Standards journal-plain-words r2
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Standards journal-skill-page-trigger-ideas r1
     model: claude-sonnet-5-5
@@ -1478,7 +1523,7 @@ subagents:
     durationSec: 383
     toolCalls: 52
     modelCalls: 30
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: workflow-subagent
     task: Spec journal-archive-digest-months r1
     model: claude-sonnet-5-5
@@ -1492,7 +1537,7 @@ subagents:
     durationSec: 337
     toolCalls: 61
     modelCalls: 24
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: workflow-subagent
     task: Spec journal-plain-words r1
     model: claude-sonnet-5-5
@@ -1527,56 +1572,56 @@ subagents:
     durationSec: 263
     toolCalls: 53
     modelCalls: 26
-    tokenShare: 3.1
+    tokenShare: 2.9
   - type: workflow-subagent
     task: build journal-plain-words
     model: claude-sonnet-5-5
     durationSec: 166
     toolCalls: 68
     modelCalls: 26
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Standards blog-persona-404-dropcap r1
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: "triage #3701"
     model: claude-sonnet-5-5
     durationSec: 80
     toolCalls: 18
     modelCalls: 9
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: "triage #3761"
     model: claude-sonnet-5-5
     durationSec: 125
     toolCalls: 26
     modelCalls: 12
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: "triage #3762"
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 20
     modelCalls: 10
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #3700"
     model: claude-sonnet-5-5
     durationSec: 107
     toolCalls: 31
     modelCalls: 12
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: "triage #3702"
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 19
     modelCalls: 9
-    tokenShare: 1.1
+    tokenShare: 1
 gitBranch: ccr-6955a1a4-alfh8i
 entrypoint: remote_mobile
 cliVersion: 2.1.332
