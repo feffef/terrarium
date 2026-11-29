@@ -1,10 +1,14 @@
 <script setup lang="ts">
 const { space, collections, link, inventorLink } = useTinkerfundSpace()
-const { data: inventors } = await useAsyncData(`tinkerfund-inventors-${space}`, () => queryCollection(collections.inventors).select('stem', 'name', 'portrait').all())
+const { data: inventors } = await useAsyncData(`tinkerfund-inventors-${space}`, () => queryCollection(collections.inventors).select('stem', 'name', 'portrait', 'bio').all())
 const { cards } = await useTinkerfundCatalog()
 const rows = computed(() =>
   (inventors.value ?? [])
-    .map((i) => ({ ...i, count: cards.value.filter((c) => c.inventor === i.stem).length }))
+    .map((i) => {
+      const own = cards.value.filter((c) => c.inventor === i.stem)
+      const { funded, unfunded } = tinkerfundTally(own)
+      return { ...i, count: own.length, ended: funded + unfunded ? `${funded} funded, ${unfunded} unfunded` : '' }
+    })
     .sort((a, b) => a.name.localeCompare(b.name)),
 )
 
@@ -24,7 +28,8 @@ useSeoMeta(tinkerfundSeo({ kind: 'page', space, title: 'Inventors', description:
           <!-- eslint-disable-next-line vue/no-v-html -- schema-checked SVG (app/utils/svg.ts, issue #1363) -->
           <svg class="tf-tokens" viewBox="0 0 100 100" aria-hidden="true" v-html="r.portrait" />
           <b>{{ r.name }}</b>
-          <span class="tf-label">{{ tinkerfundCount(r.count, 'Campaign') }}</span>
+          <span class="tf-label">{{ tinkerfundCount(r.count, 'Campaign') }}<template v-if="r.ended"> · {{ r.ended }}</template></span>
+          <span class="bio">{{ r.bio }}</span>
         </NuxtLink>
       </li>
     </ul>
@@ -39,5 +44,6 @@ useSeoMeta(tinkerfundSeo({ kind: 'page', space, title: 'Inventors', description:
 .card { display: grid; gap: 6px; justify-items: start; min-width: 0; padding: 16px; color: var(--tf-ink); text-decoration: none; }
 .card:hover { border-color: var(--tf-ink); }
 .card svg { width: 72px; height: 72px; border: var(--tf-hairline); border-radius: var(--tf-radius); background: var(--tf-surface); color-scheme: light; }
+.bio { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--tf-muted); }
 .card b { overflow-wrap: anywhere; font: 800 18px/1.1 var(--tf-font); font-stretch: 82%; }
 </style>

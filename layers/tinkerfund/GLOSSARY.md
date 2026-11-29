@@ -86,8 +86,8 @@ across several Campaigns.
 Money a Backer adds to a Pledge beyond the price of what they picked.
 
 ### Shipping zone
-Where a Pledge ships to — Domestic, Europe or Rest of world — which sets its
-flat shipping rate.
+Where a Pledge ships to — Germany (domestic), Europe or Rest of world — which
+sets its flat shipping rate.
 
 ## What lives where
 
