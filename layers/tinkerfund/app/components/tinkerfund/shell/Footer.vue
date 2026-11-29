@@ -43,4 +43,6 @@ nav a { color: var(--tf-ink); text-decoration-color: transparent; }
 .tf-label { margin: 0 0 4px; }
 .legal { padding-block: 16px; border-top: var(--tf-hairline); color: var(--tf-muted); font-size: 13px; }
 .legal p { margin: 0; }
+/* Padding makes a 24px tap target; the negative margin keeps the layout. */
+.legal a { display: inline-block; padding-block: 5px; margin-block: -5px; }
 </style>

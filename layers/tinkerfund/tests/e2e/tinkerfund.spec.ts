@@ -154,6 +154,9 @@ describe('tinkerfund Tenant', async () => {
       const meet = home.slice(home.indexOf('Meet the Inventors'), home.indexOf('Popular now'))
       expect(meet.match(/class="tf-tokens"/g)).toHaveLength(6)
       expect(meet).toContain('href="/t/tinkerfund/prod/inventors"')
+      // Each "See all" keeps its text and names its section for a screen reader.
+      expect([...home.matchAll(/aria-label="(See all [^"]+)"[^>]*>See all</g)].map((m) => m[1]))
+        .toEqual(['See all Ending soon', 'See all Meet the Inventors', 'See all Just launched', 'See all Ended'])
     })
 
     it('offers Funded and Unfunded after Ended in the State filter, on Category pages too', async () => {

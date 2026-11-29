@@ -217,6 +217,12 @@ describe('tinkerfund Tenant', async () => {
       expect(await rewardsTab.getAttribute('aria-current')).toBe('location')
       expect(await page.evaluate(() => document.activeElement?.id)).toBe('rewards')
       await page.getByRole('button', { name: /^Figure 2 of \d+$/ }).click()
+      // One title names the large figure; the drawing's own text stays hidden.
+      const bigFigure = page.locator('.hero .frame svg[role="img"]').first()
+      const caption = await bigFigure.getAttribute('aria-label')
+      expect(caption).toBeTruthy()
+      expect(await bigFigure.locator('> title').textContent()).toBe(caption)
+      expect(await bigFigure.locator('> g[aria-hidden="true"]').count()).toBe(1)
       expect(await page.locator('.hero .frame .cap').first().textContent()).toBe('FIG. 2 · TF-9003')
       const notify = page.locator('.readout button[aria-pressed]')
       expect(await notify.getAttribute('aria-pressed')).toBe('false')
@@ -284,6 +290,9 @@ describe('tinkerfund Tenant', async () => {
       await visit('/discover')
       expect(await side.isVisible()).toBe(false)
       expect(await scrollWidth(page)).toBeLessThanOrEqual(390)
+      // The footer's link to the Terrarium is a 24px tap target.
+      const footerLink = page.locator('footer .legal a')
+      expect((await footerLink.boundingBox())!.height).toBeGreaterThanOrEqual(24)
       await page.getByRole('button', { name: 'Filters' }).click()
       const drawer = page.getByRole('dialog', { name: 'Filters' })
       expect(await drawer.getByRole('slider', { name: 'Minimum Reward price' }).count()).toBe(1)
