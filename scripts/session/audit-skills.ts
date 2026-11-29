@@ -50,6 +50,7 @@ export const RESCUED_GAP_HOURS = 6
 export const RESOLVED_ORPHANED_SESSIONS: ReadonlyMap<string, string> = new Map([
   ['session_019aeaoPHYWMJVekmUvTMhQ9', '#736'],
   ['session_01QdPGeF2hNwJLtnvzv1Rsi1', '#1063'],
+  ['session_013zxzeRSWoXMFrjotsqrUF9', '#3766'],
 ])
 
 /** Paths this helper reads. */
