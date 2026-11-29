@@ -8,7 +8,7 @@
 // file carries none of that, only the mechanical shape.
 import { readFileSync } from 'node:fs'
 import { flagValue, isMain } from '../lib/cli.ts'
-import { parseTranscript } from '../session/transcript-trace.ts'
+import { parseTranscript } from '../lib/transcript-jsonl.ts'
 
 /** `obj[key]` for an untyped payload, `undefined` for anything not an object. */
 export function prop(obj: unknown, key: string): unknown {

@@ -46,6 +46,7 @@ import {
 } from './shell-reads.ts'
 import { adrDocNumber, adrHintsIn, ruleAdr, ruleBlockFiles, type AdrHintVia } from '../lib/adr-rules.ts'
 import { root, runIfMain } from '../lib/cli.ts'
+import { parseTranscript } from '../lib/transcript-jsonl.ts'
 import { isRulePath, ruleKey, ruleName, type RuleLoadRow } from './rule-use.ts'
 
 /** The one authored-scratch file per container (one session per container in the
@@ -534,19 +535,8 @@ export function busiestModelId(models: Record<string, number>): string | undefin
   return entries.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0]
 }
 
-/** Parse a transcript jsonl into records, skipping unparseable lines. */
-export function parseTranscript(jsonl: string): Record<string, unknown>[] {
-  const out: Record<string, unknown>[] = []
-  for (const line of jsonl.split('\n')) {
-    if (!line.trim()) continue
-    try {
-      out.push(JSON.parse(line))
-    } catch {
-      /* tolerate a torn final line */
-    }
-  }
-  return out
-}
+// Lives in a leaf so the fail-closed guards need not import this file (#3773).
+export { parseTranscript }
 
 /** This container's session transcript, best-effort: the newest `*.jsonl` in the
  *  harness's project store for `cwd`. ADVISORY ONLY — it feeds the author-time
