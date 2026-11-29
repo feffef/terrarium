@@ -52,7 +52,9 @@ A `title` and `description` stay within their caps in `lengths` in
 which also checks a Lesson title's word count, each Why bullet's length
 (`ownWords`) and a Lesson body's hard word limit (`glassboxLessonWords`). The
 slug follows the title when a page is written or promoted; a retitle keeps the
-URL.
+URL. Renaming a guide file or moving it to another Subject folder changes its
+URL (only the leading number, like `85.`, is free to change). A missed inbound
+link fails the Glass Box page checks (`link ... resolves to no page`).
 
 ## Write
 
