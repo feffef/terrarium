@@ -3,7 +3,7 @@ export const glassboxSubjects = [
   { slug: 'claude-code', name: 'Claude Code' },
   { slug: 'hooks', name: 'Hooks' },
   { slug: 'agents', name: 'Agents & automation' },
-  { slug: 'skill-pack', name: 'Installed Skills' },
+  { slug: 'skill-pack', name: 'Installed skills' },
   { slug: 'terrarium-practice', name: 'House rules' },
   { slug: 'self-improvement', name: 'Self-improvement' },
   { slug: 'nuxt-vue', name: 'Nuxt & Vue' },

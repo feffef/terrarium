@@ -22,7 +22,7 @@ Each guide page is named by its title, then its file under `layers/glassbox/cont
 
 ### Weak spots
 
-- **The Installed Skills pages say little of their own.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium. Only a few of their facts are about choices Terrarium made.
+- **The Installed skills pages say little of their own.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium. Only a few of their facts are about choices Terrarium made.
 
 ### Recurring problems
 
