@@ -65,15 +65,12 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
     urls.add(`/t/${focus}/${space}`)
     for (const file of [...files.spaces[space]!].sort()) urls.add(pageUrl(focus, space, file))
   }
-  const routes = new Set<string>()
+  const lines = [...urls]
   // `[space]` routes print under the first Space in the routing map (the shop, not the gallery).
   for (const file of [...files.routes].sort()) {
     const url = spaces[0] ? routeUrl(focus, spaces[0], file) : null
-    if (url) routes.add(url)
-  }
-  const lines = [...urls]
-  for (const url of routes) {
-    if (urls.has(url)) continue
+    if (!url || urls.has(url)) continue
+    urls.add(url)
     const listing = LISTING_ONLY[focus]?.some((name) => url.endsWith(`/${name}`))
     lines.push(listing ? `${url} (listing-only)` : url)
   }

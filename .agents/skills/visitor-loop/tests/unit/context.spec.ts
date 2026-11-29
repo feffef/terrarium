@@ -79,6 +79,15 @@ describe('contextPages()', () => {
     expect(lines.filter((l) => l.startsWith('/')).every((l) => !l.includes('view='))).toBe(true)
   })
 
+  it('marks the journal skills index listing-only', () => {
+    const lines = contextPages('journal', {
+      spaces: { current: ['index.md'] },
+      routes: ['[space]/skills/index.vue', '[space]/skills/[name].vue'],
+    })
+    expect(lines).toContain('/t/journal/current/skills (listing-only)')
+    expect(lines).toContain('/t/journal/current/skills/<name>')
+  })
+
   it('does not mark a real page with a dynamic child as listing-only', () => {
     const lines = contextPages('tinkerfund', {
       spaces: { prod: ['index.md'] },
