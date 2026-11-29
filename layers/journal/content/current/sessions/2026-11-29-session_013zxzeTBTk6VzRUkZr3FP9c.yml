@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeTBTk6VzRUkZr3FP9c
 startedAt: 2026-11-29T13:09:03Z
-endedAt: 2026-11-29T13:17:53Z
+endedAt: 2026-11-29T13:58:09Z
 kind: autonomous
 goal: "Scheduled prune trial: judge one trial, prune one problem"
-status: in-review
-outcome: "PR 3784 open: one trial judged (holds), log-session and close-session Skills condensed as a new trial; awaits a human merge"
-summary: "Scheduled prune-trial run, no human prompt; all work was agent-initiated by the Skill. Judged the verifying-ui-changes trial: 42 sessions since landing, 13 keyword hits all nit or minor and unrelated to the cut, covered Friction shares fell to 0/32 from 1/145 and 2/145, so the prune holds; entry deleted and two ledger entries reopened. The other two open trials are not yet past their windows. A search subagent ranked failed-prose rules; I chose the close-session hand-log cluster because merge-close-stop, read-first-hint and log-session.ts already enforce it, and condensed log-session (1656 to 1284 words) and close-session (463 to 430). The Sonnet probe pinned to the post-prune SHA answered correctly. code-review found dropped worked examples; I restored them, then the scoped gate passed. PR 3784 is open and subscribed; ADR-0027 reserves its merge for a human."
+status: completed
+outcome: "PR 3784 merged: one trial judged (holds), log-session and close-session Skills condensed as a new trial"
+summary: "Scheduled prune-trial run, no human prompt; all work was agent-initiated by the Skill. Judged the verifying-ui-changes trial: 42 sessions since landing, 13 keyword hits all nit or minor and unrelated to the cut, covered Friction shares fell to 0/32 from 1/145 and 2/145, so the prune holds; entry deleted and two ledger entries reopened. The other two open trials are not yet past their windows. A search subagent ranked failed-prose rules; I chose the close-session hand-log cluster because merge-close-stop, read-first-hint and log-session.ts already enforce it, and condensed log-session (1656 to 1284 words) and close-session (463 to 430). The Sonnet probe pinned to the post-prune SHA answered correctly. code-review found dropped worked examples; I restored them, then the scoped gate passed. PR 3784 passed CI and a human merged it (ADR-0027); I only opened it and re-closed the log."
 prs:
   - "3784"
 docsRead:
@@ -43,18 +43,20 @@ frictions:
   - description: The review's Standards axis found I had cut two worked examples and a rationale that prune-trial section 3 says to keep; cost one fix commit.
     solution: prune-trial could list worked examples and quoted pitfalls as a check before the probe.
     severity: minor
-durationSec: 530
+durationSec: 2947
 models:
-  claude-sonnet-5-5: 78
+  claude-sonnet-5-5: 93
 toolCounts:
-  Bash: 29
+  Bash: 30
   Read: 4
   Agent: 4
-  Skill: 3
-  ToolSearch: 1
+  Skill: 4
+  ToolSearch: 2
   mcp__github__create_pull_request: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 4
+  mcp__github__pull_request_read: 1
 filesEdited:
   - .agents/prune-trials.yml
   - .agents/skills/close-session/SKILL.md
@@ -189,28 +191,28 @@ subagents:
     durationSec: 41
     toolCalls: 5
     modelCalls: 6
-    tokenShare: 9.6
+    tokenShare: 7.9
   - type: general-purpose
     task: Sonnet probe of pruned Skills
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.6
+    tokenShare: 2.9
   - type: general-purpose
     task: "Code review: Standards axis"
     model: sonnet
     durationSec: 25
     toolCalls: 3
     modelCalls: 4
-    tokenShare: 9.3
+    tokenShare: 7.6
   - type: general-purpose
     task: "Code review: Spec axis"
     model: sonnet
     durationSec: 26
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 10.3
+    tokenShare: 8.5
 gitBranch: claude/practical-rubin-ma4zj0
 entrypoint: remote_trigger
 cliVersion: 2.1.332
