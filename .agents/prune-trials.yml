@@ -82,8 +82,8 @@ trials:
       placeholder the guard denies.
   - problem: >
       `.agents/skills/log-session/SKILL.md` and `.agents/skills/close-session/SKILL.md`
-      plainly condensed (log-session -397 words: 1656 -> 1259; close-session -48:
-      463 -> 415, by `wc -w`; line delta in the PR title): status, kind, severity,
+      plainly condensed (log-session -372 words: 1656 -> 1284; close-session -33:
+      463 -> 430, by `wc -w`; line delta in the PR title): status, kind, severity,
       learnings, quoting and id-recovery prose and issue citations shortened; every
       rule, numbered step, heading and marker (`HUMAN-PROMPTED-CLOSURE`,
       `SHELL-READ-DETECTION`) kept ("step 3" is cited by `audit-skills`). Chosen

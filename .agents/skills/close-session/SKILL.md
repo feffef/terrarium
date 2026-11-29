@@ -30,8 +30,9 @@ the merge. Each log replaces the last.
 **You are done logging only when** the scratch has the **final** status
 (`completed` once the PR merged) and `git fetch origin main` then
 `git log origin/main --grep=<this session's id>` shows the `Stop` hook's commit
-(it fires at end of turn; check in a later turn). No human notices a missing
-scheduled-run log (issue #176).
+(it fires at end of turn; check in a later turn). A scheduled run has no
+human to notice a missing log, so authoring it yourself is the only way one
+gets committed (issue #176).
 
 **If a human had to prompt this closure** after a PR opened or merged, log a
 `major` Friction (fixed grade) whose `description` contains

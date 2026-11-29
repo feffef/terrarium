@@ -23,7 +23,8 @@ no intent to resume. Pick what actually happened.
 
 Re-invoking is safe. Lists (`frictions`, `prs`, …) union with your earlier
 passes; prose is replaced, so write `summary`, `goal` and `outcome` whole and
-current each time, never a delta. A merge only adds: to correct or remove an
+current each time, never a delta (`summary: "just fixed the CI flake"` would become the
+entire summary). A merge only adds: to correct or remove an
 authored friction, delete `.session-logs/pending.scratch.json` first.
 
 Be honest, **especially about friction**; a flattering log is worse than none.
@@ -95,8 +96,9 @@ ideas:                             # OPTIONAL — omit unless something sparked
   explicit green-light) and which agent-initiated**; ADR-0003's approval rule
   depends on it.
 - **Quote any scalar containing `[`, `{`, `#` or `,`** (`goal` and `outcome` too):
-  unquoted, each silently mangles the value (`#` truncates it, `,` inside
-  `{ … }` ends it early).
+  unquoted, each silently mangles the value (a bare `PR #354` becomes `PR`; `,`
+  inside `{ … }` ends it early). `--author` rejects the `#` case and prints the
+  value to quote.
 - `goal` is a short plain headline ("Weekly check of the Platform's own Skills"),
   `outcome` a one-liner; both are the public dashboard's copy, so write them for
   a stranger (name the thing, not "the issue").
