@@ -32,15 +32,15 @@ describe('every scripts/hooks/*-guard.ts is wired', () => {
 // is broken, so the session cannot repair it (#3773).
 describe('fail-closed Edit/Write/Bash guards stay off scripts/session/', () => {
   const entry = [
-    'hook-io',
-    'gate-edit-guard',
-    'workflow-edit-guard',
-    'subagent-background-guard',
-    'double-background-guard',
-    'create-session-repo-guard',
-    'github-search-fields-guard',
-  ].map((n) => join(root, 'scripts/hooks', `${n}.ts`))
-  entry.push(join(root, 'scripts/lib/transcript-jsonl.ts'))
+    'scripts/hooks/hook-io.ts',
+    'scripts/hooks/gate-edit-guard.ts',
+    'scripts/hooks/workflow-edit-guard.ts',
+    'scripts/hooks/subagent-background-guard.ts',
+    'scripts/hooks/double-background-guard.ts',
+    'scripts/hooks/create-session-repo-guard.ts',
+    'scripts/hooks/github-search-fields-guard.ts',
+    'scripts/lib/transcript-jsonl.ts',
+  ].map((p) => join(root, p))
 
   it('import nothing under scripts/session/ or shared/, directly or through another repo file', () => {
     const seen = new Set<string>()
