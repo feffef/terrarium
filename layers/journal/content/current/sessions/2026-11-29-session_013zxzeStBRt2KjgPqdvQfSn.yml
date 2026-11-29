@@ -1,0 +1,1425 @@
+schemaVersion: 1
+session: session_013zxzeStBRt2KjgPqdvQfSn
+startedAt: 2026-11-29T13:34:02Z
+endedAt: 2026-11-29T14:21:37Z
+kind: interactive
+goal: Clear 7 harvested Seedling issues (Tinkerfund, Glass Box, homepage) through to merged PRs
+status: in-review
+outcome: 7 Seedlings approved and built on 5 branches; all reviewed and gated or gating, 1 PR open, 4 branches still to land
+summary: "The owner ran /clear-backlog and asked for 5 to 7 Seedlings. I listed the 11 open Seedlings, asked how to choose, and the owner picked 7 clustered on Tinkerfund plus the nearest Glass Box and homepage ones (#3758, #3759, #3760, #3724, #3678, #3676, #3723), and chose to include the sweep's normal set too, which turned out to be empty. Explore agents triaged all 7; several had wrong premises (a tagline shared by two cards, a rejected repeat of #3383, a nonexistent city field, a wrong check name). Two grilling rounds and a screenshot round shaped the scope: the owner cut #3758 down, kept the Midden note and dropped the Glass Box label change, so #3723 shrank to one link. The owner's Q6 and Q7 answers contradicted each other on a row retitle; I caught it and asked again. Human-instructed: every scope decision and the green light for each Seedling came from the owner's answers. Agent-initiated: the label ready-for-agent after those answers, the decision to build #3759 in parallel instead of after #3758 (their shared file was no longer touched), and the qa-Space scope of #3758, which I never asked the owner about. Five branches were built and reviewed (one Standards and one Spec round each; the homepage branch needed a fix for a smoke-test selector clash). Branch glassbox-lesson-rename-url-note passed its gate and is open as PR 3785; the other four are still gating. Open at this log: merging, the other four PRs, and the retro (section 5)."
+prs:
+  - "3785"
+docsRead:
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .claude/workflows/clear-backlog-explore.js
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/verifying-ui-changes.md
+    reason: (no reason given)
+  - path: .agents/skills/prototype/UI.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/implement/SKILL.md
+    reason: (no reason given)
+  - path: app/pages/index.vue
+    reason: (read before editing)
+  - path: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+    reason: (no reason given)
+  - path: layers/tinkerfund/GLOSSARY.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/components/tinkerfund/Figure.vue
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/components/tinkerfund/shell/Footer.vue
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/utils/svg.ts
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/web-standards/30.aria.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/content/prod/pages/how-it-works.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+    reason: (read before editing)
+  - path: layers/tinkerfund/content/prod/comments/pocket-sundial-with-snooze.yml
+    reason: (read before editing)
+  - path: layers/tinkerfund/content/prod/comments/cat-acknowledgement-button.yml
+    reason: (no reason given)
+  - path: layers/tinkerfund/content/qa/pages/how-it-works.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/tests/unit/content-model.spec.ts
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/utils/status.ts
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/utils/browse.ts
+    reason: (no reason given)
+  - path: docs/adr/0006-runtime-routing-path-prefix.md
+    reason: (no reason given)
+  - path: docs/adr/0016-tenant-root-layer-routes.md
+    reason: (no reason given)
+  - path: layers/tinkerfund/content/prod/comments/solo-pea-rest.yml
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/components/tinkerfund/campaign/Campaign.vue
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/composables/browse.ts
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/components/tinkerfund/campaign/Comments.vue
+    reason: (no reason given)
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/glassbox/tests/unit/glassbox-pages.spec.ts
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: /home/user/terrarium/layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/triage/SKILL.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-11-23-session_013zxzePaBNkuBSUPc9jtA9d.yml
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/app/components/tinkerfund/campaign/FigureGallery.vue
+    reason: (no reason given)
+  - path: layers/tinkerfund/app/components/tinkerfund/shell/Breadcrumbs.vue
+    reason: (no reason given)
+  - path: .agents/skills/code-review/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: clear-backlog
+    reason: owner-invoked sweep driving the whole run
+  - name: grilling
+    reason: two question rounds plus sample approvals
+  - name: dispatch-subagents
+    reason: brief rules before the build run
+  - name: prototype
+    reason: throwaway screenshot samples of the visitor-facing copy
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Tried to run clear-backlog through the Skill tool twice; it is user-invocation only, so two turns were spent before the owner ran it.
+    solution: Say in the model-visible Skill listing that clear-backlog is user-invoked, or have the refusal name the slash form earlier.
+    severity: nit
+  - description: "Never asked the owner which Spaces show #3758's changes (prod and qa); briefed prod plus qa from the explore agent's pick, though CLAUDE.md says to settle which pages show a visitor-facing change first."
+    solution: Add the which-pages question to the round whenever an explore followUp for it is not in the owner's answers; check followUps against asked questions before briefing.
+    severity: minor
+  - description: "Asked the owner to approve a 'Lesson of the day: <title>' label; the sample showed the lesson title twice, a duplicate I should have seen from the template before asking."
+    solution: Read the card template before proposing a label wording, and show the duplicate in the question itself.
+    severity: minor
+  - description: Samples were applied to the working tree, screenshotted and reverted; only a patch went to the scratchpad, not a throwaway branch as the prototype Skill asks.
+    solution: Commit samples to a prototype/ branch before reverting, or note in the prototype Skill that copy-only samples may keep just a patch.
+    severity: nit
+  - description: Ran list-open-issues.ts (a GitHub read) before reading github-integration.md; the doc did not change the call.
+    solution: Let the first-GitHub-operation trigger in CLAUDE.md name scripts/github/ calls too, or read the doc at the sweep's start.
+    severity: nit
+  - description: Fast-forwarding the session branch to origin/main made the Stop hook report 5 unpushed commits that were not mine, costing an extra check and a push.
+    solution: Make the Stop hook count against origin/main, or document merge --ff-only on a session branch in git-conventions.md.
+    severity: nit
+  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/wf_67f5db78-25d-1, /home/user/terrarium/.claude/worktrees/wf_67f5db78-25d-2, /home/user/terrarium/.claude/worktrees/wf_67f5db78-25d-3, /home/user/terrarium/.claude/worktrees/wf_67f5db78-25d-4"
+    solution: Push each, or remove it if its work is meant to be dropped.
+    severity: minor
+durationSec: 2854
+models:
+  claude-sonnet-5-5: 175
+toolCounts:
+  Skill: 7
+  Grep: 1
+  Read: 18
+  Bash: 39
+  Workflow: 2
+  ToolSearch: 4
+  PushNotification: 4
+  mcp__github__issue_write: 7
+  SendUserFile: 1
+  SendMessage: 14
+  mcp__github__create_pull_request: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  Write: 1
+  Edit: 1
+filesEdited:
+  - app/pages/index.vue
+  - layers/tinkerfund/app/components/tinkerfund/Figure.vue
+  - layers/tinkerfund/app/components/tinkerfund/shell/Footer.vue
+  - layers/tinkerfund/tests/e2e/tinkerfund-flows.spec.ts
+  - layers/tinkerfund/app/components/tinkerfund/gallery/Section.vue
+  - layers/tinkerfund/content/prod/comments/pocket-sundial-with-snooze.yml
+  - layers/tinkerfund/content/prod/pages/how-it-works.md
+  - layers/tinkerfund/app/utils/inventor.ts
+  - layers/tinkerfund/tests/unit/inventor.spec.ts
+  - layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+  - layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+  - layers/tinkerfund/content/prod/comments/emotional-support-rock.yml
+  - layers/tinkerfund/content/prod/comments/moisture-sensor-for-artificial-plants.yml
+  - layers/tinkerfund/content/prod/comments/motorised-sticky-note-stand.yml
+  - layers/tinkerfund/content/prod/comments/snowflake-comparison-kit.yml
+  - layers/tinkerfund/GLOSSARY.md
+  - layers/glassbox/app/utils/subjects.ts
+  - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/tests/unit/page-nav.spec.ts
+  - .agents/skills/glassbox-lesson/writing-pages.md
+  - layers/glassbox/content/guide/pages/web-standards/30.aria.md
+  - layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+  - layers/tinkerfund/tests/e2e/tinkerfund.spec.ts
+  - layers/tinkerfund/content/prod/shop/shop.yml
+  - layers/tinkerfund/content/qa/pages/how-it-works.md
+  - layers/tinkerfund/content/qa/shop/shop.yml
+  - layers/tinkerfund/tests/unit/checkout.spec.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0025.md
+  - .claude/rules/adr-0006.md
+  - .claude/rules/adr-0016.md
+  - .claude/rules/adr-0027.md
+adrHints:
+  - adr: 25
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 6
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 16
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 5
+    via: path
+    readAfter: false
+    by: subagent
+  - adr: 27
+    via: path
+    readAfter: true
+    by: subagent
+docsReadBySubagents:
+  - .agents/skills/code-review/SKILL.md
+  - .agents/skills/glassbox-lesson/writing-pages.md
+  - .agents/skills/implement/SKILL.md
+  - docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+  - docs/adr/0006-runtime-routing-path-prefix.md
+  - docs/adr/0016-tenant-root-layer-routes.md
+  - layers/glassbox/GLOSSARY.md
+  - docs/adr/0027-prune-trials.md
+  - .agents/skills/triage/SKILL.md
+  - .agents/skills/visitor-loop/decisions.md
+  - .agents/skills/glassbox-lesson/owner-decisions.md
+  - .agents/skills/glassbox-lesson/SKILL.md
+  - .agents/skills/glassbox-curate/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/ui-verification.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/ui-verification.md
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and review before the PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session after opening the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR unasked and subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on the PR body
+      - path: .claude/rules/adr-0022.md
+        value: in-scope
+      - path: .claude/rules/adr-0020.md
+        value: confirmed
+        why: "n/a: no Public author involved"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: checked the path list"
+      - path: .claude/rules/ui-verification.md
+        value: steered
+        why: samples confirmed before any build
+      - path: .claude/rules/tenant-glossary.md
+        value: steered
+        why: read Tinkerfund glossary for wording
+      - path: .claude/rules/adr-0025.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/verifying-ui-changes.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/web-standards/30.aria.md
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/index.vue
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/glassbox/app/utils/subjects.ts
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/workshop/pages/index.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/tests/unit/glassbox-pages.spec.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/browse/Home.vue
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/web-standards/30.aria.md
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/index.vue
+    reported: []
+  - by: workflow-subagent
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/inventor/Profile.vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/inventors/index.vue
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 16
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/glassbox/app/utils/subjects.ts
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/workshop/pages/index.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 21
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/tests/unit/glassbox-pages.spec.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 22
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 23
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 24
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/sessions/2026-11-23-session_013zxzePaBNkuBSUPc9jtA9d.yml
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 25
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 27
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 28
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 29
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0013.md
+        via: hint
+      - rule: .claude/rules/adr-0014.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: workflow-subagent
+    subagent: 30
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/Figure.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/Figure.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/components/tinkerfund/Figure.vue
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: a0025f999e85b5556
+    model: claude-sonnet-5-5
+    durationSec: 556
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 1.9
+  - type: general-purpose
+    task: a05a4a13e53de8db5
+    model: claude-sonnet-5-5
+    durationSec: 816
+    toolCalls: 58
+    modelCalls: 34
+    tokenShare: 4.6
+  - type: general-purpose
+    task: a0fe9009decada15e
+    model: claude-sonnet-5-5
+    durationSec: 625
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 1.2
+  - type: general-purpose
+    task: a38dda13570680f49
+    model: claude-sonnet-5-5
+    durationSec: 836
+    toolCalls: 68
+    modelCalls: 46
+    tokenShare: 7.6
+  - type: general-purpose
+    task: a6d3db5182ca9fe0b
+    model: claude-sonnet-5-5
+    durationSec: 753
+    toolCalls: 106
+    modelCalls: 55
+    tokenShare: 11
+  - type: general-purpose
+    task: a8d1abe607cb51ab3
+    model: claude-sonnet-5-5
+    durationSec: 630
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 1.1
+  - type: general-purpose
+    task: a91f6bd8c0f1f76ea
+    model: claude-sonnet-5-5
+    durationSec: 984
+    toolCalls: 37
+    modelCalls: 20
+    tokenShare: 3.4
+  - type: general-purpose
+    task: ad1b023572d1e698b
+    model: claude-sonnet-5-5
+    durationSec: 869
+    toolCalls: 40
+    modelCalls: 26
+    tokenShare: 3.5
+  - type: general-purpose
+    task: af4429b0a9ad4f3a2
+    model: claude-sonnet-5-5
+    durationSec: 557
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 1
+  - type: workflow-subagent
+    task: Standards glassbox-lesson-rename-url-note r1
+    model: claude-sonnet-5-5
+    durationSec: 22
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 1.5
+  - type: workflow-subagent
+    task: build homepage-copy-and-find-link
+    model: claude-sonnet-5-5
+    durationSec: 180
+    toolCalls: 38
+    modelCalls: 22
+    tokenShare: 2.6
+  - type: workflow-subagent
+    task: Standards homepage-copy-and-find-link r1
+    model: claude-sonnet-5-5
+    durationSec: 18
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 0.7
+  - type: workflow-subagent
+    task: Spec glassbox-installed-skills-casing r1
+    model: claude-sonnet-5-5
+    durationSec: 10
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.4
+  - type: workflow-subagent
+    task: build tinkerfund-accessibility
+    model: claude-sonnet-5-5
+    durationSec: 537
+    toolCalls: 57
+    modelCalls: 36
+    tokenShare: 5.4
+  - type: workflow-subagent
+    task: Spec tinkerfund-accessibility r1
+    model: claude-sonnet-5-5
+    durationSec: 19
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 0.7
+  - type: workflow-subagent
+    task: build tinkerfund-wording-and-inventors
+    model: claude-sonnet-5-5
+    durationSec: 290
+    toolCalls: 85
+    modelCalls: 40
+    tokenShare: 6.7
+  - type: workflow-subagent
+    task: Spec homepage-copy-and-find-link r1
+    model: claude-sonnet-5-5
+    durationSec: 19
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 0.7
+  - type: workflow-subagent
+    task: build glassbox-installed-skills-casing
+    model: claude-sonnet-5-5
+    durationSec: 117
+    toolCalls: 31
+    modelCalls: 15
+    tokenShare: 1.9
+  - type: workflow-subagent
+    task: Standards tinkerfund-accessibility r1
+    model: claude-sonnet-5-5
+    durationSec: 14
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.6
+  - type: workflow-subagent
+    task: Standards tinkerfund-wording-and-inventors r1
+    model: claude-sonnet-5-5
+    durationSec: 19
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 0.8
+  - type: workflow-subagent
+    task: Standards glassbox-installed-skills-casing r1
+    model: claude-sonnet-5-5
+    durationSec: 13
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 0.5
+  - type: workflow-subagent
+    task: build glassbox-lesson-rename-url-note
+    model: claude-sonnet-5-5
+    durationSec: 73
+    toolCalls: 27
+    modelCalls: 17
+    tokenShare: 2.1
+  - type: workflow-subagent
+    task: Spec tinkerfund-wording-and-inventors r1
+    model: claude-sonnet-5-5
+    durationSec: 26
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 0.9
+  - type: workflow-subagent
+    task: Spec glassbox-lesson-rename-url-note r1
+    model: claude-sonnet-5-5
+    durationSec: 13
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 0.6
+  - type: workflow-subagent
+    task: "triage #3676"
+    model: claude-sonnet-5-5
+    durationSec: 98
+    toolCalls: 21
+    modelCalls: 10
+    tokenShare: 1.9
+  - type: workflow-subagent
+    task: "triage #3723"
+    model: claude-sonnet-5-5
+    durationSec: 90
+    toolCalls: 23
+    modelCalls: 11
+    tokenShare: 2.1
+  - type: workflow-subagent
+    task: "triage #3760"
+    model: claude-sonnet-5-5
+    durationSec: 130
+    toolCalls: 25
+    modelCalls: 15
+    tokenShare: 2.7
+  - type: workflow-subagent
+    task: "triage #3758"
+    model: claude-sonnet-5-5
+    durationSec: 86
+    toolCalls: 16
+    modelCalls: 8
+    tokenShare: 2.2
+  - type: workflow-subagent
+    task: "triage #3678"
+    model: claude-sonnet-5-5
+    durationSec: 82
+    toolCalls: 18
+    modelCalls: 9
+    tokenShare: 1.8
+  - type: workflow-subagent
+    task: "triage #3724"
+    model: claude-sonnet-5-5
+    durationSec: 101
+    toolCalls: 21
+    modelCalls: 11
+    tokenShare: 2.1
+  - type: workflow-subagent
+    task: "triage #3759"
+    model: claude-sonnet-5-5
+    durationSec: 102
+    toolCalls: 26
+    modelCalls: 11
+    tokenShare: 2.2
+gitBranch: ccr-be7f2e31-4wf8m7
+entrypoint: remote_mobile
+cliVersion: 2.1.332
+learnings:
+  - A Seedling can mis-state its own premise in a way only the template shows (the section tagline served two cards), so explore must read the file in full before any question is asked.
+landedBy: Stop
