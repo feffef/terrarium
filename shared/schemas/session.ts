@@ -169,9 +169,10 @@ export const sessionSchema = z
     gitBranch: z.string().optional(),
     entrypoint: z.string().optional(),
     cliVersion: z.string().optional(),
-    // A human-legible identifier for what fired a Routine-triggered session —
-    // derived by transcript-trace.ts's extractTrace ONLY when entrypoint is
-    // 'remote_trigger' (issue #449 Gap 1); absent for every other session.
+    // The Skill that started the run: the slash command a Routine's first turn
+    // expanded (else that turn's first line). Derived by transcript-trace.ts's
+    // deriveTrigger ONLY when entrypoint is 'remote_trigger' (issue #449 Gap 1);
+    // absent for every other session. The Journal ties ideas to it.
     trigger: z.string().optional(),
     // Marks a log authored by an EXTERNAL harness — a different agent / toolchain /
     // environment (first seen on fork PR #631's Hermes/Grok run, entrypoint
