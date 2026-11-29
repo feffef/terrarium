@@ -21,3 +21,8 @@ occurrences:
     severity: nit
     description: "Retro (Spec reviewer): decisions.md was one line, so the brief's screenshots requirement could not be verified and was flagged unverified."
     solution: "Have the builder list screenshot paths and what they showed in decisions.md, and say so in reviewPrompt()."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro (reviewers): read-only reviewers could not verify the builder's typecheck, unit and e2e results, since decisions.md holds only claims, and one read too many sections of the code-review Skill."
+    solution: "Have the builder log pass or fail lines to a file the reviewer can read, and name exact line ranges for any Skill section a review brief points to."

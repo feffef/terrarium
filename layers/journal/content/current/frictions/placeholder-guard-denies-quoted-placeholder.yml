@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "The Agent call was denied because my brief named the unfilled scratch placeholder in prose; I reworded and resent."
     solution: "Fill every placeholder before the call, never name one."
+  - session: session_013zxzeS5JPDcuvZ32fZbjTL
+    date: "2026-11-28"
+    severity: nit
+    description: "The placeholder guard denied my first survey dispatch because the prompt merely named the scratch-directory placeholder while explaining it; I reworded and retried."
+    solution: "Let the guard ignore a placeholder quoted in backticks, or have the Skill brief say to describe it in words."

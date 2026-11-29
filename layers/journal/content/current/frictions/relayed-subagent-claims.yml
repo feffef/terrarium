@@ -103,3 +103,8 @@ occurrences:
     severity: minor
     description: "Copied a harvest commit sha (2dc4441d7) from a subagent report into a note without checking it; the Spec reviewer found it wrong and I had to fix and re-gate."
     solution: "Check each commit id a subagent cites against git before writing it into a note."
+  - session: session_013zxzeRuABPzCAHRFWrpMG7
+    date: "2026-11-29"
+    severity: minor
+    description: "A Spec reviewer found one landing misattributed in the frictions-to-fixes note (a later fix cited as the run's own); I had copied it from a checker report without opening the commit."
+    solution: "Open the commit named for any landing a note cites, before writing it in."

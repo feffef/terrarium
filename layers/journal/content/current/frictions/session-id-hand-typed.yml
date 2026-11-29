@@ -156,3 +156,8 @@ occurrences:
     severity: nit
     description: "Typed the session id from memory into a commit message and got it wrong; caught by calling get_session before committing."
     solution: "Have log-session --pending or the commit-msg hook print the id ready to paste, so nobody types it."
+  - session: session_013zxzeRuABPzCAHRFWrpMG7
+    date: "2026-11-29"
+    severity: nit
+    description: "Drafted the orphan issue with a made-up session id in the header; caught when I re-read the file before posting, then replaced with the id from the commit template."
+    solution: "The skill could say to read the id from the Claude-Session trailer first, before drafting any GitHub body."

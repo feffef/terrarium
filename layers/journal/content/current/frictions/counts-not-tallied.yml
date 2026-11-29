@@ -96,3 +96,8 @@ occurrences:
     severity: nit
     description: "Copied 'five pushes' from session friction text into the Digest; the fact-check found six red runs. Caught before landing."
     solution: "Verify a count against CI runs, not a session log's wording."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: minor
+    description: "Told the owner #3728's log was '6 hours late' without checking; it was 5 days late. The owner pushed back and I had to correct it."
+    solution: "Verify a restated fact against the explore result (it said 5 days) before asking the owner to decide on it."

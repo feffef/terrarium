@@ -29,3 +29,8 @@ occurrences:
     severity: minor
     description: "Fact-checker's tally forced a recheck round twice because small post-review edits changed the blob hash."
     solution: "Apply review findings before the first fact-check dispatch, or batch them into one edit."
+  - session: session_013zxzeSNzFS3pFsxSWmEuYC
+    date: "2026-11-28"
+    severity: minor
+    description: "The checker had to be re-dispatched four times because each small fix changed the blob hash the Skill requires to match the Fact-checked line."
+    solution: "Batch all fixes (fact-check, review nits) before re-dispatching the checker once; I edited after the code-review nits instead of before."

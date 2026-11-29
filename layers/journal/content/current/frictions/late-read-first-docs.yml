@@ -550,3 +550,48 @@ occurrences:
     severity: nit
     description: "Ran git log and GitHub reads before reading git-conventions.md and github-integration.md; the hooks reminded me and the calls were fine."
     solution: "Read both docs first, or accept the read-only exemption the hook already knows."
+  - session: session_013zxzePy1ZjrPSpQ5fDkVkz
+    date: "2026-11-23"
+    severity: nit
+    description: "Ran list-merges-since and a GitHub issue read before reading git-conventions.md and github-integration.md; hook reminders pointed at them afterwards."
+    solution: "Read the CLAUDE.md first-operation docs before the first git or GitHub call, as the Skill's step 3 reads happen early."
+  - session: session_013zxzeSNzFS3pFsxSWmEuYC
+    date: "2026-11-28"
+    severity: nit
+    description: "Called pull_request_read three times before reading docs/agents/github-integration.md as CLAUDE.md requires; the hook pointed to it afterwards."
+    solution: "Read the doc at the first GitHub tool call; a PreToolUse hint on the first mcp__github call would have made me do it before."
+  - session: session_013zxzeQXqFgSJQrDyLQLxJW
+    date: "2026-11-28"
+    severity: nit
+    description: "Ran git add, commit and push before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command."
+    solution: "Read git-conventions before the first commit; a hook could hint on first git write."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "Relabelled issues 3728, 3714, 3705 and 3729 before reading docs/agents/triage-labels.md; the hook flagged it afterwards."
+    solution: "Read triage-labels.md before the first label write, or have the Skill name it in step 2."
+  - session: session_013zxzeQ2zB3QFao1RiKTUgU
+    date: "2026-11-28"
+    severity: nit
+    description: "Ran git fetch origin main before reading docs/agents/git-conventions.md; the doc's hook reminder arrived only after the command."
+    solution: "Add fetch to the read-only exemptions in CLAUDE.md, or make the visitor-loop step 1 say it needs no read."
+  - session: session_013zxzeT1afmhCEEjW9FRwmP
+    date: "2026-11-28"
+    severity: nit
+    description: "Ran list-merges-since and git log before reading docs/agents/git-conventions.md; the hook reminder arrived only after the command."
+    solution: "The hint fires after the call, so exempt read-only list-merges-since from the git trigger or say so in the harvest Skill."
+  - session: session_013zxzePWGjCPCYSLJmPMmmJ
+    date: "2026-11-28"
+    severity: minor
+    description: "Ran git commands (checkout, push, fetch) without ever reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the hook reminded me afterwards and I still did not read it."
+    solution: "Make the git-conventions read a hook that fires before the first mutating git command, not after it."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: nit
+    description: "Ran gh api and list-open-issues before reading github-integration.md; the late-read hint only fired after the first GitHub call."
+    solution: "Have the CLAUDE.md trigger name the first read-only gh or script call too."
+  - session: session_013zxzeTESLEzqQdzHHV4gJj
+    date: "2026-11-29"
+    severity: nit
+    description: "Ran git log and a fetching PR listing before reading docs/agents/git-conventions.md; a hook flagged it afterwards. No wrong result followed."
+    solution: "Surface the git-conventions pointer before the first git call in the digest Skill, not after."

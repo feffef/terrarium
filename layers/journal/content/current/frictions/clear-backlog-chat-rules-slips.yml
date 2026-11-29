@@ -34,3 +34,8 @@ occurrences:
     severity: nit
     description: "Kept making tool calls (verifying hand-backs, sending resumes) while question Q9 was pending, against the clear-backlog rule to ask with no tool calls."
     solution: "Cut the rule's no-tool-call clause, or say it applies only to the grilling round."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: minor
+    description: "Wrote per-agent status lines to the owner (gates passed, re-checks clean) though the Skill says to write none while agents work."
+    solution: "End the turn without text on routine progress; write only for questions, needs-owner, failures and the report."

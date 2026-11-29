@@ -89,3 +89,8 @@ occurrences:
     severity: minor
     description: "survey-brief step 3 asks to confirm every never-fixed or regression label, impossible for about 85 candidates; the survey agent confirmed only the top ones and said so."
     solution: "Ask for confirmation of the top-ranked candidates only."
+  - session: session_013zxzeS5JPDcuvZ32fZbjTL
+    date: "2026-11-28"
+    severity: minor
+    description: "The survey brief asks to confirm every never-fixed or regression label, impossible for 139 candidates; the survey agent did a shallow screen and reported labels as unconfirmed."
+    solution: "Say in survey-brief step 3 to confirm only the top-ranked candidates and window entries."

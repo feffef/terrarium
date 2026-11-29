@@ -63,3 +63,8 @@ occurrences:
     severity: minor
     description: "Retro (Standards reviewer): the rule-use echo hook demands a full repeat when the first answer misses rules; the brief gives no end line for the code-review Skill's Standards section, so the reviewer guessed a sed range."
     solution: "Accept a partial rule-use list in the SubagentStop hook, and name the smell-baseline heading or end line in reviewPrompt() of .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro, Standards reviewer: the brief points at the code-review '### 3' section, which also holds steps 4-5 about sub-agents; about 30 lines of noise for a single-axis reviewer."
+    solution: "Name the heading-to-heading line range in reviewPrompt() of .claude/workflows/clear-backlog-build.js."

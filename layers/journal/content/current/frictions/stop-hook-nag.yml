@@ -92,3 +92,8 @@ occurrences:
     severity: minor
     description: "The Stop hook repeatedly asked to push the harvest branch before its gate passed, conflicting with clear-backlog push-after-gate."
     solution: "Have the stop hook skip worktree branches a running workflow owns."
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: minor
+    description: "The gate-edit guard blocked git add and the commit while pnpm gate:scoped ran, yet the Stop hook kept asking me to commit and push; I could only wait about ten minutes with the change uncommitted."
+    solution: "Have the Stop hook skip, or say wait, while a gate run is active."

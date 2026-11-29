@@ -51,3 +51,8 @@ occurrences:
     severity: minor
     description: "Skill step 3 asks for every Subject page in full and steps 4 and 6 for a fresh reader and claim checker; I skipped them because only link paths changed, though rule 7 says no step is skipped."
     solution: "State in the Skill which steps apply to a rename-only run, so a run need not judge it."
+  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
+    date: "2026-11-28"
+    severity: minor
+    description: "After the claim check I edited several sentences myself (front-door wording, Why bullet) and ran no second claim check on them, which step 6 asks for."
+    solution: "Send fixes through the writer, or run the claim checker again on the changed sentences only."

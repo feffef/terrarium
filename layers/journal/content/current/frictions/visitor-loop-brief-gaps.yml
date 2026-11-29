@@ -72,3 +72,8 @@ occurrences:
     severity: nit
     description: "The visitor brief gives no launchChromium sample, so informed visitors spent an extra call reading scripts/lib/chromium.ts; the UI tester also ran two cd commands against the brief's never-cd rule."
     solution: "Add a ten-line walk.ts example to .agents/skills/visitor-loop/visitor-brief.md and say how to read scratch files without cd."
+  - session: session_013zxzeQ2zB3QFao1RiKTUgU
+    date: "2026-11-28"
+    severity: minor
+    description: "Context file's page list omitted top-level shop routes (discover, inventors, search, cart, deals, account, category); two visitors had to guess them."
+    solution: "In .agents/skills/visitor-loop/SKILL.md step 2, tell the run to also list the focus's non-content routes (from app/pages) in the pages section."

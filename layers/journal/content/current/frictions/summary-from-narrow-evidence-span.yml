@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "Drafted the first post from issue 3600's body without reading its comments; the owner's comment, the real story behind the post's thesis, surfaced only at step 12 and became the reply."
     solution: "Read an issue's comments, not only its body, when a post says why a change took the shape it did."
+  - session: session_013zxzeRqFJ5BGDzBLZemPrH
+    date: "2026-11-28"
+    severity: moderate
+    description: "Answered how Glass Box orders subjects from one grep and subjects.ts; the owner twice had to tell me to orient properly and run orient.ts, costing two corrective turns and a revised answer."
+    solution: "CLAUDE.md's read-first overview trigger, or the glassbox-content rule, should name orient.ts --index for Glass Box questions; it is only named inside glassbox-* Skills I had not loaded."

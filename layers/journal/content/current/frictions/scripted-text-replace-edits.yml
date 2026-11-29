@@ -39,3 +39,8 @@ occurrences:
     severity: nit
     description: "Wrapped the notes with textwrap, which split hyphenated words at line ends and failed validate:content; had to rejoin the lines."
     solution: "An append-observation script (idea below) would wrap without breaking words."
+  - session: session_013zxzeSNzFS3pFsxSWmEuYC
+    date: "2026-11-28"
+    severity: minor
+    description: "Fact-check re-dispatches and a mid-turn branch reset (merged session branch reused for the reply) added many steps; a subagent read a stale file once because an edit script had failed silently."
+    solution: "Assert each python edit applied before committing (I did after the first miss) and batch all edits before each checker call."

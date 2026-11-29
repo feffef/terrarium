@@ -162,3 +162,23 @@ occurrences:
     severity: nit
     description: "Post-edit hooks said to read ADR-0027 and ADR-0005 in full; I only word-counted them and grepped prune-trials, not reading them."
     solution: "Read the ADR when the hook says so, or let the hook say the edit is already consistent."
+  - session: session_013zxzePb2iHVgvh4p9Sa7hk
+    date: "2026-11-28"
+    severity: nit
+    description: "Path hooks demanded full reads of ADR-0027, 0005 and 0022 only after the edits had landed, costing three extra reads of unrelated ADRs."
+    solution: "Narrow adr-0005 and adr-0022 paths so a one-line Skill edit does not load them."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro, builder: the read-in-full ADR hints fired after each edit and git call, so I read four docs after the change and they changed nothing."
+    solution: "Fire the read-in-full hint before the first edit of a governed file, in the ADR-read hint hook; home file unverified."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro (builder): post-edit hooks told it to read several ADRs in full after edits to Journal files; only ADR-0008 was read and the rest mostly did not bear on the edits."
+    solution: "Narrow the ADR rules' paths for layers/journal/app edits so unrelated ADR reads are not prompted; unverified which ADRs mattered."
+  - session: session_013zxzeRuABPzCAHRFWrpMG7
+    date: "2026-11-29"
+    severity: nit
+    description: "A hook asked for a full read of ADR-0015 after the first routine edit; I did not read it, relying on the always-loaded summary rule, which covered what I did."
+    solution: "None needed: the summary already held the rule this run followed."

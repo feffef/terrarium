@@ -61,3 +61,8 @@ occurrences:
     severity: minor
     description: "Started gate:scoped as a bare background subshell after cd had drifted; the first run had the wrong cwd output and a second gate refused to start beside it."
     solution: "Launch with run_in_background and an explicit cd /home/user/terrarium, as CLAUDE.md says, and check cwd first."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "A bare cd into a worktree in one Bash call moved the session's working directory there until I cd'd back."
+    solution: "Use git -C and absolute paths for worktree commands, as the Skill says."

@@ -134,3 +134,13 @@ occurrences:
     severity: nit
     description: "Briefed the step 12 reader with a path to a Kevin-post copy I never created, so it judged the replies without the post; I only saw this in its report and re-judged with a second reader."
     solution: "Have the blog-post Skill's step 12 brief point at the merged post's repo path, not a scratch copy."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: minor
+    description: "Retro from the Spec, Standards and builder agents: the owner's relayed answers ('4c ... 3a') were pasted into every later brief and the agents had to work out they did not apply."
+    solution: "In .claude/workflows/clear-backlog-build.js, send a relayed owner reply only to the branch it names, not to every brief."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: minor
+    description: "Retro (builder, Spec reviewer): my brief said a grep found no trigger declaration, but shared/schemas/session.ts:175 declares it; the builder and reviewer each re-searched and a stale comment became an owner question."
+    solution: "clear-backlog-explore should record the file:line of any schema field it reports as missing, so briefs carry the verified location."

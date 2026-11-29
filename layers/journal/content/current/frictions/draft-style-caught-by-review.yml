@@ -54,3 +54,8 @@ occurrences:
     severity: nit
     description: "First draft opened with 'Confession:', the same opening as Kevin's 2026-11-18 post; the tone re-read caught it before the PR."
     solution: "Step 4's overlap grep could include the opening line of the Persona's last three posts."
+  - session: session_013zxzeTESLEzqQdzHHV4gJj
+    date: "2026-11-29"
+    severity: minor
+    description: "Wrote the first draft with project jargon (human-merge rule, gate, hook) and an unsourced \"weekly\"; the reviewers found it, not me."
+    solution: "Re-read the plain-English rules in digest step 3 against the draft before the fact-check."

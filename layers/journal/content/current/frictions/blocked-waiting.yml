@@ -107,3 +107,8 @@ occurrences:
     severity: nit
     description: "Ran a pointless foreground sleep while waiting for reviewers."
     solution: "End the turn and wait for notifications."
+  - session: session_013zxzeQi2wG6G8UMWa2bHxB
+    date: "2026-11-28"
+    severity: nit
+    description: "Filed issues and read triage-labels.md only after the first issue_write; a foreground sleep was also blocked."
+    solution: "Read triage-labels.md before filing; use Monitor, not sleep, to wait."

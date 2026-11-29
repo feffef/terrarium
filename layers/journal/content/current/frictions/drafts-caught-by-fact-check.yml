@@ -144,3 +144,8 @@ occurrences:
     severity: minor
     description: "Drafted Karen's reply around 'the cap's test was skipped' from the PR body's nits list without opening the spec; the spec already tested the cap, so the draft invented a flaw until I checked."
     solution: "Make step 12 say to check a reply's load-bearing claim against the file it names before drafting, not after the reader picks it."
+  - session: session_013zxzeTESLEzqQdzHHV4gJj
+    date: "2026-11-29"
+    severity: minor
+    description: "Described a Tinkerfund PR from its title; the fact-check subagent showed the files did not match, costing a fix commit."
+    solution: "Read each notable PR's file list before writing its sentence, as the Skill says."
