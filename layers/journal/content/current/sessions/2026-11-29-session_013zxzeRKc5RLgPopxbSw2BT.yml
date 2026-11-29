@@ -1,0 +1,179 @@
+schemaVersion: 1
+session: session_013zxzeRKc5RLgPopxbSw2BT
+startedAt: 2026-11-29T16:02:51Z
+endedAt: 2026-11-29T16:08:09Z
+kind: autonomous
+goal: Visitor-loop run on the Glass Box guide
+status: completed
+outcome: Three visitors reported; 1 issue filed (#3794), ideas and learnings logged
+summary: "Scheduled visitor-loop run, no human prompts. Focus Glass Box (row 5; /t/glassbox/guide), served from a production preview of origin/main 58e116a43. Three sonnet visitors (blind, content editor, UI tester) each visited about 16 pages. Yield: blind 7 findings, mostly unverified or already logged (code-block blank lines checked by me: text-extraction artifact, dropped; empty brand square already has a title since PR 3606, dropped); editor 9 findings plus 3 ideas, all wording; UI tester 7 findings plus 3 ideas. Confirmed two bugs myself and filed one issue (#3794): /t/glassbox/workshop has no menu button at 390px (0 matches vs 1 on guide pages), and scrollable pre blocks have no tabindex, role or label. Filter misses: the editor's usability-testing summary cut-off claim was its own cut -c1-600 (dropped); the UI tester's tabindex=-1 reading did not reproduce. Retros: the editor followed no links because context.md listed every page URL, so it skipped screenshots and the 390px check; the blind visitor's breadth-first crawl only covered the first three subjects until a second pass; the UI tester rewrote the same Chromium boilerplate three times and had to pass page.evaluate bodies as strings. Everything the run did was assigned by the Skill; nothing human-instructed."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch and git log before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; a hook reminded me afterwards.
+    solution: Name git-conventions.md in the visitor-loop Skill's step 1 and 2 beside the dispatch-subagents read, so the read happens first.
+    severity: nit
+  - description: The context file's pages list let the editor visitor pick URLs from it and never follow links, so it skipped screenshots and 390px checks; the blind crawl was also breadth-first and skewed.
+    solution: In .claude/skills/visitor-loop/visitor-brief.md say to follow rendered links and treat the context file's page list as reference, and spread pages across sections.
+    severity: minor
+  - description: Visitors had to rewrite the same launchChromium boilerplate and string-bodied page.evaluate in every script, and two guessed the brief's home file wrongly.
+    solution: Add a short starter script to docs/agents/verifying-ui-changes.md and link it from visitor-brief.md.
+    severity: nit
+  - description: A foreground sleep to wait for the build was blocked, costing a retry and a Monitor setup.
+    solution: In .claude/skills/visitor-loop/SKILL.md step 1 say to run pnpm build in the background with a log and wait with Monitor.
+    severity: nit
+durationSec: 317
+models:
+  claude-sonnet-5-5: 58
+toolCounts:
+  Bash: 15
+  Skill: 3
+  Monitor: 3
+  ReadNotifications: 4
+  Agent: 3
+  Read: 1
+  mcp__github__issue_write: 1
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: filed an issue only, no branch or PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on the issue body
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session, log via log-session
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 181
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 12.8
+  - task: Content editor visitor
+    model: sonnet
+    durationSec: 179
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 15.8
+  - task: UI tester visitor
+    model: sonnet
+    durationSec: 181
+    toolCalls: 14
+    modelCalls: 9
+    tokenShare: 16.1
+gitBranch: claude/lucid-heisenberg-chp952
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: visitor-loop
+learnings:
+  - "Glass Box code blocks showing blank lines between every line in a text extract are a text-extraction artifact: the rendered pre has the normal line height (11 lines in 248px)."
+  - Glass Box workshop (/t/glassbox/workshop) is a separate page without the guide's menu button at 390px; check it separately from guide pages.
+ideas:
+  - "[content editor] /t/glassbox/guide/self-improvement/skill-inventory: the A routine grades paragraph is one run-on of about 250 words. Split it into a short list (grade levels, the two-session evidence rule, the watchFor checklist) and move file paths to a trailing Files line, so skimmers can follow it."
+  - "[content editor] /t/glassbox/guide/verification/merge-gate: the In Terrarium section states the inert-path skip rules in long prose, and /walkthroughs/a-change-meets-the-gate step 2 repeats them. Add a three-row table of change type and skipped steps, and have the walkthrough link to it."
+  - "[content editor] /t/glassbox/guide/agents/session-timers: the resume sentence is version trivia (30 days, 7 for a task created before v2.1.330) that will go stale. Replace it with: resuming restores recurring tasks that have not expired and one-shot tasks that have not fired, and points readers to the Claude Code docs for expiry times."
+  - "[content editor] /t/glassbox/guide/skill-pack/wayfinder: opens with seven defined terms, including HITL and AFK, before any example. Open with a two-sentence example of one map and two tickets, and expand AFK at first use."
+  - "[content editor] /t/glassbox/guide: the Elsewhere footer lists Journal, Blog, Midden, Atlas and Tinkerfund but not Marquee or Commons, which GLOSSARY-MAP.md lists. Add both, or say the list is partial, so visitors find every site."
+  - "[content editor] /t/glassbox/guide/skill-pack/installed-skills: the Subject and its lesson are both named Installed skills, so the sidebar and breadcrumb read Installed skills twice. Rename the lesson, for example Installing skills from outside."
+  - "[content editor] /t/glassbox/guide/verification/usability-testing: cites NN/g that agents are no substitute for real users, then describes agents as visitors. Add one sentence saying agent visits find mechanical and wording problems but do not replace real users."
+  - "[blind] /t/glassbox/guide: a flat list of 12 Subjects and 10 walkthroughs with no suggested order. Add a Reading paths strip (a 5-minute tour, hooks for Claude Code users, building one like it), each a fixed 3 to 4 page sequence, so newcomers know where to go next."
+  - "[blind] /t/glassbox/guide lessons: In Terrarium sections use Tenant, friction, gate and Persona without glossing them. Add hover definitions linked to the glossary, to remove the biggest jargon barrier for outsiders."
+  - "[content editor] /t/glassbox/guide new walkthrough: none covers an agent breaking something and a guard stopping it. Add A guard says no: a denied tool call, the reason returned, the agent correcting itself, linking Blocking hooks, Hook failure modes and Protected paths."
+  - "[UI tester] /t/glassbox/workshop: reads like agent notes, and its top links are file paths such as hooks/22.hook-failure-modes. Link the lesson titles and keep the paths as small secondary text, and add a short what changed this week summary at the top."
+  - "[UI tester] /t/glassbox/guide lessons at 390px: term chips such as gate, floor and inert are 24.8 to 28px tall and the header Walkthroughs link is 14px tall. Give them a minimum height of 24px or more on touch widths."
+  - "[UI tester] /t/glassbox/guide lessons: add Previous and Next lesson links at the foot of each lesson so a reader can move through a Subject without opening the On this page dropdown. Not checked whether they exist."
+landedBy: Stop
