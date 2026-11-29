@@ -1,0 +1,82 @@
+// Unit tests for the context script's pure core (issue #3767): what the pages
+// section of a visit's context file lists for a focus. The FS shell is
+// exercised by running the script.
+import { describe, expect, it } from 'vitest'
+import { contextPages, FOCUSES } from '../../scripts/context.ts'
+
+describe('contextPages()', () => {
+  it('prints only / for the homepage', () => {
+    expect(contextPages('homepage', { spaces: {}, routes: [] })).toEqual(['/'])
+  })
+
+  it('prints each Space, then its pages with NN. prefixes and .md dropped', () => {
+    const lines = contextPages('atlas', {
+      spaces: { pool: ['index.md', 'otter.md'], floor: ['fauna/10.moth.md'] },
+      routes: [],
+    })
+    expect(lines).toEqual([
+      '/t/atlas/pool',
+      '/t/atlas/pool/otter',
+      '/t/atlas/floor',
+      '/t/atlas/floor/fauna/moth',
+    ])
+  })
+
+  it('prints a URL once and no root for a folder without index.md', () => {
+    const lines = contextPages('midden', {
+      spaces: { trench: ['index.md', 'the-buried.md'] },
+      routes: [],
+    })
+    expect(lines.filter((l) => l === '/t/midden/trench')).toHaveLength(1)
+    const journal = contextPages('journal', {
+      spaces: { current: ['index.md', 'digests/2026-11-01.md'] },
+      routes: [],
+    })
+    expect(journal).toContain('/t/journal/current/digests/2026-11-01')
+    expect(journal).not.toContain('/t/journal/current/digests')
+  })
+
+  it('leaves out the glassbox drafts Space', () => {
+    const lines = contextPages('glassbox', {
+      spaces: { guide: ['index.md'], drafts: ['index.md', 'x.md'] },
+      routes: [],
+    })
+    expect(lines.filter((l) => !l.startsWith('note:'))).toEqual(['/t/glassbox/guide'])
+  })
+
+  it('adds one URL per layer route pattern, marking pages that only list others', () => {
+    const lines = contextPages('tinkerfund', {
+      spaces: { prod: ['index.md'], qa: ['index.md'] },
+      routes: [
+        'index.vue',
+        '[space]/index.vue',
+        '[space]/[...slug].vue',
+        '[space]/discover.vue',
+        '[space]/category/[category].vue',
+        '[space]/gallery/[section].vue',
+        '[space]/inventors/index.vue',
+        '[space]/inventors/[inventor].vue',
+      ],
+    })
+    expect(lines).toEqual(expect.arrayContaining([
+      '/t/tinkerfund',
+      '/t/tinkerfund/prod/discover',
+      '/t/tinkerfund/prod/category/<category>',
+      '/t/tinkerfund/qa/gallery/<section>',
+      '/t/tinkerfund/prod/inventors (listing-only)',
+      '/t/tinkerfund/prod/inventors/<inventor>',
+    ]))
+    expect(lines.some((l) => l.includes('slug'))).toBe(false)
+  })
+
+  it('prints per-focus notes on their own lines, never on a URL line', () => {
+    const lines = contextPages('blog', { spaces: { karen: ['index.md'] }, routes: [] })
+    const notes = lines.filter((l) => l.startsWith('note:'))
+    expect(notes.join('\n')).toContain('?view=threads')
+    expect(lines.filter((l) => l.startsWith('/')).every((l) => !l.includes('view='))).toBe(true)
+  })
+
+  it('knows the seven focuses', () => {
+    expect(FOCUSES).toEqual(['atlas', 'blog', 'journal', 'midden', 'tinkerfund', 'glassbox', 'homepage'])
+  })
+})
