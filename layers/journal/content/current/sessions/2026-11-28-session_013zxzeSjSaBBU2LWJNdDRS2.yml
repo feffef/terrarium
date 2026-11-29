@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSjSaBBU2LWJNdDRS2
 startedAt: 2026-11-28T22:08:55Z
-endedAt: 2026-11-29T01:28:03Z
+endedAt: 2026-11-29T01:30:10Z
 kind: interactive
 goal: Build five related Journal and Blog Seedlings from the backlog
 status: in-review
-outcome: "Four gated PRs for five Seedlings: one merged, one waiting on CI, two wait for the owner's merge"
-summary: "Human-instructed: the owner ran /clear-backlog and asked for five roughly related Seedlings. I (agent) proposed four themes; the owner picked \"Journal four + Blog\" (#3700, #3701, #3702, #3762, #3761), answered 14 grilling questions (all my picks), approved six rough dev samples, then approved the nine real-build screenshots and chose to fix the stale trigger schema comment inside the skill-page PR (accepting a human merge). Agent-initiated: the explore run, the branch grouping, relabelling the five issues ready-for-agent with decision comments after the owner's answers, the review rounds and the gates. Four branches were built and reviewed by the clear-backlog-build workflow: skill-page ideas plus window (#3769, Human-only schema comment, waits for the owner), archived Digest months (#3770), plain words (#3771, template and CSS only with no test that fails if it regresses, so likely a human merge under ADR-0004), Blog Persona 404 and drop cap (#3772). Dropped from the Blog Seedling by the owner: the stories link move, a stories strip and two unnamed process posts; from #3762: the Recent activity cap, which already existed. What surprised me: the Seedling's premise (tie ideas to Skills used) was wrong, since three boilerplate Skills hold most ideas, so the tie became the session's trigger field. After CI went green I merged #3770 (verdict comment posted, merge-pr.ts). #3769 (gate green) and #3771 wait for the owner's merge; #3772 awaits its gate. Still open: merging #3772 if green, the retro (section 5) and a worktree cleanup."
+outcome: "Four gated PRs for five Seedlings: two merged, two wait for the owner's merge"
+summary: "Human-instructed: the owner ran /clear-backlog and asked for five roughly related Seedlings. I (agent) proposed four themes; the owner picked \"Journal four + Blog\" (#3700, #3701, #3702, #3762, #3761), answered 14 grilling questions (all my picks), approved six rough dev samples, then approved the nine real-build screenshots and chose to fix the stale trigger schema comment inside the skill-page PR (accepting a human merge). Agent-initiated: the explore run, the branch grouping, relabelling the five issues ready-for-agent with decision comments after the owner's answers, the review rounds and the gates. Four branches were built and reviewed by the clear-backlog-build workflow: skill-page ideas plus window (#3769, Human-only schema comment, waits for the owner), archived Digest months (#3770), plain words (#3771, template and CSS only with no test that fails if it regresses, so likely a human merge under ADR-0004), Blog Persona 404 and drop cap (#3772). Dropped from the Blog Seedling by the owner: the stories link move, a stories strip and two unnamed process posts; from #3762: the Recent activity cap, which already existed. What surprised me: the Seedling's premise (tie ideas to Skills used) was wrong, since three boilerplate Skills hold most ideas, so the tie became the session's trigger field. After CI went green I merged #3770 (verdict comment posted, merge-pr.ts). #3772 merged the same way after its gate went green. #3769 (gate green) and #3771 wait for the owner's merge. Still open: the retro replies (sent, not yet back) and a worktree cleanup."
 prs:
   - "3769"
   - "3770"
@@ -133,13 +133,28 @@ frictions:
   - description: Treated the owner's reply as accepting all picks while Q15, accept my picks for the rest, was not literally answered.
     solution: Fold the accept-the-rest line into the answer format so a full answer always covers it.
     severity: nit
-durationSec: 11948
+  - description: "Retro (builder, Spec reviewer): my brief said a grep found no trigger declaration, but shared/schemas/session.ts:175 declares it; the builder and reviewer each re-searched and a stale comment became an owner question."
+    solution: clear-backlog-explore should record the file:line of any schema field it reports as missing, so briefs carry the verified location.
+    severity: minor
+  - description: "Retro (builder): round-2 reviewers re-raised nits already skipped with reasons in triage.md, such as ideaRows bookkeeping and the hidden single chip."
+    solution: reviewPrompt() in .claude/workflows/clear-backlog-build.js should tell fresh-round reviewers to skip nits triage.md already refused with a reason (unverified against the file).
+    severity: nit
+  - description: "Retro (builder): post-edit hooks told it to read several ADRs in full after edits to Journal files; only ADR-0008 was read and the rest mostly did not bear on the edits."
+    solution: Narrow the ADR rules' paths for layers/journal/app edits so unrelated ADR reads are not prompted; unverified which ADRs mattered.
+    severity: nit
+  - description: "Retro (builder): the first fix round shipped an e2e assertion never run against the built page, which failed once on Show all whitespace; each fresh-build e2e run cost about 70 seconds."
+    solution: Builder rules() should require running a touched e2e spec before the fix commit, not only on the initial build (unverified against the file).
+    severity: minor
+  - description: "Retro (reviewers): read-only reviewers could not verify the builder's typecheck, unit and e2e results, since decisions.md holds only claims, and one read too many sections of the code-review Skill."
+    solution: Have the builder log pass or fail lines to a file the reviewer can read, and name exact line ranges for any Skill section a review brief points to.
+    severity: nit
+durationSec: 12075
 models:
-  claude-sonnet-5-5: 284
+  claude-sonnet-5-5: 313
 toolCounts:
   Grep: 3
   Read: 34
-  Bash: 61
+  Bash: 69
   AskUserQuestion: 2
   Skill: 5
   Workflow: 3
@@ -147,15 +162,15 @@ toolCounts:
   PushNotification: 4
   SendUserFile: 2
   mcp__github__issue_write: 5
-  mcp__github__add_issue_comment: 6
-  SendMessage: 23
+  mcp__github__add_issue_comment: 7
+  SendMessage: 26
   mcp__github__list_pull_requests: 1
   mcp__github__create_pull_request: 4
   mcp__claude-code-remote__subscribe_pr_activity: 4
   Write: 1
-  ReadNotifications: 3
+  ReadNotifications: 5
   mcp__github__pull_request_read: 2
-  Edit: 2
+  Edit: 5
 filesEdited:
   - layers/blog/tests/unit/drop-cap.spec.ts
   - layers/blog/app/utils/drop-cap.ts
@@ -1315,59 +1330,59 @@ subagents:
   - type: general-purpose
     task: a12520aa268477a95
     model: claude-sonnet-5-5
-    durationSec: 9852
-    toolCalls: 13
-    modelCalls: 10
-    tokenShare: 1.6
+    durationSec: 10760
+    toolCalls: 14
+    modelCalls: 11
+    tokenShare: 2.3
   - type: general-purpose
     task: a30aa204f0c1e270c
     model: claude-sonnet-5-5
     durationSec: 476
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: a342f2a34c5dd9747
     model: claude-sonnet-5-5
     durationSec: 10738
     toolCalls: 65
     modelCalls: 39
-    tokenShare: 6
+    tokenShare: 5.6
   - type: general-purpose
     task: a5b65a5acd34c90b9
     model: claude-sonnet-5-5
     durationSec: 300
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: a7070d221e42f6fbf
     model: claude-sonnet-5-5
-    durationSec: 10745
-    toolCalls: 107
-    modelCalls: 53
-    tokenShare: 9.7
+    durationSec: 11099
+    toolCalls: 108
+    modelCalls: 54
+    tokenShare: 10.5
   - type: general-purpose
     task: aae7038c1d6d1dc8c
     model: claude-sonnet-5-5
     durationSec: 523
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: ab5028719e178b2c4
     model: claude-sonnet-5-5
-    durationSec: 447
-    toolCalls: 9
-    modelCalls: 8
-    tokenShare: 1.1
+    durationSec: 10760
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 1.8
   - type: general-purpose
     task: ac011b1e5fd5d9594
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: ac43813fd9fae44be
     model: claude-sonnet-5-5
@@ -1381,14 +1396,14 @@ subagents:
     durationSec: 10445
     toolCalls: 70
     modelCalls: 37
-    tokenShare: 8.2
+    tokenShare: 7.6
   - type: general-purpose
     task: ad42dd0bc91d99077
     model: claude-sonnet-5-5
     durationSec: 10442
     toolCalls: 99
     modelCalls: 45
-    tokenShare: 8.3
+    tokenShare: 7.7
   - type: general-purpose
     task: af36ee7019f1ebb47
     model: claude-sonnet-5-5
@@ -1402,7 +1417,7 @@ subagents:
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: Spec journal-skill-page-trigger-ideas r2
     model: claude-sonnet-5-5
@@ -1423,7 +1438,7 @@ subagents:
     durationSec: 13
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Standards journal-skill-page-trigger-ideas r1
     model: claude-sonnet-5-5
@@ -1437,28 +1452,28 @@ subagents:
     durationSec: 26
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: build blog-persona-404-dropcap
     model: claude-sonnet-5-5
     durationSec: 383
     toolCalls: 52
     modelCalls: 30
-    tokenShare: 3.5
+    tokenShare: 3.2
   - type: workflow-subagent
     task: Spec journal-archive-digest-months r1
     model: claude-sonnet-5-5
     durationSec: 29
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build journal-skill-page-trigger-ideas
     model: claude-sonnet-5-5
     durationSec: 337
     toolCalls: 61
     modelCalls: 24
-    tokenShare: 3.4
+    tokenShare: 3.2
   - type: workflow-subagent
     task: Spec journal-plain-words r1
     model: claude-sonnet-5-5
@@ -1493,61 +1508,62 @@ subagents:
     durationSec: 263
     toolCalls: 53
     modelCalls: 26
-    tokenShare: 3.8
+    tokenShare: 3.5
   - type: workflow-subagent
     task: build journal-plain-words
     model: claude-sonnet-5-5
     durationSec: 166
     toolCalls: 68
     modelCalls: 26
-    tokenShare: 3.3
+    tokenShare: 3.1
   - type: workflow-subagent
     task: Standards blog-persona-404-dropcap r1
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: "triage #3701"
     model: claude-sonnet-5-5
     durationSec: 80
     toolCalls: 18
     modelCalls: 9
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #3761"
     model: claude-sonnet-5-5
     durationSec: 125
     toolCalls: 26
     modelCalls: 12
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #3762"
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 20
     modelCalls: 10
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #3700"
     model: claude-sonnet-5-5
     durationSec: 107
     toolCalls: 31
     modelCalls: 12
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #3702"
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 19
     modelCalls: 9
-    tokenShare: 1.3
+    tokenShare: 1.2
 gitBranch: ccr-6955a1a4-alfh8i
 entrypoint: remote_mobile
 cliVersion: 2.1.332
 learnings:
   - The session schema's trigger field is the first slash command of a Routine's first turn, so it identifies the Skill that started a run, while skillsUsed is dominated by close-session, log-session and dispatch-subagents.
+  - "Retro keepers named by the builder and both reviewers: fixed result schema with finding kinds, one triage line per finding, re-check messages that give an exact diff range plus a fixed output path, and the e2e lock file."
 ideas:
   - Add a preview.ts verb that serves one worktree and shoots a list of routes into a folder in one call, so a real-build screenshot round after clear-backlog review needs one command instead of one dev server per branch.
 landedBy: Stop
