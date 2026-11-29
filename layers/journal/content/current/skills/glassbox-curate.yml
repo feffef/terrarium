@@ -194,7 +194,7 @@ observations:
       New silent failure, n=1, on item 4 above: SYNK's summary says "Only one
       run was done" while its log, the #3744 merge and the run entry show two,
       so a stale summary makes the stop look like a one-PR pause. The
-      early-stop count is now twelve and the early-stop issue #3634 was
+      early-stop count is now twelve by the audit's tally (unverified) and the early-stop issue #3634 was
       commented on today. Unanswered owner question, n=2: #3718's redirect
       question ("should old URLs keep working, or is a 404 fine") has no reply
       and no redirect exists. Missed-invocation ruling: SL3e matches the

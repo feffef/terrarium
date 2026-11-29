@@ -250,7 +250,8 @@ observations:
       which has held in every audited run.
 
       Delivery held: PRs #3734, #3735 and #3736 are on origin/main, the 11-27
-      pick landed as 320c983e2 with PR #3715 (8b360becf), and the 11-26 pick
+      ledger PR #3715 (8b360becf) merged and its pick was filed as #3713
+      (fixed later by 320c983e2), and the 11-26 pick
       as PR #3684 (de721b803) with #3682 fixed by d60c98c0e and 89f8bf3b9. No
       revert. No missed invocation.
 
