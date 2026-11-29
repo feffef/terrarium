@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQrvxyVqdhbC4sZmQq
 startedAt: 2026-11-29T04:02:58Z
-endedAt: 2026-11-29T04:09:54Z
+endedAt: 2026-11-29T04:10:23Z
 kind: autonomous
 goal: Scheduled audit of the repo's docs for drift and muddle
-status: in-review
-outcome: One roster-row trim sent as the sweep PR; no escalation PR needed
-summary: "Scheduled audit-docs run, all agent-initiated by the schedule; no human prompt. Three read-only reviewers (Freshness, Single-home, Coherence) returned 4 candidate findings (A none, B two, C one low-confidence observation). One checker returned 1 CONFIRMED-BUT (trim of the merge-close-stop row in docs/agents/guards.md, with the #3714 pointer kept), 3 WRONG (a gate-edit-guard row cut that drops what the guard does not deny, deleting harvest's Seedling sentence that is the Skill's only glossary pointer, and a harvest quota ambiguity), 0 CONFIRMED. Applied the one fix, gate:scoped green, own read as a simple change, PR 3776 opened and subscribed. No ADR edit, so no escalation PR; no issue filed. Left to merge once CI is green. Covered: CLAUDE.md, GLOSSARY.md, GLOSSARY-MAP.md, docs/agents/{guards,git-conventions,pr-workflow,github-integration,issue-tracker,tenant-layers,guest-contributions,domain}.md, tests/README.md, layers/*/GLOSSARY.md, Skills harvest and most others by grep only."
+status: completed
+outcome: Sweep PR merged with one roster-row trim; no escalation PR needed
+summary: "Scheduled audit-docs run, all agent-initiated by the schedule; no human prompt. Three read-only reviewers (Freshness, Single-home, Coherence) returned 4 candidate findings (A none, B two, C one low-confidence observation). One checker returned 1 CONFIRMED-BUT (trim of the merge-close-stop row in docs/agents/guards.md, with the #3714 pointer kept), 3 WRONG (a gate-edit-guard row cut that drops what the guard does not deny, deleting harvest's Seedling sentence that is the Skill's only glossary pointer, and a harvest quota ambiguity), 0 CONFIRMED. Applied the one fix, gate:scoped green, own read as a simple change, PR 3776 opened and subscribed. No ADR edit, so no escalation PR; no issue filed. Merged green (PR 3776). Covered: CLAUDE.md, GLOSSARY.md, GLOSSARY-MAP.md, docs/agents/{guards,git-conventions,pr-workflow,github-integration,issue-tracker,tenant-layers,guest-contributions,domain}.md, tests/README.md, layers/*/GLOSSARY.md, Skills harvest and most others by grep only."
 prs:
   - "3776"
 docsRead:
@@ -166,13 +166,13 @@ frictions:
   - description: I wrote an unchecked claim (a gate roster check fails on regression) in the PR body and fixed it after a grep found no such test.
     solution: Check a claim before writing it into a PR body; the verify-before-you-state rule already says so.
     severity: nit
-durationSec: 416
+durationSec: 445
 models:
-  claude-sonnet-5-5: 57
+  claude-sonnet-5-5: 65
 toolCounts:
   Read: 2
-  Skill: 3
-  Bash: 17
+  Skill: 4
+  Bash: 20
   Agent: 4
   Edit: 1
   ToolSearch: 2
@@ -180,6 +180,7 @@ toolCounts:
   mcp__github__update_pull_request: 1
   mcp__github__subscribe_pr_activity: 1
   mcp__github__add_issue_comment: 1
+  ReadNotifications: 1
 filesEdited:
   - docs/agents/guards.md
 rulesGlobal:
@@ -514,25 +515,25 @@ subagents:
     durationSec: 41
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 8.1
+    tokenShare: 7.7
   - type: general-purpose
     task: "Audit docs: Single-home"
     durationSec: 133
     toolCalls: 30
     modelCalls: 29
-    tokenShare: 21.4
+    tokenShare: 20.6
   - type: general-purpose
     task: "Audit docs: Coherence"
     durationSec: 191
     toolCalls: 37
     modelCalls: 36
-    tokenShare: 39.6
+    tokenShare: 38
   - type: general-purpose
     task: Fact-check audit findings
     durationSec: 63
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 6.2
+    tokenShare: 6
 gitBranch: claude/festive-mayer-v37d9t
 entrypoint: remote_trigger
 cliVersion: 2.1.332
