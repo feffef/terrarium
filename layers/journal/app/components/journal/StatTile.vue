@@ -30,7 +30,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
         <button
           type="button"
           class="stat"
-          :class="{ open: openTip === tipId(s.key) }"
+          :class="{ open: openTip === tipId(s.key), zero: s.value === 0 }"
           :aria-label="`${s.label}: ${s.value}`"
           :aria-describedby="tipId(s.key)"
           @click="toggleTip(tipId(s.key))"
@@ -110,6 +110,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
   cursor: help;
 }
 .stat-value { font-family: var(--jd-mono); font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--jd-ink); }
+/* Greyed, not hidden: a zero is still a fact. */
+.stat.zero .stat-value, .stat.zero .stat-label { color: var(--jd-faint); }
 .stat-label {
   display: inline-flex;
   align-items: center;

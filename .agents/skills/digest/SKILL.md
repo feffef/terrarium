@@ -63,7 +63,7 @@ title: Digest — <date>
 summary: "<one plain sentence: what happened today — this feeds the index preview>"   # keep the quotes: a colon in unquoted text breaks the YAML
 ---
 
-# <date>
+# <weekday and date, e.g. Friday 27 November 2026>
 
 <1–3 short paragraphs: what changed and why it matters. Link inline by number:
 PRs as [#22](https://github.com/feffef/terrarium/pull/22), issues as
@@ -73,7 +73,7 @@ PRs as [#22](https://github.com/feffef/terrarium/pull/22), issues as
 
 **Blog:** [Eyra — Post title](/t/blog/eyra/2026-11-19-post-slug) · [Karen — Post title](/t/blog/karen/2026-11-19-post-slug)
 
-**Sessions:** 3 (all completed) · **Problems noted:** 5 (2 minor, 3 trivial) — worst: <one line>.
+**Sessions:** 3 (all completed) · **Problems noted:** 5 (2 minor, 3 nit) — worst: <one line>.
 ```
 
 The **Blog** line lists each Blog post whose file is dated `<date>`: one link
@@ -105,7 +105,7 @@ six rendered words against the rendered HTML, and MDC renders inline markdown
 (e.g. a backtick code span) as an HTML tag, breaking that match (issue #903).
 **Include
 the problems the sessions ran into** (their logged frictions) — visible
-self-improvement is the Journal's point — as a severity tally (nit = trivial)
+self-improvement is the Journal's point — as a severity tally
 plus the 1–3 worst, never a dump of every small one. Issue/PR links
 are constructable from numbers; optionally enrich with issues active that day via
 the GitHub MCP, but degrade gracefully to git-only when it is unavailable.

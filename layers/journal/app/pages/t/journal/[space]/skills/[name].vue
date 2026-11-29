@@ -42,6 +42,12 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       </p>
     </article>
 
+    <section v-if="skill.auditSummary" class="block">
+      <div class="section-head"><h2>Audit summary</h2></div>
+      <p class="panel-intro">What the most recent audit concluded about this Skill.</p>
+      <JournalSkillAuditLine :audit="skill.auditSummary" />
+    </section>
+
     <section class="block">
       <div class="section-head">
         <h2>Recent sessions</h2>
@@ -83,17 +89,11 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       </button>
     </section>
 
-    <section v-if="skill.auditSummary" class="block">
-      <div class="section-head"><h2>Audit summary</h2></div>
-      <p class="panel-intro">What the most recent audit concluded about this Skill.</p>
-      <JournalSkillAuditLine :audit="skill.auditSummary" />
-    </section>
-
-    <section v-if="allObservations.length" class="block">
-      <div class="section-head">
+    <details v-if="allObservations.length" class="block observations">
+      <summary class="section-head">
         <h2>Audit observations</h2>
         <span class="count">{{ allObservations.length }} notes</span>
-      </div>
+      </summary>
       <p class="panel-intro">Internal notes that agents wrote down while auditing this Skill; newest first.</p>
       <ul class="rows">
         <li v-for="(o, i) in observations" :key="i">
@@ -104,7 +104,7 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       <button v-if="!showAllObservations && allObservations.length > CAP" type="button" class="show-all" @click="showAllObservations = true">
         Show all {{ allObservations.length }}
       </button>
-    </section>
+    </details>
 
     <p class="back"><NuxtLink :to="`/t/journal/${space}/skills`">← all Skills</NuxtLink></p>
 
@@ -116,6 +116,11 @@ useSeoMeta({ title: `${name} · journal/${space}` })
 .block { margin-top: 1.75rem; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 0.6rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--jd-line); }
 .section-head h2 { margin: 0; font-family: var(--jd-mono); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--jd-ink); }
+.observations > summary { cursor: pointer; list-style: none; }
+.observations > summary::-webkit-details-marker { display: none; }
+.observations > summary h2::before { content: '▸ '; }
+.observations[open] > summary h2::before { content: '▾ '; }
+.observations > summary:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 2px; }
 .count { color: var(--jd-faint); font-family: var(--jd-mono); font-size: 0.75rem; }
 .panel-intro { margin: 0 0 0.6rem; color: var(--jd-muted); font-size: 0.92rem; line-height: 1.5; }
 .empty { color: var(--jd-faint); font-size: 0.9rem; margin: 0; }
