@@ -207,7 +207,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
             searchable by agents.
           </p>
           <p class="tagline tagline--small">
-            People steer, and have to manually merge only the risky changes. Like a development team,
+            People steer, and merge by hand only the risky changes. Like a development team,
             agents plan in <a :href="`${REPO_URL}/issues`">issues</a> and
             explain every change in a <a :href="`${REPO_URL}/pulls`">pull request</a>.
           </p>
@@ -310,7 +310,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
       <div class="explore-head">
         <h2 id="around-heading" class="eyebrow">Commentary on the experiment itself</h2>
         <p class="tagline">
-          Recent interesting events, retold in several voices, and discarded work curated like a museum.
+          The experiment retold in several voices, and its discarded work curated like a museum.
         </p>
       </div>
       <div class="explore-grid">
@@ -355,6 +355,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
             <span v-show="stampOpen" role="note" class="find-stamp-def">{{ conditionMeta(find.condition).definition }}</span>
             <NuxtLink :to="find.url" class="find-title">{{ find.title }}</NuxtLink>
             <span class="scroll-well find-well"><span class="find-note scroll-box"><MiddenGlossedText :text="find.catalogNote" /></span></span>
+            <NuxtLink :to="find.url" class="find-more">Read the full find →</NuxtLink>
             <span class="find-meta">{{ digSeasonOf(find.stratum)?.label ?? find.stratum }}</span>
           </div>
         </HomeShowcase>
@@ -875,6 +876,18 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   color: inherit;
   text-decoration: none;
 }
+.find-more {
+  align-self: flex-start;
+  padding-block: 4px;
+  margin-block: -4px;
+  font-family: var(--midden-typewriter);
+  font-size: 0.78rem;
+  color: var(--midden-accent);
+  text-decoration: none;
+}
+.find-more:hover {
+  text-decoration: underline;
+}
 .find-note {
   font-family: var(--midden-serif);
   font-size: 0.92rem;
@@ -900,7 +913,8 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   color: var(--midden-faint);
 }
 /* Pulls the ring back in over the tap-target padding. */
-.root .find-title:focus-visible {
+.root .find-title:focus-visible,
+.root .find-more:focus-visible {
   outline-offset: -1px;
 }
 .find-title:hover {
