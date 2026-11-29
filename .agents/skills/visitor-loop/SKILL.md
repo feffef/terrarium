@@ -32,7 +32,7 @@ Skill's argument wins. Otherwise take row
 | 2 | journal | `/t/journal/current` | `layers/journal/` | |
 | 3 | midden | `/t/midden` | `layers/midden/` | |
 | 4 | tinkerfund | `/t/tinkerfund` | `layers/tinkerfund/` | |
-| 5 | glassbox | `/t/glassbox/guide` | `layers/glassbox/` | Stay inside /t/glassbox/guide; leave the `drafts` Space alone. |
+| 5 | glassbox | `/t/glassbox/guide` | `layers/glassbox/` | Leave the `drafts` Space alone. |
 | 6 | homepage | `/` | `app/pages/index.vue`, `app/components/HomeShowcase.vue` | |
 
 The focus goes in the session log's summary.
@@ -50,28 +50,15 @@ Read the `dispatch-subagents` Skill before your first dispatch.
 Write a **context file** in your scratchpad for the informed lenses, four
 sections on today's focus, each "none" when empty:
 
-- pages: the focus's Spaces (its keys in `.nuxt/routing.mjs`), each at
-  `/t/<tenant>/<space>`, then the URL of each file from
-  `find <files> -path '*/content/*/pages/*' -name '*.md'`. Leave out Spaces
-  the focus's note excludes; the homepage has only `/`.
-  A file's URL is `/t/<tenant>/<space>/<path>`, with any `NN.` prefix and
-  `.md` dropped and `index.md` as its folder's root;
+- pages: the output of
+  `pnpm exec tsx .agents/skills/visitor-loop/scripts/context.ts <focus>`
+  (needs the `.nuxt/routing.mjs` that `pnpm install` writes);
 - merged PRs: `git log origin/main --first-parent --merges --since=7.days --date=short --format='%ad %s: %b' -- <files>`;
 - ideas already logged: `pnpm exec tsx .agents/skills/visitor-loop/scripts/ideas.ts list --days 7 --match <words>`,
   the words being the focus and its Space names, comma-separated
   (`--match midden,trench,stores`);
 - open issues: those labelled `area:<focus>` (the focus's name in the table) in
   `pnpm exec tsx scripts/github/list-open-issues.ts 5000`, with their numbers.
-
-Add the focus's line below to the pages section:
-
-- tinkerfund: `/t/tinkerfund` redirects to `/t/tinkerfund/prod`;
-  `/t/tinkerfund/qa` is a component gallery, not a second shop;
-- midden: the Midden Trench's active cause chip is a link marked `aria-current`;
-- blog: the Threads tab is `/t/blog?view=threads`; a wrong `view` silently
-  shows the Latest list;
-- journal: digests and sessions are in-page anchors, so a link crawl finds
-  few pages.
 
 Then dispatch three read-only subagents **in one message**, all with
 `model: sonnet`, one per lens:
