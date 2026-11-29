@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRuABPzCAHRFWrpMG7
 startedAt: 2026-11-29T00:45:42Z
-endedAt: 2026-11-29T01:06:22Z
+endedAt: 2026-11-29T01:09:01Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills
-status: in-review
-outcome: "Inventory PR #3768 open for 14 Skills and 12 Routine runs, 2 issues filed, 2 threads updated"
-summary: "Scheduled audit-skills run (nothing here was human-instructed; every step followed the Skill, and the escalations were agent-initiated within its step 4 bar). Gathered the scorecard (7-day window, 89 sessions) and had one Sonnet agent fetch usage for the 12 Routine runs missing from their files, then dispatched 14 read-only Sonnet checkers, one per Skill in behaviourChecks. Every report was read against its cited sources; findings that held became notes, none was dropped except where a checker could not verify (carried as unverified). Closure check (step 3): orphanScan scanned (since 2026-11-22: 129 merged PRs, 65 issues, 193 with a session); one orphan, session_013zxzeRSWoXMFrjotsqrUF9 (filed #3741, no log), filed as #3766; orphanSuppressionLog empty; one human-prompted closure (session_013zxzePo4mtQsMpDHLLDFmb, 11-26, before the #3754 Stop hook), noted under close-session, no standing thread because #2956 is closed and the trend predates the fix; no manually rescued closures. Escalations: new issues #3766 (orphan) and #3767 (visitor-loop context file wrong on 4 of 4 runs); comments with new evidence on #3634 (glassbox-curate early stop) and #3729 (harvest stop reason). Observations that did not meet the bar stay in notes: frictions-to-fixes watchFor item 1 failed once (#3731 filed against the top-three rule), glassbox-curate items 2 and 4 failed, harvest item 1 failed, clear-backlog subscribed to 1 of 7 PRs (unverified). No grade changes (none had two windowed sessions of new evidence). Landed as 14 Inventory notes, 14 auditSummary lines and 12 Routine rows in PR #3768 (skills and routines YAML only). code-review Standards and Spec found no hard violations; the Spec review caught one misattributed landing in the frictions-to-fixes note, fixed in 7f905e50e; gate:scoped passed on the final head. Merge and re-close follow."
+status: completed
+outcome: "Inventory PR #3768 merged for 14 Skills and 12 Routine runs, 2 issues filed, 2 threads updated"
+summary: "Scheduled audit-skills run (nothing here was human-instructed; every step followed the Skill, and the escalations were agent-initiated within its step 4 bar). Gathered the scorecard (7-day window, 89 sessions) and had one Sonnet agent fetch usage for the 12 Routine runs missing from their files, then dispatched 14 read-only Sonnet checkers, one per Skill in behaviourChecks. Every report was read against its cited sources; findings that held became notes, none was dropped except where a checker could not verify (carried as unverified). Closure check (step 3): orphanScan scanned (since 2026-11-22: 129 merged PRs, 65 issues, 193 with a session); one orphan, session_013zxzeRSWoXMFrjotsqrUF9 (filed #3741, no log), filed as #3766; orphanSuppressionLog empty; one human-prompted closure (session_013zxzePo4mtQsMpDHLLDFmb, 11-26, before the #3754 Stop hook), noted under close-session, no standing thread because #2956 is closed and the trend predates the fix; no manually rescued closures. Escalations: new issues #3766 (orphan) and #3767 (visitor-loop context file wrong on 4 of 4 runs); comments with new evidence on #3634 (glassbox-curate early stop) and #3729 (harvest stop reason). Observations that did not meet the bar stay in notes: frictions-to-fixes watchFor item 1 failed once (#3731 filed against the top-three rule), glassbox-curate items 2 and 4 failed, harvest item 1 failed, clear-backlog subscribed to 1 of 7 PRs (unverified). No grade changes (none had two windowed sessions of new evidence). Landed as 14 Inventory notes, 14 auditSummary lines and 12 Routine rows in PR #3768 (skills and routines YAML only). code-review Standards and Spec found no hard violations; the Spec review caught one misattributed landing in the frictions-to-fixes note, fixed in 7f905e50e; gate:scoped passed on the final head. CI was green and merge-pr.ts merged it as b24b0d9b1."
 prs:
   - "3768"
 docsRead:
@@ -120,11 +120,14 @@ frictions:
   - description: The shell's working directory kept resetting between calls, so several commands ran from a wrong folder or needed absolute paths.
     solution: Use absolute paths from the start.
     severity: nit
-durationSec: 1241
+  - description: Two of the 14 hand-written notes came out over the 500-word ceiling (digest 527, prune-trial 510) and needed trimming after the first apply, which counted words only after writing all of them.
+    solution: Count each note's words while drafting, or let the append script reject an over-length note.
+    severity: nit
+durationSec: 1399
 models:
-  claude-sonnet-5-5: 157
+  claude-sonnet-5-5: 168
 toolCounts:
-  Bash: 51
+  Bash: 53
   Read: 1
   Agent: 17
   mcp__github__issue_read: 2
@@ -133,10 +136,12 @@ toolCounts:
   mcp__github__issue_write: 2
   mcp__github__add_issue_comment: 3
   Write: 3
-  Skill: 2
+  Skill: 3
   mcp__github__create_pull_request: 1
   mcp__github__subscribe_pr_activity: 1
   mcp__github__pull_request_read: 1
+  ReadNotifications: 2
+  mcp__github__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/journal/content/current/skills/frictions-to-fixes.yml
   - layers/journal/content/current/skills/glassbox-curate.yml
@@ -686,112 +691,112 @@ subagents:
     durationSec: 57
     toolCalls: 12
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2.9
   - type: general-purpose
     task: Check audit-skills
     model: sonnet
     durationSec: 87
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: general-purpose
     task: Check blog-post
     model: sonnet
     durationSec: 59
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 3.5
+    tokenShare: 3.4
   - type: general-purpose
     task: Check clear-backlog
     model: sonnet
     durationSec: 94
     toolCalls: 14
     modelCalls: 12
-    tokenShare: 4.4
+    tokenShare: 4.3
   - type: general-purpose
     task: Check close-session
     model: sonnet
     durationSec: 115
     toolCalls: 12
     modelCalls: 9
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: general-purpose
     task: Check digest
     model: sonnet
     durationSec: 94
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 3.2
+    tokenShare: 3.1
   - type: general-purpose
     task: Check dispatch-subagents
     model: sonnet
     durationSec: 160
     toolCalls: 19
     modelCalls: 18
-    tokenShare: 6.3
+    tokenShare: 6.1
   - type: general-purpose
     task: Check frictions-to-fixes
     model: sonnet
     durationSec: 125
     toolCalls: 21
     modelCalls: 18
-    tokenShare: 5.6
+    tokenShare: 5.4
   - type: general-purpose
     task: Check glassbox-curate
     model: sonnet
     durationSec: 141
     toolCalls: 26
     modelCalls: 15
-    tokenShare: 5.6
+    tokenShare: 5.4
   - type: general-purpose
     task: Check glassbox-update
     model: sonnet
     durationSec: 105
     toolCalls: 18
     modelCalls: 15
-    tokenShare: 5.3
+    tokenShare: 5.1
   - type: general-purpose
     task: Check harvest
     model: sonnet
     durationSec: 74
     toolCalls: 18
     modelCalls: 9
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: general-purpose
     task: Check log-session
     model: sonnet
     durationSec: 111
     toolCalls: 16
     modelCalls: 14
-    tokenShare: 4.3
+    tokenShare: 4.2
   - type: general-purpose
     task: Check prune-trial
     model: sonnet
     durationSec: 61
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: general-purpose
     task: Check visitor-loop
     model: sonnet
     durationSec: 60
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: general-purpose
     task: Standards review of audit PR
     model: sonnet
     durationSec: 28
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review of audit PR
     model: sonnet
     durationSec: 62
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 3.5
+    tokenShare: 3.4
 gitBranch: claude/loving-tesla-b3ghv7
 entrypoint: remote_trigger
 cliVersion: 2.1.332
