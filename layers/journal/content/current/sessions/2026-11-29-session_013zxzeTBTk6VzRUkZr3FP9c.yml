@@ -1,0 +1,218 @@
+schemaVersion: 1
+session: session_013zxzeTBTk6VzRUkZr3FP9c
+startedAt: 2026-11-29T13:09:03Z
+endedAt: 2026-11-29T13:17:53Z
+kind: autonomous
+goal: "Scheduled prune trial: judge one trial, prune one problem"
+status: in-review
+outcome: "PR 3784 open: one trial judged (holds), log-session and close-session Skills condensed as a new trial; awaits a human merge"
+summary: "Scheduled prune-trial run, no human prompt; all work was agent-initiated by the Skill. Judged the verifying-ui-changes trial: 42 sessions since landing, 13 keyword hits all nit or minor and unrelated to the cut, covered Friction shares fell to 0/32 from 1/145 and 2/145, so the prune holds; entry deleted and two ledger entries reopened. The other two open trials are not yet past their windows. A search subagent ranked failed-prose rules; I chose the close-session hand-log cluster because merge-close-stop, read-first-hint and log-session.ts already enforce it, and condensed log-session (1656 to 1284 words) and close-session (463 to 430). The Sonnet probe pinned to the post-prune SHA answered correctly. code-review found dropped worked examples; I restored them, then the scoped gate passed. PR 3784 is open and subscribed; ADR-0027 reserves its merge for a human."
+prs:
+  - "3784"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (read before editing)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/close-session/SKILL.md
+    reason: (read before editing)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: prune-trial
+    reason: (invoked as a slash command)
+frictions:
+  - description: Chained a background launch with a trailing ampersand while also setting run_in_background; the double-background guard blocked the call and wasted a turn.
+    solution: Pass run_in_background alone; the Skill text could say so beside the gate command.
+    severity: nit
+  - description: First code-review call used args without the head sha and the Review-call sha guard rejected it; I should have pasted the printed args whole.
+    solution: pr-workflow step 3 could stress pasting the printed args verbatim.
+    severity: nit
+  - description: The review's Standards axis found I had cut two worked examples and a rationale that prune-trial section 3 says to keep; cost one fix commit.
+    solution: prune-trial could list worked examples and quoted pitfalls as a check before the probe.
+    severity: minor
+durationSec: 530
+models:
+  claude-sonnet-5-5: 78
+toolCounts:
+  Bash: 29
+  Read: 4
+  Agent: 4
+  Skill: 3
+  ToolSearch: 1
+  mcp__github__create_pull_request: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  PushNotification: 1
+filesEdited:
+  - .agents/prune-trials.yml
+  - .agents/skills/close-session/SKILL.md
+  - .agents/skills/log-session/SKILL.md
+  - layers/journal/content/current/frictions/close-session-bypassed-by-hand-log.yml
+  - layers/journal/content/current/frictions/claim-of-fix-not-rendered.yml
+  - layers/journal/content/current/frictions/preview-dev-server-stale-or-unhydrated.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: no restore or reword of open-trial text
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: review then gate before PR
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: scheduled run stays in Skill scope"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header and trailer
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: close-session before turn ends
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Search for failed prose rules
+    model: sonnet
+    durationSec: 41
+    toolCalls: 5
+    modelCalls: 6
+    tokenShare: 9.6
+  - type: general-purpose
+    task: Sonnet probe of pruned Skills
+    model: sonnet
+    durationSec: 11
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 3.6
+  - type: general-purpose
+    task: "Code review: Standards axis"
+    model: sonnet
+    durationSec: 25
+    toolCalls: 3
+    modelCalls: 4
+    tokenShare: 9.3
+  - type: general-purpose
+    task: "Code review: Spec axis"
+    model: sonnet
+    durationSec: 26
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 10.3
+gitBranch: claude/practical-rubin-ma4zj0
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: prune-trial
+landedBy: Stop
