@@ -38,6 +38,9 @@ import {
   skillUseCounts,
   skillIdeaCounts,
   skillIdeasLine,
+  skillStartedIdeas,
+  ideaTriggerChips,
+  IDEAS_NO_TRIGGER,
   recentSkillSessions,
   journalKpiTiles,
   prUrl,
@@ -263,21 +266,42 @@ describe('skill inventory', () => {
     expect(counts).toEqual({ tdd: 2, digest: 1 })
   })
 
-  it('skillIdeaCounts counts the sessions that used the Skill and logged ideas, and those ideas', () => {
+  it('skillIdeaCounts counts the sessions a Skill started that logged ideas, and those ideas', () => {
     const use = (...names: string[]) => names.map((name) => ({ name, reason: '' }))
     const counts = skillIdeaCounts([
-      session({ skillsUsed: use('tdd', 'tdd', 'digest'), ideas: ['a', 'b'] }),
-      session({ skillsUsed: use('tdd'), ideas: [] }),
-      session({ skillsUsed: use('digest'), ideas: ['c'] }),
-      session({ ideas: ['d'] }),
+      session({ trigger: 'tdd', skillsUsed: use('tdd', 'digest'), ideas: ['a', 'b'] }),
+      session({ trigger: 'tdd', ideas: [] }),
+      session({ trigger: 'digest', ideas: ['c'] }),
+      session({ skillsUsed: use('tdd'), ideas: ['d'] }),
     ])
-    expect(counts).toEqual({ tdd: { sessions: 1, ideas: 2 }, digest: { sessions: 2, ideas: 3 } })
+    expect(counts).toEqual({ tdd: { sessions: 1, ideas: 2 }, digest: { sessions: 1, ideas: 1 } })
   })
 
-  it('skillIdeasLine puts the idea count first and drops "0 of" when there are none', () => {
-    expect(skillIdeasLine({ sessions: 5, ideas: 12 }, 8)).toBe('12 ideas in 5 of 8 sessions')
-    expect(skillIdeasLine({ sessions: 1, ideas: 1 }, 1)).toBe('1 idea in 1 of 1 session')
-    expect(skillIdeasLine(undefined, 6)).toBe('0 ideas in 6 sessions')
+  it('skillIdeasLine puts the idea count first', () => {
+    expect(skillIdeasLine({ sessions: 5, ideas: 12 })).toBe('12 ideas from 5 sessions it started')
+    expect(skillIdeasLine({ sessions: 1, ideas: 1 })).toBe('1 idea from 1 session it started')
+    expect(skillIdeasLine(undefined)).toBe('0 ideas from sessions it started')
+  })
+
+  it('skillStartedIdeas lists the ideas of sessions the Skill started, newest session first', () => {
+    const at = (day: string, trigger: string | undefined, ideas: string[]) =>
+      session({ session: day, endedAt: `${day}T10:00:00Z`, trigger, ideas })
+    const sessions = [at('2026-07-01', 'tdd', ['old']), at('2026-07-03', 'tdd', ['new-a', 'new-b']), at('2026-07-02', 'digest', ['x']), at('2026-07-04', undefined, ['y'])]
+    expect(skillStartedIdeas(sessions, 'tdd').map((i) => i.note)).toEqual(['new-a', 'new-b', 'old'])
+    expect(skillStartedIdeas(sessions, 'nope')).toEqual([])
+  })
+
+  it('ideaTriggerChips counts ideas per trigger, most first, with the no-trigger ones last', () => {
+    const { ideas } = sessionNotes([
+      session({ trigger: 'b', ideas: ['1'] }),
+      session({ ideas: ['2', '3', '4'] }),
+      session({ trigger: 'a', ideas: ['5'] }),
+      session({ trigger: 'c', ideas: ['6', '7'] }),
+    ])
+    expect(ideaTriggerChips(ideas)).toEqual([
+      { key: 'c', count: 2 }, { key: 'a', count: 1 }, { key: 'b', count: 1 }, { key: IDEAS_NO_TRIGGER, count: 3 },
+    ])
+    expect(ideaTriggerChips([])).toEqual([])
   })
 
   it('recentSkillSessions lists the newest sessions that used the Skill, up to the limit', () => {
@@ -697,6 +721,12 @@ describe('sessionNotes', () => {
       date: '2026-07-05',
       anchor: sessionAnchor('s3'),
     })
+  })
+
+  it('tags ideas, not learnings, with the Skill that started the session', () => {
+    const { ideas, learnings } = sessionNotes([session({ trigger: 'visitor-loop', ideas: ['i'], learnings: ['l'] })])
+    expect(ideas[0]!.trigger).toBe('visitor-loop')
+    expect(learnings[0]).not.toHaveProperty('trigger')
   })
 
   it('keeps an external session\'s ideas but drops its learnings (ADR-0009)', () => {

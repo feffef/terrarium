@@ -162,27 +162,46 @@ export function skillUseCounts(sessions: SessionDoc[]): Record<string, number> {
   return counts
 }
 
-// Of those, the sessions whose log also lists ideas, and how many ideas they
-// list; a Skill never used here has no entry.
+// The sessions a Skill started (their `trigger`) whose log lists ideas, and how
+// many ideas they list. `skillsUsed` can't tell ideas apart: nearly every
+// session uses several Skills.
 export function skillIdeaCounts(sessions: SessionDoc[]): Record<string, { sessions: number; ideas: number }> {
   const counts: Record<string, { sessions: number; ideas: number }> = {}
   for (const s of sessions) {
     const n = (s.ideas ?? []).length
-    if (!n) continue
-    for (const name of new Set((s.skillsUsed ?? []).map((x) => x.name))) {
-      const c = (counts[name] ??= { sessions: 0, ideas: 0 })
-      c.sessions++
-      c.ideas += n
-    }
+    if (!n || !s.trigger) continue
+    const c = (counts[s.trigger] ??= { sessions: 0, ideas: 0 })
+    c.sessions++
+    c.ideas += n
   }
   return counts
 }
 
-// The line under a Skill's use count: "12 ideas in 5 of 8 sessions", or
-// "0 ideas in 8 sessions" when none of its sessions logged an idea.
-export function skillIdeasLine(entry: { sessions: number; ideas: number } | undefined, used: number): string {
-  const sessions = countOf(used, 'session')
-  return entry ? `${countOf(entry.ideas, 'idea')} in ${entry.sessions} of ${sessions}` : `0 ideas in ${sessions}`
+// The line under a Skill's use count: "12 ideas from 5 sessions it started".
+export function skillIdeasLine(entry: { sessions: number; ideas: number } | undefined): string {
+  return entry ? `${countOf(entry.ideas, 'idea')} from ${countOf(entry.sessions, 'session')} it started` : '0 ideas from sessions it started'
+}
+
+// The ideas from sessions the Skill started, newest session first.
+export function skillStartedIdeas(sessions: SessionDoc[], name: string): NoteItem[] {
+  const started = sessions.filter((s) => s.trigger === name).sort((a, b) => b.endedAt.localeCompare(a.endedAt))
+  return sessionNotes(started).ideas
+}
+
+// The chip key for ideas with no trigger: empty, so no Skill name can collide.
+export const IDEAS_NO_TRIGGER = ''
+
+// One chip per trigger (most ideas first), the ideas with no trigger last.
+export function ideaTriggerChips(ideas: NoteItem[]): { key: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const i of ideas) {
+    const key = i.trigger ?? IDEAS_NO_TRIGGER
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  const rank = ([k]: [string, number]) => Number(k === IDEAS_NO_TRIGGER)
+  return [...counts.entries()]
+    .sort((a, b) => rank(a) - rank(b) || b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([key, count]) => ({ key, count }))
 }
 
 // The newest `limit` sessions whose log names the Skill, newest first.
@@ -466,7 +485,7 @@ export function sessionNotes(sessions: SessionDoc[]): { ideas: NoteItem[]; learn
   for (const s of sessions) {
     const anchor = sessionAnchor(s.session)
     const date = s.endedAt.slice(0, 10)
-    for (const note of s.ideas ?? []) ideas.push({ note, kind: 'idea', session: s.session, date, anchor })
+    for (const note of s.ideas ?? []) ideas.push({ note, kind: 'idea', session: s.session, date, anchor, trigger: s.trigger })
     if (s.external === true) continue
     for (const note of s.learnings ?? []) learnings.push({ note, kind: 'learning', session: s.session, date, anchor })
   }

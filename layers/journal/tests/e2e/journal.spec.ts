@@ -75,6 +75,18 @@ function currentSessionNotes(): { ordinaryIdea: string | undefined } {
   return { ordinaryIdea: undefined }
 }
 
+/** The trigger of a `current` session that logged ideas, with its idea count across
+ *  all such sessions — read live for the same retention reason. */
+function currentIdeaTrigger(): { trigger: string; ideas: number } | undefined {
+  const byTrigger = new Map<string, number>()
+  for (const raw of currentSessions()) {
+    const n = Array.isArray(raw?.ideas) ? raw.ideas.length : 0
+    if (n && typeof raw?.trigger === 'string') byTrigger.set(raw.trigger, (byTrigger.get(raw.trigger) ?? 0) + n)
+  }
+  const [trigger, ideas] = [...byTrigger.entries()].sort((a, b) => b[1] - a[1])[0] ?? []
+  return trigger ? { trigger, ideas: ideas! } : undefined
+}
+
 /** A short, distinctive run of plain prose from a Digest's BODY (never its
  *  frontmatter `summary`, which the collapsed row already shows) — proves the
  *  body specifically preloads inline, not just the row's own headline. */
@@ -268,6 +280,26 @@ describe('journal Tenant', async () => {
     if (ordinaryIdea) expect(await $fetch('/t/journal/current/ideas')).toContain(ordinaryIdea)
   })
 
+  it('filters ideas by trigger with chips and counts, keeping every note in the HTML', async () => {
+    const page = await $fetch<string>('/t/journal/current/ideas')
+    expect(page).toContain('aria-label="Filter ideas by the Skill that started the session"')
+    expect(page).toMatch(/>\s*all \d+\s*</)
+    const top = currentIdeaTrigger()
+    if (top) expect(page).toMatch(new RegExp(`>\\s*${top.trigger} ${top.ideas}\\s*<`))
+  })
+
+  it('lists a Skill\'s started-session ideas on its page, five first, and the 7-day note on the index', async () => {
+    const top = currentIdeaTrigger()
+    if (top) {
+      const page = await $fetch<string>(`/t/journal/current/skills/${top.trigger}`)
+      expect(page).toContain('>Ideas</h2>')
+      expect(page).toContain(`${top.ideas} noted`)
+      expect(/Show all\s+\d+/.test(page.split('>Ideas</h2>')[1]!.split('</section>')[0]!)).toBe(top.ideas > 5)
+      expect(await $fetch<string>('/t/journal/current/skills')).toMatch(new RegExp(`${top.ideas} ideas? from \\d+ sessions? it started`))
+    }
+    expect(await $fetch<string>('/t/journal/current/skills')).toContain('about the last 7 days')
+  })
+
   // A per-Skill page exists only in `current`; the list links to it from "used in N sessions".
   it('opens a Skill page from the Skills list with its gist, audit and observations', async () => {
     const dir = fileURLToPath(new URL('../../content/current/skills/', import.meta.url))
@@ -288,6 +320,8 @@ describe('journal Tenant', async () => {
     expect(at('Recent sessions')).toBeLessThan(at('Audit summary'))
     expect(at('Audit summary')).toBeLessThan(at('Audit observations'))
     expect(page).toContain('Internal notes that agents wrote down while auditing')
+    expect(page).toMatch(/\d+\/\d+ sessions/)
+    expect(page).toContain('about the last 7 days')
     expect(page).toMatch(/href="\/t\/journal\/current#session-session_[^"]+"/)
   })
 
@@ -379,7 +413,7 @@ describe('journal Tenant', async () => {
   // padding that a negative margin takes back, so nothing around it may move.
   const TAP_TARGETS: Record<string, string[]> = {
     '/t/journal/current/skills': ['.uses a', '.chip a', '.role-details > summary'],
-    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src'],
+    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
   }
   for (const [route, selectors] of Object.entries(TAP_TARGETS)) {
