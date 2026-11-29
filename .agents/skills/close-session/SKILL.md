@@ -28,18 +28,16 @@ this session, with its final status.
 the merge. Each log replaces the last.
 
 **You are done logging only when** the scratch has the **final** status
-(`completed` once the PR merged), the `Stop` hook has committed the log (it fires
-at end of turn, so after you author), and `git fetch origin main` then
-`git log origin/main --grep=<this session's id>` shows that commit. Check it in a
-later babysitting turn. A scheduled run has no human to notice a missing log
-(issue #176), so authoring it yourself is the only way one gets committed.
+(`completed` once the PR merged) and `git fetch origin main` then
+`git log origin/main --grep=<this session's id>` shows the `Stop` hook's commit
+(it fires at end of turn; check in a later turn). A scheduled run has no
+human to notice a missing log, so authoring it yourself is the only way one
+gets committed (issue #176).
 
-**If a human had to prompt this Session closure** after a PR was already opened or
-merged, you missed the PR-open log. Record a **`major`** Friction (fixed grade
-here) whose `description` contains the exact keyword **`HUMAN-PROMPTED-CLOSURE`**.
-Self-judged Session closure needs none.
+**If a human had to prompt this closure** after a PR opened or merged, log a
+`major` Friction (fixed grade) whose `description` contains
+**`HUMAN-PROMPTED-CLOSURE`**.
 
-**Dispatched worktree-isolated impl agents must not self-invoke this Skill**; they
-would clobber the orchestrator's shared log. `log-session.ts --author` refuses
-from a linked worktree (`--allow-worktree` for the legitimate `EnterWorktree`
-case).
+**Dispatched worktree-isolated impl agents never invoke this Skill**; they would
+clobber the orchestrator's log (`log-session.ts --author` refuses from a linked
+worktree; `--allow-worktree` for `EnterWorktree`).
