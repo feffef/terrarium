@@ -161,7 +161,7 @@ useSeoMeta({
           <NuxtLink to="/t/blog?view=threads" :class="{ active: showThreads }" :aria-current="showThreads ? 'page' : undefined">Threads</NuxtLink>
         </nav>
         <template v-if="showThreads">
-          <p class="threads-intro">{{ threads.length }} {{ threads.length === 1 ? 'conversation' : 'conversations' }} where one columnist answered another, ordered by each one's latest reply, with the posts in each running oldest to newest.</p>
+          <p class="threads-intro">{{ threads.length }} {{ threads.length === 1 ? 'conversation' : 'conversations' }} where one columnist answered another, ordered by latest reply, newest first, with the posts in each running oldest to newest.</p>
           <ul class="threads">
             <li v-for="members in threads" :key="`${members[0]!.persona}${members[0]!.path}`">
               <div class="thread" role="group" :aria-label="`Thread: ${members[0]!.title}`">
