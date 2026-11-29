@@ -56,3 +56,8 @@ occurrences:
     severity: minor
     description: "First code-review call used hand-written args instead of verdict-line.ts --review-call, so the final head needed a second review round"
     solution: "Print the review call from verdict-line.ts --review-call before the first review"
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: nit
+    description: "I made the code-review call by hand (merge-base args plus an amendment) instead of the call verdict-line.ts --review-call prints; the printed one names origin/main and the head sha."
+    solution: "Print the review call first and add amendments after it."

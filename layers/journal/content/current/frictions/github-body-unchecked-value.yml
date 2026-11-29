@@ -24,3 +24,8 @@ occurrences:
     severity: nit
     description: "In the first draft I pinned the Blog glossary link to a SHA that came from another file's git log, not the glossary's; caught before shipping."
     solution: "Run git log -1 --format=%H on the exact cited path each time, as the Skill says."
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: nit
+    description: "In my #3713 comment I said a second copy of the governsLine assertion at line 300 was gone, reading two grep outputs as two hits; there was one assertion, moved from 300 to 192. I corrected the posted comment right away."
+    solution: "Label each grep output with its ref and check the count before putting a claim on a public issue."

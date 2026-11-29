@@ -29,11 +29,6 @@ fixes:
     date: "2026-11-21"
     summary: "harvest evidence caps the rulings and ledger blocks at 10 hits per group."
 occurrences:
-  - session: session_013zxzeT8MiA3ZbpACZhayfL
-    date: "2026-11-14"
-    severity: minor
-    description: "Scorecard and 16 data files total about 900 KB; I had to script a summary of observations to decide escalations, since subagents' 'known repeat' claims need the full observation history."
-    solution: "Have audit-skills.ts print each Skill's matching open or closed issues beside its observations."
   - session: session_013zxzePNLUgD6AbfEmXykEJ
     date: "2026-11-15"
     severity: nit

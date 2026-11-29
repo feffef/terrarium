@@ -1,0 +1,12 @@
+name: guard-import-break-blocks-all-writes
+surface: safe
+summary: A refactor of a shared hook-support module left its importers broken, so every fail-closed guard denied every write call and the session could not commit, push, file an issue or log.
+cause: "A session removed exports from scripts/hooks rule-use.ts before updating its importer transcript-trace.ts; the fail-closed guards import transcript-trace, so they blocked every Edit, Bash, GitHub write, create_session and Monitor call, and the Stop hook kept demanding commit and push. Only the owner could file the issue and restart by hand. Signals: 'removed exports', 'importer', 'every write path blocked', 'Stop hook kept demanding'."
+status: tracked
+ref: "#3773"
+occurrences:
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: major
+    description: "RELAYED from session_013zxzeRSWoXMFrjotsqrUF9: it removed exports from rule-use.ts before updating its importer transcript-trace.ts, so the fail-closed guards (they import transcript-trace) blocked every Edit, Bash, GitHub write, create_session and Monitor call; it could not commit, push, file the issue or log."
+    solution: "Edit both files in one step or change the importer first, and check imports resolve after each edit. Open question for the Platform: should fail-closed guards import a heavy, often-edited module like transcript-trace.ts at all?"

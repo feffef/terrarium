@@ -15,3 +15,8 @@ occurrences:
     severity: nit
     description: "merge-pr.ts refused #3478 because its Closes keyword named a ready-for-human issue the owner had already agreed to close; I edited the PR body and closed the issue by hand."
     solution: "When an owner pick closes an issue, write 'relates to' from the start and close it by hand after the merge."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "PR 3754 said 'Closes #3728 and #3714'; GitHub closed only the first, so #3714 stayed open after the merge until I closed it by hand."
+    solution: "Give each issue its own keyword in a PR body, 'Closes #a, closes #b', or check each closed issue after a merge, as pr-workflow.md says."

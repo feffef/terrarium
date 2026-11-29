@@ -1,14 +1,19 @@
 name: glassbox-curate-orientation-read-cost
 surface: safe
 summary: "A glassbox-curate run read 90-120 KB of the guide index and Subject pages before it could pick a focus for a small edit."
-cause: "The Skill's orientation has the run read the guide index and the Subject pages before a focus is chosen, so a run that needs one memory-page item still reads the whole guide (about 91 KB in three files, about 120 KB in five Reads). Signals: a glassbox-curate session whose Friction names the KB or tokens spent on the guide index before choosing a focus."
-status: tracked
-ref: "#3733"
+cause: "The Skill's orientation has the run read the guide index and the Subject pages before a focus is chosen, so a run that needs one memory-page item still reads the whole guide (about 91 KB in three files, about 120 KB in five Reads). Signals: a glassbox-curate session whose Friction names the KB or tokens spent on the guide index before choosing a focus. Since PR #3752 (2026-11-28) the Skill states the whole index read is intended, so the cost is accepted by the Skill text."
+status: open
 related:
   - entry: orient-output-truncates
     rule: The orientation script's output was cut off and a section had to be re-fetched; this entry is reads that fit but cost too much.
   - entry: harvest-list-read-cost
     rule: The large read is a harvest run's ideas list, not the guide.
+notes: |-
+  2026-11-29 survey: PR #3752 merged 2026-11-28; issue #3733 closed completed; status reset from tracked.
+fixes:
+  - pr: 3752
+    date: "2026-11-28"
+    summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
   - session: session_013zxzeSvAjT1KEC1qBV3wKH
     date: "2026-11-20"

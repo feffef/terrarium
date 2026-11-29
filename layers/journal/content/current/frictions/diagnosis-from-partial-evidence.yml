@@ -23,3 +23,8 @@ occurrences:
     severity: nit
     description: "I did not check whether the grilling-skipping runs had read the grilling SKILL.md until the owner asked; the check took one grep."
     solution: "Verify each option's premise before offering it, as section 2 asks."
+  - session: session_013zxzeSL3eQmU15DFjqDwqw
+    date: "2026-11-27"
+    severity: minor
+    description: "Advised a four-page Session records subject, then keeping the structure, then the five-page split, before reading page bodies; cost the owner extra turns."
+    solution: "Read a subject's bodies with orient --subject before recommending a split or a new subject."

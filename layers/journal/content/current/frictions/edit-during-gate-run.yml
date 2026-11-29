@@ -111,3 +111,8 @@ occurrences:
     severity: nit
     description: "Started gate:scoped before the code-review, against pr-workflow's order (review, fix, then gate on the final head); no edits followed, so it stayed valid."
     solution: "Run the review first, or start the gate only once no fixes are possible."
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: minor
+    description: "The gate-edit guard blocked git add and the commit while pnpm gate:scoped ran, yet the Stop hook kept asking me to commit and push; I could only wait about ten minutes with the change uncommitted."
+    solution: "Have the Stop hook skip, or say wait, while a gate run is active."

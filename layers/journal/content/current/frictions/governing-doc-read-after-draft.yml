@@ -2,7 +2,7 @@ name: governing-doc-read-after-draft
 summary: >-
   A doc that governs what an agent writes or explains (a Tenant's glossary or content, the Platform overview) is read only after the agent drafted or added text it governs.
 cause: >-
-  A doc that governs new text (a Tenant Skill's voice or title rule, the Tenant's own GLOSSARY.md or ADR, docs/agents/domain.md for a glossary term, the Glass Box overview CLAUDE.md names before explaining the Platform) is read after the agent drafted or added the text, or not at all, and a reviewer, a hint or the rule's late load finds the miss. Signals: 'without first reading', 'plain-words voice rule', 'domain.md', a Tenant GLOSSARY.md read after the draft, a reviewer correcting wording or a term the doc already settles, 'explained X without reading the overview'.
+  A doc that governs new text (a Tenant Skill's voice or title rule, the Tenant's own GLOSSARY.md or ADR, docs/agents/domain.md for a glossary term, the Glass Box overview CLAUDE.md names before explaining the Platform) is read after the agent drafted or added the text, or not at all, and a reviewer, a hint or the rule's late load finds the miss. Signals: 'without first reading', 'plain-words voice rule', 'domain.md', a Tenant GLOSSARY.md read after the draft, a reviewer correcting wording or a term the doc already settles, 'explained X without reading the overview'. Since PR #3753 (2026-11-28) the digest, audit-skills and frictions-to-fixes Skills (and the survey brief) say to read the Journal glossary first, covering script and Bash writes the guard misses.
 surface: safe
 status: open
 related:
@@ -32,6 +32,9 @@ fixes:
   - pr: 3476
     date: "2026-11-18"
     summary: "tenant-glossary-guard denies an Edit or Write under layers/<tenant>/ until that Tenant's GLOSSARY.md was read in full; it fails open."
+  - pr: 3753
+    date: "2026-11-28"
+    summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
   - session: session_013zxzeRzd6VkoZYwUYQuzAn
     date: "2026-11-16"
@@ -228,3 +231,8 @@ occurrences:
     severity: minor
     description: "Wrote 14 Journal Inventory notes and summaries without reading layers/journal/GLOSSARY.md, which the tenant-glossary rule asks for."
     solution: "Name the Journal glossary in audit-skills step 5 (issue #3705 covers the late-rule problem)."
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: nit
+    description: "I edited Journal layer code before reading layers/journal/GLOSSARY.md, and read it only after the tenant-glossary rule loaded. Nothing conflicted, but the rule says read it before working on a Tenant."
+    solution: "Read the layer glossary when the plan names a layer, before the first edit under it."

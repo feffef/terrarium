@@ -46,3 +46,13 @@ occurrences:
     severity: minor
     description: "PR opening for UI-visible branches needs owner confirmation of unshown text and unchanged looks; the skill gives no step to show these before the build, so it surfaces late."
     solution: "Add to the clear-backlog grilling step that visitor-visible prose edits are shown as a sample sentence with the pick."
+  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
+    date: "2026-11-28"
+    severity: minor
+    description: "I built the Journal card the issue described (loads-only subagent block), and the owner dropped the block after the screenshot. That cost a second screenshot round and a second gate run."
+    solution: "Before building, ask what the owner wants the card to show for a subagent, not only how."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: minor
+    description: "My throwaway sample replaced the Digest row with plain rows, so the real build differed and the owner needed a second screenshot round."
+    solution: "Brief samples to keep the real component markup, or flag known differences when asking approval."
