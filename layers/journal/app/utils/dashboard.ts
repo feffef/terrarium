@@ -402,6 +402,22 @@ export function digestList<T extends { path: string; summary?: string; descripti
     }))
 }
 
+// Newest-first Digests grouped by UTC month, for the archived Space's headings.
+export function digestMonths<T extends { date: string }>(
+  entries: T[],
+): { key: string; label: string; items: T[] }[] {
+  const months: { key: string; label: string; items: T[] }[] = []
+  for (const e of entries) {
+    const key = e.date.slice(0, 7)
+    if (months.at(-1)?.key !== key) {
+      const label = new Date(`${key}-01T00:00:00Z`).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+      months.push({ key, label, items: [] })
+    }
+    months.at(-1)!.items.push(e)
+  }
+  return months
+}
+
 // The digest dates either side of `date` (any input order), so a permalink can
 // step through days instead of dead-ending.
 export function digestNeighbours(dates: string[], date: string): { older: string | null; newer: string | null } {

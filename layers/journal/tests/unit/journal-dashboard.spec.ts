@@ -15,6 +15,7 @@ import {
   countFrictions,
   digestAnchor,
   digestList,
+  digestMonths,
   digestNeighbours,
   frictionsByDay,
   summaryParagraphs,
@@ -743,6 +744,18 @@ describe('digestList', () => {
       { date: '2026-07-05', summary: 'day five desc', doc: pages[3] },
       { date: '2026-07-04', summary: '', doc: pages[4] },
       { date: '2026-07-03', summary: 'day three', doc: pages[2] },
+    ])
+  })
+})
+
+describe('digestMonths', () => {
+  it('groups newest-first Digests under one UTC month each, keeping their order', () => {
+    const entry = (date: string) => ({ date, summary: '', doc: { path: `/digests/${date}` } })
+    const list = [entry('2026-11-02'), entry('2026-10-31'), entry('2026-10-01'), entry('2026-07-28')]
+    expect(digestMonths(list)).toEqual([
+      { key: '2026-11', label: 'November 2026', items: [list[0]] },
+      { key: '2026-10', label: 'October 2026', items: [list[1], list[2]] },
+      { key: '2026-07', label: 'July 2026', items: [list[3]] },
     ])
   })
 })
