@@ -40,10 +40,10 @@ harvests both.
    as `stopped: <why>` atop step 3's file.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
    cluster: a `## <name>` line, then `label:`
-   (product or workflow), `entries:` (their numbers), `sessions:` (a count), one
-   `field: evidence` line per test below (`unbuilt`, `unfiled`, `unrejected`,
-   `ledger`, `unacted`, and `simplifying` for a workflow cluster only) and `verdict:` `open` or
-   `dropped <test>`.
+   (product or workflow), `entries:` (their numbers, comma-separated),
+   `sessions:` (a count), one `field: evidence` line per test below (`unbuilt`,
+   `unfiled`, `unrejected`, `ledger`, `unacted`, and `simplifying` for a
+   workflow cluster only) and `verdict:` `open` or `dropped <test>`.
    A dropped cluster needs only the failed test's evidence. Evidence is what you
    read or ran, and a search that printed nothing is not evidence until you know
    its pattern can match. Do not filter script output with `head` or `tail`.
