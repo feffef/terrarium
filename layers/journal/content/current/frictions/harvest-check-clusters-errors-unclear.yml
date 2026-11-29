@@ -15,3 +15,8 @@ occurrences:
     severity: nit
     description: "harvest check-clusters errors name neither the comma separator for entries nor the computed session count, so two checker reruns were needed."
     solution: "Print the accepted form and the computed count in the message (retro issue 3704)."
+  - session: session_013zxzeT1afmhCEEjW9FRwmP
+    date: "2026-11-28"
+    severity: minor
+    description: "check-clusters rejected the sessions count twice without saying which count was right, and a cluster overlap I made had to be found by hand."
+    solution: "Print the expected count in the error (already filed as issue 3704)."

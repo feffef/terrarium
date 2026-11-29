@@ -72,7 +72,7 @@ const onrampCards = computed(() => {
 // joins by reading the same one rather than re-implementing it (issue #450).
 // The state machine, the hash mirroring, and the scroll preservation all live in
 // the composable (auto-imported from app/composables/accordionDeepLink.ts).
-const { isOpen, toggle } = useAccordionDeepLink(() => route.path)
+const { openAnchor, isOpen, toggle } = useAccordionDeepLink(() => route.path)
 
 // No cast: `collections.skills`/`collections.sessions` are this Tenant's own
 // literal collection keys, so `data.value.{skills,sessions}` already carry the
@@ -126,6 +126,17 @@ const sessionView = computed(() => {
 // Same `v-show` reasoning: on a phone seven open-ended digest rows pushed the session log off-screen.
 const DIGESTS_VISIBLE = 3
 const showAllDigests = ref(false)
+// The archived Space holds months of Digests, so it groups them under UTC month headings instead of the fold above.
+// The newest month starts open; opening a Digest, by a #digest-… link too, opens its month.
+const digestGroups = computed(() =>
+  space === 'archived' ? digestMonths(digests.value) : [{ key: '', label: '', items: digests.value }],
+)
+const monthToggled = ref<Record<string, boolean>>({})
+const monthOpen = (key: string, i: number) => monthToggled.value[key] ?? i === 0
+watch(openAnchor, (anchor) => {
+  const month = /^digest-(\d{4}-\d{2})-/.exec(anchor ?? '')?.[1]
+  if (month) monthToggled.value[month] = true
+})
 const sessionKindCounts = computed(() => kindCounts(sessions.value))
 
 const dailyFrictions = computed(() => frictionsByDay(sessions.value))
@@ -220,40 +231,47 @@ useSeoMeta({
         A plain recap of what changed across the project each day — click any day
         to read the full story.
       </p>
-      <ul class="digest-list">
-        <li
-          v-for="(d, i) in digests"
-          v-show="showAllDigests || i < DIGESTS_VISIBLE || isOpen(digestAnchor(d.date))"
-          :id="digestAnchor(d.date)"
-          :key="d.doc.path"
-          class="digest"
-          :class="{ open: isOpen(digestAnchor(d.date)) }"
-        >
-          <!-- The copy control is a SIBLING of the row's disclosure, not a child
-               of it — see JournalCopyLink's header for why (issue #450). -->
-          <div class="drow-wrap">
-            <JournalDisclosure
-              class="drow"
-              :expanded="isOpen(digestAnchor(d.date))"
-              @toggle="toggle(digestAnchor(d.date))"
-            >
-              <span class="digest-date">{{ d.date }}</span>
-              <span class="digest-summary">{{ d.summary }}</span>
-              <span class="caret" aria-hidden="true">{{ isOpen(digestAnchor(d.date)) ? '▾' : '▸' }}</span>
-            </JournalDisclosure>
-            <JournalCopyLink class="drow-copy" :anchor="digestAnchor(d.date)" what="digest" />
-          </div>
-          <Transition :css="false" @enter="expandOnEnter" @leave="expandOnLeave">
-            <div v-if="isOpen(digestAnchor(d.date))" class="digest-body-clip">
-              <div class="digest-body">
-                <ContentRenderer :value="d.doc" />
-              </div>
+      <template v-for="(g, gi) in digestGroups" :key="g.key">
+        <h3 v-if="g.label" class="mhead">
+          <button type="button" :aria-expanded="monthOpen(g.key, gi)" @click="monthToggled[g.key] = !monthOpen(g.key, gi)">
+            <span class="caret" aria-hidden="true">{{ monthOpen(g.key, gi) ? '▾' : '▸' }}</span> {{ g.label }}
+          </button>
+        </h3>
+        <ul v-show="!g.label || monthOpen(g.key, gi)" class="digest-list">
+          <li
+            v-for="(d, i) in g.items"
+            v-show="g.label || showAllDigests || i < DIGESTS_VISIBLE || isOpen(digestAnchor(d.date))"
+            :id="digestAnchor(d.date)"
+            :key="d.doc.path"
+            class="digest"
+            :class="{ open: isOpen(digestAnchor(d.date)) }"
+          >
+            <!-- The copy control is a SIBLING of the row's disclosure, not a child
+                 of it — see JournalCopyLink's header for why (issue #450). -->
+            <div class="drow-wrap">
+              <JournalDisclosure
+                class="drow"
+                :expanded="isOpen(digestAnchor(d.date))"
+                @toggle="toggle(digestAnchor(d.date))"
+              >
+                <span class="digest-date">{{ d.date }}</span>
+                <span class="digest-summary">{{ d.summary }}</span>
+                <span class="caret" aria-hidden="true">{{ isOpen(digestAnchor(d.date)) ? '▾' : '▸' }}</span>
+              </JournalDisclosure>
+              <JournalCopyLink class="drow-copy" :anchor="digestAnchor(d.date)" what="digest" />
             </div>
-          </Transition>
-        </li>
-      </ul>
+            <Transition :css="false" @enter="expandOnEnter" @leave="expandOnLeave">
+              <div v-if="isOpen(digestAnchor(d.date))" class="digest-body-clip">
+                <div class="digest-body">
+                  <ContentRenderer :value="d.doc" />
+                </div>
+              </div>
+            </Transition>
+          </li>
+        </ul>
+      </template>
       <button
-        v-if="digests.length > DIGESTS_VISIBLE && !showAllDigests"
+        v-if="space === 'current' && digests.length > DIGESTS_VISIBLE && !showAllDigests"
         type="button"
         class="show-all-sessions"
         @click="showAllDigests = true"
@@ -467,6 +485,23 @@ h1 {
 .digests { margin-top: 1.75rem; }
 .panel-intro { margin: 0 0 0.95rem; color: var(--jd-muted); font-size: 0.92rem; line-height: 1.5; }
 .digest-list { list-style: none; margin: 0; padding: 0; }
+.mhead { margin: 0; border-top: 1px solid var(--jd-line); }
+.mhead:first-of-type { border-top: 0; }
+.mhead button {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 0.6rem 0.2rem;
+  text-align: left;
+  font-family: var(--jd-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--jd-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.mhead button:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 2px; }
 /* scroll-margin-top: breathing room when a deep-linked digest is scrolled to the viewport top. */
 .digest { border-top: 1px solid var(--jd-line); scroll-margin-top: 1.5rem; }
 .digest:first-child { border-top: 0; }

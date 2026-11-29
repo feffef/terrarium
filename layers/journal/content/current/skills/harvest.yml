@@ -14,8 +14,8 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-11-28"
-  text: "Turns recent ideas into well-formed, distinct proposals that wait for the owner. It stops early with a free-text reason on every recent run, short of its quota, and its list reading is costly."
+  date: "2026-11-29"
+  text: "Files up to ten source-cited Seedling issues, and the last run's five were well formed and two have since been approved. It keeps stopping early with no stated reason and may skim the digest rather than read it in pages."
 
 observations:
   - date: "2026-11-13"
@@ -127,3 +127,57 @@ observations:
       cost hold on a run that fills quota, a tracker search for duplicates of
       #3700 to #3704 and #3722 to #3724, and the 11-26 stop reason and its 14065
       second duration.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeT1afmhCEEjW9FRwmP (11-28),
+      session_013zxzeP4F3aYSUT97sA7pou (11-27) and
+      session_013zxzeSJY7CjGgJdwhJmTgV (11-26). The 11-28 run started at
+      17:05Z after dfe0538ae (15:45Z, PR #3750, merged as cbd09a84e), so it
+      ran on the text that names a digest page size of about 200 lines; 11-27
+      ran before it, 11-26 before fef027a5d. The Skill promises up to ten
+      well-formed Seedling issues from the digest and open-issue list, with a
+      stated stop reason.
+
+      watchFor verdicts. 1 Stop reason: failed for 11-28 (the log says "13
+      clusters checked, 5 passed, 8 dropped" with no reason; 13 is neither a
+      filled quota nor 30 clusters; the 4th run in a row with an unstated or
+      free-text stop, 11-27 saying "digest and code checks used up the run
+      budget"; the checks file is not in the log, so the `stopped:` line is
+      unverified; 11-26 couldn't tell). 2 Seedlings exist and are well formed:
+      held (#3758 to #3762, all created 11-28 17:11Z, each with the run's
+      header on line 1, harvested key lines, why, source, Verified and
+      Assumption bullets and three open questions; #3758 to #3760
+      ready-for-human, #3761 and #3762 now ready-for-agent after two owner
+      comments each). 3 No whole issue list read: couldn't tell. 4 No
+      duplicates: held on a title spot check only; closed not_planned issues
+      were not searched.
+
+      Silent failure, n=1, unverified inference: the 11-28 log's Read count is
+      7 and docsRead lists 7 docs, so the 115-entry list and 1521-line digest
+      were apparently not read with paged Read as steps 1 and 3 say (Bash was
+      29 calls). On 11-27, Read was 7 against 3 docs. The summary says it
+      "read the whole list and the 1521-line digest". The risk is the token
+      cap again and no evidence of a full read. Delivery stands: the 14-day
+      `--grep=harvest` shows only forward fixes and prunes (0b94c4aa4,
+      cbd09a84e), no revert.
+
+      Repeats: early stop with a free-text or unstated reason in 4 of 4 runs
+      (quota of 10 not reached, 5, 3 and 4 filed), already on #3729 where the
+      run was added today; read-first docs late (git-conventions and
+      github-integration) in 3 of 3; `check-clusters` rejecting the sessions
+      count twice with no expected count printed (open #3704, which the 11-28
+      retro skipped correctly); the 11-27 digest read over the token cap,
+      fixed by #3750 and not recurring on 11-28 (n=1 held). The 11-26 run's
+      durationSec of 14065 against 315 and 367 is an outlier with unknown
+      cause. Role names up to ten Seedlings and omits the optional retro
+      Seedling, which is acceptable; gist current. Grade routine, unchanged.
+      The audit suggests no watchFor retirement: item 1 failed and items 3 and
+      4 are only partly tested.
+
+      Idea: make `check-clusters` accept only `stopped: quota`, `stopped: 30
+      clusters` or `stopped: budget <n> clusters` and fail when the line is
+      missing, printing a filled example and the expected session count.
+
+      Next focus: a tracker search for earlier not-planned duplicates of #3758
+      to #3762, and whether the 11-28 list and digest were read by paged Read
+      or Bash.

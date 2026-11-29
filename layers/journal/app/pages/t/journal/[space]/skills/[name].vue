@@ -21,6 +21,9 @@ const allSessions = recentSkillSessions(sessions, name, Infinity)
 const allObservations = [...skill.observations].sort((a, b) => b.date.localeCompare(a.date))
 const showAllSessions = ref(false)
 const showAllObservations = ref(false)
+const allIdeas = skillStartedIdeas(sessions, name)
+const showAllIdeas = ref(false)
+const ideas = computed(() => (showAllIdeas.value ? allIdeas : allIdeas.slice(0, CAP)))
 const recent = computed(() => (showAllSessions.value ? allSessions : allSessions.slice(0, CAP)))
 const observations = computed(() => (showAllObservations.value ? allObservations : allObservations.slice(0, CAP)))
 
@@ -48,9 +51,12 @@ useSeoMeta({ title: `${name} · journal/${space}` })
     <section class="block">
       <div class="section-head">
         <h2>Recent sessions</h2>
-        <span class="count">{{ allSessions.length }} logged</span>
+        <span class="count">{{ allSessions.length }}/{{ sessions.length }} sessions</span>
       </div>
-      <p class="panel-intro">The latest logged sessions that used this Skill. Each links to its log.</p>
+      <p class="panel-intro">
+        The latest logged sessions that used this Skill, out of all sessions logged here. The Journal keeps
+        about the last 7 days of sessions. Each links to its log.
+      </p>
       <ul v-if="recent.length" class="rows">
         <li v-for="s in recent" :key="s.session">
           <span class="row-date">{{ s.startedAt.slice(0, 10) }}</span>
@@ -60,6 +66,26 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       <p v-else class="empty">No logged session in this Space used it.</p>
       <button v-if="!showAllSessions && allSessions.length > CAP" type="button" class="show-all" @click="showAllSessions = true">
         Show all {{ allSessions.length }}
+      </button>
+    </section>
+
+    <section v-if="allIdeas.length" class="block">
+      <div class="section-head">
+        <h2>Ideas</h2>
+        <span class="count">{{ allIdeas.length }} noted</span>
+      </div>
+      <p class="panel-intro">Ideas that agents noted in sessions this Skill started; newest first. Each links to its session.</p>
+      <ul class="rows">
+        <li v-for="(idea, i) in ideas" :key="i">
+          <span class="row-date">{{ idea.date }}</span>
+          <span>
+            {{ idea.note }}
+            <NuxtLink :to="`/t/journal/${space}#${idea.anchor}`" :aria-label="`Source session, ${idea.date}`">source →</NuxtLink>
+          </span>
+        </li>
+      </ul>
+      <button v-if="!showAllIdeas && allIdeas.length > CAP" type="button" class="show-all" @click="showAllIdeas = true">
+        Show all {{ allIdeas.length }}
       </button>
     </section>
 

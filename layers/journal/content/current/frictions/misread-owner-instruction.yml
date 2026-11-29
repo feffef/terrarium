@@ -54,3 +54,8 @@ occurrences:
     severity: minor
     description: "The owner's reply picked neither of my two sub-choices (glossary and exemption edit, page order), yet I built on my recommendations; CLAUDE.md says ask again or hold."
     solution: "Ask each open question again in one line before building, or build only the part that does not depend on them."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: nit
+    description: "Treated the owner's reply as accepting all picks while Q15, accept my picks for the rest, was not literally answered."
+    solution: "Fold the accept-the-rest line into the answer format so a full answer always covers it."

@@ -56,3 +56,8 @@ occurrences:
     severity: nit
     description: "Retro (both reviewers): hooks demanded a rule-use echo round trip on each Bash call, and the hand-off format changed between the first brief and a later message (structured output, then a JSON file with a one-line reply)."
     solution: "Fold the rule-use echo into the final call for reviewers, and state the findings-file hand-off once in reviewPrompt()."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro, Spec reviewer: the first review turn returned a structured schema and every resume asked for a JSON file plus one line, so two hand-off formats in one run cost turns."
+    solution: "Use the findings-file format from the first round on, in reviewPrompt() of .claude/workflows/clear-backlog-build.js."

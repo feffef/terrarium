@@ -29,3 +29,8 @@ occurrences:
     severity: nit
     description: "Posted the first Seedling pass without a body check for angle brackets until check-body rejected a bare date placeholder; repaired before posting."
     solution: "None needed; check-body worked as designed."
+  - session: session_013zxzePWGjCPCYSLJmPMmmJ
+    date: "2026-11-28"
+    severity: nit
+    description: "The explore agent's first issue comment was blocked by the angle-bracket guard and had to be reposted."
+    solution: "Mention the bare angle-bracket rule in the explore brief."

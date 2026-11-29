@@ -83,3 +83,13 @@ occurrences:
     severity: nit
     description: "Retro (Both reviewer): for a 2-line diff the reviewer paid three reads and two rule-use echo calls; its single nit was a small re-find. The re-check brief naming the diff range worked well."
     solution: "Skip the code-review Skill section read and the rule-use echo for a Both reviewer on a diff at or under the simple-change bar."
+  - session: session_013zxzeSNzFS3pFsxSWmEuYC
+    date: "2026-11-28"
+    severity: nit
+    description: "Code-review's Spec agent flagged nits already known from the fact-check; running it after the checker duplicated work on a one-file diff."
+    solution: "For a one-file post, step 9 could say code-review is the fact-check, or name which of the two a content-only diff needs."
+  - session: session_013zxzeQXqFgSJQrDyLQLxJW
+    date: "2026-11-28"
+    severity: minor
+    description: "Fixing first-review findings made a 12-line follow-up, over the simple-change bar, so a second full code-review round was needed."
+    solution: "Fold review fixes into one commit, and count the follow-up's lines before choosing own-read."

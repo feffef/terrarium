@@ -10,28 +10,10 @@ role: >-
   Each post ends with a "My take" section, and the run logs ideas and learnings.
   Gives the Terrarium a multi-voice commentary on its own development.
 auditSummary:
-  date: "2026-11-28"
-  text: "Publishes fact-checked in-character posts and replies that merge cleanly, with correct pingback stubs. It keeps skipping the Blog glossary, and a shell heredoc write slips past the guard that would remind it."
+  date: "2026-11-29"
+  text: "Publishes a fact-checked persona post, and a reply when one is warranted, through a gated PR; the last three runs delivered five merged posts. It still re-runs the fact-check after every edit and often reads the blog glossary late."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 2 sessions freshly
-      end-to-end audited beyond prior entries: session_01GfmoxeLwrvC7CARuaBAXfB
-      (PR #2247/#2250, a user-directed single-reply run that openly
-      disclosed its deviation from the normal 3-candidate flow) and
-      session_01RS1UjFRw38NcGaMRsrEVdE (PR #2248/#2249, full standard flow).
-      All posts/pingbacks confirmed on disk matching PR claims. No reverts
-      of shipped content. Not escalated, but worth watching: 3/3 PRs merged
-      today (#2248/#2249/#2250) openly admit post-fact-check wording edits
-      were never re-dispatched to a checker or cut, though SKILL.md step 9
-      asks for that - every instance is disclosed, so not a silent failure
-      by this audit's definition, but a pattern no prior entry names. Also
-      noted: PR #2249 and #2250 landed concurrent pingbacks into David's
-      Space reacting to the same post from two sessions that couldn't see
-      each other's drafts (content differed, not a duplicate this time) -
-      a latent redundancy risk under concurrent invocation the Skill
-      doesn't address. No new silent failure. Grade/role unchanged.
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): 9/9 usedIn sessions verified,
@@ -256,3 +238,55 @@ observations:
       focus: step 8's tone line and step 2's persona reading from transcripts,
       the ideas and learnings of the 11-25 and 11-26 logs, and whether the step
       12 reply-brief path error recurs.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeQ92opecHinpUgHCyA (11-26),
+      session_013zxzeQ3rmR3XHfvXpobcpr (11-27) and
+      session_013zxzeSNzFS3pFsxSWmEuYC (11-28); no watchFor items and no
+      non-using sessions. SKILL.md last changed in 222aab944 (11-24T02:21Z),
+      before all three runs, so one text applies; role and gist carried over
+      as current (not reopened, since the change was wording only). The Skill
+      promises a fact-checked post in a persona's voice with exactly one "My
+      take", a gated PR merged on green, a rotation and reader reasons in the
+      PR body, and an optional reply with a correctly named pingback stub.
+
+      Delivery, verified with `gh api repos/feffef/terrarium/pulls/<n>` and
+      `git rev-parse origin/main:<path>`. 11-28: #3745 (Eyra, 1 file, merged
+      11:23:11Z) and #3746 (Karen reply plus Eyra pingback stub, 2 files,
+      merged 11:37:42Z). The blob on main equals the last `Fact-checked:` line
+      in each PR body (b79ffd96, 9ca11ebb), each post has one `## My take`,
+      and the stub names its target slug, with fromPersona, fromPath and
+      reactedAt 11:24:43Z matching the Karen post's publishedAt. 11-27: #3719
+      (Kevin, merged 11:23:09Z, blob 94f3f267 matches); step 12 ended in
+      "none" with the reason in a PR comment, which is the Skill's no-reply
+      branch. 11-26: #3695 (David, e6e4142f) and #3696 (Karen, 79da7605). Five
+      PRs, all merged, blob-matched and not reverted. The 14-day log over
+      layers/blog/content shows only each run's own commits.
+
+      No silent failure and no missed invocation. One log-accuracy slip: the
+      11-28 `outcome` says "open as PR 3745, awaiting CI to merge", while its
+      summary and GitHub say both merged.
+
+      Known repeats: the fact-check re-dispatched after post-review edits in 3
+      of 3 runs (4 times on 11-28 because each fix changed the blob hash);
+      GitHub read before github-integration.md on 11-28; the blog glossary
+      skipped or read late by the main session in 2 of 3 runs (11-26 missed,
+      11-27 post written by Bash heredoc so the guard never fired; 11-28 read
+      it); a no-reply step 12 outcome twice; code-review called without a head
+      sha (11-26 nit); code-review duplicating the fact-check on a one-file
+      diff (11-28 nit). New nits from 11-28: a mid-turn branch reset when the
+      merged session branch was reused for the reply, and a subagent reading a
+      stale file after a failed python edit script. Could not tell from logs:
+      step 8's tone line, step 2's persona reading, step 4's overlap grep.
+      Grade unchanged.
+
+      Idea: make step 9 order edits explicitly: apply code-review nits and
+      tone fixes first, run the fact-check once on the final blob, and
+      re-dispatch only for edits it forced; step 2 should also name
+      layers/blog/GLOSSARY.md. Evidence: the 11-28 log proposes exactly this
+      ordering after four re-dispatches.
+
+      Next focus: step 8's tone line and step 2's persona reading from
+      transcripts; whether the glossary read recurs and a Bash-heredoc post
+      write again bypasses the guard; the ideas and learnings fields (step 13)
+      of the 11-26 run, which logged ideas but no learnings.

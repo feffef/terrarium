@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "First pagesRead left out two pages the run edited (Testing, Headless browser checks) because I only grepped them; the Spec reviewer caught it."
     solution: "orient.ts could name the Where next pages a change will edit so they are read whole in step 3."
+  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
+    date: "2026-11-28"
+    severity: minor
+    description: "The run entry's pagesRead missed four pages the change touched or overlapped; the Spec and Standards reviewers caught it, not me."
+    solution: "List pages the Where next swaps remove and the overlapping draft when writing pagesRead."

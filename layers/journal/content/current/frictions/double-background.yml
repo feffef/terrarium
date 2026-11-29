@@ -172,3 +172,8 @@ occurrences:
     severity: nit
     description: "A Bash call with run_in_background plus a trailing & was denied by the double-background guard; resent plainly."
     solution: "Pass run_in_background alone."
+  - session: session_013zxzeRuABPzCAHRFWrpMG7
+    date: "2026-11-29"
+    severity: nit
+    description: "Passed run_in_background together with a text-level ampersand on one gate command; the double-background guard refused and I resent it plainly."
+    solution: "Pass run_in_background alone, as the guard says."

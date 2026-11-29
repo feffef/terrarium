@@ -2,7 +2,8 @@ name: clear-backlog-review-round-low-yield
 surface: safe
 summary: The first review round of clear-backlog branches mostly re-found nits, or its Spec reviewer repeated the Standards findings, at a large subagent cost.
 cause: "Each branch gets a Standards and a Spec reviewer in round one by rule; the gate and unit specs caught the real failures, and the reviewers raised nits or each other's findings. Signals: 'round-1 reviews re-found only nits', 'Spec findings duplicated Standards', 'same as Standards'."
-status: open
+status: tracked
+ref: "#3774"
 related:
   - entry: followup-review-overcost
     rule: That entry is a review that cost far more than it found on a tiny first push or small follow-up; here a normal first round on larger branches found little.
@@ -39,3 +40,13 @@ occurrences:
     severity: nit
     description: "Review value across the run: the Standards and Spec rounds each caught one real defect on the harvest and rules branches (a false ledger cause, stale clauses); the Both round on the small branch only re-found a nit."
     solution: "Keep the Standards plus Spec pair for branches above the simple-change bar; the Both round is the cheap path for small ones."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro on review value: round 1 caught a defect in 2 of 7 branches (journal glossary line read by the wrong agent; --dry-run false positive in the new hook) and only nits elsewhere; the Spec and Standards reviewers of a 25-line gate change re-found two small nits."
+    solution: "Keep the review loop; the evidence shows it catches real defects on logic and Skill-structure changes. A skip for tiny diffs is unproven."
+  - session: session_013zxzePWGjCPCYSLJmPMmmJ
+    date: "2026-11-28"
+    severity: minor
+    description: "Retro, evidence on review value: in this run both review rounds (6 agents, about 510k tokens) found only nits and no defect or spec mismatch on two small, owner-settled changes."
+    solution: "Consider small: true for a change whose brief settles every choice; weigh against the review as a safety net before cutting it."

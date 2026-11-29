@@ -18,12 +18,26 @@ const notes = computed(() => sessionNotes(data.value ?? []))
 const NOTES_VISIBLE = 20
 const showAllIdeas = ref(false)
 const showAllLearnings = ref(false)
+
+// Ideas by the Skill that started their session (#3700); learnings stay unfiltered.
+const triggerFilter = ref('all')
+const triggerChips = computed(() => ideaTriggerChips(notes.value.ideas))
+const ideaRows = computed(() => {
+  let matched = 0
+  return notes.value.ideas.map((item, i) => {
+    const match = triggerFilter.value === 'all' || (item.trigger ?? IDEAS_NO_TRIGGER) === triggerFilter.value
+    return { item, i, match, rank: match ? matched++ : -1 }
+  })
+})
+const matchedIdeas = computed(() => ideaRows.value.filter((r) => r.match).length)
+
 // The button leaves the DOM once clicked; hand focus to the first note it revealed.
 async function revealNotes(list: 'ideas' | 'learnings') {
   if (list === 'ideas') showAllIdeas.value = true
   else showAllLearnings.value = true
   await nextTick()
-  document.querySelectorAll(`#${list}-h + .notes li`)[NOTES_VISIBLE]?.querySelector<HTMLElement>('a')?.focus()
+  const at = list === 'ideas' ? ideaRows.value.find((r) => r.rank === NOTES_VISIBLE)?.i : NOTES_VISIBLE
+  if (at !== undefined) document.querySelectorAll(`#${list}-list li`)[at]?.querySelector<HTMLElement>('a')?.focus()
 }
 
 // Keyed by list and index: several notes can share one session.
@@ -67,8 +81,16 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
       </nav>
 
       <h2 id="ideas-h">Ideas <span class="n">{{ notes.ideas.length }}</span></h2>
-      <ol v-if="notes.ideas.length" class="notes">
-        <li v-for="(item, i) in notes.ideas" v-show="showAllIdeas || i < NOTES_VISIBLE" :key="i">
+      <div v-if="triggerChips.length > 1" class="trigger-chips" role="group" aria-label="Filter ideas by the Skill that started the session">
+        <button type="button" :aria-pressed="triggerFilter === 'all'" @click="triggerFilter = 'all'">
+          all {{ notes.ideas.length }}
+        </button>
+        <button v-for="c in triggerChips" :key="c.key" type="button" :aria-pressed="triggerFilter === c.key" @click="triggerFilter = c.key">
+          {{ c.key === IDEAS_NO_TRIGGER ? 'other (no trigger)' : c.key }} {{ c.count }}
+        </button>
+      </div>
+      <ol v-if="notes.ideas.length" id="ideas-list" class="notes">
+        <li v-for="{ item, i, match, rank } in ideaRows" v-show="match && (showAllIdeas || rank < NOTES_VISIBLE)" :key="i">
           <button
             type="button"
             class="note-copy"
@@ -100,13 +122,13 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
           <NuxtLink class="src" :to="`/t/journal/${space}#${item.anchor}`" :aria-label="`Source session, ${item.date}`">{{ item.date }} →</NuxtLink>
         </li>
       </ol>
-      <button v-if="notes.ideas.length > NOTES_VISIBLE && !showAllIdeas" type="button" class="show-all" @click="revealNotes('ideas')">
-        Show all {{ notes.ideas.length }} ideas
+      <button v-if="matchedIdeas > NOTES_VISIBLE && !showAllIdeas" type="button" class="show-all" @click="revealNotes('ideas')">
+        Show all {{ matchedIdeas }} ideas
       </button>
       <p v-else-if="!notes.ideas.length">No ideas logged in this Space yet.</p>
 
       <h2 id="learnings-h">Learnings <span class="n">{{ notes.learnings.length }}</span></h2>
-      <ul v-if="notes.learnings.length" class="notes">
+      <ul v-if="notes.learnings.length" id="learnings-list" class="notes">
         <li v-for="(item, i) in notes.learnings" v-show="showAllLearnings || i < NOTES_VISIBLE" :key="i">
           <button
             type="button"
@@ -154,6 +176,19 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
   border-top: 1px solid var(--jd-line);
   font-size: 0.92rem;
 }
+.trigger-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.trigger-chips button {
+  font-family: var(--jd-mono);
+  font-size: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  color: var(--jd-muted);
+  background: var(--jd-surface);
+  border: 1px solid var(--jd-line);
+  border-radius: var(--jd-radius);
+  cursor: pointer;
+}
+.trigger-chips button:hover { border-color: var(--jd-accent); }
+.trigger-chips button[aria-pressed="true"] { color: var(--jd-accent); border-color: var(--jd-accent); }
 .show-all {
   font: inherit;
   font-size: 0.85rem;

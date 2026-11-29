@@ -9,32 +9,10 @@ role: >-
   gated PR on green (ADR-0003/0004), filing an issue only for a factual conflict
   it can't resolve. Use it when docs and code drift apart.
 auditSummary:
-  date: "2026-11-28"
-  text: "Sweeps the docs and lands real fixes through a gated PR, and its checker keeps wrong findings out of PRs. It rejects most of what its reviewers propose, and reviewers sometimes run out of budget before covering every Skill."
+  date: "2026-11-29"
+  text: "Sweeps the docs for wrong or stale claims and lands the survivors in one gated PR; the last three runs delivered. Most reviewer findings are rejected on check, and the run's coverage line is sometimes missing, so the next sweep cannot tell what was already read."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check): the predicted risk named
-      2026-10-18 materialized on the first live run after the fix.
-      session_019U9RYQ9iFv8fwp2VQvwGny (2026-10-18, PR #2237, the first
-      usedIn session to start after PR #2205 merged) hit a NEW silent
-      failure: `scripts/session/save-handback.ts`'s `finalText()` returns
-      undefined whenever the subagent's last assistant record contains any
-      `tool_use` block, but a subagent hand-back in this harness *is* a
-      `SubagentHandback` tool call, so the script can never succeed for the
-      actual reply mechanism it exists to extract. Confirmed by reading the
-      script directly and by the session's own friction ("save-handback.ts
-      failed on every reviewer... so I retyped the pool by hand", severity
-      minor) and `learnings` entry. This is the Friction Ledger's 9th
-      occurrence of `findings-retyped-by-hand` across 4 fix attempts
-      (#1699, #1768, #2060, #2205) - escalated as new issue #2262 (no
-      duplicate open issue found via search_issues and a local open-issues
-      scan; #2196 itself is closed). PR #2237's actual fix content was
-      otherwise genuine (verified against live PR bodies). Other 9 usedIn
-      sessions and the revert sweep stayed clean. Grade/role unchanged
-      (routine) - this is a shared-script mechanism bug, not audit-docs's
-      own design.
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): all 10 usedIn sessions
@@ -267,3 +245,60 @@ observations:
       whether Agent A's orphan grep over all docs/agents/* ran (needs the
       reviewer reply or its commands), and whether the Skills and Inventory
       entries left unread on 11-27 get covered next run.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeSUNxM2snCnM3Wwi6o (11-26),
+      session_013zxzePiPyk1zG2CKhVGEzg (11-27) and
+      session_013zxzePb2iHVgvh4p9Sa7hk (11-28); no watchFor items. The audit
+      read all three logs, SKILL.md and git on origin/main. The Skill promises
+      a sweep of the docs by reviewer subagents, a checker pass that keeps
+      only findings that survive, a single gated PR for the survivors, and a
+      `Covered:` line in the log summary so the next run can skip or target
+      areas. Text in effect: 11-26 ran on the de721b803 text, 11-27 on
+      6910dae27, and 11-28 is the first run on b32d3fa49 (PR #3735), which
+      tells reviewers the bar and bars edits to an Inventory entry's watchFor.
+      Nothing in the logs contradicts it, but no reviewer reply text is
+      logged, so whether the brief carried the bar is unverified.
+
+      Delivery held. 11-28 landed PR #3737 (guards.md and the clear-backlog
+      SKILL.md, 2 files, matches filesEdited) and PR #3738 (the ADR-0004
+      repoint across adr-0004.md, adr-0004-human-merge.md and
+      0004-objective-safety-gate.md). The latter is a Human-only path and the
+      log says it merged; who merged it was not checked. 11-27 is PR #3716;
+      11-26 opened no PR because 7 of 7 findings were wrong. No revert
+      follows. The guards.md line from #3737 was later rewritten, not
+      reverted: 8b995a750 (#3741) deleted the hook it named. That is a drift
+      race, not a Skill failure.
+
+      Two new silent failures, both n=1 and minor. The 11-28 summary has no
+      `Covered:` line (grep returns 0), although step 6.3 asks for it even on
+      a no-PR run, so the next run's step 1.1 grep finds no coverage for that
+      day. Its verdict counts are also vague: "3 confirmed or
+      confirmed-with-correction, and the rest were wrong or needed an owner
+      choice", with no CONFIRMED, CONFIRMED-BUT and WRONG split. This is the
+      second sighting of missing counts (11-20 earlier).
+
+      Known repeats: the checker rejects most findings (7 of 10 on 11-27, 7 of
+      7 on 11-26, about 8 of 11 on 11-28), so the reviewer-bar text from #3735
+      has not visibly helped on its first run. Reviewers covered only part of
+      their areas (11-27 and 11-28). The `Covered:` line names docs absent
+      from docsReadBySubagents (11-26, an eleventh sighting). Hook-demanded
+      ADR reads came late (11-27, 11-28). The hand-typed handback seen on
+      11-26 did not recur.
+
+      Could not tell: whether Agent A's orphan grep over docs/agents ran (no
+      commands logged), and whether reviewers' unread lists exist (no reviewer
+      replies in logs). Inventory entries
+      (`layers/journal/content/current/skills/*.yml`) appear in neither
+      docsRead list, so Inventory coverage is unshown. Role and gist were not
+      re-read; earlier notes found the role omits the human-merged escalation
+      PR as a nit. Grade unchanged (routine; all three runs are scheduled).
+
+      Idea: make step 6.3's log text a one-line template, `Verdicts C/CB/W:
+      n/n/n. Covered: ...`, and give each reviewer an explicit assigned-file
+      list with a file budget, so unread files are known and reported.
+      Evidence: the 11-28 summary lacks both, and 11-27 logs the same coverage
+      friction.
+
+      Next focus: whether reviewers' own unread lists exist in logs and
+      whether Agent A's orphan grep ran; Inventory-entry coverage.

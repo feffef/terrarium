@@ -1,7 +1,7 @@
 name: dispatch-read-guard-deny
 surface: guard-or-hook
 summary: Agents called a subagent or workflow before reading the dispatch-subagents Skill, so a safety check refused the call and they had to retry.
-cause: "PR #2550's guard denies the first Agent, Workflow or SendMessage call until the dispatch-subagents Skill is read; agents reach the dispatch first (often a Skill's saved workflow such as clear-backlog-explore, or the visitor dispatches) and resend after reading. Signals: 'dispatch-read guard blocked', 'blocked ... until I read dispatch-subagents', a dispatch repeated unchanged."
+cause: "PR #2550's guard denies the first Agent, Workflow or SendMessage call until the dispatch-subagents Skill is read; agents reach the dispatch first (often a Skill's saved workflow such as clear-backlog-explore, or the visitor dispatches) and resend after reading. Signals: 'dispatch-read guard blocked', 'blocked ... until I read dispatch-subagents', a dispatch repeated unchanged. Since PR #3751 (2026-11-28) the guard also accepts a read through the .claude/skills path."
 status: open
 ref: "Comes from PR #2550, the fix for briefs written without the Skill. Issue #2580 closed not planned on 2026-10-27: the owner accepts the one-retry cost; saved workflows stay unexempted, since clear-backlog-build takes orchestrator-written briefs."
 related:
@@ -11,6 +11,7 @@ notes: |-
   2026-11-04 reopened: fix #2768 (2026-11-02) merged after the owner accepted it on 2026-10-27.
   2026-11-18 owner decision (#3425): the prune trial of 2026-11-14 (184c36f06) cut the read-first lines of #2768, #3136 and #3196, and the denial share rose from 22.3% to 43.1%; one short line, "Read the `dispatch-subagents` Skill before your first dispatch.", is restored in visitor-loop, blog-post, clear-backlog and glassbox-curate.
   2026-11-28 issue #3732: guard ignores a read through the .claude/skills symlink (a distinct mechanism from the accepted cost; guard is Human-only); status unchanged
+  2026-11-29 survey: issue #3732 closed completed by PR #3751 (2026-11-28T15:46:10Z), recorded in fixes.
 fixes:
   - pr: 2768
     date: "2026-11-02"
@@ -21,17 +22,10 @@ fixes:
   - pr: 3196
     date: "2026-11-12"
     summary: "clear-backlog SKILL.md says to read dispatch-subagents first."
+  - pr: 3751
+    date: "2026-11-28"
+    summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeSQbFaEpMZykiSinsq
-    date: "2026-11-14"
-    severity: nit
-    description: "Ran git status and branch before reading git-conventions.md, and dispatched the first subagent before reading dispatch-subagents; the guard blocked it and I retried."
-    solution: "Read both docs at session start for a digest run; the Skill could name them."
-  - session: session_013zxzeQWcqG69ABe1v6X1WD
-    date: "2026-11-14"
-    severity: nit
-    description: "The dispatch-read guard blocked the first three-agent dispatch until dispatch-subagents was read, costing a retry of three long briefs."
-    solution: "The visitor-loop Skill should name dispatch-subagents in step 2 so it is read before the briefs are written."
   - session: session_013zxzeS7ZJqB5FMcd5d5fza
     date: "2026-11-15"
     severity: nit
@@ -217,3 +211,8 @@ occurrences:
     severity: nit
     description: "First dispatch of the blind reader was blocked because I read the dispatch-subagents Skill through the .claude/skills path, not the .agents/skills path the guard checks."
     solution: "Make the dispatch-read guard accept the .claude/skills symlink path too."
+  - session: session_013zxzeSW2vaNGY9ceZ1axaa
+    date: "2026-11-28"
+    severity: nit
+    description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents before writing the brief."
+    solution: "Read dispatch-subagents right after the glassbox-update Skill loads, since it always dispatches a Scout."

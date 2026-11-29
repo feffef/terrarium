@@ -4,11 +4,6 @@ summary: Clear-backlog orchestrators wrote status lines or vague pointers to ope
 cause: "clear-backlog SKILL.md says to write only questions, needs and the report in chat; sessions write short status lines while agents run and later refer to open questions without repeating them in full. Signals: 'wrote several short status lines while agents ran', 'against clear-backlog's chat rules', 'said the questions were open without repeating them'."
 status: open
 occurrences:
-  - session: session_013zxzeT5pQrVtuNLAzUQRaP
-    date: "2026-11-14"
-    severity: nit
-    description: "I wrote short status lines between steps while agents worked, though clear-backlog says to write only questions, needs and the report."
-    solution: "Stay silent between tool calls unless a question or needs-owner item exists."
   - session: session_013zxzeNxx3w5ES8hysf6R4P
     date: "2026-11-18"
     severity: nit
@@ -34,3 +29,8 @@ occurrences:
     severity: nit
     description: "Kept making tool calls (verifying hand-backs, sending resumes) while question Q9 was pending, against the clear-backlog rule to ask with no tool calls."
     solution: "Cut the rule's no-tool-call clause, or say it applies only to the grilling round."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: minor
+    description: "Wrote per-agent status lines to the owner (gates passed, re-checks clean) though the Skill says to write none while agents work."
+    solution: "End the turn without text on routine progress; write only for questions, needs-owner, failures and the report."

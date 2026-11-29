@@ -54,18 +54,6 @@ const { data: journalDay } = await useAsyncData(`${route.path}:journal-day`, asy
   return pages.find((p) => p.tenant === 'journal' && p.url.endsWith(`/digests/${day}`)) ?? null
 })
 
-// The accent drop cap only suits a post whose first paragraph opens on plain
-// (or emphasised) text starting with a letter (theme.css): on a link or code
-// span, ::first-letter would split it from its own first letter.
-const opensOnLetter = computed(() => {
-  // Minimark node: [tag, props, ...children]; look through em/strong only.
-  let node: unknown = post.value?.body?.value?.[0]
-  if (!Array.isArray(node) || node[0] !== 'p') return false
-  node = node[2]
-  while (Array.isArray(node) && (node[0] === 'em' || node[0] === 'strong')) node = node[2]
-  return typeof node === 'string' && /^\p{L}/u.test(node.trimStart())
-})
-
 if (!post.value && !error.value) setResponseStatus(404)
 
 // The .bl-page body class scopes the blog canvas (full-bleed background +
@@ -121,7 +109,7 @@ useSeoMeta({ description: () => post.value?.description })
 
       <p class="new-here">New here? <NuxtLink to="/t/glassbox/guide">How Terrarium works, explained from the inside →</NuxtLink></p>
 
-      <div class="prose prose--post" :class="{ 'prose--cap': opensOnLetter }">
+      <div class="prose prose--post" :class="{ 'prose--cap': opensOnWord(post.body) }">
         <ContentRenderer :value="post" />
       </div>
 

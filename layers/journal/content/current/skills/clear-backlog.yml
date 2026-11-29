@@ -8,22 +8,10 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-11-28"
-  text: "Triages the open issues, asks the owner once and lands the chosen fixes, with reviews that catch real defects. It sometimes offers the owner an option whose premise it never checked, costing a question and a fix round."
+  date: "2026-11-29"
+  text: "Turns the backlog into reviewed, merged PRs with the owner deciding the open questions, and the last runs delivered every PR. It sometimes narrates status to the owner while waiting and repeats claims it has not checked."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 2 sessions freshly
-      end-to-end audited: session_01TJH95qkztCQJ8PF6G6pvqs (PRs
-      #2240-#2246, all verified merged with gate-then-verdict-then-merge
-      ordering intact) and session_01JygBaHorymh1xgVBsaTh3E (PRs
-      #2215-#2217, including a correct human-merge deferral for a
-      Human-only path). Other 8 usedInLogs sessions reconfirmed clean via
-      a 2-week revert/regression sweep - no regression of prior fixes
-      found. Known historical failures (#1840 unreviewed self-merge, a
-      skipped explore pass) stay fixed. No new silent failure. Grade/role
-      unchanged (specialist).
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): issue #2232's fix (PR #2240,
@@ -245,3 +233,54 @@ observations:
       open question, not offered as picks. Importance specialist, unchanged.
       Next focus: the ruleUse and subagent bulk of both logs, and whether the
       triage flag fires on a grill with no writes.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of three owner-invoked runs:
+      session_013zxzeQLTeC8GETW73Aho8C (QLTe, 11-26 20:59Z), NjMk
+      (session_013zxzeNjMkETRciBPKPEja5, 11-28 14:38Z) and PWGj
+      (session_013zxzePWGjCPCYSLJmPMmmJ, 11-28 22:03Z); no watchFor items. The
+      only SKILL.md change since 18b36e659 is 94290b6e5 (PR #3737, 11-28
+      04:10Z), one wording change in step 3.5 ("`Both` on a `small` branch");
+      QLTe started before it but the change is trivial, so one text applies.
+      The Skill promises an explore sweep, owner questions, builds in
+      worktrees with fresh review rounds, merged PRs with decisions in the
+      body, and no status lines or tool calls while waiting on the owner.
+
+      Delivery held and stands. PWGj merged #3763 and #3764 (22:23Z, 22:24Z),
+      closing #3755 and #3756; each issue has one explore comment with the
+      right header, and the PR bodies carry decisions, judgement calls and a
+      "Human-only paths: None" line. NjMk merged 7 PRs (#3748 to #3754, 15:33Z
+      to 15:46Z, merged_by feffef); the other 8 sweep issues were fixed.
+      #3729 (ready-for-human, parked by the owner) remains open. Per the
+      log, GitHub auto-handled only #3728 and #3714 needed a manual step. No
+      revert in the 14-day search; the QLTe delivery was checked in the
+      earlier audits.
+
+      Findings. Silent failure candidate, n=1: NjMk's toolCounts show
+      `create_pull_request: 7` but `subscribe_pr_activity: 1`, so 6 of 7 PRs
+      were not subscribed (unverified beyond counts; the PRs merged within 13
+      minutes). Repeats at n=3: status lines to the owner while agents work
+      (NjMk friction), tool calls while a question was pending (QLTe), an
+      unverified premise restated to the owner (NjMk told the owner #3728's
+      log was "6 hours late" when the explore result said 5 days, and its
+      #3729 question was written in jargon and cost two rounds), and
+      read-first docs late in all three runs (PWGj "still did not read it"
+      after the hook reminder). Single sightings: merging two Human-only
+      branches into one PR without telling the owner (allowed by step 1, so a
+      communication gap), and a 60 KB `--triage` summary that cost two Reads.
+
+      Review value: PWGj's two rounds (6 agents, about 510k tokens by its own
+      estimate) found only nits on two owner-settled changes; NjMk round 1
+      caught real defects in 2 of 7 branches; QLTe's rounds each caught one.
+      The rounds are worth keeping, but a two-line owner-settled branch gets
+      nothing from the pair. Role (42 words) and gist are current; grade
+      specialist, unchanged.
+
+      Idea: in step 2's verify sentence add that an `optionChecks` entry
+      marked unverified, or any restated figure such as "6 hours late", is
+      settled by grep or the explore result before it reaches a question, or
+      goes to the owner as an open question rather than a pick.
+
+      Next focus: the ruleUse and subagent bulk of NjMk and QLTe; whether the
+      1 subscribe call against 7 PRs in NjMk was a real miss, by checking its
+      events; whether `--triage` flagged a grill with no writes.
