@@ -470,7 +470,7 @@ describe('tinkerfund Tenant', async () => {
       expect(await page.getByRole('list', { name: 'Backers also backed' }).locator('h3').allTextContents()).toEqual(['Unhurried Kettle', 'Indoor Hammock'])
       await page.getByRole('button', { name: 'More One stapler' }).click()
       // The Lamp's Pledge already pays for domestic shipping, so only the Stapler adds any.
-      await expect.poll(() => page.locator('.summary').textContent()).toMatch(/Subtotal\s*€86\s*Shipping to Domestic\s*€4\s*Estimated total\s*€90/)
+      await expect.poll(() => page.locator('.summary').textContent()).toMatch(/Subtotal\s*€86\s*Shipping to Germany \(domestic\)\s*€4\s*Estimated total\s*€90/)
       expect(await page.locator('.summary .nudge').count()).toBe(0)
       expect(await page.locator('.summary .earned').textContent()).toContain('Bundle discount earned')
       await page.getByLabel('Estimate shipping to').selectOption('europe')
@@ -487,7 +487,7 @@ describe('tinkerfund Tenant', async () => {
       await expect.poll(h1).toBe('Shipping')
       // The bundle's 5% adds to the Stapler's own 10%: 15% of €76. The Lamp's Pledge earns it
       // by the €5 top-up, and like any term a Pledge holds it covers all its goods: 5% of €32.
-      await expect.poll(() => page.locator('.summary').textContent()).toMatch(/Subtotal\s*€86\s*Discount\s*−€13\s*Shipping to Domestic\s*€4\s*Total\s*€77/)
+      await expect.poll(() => page.locator('.summary').textContent()).toMatch(/Subtotal\s*€86\s*Discount\s*−€13\s*Shipping to Germany \(domestic\)\s*€4\s*Total\s*€77/)
       expect(await page.locator('.summary .deals li').allTextContents()).toEqual(['A tenth off the stapler (active, automatic)', 'Stapler and lamp together (active bundle)'])
       await page.getByLabel('Europe').check()
       await expect.poll(() => page.locator('.pledge', { hasText: 'Last-Minute Lamp' }).textContent())

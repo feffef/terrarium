@@ -9,13 +9,11 @@ const { link } = useTinkerfundSpace()
 const money = useTinkerfundMoney()
 const locale = useTinkerfundLocale()
 const record = computed(() => {
-  const ended = props.cards.filter((c) => c.status.state === 'ended')
-  const funded = ended.filter((c) => c.status.outcome === 'funded').length
   const raised = props.cards.reduce((sum, c) => sum + c.pledged, 0)
   const backers = props.cards.reduce((sum, c) => sum + c.backers, 0)
   return [
     tinkerfundCount(props.cards.length, 'Campaign'),
-    ended.length && `${funded} funded, ${ended.length - funded} unfunded`,
+    tinkerfundTallyText(tinkerfundTally(props.cards), ['live', 'funded', 'unfunded']),
     props.cards.length && `${money(raised)} raised`,
     props.cards.length && tinkerfundCount(backers, 'Backer', locale.value),
   ].filter(Boolean).join(' · ')

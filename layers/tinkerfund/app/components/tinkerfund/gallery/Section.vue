@@ -156,7 +156,7 @@ const cartRecommendations = computed(() => [
   <div v-else-if="id === 'account'" class="stack narrow">
     <p class="chips"><TinkerfundPledgeState v-for="state in PLEDGE_STATES" :key="state" :state="state" /></p>
     <TinkerfundPledgeList :pledges="account.rows" />
-    <TinkerfundPledgeEditor v-if="account.lamp && account.entry" :campaign="account.entry.campaign" :pledge="account.lamp" zone="Domestic" />
+    <TinkerfundPledgeEditor v-if="account.lamp && account.entry" :campaign="account.entry.campaign" :pledge="account.lamp" zone="Germany (domestic)" />
     <div><TinkerfundPledgeCancel :reference="FIXTURE.lamp.pledge" :title="FIXTURE.lamp.title" /></div>
   </div>
 

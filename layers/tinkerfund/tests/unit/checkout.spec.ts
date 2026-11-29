@@ -82,16 +82,16 @@ describe('quoting a checkout', () => {
     expect(moved).toMatchObject({ subtotal: 3, shipping: -2, total: 1 })
     const money = (amount: number) => `€${amount}`
     const rows = (q: ReturnType<typeof quote>, zone: string) => tinkerfundShippingRows(q.groups, zone, money)
-    expect(rows(moved, 'Domestic')).toEqual([{ label: 'Shipping change, now to Domestic', amount: '−€2' }])
+    expect(rows(moved, 'Germany (domestic)')).toEqual([{ label: 'Shipping change, now to Germany (domestic)', amount: '−€2' }])
     expect(rows(quote({ cart: more, pledges: [mugs], zone: 'europe' }), 'Europe')).toEqual([{ label: 'Shipping to Europe', amount: '—' }])
-    expect(rows(quote(), 'Domestic')).toEqual([{ label: 'Shipping to Domestic', amount: '€7' }])
+    expect(rows(quote(), 'Germany (domestic)')).toEqual([{ label: 'Shipping to Germany (domestic)', amount: '€7' }])
 
     // A new Pledge's shipping and a moved Pledge's change stay apart in the totals.
     const mixed = quote({ cart: [cart[0]!, ...more], pledges: [mugs], zone: 'domestic' })
     expect(mixed.shipping).toBe(3)
-    expect(rows(mixed, 'Domestic')).toEqual([
-      { label: 'Shipping to Domestic', amount: '€5' },
-      { label: 'Shipping change, now to Domestic', amount: '−€2' },
+    expect(rows(mixed, 'Germany (domestic)')).toEqual([
+      { label: 'Shipping to Germany (domestic)', amount: '€5' },
+      { label: 'Shipping change, now to Germany (domestic)', amount: '−€2' },
     ])
   })
 

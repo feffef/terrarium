@@ -25,13 +25,13 @@ many one Backer may take. **Add-ons** can join a Reward, and you can add
 
 Everything you choose for one Campaign becomes one **Pledge**. You can change
 or cancel a Pledge until the Campaign ends. Shipping is a flat rate for your
-**shipping zone**: Domestic, Europe or Rest of world.
+**shipping zone**: Germany (domestic), Europe or Rest of world.
 
 ## When you are charged
 
 Your payment stays **pending** until the Campaign is Funded. If it ends
-Unfunded, you are not charged. Prices are in euros and include everything
-there is to include.
+Unfunded, you are not charged. Prices are in euros and do not include
+shipping, which is added at checkout.
 
 ## Stretch goals
 
