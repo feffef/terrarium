@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRSBie5H3UHjwcfbwR
 startedAt: 2026-11-29T07:33:24Z
-endedAt: 2026-11-29T07:47:22Z
+endedAt: 2026-11-29T07:51:28Z
 kind: autonomous
 goal: Keep the Glass Box textbook in step with main
-status: in-review
-outcome: "PR #3780 opened with the update; gate green, review clean, waiting for CI and merge"
-summary: Scheduled glassbox-update run (no human prompts; the schedule is the only instruction). Pinned 81 guide pages to main a28ede62, re-lined four pages the script leaves alone because of edited ranges, and ran sonnet claim checkers on 47 pages. They found stale excerpts and prose on about ten pages and one wrong filename (file-routing), all fixed after I confirmed them in the source. The Scout found one new topic, added to the memory page. update.yml dates the five rotation pages. No Lesson is over the word limit. pnpm gate:scoped was green and code-review (Standards and Spec) found nothing hard; two small tidy-ups landed after it. All work was agent-initiated under the Skill's allowance.
+status: completed
+outcome: "PR #3780 merged: guide pages re-pinned and corrected"
+summary: Scheduled glassbox-update run (no human prompts; the schedule is the only instruction). Pinned 81 guide pages to main a28ede62, re-lined four pages the script leaves alone because of edited ranges, and ran sonnet claim checkers on 47 pages. They found stale excerpts and prose on about ten pages and one wrong filename (file-routing), all fixed after I confirmed them in the source. The Scout found one new topic, added to the memory page. update.yml dates the five rotation pages. No Lesson is over the word limit. pnpm gate:scoped was green and code-review (Standards and Spec) found nothing hard; two small tidy-ups landed after it. All work was agent-initiated under the Skill allowance; the PR merged after CI was green.
 prs:
   - "3780"
 docsRead:
@@ -76,17 +76,21 @@ frictions:
   - description: The update script's advance skips pages with an edited range and leaves their old revision; the page test then failed with "not in the file at revision", which does not name the stale pin.
     solution: Have the script list unpinned pages, or the test message name the revision mismatch.
     severity: nit
-durationSec: 839
+durationSec: 1084
 models:
-  claude-sonnet-5-5: 132
+  claude-sonnet-5-5: 152
 toolCounts:
   Read: 6
-  Bash: 53
-  Skill: 5
+  Bash: 59
+  Skill: 6
   Agent: 9
   Edit: 1
   mcp__github__create_pull_request: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__github__pull_request_read: 1
+  mcp__github__add_issue_comment: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/guide/pages/verification/10.merge-gate.md
@@ -424,63 +428,63 @@ subagents:
     durationSec: 28
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 4.1
+    tokenShare: 3.7
   - type: general-purpose
     task: Claim check group 1
     model: sonnet
     durationSec: 81
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 6
+    tokenShare: 5.5
   - type: general-purpose
     task: Claim check group 2
     model: sonnet
     durationSec: 162
     toolCalls: 28
     modelCalls: 23
-    tokenShare: 8.6
+    tokenShare: 7.9
   - type: general-purpose
     task: Claim check group 3
     model: sonnet
     durationSec: 237
     toolCalls: 35
     modelCalls: 25
-    tokenShare: 11.4
+    tokenShare: 10.5
   - type: general-purpose
     task: Claim check group 4
     model: sonnet
     durationSec: 165
     toolCalls: 37
     modelCalls: 25
-    tokenShare: 10.1
+    tokenShare: 9.3
   - type: general-purpose
     task: Claim check group 5
     model: sonnet
     durationSec: 113
     toolCalls: 21
     modelCalls: 16
-    tokenShare: 5.9
+    tokenShare: 5.4
   - type: general-purpose
     task: Claim check group 6
     model: sonnet
     durationSec: 134
     toolCalls: 30
     modelCalls: 23
-    tokenShare: 8
+    tokenShare: 7.3
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.3
+    tokenShare: 3
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 59
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 4.3
+    tokenShare: 4
 gitBranch: claude/relaxed-einstein-tqmx1v
 entrypoint: remote_trigger
 cliVersion: 2.1.332
