@@ -9,25 +9,10 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-11-28"
-  text: "Every recent run logged and landed honestly. Its flag that subagent rule ratings were answered is true in name only, since most recent logs have subagent entries with missing ratings."
+  date: "2026-11-29"
+  text: "Every logged session in the window produced a log on main, and the long-running problem of subagent ratings was resolved by removing the ratings. The remaining slip is calling log-session by hand after a merge, which a new Stop hook now backstops."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 33 sessions checked (10
-      usedInLogs read in full + 23 nonUsersInWindow) plus a 658-commit
-      2-week sweep for cross-session log edits. All 10 usedInLogs logs
-      schema-complete with honest, often self-critical frictions and
-      correct `Claude-Session:` commit trailers (multi-commit files all
-      self-amended by their own session, not edited by another). The sweep
-      found 2 apparent cross-session edits, both a disclosed,
-      owner-approved one-off schema migration (session_015dUGRadEQP1bvv6KytKLXT
-      migrating session_01NVG22rfEsjhW9zkcCco6W8's log) - not an undisclosed
-      violation. All 23 nonUsersInWindow sessions have a real, committed,
-      non-stub log (via close-session's transitive invocation, the
-      already-tracked #1915 tagging gap). No new silent failure, no new
-      missed invocation. Grade/role unchanged (essential).
   - date: "2026-10-21"
     note: >-
       Self-check, 10/10 newest invocations and the 24 nonUsers all clean -
@@ -230,3 +215,59 @@ observations:
       friction texts and PR diffs against summaries, and a subagent transcript
       to confirm whether the three-block cap or the fail-open causes the unrated
       entries.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of all 38 runs in the window; no watchFor items. The
+      audit did not diff PR contents against summaries. The text changed in
+      8fe711d19 (PR #3742, 11-28 08:45Z, "Remove subagent rule rating
+      machinery"): step 3's "A subagent answers for itself (the SubagentStart
+      note)" became "A subagent's loads are logged without ratings, so don't
+      collect its view". Nine runs started after it; the other 29 were graded
+      on the earlier text. The Skill promises an authored log of goal,
+      outcome, summary and every friction that lands on main with the
+      mechanical trace.
+
+      Delivery held. All 38 logs exist on origin/main with status completed,
+      landedBy Stop and close-session and log-session in skillsUsed (28
+      autonomous, 9 interactive, 1 delegated). The 38 logs claim 51 PR numbers
+      and all appear as `#N` in the last 3000 origin/main subjects. The newest
+      run claims 16 archive moves and `git show --stat 53e996462` shows 17
+      files, which is 16 renames plus the new Digest. No revert in 14 days;
+      the commits touching it are the Stop-hook ones (caf8be6a4, d81816da9,
+      e07fab04b, 5c8be8919).
+
+      The repeated silent failure about subagent ratings is resolved by
+      deleting the machinery. In the 29 earlier runs, 20 had subagent entries
+      with `answered: true` and loaded rules unrated (for example
+      session_013zxzeQLTeC8GETW73Aho8C has a workflow-subagent entry at 18 of
+      22 unrated). #3742 removed the ratings rather than fixing the hook, and
+      in the 9 later runs every subagent entry is `answered: false`, so the
+      flag no longer overstates completeness. The earlier cause hypotheses
+      (the three-block cap, fail-open on a missing transcript) are moot. The
+      state of #3727, #3741 and #3742 on GitHub could not be read here
+      (GraphQL is blocked), so that is unverified. The Inventory
+      `auditSummary` that said the flag was "true in name only" is stale and
+      is replaced today.
+
+      Known repeat, count now 3: invoking log-session directly after a merge
+      (session_013zxzeNzjxhJGhG6XbWHDf3 on 11-27 and
+      session_013zxzeQLTeC8GETW73Aho8C on 11-26, plus the 11-28 note's
+      mention). SKILL.md lines 18 to 19 and 29 to 32 state the rule, and #3728
+      added a Stop hook for the no-log case; no recurrence in the 9 runs after
+      it, too few to call it fixed. Two frictions touch log-session:
+      session_013zxzeSJY7CjGgJdwhJmTgV (11-26) reported the log authored after
+      a refusal (moderate; its rule-rating cause is gone), and
+      session_013zxzePo4mtQsMpDHLLDFmb (11-26, major) was a human-prompted
+      closure that is a close-session gap. A visitor-loop non-user session
+      logged through close-session, so it is not a missed invocation. Role and
+      gist are current. Grade essential, unchanged.
+
+      Idea: add the Stop-hook case to SKILL.md in one line, "A directly
+      invoked log-session after a merge is refused; invoke close-session", or
+      cut the "re-invoking is safe" ambiguity in lines 29 to 32. Evidence: two
+      refusals and one owner-prompted closure despite lines 18 to 19.
+
+      Next focus: friction texts beyond the moderate, major and
+      log-session-keyword set; PR diffs against summaries; whether #3728's
+      Stop hook cuts "log-session called directly" frictions over more
+      post-11-28 runs; the state of #3727.

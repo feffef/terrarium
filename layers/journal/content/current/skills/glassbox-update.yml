@@ -10,20 +10,10 @@ role: >-
   page, for glassbox-curate. Fired by a Routine; keeps Glass Box honest as the
   Platform changes.
 auditSummary:
-  date: "2026-11-28"
-  text: "Keeps the textbook's claims honest: recent runs fixed false claims and merged cleanly. Whether it really reads commit history by concept before judging pages cannot be seen in the logs, and its first subagent call is often blocked."
+  date: "2026-11-29"
+  text: "Keeps the Glass Box pages in line with the repo and the last three runs all merged cleanly, with a real stale excerpt fixed in one. Its commit scout reads only commit stats on large ranges and is blocked on its first dispatch every time."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 7/7 usedInLogs sessions
-      checked - the newest, session_0148agurVWH8QQeSkGCDm23e (PR #2244,
-      2026-10-18), freshly audited end-to-end: the content commit is
-      exactly the claimed 25-file pure revision/revisionDate pin with no
-      prose changes, the pin commit is real. 6 others independently
-      re-confirmed (PR existence/merge, pin-commit reality) plus a fresh
-      revert sweep - no revert found. No new silent failure. Grade
-      unchanged (specialist).
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): 8 usedIn sessions (not 4), 1
@@ -248,3 +238,58 @@ observations:
       whether the step 3 by-concept read happens (sample one page's diff against
       a claim), what orient.ts --index and the Scout range returned, and whether
       the 11-27 stale-excerpt fix is in cbc646489.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeNcnMkgSejraf9DmiH (11-26, PR #3691),
+      session_013zxzePYUBsXDVMueBkH5Ax (11-27, PR #3717) and
+      session_013zxzeSW2vaNGY9ceZ1axaa (11-28, PR #3740); no watchFor items
+      and no non-using sessions. SKILL.md in effect for all three is 6bc87aae4
+      (11-25), whose diff is the "add it if absent" wording; db1ae608 is the
+      PR #3668 merge, so the earlier "not reconciled" note is closed. The
+      Skill promises a one-way sync of the Glass Box to the repo: a Scout
+      reads every commit since the last pin, pages are flagged and checked,
+      the pin moves, and the PR merges itself.
+
+      Delivery held. 11-28, PR #3740 (merge 71cc98af5): 85 files, +173/-173,
+      being 84 guide pages plus update.yml; excluding revision, revisionDate
+      and lines lines the guide-page diff is empty, a pure re-pin matching "no
+      prose changed", and update.yml has exactly 5 `checked` dates moved from
+      11-11 and 11-12 to 11-28. 11-27, PR #3717 (bedf9eefc): 85 files, the
+      cloud-sessions GraphQL clause is gone (`grep -ic graphql
+      docs/agents/environment-caveats.md` returns 0), the "product before
+      workflow clusters" phrase is removed from the harvest page's `teaches`,
+      and the inspect-session excerpt is re-lined from 40-47 to 40-46; this
+      confirms the earlier unverified "stale excerpt fixed" claim. 11-26, PR
+      #3691 (c5ce78233), is still on main. No revert; update.yml lists 84 of
+      85 pages and the unlisted one (web-standards/15.responsive-layout) was
+      created after the run began.
+
+      New finding, silent failure and partial, self-reported, n=1: on 11-28
+      the step 3 Scout "reads every commit in that range, all paths", yet the
+      summary says "A Scout subagent found no new topic (it read commit stats,
+      not full diffs)". It ran 18 seconds with 8 tool calls against 58 commits
+      in `e701b430..afd8b877`. Nothing observable was missed: the non-journal
+      commits in the range include no clear new topic and "friction-ledger" is
+      already a cited term. Earlier Scouts took 21 to 35 seconds, so the
+      shallow read is probably the norm and is only now admitted; the brief
+      sets no per-commit depth.
+
+      Known repeats: the dispatch-read guard blocked the first Agent call (the
+      Scout) in all 3 runs, now a count of 3 against 2 before, and every log
+      proposes naming the dispatch-subagents read in step 3; the code-review
+      call lacked the head sha on 11-28 (n=3 with 11-25 and 11-22); the step 3
+      by-concept read is unconfirmed (8 runs unconfirmed or skipped); what
+      `orient.ts --index` returned and the Scout's range are unrecorded (n=9).
+      Role names the sync, pinning, flagging, the Scout and the self-merging
+      PR but omits Long lessons (step 6); that is within limits. Gist is
+      current. Grade routine, unchanged.
+
+      Idea: add "read dispatch-subagents" before the Scout in step 3, which
+      has cost one blocked call in 3 of 3 runs, and one line saying the Scout
+      reads full diffs of non-journal commits only, about 18 of the 58 commits
+      on 11-28.
+
+      Next focus: whether the step 3 by-concept read changes any page, by
+      sampling one prose-flagged page's diff against a claim; the Scout's
+      actual range and depth from its transcript; the PR #3740 verdict
+      comment, not fetched here.

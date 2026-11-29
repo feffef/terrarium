@@ -9,22 +9,10 @@ role: >-
   PR, except a trial changing an ADR or its summary rule starts only with a
   Trusted user and a human merges it.
 auditSummary:
-  date: "2026-11-28"
-  text: "Opens and judges trials on measured rates, and each landed run did what its log says. Its judging relies on remembering earlier runs, and a rate doubling in the newest judgement was accepted without a confirmed issue."
+  date: "2026-11-29"
+  text: "Opens one trial per run and lands a gated PR that marks the covered ledger entries, and the last three runs all did. A recent run saved little because it cut text an earlier trial had already trimmed."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 8/8 usedInLogs sessions
-      checked. Issue #2228 (line-delta misreport, flagged "still
-      uncorrected" in the 2026-10-18 entry) is now resolved: PR #2245
-      (merged) corrected `.agents/prune-trials.yml`'s close-session entry
-      to the true "59 lines to 40 (-19)" - confirmed on the live ledger.
-      The newest session, session_01VcVVq7cXavEqXGmXucBLbK (PR #2252),
-      checked in full: correctly deferred its Human-only-touching PR to a
-      human merge (confirmed via the real merge commit's human author),
-      honest frictions logged. No reverts of any judged trial verdict in
-      the 2-week sweep. No new silent failure. Grade/role unchanged.
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): 8/8 usedIn verified, all 4
@@ -227,3 +215,57 @@ observations:
       focus: the SHA each probe reports, whether a retire issue or Inventory
       idea exists, and whether the survey-brief rate rise produced an issue
       under section 1.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeRCqnsnapQCvq1q748 (11-26),
+      session_013zxzeQUGwaWUa1tvt7hn43 (11-27) and
+      session_013zxzeQXqFgSJQrDyLQLxJW (11-28); no watchFor items and no Next
+      focus line carried. SKILL.md last changed in 8ad7600ff (11-22), before
+      all three runs, so they were graded on the current text. The audit read
+      all three logs through frictions, tool counts and filesEdited. The Skill
+      promises one trial per run: cut one problem's instructions to their
+      goal, mark the covered ledger entries on-trial, land a gated PR, and
+      judge earlier trials only once they are due.
+
+      Delivery held, checked in git. 11-28, PR #3747 (merge f6f817ed3): `git
+      diff --numstat` on dispatch-subagents/SKILL.md gives 37 added and 42
+      deleted and `wc -w` goes from 1129 to 1098, so -31 words, matching the
+      trial entry at .agents/prune-trials.yml lines 87 to 98 and the log (the
+      commit subject says -46 and is stale after the post-probe restore). Both
+      ledger entries, subagent-brief-defects and
+      subagent-brief-omits-verdict-ask, are on-trial with ref "Prune Trial
+      opened 2026-11-28", so the marking step held. 11-27, PR #3720
+      (260a46f35) cut 13 lines of pr-workflow.md, and 11-26, PR #3697
+      (7b9d964f9) cut 42 lines of verifying-ui-changes.md, both as logged.
+      `find-trial-window.ts` now lists three open trials, none yet judgeable
+      (verifying-ui from 11-29T12:21Z, pr-workflow from 11-30,
+      dispatch-subagents from 12-01), consistent with 11-28 judging nothing.
+      No revert in 14 days.
+
+      No silent failure and no missed invocation. Known repeats from the three
+      logs: ADR-0027 and ADR-0029 read after the first edit 1 of 3 (11-26);
+      git-conventions read after the first git write 1 of 3 self-reported; the
+      first code-review call blocked by the sha guard 2 of 3 (11-26, 11-27);
+      `git commit` chained with the background gate once (11-27); "proven
+      true" written before the probe returned once (11-27). On 11-28 the
+      review fix was a 12-line follow-up, over the simple-change bar, so a
+      second review round was needed.
+
+      New, minor, n=1: on 11-28 the search subagent ranked dispatch-subagents
+      by prose mass without knowing an earlier trial (PR #2324, judged 11-23)
+      had already cut it, so the run saved only 31 words. Step 2 bars only the
+      territory of trials still open at run start, not text a landed trial
+      cut. Cadence: all three runs opened a trial, so the retire signal is not
+      standing and the 11-24 and 11-25 silent failure stays at n=1. Could not
+      tell whether the 11-27 survey-brief rate rise (3.5% to 7.5%) produced an
+      issue (403), or what SHAs the probe reported. Role and gist are not
+      stale. Grade routine, unchanged.
+
+      Idea: add a clause to the step 2 search brief: skip any file a landed
+      trial's ledger ref or `git log -S` shows was pruned since a verdict, and
+      report each candidate's word count and last prune date. Evidence: 11-28
+      saved 31 of 1129 words on text already cut by #2324.
+
+      Next focus: probe-reported SHAs in subagent output, and whether the
+      11-27 survey-brief rate rise produced a step 1 issue (use MCP issue
+      search).

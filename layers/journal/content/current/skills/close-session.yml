@@ -9,26 +9,10 @@ role: >-
   the self-judged "invoke at closure" rule fire reliably; its invocation rate is the evidence for ADR-0009's choice
   of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-11-28"
-  text: "Lands a session log for every run, and all recent logs reached main. It is unreliable at re-closing after a merge: four sessions slipped and needed a hook reminder or the owner's prompt."
+  date: "2026-11-29"
+  text: "Every session in the window logged, usually seconds after its merge, and the one human-prompted closure and the re-close slips all came before a new Stop-hook check. The look-back step cannot be checked from logs, and the new hook has not yet met an owner merge."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 10/10 usedInLogs sessions
-      cross-checked against live GitHub state (`gh api .../pulls/<n>`):
-      every `status: completed` log's `endedAt` lands within seconds of its
-      last PR's real `merged_at`, 0/10 stale, several logs honestly
-      self-report lateness against other rules (not HUMAN-PROMPTED-CLOSURE
-      cases). This window's one humanPromptedClosures signal,
-      session_014uXxmT6359K4Z42a6We6Gh (2026-10-12), is the same session
-      already fully investigated and confirmed GENUINE in the 2026-10-13
-      entry - no new fact to add, still n=1, not re-escalated. The window's
-      1 notUsedWindow session (session_01NVG22rfEsjhW9zkcCco6W8) reconfirmed
-      equivalent-closure a further time, same pattern. orphanSuppressionLog
-      (2 entries, both already resolvedBy #736/#1063) and
-      manuallyRescuedClosures ([]) both clean. No new silent failure, no
-      new missed invocation. Grade/role unchanged (essential).
   - date: "2026-10-21"
     note: >-
       Self-check (audit-skills behaviour check), 10 newest invocations (PRs
@@ -176,3 +160,59 @@ observations:
       transcript-level order of events after each merge notification, and
       whether the four slips stopped after 11-27 or later sessions simply had no
       merges to test.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of all 38 runs in the window (11-26 02:07Z to 11-29
+      00:16Z); no watchFor items and no non-using sessions. The checker
+      extracted every log by script and read six in full (the newest, NjMk
+      with 7 PRs, PWGj with 2, the zero-friction Dependabot sweep, T1af and
+      Q2zB); the other logs were checked at field and friction-text level, so
+      that part is partial. SKILL.md last changed in 750d8edc0 (11-22), before
+      the earliest run, so one text applies. The Skill promises a log at the
+      end of work, a re-close after a merge, and honest frictions.
+
+      Delivery held. All 38 logs are completed with 1 to 31 journal commits on
+      origin/main each; 1 of 38 carries HUMAN-PROMPTED
+      (session_013zxzePo4mtQsMpDHLLDFmb, known). No PR listed in any log is
+      missing from main's merge commits (51 PR numbers, 3683 to 3765). Logs
+      land 17 to 45 seconds after the merge: #3765 merged 00:27:44Z, log
+      00:28:01Z; #3763 and #3764 merged 22:23Z and 22:24Z, log 22:24:52Z;
+      #3754 15:46:19Z, log 15:47:04Z. No revert; the 14-day search shows only
+      the Stop-hook commits d81816da9, caf8be6a4 and 5c8be8919.
+
+      New landing, not a failure: PR #3754 (merged 11-28 15:46Z, built in
+      NjMk) added Stop-hook checks. caf8be6a4 blocks when close-session ran
+      but no log was written (#3728), and d81816da9 (the fix for #3714) flags an
+      owner-run PR landing that had no close-session. It is not proven:
+      NjMk's own log says the notification wrapper in a real Stop transcript
+      is unverified. Merges since then were all agent-run with a prompt
+      re-close (PWGj, TESL); no owner merge has exercised it.
+
+      Known repeats. The re-invoke-after-merge slip appears in 3 logs
+      (session_013zxzeQLTeC8GETW73Aho8C, session_013zxzeNzjxhJGhG6XbWHDf3,
+      session_013zxzePo4mtQsMpDHLLDFmb), all on 11-26 or 11-27, with the owner
+      prompting the closure only in session_013zxzePo4mtQsMpDHLLDFmb. No slip
+      is logged after 11-27 01:01Z across 14 merge-bearing sessions, which is
+      promising but too few to call fixed. Step 2's look-back leaves no trace
+      in any log (38 of 38), and a zero-friction log looks the same as a
+      skipped look-back (the Dependabot sweep, 275 s, honest and short).
+      Hook-after-act frictions on git-conventions, github-integration and
+      triage-labels appear in at least 8 logs, several noting the call was
+      correct anyway. Step 1 held where tested: PWGj logs that it never read
+      the git and label docs even after the hook reminder, and NjMk logs an
+      unchecked claim.
+
+      Closure signals for the window: one orphan
+      (session_013zxzeRSWoXMFrjotsqrUF9, an interactive session that filed
+      #3741 and never logged; filed as #3766) and one human-prompted closure
+      (11-26, which predates #3754 and is the one named above). Role and gist
+      are current; grade essential, unchanged.
+
+      Idea: in step 3 add one sentence saying a merge notification means
+      invoke close-session before any other reply, and fold the untestable
+      step 2 into step 1; the new hook backstops the re-close, so the
+      instruction can be this short.
+
+      Next focus: transcript-level order of events after an owner-initiated
+      merge, to see whether d81816da9 fires in practice; full reads of the
+      roughly 32 logs only field-checked.

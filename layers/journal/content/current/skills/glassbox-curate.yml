@@ -21,8 +21,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-11-28"
-  text: "Improves the Glass Box guide well when a run changes sentences, with reviews and gates before merge. It often stops early and skips the checker and reader on rename-only work, which the Skill has no rule for."
+  date: "2026-11-29"
+  text: "Writes and reviews Glass Box lessons through a writer, checker and reader chain, and all seven PRs landed. In unattended runs it still stops early after a PR, and one run skipped the checking chain for a rename."
 
 observations:
   - date: "2026-11-07"
@@ -160,3 +160,58 @@ observations:
       Importance routine, unchanged. Next focus: the Inventory role and gist,
       whether the run tails hold anything, and whether the owner answered
       #3718's redirect question.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of four runs: session_013zxzePo4mtQsMpDHLLDFmb (11-26,
+      PRs #3692 to #3694), session_013zxzeR9wuoRUezpWhAdNaL (11-27, #3718),
+      session_013zxzeSL3eQmU15DFjqDwqw (11-27 to 11-28, #3726, human-driven)
+      and session_013zxzeSYNKHAFBxfHPQi9Qb (11-28, #3743 and #3744). All
+      started before 7840c419f (11-28 15:45Z, which adds "guide index read is
+      essential" to step 1), so they were graded on the db1ae6084 text. Role
+      and gist are current.
+
+      watchFor verdicts. 1 Review and gate before merge: held (#3744 has
+      `Reviewed:` and `Own-read:` lines and a green gate on its head; #3743
+      and #3718 likewise). 2 Writer, checker, fresh reader, nothing skipped:
+      failed in 2 of 4 (R9wu skipped them "because only link paths changed";
+      SL3e had no writer or checker; SYNK held but edited sentences after the
+      claim check with no second check). 3 Subject read through parts files:
+      held for SYNK and Po4m, link lines only for R9wu, guide pages only for
+      SL3e. 4 No-argument session continues: failed for SYNK, whose summary
+      says "I stopped to let the PR's checks come in rather than start another
+      run", which step 8 names as no reason to stop; it ran about 10,171 s and
+      idled about two hours after the owner's merge. 5 Run entry names the
+      item and the page ends with fewer items: couldn't tell, leaning failed
+      for R9wu (a bullet counter went 36 to 37, so the page grew; the counting
+      rule is ambiguous). 6 Instruction grilling: couldn't tell (no run had an
+      argument). 7 Docs before the first draft: held for SYNK, Po4m and R9wu,
+      failed for SL3e (writing-pages never read).
+
+      Delivery held: all 7 PRs are merge commits on origin/main, nothing
+      reverted, the Self-improvement Subject and
+      `web-standards/15.responsive-layout.md` exist.
+
+      New silent failure, n=1, on item 4 above: SYNK's summary says "Only one
+      run was done" while its log, the #3744 merge and the run entry show two,
+      so a stale summary makes the stop look like a one-PR pause. The
+      early-stop count is now twelve and the early-stop issue #3634 was
+      commented on today. Unanswered owner question, n=2: #3718's redirect
+      question ("should old URLs keep working, or is a 404 fine") has no reply
+      and no redirect exists. Missed-invocation ruling: SL3e matches the
+      description but is not one, since it read the SKILL.md and followed rule
+      6, the churn guard and the orient script.
+
+      Known repeats: rename-only runs have no lane (R9wu, partly SL3e); a
+      trailing-ampersand gate guard (Po4m); the Stop hook demanding commits
+      mid-run (Po4m); an unquoted colon failing validate:content (Po4m); a
+      human-prompted closure (Po4m, major).
+
+      Idea: step 7.5's "invoke close-session" reads like a session end, and
+      all four runs stopped after a PR was opened or merged. In Loop mode drop
+      it from 7.5, leave it under step 8's "To stop", and say "go to step 2
+      now". Retire suggestions: none; every watchFor item failed or couldn't
+      be told at least once.
+
+      Next focus: whether context passed 500k at the SYNK and Po4m stops (no
+      token count in logs); whether #3752's index-read sentence changes read
+      size; whether the owner answered #3718.

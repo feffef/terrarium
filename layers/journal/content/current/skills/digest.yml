@@ -9,25 +9,10 @@ role: >-
   against the PRs' diffs, and merges its own gated PR on green. Scheduled; run
   by hand to catch up.
 auditSummary:
-  date: "2026-11-28"
-  text: "Writes a fact-checked daily Digest and archives old content, and the last three all reached main. It has no step for a red main gate, so one run needed the owner to land it, and it never reads the Journal glossary."
+  date: "2026-11-29"
+  text: "Writes a fact-checked daily Digest and archives old content, and the last three all reached main with correct totals. The new Journal glossary read helped on its first run, but drafts still lean on PR titles and need the fact-check to fix them."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), session_01XueFVQyVySVEKHxSHTFeTh
-      (2026-10-19, the 2026-10-18 Digest, PR #2261) freshly audited
-      end-to-end: `layers/journal/content/current/pages/digests/2026-10-18.md`
-      exists with real narrative content (confirmed on disk), rollup
-      numbers independently re-derived via `digest.ts gather 2026-10-18`
-      match the published footer exactly, 4 narrative claims spot-checked
-      against live PR bodies all accurate, the day's "worst" friction claim
-      checked against its own primary session log and correctly picked,
-      retention sweep (2026-10-11 Digest + 21 logs moved to archived)
-      verified on disk, not just claimed. 20 consecutive clean daily audits
-      now; the only historical case (2026-09-28, PR #1478) remains closed.
-      No reverts in the 2-week sweep. No new silent failure. Grade/role
-      unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check (audit-skills behaviour check): no new silent failure, 22
@@ -235,3 +220,55 @@ observations:
       run reads layers/journal/GLOSSARY.md before writing prose, whether the
       next run checks main's gate status early, and PR-body fact-check tallies
       and CI state, which were not checked.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeQivG2v72EMRPiQ5aR (11-27, PR #3710),
+      session_013zxzePtpYfD71WKEC9Henf (11-28, PR #3725) and
+      session_013zxzeTESLEzqQdzHHV4gJj (11-29, PR #3765); no watchFor items.
+      The one SKILL.md change in the window is 2ffae77d8, merged as 757933c5d
+      (11-28 15:45Z), which adds "read layers/journal/GLOSSARY.md and" before
+      the ADR-0010 read in step 3. The 11-29 run is the first on it. The Skill
+      promises one fact-checked Digest per closed UTC day, retention moves,
+      and a gated PR merged on green.
+
+      Delivery held. Merge 53e996462 (11-29) holds 1 added Digest and 16 R100
+      renames, matching the log's "1 Digest and 15 session logs moved" plus
+      one archived Digest (2026-11-21), and the fix commits dc19a73a6 and
+      5f50aba28 match the log's fact-check fix and plainer wording. Merge
+      da5fd12a7 holds the 11-27 Digest and 036295128 the 11-26 Digest. No
+      duplicate pages, No revert in the 14-day search over the Digest paths.
+      The 11-28 footer checks out against the logs: "Sessions: 17 (all
+      completed) . Problems noted: 88 (55 trivial, 30 minor, 2 moderate, 1
+      major)" matches my count of 17 logs ending on 11-28 with 55 nit, 30
+      minor, 2 moderate and 1 major friction. The prose is 254 words by `wc
+      -w`, link markup included, so at or just over the 250 limit (rendered
+      words unverified).
+
+      The glossary line helped, weakly. The glossary read went from absent on
+      11-27 (no glossary in docsRead) to late on 11-28 (read at review time,
+      per friction) to read on 11-29, where ruleUse says "tenant-glossary:
+      steered, read Journal glossary before writing". Read order is
+      unverified, and one run is a weak sample.
+
+      Known repeats: git-conventions read after the first git command in 3 of
+      3 here (12 of 12 in earlier notes), with the 11-29 hook flagging it
+      afterwards. The first-draft fact-check catches wrong claims in 3 of 3
+      runs (4 fixed on 11-28, 1 on 11-27, 1 wrong plus 1 imprecise on 11-29;
+      the Tinkerfund "day left" sentence was drafted from a PR title). A
+      reviewer, not the author, caught jargon or a banned word again on 11-29.
+      Counts copied from friction text: the 11-28 push count (five against
+      six) and the 11-27 word count (1,112 against 1,120). Red main blocked
+      only 11-27 (moderate; step 6 does not cover it), so the idea to state
+      main's gate status in step 2 stays unproven. Could not tell whether
+      `verdict-line.ts --review-call` was used; PR-title claims and CI state
+      were not checked. No new silent failure. Role and gist are current; the
+      change did not touch what the Skill does. Grade routine, unchanged.
+
+      Idea: have `digest.ts gather` print each PR's touched file list beside
+      its title, as the 11-29 log suggests. Drafting from titles needed
+      fact-check fixes in 3 of 3 runs, so this removes the cause at the
+      source.
+
+      Next focus: the PR-body fact-check tally and CI state, which no audit
+      has checked; whether `verdict-line.ts --review-call` is used; whether
+      the glossary-first line holds on runs that start after it.
