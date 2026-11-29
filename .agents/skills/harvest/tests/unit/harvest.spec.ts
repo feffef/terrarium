@@ -362,6 +362,8 @@ describe('checkClusters()', () => {
     expect(check('## d\nlabel: product\nentries: 1\nsessions: 1\nverdict: dropped\n', ns).join()).toContain('verdict must be')
     expect(check(open('product').replace('1, 2', '9'), ns).join()).toContain('entry numbers')
     expect(check(open('product').replace('sessions: 2', 'sessions: 5'), ns).join()).toContain('distinct sessions')
+    expect(check(open('product').replace('sessions: 2', 'sessions: 5'), ns).join()).toContain('found 2 distinct sessions')
+    expect(check(open('product').replace('1, 2', '9'), ns).join()).toContain('comma-separated')
     expect(check('nothing', ns)).toEqual(['no "## " cluster blocks'])
   })
 

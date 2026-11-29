@@ -314,8 +314,11 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
     const label = f.get('label')
     if (label !== 'product' && label !== 'workflow') problems.push(`${at}: label must be product or workflow`)
     const ns = (f.get('entries') ?? '').split(',').map((n) => Number(n.trim()))
-    if (!f.has('entries') || ns.some((n) => !sessionOf.has(n))) problems.push(`${at}: entries must list entry numbers of the extract`)
-    else if (Number(f.get('sessions')) !== new Set(ns.map((n) => sessionOf.get(n))).size) problems.push(`${at}: sessions must be the count of distinct sessions behind the entries`)
+    if (!f.has('entries') || ns.some((n) => !sessionOf.has(n))) problems.push(`${at}: entries must be comma-separated entry numbers of the extract (e.g. "3, 7")`)
+    else {
+      const found = new Set(ns.map((n) => sessionOf.get(n))).size
+      if (Number(f.get('sessions')) !== found) problems.push(`${at}: found ${found} distinct sessions behind the entries; sessions must be that count`)
+    }
     const verdict = f.get('verdict') ?? ''
     const dropped = /^dropped (\w+)$/.exec(verdict)?.[1]
     if (verdict !== 'open' && !dropped) problems.push(`${at}: verdict must be "open" or "dropped <test>"`)
