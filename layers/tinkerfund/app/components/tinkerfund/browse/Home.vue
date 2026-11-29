@@ -46,7 +46,7 @@ const money = useTinkerfundMoney()
     <section v-if="home.endingSoon.length" class="soon" aria-labelledby="tf-ending">
       <div class="head">
         <h2 id="tf-ending">Ending soon</h2>
-        <NuxtLink :to="link('/discover?soon=1&sort=ending')">See all</NuxtLink>
+        <NuxtLink :to="link('/discover?soon=1&sort=ending')" aria-label="See all Ending soon">See all</NuxtLink>
       </div>
       <ul class="scroller">
         <li v-for="c in home.endingSoon" :key="c.path"><TinkerfundBrowseCampaignCard :card="c" :clock="clock" /></li>
@@ -73,7 +73,7 @@ const money = useTinkerfundMoney()
     <section v-if="someInventors.length" aria-labelledby="tf-inventors">
       <div class="head">
         <h2 id="tf-inventors">Meet the Inventors</h2>
-        <NuxtLink :to="link('/inventors')">See all</NuxtLink>
+        <NuxtLink :to="link('/inventors')" aria-label="See all Meet the Inventors">See all</NuxtLink>
       </div>
       <ul class="invs">
         <li v-for="i in someInventors" :key="i.stem">
@@ -95,7 +95,7 @@ const money = useTinkerfundMoney()
     <section v-if="home.justLaunched.length" aria-labelledby="tf-launched">
       <div class="head">
         <h2 id="tf-launched">Just launched</h2>
-        <NuxtLink :to="link('/discover?state=live&sort=newest')">See all</NuxtLink>
+        <NuxtLink :to="link('/discover?state=live&sort=newest')" aria-label="See all Just launched">See all</NuxtLink>
       </div>
       <ul class="grid">
         <li v-for="c in home.justLaunched" :key="c.path"><TinkerfundBrowseCampaignCard :card="c" :clock="clock" /></li>
@@ -105,7 +105,7 @@ const money = useTinkerfundMoney()
     <section v-if="home.ended.length" aria-labelledby="tf-ended">
       <div class="head">
         <h2 id="tf-ended">Ended</h2>
-        <NuxtLink :to="link('/discover?state=ended&sort=ending')">See all</NuxtLink>
+        <NuxtLink :to="link('/discover?state=ended&sort=ending')" aria-label="See all Ended">See all</NuxtLink>
       </div>
       <ul class="grid">
         <li v-for="c in home.ended" :key="c.path"><TinkerfundBrowseCampaignCard :card="c" :clock="clock" reply /></li>
