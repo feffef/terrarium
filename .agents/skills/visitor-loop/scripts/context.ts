@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { fail, root, runIfMain } from '../../../../scripts/lib/cli.ts'
 
-export const FOCUSES = ['atlas', 'blog', 'journal', 'midden', 'tinkerfund', 'glassbox', 'homepage']
+const FOCUSES = ['atlas', 'blog', 'journal', 'midden', 'tinkerfund', 'glassbox', 'homepage']
 
 // Spaces SKILL.md's focus table leaves alone.
 const EXCLUDED_SPACES: Record<string, string[]> = { glassbox: ['drafts'] }
@@ -15,7 +15,12 @@ const EXCLUDED_SPACES: Record<string, string[]> = { glassbox: ['drafts'] }
 // A route's Space when it is not the Tenant's first: the gallery shows only on qa.
 const ROUTE_SPACE: Record<string, Record<string, string>> = { tinkerfund: { gallery: 'qa' } }
 
+// Pages that only list others; a structural rule can't tell them from
+// `account/index.vue`, a real page with a dynamic child.
+const LISTING_ONLY: Record<string, string[]> = { tinkerfund: ['inventors'], journal: ['skills'] }
+
 const NOTES: Record<string, string[]> = {
+  glassbox: ['/t/glassbox redirects to /t/glassbox/guide'],
   tinkerfund: [
     '/t/tinkerfund redirects to /t/tinkerfund/prod',
     '/t/tinkerfund/qa is a component gallery, not a second shop',
@@ -42,11 +47,12 @@ function pageUrl(tenant: string, space: string, file: string): string {
 
 function routeUrl(tenant: string, firstSpace: string, file: string): string | null {
   const parts = file.replace(/\.vue$/, '').split('/')
+  // Catch-alls render the markdown pages, which are already printed.
   if (parts.some((p) => p.startsWith('[...'))) return null
   if (parts.at(-1) === 'index') parts.pop()
-  const spaced = parts[0] === '[space]'
-  const space = spaced ? (ROUTE_SPACE[tenant]?.[parts[1] ?? ''] ?? firstSpace) : undefined
-  const rest = (spaced ? parts.slice(1) : parts).map((p) => p.replace(/^\[(.+)\]$/, '<$1>'))
+  const underSpace = parts[0] === '[space]'
+  const space = underSpace ? (ROUTE_SPACE[tenant]?.[parts[1] ?? ''] ?? firstSpace) : undefined
+  const rest = (underSpace ? parts.slice(1) : parts).map((p) => p.replace(/^\[(.+)\]$/, '<$1>'))
   return ['/t', tenant, ...(space ? [space] : []), ...rest].join('/')
 }
 
@@ -60,6 +66,7 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
     for (const file of [...files.spaces[space]!].sort()) urls.add(pageUrl(focus, space, file))
   }
   const routes = new Set<string>()
+  // `[space]` routes print under the first Space in the routing map (the shop, not the gallery).
   for (const file of [...files.routes].sort()) {
     const url = spaces[0] ? routeUrl(focus, spaces[0], file) : null
     if (url) routes.add(url)
@@ -67,8 +74,8 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
   const lines = [...urls]
   for (const url of routes) {
     if (urls.has(url)) continue
-    const listsOthers = url !== `/t/${focus}` && [...routes].some((r) => r.startsWith(`${url}/`) && r.includes('<'))
-    lines.push(listsOthers ? `${url} (listing-only)` : url)
+    const listing = LISTING_ONLY[focus]?.some((name) => url.endsWith(`/${name}`))
+    lines.push(listing ? `${url} (listing-only)` : url)
   }
   return [...lines, ...(NOTES[focus] ?? []).map((n) => `note: ${n}`)]
 }
@@ -77,9 +84,7 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
 
 function listFiles(dir: string, ext: string): string[] {
   if (!existsSync(dir)) return []
-  return (readdirSync(dir, { recursive: true }) as string[])
-    .map((f) => f.split('\\').join('/'))
-    .filter((f) => f.endsWith(ext))
+  return (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith(ext))
 }
 
 async function main(): Promise<void> {

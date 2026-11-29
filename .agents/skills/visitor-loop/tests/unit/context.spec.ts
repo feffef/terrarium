@@ -2,7 +2,7 @@
 // section of a visit's context file lists for a focus. The FS shell is
 // exercised by running the script.
 import { describe, expect, it } from 'vitest'
-import { contextPages, FOCUSES } from '../../scripts/context.ts'
+import { contextPages } from '../../scripts/context.ts'
 
 describe('contextPages()', () => {
   it('prints only / for the homepage', () => {
@@ -22,18 +22,21 @@ describe('contextPages()', () => {
     ])
   })
 
-  it('prints a URL once and no root for a folder without index.md', () => {
+  it('prints a Space root once even when index.md and a route both give it', () => {
     const lines = contextPages('midden', {
       spaces: { trench: ['index.md', 'the-buried.md'] },
-      routes: [],
+      routes: ['[space]/index.vue'],
     })
     expect(lines.filter((l) => l === '/t/midden/trench')).toHaveLength(1)
-    const journal = contextPages('journal', {
+  })
+
+  it('prints no folder root for a folder without index.md', () => {
+    const lines = contextPages('journal', {
       spaces: { current: ['index.md', 'digests/2026-11-01.md'] },
       routes: [],
     })
-    expect(journal).toContain('/t/journal/current/digests/2026-11-01')
-    expect(journal).not.toContain('/t/journal/current/digests')
+    expect(lines).toContain('/t/journal/current/digests/2026-11-01')
+    expect(lines.map((l) => l.replace(/ .*/, ''))).not.toContain('/t/journal/current/digests')
   })
 
   it('leaves out the glassbox drafts Space', () => {
@@ -76,7 +79,12 @@ describe('contextPages()', () => {
     expect(lines.filter((l) => l.startsWith('/')).every((l) => !l.includes('view='))).toBe(true)
   })
 
-  it('knows the seven focuses', () => {
-    expect(FOCUSES).toEqual(['atlas', 'blog', 'journal', 'midden', 'tinkerfund', 'glassbox', 'homepage'])
+  it('does not mark a real page with a dynamic child as listing-only', () => {
+    const lines = contextPages('tinkerfund', {
+      spaces: { prod: ['index.md'] },
+      routes: ['[space]/account/index.vue', '[space]/account/pledges/[ref].vue'],
+    })
+    expect(lines).toContain('/t/tinkerfund/prod/account')
+    expect(lines).toContain('/t/tinkerfund/prod/account/pledges/<ref>')
   })
 })
