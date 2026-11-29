@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePTqsP1aN1TENBgYHr
 startedAt: 2026-11-29T08:46:01Z
-endedAt: 2026-11-29T08:56:10Z
+endedAt: 2026-11-29T09:00:41Z
 kind: autonomous
 goal: "Glass Box curate run: teach why fail-closed hook guards keep imports small"
-status: in-review
-outcome: PR 3781 adds the point to the Hook failure modes lesson; gate and review passed, waiting for CI
-summary: "Scheduled glassbox-curate loop run, started by the schedule with no human prompt; every choice was the agent's own, per the Skill. The owner's three directions named no concrete missing page (every web-standards page already exists), so the run took the first gap item on the memory page: a fail-closed guard keeps its import closure off scripts/session/ so a broken helper cannot block its own repair. A fresh reader confirmed the page never said this. An opus writer added one In Terrarium sentence and one Why bullet; a sonnet claim checker found two loose words (the six guards are not all Edit, Write and Bash guards; a crash does not deny every call), fixed. No source states a cost, so the bullet has no The cost clause. code-review found no hard violations, and one more bullet wording was loosened after it. Revision kept at the pin, as earlier splits did. Memory page item deleted, run entry written, gate:scoped green, PR 3781 opened and subscribed. Left for the next run: the loop stops after this single run (one focus), other memory items untouched."
+status: completed
+outcome: "PR 3781 merged: the Hook failure modes lesson now says why fail-closed guards keep imports small"
+summary: "Scheduled glassbox-curate loop run, started by the schedule with no human prompt; every choice was the agent's own, per the Skill. The owner's three directions named no concrete missing page (every web-standards page already exists), so the run took the first gap item on the memory page: a fail-closed guard keeps its import closure off scripts/session/ so a broken helper cannot block its own repair. A fresh reader confirmed the page never said this. An opus writer added one In Terrarium sentence and one Why bullet; a sonnet claim checker found two loose words (the six guards are not all Edit, Write and Bash guards; a crash does not deny every call), fixed. No source states a cost, so the bullet has no The cost clause. code-review found no hard violations, and one more bullet wording was loosened after it. Revision kept at the pin, as earlier splits did. Memory page item deleted, run entry written, gate:scoped green, PR 3781 opened, CI green, merged with merge-pr.ts. The session stopped after this one run; the other memory items are untouched."
 prs:
   - "3781"
 docsRead:
@@ -54,21 +54,26 @@ frictions:
   - description: Claim checker report arrived with a harness warning about instruction-shaped text and the first writer wording overstated a guard test's scope (Edit, Write, Bash).
     solution: Copy the test's real guard list into the writer brief instead of the spec's describe title.
     severity: nit
-durationSec: 609
+  - description: The mandatory whole-guide index read (about 100 KB over three files) and a full Subject read cost far more than the one-bullet change they led to.
+    solution: Let a run that picks a single-page gap skip the full index read, or print a shorter index for it.
+    severity: minor
+durationSec: 880
 models:
-  claude-sonnet-5-5: 101
+  claude-sonnet-5-5: 124
 toolCounts:
   Read: 16
-  Bash: 27
+  Bash: 35
   Write: 1
   Agent: 6
   Edit: 1
-  Skill: 3
+  Skill: 4
   ToolSearch: 1
   mcp__github__list_pull_requests: 1
   mcp__github__create_pull_request: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
   mcp__github__pull_request_read: 1
+  ReadNotifications: 2
+  mcp__github__add_issue_comment: 1
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-11-29T0846.yml
   - layers/glassbox/content/guide/pages/hooks/22.hook-failure-modes.md
@@ -276,41 +281,43 @@ subagents:
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.2
+    tokenShare: 2.7
   - task: Write Hook failure modes bullet
     model: opus
     durationSec: 77
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 7.4
+    tokenShare: 6.1
   - task: Claim check changed sentences
     model: sonnet
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 2
   - task: Fresh reader re-read
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.8
+    tokenShare: 1.5
   - task: Standards review of diff
     model: sonnet
     durationSec: 35
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 4.3
+    tokenShare: 3.6
   - task: Spec review of diff
     model: sonnet
     durationSec: 38
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 4.5
+    tokenShare: 3.7
 gitBranch: claude/compassionate-bardeen-jrnife
 entrypoint: remote_trigger
 cliVersion: 2.1.332
 trigger: glassbox-curate
 learnings:
   - guards-wiring.spec.ts names its guards 'Edit/Write/Bash' but two of its six entries match MCP tools, so its describe title is looser than its list
+ideas:
+  - Have glassbox-curate orient.ts print only the index entries of the focus Subject plus titles for every other page, so a one-page run reads about a tenth of the text it reads now
 landedBy: Stop
