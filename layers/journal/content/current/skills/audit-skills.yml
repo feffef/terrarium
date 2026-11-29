@@ -9,25 +9,10 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-11-28"
-  text: "Checks each Skill against its runs and keeps the Inventory current, with notes within bounds and issues filed on solid evidence. It writes its notes by hand without reading the Journal glossary, which costs rework."
+  date: "2026-11-29"
+  text: "Grades each Skill, opens issues for repeated or serious problems and lands the Inventory PR; the last two runs delivered cleanly. It leans on hand-written note formatting that keeps failing validation, and until recently it skipped the Journal glossary."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 7/7 usedInLogs sessions
-      (2026-10-12 through 2026-10-18) independently re-verified against
-      live GitHub state, including the newest, session_01Sr3uwZro23NY3Z4sk5ojsM
-      (2026-10-18, PR #2230, closed #2228/#2229 via #2245/#2241): all 7
-      sessions' PRs merged and bodies matching claims, all cited issues
-      real with correct dispositions, the 10-18 run's own finding
-      (10-11/10-12 runs skipped the ADR-0004 code-review step, #1844,
-      closed via #2058) re-confirmed still holding since 10-13. No
-      ungrounded grade changes (every run reports unchanged). No
-      observations past the 40-day floor (oldest entry here is 2026-09-13,
-      within window). No new silent failure. This run's own new finding
-      (audit-docs' save-handback.ts regression, issue #2262) is recorded on
-      audit-docs's own entry, not here. Grade/role unchanged (routine).
   - date: "2026-10-20"
     note: >-
       Self-check (the self-audit): 7/7 usedIn runs independently re-verified
@@ -253,3 +238,56 @@ observations:
       subagent report carries a role and gist verdict, and whether #3689 closed
       the log-session Stop-path hole; read the dispatch-subagents rate-limit
       handling from the Skill text rather than the log.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeQi2wG6G8UMWa2bHxB (11-28) and
+      session_013zxzeNzjxhJGhG6XbWHDf3 (11-27); no watchFor items. Both runs
+      started before 757933c5d (PR #3753, 11-28 15:45Z), which added "read
+      layers/journal/GLOSSARY.md in full" before any write, so that step was
+      untested for them; this run is the first on it and read the glossary
+      before any Inventory edit. The Skill promises a scorecard, one read-only
+      checker per Skill, a closure check, issues only for significant or
+      repeated findings, fresh 300-500 word Inventory notes, and a gated PR
+      touching only skills and routines YAML.
+
+      Delivery held. 11-28 landed PR #3730 (merge 3c8eac5ff): 25 files, 10
+      under routines and 15 under skills, matching its filesEdited. 11-27
+      landed PR #3712 (merge ffc629f00): 26 files, 10 routines and 16 skills,
+      none outside. A YAML script over 3c8eac5ff found 14 notes dated 11-28 of
+      411 to 488 words, each with a `Next focus:` line, and 14 auditSummary
+      lines of 29 to 41 words. Escalations exist with the run's header on line
+      one: comment 7206798893 on #3634 (11-27), comments 7231238764 (#3634)
+      and 7231239134 (#3714) on 11-28. Issues #3727 (closed not_planned),
+      #3728 (closed completed) and #3729 (open) carry the 11-28 header. No
+      revert; the review-caught wrong harvest sha was fixed in b690703bc.
+
+      Known repeats. The tenant-glossary miss: both logs say they wrote 14
+      notes without reading layers/journal/GLOSSARY.md (neither docsRead lists
+      it); at least nine sightings. #3705 closed as completed the minute
+      757933c5d merged, so later runs are the first able to show whether the
+      line holds. Git and GitHub docs were read after the first call in both
+      runs, and triage-labels after the first issue_write on 11-28.
+      Hand-written note tooling cost rework again: 11-28's textwrap split
+      hyphenated words and failed validate:content, and 11-27 had a
+      placeholder session id and four wrong states caught by check-states;
+      both runs' ideas propose an append script. The 11-26 rate limit did not
+      recur (948 s and 1115 s; 11-28 made 17 Agent calls). Subagent role/gist
+      verdicts are not visible in the logs, so couldn't tell for the tenth
+      run.
+
+      New, minor, n=1: on 11-28 a harvest commit sha (2dc4441d7) was copied
+      from a subagent report unchecked and the Spec reviewer caught it; the
+      cost was one fix commit and a re-gate. Role (47 words, no ids) and gist
+      read current, although the gist omits the behaviour checks, which are
+      the Skill's main job. Grade routine, unchanged (both runs were
+      scheduled).
+
+      Idea: extend prune-observations.ts into an append-observation script
+      that takes note and summary text, appends them without re-serialising
+      the YAML, wraps without splitting words, checks 300-500 words, schedule
+      words and issue states, and prints each Skill's grade. Evidence: the
+      11-27 and 11-28 frictions and the same idea in the 11-26 note.
+
+      Next focus: whether runs after 757933c5d read layers/journal/GLOSSARY.md
+      before the first Inventory edit; a raw subagent report for the role/gist
+      verdict; how #3729's wait-until-2026-12-01 plays out.

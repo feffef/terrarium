@@ -8,31 +8,10 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-11-28"
-  text: "Subagent work lands and nothing is stranded across the recent runs. The context files attached to visitor briefs were wrong in every recent run, since the re-read rule is aimed at the brief and not at its attachments."
+  date: "2026-11-29"
+  text: "Briefs get dispatched with the right isolation and nothing was left stranded in 43 PRs; resuming stopped agents worked at scale. The defects now sit in files attached to briefs, especially visitor-loop context files, which the written rules do not cover."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 10/10 usedInLogs sessions
-      clean (no stranded work, no `merge-pr.ts` delegated to a subagent,
-      worktree isolation used correctly on every git-touching dispatch,
-      including session_013RCsUF234qAGu3CJr3v2on's 6-agent `scripts/`
-      restructure and session_01CtktRkpbF4wQ3TTQVYUqLz's 6-parallel
-      glassbox-update recheck). ~121 nonUsersInWindow screened by goal
-      (~105 ruled out directly), 4 opened in full as ambiguous shapes
-      (session_0166zWrnaKYByq5Z2Qj5nXRM, session_01NFv67izdzVGrFHb2EVwZJ2,
-      session_01BdQnbVQmdfrD1PPyZTnL9w, session_018KSwetqxttBFszkhTKZkF1)
-      - all strictly read-only or orchestrator-authored dispatches, so
-      worktree isolation was never actually required; no missed invocation
-      with damage. Recurring already-tracked, owner-accepted footguns
-      recurred in session_01J4ze3DvsZhXeP78iyRnbSd and
-      session_01CzkKVxSTE7a4amfXnxrvF9 (#1480 cd-into-worktree),
-      session_018sAirSgDY1Nv82JVogjcyR (#847/#1191 scratchpad-naming
-      collision), and 3 of the 4 fully-opened sessions above (#1586/#1915
-      skillsUsed-crediting gap on this Skill's own reads) - not new
-      instances. No new silent failure, no new missed invocation.
-      Grade/role unchanged (essential).
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): 10/10 usedIn clean, pnpm
@@ -260,3 +239,57 @@ observations:
       sending. Importance essential, unchanged. Next focus: section 2 isolation
       and section 6 resume from raw events, whether the #3709 builder's gate
       covered rule-use.spec.ts, and section 7.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of the 30 runs in the window (4 started after the one
+      SKILL.md change) plus 20 sessions that did not use the Skill; no
+      watchFor items. The change is f6f817ed3 (PR #3747, 11-28 13:25Z), a
+      prune-trial condensation of 31 words keeping every rule and heading, so
+      no promise moved. Runs after it: session_013zxzeNjMkETRciBPKPEja5,
+      session_013zxzeQ2zB3QFao1RiKTUgU, session_013zxzePWGjCPCYSLJmPMmmJ and
+      session_013zxzeTESLEzqQdzHHV4gJj. Raw event streams were not read, so
+      run-level claims are self-reported from the logs. The Skill promises
+      isolated, self-contained, pinned briefs, nothing stranded, and resume
+      over re-dispatch.
+
+      Delivery held. The 30 runs claim 43 distinct PR numbers and each appears
+      as "#N" in `git log origin/main --since=2026-11-10` subjects. `git
+      worktree list` shows one line, so nothing is stranded. No revert of a
+      run's deliverable; the only revert-titled commit since 11-15 is
+      9571f56ec, an unrelated test title. Prune trial #3747: in the 4
+      post-change runs no major or blocker friction names a missing SHA pin,
+      worktree isolation, commit-before-stop, foreground check or scope line,
+      so the audit sees no damage (sample of 4; share rates not computed).
+
+      The 20 non-using sessions are all ruled out: 8 dispatched nothing
+      (harvest, Dependabot) and 12 dispatched and had the Skill's SKILL.md in
+      docsRead; 4 of those were first denied by the dispatch-read guard and
+      then read it.
+
+      New findings, both minor. Visitor-loop's lead-written context file was
+      defective again in session_013zxzeQ2zB3QFao1RiKTUgU ("page list omitted
+      top-level shop routes... two visitors had to guess them"), now 4 runs;
+      the re-read rule in section 3 aims at brief text, not attached files. It
+      is filed as #3767. And in session_013zxzeSYNKHAFBxfHPQi9Qb a writer
+      brief pinned the page to the lead's own run-entry commit, which was not
+      on main ("until the writer re-pinned"); a single sighting. Section 6
+      held at scale: session_013zxzePQedy4SaB83pQYkET resumed 16 subagents
+      after a rate limit by SendMessage and all 15 reports arrived. Known
+      repeats: the dispatch-read guard denying the first Agent call in 5 runs
+      plus 3 for a prose-named placeholder (no run hit the symlink variant
+      after 6d930821d); the double-background guard 3; the review-call sha
+      guard 7; late git-conventions read 12; Stop hook pushing while agents
+      ran 4; survey-brief "confirm every label" impossible for 85 to 150
+      candidates in 3 runs; clear-backlog-build.js brief defects continuing
+      after dc7a91146. Sections 2 and 7 cannot be graded from logs. Role and
+      gist are current though they omit sections 6 and 7; grade essential,
+      unchanged.
+
+      Idea: in section 3 add one sentence that a file attached to a brief
+      (context file, page list) is part of the brief, so each path and URL in
+      it is checked against its source before sending. Evidence: attached
+      context files were defective in four visitor-loop runs.
+
+      Next focus: section 7 and section 2 isolation from raw event streams;
+      whether the cut text in #3747 shows damage over a larger post-change
+      sample; whether the #3709 builder's gate covered rule-use.spec.ts.

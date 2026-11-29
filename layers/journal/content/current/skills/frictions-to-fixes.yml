@@ -12,21 +12,10 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-11-28"
-  text: "Picks the right recurring problems and either fixes, files or notes each one; no recent run skipped a qualifying one. It pays a heavy review for ledger-only PRs and its survey brief asks for more checks than the agent does."
+  date: "2026-11-29"
+  text: "Picks the recurring problems and either fixes, files or notes each one, and all three recent runs landed. Once it filed a regression the written rule did not allow, and it still pays a heavy review for ledger-only PRs."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 10/10 usedInLogs sessions
-      checked; 3 newest (session_0135hcUf12mVM8dEZfDRAkUb PRs #2234-#2236,
-      session_01Sc82qSCs4NVP3igf9SaGXM PRs #2212-#2214, session_01J4ze3DvsZhXeP78iyRnbSd
-      PRs #2194/#2197-#2200/#2199) freshly end-to-end verified against
-      live GitHub (23 PRs, 18 issues, all real with correct dispositions);
-      7 others reconfirmed via prior entries plus fresh issue spot-checks.
-      Ledger data-hygiene clean - no stale `ref`/`fixedOn` fields, confirms
-      the earlier #2024 bug stayed fixed. No reverts in the 2-week sweep.
-      No new silent failure. Grade/role unchanged.
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): the Friction Ledger's
@@ -230,3 +219,59 @@ observations:
       focus: the survey agent's own accuracy (commit-message counts, see:
       handling, append behaviour) and whether design-brief handles code-cause
       picks.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeS5JPDcuvZ32fZbjTL (11-28),
+      session_013zxzeRF9wSXqBPZvCnNxKb (11-27) and
+      session_013zxzePHUnDuN2sgW4ghamU (11-26). Newest SKILL.md and
+      survey-brief change is 757933c5d (11-28 15:45Z), adding "read
+      layers/journal/GLOSSARY.md in full" before any ledger write; all three
+      runs started at 02:07Z, so none is graded on it. Role and gist are
+      current.
+
+      Watch for 1, the top-three rule: failed on 11-28, held on 11-27 and
+      11-26. The 11-28 run filed regression issue #3731
+      (harvest-list-read-cost, "PR #3707's fix did not hold"). The rule needs
+      the highest severity since the latest fix to be moderate or above, but
+      the only occurrence after #3707 is session_013zxzeP4F3aYSUT97sA7pou at
+      minor. Recomputing `summarizeLedger('2026-11-28')` at survey commit
+      5b2aad015 shows `harvest-list-read-cost | still recurring (1 since
+      #3707) | since: minor`; of 47 still-recurring entries only
+      `close-session-bypassed-by-hand-log` (major) qualified, and it already
+      has issue #3714. So #3731 was filed by judgement, the log does not
+      call it a deviation, and it was closed on 11-28 at 15:45, so harm is
+      small. This is the first recorded failure of the item, so it is an
+      observation, not an issue. Watch for 2, designed clusters end fixed,
+      filed or noted: held in all three. 11-28's three picks ended as PR #3735
+      (b32d3fa49, ledger entry carries `pr: 3735`),
+      `glassbox-curate-orientation-read-cost` tracked at #3733 (fixed later by
+      23e16efc6) and `merge-pr-review-args-amend-after-printing` with a
+      "design: none dropped" note. The audit suggests the owner retire item 2,
+      which has held in every audited run.
+
+      Delivery held: PRs #3734, #3735 and #3736 are on origin/main, the 11-27
+      ledger PR #3715 (8b360becf) merged and its pick was filed as #3713
+      (fixed later by 320c983e2), and the 11-26 pick
+      as PR #3684 (de721b803) with #3682 fixed by d60c98c0e and 89f8bf3b9. No
+      revert. No missed invocation.
+
+      New minor findings, each n=1: the survey does not show a candidate's
+      earlier design-dropped notes, so a pick can pay for a design agent that
+      re-drops the same solution (11-28); one 11-27 ledger note reads "design:
+      none" and lacks the `dropped:` word step 5.3 asks for; the design brief
+      assumes a doc Friction and picks passed as ledger paths do not fit it
+      (n=2). Repeats: the dispatch-read guard denied the first survey dispatch
+      in 3 of 3 runs; a two-agent code-review on a ledger-only PR in 3 of 3
+      (82 files in #3734); survey-brief step 3 confirmation scope covering
+      only a fraction of 85 to 150 candidates in 3 of 3; late git-conventions
+      and triage-labels reads. Costs were 1374, 1139 and 1498 seconds with 7
+      to 8 Agent calls.
+
+      Idea: add a `--regressions` mode to `prune-friction-ledger.ts` listing
+      only entries that are still recurring, not accepted, on-trial or
+      tracked, and moderate or above since the fix, capped at three, so §2
+      points the run at that list and the rule becomes mechanical.
+
+      Next focus: whether the glossary-read step added on 11-28 is followed in
+      the next run; the survey agent's append and commit-message count
+      accuracy, which this audit did not check.

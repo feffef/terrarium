@@ -9,22 +9,10 @@ role: >-
   changes no code and opens no PR. An idea that contradicts a line in
   `decisions.md` is dropped, so rejected ideas stay rejected.
 auditSummary:
-  date: "2026-11-28"
-  text: "Produces measured, honest issues from blind and informed visits, and the filtering step works. The hand-built context file given to visitors was wrong in every recent run, wasting visits."
+  date: "2026-11-29"
+  text: "Sends visitors through a Tenant's pages and files evidence-backed issues, and the last three runs' issues were all fixed within about a day. The page list it hands the visitors is wrong in a new way on every run, so the first crawl is partly wasted."
 
 observations:
-  - date: "2026-10-19"
-    note: >-
-      Self-check (audit-skills behaviour check), 9/9 usedInLogs sessions
-      checked. Good news on the prior entry's open watch-item: issue #2229
-      (owner-correction regex only credited the first #N/URL per line) is
-      now fixed by PR #2241 - a real code fix (`.match(...).g` +
-      `.flatMap`, confirmed in the current file), not the prose-only
-      attempt #1912 was. It passed its first live test,
-      session_01Ai3w5epHj4PWgBC8XSoEwz (PR #2255): 3 candidates each on
-      their own line, no batching. Worth one more live cycle before fully
-      retiring the watch-item. No new silent failure. Grade/role unchanged
-      (routine).
   - date: "2026-10-20"
     note: >-
       Self-check (audit-skills behaviour check): 8/8 usedIn verified against
@@ -228,3 +216,60 @@ observations:
       tester's and editor's retro claims (walk.ts sample, ?cause= cap), whether
       whether the midden summary-size issue #3721 gets a fix, and the 11-25 and 11-26 visitor idea claims behind the
       logged ideas, none re-run.
+  - date: "2026-11-29"
+    note: >-
+      Behaviour check of session_013zxzeQMTfvZZmLxob6aT7A (11-26, journal),
+      session_013zxzeRAtiER4WiBiS7UMsb (11-27, midden) and
+      session_013zxzeQ2zB3QFao1RiKTUgU (11-28, tinkerfund, a new Space for the
+      Skill); no watchFor items and no non-using sessions. All three started
+      after the last SKILL.md edit (db1ae6084, 11-25; last commit 6bc87aae4),
+      so the current text applies. The Skill promises a context file, blind
+      and informed visitors, a UI tester and an editor, filtered findings, and
+      issues filed without a PR. The previous note's Next focus was only
+      partly covered: the 11-25 and 11-26 visitor ideas were not re-run, while
+      the 11-27 retro claims are covered here.
+
+      Delivery held, checked with `gh api repos/feffef/terrarium/issues/N`.
+      #3755 (price range sliders have no accessible name) and #3756 (Sheep
+      Counter Update #3 says "under a day left" with about 40 hours remaining;
+      unfunded reward cards show delivery) came from 11-28. Both carry the
+      session header on line one, measurements or source lines (aria-label
+      null, `updates/automatic-sheep-counter.yml:17-21`), a proposed fix and
+      an unverified-part note. Both were closed completed at 22:23Z and
+      22:24Z, fixed by dcd70acb7 (PR #3763, merge f2d74fad9) and 968eacf15.
+      #3721 (11-27) closed 11-28T15:33Z, fixed by 10a9e23d5 and 8cf1009e3,
+      which answers the earlier open question of whether it got a fix within a
+      day. #3698 and #3699 were fixed by a9af966f8. Nothing was reverted. The
+      11-28 issues carry bug, ready-for-agent and area:tinkerfund though the
+      log says needs-triage was applied, which is the known label drift
+      explained by later retriage. Step 3's checks held: the run dropped the
+      editor's Soap Bar contradiction after checking the dates and the UI
+      tester's "404 stray bullet" after finding no such text.
+
+      New findings, minor. The context file's pages section covered only
+      content pages and omitted the shop's non-content routes (discover,
+      inventors, search, cart, deals, account, category), so two visitors
+      guessed them and the blind visitor's first crawl filled its page cap
+      with category pages. This is the fourth different failure of the
+      hand-built context file in four runs (11-26: 404 roots for digests and
+      sessions; 11-27: an aria-current note and a doubled /trench URL), now
+      filed as #3767. The 11-28 log also writes one friction twice, and its
+      blind-visitor retro is described as both "never arrived in time" and
+      quoted in the summary (unverified which holds).
+
+      Known repeats over these three logs: triage-labels.md not read before
+      filing (3 of 3; step 4 names only issue-tracker.md); git before
+      git-conventions.md (3 of 3); a SubagentStart rule-use echo cost visitor
+      turns (11-26); the UI tester losing a run to a hidden 390px header
+      search input on 11-28. Fix turnaround is now hours to a day. Role and
+      gist match SKILL.md. Grade routine, unchanged.
+
+      Idea: add `.agents/skills/visitor-loop/scripts/context.ts` that prints
+      the pages section: one URL per pattern, folder roots with no index
+      skipped, the focus's `app/pages` routes added, listing-only pages
+      marked. Evidence: the context file was wrong in a different way in 4 of
+      the last 4 runs.
+
+      Next focus: re-running the 11-25 and 11-26 visitor idea claims; the
+      11-27 `?cause=` cap claim; whether the 11-28 blind retro actually
+      arrived.
