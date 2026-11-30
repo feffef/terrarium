@@ -1,0 +1,240 @@
+schemaVersion: 1
+session: session_013zxzePKUaYV51pcSWHiRHj
+startedAt: 2026-11-30T13:09:53Z
+endedAt: 2026-11-30T13:18:33Z
+kind: autonomous
+goal: "Prune Trial: judge the pr-workflow trial and open one new trial"
+status: in-review
+outcome: pr-workflow trial judged as holding; environment-caveats.md condensed under a new trial in PR 3811, gate passed, awaiting CI and merge
+summary: "Scheduled prune-trial run, no human prompt; everything was agent-initiated by the Skill. find-trial-window.ts marked only the pr-workflow trial judgeable. Frictions since its landing showed no major or blocker damage, and the two covered ledger entries' shares fell (8/143 to 1/34 and 4/143 to 0/34), so the entry was deleted and both ledger entries reset to open. A criterion-1 search subagent (first 100 of 186 Regression titles) ranked candidates; the two larger ones sit in CLAUDE.md, whose read-first triggers read-first-hint.ts quotes verbatim, so I rewrote docs/agents/environment-caveats.md plainly instead (1172 to 938 words), set harness-proxy-blocks on-trial, and proved it with a Sonnet probe pinned to the post-prune SHA. code-review found a wrong word delta in the trial entry, a missing probe SHA and cut session pointers; fixed in a follow-up commit. Left open: worktree-guard-blocks-compound-bash is not on-trial although its bullet was cut. PR 3811 opened and subscribed; merge-pr.ts still to run once CI is green."
+prs:
+  - "3811"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/environment-caveats.md
+    reason: (read before editing)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: docs/adr/0017-provenance-footer-on-agent-authored-content.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: prune-trial
+    reason: (invoked as a slash command)
+frictions:
+  - description: I wrote -155 words in the trial entry by hand; wc -w gave -234 (1172 to 938). Both reviewers caught it.
+    solution: Compute the delta with a command before writing it, as the Skill says for the line delta.
+    severity: minor
+  - description: The first criterion-1 search read only page 1 of 186 Regression issue titles, so the ranking is partial.
+    solution: Have the brief ask for all pages with per_page=100&page=N.
+    severity: nit
+  - description: Stop hook asked me to push an unpushed commit twice while the push was already in flight or done.
+    solution: Hook could compare against origin after a push is running.
+    severity: nit
+durationSec: 520
+models:
+  claude-sonnet-5-5: 88
+toolCounts:
+  Bash: 30
+  Read: 4
+  Agent: 4
+  ReadNotifications: 1
+  Write: 3
+  Skill: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - docs/agents/environment-caveats.md
+  - .agents/prune-trials.yml
+  - layers/journal/content/current/frictions/harness-proxy-blocks.yml
+  - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
+  - layers/journal/content/current/frictions/prepush-gate-review-skipped.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0017.md
+adrHints:
+  - adr: 27
+    via: path
+    readAfter: true
+    by: main
+  - adr: 17
+    via: text
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review then gate:scoped
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: scheduled run, one scoped PR
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header in PR body, trailer checked
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session after PR
+      - path: .claude/rules/adr-0027.md
+        value: steered
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Search failed-prose candidates
+    durationSec: 45
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 9.1
+  - type: general-purpose
+    task: Probe pruned caveats doc
+    model: sonnet
+    durationSec: 8
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 2.8
+  - type: general-purpose
+    task: Standards review of prune diff
+    durationSec: 30
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 8.5
+  - type: general-purpose
+    task: Spec review of prune diff
+    durationSec: 20
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 7.8
+gitBranch: claude/practical-rubin-bpzv07
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: prune-trial
+landedBy: Stop
