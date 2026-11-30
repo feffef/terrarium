@@ -17,9 +17,9 @@ const tenantNames = computed(() =>
   [...new Set(corpus.value.map((r) => r.tenant))].sort().map((t) => t[0]!.toUpperCase() + t.slice(1)),
 )
 
-// Arrival only: `?q=` fills the box once; typing never writes the address.
+// Read once on arrival, never written back as the visitor types (#3814).
 const route = useRoute()
-const arrival = [route.query.q].flat()[0]
+const arrival = Array.isArray(route.query.q) ? route.query.q[0] : route.query.q
 const q = ref(typeof arrival === 'string' ? arrival : '')
 const results = computed(() => {
   const needle = q.value.trim().toLowerCase()
