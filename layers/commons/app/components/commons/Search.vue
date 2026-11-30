@@ -17,7 +17,10 @@ const tenantNames = computed(() =>
   [...new Set(corpus.value.map((r) => r.tenant))].sort().map((t) => t[0]!.toUpperCase() + t.slice(1)),
 )
 
-const q = ref('')
+// Read once on arrival, never written back as the visitor types (#3814).
+const route = useRoute()
+const arrival = Array.isArray(route.query.q) ? route.query.q[0] : route.query.q
+const q = ref(typeof arrival === 'string' ? arrival : '')
 const results = computed(() => {
   const needle = q.value.trim().toLowerCase()
   if (!needle) return corpus.value

@@ -48,6 +48,19 @@ describe('commons Tenant', async () => {
     })
   })
 
+  it('search: opens filtered by ?q= and leaves the address alone as the user types', async () => {
+    await withRendered('/t/commons/search?q=marquee', async (page) => {
+      await expect.poll(() => page.locator('.se-box').inputValue()).toBe('marquee')
+      expect(await page.locator('.count').textContent()).toContain(' of ')
+      const rows = await page.locator('.se-result').allTextContents()
+      expect(rows.length).toBeGreaterThan(0)
+      expect(rows.every((t) => t.toLowerCase().includes('marquee'))).toBe(true)
+
+      await page.locator('.se-box').fill('atlas')
+      expect(new URL(page.url()).searchParams.get('q')).toBe('marquee')
+    })
+  })
+
   // ── Timeline Space ────────────────────────────────────────────────────────
   it('timeline: renders a reverse-chronological feed across Tenants, linking to real routes, with session logs and daily digests deep-linked into the Journal', async () => {
     await withRendered('/t/commons/timeline', async (page) => {
