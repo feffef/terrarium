@@ -23,36 +23,6 @@
 #            topic's tools correctly.
 trials:
   - problem: >
-      `docs/agents/pr-workflow.md` plainly condensed (-109 words: 1321 -> 1212 by
-      `wc -w`; line delta in the PR title): issue-number citations, the gate-skip
-      path list, the recipe step 3 and 5 justifications and repeated reminders
-      went; every step, its numbering, the simple-change test and every heading
-      kept (Skills and scripts cite them by name). Chosen after a search subagent
-      this run read the ledger `fixes:` lists of all 139 entries and searched the
-      tracker (one `search/issues` query); `prepush-gate-review-skipped` (9 fixes,
-      #1852 .. #3491, several narrowing this same section) and 5 closed
-      "Regression: prepush-gate-review-skipped recurs" issues (#2311, #2354,
-      #2397, #2472, #3407; titles read, bodies not). `merge-pr.ts`
-      (`simpleChangeRefusal`, `verdictRefusal`) already enforces the simple-change
-      bars and the review proof. Not searched: `guards.md`, `.agents/skills/**`.
-    territory:
-      paths:
-        - "docs/agents/pr-workflow.md"
-      keywords:
-        - simple change
-        - Own-read
-        - verdict-line
-    opened: 2026-11-27
-    proven: true
-    check: >
-      Damage is a major or blocker Friction where a session opened a PR without
-      the review or gate the cut text carried, posted no verdict, or merged
-      around a `merge-pr.ts` refusal it should have foreseen from the doc.
-      Compare the shares of `prepush-gate-review-skipped` and
-      `merge-pr-own-read-refusal` with `friction-rates.ts`; a clear rise is also
-      damage. NOT damage: a refusal `merge-pr.ts` raises on a diff that fails
-      the simple-change test the doc still states.
-  - problem: >
       `.agents/skills/dispatch-subagents/SKILL.md` plainly condensed (-31 words:
       1129 -> 1098 by `wc -w`; -5 lines by `git diff --numstat`, 37 added, 42
       deleted): restatements merged (impl-agent bans, collision and resume
@@ -111,3 +81,32 @@ trials:
       Compare the share of `close-session-bypassed-by-hand-log` with
       `friction-rates.ts`; a clear rise is damage. NOT damage: a Stop-hook block
       the hooks raise by design.
+  - problem: >
+      `docs/agents/environment-caveats.md` plainly condensed (-234 words: 1172 ->
+      938 by `wc -w`; line delta in the PR title): incident narration, probe
+      dates and session ids shortened; every caveat, its recovery steps and the
+      issue pointers that carry history kept (hooks and Skills cite the file by
+      path only). Chosen after a search subagent this run searched the ledger
+      `fixes:` lists and the first 100 of 186 "Regression" issue titles (page 2
+      not read): `harness-proxy-blocks` (7 fixes, 6 closed issues, enforced by
+      `scripts/hooks/network-start.ts`) ranked third by prose mass; the two
+      larger candidates sit in CLAUDE.md, whose read-first triggers are quoted
+      verbatim by `read-first-hint.ts`, so were left. `trial-territory.ts` run
+      this run on the file path: no overlap. Sonnet probe pinned to 1e4e90a1f631
+      passed (7 situations). Not set on-trial: `worktree-guard-blocks-compound-bash`,
+      whose worktree bullet was cut.
+    territory:
+      paths:
+        - "docs/agents/environment-caveats.md"
+      keywords:
+        - environment caveat
+        - blocked host
+    opened: 2026-11-30
+    proven: true
+    check: >
+      Damage is a major or blocker Friction where a session re-diagnosed a
+      listed caveat as a new bug, retried a blocked host, or hit a caveat whose
+      recovery step the cut text carried (workflow-commit recovery, `TMPDIR`,
+      `cse_`/`session_` prefix, headless probe session id). Compare the share of
+      `harness-proxy-blocks` with `friction-rates.ts`; a clear rise is damage.
+      NOT damage: a proxy block of a host the doc still names.
