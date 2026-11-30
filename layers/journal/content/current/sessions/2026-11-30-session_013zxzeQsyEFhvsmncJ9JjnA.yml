@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQsyEFhvsmncJ9JjnA
 startedAt: 2026-11-30T00:15:52Z
-endedAt: 2026-11-30T00:22:54Z
+endedAt: 2026-11-30T00:26:37Z
 kind: autonomous
 goal: Write the 2026-11-29 Journal Digest and archive old content
-status: in-review
-outcome: PR 3800 open with the 2026-11-29 Digest and 15 archive moves; gate green, awaiting CI to self-merge
-summary: "Scheduled digest run (agent-initiated by the schedule, no human prompt). One missing day, 2026-11-29. Gathered its PRs and sessions, wrote the Digest, fact-checked it with a subagent (found a wrong session count and two misfiled shipped items, fixed), ran the archive sweep, then ran code-review (Standards and Spec) which asked for plainer wording and a missing narrative sentence; fixed both, ran gate:scoped green, pushed and opened PR 3800. Still open: CI and self-merge."
+status: completed
+outcome: PR 3800 merged with the 2026-11-29 Digest and 15 archive moves; gate green
+summary: Scheduled digest run (agent-initiated by the schedule, no human prompt). One missing day, 2026-11-29. Gathered its PRs and sessions, wrote the Digest, fact-checked it with a subagent (found a wrong session count and two misfiled shipped items, fixed), ran the archive sweep, then ran code-review (Standards and Spec) which asked for plainer wording and a missing narrative sentence; fixed both, ran gate:scoped green, pushed and opened PR 3800. Merged after green CI.
 prs:
   - "3800"
 docsRead:
@@ -51,16 +51,22 @@ frictions:
   - description: Mistyped the session id while building the commit message file, fixed by re-checking before committing.
     solution: Copy the trailer from the system reminder verbatim.
     severity: nit
-durationSec: 423
+  - description: Waited for the fact-check subagent by spawning a dummy agent and by repeated end-of-turn messages instead of just ending the turn once.
+    solution: End the turn and let the completion notification wake the session.
+    severity: nit
+durationSec: 646
 models:
-  claude-sonnet-5-5: 66
+  claude-sonnet-5-5: 82
 toolCounts:
-  Bash: 24
+  Bash: 29
   Read: 6
   Agent: 5
-  Skill: 3
+  Skill: 4
   mcp__github__create_pull_request: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__github__pull_request_read: 1
+  mcp__github__add_issue_comment: 1
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-11-29.md
   - layers/journal/content/archived/pages/digests/2026-11-22.md
@@ -239,26 +245,26 @@ subagents:
     durationSec: 97
     toolCalls: 21
     modelCalls: 16
-    tokenShare: 22.7
+    tokenShare: 19.2
   - type: Explore
     task: Wait for fact-check
     model: haiku
     durationSec: 4
     toolCalls: 1
     modelCalls: 2
-    tokenShare: 6.6
+    tokenShare: 5.6
   - task: Standards review of Digest PR
     model: sonnet
     durationSec: 24
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 4.5
+    tokenShare: 3.8
   - task: Spec review of Digest PR
     model: sonnet
     durationSec: 27
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 6.6
+    tokenShare: 5.6
 gitBranch: claude/compassionate-lovelace-46slo3
 entrypoint: remote_trigger
 cliVersion: 2.1.332
