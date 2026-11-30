@@ -143,7 +143,9 @@ describe('glassbox Tenant', async () => {
   it('gives each workshop session-log link its own accessible name', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
     const names = [...html.matchAll(/aria-label="(session log for [^"]+)"/g)].map((m) => m[1])
-    expect(names.length).toBeGreaterThan(0)
+    const links = html.match(/>session log<\/a>/g) ?? []
+    expect(links.length).toBeGreaterThan(0)
+    expect(names.length).toBe(links.length)
     expect(new Set(names).size).toBe(names.length)
   })
 
