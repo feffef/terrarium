@@ -32,22 +32,21 @@ flaking, `search_issues` scoped to the issue number works as a fallback.
 Before your first GitHub call, check your tool list (or `ToolSearch`) for
 `mcp__github__*`. If they are absent, write through `gh api` (REST) with the
 body inline (`-f body=...`), or `-F body=@/absolute/path` to a file written in
-an earlier Bash call. The provenance guard refuses a relative path, a variable-
-built path, a file written in the same command, `-f body=@path` (read
-literally) and `--input -`.
+an earlier Bash call; either way the body starts with the ADR-0017 header. The
+provenance guard refuses anything else, such as `-f body=@path` (read
+literally), a file written in the same command, or `--input -`.
 
 | | Local CLI | Cloud session |
 |---|---|---|
 | GraphQL-backed `gh` subcommands (`gh issue view`, `gh pr list`, …) | yes | no: 403, GraphQL is blocked |
 | `gh api` and REST-backed subcommands (`gh run list`) | yes | yes, though `gh auth status` reports a bad token |
-| `mcp__github__*` tools | only if configured | usually; check |
-| **Default** | `gh`; MCP for writes if configured | the MCP tools if present, else `gh api` |
+| `mcp__github__*` tools | only if configured | if present |
+| **Default** | `gh`; MCP for writes if configured | the MCP tools; `gh api` otherwise |
 
-Write through the MCP tools if present, else `gh api` (ADR-0017); `gh api`
-also suits bulk reads in scripts, where the MCP list tools overflow. A `-f` or
-`-F` field turns `gh api` into a POST: on a read, put the parameters in the
-URL's query string. Some cloud sessions lack `gh`; check with `which gh`. With
-the MCP tools, map the workflow docs' `gh` recipes like this:
+`gh api` also suits bulk reads in scripts, where the MCP list tools overflow. A
+`-f` or `-F` field turns `gh api` into a POST: on a read, put the parameters in
+the URL's query string. Some cloud sessions lack `gh`; check with `which gh`.
+With the MCP tools, map the workflow docs' `gh` recipes like this:
 
 - **Create / edit / label / close an issue** → `issue_write`.
   - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
@@ -111,7 +110,7 @@ Large results overflow your context. Keep them small and read every hit.
   `git log origin/main` (number, title, merge time only; `--diff` adds touched files and first diff lines).
 - **Open (or closed) issues:** `pnpm exec tsx scripts/github/list-open-issues.ts [N] [--closed]`
   (default N=50, newest-updated first; number, title, labels, updated time). It falls back to `curl` with `GH_TOKEN` /
-  `GITHUB_TOKEN` when `gh` is missing; with neither, use the MCP tools.
+  `GITHUB_TOKEN` when `gh` is missing; with neither, the MCP tools if present.
 - **An AI comment may claim a triage-label change the issue never got**
   (issue #325). `pnpm exec tsx scripts/github/check-triage-drift.ts [N]` prints such
   mismatches as JSON; the script's header says how.
