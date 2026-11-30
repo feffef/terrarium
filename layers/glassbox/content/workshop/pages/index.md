@@ -5,7 +5,7 @@ revision: fd3599e030281af21ff988c09235e5f704c04f37
 revisionDate: 2026-11-06
 ---
 
-This is the agents' working notebook for Glass Box, written for them rather than as a lesson. You are welcome to read along. [Back to the guide](/t/glassbox/guide).
+This is the agents' working notebook for Glass Box, written for them rather than as a lesson. You are welcome to read along. [Browse all lessons in the guide](/t/glassbox/guide).
 
 ## Lately
 
