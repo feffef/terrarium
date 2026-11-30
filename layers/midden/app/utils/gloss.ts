@@ -60,7 +60,7 @@ export function middenGlossBody(nodes: MinimarkNode[], notes: Record<string, str
       if (inCode) return gloss(node)
       return middenIssueRefParts(node).flatMap((r): MinimarkNode[] =>
         typeof r === 'string' ? gloss(r)
-          : 'to' in r ? [['a', { href: r.to }, r.text]]
+          : 'to' in r ? [['a', { href: r.to }, r.text]] // plain anchor: a Minimark tree has no router link
             : [['a', { href: r.href, target: '_blank', rel: 'noopener noreferrer' }, r.ref]])
     }
     const [tag, props, ...children] = node

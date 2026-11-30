@@ -2,7 +2,9 @@
 // a page on this site as `[words](/t/...)`; both are linked at render time so
 // authored Sites and Artifacts stay untouched (issue #2719). GitHub redirects an
 // issue URL to the pull request of the same number. The href is plain text from
-// the curator: nothing here reads another Tenant's data (ADR-0025).
+// the curator: nothing here reads another Tenant's data (ADR-0025). Keep link
+// text free of glossary terms and backticks: gloss and code splits run first
+// and would cut the link apart.
 import { REPO_URL } from '../../../../app/utils/repo'
 
 export type MiddenIssueRefPart = string | { ref: string; href: string } | { text: string; to: string }
@@ -24,5 +26,7 @@ export function middenIssueRefParts(text: string): MiddenIssueRefPart[] {
 
 /** The note with each `[words](/path)` reduced to its words, for the list hook. */
 export function middenStripLinks(text: string): string {
-  return text.replace(/\[([^\]]+)\]\(\/(?!\/)[^)\s]*\)/g, '$1')
+  return middenIssueRefParts(text)
+    .map((p) => (typeof p === 'string' ? p : 'to' in p ? p.text : p.ref))
+    .join('')
 }
