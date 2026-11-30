@@ -139,8 +139,8 @@ describe('glassbox Tenant', async () => {
     expect(html).toMatch(new RegExp(`<figcaption[^>]*id="${id}"`))
   })
 
-  // The workshop is a live record of one page: no Subject menu, no edition date, and a way back to the guide.
-  it('serves the workshop without a sidebar or edition date, linking back to the guide', async () => {
+  // The workshop is a live record of one page: no Subject menu, no edition date, and a link to the guide.
+  it('serves the workshop without a sidebar or edition date, linking to the guide', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
     expect(html).not.toContain('id="gb-nav"')
     expect(html).not.toContain('Last updated')
