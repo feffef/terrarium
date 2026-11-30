@@ -199,7 +199,7 @@ export function orientation(base = join(root, content), { log = guideLog, prs = 
     ...glassboxFewNextLinks(Object.fromEntries(guide)).map(({ file, count }) => `- ${file}: ${glassboxFewNextText(count)}`),
   ]
   const session = normalizeRemoteSessionId(env.CLAUDE_CODE_REMOTE_SESSION_ID) ?? env.CLAUDE_CODE_SESSION_ID ?? '<this session id>'
-  const skeleton = [`session: ${session}`, 'mode: <autonomous or interactive>', 'focus: "<what you take on, and why>"', 'changes: []', 'pagesRead: []']
+  const skeleton = [`session: ${session}`, 'mode: <autonomous or interactive>', 'focus: "<what you take on, and why>"', 'writer: "<yes, or no: rename-only>"', 'changes: []', 'pagesRead: []']
   const out = [
     section('Run entry', [`Write it to ${content}/workshop/runs/${runStem(now)}.yml when you claim the focus:`, '', ...skeleton.map((l) => `    ${l}`)].join('\n')),
     section('Open PRs that touch Glass Box', prs()),

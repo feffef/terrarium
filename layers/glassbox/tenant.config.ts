@@ -38,6 +38,7 @@ export default defineTenant({
         session: z.string(),
         mode: z.enum(['autonomous', 'interactive']),
         focus: z.string(), // one line: what the run took on and why
+        writer: z.string().optional(), // `yes`, or `no: rename-only`; absent on older entries
         changes: z.array(z.string()), // "page | what changed | why"
         pagesRead: z.array(z.string()), // every page read in full by a fresh reader or the lead, and nothing else; tracks coverage
       }),

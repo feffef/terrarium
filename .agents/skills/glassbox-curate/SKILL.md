@@ -32,9 +32,7 @@ The only thing that decides the mode is whether the invocation has an argument.
 - **An argument: Instruction.** You ask the person questions only in I2. Do
   steps 1, I1 and I2. Then, for each PR in the outline (each PR is one run), do
   *Merging your PRs* and steps 3 to 7, without waiting for the person. Then do
-  I3. If your context is full when a run has ended (as step 8 says), go to
-  I3. The run entry's `mode` is
-  `interactive`.
+  I3. The run entry's `mode` is `interactive`.
 
 ## Rules for every run
 
@@ -63,7 +61,12 @@ The only thing that decides the mode is whether the invocation has an argument.
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
 7. Every run does every step that applies to its change. No step is skipped
-   because the change is small.
+   because the change is small. Two lanes only. A rename or move-only run owes
+   a word-level diff showing only link lines changed, a link grep, the gate and
+   a review, records `writer: "no: rename-only"` (quoted), and skips the
+   writer only then. A run whose change only removes text may skip only step 3's
+   whole-Subject read (read the focus page and its links instead); the guide
+   index read, writer, claim checker, fresh reader and gate all stay.
 
 ## Steps
 
@@ -136,11 +139,12 @@ Commit it and push the branch.
 
 Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts --subject <folder>`
 for the focus's Subject (the Walkthroughs count as one Subject). Read each part
-file it names whole, one Read per file. Also read in full every page outside
-the Subject that the change will edit, link or overlap. Copy the `pagesRead`
-lines it prints into the run entry, plus the outside pages. Skip a page you
-already read in full this session and that has not changed on `origin/main`
-since, unless your context was compacted after you read it.
+file it names whole, one Read per file (a cut-only run: rule 7). Also read in
+full every page outside the Subject that the change will edit, link or
+overlap. Copy the `pagesRead` lines it prints into the run entry, plus the
+outside pages. Skip a page you already read in full this session and that has
+not changed on `origin/main` since, unless your context was compacted after you
+read it.
 
 **Done when** the run entry is pushed on the run's branch, and every page of
 the Subject and every outside page the change edits, links or overlaps is read
@@ -214,7 +218,8 @@ every changed page.
 2. Update the memory page (State): delete every item this run solved or step 2
    found no longer stands, and move the rest step 2 noted to *Waiting for
    owner decision*. Add only what State allows.
-3. Complete the run entry: `changes` and `pagesRead`.
+3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
+   `no: rename-only` per rule 7).
 4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening
    the PR", always with the `code-review` call, never the own read of a simple
    change. For its `code-review` call, add as standards the Lesson contract,
@@ -222,27 +227,21 @@ every changed page.
    the code-smell baseline, and say the page checks already ran. Its Spec
    reviewer names each page the change needed read that is missing from
    `pagesRead`: read it, recheck the change against it, add it.
-5. Open one PR, subscribe to its activity and invoke `close-session`. Don't
-   wait for its checks: *Merging your PRs* merges it once they are green.
+5. Open one PR and subscribe to its activity. Don't wait for its checks:
+   *Merging your PRs* merges it once they are green.
 
 **Done when** the PR is open on a reviewed, gated head and the memory page and
 run entry are current.
 
 ### 8. Next (Loop only)
 
-Each run ends at step 7. This step only decides what comes next: go back to
-step 2 at once, without waiting for CI or a merge.
+After a run ends, go to step 2 at once, without waiting for CI or a merge.
 
-The session stops only when:
-- a run has ended and your context is full: it holds more than 500k tokens,
-  or it has been compacted. No tool shows the token count: estimate it from
-  what you have read, written and received this session; if you are unsure,
-  go on. A compaction always counts; or
-- step 2 finds nothing to pick and says so.
-
-Anything else is not a reason to stop: a PR waiting for CI or the owner, a
-finished `close-session`, a small or done-looking memory page, or a belief that
-the next scheduled run will do it.
+- Stop only when step 2 finds nothing to pick, or 30 minutes have passed
+  since the session started.
+- Never stop earlier for any other reason: a PR waiting for CI or the owner, a
+  finished `close-session`, a small or done-looking memory page, a full context
+  or a compaction, or a belief that the next scheduled run will do it.
 
 **To stop:** do *Merging your PRs* until none of your PRs has checks still
 running (between passes, end your turn; the PR's activity wakes you). Then
