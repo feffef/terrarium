@@ -8,21 +8,10 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-11-29"
-  text: "Turns the backlog into reviewed, merged PRs with the owner deciding the open questions, and the last runs delivered every PR. It sometimes narrates status to the owner while waiting and repeats claims it has not checked."
+  date: "2026-11-30"
+  text: "Turns the backlog into reviewed, merged PRs with the owner deciding the open questions, and the last runs delivered every PR. It sometimes skips a required owner question, treats an unanswered question as a yes, or merges a wording-only change itself."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): issue #2232's fix (PR #2240,
-      cut the hook/guard-wiring exclusion from §1) CONFIRMED HOLDING on its
-      first real test — the next 16-issue sweep
-      (session_01BTtvaFQckiQwtGZsasWPJH) correctly auto-included a hook-wiring
-      issue (#2233) with no owner intervention, unlike every prior occurrence.
-      9 PRs and 2 issues cross-checked live, no reverts in the 2-week sweep.
-      One near-miss, not a failure: a run forgot to relabel 2 owner-approved
-      issues ready-for-agent before building, caught by merge-pr.ts's own guard
-      before any bad merge. Grade/role unchanged (specialist).
   - date: "2026-10-21"
     note: >-
       Self-check, all 39 PRs across the 10 newest runs verified real and
@@ -284,3 +273,20 @@ observations:
       Next focus: the ruleUse and subagent bulk of NjMk and QLTe; whether the
       1 subscribe call against 7 PRs in NjMk was a real miss, by checking its
       events; whether `--triage` flagged a grill with no writes.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check of six runs, 11-28 to 11-29: session_013zxzeNcuZCqA6JsRvGJND1, session_013zxzeStBRt2KjgPqdvQfSn, session_013zxzeS4TXVZHAe2sotVqf4 (three PRs), session_013zxzeSjSaBBU2LWJNdDRS2 (four), session_013zxzePWGjCPCYSLJmPMmmJ (two) and session_013zxzeNjMkETRciBPKPEja5 (seven PRs). All started after 94290b6e5 (11-28 04:10Z, a step 3.5 wording tweak), so one text applies. close-session is in skillsUsed in all six. The audit read the authored parts of session_013zxzeNcuZCqA6JsRvGJND1, session_013zxzeStBRt2KjgPqdvQfSn, session_013zxzeS4TXVZHAe2sotVqf4 and session_013zxzeSjSaBBU2LWJNdDRS2; session_013zxzePWGjCPCYSLJmPMmmJ and session_013zxzeNjMkETRciBPKPEja5 only for subscribe, grilling and close-session counts.
+
+      Delivery held: #3790 to #3793 (session_013zxzeNcuZCqA6JsRvGJND1), #3785 to #3789 (session_013zxzeStBRt2KjgPqdvQfSn), #3777 to #3779 (session_013zxzeS4TXVZHAe2sotVqf4) and #3769 to #3772 (session_013zxzeSjSaBBU2LWJNdDRS2) are merged; no targeted issue remains open; no revert in the 14-day log.
+
+      The previous focus, session_013zxzeNjMkETRciBPKPEja5's one subscribe call against seven PRs, cannot be settled from counts: its summary says the owner told it to merge the rest after #3749, so the PRs lived minutes. The other five runs subscribed once per PR.
+
+      New findings, all unverified or self-logged. (1) Possible ADR-0004 inconsistency in session_013zxzeNcuZCqA6JsRvGJND1: PR #3791 (merged 11-29 15:43Z, a three-line wording change; its body says "no test or gate step" covers it and its verdict comment says "merging as-is ... no test asserts these three strings") shows merged_by feffef. That login is the owner's and agents act as the owner, so I cannot tell an agent merge from a human one; ADR-0004 sends untested behaviour to a human. The summary says the same of #3792, unchecked. session_013zxzeStBRt2KjgPqdvQfSn (#3787, #3789) and session_013zxzeSjSaBBU2LWJNdDRS2 (#3771) waited for the owner, so handling is uneven. Likely cause: the builder's check covers Human-only paths but §4 says only "Merge the rest unless ADR-0004 reserves it". n=1, no damage shown, so not an issue. (2) session_013zxzeStBRt2KjgPqdvQfSn skipped the owner question "which Spaces show it" for #3758, which §2 requires for visitor-visible changes. (3) session_013zxzeSjSaBBU2LWJNdDRS2 treated an unanswered "accept my picks" as a yes, which CLAUDE.md says it is not. (4) session_013zxzeS4TXVZHAe2sotVqf4 resumed a builder for round 3 before run-summary --build wrote its findings files. (5) session_013zxzeSjSaBBU2LWJNdDRS2 built sibling branches on one base; #3771 conflicted after #3769 and #3770 merged and cost a hand merge, a second gate and e2e, and a brief asserted "no trigger declaration" although shared/schemas/session.ts declares one.
+
+      Repeats: read-first docs late in four runs; the Stop hook demanding a push before the gate (n=3); reviewer-brief defects in the workflow script; worktree cwd moving; low-yield review rounds on small diffs (session_013zxzeNcuZCqA6JsRvGJND1, session_013zxzeStBRt2KjgPqdvQfSn, session_013zxzeS4TXVZHAe2sotVqf4; stays the owner's call, #3774).
+
+      Role and gist current. Grade specialist, unchanged (owner-invoked in all six).
+
+      Idea: add to §4 "a PR whose change no test or gate step observes (copy, wording, styling) waits for a human merge, whatever list-human-only-paths.ts prints", since session_013zxzeNcuZCqA6JsRvGJND1 merged such PRs while session_013zxzeStBRt2KjgPqdvQfSn and session_013zxzeSjSaBBU2LWJNdDRS2 held theirs.
+
+      Next focus: session_013zxzeNjMkETRciBPKPEja5's events for the one-in-seven subscribe, whether session_013zxzeNcuZCqA6JsRvGJND1's #3792 was an agent merge, the ruleUse and subagent bulk of all six logs, and whether session_013zxzeStBRt2KjgPqdvQfSn's and session_013zxzeNcuZCqA6JsRvGJND1's grilling lists covered the visitor-visible questions.

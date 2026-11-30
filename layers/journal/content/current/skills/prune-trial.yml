@@ -9,23 +9,10 @@ role: >-
   PR, except a trial changing an ADR or its summary rule starts only with a
   Trusted user and a human merges it.
 auditSummary:
-  date: "2026-11-29"
-  text: "Opens one trial per run and lands a gated PR that marks the covered ledger entries, and the last three runs all did. A recent run saved little because it cut text an earlier trial had already trimmed."
+  date: "2026-11-30"
+  text: "Cuts one problem's instructions down to their goal and lets later sessions judge the cut, and every recent run opened or judged a trial correctly. Reviewers keep catching worked examples or rules that a cut removed by mistake."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): 8/8 usedIn verified, all 4
-      Human-only-touching PRs this window (#2168/#2223/#2252/#2299) confirmed
-      merged_by the real human owner (feffef), none self-merged. #1526/#1565's
-      unattended-hook-writing fix still holding. One near-miss illustrating the
-      mechanism working as designed, not a failure:
-      session_01BTtvaFQckiQwtGZsasWPJH logged a moderate friction about stale
-      pr-workflow.md Dependabot text inside the open pr-workflow.md trial's
-      territory, correctly left untouched per ADR-0027 rather than reworded,
-      and correctly judged outside that trial's own narrower damage-check scope
-      when the trial was later judged clean. No reverts found. Grade/role
-      unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check, 8/8 runs clean. The one ADR-touching trial (CLAUDE.md +
@@ -269,3 +256,20 @@ observations:
       Next focus: probe-reported SHAs in subagent output, and whether the
       11-27 survey-brief rate rise produced a step 1 issue (use MCP issue
       search).
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzeQUGwaWUa1tvt7hn43 (11-27), session_013zxzeQXqFgSJQrDyLQLxJW (11-28) and session_013zxzeTBTk6VzRUkZr3FP9c (11-29). SKILL.md is unchanged during the runs (183 lines). The audit read all three logs through frictions, toolCounts, filesEdited and the start of ruleUse, not the tails of the 11-27 and 11-28 logs, and could not settle the previous Next focus (probe SHAs; whether the survey-brief rate rise produced an issue).
+
+      Delivery held, checked in git. 11-29: PR #3784 (merge 99a4d6c73). f849c38c9 judged the verifying-ui trial as holds (3 files, +2 -35, entry deleted; claim-of-fix-not-rendered and preview-dev-server-stale-or-unhydrated both read status open on main), matching the log's rates; friction-rates.ts was not rerun. c7e6ea32d pruned log-session (68/96 lines, 1656 to 1284 words by wc -w against the merged state) and close-session (10/13, 463 to 430), with a +31 trial entry (prune-trials.yml, about lines 83-113) and a +2/-1 ledger change. close-session-bypassed-by-hand-log is on-trial with the right ref, so the marking step held. 6a44b6f80 restored two worked examples and a rationale inside the PR. 11-28: PR #3747 (f6f817ed3) stands; 11-27: PR #3720 (260a46f35) stands, with effabd921 the survey-brief judge commit. No revert: the only later commit touching those files is the in-PR restore. All three runs opened a trial, so the retire signal is not standing; the 11-24 and 11-25 gap stays n=1.
+
+      New observation, minor, n=3 across runs: code-review caught rules or examples lost by the prune in all three runs (11-27 four rules, 11-28 three clauses, 11-29 two worked examples and a rationale), each costing a fix commit. Section 3 already says "never delete the worked examples a weaker reader needs", yet the run cut two; the log's remedy, listing dropped examples and quoted pitfalls as a check before the probe, is not in the file.
+
+      Known repeats: git-conventions read late (11-28 self-reported; the others unclear); the first code-review call refused for no head sha on 11-27 and 11-29 (four of the last six runs); background blunders (11-27 chained git commit with a background gate; 11-29 used run_in_background plus a trailing &); 11-27 wrote proven: true before the probe returned; 11-28 saved only 31 words because dispatch-subagents was pruned before; 11-28's 12-line review follow-up exceeded the simple-change bar.
+
+      Could not tell: the SHA each probe reported (subagent output is not in logs; the probes ran 8 to 12 s with 2 to 3 calls), whether the 11-27 survey-brief rate rise (3.5% to 7.5%) produced an issue, and the role/gist (not reread; carried from earlier notes). The 11-29 commit timestamps look compressed against the log (judge 13:10:12, prune 13:11:28, start 13:09:03, a 41 s search): unverified.
+
+      Grade routine, unchanged.
+
+      Idea: add one line to section 4 before the probe: diff old against new text and list every worked example, quoted pitfall and numbered rule dropped; the entry's "kept" claim must match that list.
+
+      Next focus: the SHA each probe reports in subagent output, and whether the 11-27 survey-brief rate rise led to a filed issue.

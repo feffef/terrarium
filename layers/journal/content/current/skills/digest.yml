@@ -9,8 +9,8 @@ role: >-
   against the PRs' diffs, and merges its own gated PR on green. Scheduled; run
   by hand to catch up.
 auditSummary:
-  date: "2026-11-29"
-  text: "Writes a fact-checked daily Digest and archives old content, and the last three all reached main with correct totals. The new Journal glossary read helped on its first run, but drafts still lean on PR titles and need the fact-check to fix them."
+  date: "2026-11-30"
+  text: "Writes the daily Digest of Platform activity and archives old content, and every recent run landed a correct page. Its first drafts keep containing wrong claims that the fact-check then catches."
 
 observations:
   - date: "2026-10-21"
@@ -272,3 +272,18 @@ observations:
       Next focus: the PR-body fact-check tally and CI state, which no audit
       has checked; whether `verdict-line.ts --review-call` is used; whether
       the glossary-first line holds on runs that start after it.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzePtpYfD71WKEC9Henf (11-28), session_013zxzeTESLEzqQdzHHV4gJj (11-29) and session_013zxzeQsyEFhvsmncJ9JjnA (11-30). SKILL.md changed twice: 757933c5d (11-28 15:45Z, glossary-first read in step 3) and 70cffd40d (11-29 06:05Z, #3771: heading template becomes weekday and date, footer example "3 nit", the "(nit = trivial)" aside dropped). The 11-28 and 11-29 runs started before 70cffd40d, so only 11-30 is graded on it.
+
+      Delivery held, checked in git. 11-30: PR #3800 merged 00:26:23Z (4 commits, 16 files); merge ecfa4e311 holds the 2026-11-29 Digest plus 15 R100 renames (1 archived Digest and 14 session logs, matching the log's "15 archive moves"). The PR body carries the tally "26 claims checked; 4 fixed". 11-29: merge 53e996462 (#3765) with fixes dc19a73a6 and 5f50aba28. 11-28: #3725 on main; the digests folder lists 11-26 to 11-29; no deletions under the digest paths. No revert. The 11-29 Digest on main checks out: footer "Sessions: 14 (all completed)" matches the 14 logs ended 11-29, "Problems noted: 85 (35 minor, 50 nit)" matches a recount, the footer uses "nit" so the new text was followed, prose is 227 words (limit 100 to 250), both Blog files exist, and the spot-checked merges (#3770, #3769, #3772, #3778, #3787 to #3789) and the "about thirty lines net" claim for #3784 (116 added, 145 deleted) hold. Not verified: CI state beyond the PR body and the #3725 and #3765 tallies.
+
+      Known repeats this window: git-conventions.md read after the first git command, 3 of 3; the first draft carried wrong claims the fact-check caught, 3 of 3 (11-30 a session-kind count of two interactive instead of four, two misfiled items; 11-29 a Tinkerfund PR described from its title; 11-28 four fixes); on 11-29 reviewers, not the author, caught jargon; the dispatch-subagents guard blocked the first Agent call on 11-30 only; pr-workflow.md and github-integration.md read late. The glossary-first line held on 11-29 and 11-30 (GLOSSARY.md second in docsRead, inferred from order, not timestamps); 11-28 was the last late glossary read.
+
+      New, minor: on 11-30 the main agent spawned a throwaway haiku Explore agent as a "wait" for the fact-check, which wasted a call and produced a stray handback; the "end your turn and wait" rule lives in CLAUDE.md, not this Skill. The same run mistyped the session id in the commit message file and caught it before committing.
+
+      Role and gist current; the archive sweep is still absent from the role, which earlier notes accepted. Grade routine, unchanged (all three scheduled).
+
+      Idea: have digest.ts gather print, per PR, the touched-file list and the day's session counts by kind, since drafting from titles needed fact-check fixes in 3 of 3 runs.
+
+      Next focus: the #3725 and #3765 fact-check tallies and CI state (unchecked), whether verdict-line.ts --review-call is used, and whether a draft with the weekday heading and glossary-first read stays stable over more post-70cffd40d runs.

@@ -12,22 +12,10 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-11-29"
-  text: "Picks the recurring problems and either fixes, files or notes each one, and all three recent runs landed. Once it filed a regression the written rule did not allow, and it still pays a heavy review for ledger-only PRs."
+  date: "2026-11-30"
+  text: "Turns the Friction Ledger into fixes by picking the worst recurring problems and designing, filing or noting each one, and the last runs did so. Its survey step asks for a check of every candidate, which is impossible, so it quietly checks only the top few."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): the Friction Ledger's
-      findings-retyped-by-hand entry (9 occurrences, fixes
-      #1699/#1768/#2060/#2205) correctly did NOT duplicate or re-fix issue
-      #2262 — #2262 was filed by a sibling Skill (audit-skills) and already
-      open when this window's frictions-to-fixes run executed, so per §2 it was
-      correctly left to the issue tracker. The real fix, PR #2269, merged via
-      clear-backlog afterward. No frictions-to-fixes run has executed since PR
-      #2269 merged, so the Ledger not yet listing it as the 5th fix is a timing
-      gap, not a miss — the next run should add "fixes: #2269" and refresh the
-      stale ref line. No reverts found. Grade/role unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check, 10/10 newest runs' fix/ledger/closing PRs and regression
@@ -275,3 +263,20 @@ observations:
       Next focus: whether the glossary-read step added on 11-28 is followed in
       the next run; the survey agent's append and commit-message count
       accuracy, which this audit did not check.
+  - date: "2026-11-30"
+    note: >-
+      Watch verdicts (graded by the subagent): item 1, top-three rule, held on 11-29 (11-28 stays failed, 11-27 held, from earlier notes); item 2, designed clusters end fixed, filed or noted, held on all three runs. Behaviour check, runs session_013zxzeRF9wSXqBPZvCnNxKb (11-27), session_013zxzeS5JPDcuvZ32fZbjTL (11-28) and session_013zxzeSyRhEu66j1BWWBMGF (11-29). 757933c5d (11-28 15:45Z) added "read layers/journal/GLOSSARY.md in full" before any ledger write; 11-29 is the first run on it. The audit read all three logs through filesEdited and the 11-29 log through ruleUse.
+
+      Item 1, 11-29: the subagent rebuilt summarizeLedger('2026-11-29') from the survey commit 9f0d6058b. It gave 131 entries (matching the log), 45 still recurring, with since-values of 37 minor and 8 nit and none moderate or above, so filing no regression issue was right. Caveat: merge-day cases fell back to date comparison because the scratch tree had no session logs. Item 2, 11-29: guard-import-break-blocks-all-writes became #3773 (ledger status tracked, ref #3773, 8e7f3a81f), later closed by merged PR #3778; clear-backlog-review-round-low-yield became #3774 (tracked) and the owner closed it not planned; summary-from-narrow-evidence-span got a note with both design: and dropped:. 11-28's #3733, #3735 and #3736 and 11-27's #3713 and #3714 stand; one 11-27 note lacks dropped: (known). Item 2 has held in every audited run, so the audit suggests the owner retire it.
+
+      Delivery: ledger PR #3775 merged (a8422dbf5 with 9f0d6058b and 8e7f3a81f). The survey commit message lists seven merged fix PRs (3742, 3748, 3750 to 3754), not individually checked. No closing ledger PR was due since no fix was dispatched (step 8). No revert. The glossary step held (GLOSSARY.md in docsRead; the order against the first ledger write was not checked).
+
+      New, minor, n=1 (11-29): the design pick's "idx1" did not map to a ledger occurrence, so the design agent guessed; the gate log held 32 "fatal: not a git repository" lines; the first code-review call lacked the head sha; git fetch ran before git-conventions.md was read.
+
+      Repeats: the dispatch-read guard denied the first subagent brief in 4 of 4 audited runs (a placeholder named in prose); survey-brief section 3 "confirm every never-fixed or regression label" is impossible (85 to 150 candidates) in 4 of 4 runs; a ledger-only PR paid a two-axis code-review in 4 of 4 (#3775 changed 47 files, then 27 more); git-conventions or triage-labels read late on 11-29 and 11-27. The 11-29 run took 1109 s with 6 Agent calls, the cheapest recently.
+
+      Role and gist current (frictions-to-fixes.yml:4-9). Grade unchanged.
+
+      Idea: in survey-brief section 3, replace "confirm every never-fixed or regression label" with "confirm the top 15 ranked and any candidate with a major or blocker occurrence; mark the rest unconfirmed", which the survey agent already does unsaid.
+
+      Next focus: whether the survey agent's commit-message counts match the diff (only the 11-29 list of seven was glanced at), and the order of the glossary read against the first ledger write.

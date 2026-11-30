@@ -8,22 +8,10 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-11-29"
-  text: "Briefs get dispatched with the right isolation and nothing was left stranded in 43 PRs; resuming stopped agents worked at scale. The defects now sit in files attached to briefs, especially visitor-loop context files, which the written rules do not cover."
+  date: "2026-11-30"
+  text: "Rules for handing work to helper agents safely, and nothing handed off was left stranded or lost in the last runs. Briefs sometimes state an unchecked fact or omit a reminder for a resumed helper."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): 10/10 usedIn clean, pnpm
-      check:worktrees passes, no new stranding/collision. Two new instances of
-      the already-tracked, owner-closed-wontfix #1586/#1915
-      skillsUsed-crediting gap: session_011xvPjJVknZzx45v7NjhebT (the prior
-      week's audit-skills orchestrator) and session_01BTtvaFQckiQwtGZsasWPJH (a
-      clear-backlog sweep) each read dispatch-subagents/SKILL.md before
-      dispatching but omitted it from skillsUsed — sub-threshold, no damage
-      (isolation correctly judged unnecessary / handled via the Workflow tool
-      carve-out in both cases). windowNotUsed: 133 screened, 4 opened fully, no
-      missed invocation. Grade/role unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check, 10/10 newest usedIn clean, including a 26-subagent
@@ -293,3 +281,22 @@ observations:
       Next focus: section 7 and section 2 isolation from raw event streams;
       whether the cut text in #3747 shows damage over a larger post-change
       sample; whether the #3709 builder's gate covered rule-use.spec.ts.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check over 30 runs, 11-27 to 11-30, from logs only (raw event streams not read, so sections 2 and 7 could not be graded). One change: f6f817ed3 (PR #3747, 11-28 13:25Z), a 31-word condensation that kept every rule and heading; 14 of the 30 runs started after it. The trial entry is proven: true (8787bec98).
+
+      Delivery held. The 30 runs claim 51 distinct PRs (#3715 to #3793); each appears as "#N" in git log origin/main subjects. git worktree list shows only the main checkout, so nothing is stranded. The two revert-grep hits (9571f56ec, bfd1e4e40) revert no run's work. #3767 is closed by #3779.
+
+      Post-#3747 damage check, 14 runs, author-level only (friction-rates.ts shares not computed): no major or blocker friction names a missing SHA pin, worktree isolation, commit-before-stop, foreground check or scope line. The only major in the window is session_013zxzeNtPTv4E3Fzp2mGqW3's relayed guard lockout, unrelated. Three minor sightings (a gate outlasting 600 s, a mkdir after the first write, a refused background build) trace to the clear-backlog-build.js brief, not the cut text. Verdict: no damage.
+
+      New findings, minor. (1) A resumed builder was not re-anchored to its worktree: session_013zxzeStBRt2KjgPqdvQfSn logged that its cwd moved to the main checkout after the first hand-back, so a screenshot showed stale content; section 6 says only to spell out the check; n=1. (2) Briefs asserting unchecked facts, two sightings: session_013zxzeSjSaBBU2LWJNdDRS2's "a grep found no trigger declaration" (shared/schemas/session.ts declares one) and session_013zxzeS4TXVZHAe2sotVqf4's reference to a script the builder says does not exist (unverified). (3) The visitor-loop context file over-steers: session_013zxzeRKc5RLgPopxbSw2BT ran after the #3779 fix and its editor skipped screenshots and the 390px check because context.md listed every page URL; this is the fifth visitor-loop context-file sighting.
+
+      Known repeats over 30 runs: the dispatch-read guard denied the first Agent call in 7 runs; the double-background guard blocked 4; the review-call sha guard blocked 6; git-conventions read late in 12 runs and github-integration or triage-labels late in about 9; the Stop hook pushed or committed during a gate or agents in 2; the survey-brief "confirm every label" was impossible in 3.
+
+      Section coverage: 5 held (one worktree line, all removed); 6 heavily used (session_013zxzeNcuZCqA6JsRvGJND1 15, session_013zxzeStBRt2KjgPqdvQfSn 19, session_013zxzeS4TXVZHAe2sotVqf4 17, session_013zxzeSjSaBBU2LWJNdDRS2 26, session_013zxzeNjMkETRciBPKPEja5 31 SendMessage calls), all work landed except finding 1; 4 worked (session_013zxzeSjSaBBU2LWJNdDRS2's predicted overlap cost a merge and a second gate); 1 and 7 not exercised. The 22 non-using sessions were ruled out (8 dispatched nothing, 14 have the SKILL.md in docsRead; read-before-dispatch order not verified).
+
+      Role/gist current but omit sections 6 and 7, as earlier notes accepted. Grade essential, unchanged.
+
+      Idea: add to section 3 "a file attached to a brief is part of the brief; check each path, URL and claim in it against its source before sending".
+
+      Next focus: sections 2 and 7 from raw events, whether a resumed builder is re-anchored to its worktree, and friction-rates.ts on subagent-brief-defects once #3747 has more runs.

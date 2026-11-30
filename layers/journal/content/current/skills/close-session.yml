@@ -9,8 +9,8 @@ role: >-
   the self-judged "invoke at closure" rule fire reliably; its invocation rate is the evidence for ADR-0009's choice
   of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-11-29"
-  text: "Every session in the window logged, usually seconds after its merge, and the one human-prompted closure and the re-close slips all came before a new Stop-hook check. The look-back step cannot be checked from logs, and the new hook has not yet met an owner merge."
+  date: "2026-11-30"
+  text: "Wraps up each session and logs it, and every recent session got a completed log, including a prompt second log after a merge. Its look-back step has never been seen to run."
 
 observations:
   - date: "2026-10-21"
@@ -216,3 +216,20 @@ observations:
       Next focus: transcript-level order of events after an owner-initiated
       merge, to see whether d81816da9 fires in practice; full reads of the
       roughly 32 logs only field-checked.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check of 39 runs (11-27 02:07Z to 11-30 00:15Z), by script over every log and a full read of session_013zxzeQsyEFhvsmncJ9JjnA, session_013zxzeNcuZCqA6JsRvGJND1, session_013zxzeRKc5RLgPopxbSw2BT, session_013zxzePtYAwKa616ChAQJrN, session_013zxzeSjSaBBU2LWJNdDRS2, session_013zxzePWGjCPCYSLJmPMmmJ, session_013zxzeStBRt2KjgPqdvQfSn and session_013zxzeTBTk6VzRUkZr3FP9c. One change in the window: 99a4d6c73 (merge of #3784, 11-29 13:57Z), a wording prune of the "done logging", HUMAN-PROMPTED-CLOSURE and worktree-agent paragraphs that keeps all three steps and the markers. Runs from 15:13Z on (session_013zxzeNcuZCqA6JsRvGJND1, session_013zxzeRKc5RLgPopxbSw2BT, session_013zxzePtYAwKa616ChAQJrN, session_013zxzeQsyEFhvsmncJ9JjnA) used the new text; session_013zxzeStBRt2KjgPqdvQfSn straddled it. It is an open trial in .agents/prune-trials.yml (lines 83-113): damage means a major or blocker Friction from a wrong status, derived field, append instead of replace, or a missed HUMAN-PROMPTED-CLOSURE, or a clear rise of close-session-bypassed-by-hand-log.
+
+      Delivery held. All 39 logs have status completed and at least one journal(sessions) commit on origin/main; the seven runs where the count printed 1 were rechecked with wc -l. Every PR number in every log's prs (about 48) has a merge commit. Re-close after a merge is prompt: #3800 merged 00:26:22Z, log 00:26:39Z; #3784 13:57:40Z, 13:58:11Z; #3793 15:46:27Z, 15:47:33Z; owner merges #3769, #3771 and #3787 got logs 26 to 43 s later. Whether the agent or the d81816da9 Stop hook triggered those re-closes cannot be told from logs. No revert: only the prune c7e6ea32d and restore 6a44b6f80, the Stop-hook commits and journal commits touch the Skill.
+
+      Prune trial: the four post-change runs show no major friction and none naming close-session or closure; HUMAN-PROMPTED appears in 0 of 39 logs. The scorecard lists one human-prompted closure, session_013zxzePo4mtQsMpDHLLDFmb (ended 11-26 19:28Z), which precedes that range; one sighting, so it goes on no thread. Four runs are too few to clear the trial.
+
+      Closure signals (step 3): orphanScan scanned (130 merged PRs, 64 issues, 193 sessions). The one orphan, session_013zxzeRSWoXMFrjotsqrUF9 (issue-3741, 11-28), already carries resolvedBy #3766 and the suppression log shows reason resolved-annotation, not misfile-cleanup, so it is cleared. manuallyRescuedClosures is empty.
+
+      Known repeats: step 2's look-back leaves no trace in 39 of 39 logs; close-session in skillsUsed without log-session in two logs (session_013zxzeTBTk6VzRUkZr3FP9c, session_013zxzeRuABPzCAHRFWrpMG7), both logged anyway; hook-after-act reads of git-conventions, github-integration and triage-labels in at least 7 of the 8 full reads. The re-invoke-after-merge slip: 0 new, about 20 merge-bearing sessions since 11-27 01:01Z, promising but not proof.
+
+      Role and gist current. Grade essential, unchanged.
+
+      Idea: cut step 2, which no log has ever shown running, into one clause of step 1 ("also log knowledge found late and detours"); the Stop-hook backstops now cover the re-close.
+
+      Next focus: transcript-level order of events after an owner merge, to see whether the Stop hook or the agent triggered the re-close, and more post-prune runs for the trial's damage test.

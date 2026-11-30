@@ -9,23 +9,10 @@ role: >-
   changes no code and opens no PR. An idea that contradicts a line in
   `decisions.md` is dropped, so rejected ideas stay rejected.
 auditSummary:
-  date: "2026-11-29"
-  text: "Sends visitors through a Tenant's pages and files evidence-backed issues, and the last three runs' issues were all fixed within about a day. The page list it hands the visitors is wrong in a new way on every run, so the first crawl is partly wasted."
+  date: "2026-11-30"
+  text: "Sends blind visitors through one Tenant per day and files what they find as issues, and the last runs filed well-evidenced issues. Its new page list makes visitors pick URLs rather than follow links."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): 8/8 usedIn verified against
-      live GitHub/git. CLOSING a long-tracked watch item: the owner-memory
-      batching bug (#1452→...→#2229, fixed by PR #2241) has now passed two
-      consecutive live tests — PR #2255 (trivial, unbatched) and PR #2303
-      (2026-10-19), which genuinely stress-tested the batched-line case the bug
-      lived in (8 PR numbers on one "not a ruling" line, all correctly
-      credited, verified against the live unresolved() code and each cited PR).
-      No further watching needed on this item. Non-escalated note: SKILL.md's
-      "paste the tally into the fix PR" requirement (§5) has no equivalent for
-      a feature-only PR (§6) — worth flagging if the Skill is next revised. No
-      reverts found. Grade/role unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check, 8/8 newest runs clean. Freshly verified: the Atlas run
@@ -273,3 +260,18 @@ observations:
       Next focus: re-running the 11-25 and 11-26 visitor idea claims; the
       11-27 `?cause=` cap claim; whether the 11-28 blind retro actually
       arrived.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzeRAtiER4WiBiS7UMsb (11-27, midden), session_013zxzeQ2zB3QFao1RiKTUgU (11-28, tinkerfund) and session_013zxzeRKc5RLgPopxbSw2BT (11-29, glassbox). The first two started before a52c4abd5 (11-29 07:31Z, the context.ts step) and were graded on the text at a52c4abd5^; 11-29 is the first run on the current SKILL.md. The previous Next focus (the 11-28 blind retro) did arrive: the summary quotes it in full ("roughly 10-20 pages, go deeper..."), so the "never arrived in time" friction is wrong, and the same friction is written twice (frictions 6 and 7).
+
+      Delivery held. #3794 (11-29) has the header on line one, a URL, measurements, "Not verified" and "Assumption" notes and a proposed fix; it is open, labelled bug, ready-for-human, area:glassbox and area:platform (the step 4 label was needs-triage: the known retriage drift). Its workshop-menu half was plausibly fixed by 72a44a2fb, unverified. #3721 (11-27) closed completed by merged PR #3749 on 11-28; the earlier note named commits 10a9e23d5 and 8cf1009e3, which I could not reconcile. #3767, the context-file issue behind the last four notes' idea, is closed by PR #3779 (a52c4abd5). #3755 and #3756 were verified earlier. git log shows only Skill edits and audits since 11-25: no revert.
+
+      New, minor, no silent failure: 11-29's context.md listed every page URL (context.ts glassbox prints 88 lines), so the editor "followed no links ... skipped screenshots and the 390px check", weakening its lens; and the blind crawl was breadth-first and covered only the first three Subjects until a second pass, the same cause as 11-28's blind crawl filling its cap with category pages. Both retros ask for a depth rule in visitor-brief.md. Step 3's checking held again on 11-29: the code-block blank lines were dropped as an extraction artifact, the empty brand square because PR #3606 added a title, the summary cut-off as the editor's own cut -c1-600, and the tabindex=-1 claim was not reproduced.
+
+      Known repeats, each 3 of 3: triage-labels.md not read before filing (step 4 names only issue-tracker.md); git before git-conventions.md (11-28 and 11-29 are the same git fetch case). A launchChromium boilerplate gap hit 11-27 and 11-29, plus a mobile input[type=search]:visible trap on 11-28. Step 1 has no build-in-background guidance (a foreground sleep was blocked on 11-29). All three logs carry focus, per-lens yield, filter misses, retros, ideas and learnings, with prs empty as the Remit requires; durations 266, 374 and 317 s. The 11-29 UI tester's retro was substantive.
+
+      Role current in substance (rotation, three lenses, issues only, decisions.md drops); it does not mention context.ts, acceptable. No missed invocation. Grade unchanged.
+
+      Idea: add "Follow rendered links; the context file's pages are reference, not a route list; prefer detail pages over listings" to visitor-brief.md.
+
+      Next focus: whether context.ts output holds on non-glassbox focuses (tinkerfund routes, a journal listing-only focus), and whether #3794's workshop-menu half was addressed by 72a44a2fb.

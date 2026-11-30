@@ -10,24 +10,10 @@ role: >-
   page, for glassbox-curate. Fired by a Routine; keeps Glass Box honest as the
   Platform changes.
 auditSummary:
-  date: "2026-11-29"
-  text: "Keeps the Glass Box pages in line with the repo and the last three runs all merged cleanly, with a real stale excerpt fixed in one. Its commit scout reads only commit stats on large ranges and is blocked on its first dispatch every time."
+  date: "2026-11-30"
+  text: "Keeps the Glass Box guide in line with the code, pinning pages to commits and fixing stale prose, and the last runs merged accurate changes. Its subagent steps often hit a read-first guard, and one reading step cannot be confirmed from the logs."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): 8 usedIn sessions (not 4), 1
-      freshly audited end-to-end plus 4 independently re-verified against git
-      history, all pinned revisions real ancestors with spot-checked excerpts
-      matching. No reverts in the 2-week sweep. One pending, self-correcting
-      staleness, not a failure:
-      layers/glassbox/content/guide/pages/claude-code/02.path-scoped-rules.md
-      (pinned 03ccaffa, 2026-10-19) still describes the pre-adr-check "search
-      docs/adr" behavior that commit 01177f458 superseded ~2.5h after the pin,
-      same day. No glassbox-update run has executed since; its own
-      citation-tracking (page-refs.ts) will flag this page for re-check on its
-      next pass per design. Worth a human/next-run follow-up. Grade/role
-      unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check: all 9 usedIn runs (the brief said "5, all of them" but
@@ -293,3 +279,18 @@ observations:
       sampling one prose-flagged page's diff against a claim; the Scout's
       actual range and depth from its transcript; the PR #3740 verdict
       comment, not fetched here.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzePYUBsXDVMueBkH5Ax (11-27), session_013zxzeSW2vaNGY9ceZ1axaa (11-28) and session_013zxzeRSBie5H3UHjwcfbwR (11-29). SKILL.md in effect for all three is 6bc87aae4 (11-25); nothing later touched it, and db1ae608 in the Changes list is the earlier, reconciled one. Logs were read in full for 11-29 and to line 80 plus greps for the others; role/gist currency is unverified since the Inventory yml was not opened.
+
+      Delivery held. 11-29: PR #3780 merged 07:51:06Z by feffef (dd123bb58, 87 files, +224 -219): 85 guide pages plus update.yml and the memory index. update.yml shows four checked dates moved from 2026-11-12 to 2026-11-29 plus one new entry (web-standards/15.responsive-layout), exactly the five rotation pages logged; this closes the "84 of 85" gap the 11-28 note left. Prose fixes match log and PR body: file-routing's [space]/skills.vue became ideas.vue, and merge-gate gained a ".claude/rules/ ... never inert" sentence, true per scripts/gate/gate.ts:27. About 16 files carry prose changes; the rest are pins. The Scout topic (import closure, 56da0a0ad) landed under a new "### Stale or missing" heading, as step 3's "add it if absent" says; glassbox-curate (b7e565a45, c38499425) then taught it on hooks/22.hook-failure-modes and removed it, so no such heading remains on main. The PR body's counts (46 flagged, 47 checked) are consistent with the log. 11-28 (#3740, 71cc98af5) and 11-27 (#3717, bedf9eefc) were verified earlier and remain on main. No revert: later work is forward glassbox-curate and journal commits.
+
+      Known repeats. The dispatch-read guard blocked the first Agent call on 11-26, 11-27 and 11-28 but not 11-29, which read the Skill first: 4 of 5 recent runs, not "all, rising". Step 3's by-concept read is still unconfirmed (9 runs). What orient.ts --index returned and the Scout's range are unrecorded (n=10; the Scout ran 28 s with 7 tool calls). The review-call sha miss was 11-28 only (n=3 overall). The double-background guard blocked 11-29 (nit).
+
+      New, minor, n=1 (11-29): it opened the PR before reading github-integration.md and read pr-workflow.md only in part. The script leaves pages with an edited range unpinned, and the page test then fails with "not in the file at revision", which does not name the stale pin; step 2 and step 4 already cover pinning by hand, so the gap is tooling. The run was more productive than 11-28: the Scout found one topic, and checkers found about ten stale pages and one wrong filename.
+
+      No missed invocation. Grade routine, unchanged.
+
+      Idea: add "read dispatch-subagents" at the start of step 3, before the Scout call (it cost a blocked call on 11-26, 11-27 and 11-28, and the run that read it first had none), and "list unpinned edited pages after step 2".
+
+      Next focus: whether the step 3 by-concept read changes any page (sample one prose-flagged page's diff against a claim, such as hooks/25.stop-hooks), the Scout's actual range and depth from its transcript, and the 11-28 Scout's "read commit stats, not full diffs" admission.

@@ -21,8 +21,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-11-29"
-  text: "Writes and reviews Glass Box lessons through a writer, checker and reader chain, and all seven PRs landed. In unattended runs it still stops early after a PR, and one run skipped the checking chain for a rename."
+  date: "2026-11-30"
+  text: "Improves the Glass Box guide one reviewed PR at a time, and the last run landed a sound PR. It still tends to stop after one PR with no allowed reason, and it spends a lot reading the whole index first."
 
 observations:
   - date: "2026-11-07"
@@ -215,3 +215,18 @@ observations:
       Next focus: whether context passed 500k at the SYNK and Po4m stops (no
       token count in logs); whether #3752's index-read sentence changes read
       size; whether the owner answered #3718.
+  - date: "2026-11-30"
+    note: >-
+      Watch verdicts for session_013zxzePTqsP1aN1TENBgYHr (11-29, PR #3781), the only run after 7840c419f, which added "The guide index read is essential... never skip or shorten it" to step 1: item 1 (review and gate before merge) held; item 2 (writer, checker, fresh reader) held for this run (session_013zxzeR9wuoRUezpWhAdNaL and session_013zxzeSL3eQmU15DFjqDwqw failed it, session_013zxzeSYNKHAFBxfHPQi9Qb held with unchecked edits, per the 11-29 note); item 3 (Subject read through parts files) held; item 4 (a no-argument session continues) FAILED; item 5 (run entry names the item, page has fewer items) held; item 6 (instruction grilling) could not be told, since no run had an argument; item 7 (docs before the first draft) held for this run, though .claude/rules/glassbox-content.md is absent from the main session's docsRead (it loaded by hint; known gap, count 4 or more).
+
+      Evidence. Item 1: the verdict comment on #3781 (feffef, OWNER) says "Reviewed: c384994..." and "Own-read: 380a70f...", and the bot comment reports safety-gate green on 380a70f66, the PR head; the only change after review was a one-line wording fix read on its own; "gate:scoped passed" is the run's own statement. Item 4: the summary says "The session stopped after this one run; the other memory items are untouched." It gives no allowed reason (not context full, not nothing to pick), ran 880 s, and the memory page still had a Too long item and weak-spot items. That is a silent failure and the 13th early stop by the audit's tally (earlier counts unverified), a repeat of open #3634, where a comment was added today with this evidence. The likely cause is that step 7.5's "invoke close-session" reads like a session end.
+
+      Delivery: #3781 is merge aa6ad1643 on main, merged by the owner at 08:59:59Z, +18 -6 over 3 files; 22.hook-failure-modes has 3 transcript-jsonl hits and no later commit touches it. No revert. Role/gist current (the gist was read; role only by grep).
+
+      The index-read sentence did not reduce read cost: the run read about 100 KB over three index files plus a full Subject and logged it as a minor friction ("mandatory whole-guide index read... cost far more than the one-bullet change"), proposing that orient.ts print only the focus Subject's index plus titles. Known repeat: orient and index read cost, n=5 or more. The unanswered #3718 redirect question was not rechecked.
+
+      The other three runs (session_013zxzeR9wuoRUezpWhAdNaL, session_013zxzeSL3eQmU15DFjqDwqw, session_013zxzeSYNKHAFBxfHPQi9Qb) were re-read from logs and their verdicts stand as in the 11-29 note. No missed invocation. Nothing in the watchFor list held in every run, so no retirement is suggested.
+
+      Idea: make step 8 one line, "After step 7's PR is open, go to step 2 now; stop only when step 2 finds nothing or your context is compacted", and move "invoke close-session" from 7.5 into "To stop".
+
+      Next focus: whether the next no-argument run continues past one PR now that the index sentence is in, the #3718 redirect answer, and the Reviewed: line sitting in the verdict comment instead of the PR body.
