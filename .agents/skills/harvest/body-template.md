@@ -5,7 +5,7 @@ holds everything they need and they never open the repo or a session log.
 Explain in half a sentence every term a reader outside those sessions would not
 know (a Skill, a guard, a Collection, the visitor loop). Name a session by its
 date and what it was doing; filenames go only under Sources, and `check-body`
-rejects a session id anywhere else.
+rejects a session id outside the header, key lines and Sources.
 
 Write these parts in order:
 
