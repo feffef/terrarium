@@ -24,12 +24,12 @@ const NOTES: Record<string, string[]> = {
   tinkerfund: [
     '/t/tinkerfund redirects to /t/tinkerfund/prod',
     '/t/tinkerfund/qa is a component gallery, not a second shop',
-    'the header search renders twice and the 390px one is hidden: use input[type=search]:visible',
+    'the header search hides below 860px, its twin is in the menu: use input[type=search]:visible',
   ],
   midden: ["the Midden Trench's active cause chip is a link marked aria-current"],
   blog: [
     'the Threads tab is /t/blog?view=threads; a wrong view silently shows the Latest list',
-    'the index renders its tag list twice, one hidden by width: count only the visible one',
+    'the index renders its tag list twice, one hidden by width: use only the visible one',
   ],
   journal: ['digests and sessions are in-page anchors, so a link crawl finds few pages'],
 }
