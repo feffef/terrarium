@@ -27,6 +27,12 @@ describe('middenGlossParts', () => {
     ])
   })
 
+  // Known limit (see issue-ref.ts): a find note is glossed before its links are
+  // parsed, so a term in link text cuts the link in two.
+  it('cuts a [link](/path) whose text holds a term', () => {
+    expect(middenGlossParts('[the Skill](/x)', new Set())).toEqual(['[the ', { key: 'skill', text: 'Skill' }, '](/x)'])
+  })
+
   it('leaves ordinary lowercase words alone', () => {
     expect(middenGlossParts('a space in the platform', new Set())).toEqual(['a space in the platform'])
   })
@@ -59,6 +65,13 @@ describe('middenGlossBody', () => {
       ['p', {}, 'Closed in ',
         ['a', { href: 'https://github.com/feffef/terrarium/issues/1637', target: '_blank', rel: 'noopener noreferrer' }, '#1637'],
         '. ', ['code', {}, '#5'], ' ', ['a', { href: '/x' }, '#6']],
+    ])
+  })
+
+  it('links [words](/path) in Site prose as a same-tab anchor', () => {
+    const body: Parameters<typeof middenGlossBody>[0] = [['p', {}, 'Read [the obituary](/t/blog/a/b) now.']]
+    expect(middenGlossBody(body, {}).nodes).toEqual([
+      ['p', {}, 'Read ', ['a', { href: '/t/blog/a/b' }, 'the obituary'], ' now.'],
     ])
   })
 })

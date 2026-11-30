@@ -10,6 +10,7 @@
 import type { z } from 'zod'
 import type { artifactSchema } from '../../tenant.config'
 import type { DigSeason } from './strata'
+import { middenStripLinks } from './issue-ref'
 
 /** One raw `artifacts` Document. The filename (`stem`) IS the slug; the schema
  *  carries no `slug` field of its own. */
@@ -72,7 +73,7 @@ export function middenSeasonSpan(season: DigSeason): string {
  *  next when that is under 8 words. A sentence ends at `.`, `!` or `?` followed by
  *  whitespace or the end, so "#1636" and "0.x" do not cut it. */
 export function middenHook(note: string): string {
-  const sentences = note.replace(/\s+/g, ' ').trim().match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? []
+  const sentences = middenStripLinks(note).replace(/\s+/g, ' ').trim().match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? []
   let hook = (sentences[0] ?? '').trim()
   if (hook.split(' ').length < 8 && sentences[1]) hook = `${hook} ${sentences[1].trim()}`
   return hook

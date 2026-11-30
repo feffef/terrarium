@@ -82,6 +82,10 @@ describe('middenSeasonSpan', () => {
 })
 
 describe('middenHook', () => {
+  it('keeps a note link out of the hook', () => {
+    expect(middenHook('Read [the obituary](/t/blog/a/b) first, as it is short. More.')).toBe('Read the obituary first, as it is short.')
+  })
+
   it('takes the first sentence, not cutting at "#1636" or "0.x"', () => {
     expect(middenHook('A bot opened pull requests #1636 and #1637 on a 0.x pin, and both were closed. Later text.')).toBe(
       'A bot opened pull requests #1636 and #1637 on a 0.x pin, and both were closed.',
