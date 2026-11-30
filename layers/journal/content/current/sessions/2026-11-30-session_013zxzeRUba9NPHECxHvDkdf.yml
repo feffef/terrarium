@@ -1,0 +1,532 @@
+schemaVersion: 1
+session: session_013zxzeRUba9NPHECxHvDkdf
+startedAt: 2026-11-30T07:39:40Z
+endedAt: 2026-11-30T08:02:07Z
+kind: interactive
+goal: Clear the issue backlog with clear-backlog
+status: completed
+outcome: One issue built, reviewed, gated and merged; the other open issues were skipped by the sweep
+summary: "The owner started /clear-backlog. The sweep found one eligible issue (#3634, glassbox-curate stops its Loop early and skips the writer; its last comment was the owner's \"address this now\"); the rest were skipped by the sweep's rules (agent-last comments, Seedlings). Explore returned a grill with four questions. The owner answered 1a 2a 3a 4c, which went beyond my picks by adding a cut-only reading lane and a rename-only lane to rule 7; two follow-ups (5a, 6a) settled their shape. Agent-initiated (implied by the owner's answers): relabelling #3634 ready-for-agent and posting the decisions comment. Owner-instructed: the build scope, the field shape, and using gh api when the built-in GitHub MCP tools were retired mid-run. The builder produced one branch; round 1 found a real contradiction (step 3 Done-when versus the cut-only lane) and round 2 found one spec-mismatch I caused (I told the builder to keep a removed Instruction-mode exit, then reversed it because 4c governs step 8 only). Gate passed, PR 3805 merged by merge-pr.ts after CI's safety-gate went green. Still open: the audit has not yet shown whether the 30-minute bar plus no-other-stop actually stops the early exits."
+prs:
+  - "3805"
+docsRead:
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/implement/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (read before editing)
+  - path: layers/glassbox/tenant.config.ts
+    reason: (read before editing)
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0005-skill-model.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: .agents/skills/code-review/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: clear-backlog
+    reason: the whole run
+  - name: clear-backlog-explore
+    reason: "triage of #3634"
+  - name: clear-backlog-build
+    reason: build and two review rounds
+  - name: grilling
+    reason: owner questions Q1 to Q6
+  - name: dispatch-subagents
+    reason: resume rules and brief checks
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: The built-in GitHub MCP tools were retired mid-run; their error told me to use gh api, which contradicts the repo docs and the session prompt, so I stopped and asked the owner twice (comment and labels, then PR and follow-ups).
+    solution: Update docs/agents/github-integration.md to say MCP writes are retired and gh api with a file body is the path, so a session need not ask.
+    severity: moderate
+  - description: The ADR-0017 provenance guard blocked my first gh api comment because the body path came from a shell variable; a literal path passed.
+    solution: Say in docs/agents/github-integration.md that gh api -F body=@<literal path> passes the guard and a variable path does not.
+    severity: nit
+  - description: I ended the turn after opening PR 3805 without invoking close-session, which CLAUDE.md requires before the turn that opens a PR ends; the Stop hook only caught it after the merge.
+    solution: Invoke close-session right after subscribe_pr_activity, in the same turn that opens the PR.
+    severity: minor
+  - description: I told the builder to keep a removed Instruction-mode exit as a judgement call, reading owner pick 4c too broadly; the round-2 Spec reviewer caught it and I reversed it, costing one extra fix round.
+    solution: When checking an owner-call against picks, apply a pick only to the text it names (4c named step 8, not Instruction mode).
+    severity: minor
+  - description: "Retro (builder, Standards, Spec reviewers): the three agents met two or three different hand-off channels (StructuredOutput, SubagentHandback, a JSON file plus a one-line reply) and could not tell which applied; a relayed owner line about gh api reached a review-only agent and confused it."
+    solution: State each turn's hand-off channel in the brief in .claude/workflows/clear-backlog-build.js and leave user-request relays out of review-only briefs.
+    severity: minor
+  - description: "Retro (builder): the tenant-glossary guard blocked the first tenant.config.ts edit until the glossary was read, and three ADR hint reads (0002, 0005, 0027) changed nothing; the brief said use implement, which calls code-review that the brief also skips."
+    solution: Put the touched Tenant's GLOSSARY.md in the build brief's files-to-read and drop the implement pointer in .claude/workflows/clear-backlog-build.js.
+    severity: minor
+  - description: "Retro (Spec reviewer): the brief told it to read the Glass Box GLOSSARY.md, which the change did not touch, so the read meant nothing."
+    solution: Drop that sentence for Skill-text-only changes in the review brief in .claude/workflows/clear-backlog-build.js.
+    severity: nit
+  - description: The builder's decisions.md still said the Instruction-mode sentence was removed after the sentence was restored, so the file the PR cites was stale.
+    solution: Have the builder rewrite the matching decisions.md line in the same commit as a fix that reverses it.
+    severity: nit
+durationSec: 1347
+models:
+  claude-sonnet-5-5: 122
+toolCounts:
+  Bash: 27
+  Read: 6
+  Skill: 4
+  Workflow: 3
+  PushNotification: 2
+  ToolSearch: 2
+  mcp__github__add_issue_comment: 1
+  mcp__github__issue_write: 1
+  Write: 4
+  SendMessage: 10
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+filesEdited:
+  - layers/glassbox/tenant.config.ts
+  - .agents/skills/glassbox-curate/scripts/orient.ts
+  - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/skills/glassbox-curate/tests/unit/orient.spec.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0005.md
+adrHints:
+  - adr: 5
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 27
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 2
+    via: path
+    readAfter: false
+    by: subagent
+docsReadBySubagents:
+  - .agents/skills/code-review/SKILL.md
+  - .agents/skills/implement/SKILL.md
+  - layers/glassbox/GLOSSARY.md
+  - docs/adr/0005-skill-model.md
+  - docs/adr/0027-prune-trials.md
+  - .agents/skills/triage/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped plus review rounds before the PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: close-session after merge
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: owner approved before build
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every GitHub body
+      - path: .claude/rules/adr-0022.md
+        value: in-scope
+      - path: .claude/rules/adr-0020.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0002.md
+        value: in-scope
+      - path: .claude/rules/data-shapes.md
+        value: steered
+        why: asked the owner the writer field shape
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/glassbox-content.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .agents/skills/auto-triage/SKILL.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/adr-0002.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/adr-0002.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: native
+        trigger: layers/glassbox/tenant.config.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: workflow-subagent
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: a4c91014632760991
+    model: claude-sonnet-5-5
+    durationSec: 75
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.6
+  - type: general-purpose
+    task: a9cbf0ae37d6a128e
+    model: claude-sonnet-5-5
+    durationSec: 76
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.5
+  - type: general-purpose
+    task: aa1e2a7b2ef06375e
+    model: claude-sonnet-5-5
+    durationSec: 698
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 4.5
+  - type: general-purpose
+    task: ab7390cf28be1c417
+    model: claude-sonnet-5-5
+    durationSec: 807
+    toolCalls: 85
+    modelCalls: 45
+    tokenShare: 25.3
+  - type: general-purpose
+    task: af9dde09984a37c4a
+    model: claude-sonnet-5-5
+    durationSec: 697
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 8
+  - type: workflow-subagent
+    task: Standards glassbox-curate-loop-stop r2
+    model: claude-sonnet-5-5
+    durationSec: 16
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.4
+  - type: workflow-subagent
+    task: Spec glassbox-curate-loop-stop r2
+    model: claude-sonnet-5-5
+    durationSec: 15
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.3
+  - type: workflow-subagent
+    task: Spec glassbox-curate-loop-stop r1
+    model: claude-sonnet-5-5
+    durationSec: 35
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.9
+  - type: workflow-subagent
+    task: build glassbox-curate-loop-stop
+    model: claude-sonnet-5-5
+    durationSec: 109
+    toolCalls: 45
+    modelCalls: 23
+    tokenShare: 9.8
+  - type: workflow-subagent
+    task: Standards glassbox-curate-loop-stop r1
+    model: claude-sonnet-5-5
+    durationSec: 25
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.5
+  - type: workflow-subagent
+    task: "triage #3634"
+    model: claude-sonnet-5-5
+    durationSec: 81
+    toolCalls: 14
+    modelCalls: 6
+    tokenShare: 5.3
+gitBranch: claude/vibrant-goodall-8g44p0
+entrypoint: remote
+cliVersion: 2.1.332
+landedBy: Stop
