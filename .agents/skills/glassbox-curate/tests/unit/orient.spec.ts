@@ -81,7 +81,7 @@ describe('orientation', () => {
     expect(out.split('\n').filter((l) => l.startsWith('# '))).toEqual([
       '# Run entry', '# Open PRs that touch Glass Box', '# Memory page (4 of 2,500 words)', '# Last 5 curate runs, newest first', '# Page-check warnings', '# Guide and drafts changes since the last curate run', '# Guide pages',
     ])
-    for (const text of ['workshop/runs/2026-11-07T1005.yml', 'focus: "<', '- #1 a PR', 'A lead.', 'focus: first', 'focus: second', 'abc1234 a guide commit', 'Read each whole', 'This output: ']) expect(out).toContain(text)
+    for (const text of ['workshop/runs/2026-11-07T1005.yml', 'focus: "<', 'writer: "<', '- #1 a PR', 'A lead.', 'focus: first', 'focus: second', 'abc1234 a guide commit', 'Read each whole', 'This output: ']) expect(out).toContain(text)
     expect(out.indexOf('focus: second')).toBeLessThan(out.indexOf('focus: first'))
     expect(out).toContain('05.blocking-hooks.md ×1')
     for (const text of ['term: Hook', 'Some instructions keep being missed', 'pagesRead:\n  - claude-code', 'Blocking hooks. Hooks']) expect(out).not.toContain(text)
