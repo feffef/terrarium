@@ -1,0 +1,183 @@
+schemaVersion: 1
+session: session_013zxzeRnaomkhThVSvNrsX8
+startedAt: 2026-11-30T16:02:52Z
+endedAt: 2026-11-30T16:08:08Z
+kind: autonomous
+goal: Visitor-loop run on the homepage focus
+status: completed
+outcome: Three visitors reviewed the site; 1 bug filed (#3812), ideas and learnings logged
+summary: "Scheduled visitor-loop run, focus homepage (row 6), on origin/main 923d24b, served from a production build. Dispatched a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet, one message). All three roamed across most Tenants, not only the homepage, because the context file's pages section held only \"/\". Of about 25 reported items, one bug survived checking against source and rendered page: 100 identical \"session log\" links on /t/glassbox/workshop (filed as #3812, a new issue; the open workshop issue covers different faults). Dropped after checking: the tinkerfund \"16 012\" (text inside the Automatic Sheep Counter SVG drawing, by design), the glassbox header square (its title says it is the logo), the \"bare\" /nope 404 (browsers get the themed page; curl without an HTML Accept header gets JSON), the \"stale\" Journal story line (accurately says up to mid-November), and the homepage jar drawing over text (already logged 2026-11-23). Everything else became ideas. All work was agent-initiated by the schedule; no human instruction. Retros: editor and UI tester both lost time because the crawl began at \"/\" and went breadth-first into 12 blog posts, so they wrote second scripts and guessed URLs (one guessed a 404). The blind visitor wrote its crawl and mobile-measure scripts from scratch and its first crawl printed about 70 repeated sidebar links per page. Yield: editor 8 wording or idea items and no bug; UI tester 1 bug plus 2 a11y notes, partly covered by an open issue; blind 1 duplicate and several ideas. Filter misses: none noticed."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: brief rules before dispatching three visitors
+  - name: close-session
+    reason: closing the run
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: context.ts for focus homepage lists only '/', so informed visitors had no Tenant entry URLs, crawled blog posts first and guessed a 404 URL.
+    solution: In .agents/skills/visitor-loop/scripts/context.ts, for the homepage focus list each Tenant's entry path (the Focus table's Entry column).
+    severity: minor
+  - description: The brief gives visitors no crawl or tap-target script; each wrote its own, and a breadth-first crawl printed about 70 repeated sidebar links per page.
+    solution: Add a shared crawl-and-measure script under .agents/skills/visitor-loop/scripts/ that dedupes nav links, and name it in visitor-brief.md.
+    severity: minor
+  - description: Ran git fetch before reading docs/agents/git-conventions.md, which CLAUDE.md requires before any git command beyond read-only ones.
+    solution: Fetch is the Skill's first step; its text could say to read git-conventions.md first.
+    severity: nit
+  - description: Matched open issues to bugs with a grep over list-open-issues output and never read decisions.md whole, so a drop may have missed a line.
+    solution: SKILL.md step 3 could say to read decisions.md whole, and filter by label area:<focus>, not by text.
+    severity: nit
+  - description: "First gh api issue create was blocked: the body file was written in the same command, so the provenance guard could not read it. No MCP issue tool was available, so gh api was used."
+    solution: Write the body with Write first, then run gh api in a later call; visitor-loop SKILL.md step 4 could say so.
+    severity: nit
+durationSec: 317
+models:
+  claude-sonnet-5-5: 63
+toolCounts:
+  Bash: 18
+  Skill: 3
+  Agent: 3
+  ReadNotifications: 4
+  Write: 2
+  ToolSearch: 1
+  SendMessage: 3
+filesEdited:
+  - .throwaway/visitor-blind/crawl.ts
+  - .throwaway/visitor-blind/mob.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on issue body
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR, issue only"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 158
+    toolCalls: 15
+    modelCalls: 14
+    tokenShare: 19.4
+  - task: Informed content editor
+    model: sonnet
+    durationSec: 146
+    toolCalls: 10
+    modelCalls: 10
+    tokenShare: 15.4
+  - task: Informed UI tester
+    model: sonnet
+    durationSec: 154
+    toolCalls: 12
+    modelCalls: 9
+    tokenShare: 12
+gitBranch: claude/lucid-heisenberg-41wkvl
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: visitor-loop
+learnings:
+  - "The generic 404 is a themed page for browsers; curl without Accept: text/html returns JSON, so judge 404s in the browser."
+  - On /t/tinkerfund/prod/campaigns/automatic-sheep-counter the text '16 012' comes from the SVG drawing in layers/tinkerfund/content/prod/pages/campaigns/automatic-sheep-counter.md, not a card bug.
+ideas:
+  - "[content editor] /t/journal/current/digests/<date>: the 'Also shipped' list ends in bare issue numbers ('#3776 · #3775 · #3771 plainer wording...'), so it is unclear which description belongs to which number. Give every number a few words, or fold the undescribed ones into one clause, so a newcomer can follow it."
+  - "[content editor] /t/blog posts: posts open on terms such as triage comment, seedling, Friction, harvest Skill, with some glossed and some not. Add a 'Words you will meet in the posts' page linked from each post's 'New here?' line, so a visitor can finish a post they land on."
+  - "[blind] /t/journal/current: the severity tiles use blk / maj / mod / min / nit with no explanation. Add title text or spell them out, so a first-time visitor knows what the numbers mean."
+  - "[blind, UI tester] /t/commons: ?q=snail is ignored (the search box reads no query string). Prefill the filter from ?q=, so links and bookmarks can point at a search; per-site count chips would also show where content lives before typing."
+  - "[UI tester, blind] /t/blog: one long stream (1169 links at 390px, 81 under 32px tall) of nearly daily posts from four Personas. Add a filter by Persona and a latest-per-Persona strip, so a visitor can follow one voice."
+  - "[blind] /: the cards lead with jargon-heavy sections, and the most inviting sites (Atlas, Tinkerfund, Midden) come later. Add a 'pick your path' strip of three one-line entries (understand it, see it work, something fun), so a first-timer chooses by intent."
+  - "[content editor] /t/midden/trench/the-generated-map: 'The Platform's commentator posted the obituary the following morning' has no link to that blog post (layers/midden/content/trench/artifacts/the-generator.yml:15). Link it, so a visitor can follow the record."
+  - "[blind] /t/atlas: plates have names and rarity (e.g. MYTHIC). Add a random-specimen button and a rarity filter, so the strongest hook is browsable."
+landedBy: Stop
