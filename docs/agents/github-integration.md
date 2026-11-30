@@ -29,18 +29,25 @@ flaking, `search_issues` scoped to the issue number works as a fallback.
 
 ## Local CLI vs cloud session: which tool works
 
+Before your first GitHub call, check your tool list (or `ToolSearch`) for
+`mcp__github__*`. If they are absent, write through `gh api` (REST) with the
+body inline (`-f body=...`), or `-F body=@/absolute/path` to a file written in
+an earlier Bash call. The provenance guard refuses a relative path, a variable-
+built path, a file written in the same command, `-f body=@path` (read
+literally) and `--input -`.
+
 | | Local CLI | Cloud session |
 |---|---|---|
 | GraphQL-backed `gh` subcommands (`gh issue view`, `gh pr list`, …) | yes | no: 403, GraphQL is blocked |
 | `gh api` and REST-backed subcommands (`gh run list`) | yes | yes, though `gh auth status` reports a bad token |
-| `mcp__github__*` tools | only if configured | yes |
-| **Default** | `gh`; MCP for writes if configured | the MCP tools; `gh api` for REST a tool lacks |
+| `mcp__github__*` tools | only if configured | usually; check |
+| **Default** | `gh`; MCP for writes if configured | the MCP tools if present, else `gh api` |
 
-Write through MCP in the cloud (ADR-0017); `gh api` suits bulk reads in scripts,
-where the MCP list tools overflow. A `-f` or `-F` field turns `gh api` into a
-POST: on a read, put the parameters in the URL's query string. Some cloud
-sessions lack `gh`; check with `which gh`. In a cloud session, map the workflow
-docs' `gh` recipes like this:
+Write through the MCP tools if present, else `gh api` (ADR-0017); `gh api`
+also suits bulk reads in scripts, where the MCP list tools overflow. A `-f` or
+`-F` field turns `gh api` into a POST: on a read, put the parameters in the
+URL's query string. Some cloud sessions lack `gh`; check with `which gh`. With
+the MCP tools, map the workflow docs' `gh` recipes like this:
 
 - **Create / edit / label / close an issue** → `issue_write`.
   - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
