@@ -1,0 +1,12 @@
+session: session_013zxzeSBrXPCYmTQHuvpY5i
+mode: autonomous
+focus: "Agents: Inspecting past sessions says ADR-0017 inside an excerpt before the page glosses ADR (a wording item on the memory page). No gap, too-long or weak-spot item can be acted on without an owner call, and the owner's three directions name no missing page. No open Glass Box PR touches the agents Subject."
+writer: "yes"
+changes:
+  - "agents/50.inspecting-past-sessions | The paragraph before the second excerpt now names send_message as a call and glosses ADR-0017 with :term[ADR] and the cite form (the code review found a first wording a motive clause that paraphrased the ADR, so the sentence keeps the original mechanism and adds the cite). Frontmatter, revision and publishedAt kept | the memory page's wording item: both were used inside the excerpt before any gloss. The claim check called a first wording of send_message (a call that sends a message to another session) overstated, since the skill only uses it to ask a live session to re-check; the gloss was cut to a plain call. Other fresh-reader wishes (turn, MCP, journal, page and cursor words) are not false and are left; a reader's two-pages-a-minute worry is consistent with the skill (it says a page covers under a minute to about 8 minutes). Workflow scripts, Cloud sessions and Scheduled tasks were not read whole: the change is one wording fix on one page, and the Spec review's missing pages that were read are now listed"
+  - workshop/pages/index | The ADR gloss sentence deleted from the Agents wording item | solved
+pagesRead:
+  - agents/50.inspecting-past-sessions
+  - agents/10.subagents
+  - agents/45.session-timers
+  - git-github/60.attribution
