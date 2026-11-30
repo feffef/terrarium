@@ -54,3 +54,8 @@ occurrences:
     severity: minor
     description: "Wrote the first draft with project jargon (human-merge rule, gate, hook) and an unsourced \"weekly\"; the reviewers found it, not me."
     solution: "Re-read the plain-English rules in digest step 3 against the draft before the fact-check."
+  - session: session_013zxzeTBTk6VzRUkZr3FP9c
+    date: "2026-11-29"
+    severity: minor
+    description: "The review's Standards axis found I had cut two worked examples and a rationale that prune-trial section 3 says to keep; cost one fix commit."
+    solution: "prune-trial could list worked examples and quoted pitfalls as a check before the probe."

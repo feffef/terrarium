@@ -42,3 +42,8 @@ occurrences:
     severity: minor
     description: "Counting the over-limit Lessons at the PR 3608 merge needed three tries: a worktree at the wrong commit, then a script run that printed other checks."
     solution: "list-recent-prs.ts could print each PR's merge commit sha next to its number."
+  - session: session_013zxzeRqFJ5BGDzBLZemPrH
+    date: "2026-11-28"
+    severity: minor
+    description: "Told the owner subjects.ts was not Human-only after grepping the human-merge rule for the word glassbox, though its paths are globs; also miscounted two positions as 6 and 7 instead of 5 and 6."
+    solution: "Run the list-human-only-paths.ts script instead of grepping the rule, and count items from the file before stating a position; both claims were corrected before the PR."

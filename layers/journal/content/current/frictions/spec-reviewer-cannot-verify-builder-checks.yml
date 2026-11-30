@@ -26,3 +26,18 @@ occurrences:
     severity: nit
     description: "Retro (reviewers): read-only reviewers could not verify the builder's typecheck, unit and e2e results, since decisions.md holds only claims, and one read too many sections of the code-review Skill."
     solution: "Have the builder log pass or fail lines to a file the reviewer can read, and name exact line ranges for any Skill section a review brief points to."
+  - session: session_013zxzePWGjCPCYSLJmPMmmJ
+    date: "2026-11-28"
+    severity: nit
+    description: "Retro, reviewers: the brief asks for screenshots in a DOM check but the builder had none, so both reviewers could only mark it unverified; Standards read past section 3 of the dispatch doc."
+    solution: "In .claude/workflows/clear-backlog-build.js, state that a DOM check needs no screenshot, and tell reviewers to stop at the end of section 3."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro, Spec reviewer: the reviewer brief says to open screenshots, but builders record none for content and logic items, so the Spec axis can only read the diff and cannot check the claimed results."
+    solution: "In reviewPrompt() of .claude/workflows/clear-backlog-build.js, tell reviewers to mark a missing screenshot unverified, or make screenshots a build requirement for visitor-facing items."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro (Glass Box reviewers): the builder's 390px evidence was a 15500px-tall full-page shot plus a crop of two boxes, so the 12px label check could not be verified from files."
+    solution: "Require the builder to save a whole-diagram 390px crop and write the computed label size into decisions.md."

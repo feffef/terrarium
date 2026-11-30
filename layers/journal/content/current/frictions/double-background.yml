@@ -177,3 +177,23 @@ occurrences:
     severity: nit
     description: "Passed run_in_background together with a text-level ampersand on one gate command; the double-background guard refused and I resent it plainly."
     solution: "Pass run_in_background alone, as the guard says."
+  - session: session_013zxzeQrvxyVqdhbC4sZmQq
+    date: "2026-11-29"
+    severity: nit
+    description: "Started the gate with a trailing & plus run_in_background; the double-background guard blocked it and I resent it."
+    solution: "Pass run_in_background alone; skill text could say so next to its gate step."
+  - session: session_013zxzeRSBie5H3UHjwcfbwR
+    date: "2026-11-29"
+    severity: nit
+    description: "A Bash call with run_in_background plus a trailing ampersand was blocked by the double-background guard, wasting one call."
+    solution: "Pass run_in_background alone."
+  - session: session_013zxzeTBTk6VzRUkZr3FP9c
+    date: "2026-11-29"
+    severity: nit
+    description: "Chained a background launch with a trailing ampersand while also setting run_in_background; the double-background guard blocked the call and wasted a turn."
+    solution: "Pass run_in_background alone; the Skill text could say so beside the gate command."
+  - session: session_013zxzeNz81BcbXf2owP8Uiy
+    date: "2026-11-30"
+    severity: nit
+    description: "A run_in_background Bash call that also ended in a bare ampersand was blocked by the double-background guard."
+    solution: "Pass run_in_background alone with a foreground command."

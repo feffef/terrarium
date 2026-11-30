@@ -85,3 +85,8 @@ occurrences:
     severity: minor
     description: "SKILL step 5 says to review the ledger PR by the simple-change test, but a 65-file data diff always fails it, so I ran full two-agent code-review on YAML."
     solution: "Say whether ledger-only PRs count as simple, or give them their own review step."
+  - session: session_013zxzeS5JPDcuvZ32fZbjTL
+    date: "2026-11-28"
+    severity: minor
+    description: "Most never-fixed ledger entries already carried a design-dropped note, so picking them spent a design agent on dropped solutions; the survey does not flag a prior drop."
+    solution: "Have the survey's ranked list show each candidate's latest design-dropped note date, so picks skip repeats."

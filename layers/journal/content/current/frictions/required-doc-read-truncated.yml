@@ -47,3 +47,8 @@ occurrences:
     severity: nit
     description: "Read ADR-0010 only through its first 60 lines, not whole as the Skill says; the rest changed nothing."
     solution: "Read it whole with the Read tool rather than head."
+  - session: session_013zxzeRSBie5H3UHjwcfbwR
+    date: "2026-11-29"
+    severity: minor
+    description: "Read only part of docs/agents/pr-workflow.md (the recipe) before opening the PR, not the whole doc as CLAUDE.md asks."
+    solution: "Read it whole before opening the PR."

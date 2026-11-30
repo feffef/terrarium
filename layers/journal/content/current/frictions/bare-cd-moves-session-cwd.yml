@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "A bare cd into a worktree in one Bash call moved the session's working directory there until I cd'd back."
     solution: "Use git -C and absolute paths for worktree commands, as the Skill says."
+  - session: session_013zxzeRuABPzCAHRFWrpMG7
+    date: "2026-11-29"
+    severity: nit
+    description: "The shell's working directory kept resetting between calls, so several commands ran from a wrong folder or needed absolute paths."
+    solution: "Use absolute paths from the start."

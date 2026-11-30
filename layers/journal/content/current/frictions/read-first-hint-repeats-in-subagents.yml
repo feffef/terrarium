@@ -42,3 +42,8 @@ occurrences:
     severity: nit
     description: "Subagent output was long; saving each handback by id worked, but a dispatch hook injected the git-conventions notice into a read-only checker after its first git call."
     solution: "Put the git-conventions pointer in every read-only brief so checkers read it first."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: nit
+    description: "Retro, Tinkerfund builder: ADR-0006, ADR-0016 and git-conventions read hooks arrived after its first edit or command, added turns and found nothing relevant."
+    solution: "Narrow the paths of the ADR-0006 and ADR-0016 rules so a content-and-component task in a Tenant layer does not load them."

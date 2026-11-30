@@ -1,7 +1,7 @@
 name: builder-spec-run-in-main-checkout
 surface: safe
-summary: A harvest builder ran a spec in the main checkout instead of its worktree, so the result described the wrong tree.
-cause: "A builder in a worktree ran a spec from the main checkout (67 tests, not 49), so its pass or fail did not describe its branch. Signals: spec ran in the main checkout, not the worktree, test count differs from the worktree's."
+summary: A builder in a worktree ran a spec or a preview from the main checkout instead of its worktree, so the result described the wrong tree.
+cause: "A builder in a worktree ran a spec from the main checkout (67 tests, not 49), or after a hand-back its session cwd moved to the main checkout and a preview screenshot showed stale content, so the result did not describe its branch. Signals: spec or preview ran in the main checkout, test count or screenshot differs from the worktree's; the cwd move is the builder's claim, unverified."
 status: open
 notes: |-
   2026-11-27 design: none. One occurrence, mechanism unverified (builders already run in an isolated worktree); a pwd/-C line would add prose without a shown cause. Reopen on a second occurrence showing the command and cwd.
@@ -11,3 +11,8 @@ occurrences:
     severity: moderate
     description: "Retro (harvest builder): hooks demanded late reads (git-conventions, ADR-0005, ADR-0027, Journal glossary) after the first action, and a spec run once ran in the main checkout, not the worktree (67 tests, not 49)."
     solution: "List the governing docs in the brief for harvest and ledger work, and have rules() in .claude/workflows/clear-backlog-build.js say to run pnpm as pnpm -C <worktree>."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro, Tinkerfund builder: after its first hand-back the session cwd moved to the main checkout, so a preview screenshot showed stale content; rules() has no line telling a resumed agent to re-anchor on its worktree (builder unverified; it did not read the workflow file)."
+    solution: "In rules() of .claude/workflows/clear-backlog-build.js, tell a resumed agent to run pnpm and preview commands as cd <worktree> && ..., and state the no-cd exception beyond the gate."

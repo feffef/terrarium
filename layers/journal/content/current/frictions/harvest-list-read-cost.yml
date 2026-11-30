@@ -84,3 +84,8 @@ occurrences:
     severity: minor
     description: "harvest evidence printed 413 lines and only ten tracker hits per group, so most of the tracker could not be read hit by hit."
     solution: "Let evidence print only hits matching two keywords, or let a group be narrowed to open or recent issues."
+  - session: session_013zxzePtYAwKa616ChAQJrN
+    date: "2026-11-29"
+    severity: minor
+    description: "The harvest digest was about 1,500 lines and took eight reads, though only a few lines fed the checks. Same cause as the Ledger's harvest-list-read-cost."
+    solution: "Print only tracker titles near the clusters' topics."

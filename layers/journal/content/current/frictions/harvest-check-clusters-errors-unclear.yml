@@ -1,9 +1,12 @@
 name: harvest-check-clusters-errors-unclear
 surface: safe
 summary: The harvest check-clusters errors do not say how to fix the file, so a first draft was rejected and rerun.
-cause: "harvest's check-clusters refuses a file with errors that omit the comma separator for entries and the computed per-entry session count, and the Skill gives no example block; a session wrote sessions counted per entry and the verdict as one line with its evidence and needed two reruns. Signals: check-clusters rejected, comma separator, session count, no example block."
-status: tracked
-ref: "#3704"
+cause: "harvest's check-clusters refused a file with errors that omitted the comma separator for entries and the computed per-entry session count; a session wrote sessions counted per entry and the verdict as one line with its evidence and needed two reruns. PR #3790 reworded both messages (comma-separated, computed count) and named the separator in Skill step 3; no example block was added. Signals: check-clusters rejected, comma separator, session count."
+status: open
+fixes:
+  - pr: 3790
+    date: "2026-11-29"
+    summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
   - session: session_013zxzePSaj6hZQUzYVaqg4f
     date: "2026-11-25"
@@ -20,3 +23,8 @@ occurrences:
     severity: minor
     description: "check-clusters rejected the sessions count twice without saying which count was right, and a cluster overlap I made had to be found by hand."
     solution: "Print the expected count in the error (already filed as issue 3704)."
+  - session: session_013zxzePtYAwKa616ChAQJrN
+    date: "2026-11-29"
+    severity: nit
+    description: "The first check-clusters run rejected five clusters for wrong session counts; the errors gave no counts to copy."
+    solution: "Have the helper print the expected count per cluster."

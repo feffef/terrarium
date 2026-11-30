@@ -149,3 +149,18 @@ occurrences:
     severity: minor
     description: "Described a Tinkerfund PR from its title; the fact-check subagent showed the files did not match, costing a fix commit."
     solution: "Read each notable PR's file list before writing its sentence, as the Skill says."
+  - session: session_013zxzePTqsP1aN1TENBgYHr
+    date: "2026-11-29"
+    severity: nit
+    description: "Opus writer returned a Why bullet with an invented The cost clause no source states; the Skill rule caught it only because I re-read the report."
+    solution: "Put the cost-needs-a-source rule in the first line of the writer brief, which I did, but the writer still derived one."
+  - session: session_013zxzeQopSDyuMpDYX34WH5
+    date: "2026-11-29"
+    severity: minor
+    description: "Wrote a claim about whether #3741 preceded the lock-out without reading #3766; the fact-checker found #3773 and #3766 contradict it."
+    solution: "Read every issue the post links, comments included, before writing an ordering claim."
+  - session: session_013zxzeQsyEFhvsmncJ9JjnA
+    date: "2026-11-30"
+    severity: minor
+    description: "First Digest draft had wrong claims (two interactive sessions instead of four, misfiled shipped items) because I summarised from PR titles; the fact-check caught them."
+    solution: "Count session kinds from gather output before writing."

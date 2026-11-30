@@ -1,7 +1,7 @@
 name: visitor-loop-brief-gaps
 surface: safe
 summary: The visitor-loop brief left out details its visitors needed, so they wandered or tripped.
-cause: "The visitor brief and its context file leak hints to the blind visitor (repo root, other visitors), omit that screenshots need absolute output paths, give no reason for 'do not change directory', name the wrong chromium helper, say to follow links that open in place, or give no guidance on page budget or breadth (a breadth-first crawl of the homepage's links spent the budget on category pages or other Tenants and never reached the focus). PR #3630 (2026-11-23) added cross-site reading facts to the brief and Tenant facts to the context file; it does not address page budget or a one-page focus. On 2026-11-24 (after #3630) each visitor still rewrote the same crawl, with no pointer to content paths or a starter crawl script, and hit the same page.evaluate string-escaping trap. Signals: visitor-loop, visitor brief, blind visitor, screenshots in the repo root, ERR_PNPM_RECURSIVE_EXEC_NO_PACKAGE, breadth-first, page budget, never reached a campaign, rewrote the same crawl, page.evaluate."
+cause: "The visitor brief and its context file leak hints to the blind visitor (repo root, other visitors), omit that screenshots need absolute output paths, give no reason for 'do not change directory', name the wrong chromium helper, say to follow links that open in place, or give no guidance on page budget or breadth (a breadth-first crawl of the homepage's links spent the budget on category pages or other Tenants and never reached the focus). PR #3630 (2026-11-23) added cross-site reading facts to the brief and Tenant facts to the context file; it does not address page budget or a one-page focus. On 2026-11-24 (after #3630) each visitor still rewrote the same crawl, with no pointer to content paths or a starter crawl script, and hit the same page.evaluate string-escaping trap. PR #3779 (2026-11-29) added visitor-loop scripts/context.ts, which prints the context file pages section for a focus; after it (2026-11-29 16:02Z) an editor visitor still took URLs from the pages list, never followed links and skipped screenshots and 390px checks. Signals: visitor-loop, visitor brief, blind visitor, screenshots in the repo root, ERR_PNPM_RECURSIVE_EXEC_NO_PACKAGE, breadth-first, page budget, never reached a campaign, rewrote the same crawl, page.evaluate."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -16,6 +16,9 @@ fixes:
   - pr: 3630
     date: "2026-11-23"
     summary: "visitor-brief.md gains cross-site reading facts (overflow is documentElement.scrollWidth, skip 0x0 hidden links, color(srgb) backgrounds) and the informed visitors' context file gains four Tenant facts."
+  - pr: 3779
+    date: "2026-11-29"
+    summary: "visitor-loop scripts/context.ts prints the context file's pages section for one focus; SKILL.md step 2 calls it instead of a hand-assembled list."
 occurrences:
   - session: session_013zxzeQsCq5g9jeQpmsULPZ
     date: "2026-11-16"
@@ -77,3 +80,8 @@ occurrences:
     severity: minor
     description: "Context file's page list omitted top-level shop routes (discover, inventors, search, cart, deals, account, category); two visitors had to guess them."
     solution: "In .agents/skills/visitor-loop/SKILL.md step 2, tell the run to also list the focus's non-content routes (from app/pages) in the pages section."
+  - session: session_013zxzeRKc5RLgPopxbSw2BT
+    date: "2026-11-29"
+    severity: minor
+    description: "The context file's pages list let the editor visitor pick URLs from it and never follow links, so it skipped screenshots and 390px checks; the blind crawl was also breadth-first and skewed."
+    solution: "In .claude/skills/visitor-loop/visitor-brief.md say to follow rendered links and treat the context file's page list as reference, and spread pages across sections."

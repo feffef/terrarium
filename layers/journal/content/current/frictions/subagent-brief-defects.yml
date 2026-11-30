@@ -144,3 +144,8 @@ occurrences:
     severity: minor
     description: "Retro (builder, Spec reviewer): my brief said a grep found no trigger declaration, but shared/schemas/session.ts:175 declares it; the builder and reviewer each re-searched and a stale comment became an owner question."
     solution: "clear-backlog-explore should record the file:line of any schema field it reports as missing, so briefs carry the verified location."
+  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
+    date: "2026-11-28"
+    severity: nit
+    description: "My writer brief pinned the page to my own run-entry commit, which is not on main, so the page test failed until the writer re-pinned."
+    solution: "Tell the writer to pin to origin/main's tip (git rev-parse origin/main), never HEAD of the run branch."

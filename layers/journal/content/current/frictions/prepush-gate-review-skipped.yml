@@ -103,3 +103,8 @@ occurrences:
     severity: minor
     description: "The follow-up commit after code-review changed three files, over the two-file simple-change bar, but I gave it only my own read instead of a second code-review."
     solution: "Run code-review on the fix diff, or keep review fixes to two files; the Skill could say how to count a memory-page edit."
+  - session: session_013zxzeRqFJ5BGDzBLZemPrH
+    date: "2026-11-28"
+    severity: nit
+    description: "Launched pnpm gate:scoped in the same batch as reading pr-workflow.md, so it ran before code-review, against that doc's order of review then gate; the head did not change, so no rerun."
+    solution: "Read pr-workflow.md before launching anything, or have the ADR-0004 rule state the order review, then gate."

@@ -102,3 +102,8 @@ occurrences:
     severity: nit
     description: "Filed issues and read triage-labels.md only after the first issue_write; a foreground sleep was also blocked."
     solution: "Read triage-labels.md before filing; use Monitor, not sleep, to wait."
+  - session: session_013zxzeRKc5RLgPopxbSw2BT
+    date: "2026-11-29"
+    severity: nit
+    description: "A foreground sleep to wait for the build was blocked, costing a retry and a Monitor setup."
+    solution: "In .claude/skills/visitor-loop/SKILL.md step 1 say to run pnpm build in the background with a log and wait with Monitor."
