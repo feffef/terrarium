@@ -17,7 +17,10 @@ const tenantNames = computed(() =>
   [...new Set(corpus.value.map((r) => r.tenant))].sort().map((t) => t[0]!.toUpperCase() + t.slice(1)),
 )
 
-const q = ref('')
+// Arrival only: `?q=` fills the box once; typing never writes the address.
+const route = useRoute()
+const arrival = [route.query.q].flat()[0]
+const q = ref(typeof arrival === 'string' ? arrival : '')
 const results = computed(() => {
   const needle = q.value.trim().toLowerCase()
   if (!needle) return corpus.value
