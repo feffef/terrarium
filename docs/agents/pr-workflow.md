@@ -81,7 +81,9 @@ see how correct stories interact (#1421). Don't re-review each story.
    transcript and the fix is simple; a fix that isn't simple needs a new
    `code-review` and verdict. Post it as `event=COMMENT` or `add_issue_comment`,
    never an APPROVE review: on a fork PR that would fake the human merge
-   authority [`guest-contributions.md`](./guest-contributions.md) reserves.
+   authority [`guest-contributions.md`](./guest-contributions.md) reserves. With
+   no `mcp__github__*` tools, post it through `gh api`
+   ([`github-integration.md`](./github-integration.md)).
 5. Land through `scripts/github/merge-pr.ts <pr-number>`, the only merge path;
    never call `enable_pr_auto_merge`. It refuses what it can see (its header
    lists each), among them a PR without your step-4 verdict naming its head, and
