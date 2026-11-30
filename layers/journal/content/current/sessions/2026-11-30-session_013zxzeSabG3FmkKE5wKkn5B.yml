@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSabG3FmkKE5wKkn5B
 startedAt: 2026-11-30T07:47:47Z
-endedAt: 2026-11-30T08:03:31Z
+endedAt: 2026-11-30T08:07:54Z
 kind: interactive
 goal: Check whether the GitHub MCP server works in cloud sessions as documented
 status: completed
-outcome: GitHub MCP tools unavailable here; gh api works; cause unknown, user will wait and see
-summary: "Human-instructed throughout: the user asked whether the GitHub MCP server works as documented, then asked for updates and a changelog (deep-research, scoped with their answers to 14 days), whether the repo changed, to confirm another session's \"retired for this org\" error (inspected that session by id), where the retiring came from, and to retry that session's ToolSearch. The agent initiated nothing outside those asks. Findings: ToolSearch by keyword and by fully-qualified name finds no mcp__github__ tools here, while gh api REST works. The deep-research workflow found no primary source for a change between 16 and 30 Nov, and repo history shows no change to MCP config or to the doc's claim. The other session's mcp__github__add_issue_comment and issue_write calls (07:46:39 UTC) returned \"The built-in GitHub MCP server has been retired for this org\", with a gh api redirect. Its ToolSearch resolved those tools; mine does not. The user has a personal account with a GitHub plugin shown as connected, and ListConnectors lists no GitHub connector, so an org admin did not do it. Cause is unknown, probably a platform-side change. No PR and no repo edits. Open: github-integration.md and ADR-0017 say to write through MCP and look stale for such sessions; a doc fix and a support question were offered and not approved. The user will wait and see whether it is temporary."
+outcome: GitHub MCP tools unavailable here; gh api works; MCP worked until at least 07:42 UTC then failed by 07:46; cause unknown
+summary: "Human-instructed throughout: the user asked whether the GitHub MCP server works as documented, then for updates and a changelog (deep-research, scoped with their answers to 14 days), whether the repo changed, to confirm another session's \"retired for this org\" error, who retired it, to retry that session's ToolSearch, and to inspect a second session (the scheduled glassbox-update run) and check closely whether its MCP calls really worked. The agent initiated nothing outside those asks. Findings: ToolSearch by keyword and by fully-qualified name finds no mcp__github__ tools here, while gh api REST works. Deep-research found no primary source for a change between 16 and 30 Nov, and repo history shows no change to MCP config or to the doc's claim. The Clear-backlog session's add_issue_comment and issue_write calls (07:46:39 UTC) returned \"The built-in GitHub MCP server has been retired for this org\" with a gh api redirect, and its ToolSearch resolved those tools; mine does not. The glassbox-update session's list_pull_requests, create_pull_request and pull_request_read calls worked at 07:42 UTC (PR 3804 opened), and its events show no MCP error; its log's \"retired mid-run\" is its own text, unbacked by an error in the events I read. So the change fell between 07:43 and 07:46 UTC on 2026-11-30. The user has a personal account with a GitHub plugin shown as connected, and ListConnectors lists no GitHub connector, so no org admin did it; cause is probably platform-side but unconfirmed. No PR and no repo edits. Open: github-integration.md, ADR-0017 and the provenance guard's message all say to write through MCP and look stale for such sessions; a doc fix and a support question were offered and not approved. The user will wait and see whether it is temporary."
 prs: []
 docsRead:
   - path: docs/agents/github-integration.md
@@ -34,22 +34,25 @@ frictions:
   - description: inspect-session step 2 list_events with kinds result returned pages of tens of thousands of characters into my own context, against the Skill's estimate of about 3k per turn.
     solution: Have inspect-session's step 2 run in a subagent, or correct the size estimate for turns that carry subagent hand-back bodies.
     severity: minor
-durationSec: 943
+  - description: Reported the glassbox session's log claim of a mid-run MCP retirement as a timeline before checking its events; the events later showed no MCP error in that session.
+    solution: Check a session log's claim against its events before building on it.
+    severity: nit
+durationSec: 1207
 models:
-  claude-sonnet-5-5: 72
+  claude-sonnet-5-5: 100
 toolCounts:
   Read: 2
   ToolSearch: 4
-  Bash: 10
-  AskUserQuestion: 1
+  Bash: 15
+  AskUserQuestion: 2
   Workflow: 2
-  Skill: 4
-  mcp__claude-code-remote__get_session: 1
+  Skill: 5
+  mcp__claude-code-remote__get_session: 2
   mcp__claude-code-remote__list_events: 1
-  Agent: 1
+  Agent: 2
   mcp__claude-code-remote__read_documentation: 1
   ListConnectors: 2
-  Write: 1
+  Write: 2
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -96,7 +99,7 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 1
     answered: false
     loads:
@@ -1396,20 +1399,39 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: workflow-subagent
+    subagent: 101
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: "Find #3634 GitHub write error"
     durationSec: 42
     toolCalls: 13
     modelCalls: 13
-    tokenShare: 3.2
+    tokenShare: 3
+  - type: general-purpose
+    task: Find GitHub MCP errors in session
+    durationSec: 28
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 2.2
   - type: workflow-subagent
     task: v2:"Cloud sessions get GitHub access in two…"
     model: claude-sonnet-5-5
     durationSec: 10
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"The remote server authenticates with OAu…"
     model: claude-sonnet-5-5
@@ -1423,7 +1445,7 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v1:"v2.1.330 (Nov 20, 2026) fixed claude.ai…"
     model: claude-sonnet-5-5
@@ -1437,28 +1459,28 @@ subagents:
     durationSec: 15
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v2:"github-mcp-server v2.3.0 was released on…"
     model: claude-sonnet-5-5
     durationSec: 21
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v2:"Auto-fix and Projects depend on the Clau…"
     model: claude-sonnet-5-5
     durationSec: 10
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v2:"v2.2.0 (16 Nov, 'The one with Skills') r…"
     model: claude-sonnet-5-5
     durationSec: 23
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: fetch:claudeissues.com
     model: claude-sonnet-5-5
@@ -1472,7 +1494,7 @@ subagents:
     durationSec: 17
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: fetch:github.blog
     model: claude-sonnet-5-5
@@ -1486,7 +1508,7 @@ subagents:
     durationSec: 41
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: search:Claude Code changelog Nov 2026
     model: claude-sonnet-5-5
@@ -1507,7 +1529,7 @@ subagents:
     durationSec: 19
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v1:"The page does not mention the GitHub MCP…"
     model: claude-sonnet-5-5
@@ -1528,7 +1550,7 @@ subagents:
     durationSec: 5
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v1:"v2.2.0 (16 Nov, 'The one with Skills') r…"
     model: claude-sonnet-5-5
@@ -1563,14 +1585,14 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v1:"The GitHub MCP server (Jan 2026) hides t…"
     model: claude-sonnet-5-5
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v2:"The remote server authenticates with OAu…"
     model: claude-sonnet-5-5
@@ -1584,7 +1606,7 @@ subagents:
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"On Team and Enterprise plans, GitHub sig…"
     model: claude-sonnet-5-5
@@ -1612,7 +1634,7 @@ subagents:
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"The remote GitHub MCP Server became gene…"
     model: claude-sonnet-5-5
@@ -1633,28 +1655,28 @@ subagents:
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: v0:"Network access is limited by default in…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"The GitHub MCP server (Jan 2026) hides t…"
     model: claude-sonnet-5-5
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v2:"Repositories can be sent to cloud sessio…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v2:"GitHub hosts a remote GitHub MCP Server…"
     model: claude-sonnet-5-5
@@ -1703,42 +1725,42 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v0:"Auto-fix and Projects depend on the Clau…"
     model: claude-sonnet-5-5
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"No November release notes on the page me…"
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: fetch:github.blog
     model: claude-sonnet-5-5
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: v1:"On Team and Enterprise plans, GitHub sig…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: synthesize
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 1
     modelCalls: 1
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: search:Why mcp__github__ tools missing
     model: claude-sonnet-5-5
@@ -1822,21 +1844,21 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: scope
     model: claude-sonnet-5-5
     durationSec: 4
     toolCalls: 1
     modelCalls: 1
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: v1:"Version 2.1.328 (Nov 19) changed deniedM…"
     model: claude-sonnet-5-5
     durationSec: 12
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: fetch:gradually.ai
     model: claude-sonnet-5-5
@@ -1857,42 +1879,42 @@ subagents:
     durationSec: 14
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v2:"The page's Nov 16-30 2026 entries make n…"
     model: claude-sonnet-5-5
     durationSec: 21
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v1:"Repositories can be sent to cloud sessio…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v0:"v2.2.0 (16 Nov, 'The one with Skills') r…"
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v1:"Network access is limited by default in…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v1:"In Anthropic-hosted environments GitHub…"
     model: claude-sonnet-5-5
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v2:"v2.1.330 (Nov 20, 2026) fixed claude.ai…"
     model: claude-sonnet-5-5
@@ -1906,7 +1928,7 @@ subagents:
     durationSec: 25
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v2:"Git access in Claude Code on the web goe…"
     model: claude-sonnet-5-5
@@ -1927,7 +1949,7 @@ subagents:
     durationSec: 52
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v2:"The remote GitHub MCP server supports a…"
     model: claude-sonnet-5-5
@@ -1962,7 +1984,7 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v1:"The remote GitHub MCP server supports a…"
     model: claude-sonnet-5-5
@@ -1997,7 +2019,7 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: workflow-subagent
     task: fetch:pkg.go.dev
     model: claude-sonnet-5-5
@@ -2018,21 +2040,21 @@ subagents:
     durationSec: 14
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v1:"The page's Nov 16-30 2026 entries make n…"
     model: claude-sonnet-5-5
     durationSec: 23
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: v2:"Network access is limited by default in…"
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: v1:"pkg.go.dev lists github-mcp-server v1.4.…"
     model: claude-sonnet-5-5
@@ -2067,14 +2089,14 @@ subagents:
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v2:"The page describes GitHub access as repo…"
     model: claude-sonnet-5-5
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: v0:"Cloud sessions can work in a private Git…"
     model: claude-sonnet-5-5
@@ -2108,4 +2130,11 @@ entrypoint: remote
 cliVersion: 2.1.332
 learnings:
   - github-integration.md and ADR-0017 say to write through MCP; that looks stale where the built-in GitHub MCP server is retired. Inferred from the other session's error, not from a documented platform change.
+  - MCP worked at 07:42:57 UTC in the glassbox-update session; the first recorded failure was 07:46:39 in the Clear-backlog session, so the retirement began between about 07:43 and 07:46 on 2026-11-30. A bound inferred from two sessions' events, not a documented time.
+  - "A session log's friction text can state a cause its events do not show: the glassbox-update log says MCP was retired mid-run, yet its events hold no MCP error. Check logs against events."
+  - The provenance guard's block message still tells agents to write bodies through MCP tools, which contradicts the retirement; it fails closed on a body file, so a gh api body must be inline. Read from a subagent's report of L72, not opened myself.
+  - "A GitHub plugin shown as connected in claude.ai settings is separate from the platform's built-in GitHub MCP server in cloud sessions: ListConnectors shows no GitHub connector while the retirement error appeared. Inferred, not documented."
+  - In the Clear-backlog session ToolSearch resolved the retired tools as stubs returning the retirement error; in this session the same select finds nothing. Inferred difference in session start time or environment.
+ideas:
+  - Add a SessionStart check that probes whether mcp__github__ tools resolve and writes the result, with the gh api route, into the session context, and make the provenance guard's message and github-integration.md follow it, so agents stop trying a retired tool first.
 landedBy: Stop
