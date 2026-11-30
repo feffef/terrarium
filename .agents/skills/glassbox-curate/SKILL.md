@@ -32,7 +32,8 @@ The only thing that decides the mode is whether the invocation has an argument.
 - **An argument: Instruction.** You ask the person questions only in I2. Do
   steps 1, I1 and I2. Then, for each PR in the outline (each PR is one run), do
   *Merging your PRs* and steps 3 to 7, without waiting for the person. Then do
-  I3. The run entry's `mode` is `interactive`.
+  I3. If your context is full when a run has ended, go to I3. The run entry's
+  `mode` is `interactive`.
 
 ## Rules for every run
 
@@ -65,8 +66,8 @@ The only thing that decides the mode is whether the invocation has an argument.
    owes a word-level diff showing only link lines changed, a link grep, the
    gate and a review, records `writer: "no: rename-only"`, and skips the writer
    only then. A cut-only run (it only removes text) skips only step 3's
-   whole-Subject read: it reads the focus page and its links instead and lists
-   only those in `pagesRead`; every other step stays.
+   whole-Subject read: it reads the focus page and the pages it links to
+   instead, and lists only those in `pagesRead`; every other step stays.
 
 ## Steps
 
@@ -82,7 +83,7 @@ Read these in full:
 - the `dispatch-subagents` Skill;
 - the Lenses and State sections at the end of this file.
 
-Run `date -u +%s` and note it: step 8's clock starts here. Then run
+Loop only: run `date -u +%s` and note it; step 8's clock starts here. Then run
 `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no
 flag). Read its output whole, never through `head`; if the tool saves it to a
 file, read that file whole. Read each guide index file it names whole, one Read
