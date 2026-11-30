@@ -6,13 +6,12 @@ before you check a render, debug a layout or assert a style took effect.
 
 ## Capture tooling
 
-Scripts are not executable: run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each
-script's `USAGE`).
+Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 
-- **The deployed site (terrarium.feffef.de) is blocked in cloud sessions** (the
-  proxy answers 403). Review a local build: `pnpm build`, then `preview.ts shot`
-  or `preview.ts review`.
-- **One screenshot:** `preview.ts shot <route>`. It starts and stops its own
+- **The deployed site (terrarium.feffef.de) is blocked in cloud sessions unless
+  the environment allows it** (the proxy answers 403). Review a local build:
+  `pnpm build`, then `preview.ts shot` or `preview.ts review`.
+- **One screenshot:** `preview.ts shot <route> <out.png>`. It starts and stops its own
   server (nothing to kill, issue #240) and serves the production build by
   default. A `#anchor` in `<route>` scrolls to it.
 - **`--dev`** needs no build and suits samples for the owner. Its DevTools badge
@@ -22,8 +21,8 @@ script's `USAGE`).
   `URL=`), then `screenshot.ts <url> <out.png> [WxH]` per shot, then
   `preview.ts stop <pid>`. After an edit, curl the URL until 200 and wait for
   HMR before reshooting.
-- **A page review:** `preview.ts review` writes four full-page shots (desktop and
-  mobile, light and dark).
+- **A page review:** `preview.ts review <route> <out-dir>` writes four full-page
+  shots (desktop and mobile, light and dark).
 - **One in-page value** (a computed style, a bounding rect, any `page.evaluate`
   result) from a serving page: `eval-in-page.ts`, before an ad-hoc script.
 - **A click or other interaction:** write a small `playwright-core` script in
