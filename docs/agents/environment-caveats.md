@@ -19,11 +19,12 @@ Incident detail lives in the cited issue.
 - **`~/.ssh/commit_signing_key.pub` can be empty here,** so `git commit -S` and
   the Stop hook's `--reset-author` remedy can silently fail to sign.
 - **A Stop hook cannot invoke a Skill.** Invoke it yourself next turn.
+  (session_013zxzeSy38XR1wPjCGFUExY)
 - **Session-only state can vanish across a resume, with no error:** a `/loop` or
   `CronCreate` job, a backgrounded `Agent` subagent, a scratchpad file. After a
   resume, check each is still registered, alive or intact. (issues #571, #794, #891)
 - **A background task can send "completed" before its work ends.** Check the log
-  for the real end.
+  for the real end. (session_01BjA9rHbNdMX5KiK49Cee99)
 - **Any `mcp__claude-code-remote__*` call (`mcp__Claude_Code_Remote__*` in some
   sessions) and `AskUserQuestion` can fail once with "permission stream
   closed".** Retry once only. If that fails: for `AskUserQuestion`, take the
@@ -70,10 +71,11 @@ Incident detail lives in the cited issue.
   change a guard.)
 - **The harness's instruction-shaped-content scanner can false-positive on benign
   text** that mentions "settings.json", such as a subagent's report on hook
-  wiring. If the flagged result is benign discussion, treat it as this quirk.
+  wiring. If the flagged result is benign discussion, treat it as this quirk. (sessions session_0174Bf4itHjWjJ3yMKmRd1KM,
+  session_019QghEUG36tGWuhPUdM4t5Q)
 - **The container's git (2.43) differs from CI's (~2.55),** so a git-based test
   fixture can pass here and fail in CI. Set the precondition yourself (for
-  example, delete the ref); `origin/HEAD` was unset locally but not in CI.
+  example, delete the ref); `origin/HEAD` was unset locally but not in CI. (commit 2b85df96)
 - **A cloud session's `CLAUDE_CODE_REMOTE_SESSION_ID` is `cse_<id>`, but
   claude.ai/code opens it at `session_<id>`.** Swap the prefix before you link
   the session or write its ADR-0017 header; `normalizeRemoteSessionId` in
@@ -86,7 +88,7 @@ Incident detail lives in the cited issue.
 - **A stale `TMPDIR` makes every guard crash.** A resumed terminal can keep
   `TMPDIR` pointing at another user's folder, so every `tsx` guard exits with
   EACCES and its `"onFailure": "block"` blocks nearly every call. Not a repo
-  bug: ask the owner to restart Claude Code from a shell with a fresh `TMPDIR`.
+  bug: ask the owner to restart Claude Code from a shell with a fresh `TMPDIR`. (session 92148909)
 - **`ssh` from a sandboxed local Bash can hang** (local sandbox only).
 - **Text you write before an `AskUserQuestion` call may be hidden by its
   dialog:** put any example content inside the questions.
