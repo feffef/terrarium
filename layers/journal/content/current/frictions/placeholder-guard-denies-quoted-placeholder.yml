@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "The placeholder guard denied my first survey dispatch because the prompt merely named the scratch-directory placeholder while explaining it; I reworded and retried."
     solution: "Let the guard ignore a placeholder quoted in backticks, or have the Skill brief say to describe it in words."
+  - session: session_013zxzeSyRhEu66j1BWWBMGF
+    date: "2026-11-29"
+    severity: minor
+    description: "dispatch-read-guard blocked both subagent briefs because they named the placeholders SCRATCH_DIR and PICKS, though the Skill says to paste the brief; I reworded each and retried."
+    solution: "Let the Skill's briefs be passed by path with values listed, or make the guard ignore a placeholder named in prose."

@@ -156,3 +156,13 @@ occurrences:
     severity: nit
     description: "Drafted the orphan issue with a made-up session id in the header; caught when I re-read the file before posting, then replaced with the id from the commit template."
     solution: "The skill could say to read the id from the Claude-Session trailer first, before drafting any GitHub body."
+  - session: session_013zxzeQsyEFhvsmncJ9JjnA
+    date: "2026-11-30"
+    severity: nit
+    description: "Mistyped the session id while building the commit message file, fixed by re-checking before committing."
+    solution: "Copy the trailer from the system reminder verbatim."
+  - session: session_013zxzeNz81BcbXf2owP8Uiy
+    date: "2026-11-30"
+    severity: minor
+    description: "Drafted notes with shortened or partly invented session ids, from subagent shorthand; I caught it by checking the scorecard before committing."
+    solution: "Have audit-skills subagents report full session ids, or have the append step reject ids not found in the sessions folder."

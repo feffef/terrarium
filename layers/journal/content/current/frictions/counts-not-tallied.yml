@@ -91,3 +91,8 @@ occurrences:
     severity: minor
     description: "Told the owner #3728's log was '6 hours late' without checking; it was 5 days late. The owner pushed back and I had to correct it."
     solution: "Verify a restated fact against the explore result (it said 5 days) before asking the owner to decide on it."
+  - session: session_013zxzeNz81BcbXf2owP8Uiy
+    date: "2026-11-30"
+    severity: minor
+    description: "Copied many subagent counts and attributions into notes without recounting them; I marked the key ones unverified but did not recheck each against its source."
+    solution: "Have subagents give a command per count, and recount only the ones a note's verdict rests on."

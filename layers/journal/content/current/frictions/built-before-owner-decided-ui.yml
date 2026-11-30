@@ -56,3 +56,8 @@ occurrences:
     severity: minor
     description: "My throwaway sample replaced the Digest row with plain rows, so the real build differed and the owner needed a second screenshot round."
     solution: "Brief samples to keep the real component markup, or flag known differences when asking approval."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "Never asked the owner which Spaces show #3758's changes (prod and qa); briefed prod plus qa from the explore agent's pick, though CLAUDE.md says to settle which pages show a visitor-facing change first."
+    solution: "Add the which-pages question to the round whenever an explore followUp for it is not in the owner's answers; check followUps against asked questions before briefing."

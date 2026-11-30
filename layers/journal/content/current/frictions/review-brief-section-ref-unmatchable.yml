@@ -68,3 +68,13 @@ occurrences:
     severity: nit
     description: "Retro, Standards reviewer: the brief points at the code-review '### 3' section, which also holds steps 4-5 about sub-agents; about 30 lines of noise for a single-axis reviewer."
     solution: "Name the heading-to-heading line range in reviewPrompt() of .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro, Standards reviewer: the brief points to section 3 of the clear-backlog Skill for its output shape, but the Standards brief sits in section 4, which it was told not to read, so it inferred the shape; the first turn also had two hand-off channels."
+    solution: "Put the Standards sub-agent brief in reviewPrompt() in .claude/workflows/clear-backlog-build.js and name one hand-off channel."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: nit
+    description: "Retro (Both reviewer): the review prompt points at a Skill section that sets up sub-agents it cannot spawn; it only needed the smell list."
+    solution: "Have reviewPrompt() name the exact smell-baseline line range of the code-review Skill."

@@ -36,3 +36,8 @@ occurrences:
     severity: nit
     description: "After the merge I fast-forwarded my branch onto origin/main; the Stop hook then reported two unpushed commits that were main's own history, costing a push and a re-read of git-conventions."
     solution: "Stay on the branch tip after merge; push plainly only if a follow-up commit exists."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: nit
+    description: "Fast-forwarding the session branch to origin/main made the Stop hook report 5 unpushed commits that were not mine, costing an extra check and a push."
+    solution: "Make the Stop hook count against origin/main, or document merge --ff-only on a session branch in git-conventions.md."

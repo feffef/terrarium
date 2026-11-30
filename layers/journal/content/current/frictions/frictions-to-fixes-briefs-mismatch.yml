@@ -89,3 +89,8 @@ occurrences:
     severity: minor
     description: "The survey brief asks to confirm every never-fixed or regression label, impossible for 139 candidates; the survey agent did a shallow screen and reported labels as unconfirmed."
     solution: "Say in survey-brief step 3 to confirm only the top-ranked candidates and window entries."
+  - session: session_013zxzeSyRhEu66j1BWWBMGF
+    date: "2026-11-29"
+    severity: minor
+    description: "Survey brief section 3 says to confirm every never-fixed or regression label, impossible across 131 entries; the survey agent confirmed only the top few and marked the rest unconfirmed."
+    solution: "State a cap, such as confirm the top ten and any candidate above moderate."

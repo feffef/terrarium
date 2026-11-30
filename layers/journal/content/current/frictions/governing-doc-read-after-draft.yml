@@ -236,3 +236,8 @@ occurrences:
     severity: nit
     description: "I edited Journal layer code before reading layers/journal/GLOSSARY.md, and read it only after the tenant-glossary rule loaded. Nothing conflicted, but the rule says read it before working on a Tenant."
     solution: "Read the layer glossary when the plan names a layer, before the first edit under it."
+  - session: session_013zxzeQopSDyuMpDYX34WH5
+    date: "2026-11-29"
+    severity: minor
+    description: "Did not read layers/blog/GLOSSARY.md before writing under the Blog layer, though tenant-glossary says to; a subagent read it for me."
+    solution: "Read the Tenant glossary before step 4's persona choice; the blog-post Skill could name it in step 1."

@@ -93,3 +93,8 @@ occurrences:
     severity: minor
     description: "Fixing first-review findings made a 12-line follow-up, over the simple-change bar, so a second full code-review round was needed."
     solution: "Fold review fixes into one commit, and count the follow-up's lines before choosing own-read."
+  - session: session_013zxzeS4TXVZHAe2sotVqf4
+    date: "2026-11-29"
+    severity: minor
+    description: "Round 3 was forced by the mechanical 10-line rule after a small refactor; it found only nits and cost two more reviewer agents."
+    solution: "Let the orchestrator skip round N+1 when all re-checks are clean and the fix commits add no logic."

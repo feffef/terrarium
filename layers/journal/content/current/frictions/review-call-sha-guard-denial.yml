@@ -63,3 +63,23 @@ occurrences:
     severity: nit
     description: "I called code-review with bare origin/main args and the sha guard blocked it, costing one extra call."
     solution: "Paste the whole verdict-line.ts --review-call output as args the first time."
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: nit
+    description: "My first code-review call on the merged head omitted the head sha from its args, so the Review-call sha guard blocked it and I repeated the call."
+    solution: "Copy the args that verdict-line --review-call prints whole into the first call, as its own output tells you."
+  - session: session_013zxzeSyRhEu66j1BWWBMGF
+    date: "2026-11-29"
+    severity: nit
+    description: "First code-review call used args origin/main; a guard refused it for naming no head sha, costing one retry."
+    solution: "The Skill's section 7 and pr-workflow could say to paste the verdict-line --review-call output whole."
+  - session: session_013zxzeQopSDyuMpDYX34WH5
+    date: "2026-11-29"
+    severity: nit
+    description: "First code-review call lacked the head sha and the review-call sha guard blocked it; I had to re-run verdict-line --review-call."
+    solution: "Paste the args from verdict-line.ts --review-call whole the first time."
+  - session: session_013zxzeTBTk6VzRUkZr3FP9c
+    date: "2026-11-29"
+    severity: nit
+    description: "First code-review call used args without the head sha and the Review-call sha guard rejected it; I should have pasted the printed args whole."
+    solution: "pr-workflow step 3 could stress pasting the printed args verbatim."

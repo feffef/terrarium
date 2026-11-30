@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "glassbox-update step 2 leaves a page with an edited range untouched; I forgot step 4's hand pin until both reviewers flagged it."
     solution: "Have the script's report list edited-range pages under an explicit to-pin-by-hand line in its summary."
+  - session: session_013zxzeRSBie5H3UHjwcfbwR
+    date: "2026-11-29"
+    severity: nit
+    description: "The update script's advance skips pages with an edited range and leaves their old revision; the page test then failed with \"not in the file at revision\", which does not name the stale pin."
+    solution: "Have the script list unpinned pages, or the test message name the revision mismatch."

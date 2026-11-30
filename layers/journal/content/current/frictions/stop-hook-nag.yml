@@ -92,3 +92,8 @@ occurrences:
     severity: minor
     description: "The gate-edit guard blocked git add and the commit while pnpm gate:scoped ran, yet the Stop hook kept asking me to commit and push; I could only wait about ten minutes with the change uncommitted."
     solution: "Have the Stop hook skip, or say wait, while a gate run is active."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: minor
+    description: "The Stop hook repeatedly demanded I push the Blog branch while its gate was still pending, against the Skill's push-after-gate order."
+    solution: "Teach the unpushed-branch hook to skip worktree branches a clear-backlog run owns."

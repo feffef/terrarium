@@ -19,3 +19,8 @@ occurrences:
     severity: minor
     description: "The Glass Box page edit in the #3662 brief failed glassbox-pages.spec on the first gate because the page is pinned to a revision; one full gate run was wasted."
     solution: "A brief that names a Glass Box page should say it is pinned and may not be edited outside a Glass Box run."
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "A builder edited a Glass Box page pinned to a revision, which failed the gate, and reverted it after review; HEAD moved after review and the re-check had to be run by me, with the reviewer raising a false defect."
+    solution: "Say in the build brief or the glassbox-lesson Skill that a pinned page is never edited to follow a code change, and have rules() ask a builder to name any file outside the brief before the first commit."

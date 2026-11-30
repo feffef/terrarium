@@ -61,3 +61,8 @@ occurrences:
     severity: nit
     description: "Retro, Spec reviewer: the first review turn returned a structured schema and every resume asked for a JSON file plus one line, so two hand-off formats in one run cost turns."
     solution: "Use the findings-file format from the first round on, in reviewPrompt() of .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeS4TXVZHAe2sotVqf4
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro, reviewers: the findings-file path and shape were given only in the resume message, and the brief names a StructuredOutput tool a reviewer lacked (their claim, unverified)."
+    solution: "Name the findings file path and shape in reviewPrompt() and match its hand-off wording to the reviewer's tools."

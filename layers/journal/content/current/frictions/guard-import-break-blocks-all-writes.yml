@@ -1,9 +1,12 @@
 name: guard-import-break-blocks-all-writes
 surface: safe
 summary: A refactor of a shared hook-support module left its importers broken, so every fail-closed guard denied every write call and the session could not commit, push, file an issue or log.
-cause: "A session removed exports from scripts/hooks rule-use.ts before updating its importer transcript-trace.ts; the fail-closed guards import transcript-trace, so they blocked every Edit, Bash, GitHub write, create_session and Monitor call, and the Stop hook kept demanding commit and push. Only the owner could file the issue and restart by hand. Signals: 'removed exports', 'importer', 'every write path blocked', 'Stop hook kept demanding'."
-status: tracked
-ref: "#3773"
+cause: "A session removed exports from scripts/hooks rule-use.ts before updating its importer transcript-trace.ts; the fail-closed guards imported transcript-trace through hook-io.ts, so they blocked every Edit, Bash, GitHub write, create_session and Monitor call, and the Stop hook kept demanding commit and push. Only the owner could file the issue and restart by hand. PR #3778 cut hook-io.ts off scripts/session/ (a wiring test checks it), so a later break there still blocks the Skill, GitHub-write and Agent guards but no longer Edit, Write or Bash. Signals: 'removed exports', 'importer', 'every write path blocked', 'Stop hook kept demanding'."
+status: open
+fixes:
+  - pr: 3778
+    date: "2026-11-29"
+    summary: "Moved parseTranscript to a leaf scripts/lib/transcript-jsonl.ts so hook-io.ts no longer imports scripts/session/, plus a wiring test; a broken transcript-trace.ts no longer blocks Edit, Write or Bash."
 occurrences:
   - session: session_013zxzeNtPTv4E3Fzp2mGqW3
     date: "2026-11-28"

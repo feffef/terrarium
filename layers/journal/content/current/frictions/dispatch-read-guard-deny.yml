@@ -216,3 +216,8 @@ occurrences:
     severity: nit
     description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents before writing the brief."
     solution: "Read dispatch-subagents right after the glassbox-update Skill loads, since it always dispatches a Scout."
+  - session: session_013zxzeQopSDyuMpDYX34WH5
+    date: "2026-11-29"
+    severity: nit
+    description: "Tried an Agent call before reading dispatch-subagents; the dispatch-read guard blocked it. Placeholder call was also pointless."
+    solution: "Read dispatch-subagents before any Agent call, as CLAUDE.md says; never send a placeholder."
