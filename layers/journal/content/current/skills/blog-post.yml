@@ -10,22 +10,10 @@ role: >-
   Each post ends with a "My take" section, and the run logs ideas and learnings.
   Gives the Terrarium a multi-voice commentary on its own development.
 auditSummary:
-  date: "2026-11-29"
-  text: "Publishes a fact-checked persona post, and a reply when one is warranted, through a gated PR; the last three runs delivered five merged posts. It still re-runs the fact-check after every edit and often reads the blog glossary late."
+  date: "2026-11-30"
+  text: "Writes one in-character Blog post a day, fact-checks it and merges it, and the last runs all landed matching posts. It sometimes skips a lead-gathering step when a helper is blocked, and it needs several fact-check rounds."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): 9/9 usedIn sessions verified,
-      no new silent failure. New, not yet escalated: today's session
-      (session_01XTdRbnDg1n2j2ZqjTrwCLi) logged skipping the code-review Skill
-      before its first push, treating the fact-check as the review instead —
-      self-identified in its own friction as a repeat of earlier blog-post
-      runs' behavior, an ADR-0004 gate-compliance gap this Skill doesn't
-      currently route around. Below this run's escalation bar (no prior
-      observation yet records the pattern, so not yet "repeated" by this
-      Inventory's own definition) — flagged here so a second instance clears
-      it. Grade/role unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check, 9/9 newest runs' PRs verified real and merged via their
@@ -290,3 +278,20 @@ observations:
       transcripts; whether the glossary read recurs and a Bash-heredoc post
       write again bypasses the guard; the ideas and learnings fields (step 13)
       of the 11-26 run, which logged ideas but no learnings.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzeQ3rmR3XHfvXpobcpr (11-27), session_013zxzeSNzFS3pFsxSWmEuYC (11-28) and session_013zxzeQopSDyuMpDYX34WH5 (11-29). One SKILL.md text applies to all three: the last commit is 222aab944 (11-24), and bc6d025ed (11-24) was wording only. Only the logs and git were read; the persona reading in step 2 and the step 8 tone line cannot be seen there.
+
+      Delivery held. 11-29 landed #3782 (David post, merged 11:20:21Z) and #3783 (Karen reply plus the David pingback stub, merged 11:29:30Z). The blob on origin/main equals the last `Fact-checked:` line in each PR body (0b5a760e and 7a8e207b), and each post has exactly one `## My take`. The stub is named for the target's slug (correct for the fifth run in a row); target, fromPersona and fromPath are right and reactedAt 11:21:41Z equals Karen's publishedAt. The PR bodies carry the persona, losing candidates with the reader's reason, rotation and the claim tally. The fact-checker caught a wrong ordering claim about #3741 and 6f4483d69 fixed it: the mechanism works. Step 12's blind reader picked Karen; step 4's overlap grep dropped a fourth lead. 11-28 (#3745, #3746) and 11-27 (#3719, no reply) were verified earlier and are present; no blog commit was reverted.
+
+      New finding, silent failure, self-logged, minor, n=1: on 11-29 the run skipped step 2's reading of the last five merged `blog(` PR bodies. Its friction says so, and the subagents list shows "Read recent blog PR bodies" with denied: true; the run never did the step itself. A dropped lead (the subagent rule-rating hook) was caught only by the persona-overlap grep, so the cost was small. Best guess: a long multi-command bullet delegated to a subagent whose call was denied, with no fallback.
+
+      Known repeats: the Blog glossary was skipped by the main session on 11-29 and 11-27 (2 of 3); the first code-review call lacked the head sha on 11-29 and 11-26; the fact-check was re-dispatched after edits in all three runs; github-integration.md was read after the first GitHub call. Nits: an Agent call before reading dispatch-subagents (guard blocked it); the #3741 ordering claim was written without reading #3766; the step 12 brief asked for outlines, so the reader judged ideas rather than prose. The 11-28 outcome text says "awaiting CI to merge" while the summary says merged; both PRs did merge. The 11-29 log has no `learnings` field.
+
+      Could not tell: step 8's tone line, step 2's persona reading, and step 4's persona-file reading for losing candidates.
+
+      Role and gist current. Grade routine, unchanged.
+
+      Idea: a scripts/blog-leads.ts that prints the last five merged `blog(` PRs' losing topics and the overlap grep hits in one table, called from step 2, since the skip and a hand-written grep error both came from re-composing commands.
+
+      Next focus: step 8's tone line and step 2's persona-reading check from transcripts, whether the step 2 PR-bodies skip recurs, and the `learnings` field.

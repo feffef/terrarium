@@ -9,22 +9,10 @@ role: >-
   gated PR on green (ADR-0003/0004), filing an issue only for a factual conflict
   it can't resolve. Use it when docs and code drift apart.
 auditSummary:
-  date: "2026-11-29"
-  text: "Sweeps the docs for wrong or stale claims and lands the survivors in one gated PR; the last three runs delivered. Most reviewer findings are rejected on check, and the run's coverage line is sometimes missing, so the next sweep cannot tell what was already read."
+  date: "2026-11-30"
+  text: "Finds and fixes unclear or stale writing in the docs, and the last runs all landed their changes. Its checkers reject many proposed cuts, and the coverage note it should leave in the log is sometimes missing."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (audit-skills behaviour check): all 10 usedIn sessions
-      re-verified against live GitHub, 2 freshly end-to-end (PR #2268, #2237),
-      8 via the corroborated trail. Issue #2262 (save-handback.ts regression,
-      the Ledger's findings-retyped-by-hand cluster) confirmed CLOSED via
-      merged PR #2269 — the fix itself read directly and correct (extracts a
-      SubagentHandback tool call's input.message). But no usedIn session has
-      run since the 2026-10-19T06:25:04Z merge, so the fix is still untested
-      live after 4 prior fix attempts that each broke on first real use. Next
-      run should confirm it held. No new silent failure, no reverts found.
-      Grade/role unchanged (routine).
   - date: "2026-10-21"
     note: >-
       Self-check, 9/9 PRs confirmed merged, no reverts. Resolved the 10-20
@@ -302,3 +290,20 @@ observations:
 
       Next focus: whether reviewers' own unread lists exist in logs and
       whether Agent A's orphan grep ran; Inventory-entry coverage.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzePiPyk1zG2CKhVGEzg (11-27), session_013zxzePb2iHVgvh4p9Sa7hk (11-28) and session_013zxzeQrvxyVqdhbC4sZmQq (11-29). The 11-27 run used the text at 6910dae27; 11-28 and 11-29 used b32d3fa49, which added the reviewer-bar wording to step 1.3. The audit read all three logs, SKILL.md and git on origin/main. It read only the first ~30 docsRead lines of the 11-27 and 11-28 logs.
+
+      Delivery held in all three runs. 11-29 landed PR #3776 (0d1ae55d3), which touches only docs/agents/guards.md, one line, matching filesEdited and the commit message; guards.md:34 on main still carries the trimmed row. 11-28 landed the sweep (94290b6e5, via #3737) and an escalation PR (98c3c406f, via #3738). Who merged #3738, a Human-only path, was not checked, so that is unverified. The guards.md crash-list line it fixed was later rewritten by 8b995a750 (#3741, which deleted the hook it named): drift, not a revert. 11-27 landed #3716 and stands. No revert in the two-week greps.
+
+      Findings. Silent failure, second sighting: the 11-28 summary has no `Covered:` line (grep -c returns 0) although step 6.3 wants it even on a no-PR run, and it lacks the CONFIRMED / CONFIRMED-BUT / WRONG split. 11-27 and 11-29 had a Covered line; 11-29 gave 1 CONFIRMED-BUT, 3 WRONG, 0 CONFIRMED. The auditSummary already says the coverage line is sometimes missing. It stays an observation: no damage resulted.
+
+      Known repeats. Checker rejection share stays high: 11-29 had 3 of 4 WRONG (a cut that drops what the guard does not deny, deleting harvest's only glossary pointer, an ambiguity). The reviewer-bar text did not visibly help: about 8 of 11 and 3 of 4 under it; running total from earlier notes 40 of 58 (arithmetic, not recounted). Whether the brief carried the bar is unverified since reviewer replies are not logged. The Covered line named CLAUDE.md, GLOSSARY-MAP.md and tests/README.md, absent from docsReadBySubagents (12th sighting; grep-only reading may explain it). Reviewers covered only part of their files on 11-27 and 11-28. Hook-demanded ADR reads came after the edits on 11-28 and 11-29. Inventory entries appear in none of the three docsRead lists, so Inventory coverage is unshown for a third run.
+
+      Could not tell: whether Agent A's orphan grep ran (no commands logged) and whether reviewers listed unread files. The 11-28 durationSec of 10847 against 445 on 11-29 is probably the wait for the human merge of #3738, unchecked.
+
+      Role/gist: gist current; the role omits the human-merged escalation PR, a nit. Grade routine, unchanged (all three runs scheduled).
+
+      Idea: replace step 6.3's prose with one log template, `Verdicts C/CB/W: n/n/n. Covered: <areas>`, and give each reviewer an explicit file list that ends with its unread files.
+
+      Next focus: reviewer-reported unread lists and Agent A's orphan grep (neither is logged), Inventory-entry coverage, and who merged escalation PR #3738.

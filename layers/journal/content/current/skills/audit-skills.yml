@@ -1,7 +1,7 @@
 name: audit-skills
 category: platform-operation
 importance: routine
-gist: Keeps the list of which Skills matter, and why, up to date.
+gist: Checks our own Skills against what they promise, and keeps the Skill Inventory in line with that evidence.
 role: >-
   A self-improvement Skill. Checks that our own Skills fire when they should and
   deliver what they promise, even without frictions; files significant or
@@ -9,24 +9,10 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-11-29"
-  text: "Grades each Skill, opens issues for repeated or serious problems and lands the Inventory PR; the last two runs delivered cleanly. It leans on hand-written note formatting that keeps failing validation, and until recently it skipped the Journal glossary."
+  date: "2026-11-30"
+  text: "Checks the other Skills against their promises and keeps the Inventory up to date, and its last runs delivered every note and issue. It still makes small slips with long notes and comments, and sometimes repeats a checker's idea without reading the thread."
 
 observations:
-  - date: "2026-10-20"
-    note: >-
-      Self-check (the self-audit): 7/7 usedIn runs independently re-verified
-      against live GitHub (7 Inventory PRs, 14 filed issues), diffs correctly
-      scoped to Inventory/Routine YAML only, no unevidenced grade changes, no
-      premature observation pruning, no installed-Skill issue violations,
-      routines/audit-skills.yml's 30-row cap enforced. One self-disclosed (not
-      silent) deviation: session_01TFojzwXEByz1nbqt3wcKNL (10-14) ran
-      code-review after its first push, not before (ADR-0004 ordering miss),
-      self-logged as moderate, caught 5 real issues before merge — no bad
-      content reached main. Detection gap noted: the current check (code-review
-      missing from skillsUsed) doesn't catch an ordering slip where it ran but
-      ran late; worth tightening in a future SKILL.md revision. Grade/role
-      unchanged.
   - date: "2026-10-21"
     note: >-
       Self-check: 7/7 usedIn runs' Inventory PRs re-confirmed YAML-only, no
@@ -291,3 +277,20 @@ observations:
       Next focus: whether runs after 757933c5d read layers/journal/GLOSSARY.md
       before the first Inventory edit; a raw subagent report for the role/gist
       verdict; how #3729's wait-until-2026-12-01 plays out.
+  - date: "2026-11-30"
+    note: >-
+      Behaviour check, runs session_013zxzeQi2wG6G8UMWa2bHxB (11-28, PR #3730) and session_013zxzeRuABPzCAHRFWrpMG7 (11-29, PR #3768). The 11-28 run started before 757933c5d (11-28 15:45Z), which added "read layers/journal/GLOSSARY.md in full" before any write, so that step was untested for it. 11-29 is the first run on it; 17767dcff (11-29 07:31Z) postdates both.
+
+      Delivery held. PR #3768 (merge b24b0d9b1) changes 11 routine and 14 Skill files and nothing outside those paths (git diff --no-renames --name-only). A script over the merged files found one 2026-11-29 note per Skill in all 14, each 464 to 498 words and ending "Next focus:"; the 14 auditSummary lines run 37 to 46 words. Issue #3766 (orphan session_013zxzeRSWoXMFrjotsqrUF9) exists with the header on line one and is closed not_planned after e3be88c5e resolved the orphan; the orphan's log is absent from the sessions folder and from git log, so the orphan claim holds. #3767 was closed by PR #3779. The 11-29 comment on #3729 exists (id 7248413914). The #3634 comment was not re-checked. 11-28's PR #3730 was verified in the 11-29 note. No revert; later Skill commits b690703bc and 7f905e50e are review-caught follow-ups.
+
+      Next-focus check: the glossary read held on 11-29 (layers/journal/GLOSSARY.md is first in docsRead, no tenant-glossary friction); the 11-28 miss is the tenth sighting and predates the fix. One post-fix run is thin evidence.
+
+      New findings, minor, n=1 each. The #3729 comment relayed a checker's idea (`stopped: budget <n> clusters`) although owner comment 7241698531 (11-28) had said a budget stop has no basis; step 4 says to cite only what the thread lacks, and the run did not read the thread. Also 11-29 skillsUsed says 15 read-only checkers while the summary says 14 checkers plus 1 usage agent, with 17 Agent calls: unreconciled.
+
+      Known repeats: late reads of git-conventions, github-integration and triage-labels on 11-28; textwrap splitting hyphenated words on 11-28; hand-wrapping tripping check-states (four rewordings) on 11-29; two notes over 500 words trimmed after apply (digest 527, prune-trial 510); a made-up session id in a draft caught on re-read; a landing copied from a checker report without opening the commit (the 7f905e50e fix), same pattern as 11-28's wrong harvest sha. Both runs ask for an append-observation script. The role/gist verdicts from subagents are not visible in logs (eleventh run).
+
+      Role: about 48 words, current. The gist omits the behaviour checks, the Skill's main job; rewritten this run.
+
+      Idea: extend prune-observations.ts into an append-observation script that wraps text, rejects notes over 500 words, runs check-states and prints each grade; add to step 4 "read the thread's comments before commenting".
+
+      Next focus: the raw subagent reports and per-Skill role/gist verdicts, whether runs after 757933c5d keep reading the glossary first, and whether the 11-29 #3634 comment landed.

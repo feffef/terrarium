@@ -14,8 +14,8 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-11-29"
-  text: "Files up to ten source-cited Seedling issues, and the last run's five were well formed and two have since been approved. It keeps stopping early with no stated reason and may skim the digest rather than read it in pages."
+  date: "2026-11-30"
+  text: "Turns recent sessions' ideas into well-formed proposals, and the last runs filed distinct, sourced ones. It keeps stopping before its quota without saying why."
 
 observations:
   - date: "2026-11-13"
@@ -181,3 +181,18 @@ observations:
       Next focus: a tracker search for earlier not-planned duplicates of #3758
       to #3762, and whether the 11-28 list and digest were read by paged Read
       or Bash.
+  - date: "2026-11-30"
+    note: >-
+      Watch verdicts. Item 1 (stop reason): FAILED on all three runs. Item 2 (Seedlings exist and are well formed): HELD. Item 3 (no whole issue list read into context): COULDN'T TELL; the digest replaced that read, but 11-29's friction says the 1,500-line digest took eight reads while toolCounts show Read 9 and 9 docs, so the digest reads were probably Bash sed or cat, not paged Read. Item 4 (no duplicates of open or not-planned issues): HELD on a spot check only (#3797 distinguishes closed #3722 and #3246, #3799 distinguishes #3387 and #3627; closed not_planned issues were not searched). Item 1 failed again, so the failure escalates: it is repeated, and was added as a comment on open #3729 today.
+
+      Behaviour check, runs session_013zxzeP4F3aYSUT97sA7pou (11-27, 8 clusters, 3 filed, "budget" friction), session_013zxzeT1afmhCEEjW9FRwmP (11-28, 13 clusters, 5 filed, no reason) and session_013zxzePtYAwKa616ChAQJrN (11-29, 25 clusters, 5 filed, no reason). 11-29 started after 57f8ea3a6 (#3790, check-clusters error text) and dfe0538ae (digest page size). The stopped: line sits in a checks file the logs do not keep, so the reasons are unverified.
+
+      Delivery: #3795 to #3799 (11-29) were read through issue_read: each has the header on line one, Machine-read keys, The idea, Why it matters, Where it came from, What would change, What I checked and Sources; all open, labelled ready-for-human plus an area label, one owner comment each. #3722 (11-27) was built and merged as #3791. #3758 to #3762 (11-28) were verified earlier. No revert: only forward fixes and prunes (cbd09a84e, dcb1b2c21, 0b94c4aa4).
+
+      New, unverified, n=1: 11-29's friction says check-clusters rejected five clusters for wrong session counts with no counts, yet 57f8ea3a6 makes it print "found N distinct sessions". Either the run's checkout lacked #3790 or another path raised it.
+
+      Repeats: an early or unstated stop in 5 of 5 recent runs; git-conventions read late in 3 of 3; github-integration late in 2 of 3; check-clusters rejection in 2 of 3 (#3704, since closed); the digest cost recurring on 11-29 though #3750's page size did not cut it (about 1,500 lines). Output quality is consistently good (well formed, sourced, distinct). 11-29 filed no retro Seedling. Role and gist current; the optional retro Seedling is not in the role, acceptable. Grade routine, unchanged.
+
+      Idea: have check-clusters accept only "stopped: quota", "stopped: 30 clusters" or "stopped: budget <n> clusters" and fail when the line is missing, or accept the cost stop in step 2.
+
+      Next focus: whether the 11-29 digest was read by paged Read or by Bash, whether the "found N distinct sessions" message reached the 11-29 run, and earlier not-planned duplicates of #3795 to #3799.
