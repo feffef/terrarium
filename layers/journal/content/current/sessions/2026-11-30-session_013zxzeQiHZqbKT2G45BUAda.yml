@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQiHZqbKT2G45BUAda
 startedAt: 2026-11-30T07:33:17Z
-endedAt: 2026-11-30T07:42:50Z
+endedAt: 2026-11-30T07:45:57Z
 kind: autonomous
 goal: Scheduled sync of Glass Box guide pages to the code
-status: in-review
-outcome: All guide pages pinned to the latest main commit, five stale claims fixed, PR 3804 open
-summary: "Scheduled glassbox-update run, no human prompts. Pinned all pages to main at 457e8166, ran a Scout (no new topics) and four sonnet claim-check readers over the 22 flagged pages plus the 5-page rotation. Fixed stale ARIA excerpts, the deployed-site proxy wording, the useAsyncData auto-key wording and the home-page cross-tenant read claim; rotation dates rewritten in update.yml. code-review (Standards and Spec) had no hard findings, gate:scoped passed, PR opened and subscribed; merge is still to come. Open: readers left a few docs claims unverified (nitro catch-all, cache false, useState docs)."
+status: completed
+outcome: All guide pages pinned to the latest main commit, five stale claims fixed, PR 3804 merged
+summary: "Scheduled glassbox-update run, no human prompts. Pinned all pages to main at 457e8166, ran a Scout (no new topics) and four sonnet claim-check readers over the 22 flagged pages plus the 5-page rotation. Fixed stale ARIA excerpts, the deployed-site proxy wording, the useAsyncData auto-key wording and the home-page cross-tenant read claim; rotation dates rewritten in update.yml. code-review (Standards and Spec) had no hard findings, gate:scoped passed, PR opened, CI green, merged via merge-pr.ts. Open: the GitHub MCP tools were retired mid-run, so the verdict comment went through gh api with an inline body (the guard refused a body file). Readers left a few docs claims unverified (nitro catch-all, cache false, useState docs)."
 prs:
   - "3804"
 docsRead:
@@ -80,19 +80,25 @@ frictions:
   - description: First code-review call was blocked because I omitted the head sha from args, costing one retry.
     solution: The pr-workflow doc could repeat that the printed args are pasted whole.
     severity: nit
-durationSec: 573
+  - description: GitHub MCP tools were retired mid-run; the verdict comment needed gh api, and the provenance guard first refused a body file.
+    solution: pr-workflow.md could say that without MCP the verdict goes through gh api with an inline body.
+    severity: minor
+durationSec: 759
 models:
-  claude-sonnet-5-5: 98
+  claude-sonnet-5-5: 115
 toolCounts:
-  Bash: 35
+  Bash: 41
   Read: 4
   Agent: 7
   Edit: 1
-  Skill: 4
-  ToolSearch: 1
+  Skill: 5
+  ToolSearch: 2
   mcp__github__list_pull_requests: 1
   mcp__github__create_pull_request: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__github__pull_request_read: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/verification/80.headless-browser-checks.md
   - layers/glassbox/content/guide/pages/nuxt-vue/70.data-fetching.md
@@ -400,51 +406,53 @@ subagents:
     durationSec: 25
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 6.7
+    tokenShare: 6
   - type: general-purpose
     task: Claim check 1
     model: sonnet
     durationSec: 132
     toolCalls: 30
     modelCalls: 24
-    tokenShare: 13.1
+    tokenShare: 11.8
   - type: general-purpose
     task: Claim check 2
     model: sonnet
     durationSec: 139
     toolCalls: 30
     modelCalls: 23
-    tokenShare: 16
+    tokenShare: 14.3
   - type: general-purpose
     task: Claim check 3
     model: sonnet
     durationSec: 63
     toolCalls: 15
     modelCalls: 14
-    tokenShare: 8.2
+    tokenShare: 7.4
   - type: general-purpose
     task: Claim check 4
     model: sonnet
     durationSec: 34
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 4.9
+    tokenShare: 4.4
   - type: general-purpose
     task: "Review: standards axis"
     model: sonnet
     durationSec: 21
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.7
+    tokenShare: 3.3
   - type: general-purpose
     task: "Review: spec axis"
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 4.5
+    tokenShare: 4.1
 gitBranch: claude/relaxed-einstein-4aef3m
 entrypoint: remote_trigger
 cliVersion: 2.1.332
 trigger: glassbox-update
+learnings:
+  - The provenance guard reads inline gh api bodies but fails closed on a body file, so a cloud session without GitHub MCP must pass the comment inline.
 landedBy: Stop
