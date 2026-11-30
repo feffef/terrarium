@@ -2,6 +2,8 @@ session: session_013zxzeSBrXPCYmTQHuvpY5i
 mode: autonomous
 focus: "Walkthroughs: A bug report becomes work, stop 7 mixes the Trusted author with the Public requester (a wording item on the memory page). No open Glass Box PR touches it; all three earlier PRs of this session are merged."
 writer: "yes"
-changes: []
+changes:
+  - "walkthroughs/20.a-bug-report-becomes-work | Stop 7's one muddled sentence is now two: the PR's author is the agent under the owner's account, so merge-pr.ts sees a trusted author but cannot see that the requester who filed the issue is public; the agent checks that itself and leaves such a PR for a person | the memory page's wording item: the stop mixed the author with the requester. The writer checked it against merge-pr.ts, pr-workflow.md step 5, ADR-0004 and ADR-0020 and chose not to say the script sees only the author, since it also checks forks, the guest label, human-only files and the verdict. A separate claim checker found both claims true (the guest-pipeline label is the one public-request case the script does catch, so the page says ordinary public-request PRs stay with the agent). Fresh-reader wishes (what a closing keyword is, who a person is, the wontfix real case) are not false and are left. Revision and publishedAt kept: the claims are the same, only clearer. Other Walkthroughs were not read"
+  - workshop/pages/index | The whole Walkthroughs wording item deleted | its last sentence was solved
 pagesRead:
   - walkthroughs/20.a-bug-report-becomes-work
