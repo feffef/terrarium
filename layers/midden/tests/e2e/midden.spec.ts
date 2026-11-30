@@ -126,6 +126,21 @@ describe('midden Tenant', async () => {
     }
   })
 
+  // The fixed key above the cards names the meta line's fields in its order.
+  it('keys the latest finds\' meta line, in the faint tech colour', async () => {
+    expect(await $fetch<string>('/t/midden')).toContain(
+      'Each find reads: condition · cause · report · assessed',
+    )
+    const page = await createPage()
+    try {
+      await page.goto(url('/t/midden'), { waitUntil: 'hydration' })
+      const key = page.locator('.midden-latest__key')
+      expect(await key.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(162, 144, 111)')
+    } finally {
+      await page.close()
+    }
+  })
+
   it('shows each latest find\'s cause of death, one find per report', async () => {
     const html = (await $fetch('/t/midden')) as string
     const metas = [...html.matchAll(/midden-latest__meta[^>]*>([^<]+)</g)].map((m) => m[1]!)

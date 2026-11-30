@@ -192,6 +192,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
             <h2 id="midden-latest-head" class="hand midden-sechead__title">Latest finds</h2>
             <span class="midden-sechead__rule" />
           </div>
+          <p class="tech midden-latest__key">Each find reads: condition · cause · report · assessed</p>
           <ul class="midden-latest" aria-labelledby="midden-latest-head">
             <li v-for="f in data.latest" :key="f.href" class="midden-latest__item">
               <NuxtLink :to="f.href" class="midden-latest__link">
@@ -355,6 +356,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 }
 
 .midden-landing__latest-head { margin-top: 2.4rem; }
+.midden-latest__key { margin: 0 0 0.6rem; color: var(--midden-faint); }
 .midden-latest { list-style: none; margin: 0; padding: 0; }
 .midden-latest__item { border-top: 1px solid var(--midden-rule); padding-bottom: 1rem; }
 .midden-latest__item:last-child { border-bottom: 1px solid var(--midden-rule); }
