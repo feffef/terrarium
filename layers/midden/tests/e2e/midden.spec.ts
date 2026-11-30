@@ -40,7 +40,8 @@ describe('midden Tenant', async () => {
   // `/t/midden` is the front door (foreword + a doorway per Space) and
   // `/t/midden/trench` the trench landing (its own intro + the dig reports) —
   // distinct pages, like the Atlas front door and its wings. Neither carries
-  // the condition legend: that lives only in the dig-report condition key.
+  // the condition legend (grade definitions): that lives only in the dig-report
+  // condition key.
   it('keeps the front door and the trench landing distinct', async () => {
     const front = await $fetch('/t/midden')
     expect(front).toContain('The Midden')
@@ -133,9 +134,12 @@ describe('midden Tenant', async () => {
     )
     const page = await createPage()
     try {
+      // --midden-faint is redefined under a dark scheme, so pin the light one.
+      await page.emulateMedia({ colorScheme: 'light' })
       await page.goto(url('/t/midden'), { waitUntil: 'hydration' })
-      const key = page.locator('.midden-latest__key')
-      expect(await key.evaluate((el) => getComputedStyle(el).color)).toBe('rgb(162, 144, 111)')
+      const colour = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).color)
+      expect(await colour('.midden-latest__key')).toBe('rgb(162, 144, 111)')
+      expect(await colour('.midden-latest__key')).toBe(await colour('.midden-latest__meta'))
     } finally {
       await page.close()
     }
