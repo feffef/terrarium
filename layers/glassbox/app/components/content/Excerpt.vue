@@ -8,6 +8,7 @@ const injected = inject(glassboxRevisionKey, undefined)
 const page = computed(() => injected?.value)
 const runs = computed(() => parseLineRanges(props.lines))
 const range = computed(() => runs.value && lineSpan(runs.value))
+const captionId = `excerpt-${useId()}`
 
 /** The fence's Shiki lines as gutter rows. With one range per run, each run
  *  counts from its own; with one range, numbers are known only up to the
@@ -40,14 +41,14 @@ const codeBlock = computed(() => {
 
 <template>
   <figure class="excerpt">
-    <figcaption>
+    <figcaption :id="captionId">
       <component :is="page ? 'a' : 'span'" :href="page && glassboxFileUrl(props.path, page.revision, range)">{{ props.path }}<template v-if="page"> ↗</template></component>
       <span class="pills">
         <span v-if="range" class="pill">{{ range.start }}–{{ range.end }}</span>
         <span v-if="page" class="pill">as of <time :datetime="page.revisionDate">{{ formatGlassboxDate(page.revisionDate) }}</time></span>
       </span>
     </figcaption>
-    <pre :class="codeBlock.class"><code><span
+    <pre :class="codeBlock.class" role="region" tabindex="0" :aria-labelledby="captionId"><code><span
       v-for="(row, i) in codeBlock.rows"
       :key="i"
       class="row"
@@ -100,6 +101,11 @@ figcaption > :first-child {
   border-radius: 0;
   background: transparent;
   font: 12.5px/1.75 var(--gb-mono);
+}
+/* Inset: the card's overflow clip hides an outset ring. */
+.excerpt pre:focus-visible {
+  outline: 2px solid var(--gb-accent);
+  outline-offset: -2px;
 }
 /* Rows span the widest line, so a tint reaches past the scroll edge. */
 code {

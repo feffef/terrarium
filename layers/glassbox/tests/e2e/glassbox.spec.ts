@@ -129,13 +129,23 @@ describe('glassbox Tenant', async () => {
     }
   })
 
-  // The workshop is a live record of one page: no Subject menu, no edition date, and a way back to the guide.
-  it('serves the workshop without a sidebar or edition date, linking back to the guide', async () => {
+  // An excerpt's code can scroll sideways, so keyboard users must be able to focus and name it.
+  it('makes an excerpt a focusable region named by its caption', async () => {
+    const html = await $fetch<string>('/t/glassbox/guide/verification/merge-gate')
+    const pre = html.match(/<pre[^>]*role="region"[^>]*>/)?.[0]
+    expect(pre).toContain('tabindex="0"')
+    const id = pre?.match(/aria-labelledby="([^"]+)"/)?.[1]
+    expect(id).toBeTruthy()
+    expect(html).toMatch(new RegExp(`<figcaption[^>]*id="${id}"`))
+  })
+
+  // The workshop is a live record of one page: no Subject menu, no edition date, and a link to the guide.
+  it('serves the workshop without a sidebar or edition date, linking to the guide', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
     expect(html).not.toContain('id="gb-nav"')
     expect(html).not.toContain('Last updated')
     expect(html).toMatch(/<a[^>]*class="gb-brand"[^>]*href="\/t\/glassbox\/guide"|<a[^>]*href="\/t\/glassbox\/guide"[^>]*class="gb-brand"/)
-    expect(html).toContain('Back to the guide')
+    expect(html).toContain('Browse all lessons in the guide')
     expect(html).toContain('id="lately"')
     expect(html).toContain('class="lately"')
   })
