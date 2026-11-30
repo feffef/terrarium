@@ -4,8 +4,8 @@ summary: >-
 cause: >-
   The cloud agent proxy or its DNS refuses a host (github.com/user-attachments, content.nuxt.com, zod.dev, nitro.build, nuxt.com, docs.github.com, the deployed site) with a 403 or connection failure and no in-session override; the fix is to list the host and its workaround in environment-caveats.md, and since PR #2647 the Glass Box page guide fetches blocked GitHub docs from raw.githubusercontent.com. Signals: proxy 403, curl 000, a DNS failure from WebFetch. The deployed site and its logs stay unreachable from a cloud session, a known limit. Other auto-mode classifier denials (a deleted pushed branch, a review subagent's script) with no shared fix also stay here. Since PR #2811 (2026-11-03) the orchestrator, not the subagent, pushes every reviewed branch, so a classifier denial no longer strands an agent's branch. PR #2974 (2026-11-08) scoped the blocked-host list in environment-caveats.md to the Default environment and PR #2976 added a SessionStart hook that reports which hosts the proxy lets through.
 surface: outside
-status: open
-ref: "issue #3298 (closed 2026-11-14 after the fixes below)"
+status: on-trial
+ref: "Prune Trial opened 2026-11-30 (.agents/prune-trials.yml): territory docs/agents/environment-caveats.md"
 related:
   - entry: harness-classifier-denials
     rule: The auto-mode classifier denied an amend, force-with-lease or git reset --hard.
