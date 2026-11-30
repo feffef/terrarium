@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeSBrXPCYmTQHuvpY5i
 startedAt: 2026-11-30T08:45:37Z
-endedAt: 2026-11-30T09:11:41Z
+endedAt: 2026-11-30T09:19:43Z
 kind: autonomous
 goal: "Glass Box curate loop: clear small items from the guide's memory page"
-status: partial
-outcome: Three Glass Box fixes merged; a fourth run was started and not yet landed
-summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, merged after code-review found a motive clause that paraphrased the ADR, fixed). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, merged after a memory-page conflict with 3806 and a second code-review of the merge head). Run 3 qualified the one-repository assumption in the Asking an agent for a change walkthrough (PR 3808, merged after a second merge of main and a third review). Run 4, stop 7 of A bug report becomes work, was begun at about the 25-minute mark with its branch and run entry pushed and a writer dispatched; it is not landed. Subject-wide reads were not all done; each run entry says which pages were and were not read.
+status: completed
+outcome: Four small Glass Box wording fixes merged; no PR left open
+summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items from the memory page, four runs in about 32 minutes. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, after code-review found a motive clause that paraphrased the ADR). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, after a memory-page conflict and a second review of the merge head). Run 3 qualified the one-repository assumption in the Asking an agent for a change walkthrough (PR 3808, same conflict pattern). Run 4 made stop 7 of A bug report becomes work say who the author is and who the requester is (PR 3809). Subject-wide reads were skipped for these small edits; every run entry names which pages were and were not read, and the PRs say so. No page waits for the owner.
 prs:
   - "3806"
   - "3807"
   - "3808"
+  - "3809"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -55,7 +56,7 @@ docsRead:
   - path: docs/agents/environment-caveats.md
     reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/walkthroughs/20.a-bug-report-becomes-work.md
-    reason: (no reason given)
+    reason: (read before editing)
   - path: docs/adr/0004-objective-safety-gate.md
     reason: (no reason given)
   - path: scripts/github/merge-pr.ts
@@ -70,6 +71,8 @@ docsRead:
     reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/agents/50.inspecting-past-sessions.md
     reason: (read before editing)
+  - path: docs/adr/0020-requester-trust-tiers.md
+    reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
     reason: (no reason given)
@@ -97,26 +100,27 @@ frictions:
   - description: Three PRs each edited the same memory page, so the second merge conflicted, and merging main added files that made merge-pr refuse an Own-read and demand a fresh code-review.
     solution: Have glassbox-curate say to merge each PR before opening the next on the memory page, or to expect a review of the merge head.
     severity: minor
-durationSec: 1564
+durationSec: 2046
 models:
-  claude-sonnet-5-5: 310
+  claude-sonnet-5-5: 354
 toolCounts:
-  Bash: 94
+  Bash: 106
   Read: 15
-  Skill: 10
-  Agent: 22
+  Skill: 12
+  Agent: 25
   ScheduleWakeup: 1
   Edit: 2
   ToolSearch: 1
-  mcp__claude-code-remote__subscribe_pr_activity: 3
-  ReadNotifications: 12
+  mcp__claude-code-remote__subscribe_pr_activity: 4
+  ReadNotifications: 15
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/50.inspecting-past-sessions.md
   - layers/glassbox/content/guide/pages/git-github/75.path-based-labels.md
   - layers/glassbox/content/guide/pages/walkthroughs/10.asking-for-a-change.md
+  - layers/glassbox/content/guide/pages/walkthroughs/20.a-bug-report-becomes-work.md
+  - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/workshop/runs/2026-11-30T0911.yml
   - layers/glassbox/content/workshop/runs/2026-11-30T0858.yml
-  - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/workshop/runs/2026-11-30T0853.yml
   - layers/glassbox/content/workshop/runs/2026-11-30T0846.yml
 rulesGlobal:
@@ -132,6 +136,7 @@ docsReadBySubagents:
   - docs/agents/triage-labels.md
   - docs/adr/0004-objective-safety-gate.md
   - docs/adr/0017-provenance-footer-on-agent-authored-content.md
+  - docs/adr/0020-requester-trust-tiers.md
 ruleUse:
   - by: main
     answered: true
@@ -758,139 +763,229 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 22
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+    reported: []
+  - by: general-purpose
+    subagent: 23
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 24
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - task: "Fresh reader: Inspecting sessions"
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - task: Write ADR and send_message gloss
     model: opus
     durationSec: 38
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 1.7
+    tokenShare: 1.4
   - task: Claim-check one sentence
     model: sonnet
     durationSec: 6
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - task: Fresh reader re-read
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Standards review of diff
     model: sonnet
     durationSec: 20
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.7
   - task: Spec review of diff
     model: sonnet
     durationSec: 17
     toolCalls: 9
     modelCalls: 4
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: Cut friction-ledger detour
     model: opus
     durationSec: 27
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 1.4
+    tokenShare: 1.2
   - task: Claim-check changed sentence
     model: sonnet
     durationSec: 4
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.7
   - task: Fresh reader re-read page
     model: sonnet
     durationSec: 5
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - task: Standards review of cut
     model: sonnet
     durationSec: 22
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - task: Spec review of cut
     model: sonnet
     durationSec: 21
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.8
   - task: Write one-repo qualifier, stops 1-2
     model: opus
     durationSec: 41
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 1.7
+    tokenShare: 1.4
   - task: Fresh reader stops 1-2
     model: sonnet
     durationSec: 5
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Claim-check walkthrough clause
     model: sonnet
     durationSec: 13
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - task: Standards review of walkthrough edit
     model: sonnet
     durationSec: 21
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.7
   - task: Spec review of walkthrough edit
     model: sonnet
     durationSec: 12
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: Standards review of merge head
     model: sonnet
     durationSec: 10
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Spec review of merge head
     model: sonnet
     durationSec: 9
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.8
   - task: Standards review of PR 3808 head
     model: sonnet
     durationSec: 18
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1
+    tokenShare: 0.8
   - task: Spec review of PR 3808 head
     model: sonnet
     durationSec: 8
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.6
+    tokenShare: 0.5
   - task: Rewrite stop 7 wording
     model: opus
-    durationSec: 9
-    toolCalls: 10
-    modelCalls: 3
+    durationSec: 32
+    toolCalls: 13
+    modelCalls: 5
     tokenShare: 1.3
   - task: Fresh reader stop 7
     model: sonnet
     durationSec: 4
     toolCalls: 2
     modelCalls: 2
+    tokenShare: 0.4
+  - task: Claim-check stop 7 sentence
+    model: sonnet
+    durationSec: 9
+    toolCalls: 8
+    modelCalls: 3
     tokenShare: 0.5
+  - task: Standards review of run 4
+    model: sonnet
+    durationSec: 19
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 0.7
+  - task: Spec review of run 4
+    model: sonnet
+    durationSec: 17
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 0.8
 gitBranch: claude/compassionate-bardeen-gz4ch4
 entrypoint: remote_trigger
 cliVersion: 2.1.332
