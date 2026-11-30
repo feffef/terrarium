@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePKUaYV51pcSWHiRHj
 startedAt: 2026-11-30T13:09:53Z
-endedAt: 2026-11-30T13:18:33Z
+endedAt: 2026-11-30T13:22:50Z
 kind: autonomous
 goal: "Prune Trial: judge the pr-workflow trial and open one new trial"
-status: in-review
-outcome: pr-workflow trial judged as holding; environment-caveats.md condensed under a new trial in PR 3811, gate passed, awaiting CI and merge
-summary: "Scheduled prune-trial run, no human prompt; everything was agent-initiated by the Skill. find-trial-window.ts marked only the pr-workflow trial judgeable. Frictions since its landing showed no major or blocker damage, and the two covered ledger entries' shares fell (8/143 to 1/34 and 4/143 to 0/34), so the entry was deleted and both ledger entries reset to open. A criterion-1 search subagent (first 100 of 186 Regression titles) ranked candidates; the two larger ones sit in CLAUDE.md, whose read-first triggers read-first-hint.ts quotes verbatim, so I rewrote docs/agents/environment-caveats.md plainly instead (1172 to 938 words), set harness-proxy-blocks on-trial, and proved it with a Sonnet probe pinned to the post-prune SHA. code-review found a wrong word delta in the trial entry, a missing probe SHA and cut session pointers; fixed in a follow-up commit. Left open: worktree-guard-blocks-compound-bash is not on-trial although its bullet was cut. PR 3811 opened and subscribed; merge-pr.ts still to run once CI is green."
+status: completed
+outcome: pr-workflow trial judged as holding; environment-caveats.md condensed under a new trial, PR 3811 merged
+summary: "Scheduled prune-trial run, no human prompt; everything was agent-initiated by the Skill. find-trial-window.ts marked only the pr-workflow trial judgeable. Frictions since its landing showed no major or blocker damage, and the two covered ledger entries' shares fell (8/143 to 1/34 and 4/143 to 0/34), so the entry was deleted and both ledger entries reset to open. A criterion-1 search subagent (first 100 of 186 Regression titles) ranked candidates; the two larger ones sit in CLAUDE.md, whose read-first triggers read-first-hint.ts quotes verbatim, so I rewrote docs/agents/environment-caveats.md plainly instead (1172 to 938 words), set harness-proxy-blocks on-trial, and proved it with a Sonnet probe pinned to the post-prune SHA. code-review found a wrong word delta in the trial entry, a missing probe SHA and cut session pointers; fixed in a follow-up commit. Left open: worktree-guard-blocks-compound-bash is not on-trial although its bullet was cut. PR 3811 opened and merged via merge-pr.ts after CI went green."
 prs:
   - "3811"
 docsRead:
@@ -45,17 +45,18 @@ frictions:
   - description: Stop hook asked me to push an unpushed commit twice while the push was already in flight or done.
     solution: Hook could compare against origin after a push is running.
     severity: nit
-durationSec: 520
+durationSec: 777
 models:
-  claude-sonnet-5-5: 88
+  claude-sonnet-5-5: 107
 toolCounts:
-  Bash: 30
+  Bash: 37
   Read: 4
   Agent: 4
-  ReadNotifications: 1
-  Write: 3
-  Skill: 3
+  ReadNotifications: 3
+  Write: 5
+  Skill: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - docs/agents/environment-caveats.md
   - .agents/prune-trials.yml
@@ -213,26 +214,26 @@ subagents:
     durationSec: 45
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 9.1
+    tokenShare: 7.4
   - type: general-purpose
     task: Probe pruned caveats doc
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.2
   - type: general-purpose
     task: Standards review of prune diff
     durationSec: 30
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 8.5
+    tokenShare: 6.9
   - type: general-purpose
     task: Spec review of prune diff
     durationSec: 20
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 7.8
+    tokenShare: 6.3
 gitBranch: claude/practical-rubin-bpzv07
 entrypoint: remote_trigger
 cliVersion: 2.1.332
