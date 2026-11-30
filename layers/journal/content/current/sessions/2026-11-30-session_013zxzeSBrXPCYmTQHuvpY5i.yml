@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSBrXPCYmTQHuvpY5i
 startedAt: 2026-11-30T08:45:37Z
-endedAt: 2026-11-30T09:08:18Z
+endedAt: 2026-11-30T09:11:41Z
 kind: autonomous
 goal: "Glass Box curate loop: clear small items from the guide's memory page"
-status: in-review
-outcome: Two Glass Box fixes merged, a third PR open and waiting on checks
-summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, merged after code-review found a motive clause that paraphrased the ADR, fixed). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, merged after a memory-page conflict with 3806 and a second code-review of the merge head). Run 3 qualifies the one-repository assumption in the Asking an agent for a change walkthrough (PR 3808, open; merged main into it once and re-reviewing that head). Subject-wide reads were not all done; each run entry says which pages were and were not read.
+status: partial
+outcome: Three Glass Box fixes merged; a fourth run was started and not yet landed
+summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, merged after code-review found a motive clause that paraphrased the ADR, fixed). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, merged after a memory-page conflict with 3806 and a second code-review of the merge head). Run 3 qualified the one-repository assumption in the Asking an agent for a change walkthrough (PR 3808, merged after a second merge of main and a third review). Run 4, stop 7 of A bug report becomes work, was begun at about the 25-minute mark with its branch and run entry pushed and a writer dispatched; it is not landed. Subject-wide reads were not all done; each run entry says which pages were and were not read.
 prs:
   - "3806"
   - "3807"
@@ -54,6 +54,12 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/environment-caveats.md
     reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/walkthroughs/20.a-bug-report-becomes-work.md
+    reason: (no reason given)
+  - path: docs/adr/0004-objective-safety-gate.md
+    reason: (no reason given)
+  - path: scripts/github/merge-pr.ts
+    reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
     reason: (no reason given)
   - path: layers/glassbox/content/guide/terms/adr.yml
@@ -91,23 +97,24 @@ frictions:
   - description: Three PRs each edited the same memory page, so the second merge conflicted, and merging main added files that made merge-pr refuse an Own-read and demand a fresh code-review.
     solution: Have glassbox-curate say to merge each PR before opening the next on the memory page, or to expect a review of the merge head.
     severity: minor
-durationSec: 1361
+durationSec: 1564
 models:
-  claude-sonnet-5-5: 286
+  claude-sonnet-5-5: 310
 toolCounts:
-  Bash: 87
+  Bash: 94
   Read: 15
-  Skill: 9
-  Agent: 20
+  Skill: 10
+  Agent: 22
   ScheduleWakeup: 1
   Edit: 2
   ToolSearch: 1
   mcp__claude-code-remote__subscribe_pr_activity: 3
-  ReadNotifications: 10
+  ReadNotifications: 12
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/50.inspecting-past-sessions.md
   - layers/glassbox/content/guide/pages/git-github/75.path-based-labels.md
   - layers/glassbox/content/guide/pages/walkthroughs/10.asking-for-a-change.md
+  - layers/glassbox/content/workshop/runs/2026-11-30T0911.yml
   - layers/glassbox/content/workshop/runs/2026-11-30T0858.yml
   - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/workshop/runs/2026-11-30T0853.yml
@@ -123,6 +130,7 @@ docsReadBySubagents:
   - .agents/skills/glassbox-curate/SKILL.md
   - docs/agents/environment-caveats.md
   - docs/agents/triage-labels.md
+  - docs/adr/0004-objective-safety-gate.md
   - docs/adr/0017-provenance-footer-on-agent-authored-content.md
 ruleUse:
   - by: main
@@ -697,19 +705,72 @@ ruleUse:
       - rule: .claude/rules/adr-0027.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/walkthroughs/20.a-bug-report-becomes-work.md
+      - rule: .claude/rules/mermaid-lanes.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/walkthroughs/20.a-bug-report-becomes-work.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+    reported: []
+  - by: general-purpose
+    subagent: 21
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - task: "Fresh reader: Inspecting sessions"
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Write ADR and send_message gloss
     model: opus
     durationSec: 38
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.7
   - task: Claim-check one sentence
     model: sonnet
     durationSec: 6
@@ -721,7 +782,7 @@ subagents:
     durationSec: 6
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - task: Standards review of diff
     model: sonnet
     durationSec: 20
@@ -733,13 +794,13 @@ subagents:
     durationSec: 17
     toolCalls: 9
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - task: Cut friction-ledger detour
     model: opus
     durationSec: 27
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 1.5
+    tokenShare: 1.4
   - task: Claim-check changed sentence
     model: sonnet
     durationSec: 4
@@ -751,25 +812,25 @@ subagents:
     durationSec: 5
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Standards review of cut
     model: sonnet
     durationSec: 22
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Spec review of cut
     model: sonnet
     durationSec: 21
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.1
+    tokenShare: 1
   - task: Write one-repo qualifier, stops 1-2
     model: opus
     durationSec: 41
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 1.9
+    tokenShare: 1.7
   - task: Fresh reader stops 1-2
     model: sonnet
     durationSec: 5
@@ -781,36 +842,36 @@ subagents:
     durationSec: 13
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - task: Standards review of walkthrough edit
     model: sonnet
     durationSec: 21
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Spec review of walkthrough edit
     model: sonnet
     durationSec: 12
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - task: Standards review of merge head
     model: sonnet
     durationSec: 10
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1
   - task: Spec review of merge head
     model: sonnet
     durationSec: 9
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 1
   - task: Standards review of PR 3808 head
     model: sonnet
-    durationSec: 14
-    toolCalls: 6
-    modelCalls: 5
+    durationSec: 18
+    toolCalls: 7
+    modelCalls: 6
     tokenShare: 1
   - task: Spec review of PR 3808 head
     model: sonnet
@@ -818,6 +879,18 @@ subagents:
     toolCalls: 3
     modelCalls: 2
     tokenShare: 0.6
+  - task: Rewrite stop 7 wording
+    model: opus
+    durationSec: 9
+    toolCalls: 10
+    modelCalls: 3
+    tokenShare: 1.3
+  - task: Fresh reader stop 7
+    model: sonnet
+    durationSec: 4
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.5
 gitBranch: claude/compassionate-bardeen-gz4ch4
 entrypoint: remote_trigger
 cliVersion: 2.1.332
