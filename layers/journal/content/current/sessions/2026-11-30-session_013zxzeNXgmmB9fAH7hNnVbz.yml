@@ -1,0 +1,175 @@
+schemaVersion: 1
+session: session_013zxzeNXgmmB9fAH7hNnVbz
+startedAt: 2026-11-30T17:06:12Z
+endedAt: 2026-11-30T17:13:48Z
+kind: autonomous
+goal: Scheduled harvest of ideas and learnings into Seedlings
+status: completed
+outcome: "94 entries read, 30 clusters checked, 3 Seedlings filed (#3813, #3814, #3815); retro found nothing new"
+summary: "Scheduled harvest run, agent-initiated by the schedule. Extracted 94 unharvested entries (46 ideas, 48 learnings), read the full digest, and checked 30 clusters against code, docs, rulings and the tracker. 27 dropped (built, ruled out, covered by closed issues or the Ledger), 3 passed: a Midden catalogNote link, Commons search reading ?q=, and stale GitHub-MCP instructions. GitHub MCP tools were absent, so issues were posted with gh api and a literal-path body file. Retro filed nothing; its one candidate is held by #3815."
+prs: []
+docsRead:
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the run's own Skill
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Harvest step 4 says to post through MCP issue_write, but the GitHub tools were absent; gh api with a variable body path was refused by the provenance guard, costing a retry.
+    solution: "Held by Seedling #3815: say to use gh api -F body=@literal-path when the tools are missing."
+    severity: minor
+  - description: The git-conventions read hint fired after list-merges-since, a git command run before the doc was read.
+    solution: Read the doc before the first non-read-only git command.
+    severity: nit
+  - description: harvest block printed the same session story twice when two clusters came from one session.
+    solution: Let block skip a session already printed in the run.
+    severity: nit
+durationSec: 456
+models:
+  claude-sonnet-5-5: 94
+toolCounts:
+  Bash: 38
+  Read: 9
+  ToolSearch: 1
+  Edit: 1
+  Skill: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed Seedlings only, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log lands via hook"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: docs/agents/triage-labels.md
+gitBranch: claude/eager-cerf-mjqelk
+entrypoint: remote_trigger
+cliVersion: 2.1.332
+trigger: harvest
+learnings:
+  - gh api -F body=@<literal absolute path>, file written in an earlier call, is accepted by the provenance guard; a shell-variable path is refused
+landedBy: Stop
