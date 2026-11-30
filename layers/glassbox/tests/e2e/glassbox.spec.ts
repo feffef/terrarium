@@ -140,6 +140,13 @@ describe('glassbox Tenant', async () => {
     expect(html).toContain('class="lately"')
   })
 
+  it('gives each workshop session-log link its own accessible name', async () => {
+    const html = await $fetch<string>('/t/glassbox/workshop')
+    const names = [...html.matchAll(/aria-label="(session log for [^"]+)"/g)].map((m) => m[1])
+    expect(names.length).toBeGreaterThan(0)
+    expect(new Set(names).size).toBe(names.length)
+  })
+
   it('keeps the sidebar and edition date on the drafts Space', async () => {
     const html = await $fetch<string>('/t/glassbox/drafts')
     expect(html).toContain('id="gb-nav"')

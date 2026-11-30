@@ -32,7 +32,7 @@ const { data } = await useAsyncData('glassbox-workshop-runs', async () => {
           </span>
           <span class="focus">{{ run.focus }}</span>
         </summary>
-        <p v-if="run.logUrl" class="session"><NuxtLink :to="run.logUrl">session log</NuxtLink></p>
+        <p v-if="run.logUrl" class="session"><NuxtLink :to="run.logUrl" :aria-label="`session log for ${glassboxRunStart(run.stem)}`">session log</NuxtLink></p>
         <ul v-if="run.changes.length" class="changes">
           <li v-for="(change, j) in run.changes" :key="j">
             <template v-if="'raw' in change">{{ change.raw }}</template>
