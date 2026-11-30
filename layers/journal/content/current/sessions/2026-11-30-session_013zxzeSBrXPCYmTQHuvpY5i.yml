@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeSBrXPCYmTQHuvpY5i
 startedAt: 2026-11-30T08:45:37Z
-endedAt: 2026-11-30T08:59:52Z
+endedAt: 2026-11-30T09:08:18Z
 kind: autonomous
 goal: "Glass Box curate loop: clear small items from the guide's memory page"
 status: in-review
-outcome: One Glass Box fix merged, a second PR open, a third run in progress
-summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, merged after code-review found a motive clause that paraphrased the ADR, fixed). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, open, gate green locally). Run 3 qualifies the one-repository assumption in the Asking an agent for a change walkthrough (in progress). Subject-wide reads were not all done; each run entry says which pages were and were not read.
+outcome: Two Glass Box fixes merged, a third PR open and waiting on checks
+summary: Scheduled glassbox-curate Loop session (agent-initiated, no human instruction). No open Glass Box PRs, and every gap, too-long and weak-spot item needs an owner call, so it took small wording items. Run 1 glossed ADR-0017 and send_message on Inspecting past sessions (PR 3806, merged after code-review found a motive clause that paraphrased the ADR, fixed). Run 2 cut the friction-ledger detour from Path-based labels (PR 3807, merged after a memory-page conflict with 3806 and a second code-review of the merge head). Run 3 qualifies the one-repository assumption in the Asking an agent for a change walkthrough (PR 3808, open; merged main into it once and re-reviewing that head). Subject-wide reads were not all done; each run entry says which pages were and were not read.
 prs:
   - "3806"
   - "3807"
+  - "3808"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -87,26 +88,29 @@ frictions:
   - description: Skill step 3 asks for a whole-Subject read per run; I read only the focus page and linked pages for small wording fixes, then added pages after the Spec reviewer named them.
     solution: Let glassbox-curate scope the read to linked pages for a one-sentence wording fix.
     severity: minor
-durationSec: 856
+  - description: Three PRs each edited the same memory page, so the second merge conflicted, and merging main added files that made merge-pr refuse an Own-read and demand a fresh code-review.
+    solution: Have glassbox-curate say to merge each PR before opening the next on the memory page, or to expect a review of the merge head.
+    severity: minor
+durationSec: 1361
 models:
-  claude-sonnet-5-5: 187
+  claude-sonnet-5-5: 286
 toolCounts:
-  Bash: 59
+  Bash: 87
   Read: 15
-  Skill: 5
-  Agent: 13
+  Skill: 9
+  Agent: 20
   ScheduleWakeup: 1
   Edit: 2
   ToolSearch: 1
-  mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 10
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/50.inspecting-past-sessions.md
   - layers/glassbox/content/guide/pages/git-github/75.path-based-labels.md
   - layers/glassbox/content/guide/pages/walkthroughs/10.asking-for-a-change.md
   - layers/glassbox/content/workshop/runs/2026-11-30T0858.yml
-  - layers/glassbox/content/workshop/runs/2026-11-30T0853.yml
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/workshop/runs/2026-11-30T0853.yml
   - layers/glassbox/content/workshop/runs/2026-11-30T0846.yml
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -116,9 +120,9 @@ rulesGlobal:
 rulesFollowedUp:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
-  - docs/agents/triage-labels.md
-  - docs/agents/environment-caveats.md
   - .agents/skills/glassbox-curate/SKILL.md
+  - docs/agents/environment-caveats.md
+  - docs/agents/triage-labels.md
   - docs/adr/0017-provenance-footer-on-agent-authored-content.md
 ruleUse:
   - by: main
@@ -544,85 +548,276 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 16
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - task: "Fresh reader: Inspecting sessions"
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1
   - task: Write ADR and send_message gloss
     model: opus
     durationSec: 38
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 3.2
+    tokenShare: 1.9
   - task: Claim-check one sentence
     model: sonnet
     durationSec: 6
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 1
+    tokenShare: 0.6
   - task: Fresh reader re-read
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1
+    tokenShare: 0.6
   - task: Standards review of diff
     model: sonnet
     durationSec: 20
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 1.6
+    tokenShare: 0.9
   - task: Spec review of diff
     model: sonnet
     durationSec: 17
     toolCalls: 9
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 0.9
   - task: Cut friction-ledger detour
     model: opus
     durationSec: 27
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 2.6
+    tokenShare: 1.5
   - task: Claim-check changed sentence
     model: sonnet
     durationSec: 4
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 0.9
   - task: Fresh reader re-read page
     model: sonnet
     durationSec: 5
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1
   - task: Standards review of cut
     model: sonnet
     durationSec: 22
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1
   - task: Spec review of cut
     model: sonnet
     durationSec: 21
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.1
   - task: Write one-repo qualifier, stops 1-2
     model: opus
-    durationSec: 31
-    toolCalls: 11
-    modelCalls: 6
-    tokenShare: 2.9
+    durationSec: 41
+    toolCalls: 12
+    modelCalls: 7
+    tokenShare: 1.9
   - task: Fresh reader stops 1-2
     model: sonnet
     durationSec: 5
     toolCalls: 2
     modelCalls: 2
+    tokenShare: 0.5
+  - task: Claim-check walkthrough clause
+    model: sonnet
+    durationSec: 13
+    toolCalls: 2
+    modelCalls: 3
+    tokenShare: 0.7
+  - task: Standards review of walkthrough edit
+    model: sonnet
+    durationSec: 21
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1
+  - task: Spec review of walkthrough edit
+    model: sonnet
+    durationSec: 12
+    toolCalls: 4
+    modelCalls: 3
     tokenShare: 0.9
+  - task: Standards review of merge head
+    model: sonnet
+    durationSec: 10
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.2
+  - task: Spec review of merge head
+    model: sonnet
+    durationSec: 9
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.1
+  - task: Standards review of PR 3808 head
+    model: sonnet
+    durationSec: 14
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 1
+  - task: Spec review of PR 3808 head
+    model: sonnet
+    durationSec: 8
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 0.6
 gitBranch: claude/compassionate-bardeen-gz4ch4
 entrypoint: remote_trigger
 cliVersion: 2.1.332
