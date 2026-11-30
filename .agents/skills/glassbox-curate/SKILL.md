@@ -61,12 +61,12 @@ The only thing that decides the mode is whether the invocation has an argument.
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
 7. Every run does every step that applies to its change. No step is skipped
-   because the change is small. Two lanes only. A rename or move-only run owes
-   a word-level diff showing only link lines changed, a link grep, the gate and
-   a review, records `writer: "no: rename-only"` (quoted), and skips the
-   writer only then. A run whose change only removes text may skip only step 3's
-   whole-Subject read (read the focus page and its links instead); the guide
-   index read, writer, claim checker, fresh reader and gate all stay.
+   because the change is small, except two lanes. A rename or move-only run
+   owes a word-level diff showing only link lines changed, a link grep, the
+   gate and a review, records `writer: "no: rename-only"`, and skips the writer
+   only then. A cut-only run (it only removes text) skips only step 3's
+   whole-Subject read: it reads the focus page and its links instead and lists
+   only those in `pagesRead`; every other step stays.
 
 ## Steps
 
@@ -82,7 +82,8 @@ Read these in full:
 - the `dispatch-subagents` Skill;
 - the Lenses and State sections at the end of this file.
 
-Then run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no
+Run `date -u +%s` and note it: step 8's clock starts here. Then run
+`pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no
 flag). Read its output whole, never through `head`; if the tool saves it to a
 file, read that file whole. Read each guide index file it names whole, one Read
 per file. It prints the run entry's skeleton, the open PRs, the memory page,
@@ -147,8 +148,8 @@ not changed on `origin/main` since, unless your context was compacted after you
 read it.
 
 **Done when** the run entry is pushed on the run's branch, and every page of
-the Subject and every outside page the change edits, links or overlaps is read
-in full and listed in `pagesRead`.
+the Subject (a cut-only run: the pages rule 7 names) and every outside page the
+change edits, links or overlaps is read in full and listed in `pagesRead`.
 
 ### 4. Diagnose
 
@@ -219,7 +220,7 @@ every changed page.
    found no longer stands, and move the rest step 2 noted to *Waiting for
    owner decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
-   `no: rename-only` per rule 7).
+   `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
 4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening
    the PR", always with the `code-review` call, never the own read of a simple
    change. For its `code-review` call, add as standards the Lesson contract,
@@ -238,7 +239,7 @@ run entry are current.
 After a run ends, go to step 2 at once, without waiting for CI or a merge.
 
 - Stop only when step 2 finds nothing to pick, or 30 minutes have passed
-  since the session started.
+  (`date -u +%s` now minus the value you noted in step 1).
 - Never stop earlier for any other reason: a PR waiting for CI or the owner, a
   finished `close-session`, a small or done-looking memory page, a full context
   or a compaction, or a belief that the next scheduled run will do it.
