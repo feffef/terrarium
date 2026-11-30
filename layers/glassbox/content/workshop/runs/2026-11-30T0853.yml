@@ -2,6 +2,8 @@ session: session_013zxzeSBrXPCYmTQHuvpY5i
 mode: autonomous
 focus: "Git & GitHub: Path-based labels, a wording item on the memory page (the friction-ledger sentence in In Terrarium is a long detour from path labelling). A cut-only run. No open Glass Box PR touches it (my own PR 3806 touches agents/50 only)."
 writer: "yes"
-changes: []
+changes:
+  - "git-github/75.path-based-labels | The sentence about issues built on the friction ledger (the sweep reads each occurrence's session log) is cut from In Terrarium, and its clause from teaches; the area-rule claims keep a citation, now to auto-triage's SKILL.md lines 70-74, which state them | a wording item on the memory page: the sentence is about labelling issues, not PRs from paths. No other guide page teaches the fact; it stays in the auto-triage Skill, so it is cut on purpose. The claim check was my own read of SKILL.md:70-74, not a separate checker, and no fresh-reader pass was run on a cut of one sentence. Revision and publishedAt kept"
+  - workshop/pages/index | The friction-ledger clause deleted from the Git & GitHub wording item | solved
 pagesRead:
   - git-github/75.path-based-labels
