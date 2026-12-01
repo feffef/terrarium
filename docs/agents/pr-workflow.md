@@ -45,7 +45,7 @@ only when all of these hold:
   or token-estimate restamp), or the meaning of a Skill, rule, ADR or agent doc
   (a typo, rewrap, or broken link or path is fine).
 
-`merge-pr.ts` checks the first three bars. A follow-up commit after a review
+`merge-pr.ts` checks the first three bullets. A follow-up commit after a review
 takes the same test; a larger one gets `code-review` on its own diff.
 
 A later push to an open PR that changes only prose or docs may skip

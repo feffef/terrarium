@@ -249,7 +249,8 @@ innocent of the whole thing.
 
 ## 7. Verify
 
-Run `pnpm gate:scoped` before opening the PR. Then screenshot the entry and the
+Screenshot the entry and the
 biome landing (`pnpm exec tsx scripts/ui/screenshot.ts <url> <out.png>`), since a
 specimen is a visual artifact: don't trust the HTML text
-(`docs/agents/verifying-ui-changes.md`: grepping SSR HTML is not proof a plate rendered).
+(`docs/agents/verifying-ui-changes.md`: grepping SSR HTML is not proof a plate rendered). Then land through a gated PR
+(`docs/agents/pr-workflow.md`).
