@@ -1,0 +1,457 @@
+schemaVersion: 1
+session: session_013zxzeQb7xFFrwo8mv7gizz
+startedAt: 2026-12-01T02:07:42Z
+endedAt: 2026-12-01T02:44:03Z
+kind: autonomous
+goal: "Scheduled run: turn recurring session Frictions into fixes"
+status: completed
+outcome: Ledger updated and merged; one code fix merged; two designs dropped; no issues filed
+summary: "Scheduled frictions-to-fixes run (agent-initiated; no human prompt). A survey subagent appended the 2026-11-28 to 12-01 window's Frictions to the ledger, opened six entries and recorded fixes #3805, #3818 and #3819. No regression reached the moderate bar for an issue (all recurrences since their fixes are minor or nit). I picked three never-fixed entries; the design agent verified from source that loadDocLineIndex walks the git-ignored .throwaway/ (a repo copy there sinks every real doc line), so that one was built by a Sonnet agent in a worktree and merged (#3830). The two other designs were dropped with notes (the scheme and anchor flags already exist; the grouping rule is right and sequencing glassbox-curate is a human's throughput choice). Ledger PR #3829 and closing ledger PR #3831 merged by me after own gates; code-review of the 80-file data-only ledger PR found only wording points, of which two missing see: lines on reviewer-return-channel-mixed and review-call-sha-guard-denial are left for the next run."
+prs:
+  - "3829"
+  - "3830"
+  - "3831"
+docsRead:
+  - path: /home/user/terrarium/.agents/skills/frictions-to-fixes/impl-brief.md
+    reason: (no reason given)
+  - path: /home/user/terrarium/docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/design-brief.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/frictions/checker-repo-copy-in-throwaway.yml
+    reason: (read before editing)
+  - path: layers/journal/content/current/frictions/sample-shown-to-owner-incomplete.yml
+    reason: (read before editing)
+  - path: layers/journal/content/current/frictions/parallel-prs-same-file-conflict.yml
+    reason: (read before editing)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/impl-brief.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/verifying-ui-changes.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/prototype/UI.md
+    reason: (no reason given)
+skillsUsed:
+  - name: frictions-to-fixes
+    reason: the run itself
+  - name: dispatch-subagents
+    reason: briefs for survey, design and build agents
+  - name: code-review
+    reason: reviewed the ledger PR and the fix PR
+  - name: close-session
+    reason: closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: gh api body path via a shell variable, then a body file written in the same command, were each blocked by the provenance guard; two retries.
+    solution: Already tracked as gh-api-body-path-refused-by-provenance-guard; the guard's block text should state the literal-path, earlier-call rule.
+    severity: minor
+  - description: The dispatch-read guard denied my first survey dispatch because the brief text still held the placeholder name; I had to reword the instruction.
+    solution: Briefs that merely name a placeholder should not trip the guard, or the Skill should say to paste values rather than name placeholders.
+    severity: nit
+  - description: code-review on the 80-file data-only ledger PR cost two subagents (about 190k tokens) and found only wording points; the simple-change test cannot apply to ledger PRs.
+    solution: Let a ledger-only PR that passes the ledger content spec take an own-read verdict, as frictions-to-fixes step 5.4 already implies.
+    severity: minor
+  - description: survey-brief.md still names mcp__github__ tools and a ToolSearch for them, which no longer exist; the survey agent had to improvise with gh api.
+    solution: Rewrite survey-brief.md's GitHub lines for gh api, pointing at docs/agents/github-integration.md.
+    severity: minor
+  - description: Waiting for a long gate, the Stop hook demanded close-session and my sleep-poll loops returned early, so I spent about a dozen near-empty polling calls.
+    solution: End the turn and wait for the background notification, or have the stop hook accept a running gate.
+    severity: minor
+  - description: The survey brief asks to confirm every never-fixed or regression label, but the candidates file lists 137 entries; the agent could confirm only the top ranks.
+    solution: Scope step 3 to the top ranked candidates, say so in survey-brief.md.
+    severity: minor
+durationSec: 2181
+models:
+  claude-sonnet-5-5: 145
+toolCounts:
+  Bash: 68
+  Agent: 8
+  Skill: 6
+  PushNotification: 1
+filesEdited:
+  - layers/journal/content/current/frictions/checker-repo-copy-in-throwaway.yml
+  - layers/journal/content/current/frictions/harness-classifier-denials.yml
+  - scripts/session/transcript-trace.ts
+  - tests/unit/transcript-trace.spec.ts
+  - layers/journal/content/current/frictions/adr-read-after-edit.yml
+  - layers/journal/content/current/frictions/audit-skills-run-cost.yml
+  - layers/journal/content/current/frictions/bare-cd-moves-session-cwd.yml
+  - layers/journal/content/current/frictions/blocked-waiting.yml
+  - layers/journal/content/current/frictions/blog-post-skill-steps-skipped.yml
+  - layers/journal/content/current/frictions/classifier-no-verdict.yml
+  - layers/journal/content/current/frictions/clear-backlog-build-review-cap-fails.yml
+  - layers/journal/content/current/frictions/clear-backlog-retro-fanout-cost.yml
+  - layers/journal/content/current/frictions/commit-trailer-check-skipped.yml
+  - layers/journal/content/current/frictions/counts-from-wrong-filter.yml
+  - layers/journal/content/current/frictions/counts-not-tallied.yml
+  - layers/journal/content/current/frictions/dispatch-read-guard-deny.yml
+  - layers/journal/content/current/frictions/double-background.yml
+  - layers/journal/content/current/frictions/drafts-caught-by-fact-check.yml
+  - layers/journal/content/current/frictions/edit-during-gate-run.yml
+  - layers/journal/content/current/frictions/finished-subagent-resumed-by-message.yml
+  - layers/journal/content/current/frictions/flaky-e2e-matcher-timeouts.yml
+  - layers/journal/content/current/frictions/foreground-gate.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-skill-gaps.yml
+  - layers/journal/content/current/frictions/get-session-cost-unreported.yml
+  - layers/journal/content/current/frictions/glassbox-curate-orientation-read-cost.yml
+  - layers/journal/content/current/frictions/glassbox-curate-read-first-skipped.yml
+  - layers/journal/content/current/frictions/glassbox-page-check-edit-loops.yml
+  - layers/journal/content/current/frictions/governing-doc-read-after-draft.yml
+  - layers/journal/content/current/frictions/grilling-skipped-for-design-settlement.yml
+  - layers/journal/content/current/frictions/harness-proxy-blocks.yml
+  - layers/journal/content/current/frictions/harvest-list-read-cost.yml
+  - layers/journal/content/current/frictions/human-merge-need-found-after-pr-opened.yml
+  - layers/journal/content/current/frictions/late-read-first-docs.yml
+  - layers/journal/content/current/frictions/ledger-append-refuses-held-session.yml
+  - layers/journal/content/current/frictions/ledger-yaml-hand-edit-errors.yml
+  - layers/journal/content/current/frictions/mechanism-claim-from-recall.yml
+  - layers/journal/content/current/frictions/merge-close-hint-fires-without-merge.yml
+  - layers/journal/content/current/frictions/merge-pr-review-args-refusal.yml
+  - layers/journal/content/current/frictions/merged-without-gate-or-review.yml
+  - layers/journal/content/current/frictions/misread-owner-instruction.yml
+  - layers/journal/content/current/frictions/orient-output-truncates.yml
+  - layers/journal/content/current/frictions/output-trim-drops-needed-line.yml
+  - layers/journal/content/current/frictions/parallel-prs-same-file-conflict.yml
+  - layers/journal/content/current/frictions/peer-session-conversation-cost.yml
+  - layers/journal/content/current/frictions/placeholder-guard-denies-quoted-placeholder.yml
+  - layers/journal/content/current/frictions/pr-body-angle-bracket-rejected.yml
+  - layers/journal/content/current/frictions/premise-not-questioned.yml
+  - layers/journal/content/current/frictions/prepush-gate-review-skipped.yml
+  - layers/journal/content/current/frictions/preview-dev-server-stale-or-unhydrated.yml
+  - layers/journal/content/current/frictions/preview-shot-cannot-clip-or-seed.yml
+  - layers/journal/content/current/frictions/push-chained-to-gate-run.yml
+  - layers/journal/content/current/frictions/relayed-subagent-claims.yml
+  - layers/journal/content/current/frictions/rule-use-echo-calls-in-subagents.yml
+  - layers/journal/content/current/frictions/run-timing-words-in-prose.yml
+  - layers/journal/content/current/frictions/sample-shown-to-owner-incomplete.yml
+  - layers/journal/content/current/frictions/save-handback-skipped.yml
+  - layers/journal/content/current/frictions/scripted-text-replace-edits.yml
+  - layers/journal/content/current/frictions/session-id-hand-typed.yml
+  - layers/journal/content/current/frictions/stop-hook-counts-main-commits.yml
+  - layers/journal/content/current/frictions/stop-hook-nag.yml
+  - layers/journal/content/current/frictions/subagent-brief-defects.yml
+  - layers/journal/content/current/frictions/summary-from-narrow-evidence-span.yml
+  - layers/journal/content/current/frictions/survey-label-and-ledger-errors.yml
+  - layers/journal/content/current/frictions/survey-output-overflow.yml
+  - layers/journal/content/current/frictions/verdict-line-asserts-unchecked-review.yml
+  - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
+  - layers/journal/content/current/frictions/audit-docs-covered-lines-handcopied.yml
+  - layers/journal/content/current/frictions/builder-spec-run-in-main-checkout.yml
+  - layers/journal/content/current/frictions/built-before-owner-decided-ui.yml
+  - layers/journal/content/current/frictions/close-session-reminded-by-stop-hook.yml
+  - layers/journal/content/current/frictions/followup-review-overcost.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
+  - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
+  - layers/journal/content/current/frictions/github-body-unchecked-value.yml
+  - layers/journal/content/current/frictions/github-mcp-tools-retired.yml
+  - layers/journal/content/current/frictions/glassbox-curate-steps-skipped.yml
+  - layers/journal/content/current/frictions/grilling-question-list-ambiguous.yml
+  - layers/journal/content/current/frictions/page-evaluate-string-errors.yml
+  - layers/journal/content/current/frictions/review-call-sha-guard-denial.yml
+  - layers/journal/content/current/frictions/reviewer-return-channel-mixed.yml
+  - layers/journal/content/current/frictions/subagent-background-guard-refuses-wait.yml
+  - layers/journal/content/current/frictions/subagent-fanout-before-probe.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - docs/agents/verifying-ui-changes.md
+  - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+  - .agents/skills/prototype/UI.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/scripts/ledger-set.ts
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/scripts/ledger-set.ts
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before each PR
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: PRs opened after review and gate"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on every GitHub body
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: read journal glossary first"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: fix PR not Human-only"
+      - path: .agents/skills/frictions-to-fixes/survey-brief.md
+      - path: .agents/skills/frictions-to-fixes/design-brief.md
+      - path: .agents/skills/frictions-to-fixes/impl-brief.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/frictions/checker-repo-copy-in-throwaway.yml
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/impl-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/impl-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/impl-brief.md
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Survey frictions window
+    denied: true
+  - type: general-purpose
+    task: Survey frictions window
+    durationSec: 606
+    toolCalls: 40
+    modelCalls: 35
+    tokenShare: 25.7
+  - type: general-purpose
+    task: Design fixes for picks
+    durationSec: 134
+    toolCalls: 23
+    modelCalls: 16
+    tokenShare: 6.8
+  - type: general-purpose
+    task: Build .throwaway index fix
+    model: sonnet
+    durationSec: 345
+    toolCalls: 12
+    modelCalls: 11
+    tokenShare: 3.5
+  - type: general-purpose
+    task: Standards review of ledger diff
+    durationSec: 39
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 4.5
+  - type: general-purpose
+    task: Spec review of ledger diff
+    durationSec: 73
+    toolCalls: 12
+    modelCalls: 8
+    tokenShare: 5.9
+  - type: general-purpose
+    task: Standards review of fix
+    durationSec: 11
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.3
+  - type: general-purpose
+    task: Spec review of fix
+    durationSec: 22
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 2.2
+gitBranch: claude/eager-ptolemy-4hctb9
+entrypoint: remote_trigger
+cliVersion: 2.1.333
+trigger: frictions-to-fixes
+landedBy: Stop
