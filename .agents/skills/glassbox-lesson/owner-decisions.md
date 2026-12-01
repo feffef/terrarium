@@ -19,5 +19,5 @@ decides whether a line changes. `glassbox-curate` says what to log.
 - Gaps in the Lesson numbers are intended, not a deficit: they make reordering cheap (owner, #3066).
 - The overview holds at most three chips a row; Walkthrough rows are not capped (owner, session 013zxzeNZ2doHMspgvFuBVZs).
 - A page says a person merges a Human-only file once, in *Protected paths*, with its owner waiver; other pages keep the default wording and may point there (owner, session 013zxzeNZ2doHMspgvFuBVZs).
-- `merge-pr.ts` refuses a Dependabot pull request that touches any file besides `package.json` and the lockfile because it can only check the version lines of `package.json` (owner, session 013zxzeNZ2doHMspgvFuBVZs).
-- Tinkerfund's SVG byte budgets keep figures and icons simple illustrations, so Markdown isn't stuffed with overcomplicated SVG (owner, session 013zxzeNZ2doHMspgvFuBVZs).
+- A page gives this as the reason `merge-pr.ts` refuses a Dependabot pull request that touches any file besides `package.json` and the lockfile: it can only check the version lines of `package.json` (owner, session 013zxzeNZ2doHMspgvFuBVZs).
+- A page gives this as the reason for Tinkerfund's SVG byte budgets: figures and icons stay simple illustrations, so Markdown isn't stuffed with overcomplicated SVG (owner, session 013zxzeNZ2doHMspgvFuBVZs).
