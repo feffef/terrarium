@@ -324,11 +324,12 @@ const MAX_SINK_BYTES = 1 << 20
  *  the one filesystem read it needs: every file in the checkout, the
  *  instruction docs (`isInstructionDoc`) as docs and all the rest as sinks — a doc that quotes a line of code or config must not be credited
  *  when the agent reads that code. `.claude/skills` is a symlink tree over
- *  `.agents/skills`, so it is skipped with the build and dependency trees. */
+ *  `.agents/skills`, so it is skipped with the build and dependency trees, as is the git-ignored
+ *  `.throwaway/` (a repo copy there would turn every real doc line into a sink line). */
 export function loadDocLineIndex(repoRoot: string): DocLineIndex {
   const docs: DocText[] = []
   const sinks: DocText[] = []
-  const skip = new Set(['node_modules', '.git', '.nuxt', '.output', '.claude'])
+  const skip = new Set(['node_modules', '.git', '.nuxt', '.output', '.claude', '.throwaway'])
   const walk = (dir: string): void => {
     for (const name of readdirSync(dir)) {
       if (skip.has(name)) continue
