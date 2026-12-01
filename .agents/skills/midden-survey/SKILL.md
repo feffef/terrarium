@@ -51,8 +51,9 @@ firing one).
 
 Closed-unmerged PRs come from a script; for dormant branches load the GitHub
 MCP schemas via `ToolSearch` before the first call (fully-qualified
-`mcp__github__*` names; see `docs/agents/github-integration.md` for
-pagination/overflow guidance).
+`mcp__github__*` names; if absent, use `gh api` REST;
+`docs/agents/github-integration.md` has the fallback and pagination/overflow
+guidance).
 
 - **Closed-unmerged PRs**: `pnpm exec tsx .agents/skills/midden-survey/scripts/closed-unmerged-prs.ts --since YYYY-MM-DD`
   lists every PR closed without a merge since that date. A PR **superseded by
@@ -86,10 +87,9 @@ passes **both** gates:
   and files that merely moved mechanically; **successor-under-a-new-shape is
   your judgment call** — a file rewritten into a successor git never paired as
   a rename is invisible to the survey script by design, so check where the deleting
-  commit's siblings moved the behavior before concluding nothing did. A
-  candidate that *fails* Gate B because something renamed or superseded it in
-  place is out of the Midden's scope — record it as a Gate-B exclusion rather
-  than silently dropping it. The report's `screenedOut.relocations` are
+  commit's siblings moved the behavior before concluding nothing did. Record a
+  candidate that *fails* Gate B (see the glossary's inclusion bar) as a Gate-B
+  exclusion; don't drop it silently. The report's `screenedOut.relocations` are
   Gate-B exclusions the machine already decided; list them in the issue with your own.
 - **Cluster, don't enumerate**: a batch of files deleted by one commit for one
   reason (a prototype swept away, a component family retired together) is

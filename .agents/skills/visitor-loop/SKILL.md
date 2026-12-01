@@ -95,8 +95,8 @@ once, keeping every lens that raised each item, then mark each item:
 - **learning**: a fact this run spent real effort to establish (a visitor's
   hard-won note or your own checking) that a later session would otherwise
   find again the same way.
-- **dropped (why)**: ruled out by a line in [`decisions.md`](decisions.md) or
-  its family, or already logged in the last week
+- **dropped (why)**: ruled out by a line in [`decisions.md`](decisions.md), or
+  already logged in the last week
   (`pnpm exec tsx .agents/skills/visitor-loop/scripts/ideas.ts list --days 7`).
 
 Leave other checks to `harvest`. Done when every reported item is in the

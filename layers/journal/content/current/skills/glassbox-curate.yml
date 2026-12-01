@@ -7,7 +7,7 @@ role: >-
   argument it loops: one reviewed, gated PR per item until nothing is left to
   pick or 30 minutes pass. With an instruction it researches the topic, agrees
   an outline with the person, then builds it unattended. Merges each PR on
-  green.
+  green, except the PRs its rule 6 holds for the owner.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
