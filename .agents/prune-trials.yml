@@ -122,7 +122,8 @@ trials:
       criterion-1 search subagent did not run. `trial-territory.ts` run this
       run: no overlap. `harvest.ts` still accepts any `stopped:` line; changing
       it is not a prune, so #3729 keeps the hook fix. Sonnet probe pinned to
-      31a799a7d53b passed on the stop rule; its gaps (which clusters the cap
+      31a799a7d53b (35aa5e985 after a rebase, same text) passed on the stop
+      rule; its gaps (which clusters the cap
       cuts, retro when nothing passed) were in the old text too.
     territory:
       paths:
