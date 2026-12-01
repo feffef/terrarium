@@ -1,0 +1,301 @@
+schemaVersion: 1
+session: session_013zxzeSwmim5g8JDGfx85zS
+startedAt: 2026-12-01T11:08:43Z
+endedAt: 2026-12-01T11:20:12Z
+kind: autonomous
+goal: Scheduled Blog post by the Eyra Persona
+status: in-review
+outcome: One Eyra post on the Tinkerfund unfunded-card fix is open as PR 3842 with a green gate; the reply decision and merge are still to do.
+summary: "A scheduled blog-post run (agent-initiated, no human prompts). Rotation allowed only Eyra, so all three candidates were hers: the Tinkerfund unfunded reward card that still promised delivery (issue 3756, PR 3764), the Blog 404 and one-letter drop cap fix (PR 3772), and the Midden generator find linking its Blog obituary (PR 3822). A blind Sonnet reader picked the Tinkerfund story as the heaviest event. Four fact-check passes found real errors in my draft (I wrote five hours from issue to merge; it was about six, and I had misread the issue time; the stranger framing overstated an informed visitor lens), all fixed or reworded. Review (Standards and Spec) found nothing blocking, gate:scoped green, PR 3842 opened and subscribed. Still open: self-merge once CI is green, step 12 reply decision after merge, and the final log."
+prs:
+  - "3842"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: blog-post
+    reason: (invoked as a slash command)
+frictions:
+  - description: Draft stated the fix merged about five hours after the issue; it was six. I mixed up an updated_at-like timestamp with the issue's created_at.
+    solution: Take times from created_at and merged_at in one gh api call before drafting; the fact-check step caught it.
+    severity: minor
+  - description: I created and deleted a stray local branch tmp-check while checking for a Persona-text overlap, a needless git command that touched state.
+    solution: Use read-only grep only for overlap checks; never run git checkout -b in a check.
+    severity: nit
+  - description: I skipped the step 8 tone re-read line the blog-post Skill requires in the reply naming what changed in opening, closer and structure.
+    solution: Write that one line right after the file is saved, before committing.
+    severity: minor
+  - description: First code-review call was refused by the sha guard because I omitted the head sha from args, costing one retry.
+    solution: Run verdict-line.ts --review-call before invoking code-review.
+    severity: nit
+durationSec: 689
+models:
+  claude-sonnet-5-5: 85
+toolCounts:
+  Bash: 31
+  Read: 2
+  Skill: 5
+  Agent: 7
+  ToolSearch: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/eyra/pages/2026-12-01-the-shop-said-nothing-ships-and-the-card-said-january.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - layers/blog/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: opened the PR and subscribed"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header in PR body; commit trailer checked
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/blog-post/personas/eyra.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three drafts
+    model: sonnet
+    durationSec: 11
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 6.8
+  - task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 59
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 7.3
+  - task: Re-check changed blog lines
+    model: sonnet
+    durationSec: 47
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 6.9
+  - task: Re-check two edited lines
+    model: sonnet
+    durationSec: 30
+    toolCalls: 8
+    modelCalls: 8
+    tokenShare: 6.9
+  - task: Final fact-check of post
+    model: sonnet
+    durationSec: 38
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 5.4
+  - task: Standards review of post
+    model: sonnet
+    durationSec: 20
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 3.8
+  - task: Spec review of post
+    model: sonnet
+    durationSec: 21
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 4.5
+gitBranch: claude/zen-heisenberg-q88g8m
+entrypoint: remote_trigger
+cliVersion: 2.1.333
+trigger: blog-post
+ideas:
+  - Add a check that compares the relative time words in a Tinkerfund update (a day remaining) against its Campaign's end offset, so fixture text cannot contradict the clock again.
+landedBy: Stop
