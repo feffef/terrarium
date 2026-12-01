@@ -72,7 +72,8 @@ see how correct stories interact (#1421). Don't re-review each story.
    GATE line>`); its `Reviewed:` line names the sha `code-review` ran on. After
    only your own read of a simple diff, add `--own-read`; `merge-pr.ts` refuses
    it unless the diff is simple. If you pushed a simple fix after the review, end
-   with `Reviewed: <reviewed sha>` (`--sha`, no PR number) and `Own-read: <head>`;
+   with `Reviewed: <reviewed sha>` (`--sha`, no PR number) and `Own-read: <head>`,
+   accepted when that review is in your transcript and the fix is simple;
    a fix that isn't simple needs a new `code-review` and verdict. Post it as
    `event=COMMENT` or `add_issue_comment`, never an APPROVE review: on a fork PR
    that would fake the human merge authority

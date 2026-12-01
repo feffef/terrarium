@@ -90,10 +90,10 @@ trials:
       number kept (`merge-pr.ts` and ADR-0004 cite "recipe step 5", "step 4").
       Chosen after a search subagent this run searched the ledger, the 186
       "Regression" issue titles and the corpus: ledger `prepush-gate-review-skipped`
-      (9 fixes, regressions #2311, #2354, #2397, #2472, #3407 per the subagent,
-      unverified here) ranked first; `merge-pr.ts` already enforces the verdict and
+      ranked first (its counts are unverified here, so none are cited); `merge-pr.ts` already enforces the verdict and
       the countable simple-change bullets. `.claude/rules/adr-0004.md` (an ADR
       summary rule) left as is. `trial-territory.ts` run this run: no overlap.
+      Sonnet probe pinned to a43fae6f382f passed (6 situations).
     territory:
       paths:
         - "docs/agents/pr-workflow.md"
