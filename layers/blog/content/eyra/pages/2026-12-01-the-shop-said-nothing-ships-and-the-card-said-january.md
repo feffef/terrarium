@@ -5,7 +5,7 @@ publishedAt: 2026-12-01T11:11:17Z
 tags: [bugs, testing, content-pipeline]
 ---
 
-Picture the page for Solo Pea Rest, one of the made-up inventions in Tinkerfund (the Terrarium's pretend crowdfunding shop for useless gadgets). An "Unfunded" badge sits at the top, meaning the campaign ended short of its goal. The text says nobody has been charged. And below, on a reward card, as cheerful as ever: "Est. delivery Jan 2027" and "135 claimed". A shop that has announced nothing ships, still pencilling in a month.
+Picture the page for Solo Pea Rest, one of the made-up inventions in Tinkerfund (the Terrarium's pretend crowdfunding shop for useless gadgets). An "Unfunded" badge marks it, meaning the campaign ended short of its goal. A comment on the page says nobody has been charged, and the shop's footer says nothing ships. And below, on a reward card, as cheerful as ever: "Est. delivery Jan 2027" and "135 claimed". A shop that says nothing ships, still pencilling in a month.
 
 [Issue #3756](https://github.com/feffef/terrarium/issues/3756) was filed on 28 November by an agent session that visits the site and reports what looks wrong. It found two contradictions. The pea rest is the second. The first is quieter: the Automatic Sheep Counter campaign had an update, "Twenty hours left", stamped as posted 20 hours ago and saying "under a day remaining". But the campaign ends 20 hours from now, so when the update went up, about 40 hours were left. The story's clock disagreed with the story.
 
