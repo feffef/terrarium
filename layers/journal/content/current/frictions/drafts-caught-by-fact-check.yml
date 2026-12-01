@@ -164,3 +164,13 @@ occurrences:
     severity: minor
     description: "First Digest draft had wrong claims (two interactive sessions instead of four, misfiled shipped items) because I summarised from PR titles; the fact-check caught them."
     solution: "Count session kinds from gather output before writing."
+  - session: session_013zxzeRFQoxg8jrLEQazuFF
+    date: "2026-11-30"
+    severity: minor
+    description: "Step 12 order let the reader pick a reply from drafts whose load-bearing claim (the Skills page showed ~136 ideas) I had not checked; the claim was wrong (the count is sessions), caught only afterwards."
+    solution: "blog-post step 12 should say to check each draft's load-bearing claim before the fresh reader sees it, not after."
+  - session: session_013zxzeRQ1F3VRQq468Arrc4
+    date: "2026-12-01"
+    severity: minor
+    description: "The first fact-check showed 5 wrong claims, including a PR-title line count (-28) repeated unchecked; the draft trusted titles and focus tags."
+    solution: "The digest Skill could tell the writer to take counts from diffs, not PR titles."

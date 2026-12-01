@@ -149,3 +149,23 @@ occurrences:
     severity: nit
     description: "My writer brief pinned the page to my own run-entry commit, which is not on main, so the page test failed until the writer re-pinned."
     solution: "Tell the writer to pin to origin/main's tip (git rev-parse origin/main), never HEAD of the run branch."
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (builder): the tenant-glossary guard blocked the first tenant.config.ts edit until the glossary was read, and three ADR hint reads (0002, 0005, 0027) changed nothing; the brief said use implement, which calls code-review that the brief also skips."
+    solution: "Put the touched Tenant's GLOSSARY.md in the build brief's files-to-read and drop the implement pointer in .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeNdosW5TrJip5GDgzB
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (builder): the workflow's rules() never name the Tenant glossary, so the builder lost one blocked parallel edit and a 203-line read to the guard; the implement SKILL.md also contradicts the brief on skipping code-review."
+    solution: "Have rules() say to read layers/<tenant>/GLOSSARY.md before the first edit when files sit under a layer. The builder's claim, unverified by me."
+  - session: session_013zxzeS4TXVZHAe2sotVqf4
+    date: "2026-11-29"
+    severity: nit
+    description: "Retro, builder: the build brief names scripts/gate/list-human-only-paths.ts, which does not exist (real one is under .agents/skills/clear-backlog/scripts); builder skipped it. Builder's claim, brief text unverified."
+    solution: "Correct the path in the build brief in .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeNz81BcbXf2owP8Uiy
+    date: "2026-11-30"
+    severity: nit
+    description: "The PR workflow doc names scripts/github/list-human-only-paths.ts but it is not at that path, so I judged the Human-only check from the rule's path list."
+    solution: "Fix the script path in pr-workflow.md or restore the script."

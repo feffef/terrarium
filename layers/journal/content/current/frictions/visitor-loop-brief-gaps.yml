@@ -1,7 +1,7 @@
 name: visitor-loop-brief-gaps
 surface: safe
 summary: The visitor-loop brief left out details its visitors needed, so they wandered or tripped.
-cause: "The visitor brief and its context file leak hints to the blind visitor (repo root, other visitors), omit that screenshots need absolute output paths, give no reason for 'do not change directory', name the wrong chromium helper, say to follow links that open in place, or give no guidance on page budget or breadth (a breadth-first crawl of the homepage's links spent the budget on category pages or other Tenants and never reached the focus). PR #3630 (2026-11-23) added cross-site reading facts to the brief and Tenant facts to the context file; it does not address page budget or a one-page focus. On 2026-11-24 (after #3630) each visitor still rewrote the same crawl, with no pointer to content paths or a starter crawl script, and hit the same page.evaluate string-escaping trap. PR #3779 (2026-11-29) added visitor-loop scripts/context.ts, which prints the context file pages section for a focus; after it (2026-11-29 16:02Z) an editor visitor still took URLs from the pages list, never followed links and skipped screenshots and 390px checks. Signals: visitor-loop, visitor brief, blind visitor, screenshots in the repo root, ERR_PNPM_RECURSIVE_EXEC_NO_PACKAGE, breadth-first, page budget, never reached a campaign, rewrote the same crawl, page.evaluate."
+cause: "The visitor brief and its context file leak hints to the blind visitor (repo root, other visitors), omit that screenshots need absolute output paths, give no reason for 'do not change directory', name the wrong chromium helper, say to follow links that open in place, or give no guidance on page budget or breadth (a breadth-first crawl of the homepage's links spent the budget on category pages or other Tenants and never reached the focus). PR #3630 (2026-11-23) added cross-site reading facts to the brief and Tenant facts to the context file; it does not address page budget or a one-page focus. On 2026-11-24 (after #3630) each visitor still rewrote the same crawl, with no pointer to content paths or a starter crawl script, and hit the same page.evaluate string-escaping trap. PR #3779 (2026-11-29) added visitor-loop scripts/context.ts, which prints the context file pages section for a focus; after it (2026-11-29 16:02Z) an editor visitor still took URLs from the pages list, never followed links and skipped screenshots and 390px checks. Signals: visitor-loop, visitor brief, blind visitor, screenshots in the repo root, ERR_PNPM_RECURSIVE_EXEC_NO_PACKAGE, breadth-first, page budget, never reached a campaign, rewrote the same crawl, page.evaluate. PR #3819 (2026-11-30) added a per-element overflow scan and a hidden-twin line to the brief and Tenant lines to context.ts NOTES."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -19,6 +19,9 @@ fixes:
   - pr: 3779
     date: "2026-11-29"
     summary: "visitor-loop scripts/context.ts prints the context file's pages section for one focus; SKILL.md step 2 calls it instead of a hand-assembled list."
+  - pr: 3819
+    date: "2026-11-30"
+    summary: "visitor-brief.md gains a per-element overflow scan and a line on twin controls hidden by width; context.ts NOTES gain Tenant lines for Tinkerfund search and Blog tags."
 occurrences:
   - session: session_013zxzeQsCq5g9jeQpmsULPZ
     date: "2026-11-16"
@@ -85,3 +88,8 @@ occurrences:
     severity: minor
     description: "The context file's pages list let the editor visitor pick URLs from it and never follow links, so it skipped screenshots and 390px checks; the blind crawl was also breadth-first and skewed."
     solution: "In .claude/skills/visitor-loop/visitor-brief.md say to follow rendered links and treat the context file's page list as reference, and spread pages across sections."
+  - session: session_013zxzeRnaomkhThVSvNrsX8
+    date: "2026-11-30"
+    severity: minor
+    description: "The brief gives visitors no crawl or tap-target script; each wrote its own, and a breadth-first crawl printed about 70 repeated sidebar links per page."
+    solution: "Add a shared crawl-and-measure script under .agents/skills/visitor-loop/scripts/ that dedupes nav links, and name it in visitor-brief.md."

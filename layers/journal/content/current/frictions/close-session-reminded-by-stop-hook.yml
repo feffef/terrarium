@@ -2,8 +2,8 @@ name: close-session-reminded-by-stop-hook
 summary: A session merged a PR and went on without invoking close-session again, and the Stop hook for it reminded the session, costing a prompt.
 cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'."
 surface: guard-or-hook
-status: open
-ref: "close-session-bypassed-by-hand-log, fix PR #2937"
+status: tracked
+ref: "issue #3824 (open, opened 2026-12-01): PR-open steps skipped in owner-driven runs. Comes from close-session-bypassed-by-hand-log, fix PR #2937"
 related:
   - entry: close-session-bypassed-by-hand-log
     rule: The owner had to ask for the log, or the session wrote it by hand.
@@ -25,3 +25,13 @@ occurrences:
     severity: nit
     description: "After a merge I re-authored the log with log-session directly instead of invoking close-session, so the Stop hook blocked the turn end twice."
     solution: "Say in the merge step of pr-workflow that close-session, not log-session, is the re-invoke after a merge."
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: minor
+    description: "I ended the turn after opening PR 3805 without invoking close-session, which CLAUDE.md requires before the turn that opens a PR ends; the Stop hook only caught it after the merge."
+    solution: "Invoke close-session right after subscribe_pr_activity, in the same turn that opens the PR."
+  - session: session_013zxzeNdosW5TrJip5GDgzB
+    date: "2026-11-30"
+    severity: minor
+    description: "I opened two PRs and ended turns without invoking close-session; the Stop hook only flagged it after the merge, so no in-review log existed."
+    solution: "CLAUDE.md already says to invoke it before the turn that opens a PR ends; do it right after the PR is created, in the same turn."

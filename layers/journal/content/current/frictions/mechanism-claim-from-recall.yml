@@ -55,3 +55,13 @@ occurrences:
     severity: moderate
     description: "Told the PR and the push notification that prune-trials.yml needs a human merge without checking the Human-only rule's paths; the owner had to ask, delaying the merge."
     solution: "Check a file against adr-0004-human-merge.md paths before claiming Human-only; the rule loads on other triggers too."
+  - session: session_013zxzeRrUhtJkaURo2wiDGL
+    date: "2026-12-01"
+    severity: minor
+    description: "Wrote an inspect-session claim (\"SKILL.md has no changes in the window\") from the scorecard without checking git, and skipped that Skill's note entirely on the first pass; the Spec review caught both."
+    solution: "Step 5 should say every Skill in the scorecard with windowed uses gets a note, behaviour-checked or not."
+  - session: session_013zxzeSabG3FmkKE5wKkn5B
+    date: "2026-11-30"
+    severity: nit
+    description: "Reported the glassbox session's log claim of a mid-run MCP retirement as a timeline before checking its events; the events later showed no MCP error in that session."
+    solution: "Check a session log's claim against its events before building on it."

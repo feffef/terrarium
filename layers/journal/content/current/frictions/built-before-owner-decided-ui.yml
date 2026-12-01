@@ -6,6 +6,8 @@ status: open
 related:
   - entry: grilling-skipped-for-design-settlement
     rule: Questions were asked ad hoc or settled with the spec session, with the grilling Skill unused.
+  - entry: sample-shown-to-owner-incomplete
+    rule: A sample existed and reached the owner but was flawed or incomplete; here no sample preceded the build.
 notes: |-
   2026-11-11 survey: issue #3026 closed by PR #3032 (recorded in fixes); status reset to open.
   2026-11-11 survey: two sessions after PR #3032 (R7qQ3HKo built UI without asking the owner to confirm the first screenshot; NeWJTvqX built a Term.vue link without agreeing a sample) show the sample-first rule did not hold.

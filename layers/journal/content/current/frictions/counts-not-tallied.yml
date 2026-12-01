@@ -96,3 +96,8 @@ occurrences:
     severity: minor
     description: "Copied many subagent counts and attributions into notes without recounting them; I marked the key ones unverified but did not recheck each against its source."
     solution: "Have subagents give a command per count, and recount only the ones a note's verdict rests on."
+  - session: session_013zxzePKUaYV51pcSWHiRHj
+    date: "2026-11-30"
+    severity: minor
+    description: "I wrote -155 words in the trial entry by hand; wc -w gave -234 (1172 to 938). Both reviewers caught it."
+    solution: "Compute the delta with a command before writing it, as the Skill says for the line delta."

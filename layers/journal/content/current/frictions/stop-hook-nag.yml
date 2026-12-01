@@ -97,3 +97,13 @@ occurrences:
     severity: minor
     description: "The Stop hook repeatedly demanded I push the Blog branch while its gate was still pending, against the Skill's push-after-gate order."
     solution: "Teach the unpushed-branch hook to skip worktree branches a clear-backlog run owns."
+  - session: session_013zxzeQiHZqbKT2G45BUAda
+    date: "2026-11-30"
+    severity: nit
+    description: "Stop hook repeatedly asked to commit and push mid-run while subagents still worked, forcing extra WIP commits."
+    solution: "Let the glassbox-update Skill say to commit after each step, or have the hook skip while subagents run."
+  - session: session_013zxzePKUaYV51pcSWHiRHj
+    date: "2026-11-30"
+    severity: nit
+    description: "Stop hook asked me to push an unpushed commit twice while the push was already in flight or done."
+    solution: "Hook could compare against origin after a push is running."

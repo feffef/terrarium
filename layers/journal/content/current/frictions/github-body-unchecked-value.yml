@@ -39,3 +39,8 @@ occurrences:
     severity: nit
     description: "Wrote issue and PR states into notes that disagreed with GitHub; check-states flagged three, which I reworded."
     solution: "Keep to check-states before commit, as step 6 says."
+  - session: session_013zxzeRFQoxg8jrLEQazuFF
+    date: "2026-11-30"
+    severity: minor
+    description: "I typed the Fact-checked blob hash into the PR body by hand and dropped a character; merge-pr refused twice (unchecked-post) before I diffed it against git hash-object."
+    solution: "blog-post step 11 should have a script print the Fact-checked line from git hash-object, to paste whole; a hand-typed hash is the same fabrication risk as a typed SHA."

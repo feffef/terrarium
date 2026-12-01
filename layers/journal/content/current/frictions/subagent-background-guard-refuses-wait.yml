@@ -1,0 +1,21 @@
+name: subagent-background-guard-refuses-wait
+surface: safe
+summary: "A subagent's background build or its wait on a long gate was refused by the subagent background guard, and the brief gave no foreground alternative, costing a retry or a foreground poll loop. see: blocked-waiting (the main session's waits); foreground-gate (a long call run in the foreground)."
+cause: "scripts/hooks/subagent-background-guard.ts denies run_in_background Bash and Monitor in subagent context (issues #694, #964: a notification cannot resume a subagent), while a gate can outlast the 600s foreground limit; briefs say only to run checks in the foreground, so a builder retries or polls in a loop. Signals: 'refused by the subagent guard', 'guard then blocked Monitor', 'gate:scoped outlasted the 600s foreground limit', 'polled in a foreground loop'."
+status: open
+related:
+  - entry: blocked-waiting
+    rule: The main session waits for a check by sleeping or scheduling; here a subagent is refused backgrounding.
+  - entry: foreground-gate
+    rule: A long command run in the foreground in the main session; here the guard refused the background route.
+occurrences:
+  - session: session_013zxzeS4TXVZHAe2sotVqf4
+    date: "2026-11-29"
+    severity: nit
+    description: "Retro, builder: a run_in_background pnpm build was refused by the subagent guard; the brief only said run checks in foreground, so it cost a retry. Unverified by me."
+    solution: "Say never use run_in_background in rules() of .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: minor
+    description: "Retro (Glass Box builder): gate:scoped outlasted the 600s foreground limit, the harness backgrounded it, and the subagent guard then blocked Monitor; it polled in a foreground loop. Unverified gate duration."
+    solution: "In clear-backlog-build.js rules(), say to poll gate.log with a foreground timeout loop when the gate passes 600s, never Monitor."

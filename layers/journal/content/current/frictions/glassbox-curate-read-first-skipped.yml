@@ -47,3 +47,8 @@ occurrences:
     severity: nit
     description: "Never read writing-pages.md, which curate step 1 requires for any change to a guide page; only listed its path in a command."
     solution: "Name writing-pages.md in the glassbox-content rule so it loads when guide pages are touched."
+  - session: session_013zxzeSBrXPCYmTQHuvpY5i
+    date: "2026-11-30"
+    severity: minor
+    description: "Skill step 3 asks for a whole-Subject read per run; I read only the focus page and linked pages for small wording fixes, then added pages after the Spec reviewer named them."
+    solution: "Let glassbox-curate scope the read to linked pages for a one-sentence wording fix."

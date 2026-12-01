@@ -6,6 +6,8 @@ status: open
 related:
   - entry: preview-dev-server-stale-or-unhydrated
     rule: The dev server showed old code, old CSS or an unhydrated page.
+  - entry: sample-shown-to-owner-incomplete
+    rule: The agent's own shot choice left the sample flawed, not a tool limit.
 fixes:
   - pr: 3166
     date: "2026-11-12"

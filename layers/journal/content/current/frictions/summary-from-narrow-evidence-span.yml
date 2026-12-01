@@ -27,3 +27,8 @@ occurrences:
     severity: moderate
     description: "Answered how Glass Box orders subjects from one grep and subjects.ts; the owner twice had to tell me to orient properly and run orient.ts, costing two corrective turns and a revised answer."
     solution: "CLAUDE.md's read-first overview trigger, or the glassbox-content rule, should name orient.ts --index for Glass Box questions; it is only named inside glassbox-* Skills I had not loaded."
+  - session: session_013zxzePKUaYV51pcSWHiRHj
+    date: "2026-11-30"
+    severity: nit
+    description: "The first criterion-1 search read only page 1 of 186 Regression issue titles, so the ranking is partial."
+    solution: "Have the brief ask for all pages with per_page=100&page=N."

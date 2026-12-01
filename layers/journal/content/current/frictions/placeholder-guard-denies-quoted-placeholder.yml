@@ -71,3 +71,8 @@ occurrences:
     severity: minor
     description: "dispatch-read-guard blocked both subagent briefs because they named the placeholders SCRATCH_DIR and PICKS, though the Skill says to paste the brief; I reworded each and retried."
     solution: "Let the Skill's briefs be passed by path with values listed, or make the guard ignore a placeholder named in prose."
+  - session: session_013zxzePibdNp9Caw9qUc7h2
+    date: "2026-11-30"
+    severity: nit
+    description: "First Agent call was blocked by the dispatch-read guard for a literal placeholder name in the brief, and the first code-review call by the review-call sha guard; one retry each."
+    solution: "None needed beyond the guards' own messages; both worked as designed."

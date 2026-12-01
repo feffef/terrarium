@@ -9,3 +9,8 @@ occurrences:
     severity: minor
     description: "Brief gives no pointer to content paths or a starter crawl script, so each visitor rewrote the same crawl and hit the same page.evaluate string-escaping trap."
     solution: "Add to .agents/skills/visitor-loop/visitor-brief.md: content lives at layers/<tenant>/, a one-line string page.evaluate example (join with '|', never a newline), and that SVG a.href is an object."
+  - session: session_013zxzeRKc5RLgPopxbSw2BT
+    date: "2026-11-29"
+    severity: nit
+    description: "Visitors had to rewrite the same launchChromium boilerplate and string-bodied page.evaluate in every script, and two guessed the brief's home file wrongly."
+    solution: "Add a short starter script to docs/agents/verifying-ui-changes.md and link it from visitor-brief.md."

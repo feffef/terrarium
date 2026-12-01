@@ -30,3 +30,8 @@ occurrences:
     severity: nit
     description: "I chained a git commit with a background gate:scoped run in one Bash call, against git-conventions; the commit landed and the gate passed anyway."
     solution: "Commit in its own Bash call, check it, then start the gate separately."
+  - session: session_013zxzeSBrXPCYmTQHuvpY5i
+    date: "2026-11-30"
+    severity: nit
+    description: "Chained a git commit with a gate run in one Bash call, against git-conventions' keep-git-apart rule."
+    solution: "Commit in its own call, check it landed, then start the gate."

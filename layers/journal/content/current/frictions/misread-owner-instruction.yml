@@ -59,3 +59,8 @@ occurrences:
     severity: nit
     description: "Treated the owner's reply as accepting all picks while Q15, accept my picks for the rest, was not literally answered."
     solution: "Fold the accept-the-rest line into the answer format so a full answer always covers it."
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: minor
+    description: "I told the builder to keep a removed Instruction-mode exit as a judgement call, reading owner pick 4c too broadly; the round-2 Spec reviewer caught it and I reversed it, costing one extra fix round."
+    solution: "When checking an owner-call against picks, apply a pick only to the text it names (4c named step 8, not Instruction mode)."

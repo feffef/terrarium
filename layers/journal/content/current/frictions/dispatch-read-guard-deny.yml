@@ -221,3 +221,13 @@ occurrences:
     severity: nit
     description: "Tried an Agent call before reading dispatch-subagents; the dispatch-read guard blocked it. Placeholder call was also pointless."
     solution: "Read dispatch-subagents before any Agent call, as CLAUDE.md says; never send a placeholder."
+  - session: session_013zxzeSabG3FmkKE5wKkn5B
+    date: "2026-11-30"
+    severity: nit
+    description: "Called Workflow before reading the dispatch-subagents Skill; the dispatch-read guard blocked the call. I read the Skill and retried unchanged."
+    solution: "Read dispatch-subagents before any Workflow or Agent call; CLAUDE.md names that trigger."
+  - session: session_013zxzeRQ1F3VRQq468Arrc4
+    date: "2026-12-01"
+    severity: nit
+    description: "Spawned the fact-check subagent before reading dispatch-subagents; the guard blocked the call, costing one retry."
+    solution: "Read dispatch-subagents before the first brief in any Skill that dispatches."
