@@ -9,18 +9,11 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-11-30"
-  text: "Records each session's honest log entry, and every recent session produced one that landed on main. A recent wording cut has shown no damage in the few runs since."
+  date: "2026-12-01"
+  text: "Gets every session's honest log onto main, and all 41 recent logs landed with completed status. A re-invoked log can keep a stale one-line outcome after the work finishes."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 10/10 newest invocations and the 24 nonUsers all clean -
-      every log schema-complete, 3 PR claims (#2351/#2325/#2320) cross-checked
-      live against GitHub, all 24 nonUsers carry close-session in skillsUsed
-      (transitive credit, the already-tracked #1915 cosmetic gap). No
-      reverts of log-session content in the 2-week sweep. Grade/role
-      unchanged (essential).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 10 logs landed, 11 PRs merged. Unverified (from logs,
@@ -286,3 +279,44 @@ observations:
       Idea: print the prune trial's own check in friction-rates.ts output for log-session and close-session after about 15 post-prune runs, so the verdict is one number.
 
       Next focus: the pruned SKILL.md's behaviour over more post-11-29 runs (4 only), the role/gist file, and PR diffs against summaries.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of 41 runs, 11-28 00:46Z to 12-01 00:15Z, by script over
+      every log plus git, with one YAML read in full; friction texts were
+      matched by keyword or severity, not all read. No watchFor items, no
+      non-using sessions worth a missed-invocation call. SKILL.md changed
+      twice: 8fe711d19 (11-28 08:45Z) applies to 29 runs and the prune
+      99a4d6c73 (11-29 13:57Z, 1656 to 1284 words) to 18; eleven early runs
+      predate 8fe711d19. The prune is an open trial (entry opened 11-29, no
+      verdict yet). Delivery held. All 41 logs exist on origin/main with
+      status completed, landedBy Stop, and close-session and log-session in
+      skillsUsed; 11 interactive and 30 autonomous. The 67 distinct PR numbers
+      they claim all appear in git log origin/main subjects, by number only. A
+      spot check held: session_013zxzeRQ1F3VRQq468Arrc4 claims 12 archive
+      moves and lists 11 session archives plus one archived Digest. No revert;
+      the only log-session hits are the prune c7e6ea32d and restore 6a44b6f80
+      (known), Stop-hook commits and ledger commits. The old subagent-rating
+      failure stays fixed: all 18 post-prune runs have no unrated loads. Prune
+      trial check on the 18 post-prune runs: no major or blocker friction; the
+      moderate ones (session_013zxzeSabG3FmkKE5wKkn5B,
+      session_013zxzeRUba9NPHECxHvDkdf) concern the MCP retirement and a
+      wasted workflow; no wrong status, no unquoted-scalar mangling (one regex
+      hit was a false positive), no delta summary (shortest summary 72 words),
+      and the HUMAN-PROMPTED-CLOSURE marker appears in no log. The rise test
+      on close-session-bypassed-by-hand-log was not run; the related PR-open
+      skips (session_013zxzeNdosW5TrJip5GDgzB and
+      session_013zxzeRUba9NPHECxHvDkdf) are close-session gaps tracked in
+      #3824, not log-session text damage. New finding, minor, 1 of 41:
+      session_013zxzeSNzFS3pFsxSWmEuYC (11-28) has outcome "Eyra post ... is
+      gated and open as PR 3745, awaiting CI to merge" with status completed,
+      while its summary and git show #3745 and #3746 merged (a0d1ee6a6,
+      4529b0601). The outcome, which the public dashboard shows, was never
+      rewritten on the second invocation although SKILL.md says to write it
+      whole and current. Non-users session_013zxzeTBTk6VzRUkZr3FP9c and
+      session_013zxzeRuABPzCAHRFWrpMG7 list close-session without log-session
+      but have logs; not missed. Role and gist current; grade essential,
+      unchanged. Idea: make the log-session author check refuse a completed
+      status whose outcome still says open, awaiting or in review, or print
+      the outcome beside the status. Next focus: friction-rates share of
+      close-session-bypassed-by-hand-log before and after the prune, PR diffs
+      against summaries, and whether any run authored a derived field.

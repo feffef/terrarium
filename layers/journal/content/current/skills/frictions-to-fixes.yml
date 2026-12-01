@@ -12,20 +12,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-11-30"
-  text: "Turns the Friction Ledger into fixes by picking the worst recurring problems and designing, filing or noting each one, and the last runs did so. Its survey step asks for a check of every candidate, which is impossible, so it quietly checks only the top few."
+  date: "2026-12-01"
+  text: "Keeps the Friction Ledger, and the latest run correctly filed nothing when nothing qualified. Its survey brief asks for a check that cannot be done over a ledger this size."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 10/10 newest runs' fix/ledger/closing PRs and regression
-      issues verified real and merged: session_01VH74k3Z27QtjR19XNC76qm
-      (PRs #2335-2337, issues #2332-2334 resolved by #2348/#2350),
-      session_01Uq2Kx5jumw8Va6DETgxNV8 (PRs #2313-2316, issues #2310-2312
-      resolved by #2318/#2319), session_01Wv24DMMmjdNR6a23HtkZ8i (PR #2267,
-      issues #2264-2266 resolved by #2271-2273). The 10-20 observation's
-      open ledger-timing gap (fix PR #2269 not yet recorded) self-healed,
-      confirmed in PR #2313's own body. No reverts. Grade/role unchanged.
   - date: "2026-10-25"
     note: >-
       Behaviour check, 10 runs, all PRs merged, three regression issues
@@ -280,3 +271,45 @@ observations:
       Idea: in survey-brief section 3, replace "confirm every never-fixed or regression label" with "confirm the top 15 ranked and any candidate with a major or blocker occurrence; mark the rest unconfirmed", which the survey agent already does unsaid.
 
       Next focus: whether the survey agent's commit-message counts match the diff (only the 11-29 list of seven was glanced at), and the order of the glossary read against the first ledger write.
+  - date: "2026-12-01"
+    note: >-
+      Watch verdicts. Item 1 (top-three rule: when a fix was merged and the
+      friction recurred, a regression issue follows): held on 11-30. The
+      subagent rebuilt the ledger at survey commit 9d31c0fd7 and ran the
+      summary: 131 entries, 49 recurring, highest severity since the fix minor
+      for 39 and nit for 10, none moderate, so filing nothing was correct;
+      11-29 held and 11-28 failed per earlier notes. Item 2 (designed clusters
+      end fixed, filed or noted): could not tell for 11-30, since the run
+      dispatched no design agent; earlier held verdicts for 11-27 to 11-29
+      stand, and #3773, #3774, #3733 and #3731 are closed. Behaviour check of
+      session_013zxzeS5JPDcuvZ32fZbjTL (11-28),
+      session_013zxzeSyRhEu66j1BWWBMGF (11-29) and
+      session_013zxzePibdNp9Caw9qUc7h2 (11-30); only the 11-30 log was read in
+      full. The glossary-first line (0c3254dc8) applies to 11-29 and 11-30.
+      Delivery: PR #3802 merged 11-30T02:19:50Z as 4a50c0f2b with ledger
+      commit 9d31c0fd7; claimed fixes #3778, #3779 and #3790 are merged; the
+      guard-import entry moved from tracked to open with a fixes entry; 38
+      files, +326/-11, as logged; no revert in 14 days. Skipping the closing
+      ledger PR was right because no fix was dispatched. The run cost 768 s,
+      four agent calls, one denied. New findings, minor, n=1: the PR body says
+      never-fixed moderate entries have no window occurrence, yet its own
+      bullet records one for builder-spec-run-in-main-checkout from
+      session_013zxzeStBRt2KjgPqdvQfSn (a builder-reported minor), so the
+      sentence is wrong; classifier-no-verdict, a moderate one-off outage, was
+      not picked, which section 3's "preferring" allows. Seven of eight
+      never-fixed moderate-or-above entries carry dated dropped or no-change
+      design notes, so the run's design-dropped skip reason holds, but section
+      3 does not state it. Whether the glossary read preceded the first ledger
+      write could not be told. Known repeats across five of five runs: the
+      dispatch-read guard denied the first survey brief; the survey brief's
+      instruction to confirm entries that read never-fixed or regression is
+      impossible over 131 entries; a ledger-only PR paid a two-agent
+      code-review (38 files). The first code-review call lacked the head sha
+      on 11-29 and 11-30. New nit: the survey agent wrote /summary2.txt at the
+      root through an unset variable and its rm was denied; the file does not
+      exist now. Role and gist current. Grade routine, unchanged. The audit
+      suggests the owner retire item 2, since it has not been exercisable.
+      Idea: state in section 3 the skip for an entry whose latest note is a
+      no-change or dropped design with no later evidence. Next focus: the
+      11-28 and 11-29 design-brief handoffs, and whether the glossary read
+      came before the survey agent's first ledger write.

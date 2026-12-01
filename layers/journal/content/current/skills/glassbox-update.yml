@@ -10,20 +10,11 @@ role: >-
   page, for glassbox-curate. Fired by a Routine; keeps Glass Box honest as the
   Platform changes.
 auditSummary:
-  date: "2026-11-30"
-  text: "Keeps the Glass Box guide in line with the code, pinning pages to commits and fixing stale prose, and the last runs merged accurate changes. Its subagent steps often hit a read-first guard, and one reading step cannot be confirmed from the logs."
+  date: "2026-12-01"
+  text: "Keeps the Glass Box pages pinned to the code and its latest PR matched its diff, with no reverts. The first scouting step looks shallow and a blocked dispatch call is still common."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check: all 9 usedIn runs (the brief said "5, all of them" but
-      the field actually held 9 - a brief/data discrepancy, not a Skill
-      failure) and their 11 PRs independently re-verified live: all
-      merged_by the repo owner, labeled trusted, no Human-only path
-      touched (one CSS fix PR was a legitimate separate, human-requested,
-      reviewed change). The 10-20 observation's predicted staleness (a
-      claude-code doc citing pre-adr-check behavior) self-corrected the
-      very next run via merged PR #2320. No reverts. Grade/role unchanged.
   - date: "2026-10-25"
     note: >-
       Behaviour check, 8 runs, all 8 PRs merged, no revert. Unverified: step 5
@@ -294,3 +285,42 @@ observations:
       Idea: add "read dispatch-subagents" at the start of step 3, before the Scout call (it cost a blocked call on 11-26, 11-27 and 11-28, and the run that read it first had none), and "list unpinned edited pages after step 2".
 
       Next focus: whether the step 3 by-concept read changes any page (sample one prose-flagged page's diff against a claim, such as hooks/25.stop-hooks), the Scout's actual range and depth from its transcript, and the 11-28 Scout's "read commit stats, not full diffs" admission.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeSW2vaNGY9ceZ1axaa (11-28),
+      session_013zxzeRSBie5H3UHjwcfbwR (11-29) and
+      session_013zxzeQiHZqbKT2G45BUAda (11-30). No watchFor items; all three
+      used the Skill. SKILL.md in effect for all is 6bc87aae4 (11-25);
+      f0f72ad6 landed after the 11-30 run and does not apply. The subagent
+      confirmed the Inventory role and gist are current (the omission of Long
+      lessons is accepted). Delivery held. 11-30, PR #3804 (merge 2657adc0a):
+      86 files, +188/-183; five checked dates moved from 11-12 to 11-30,
+      exactly the five rotation pages, and the five stale claims in the log
+      reconcile with the diff: the ARIA excerpt re-lined to Figure.vue lines
+      6-11, the deployed-site proxy wording, the useAsyncData auto-key wording
+      in body and teaches, and the home-page claim (app/pages/index.vue does
+      call queryCollection directly at six places, matching ADR-0025's
+      exception). A fifth edit set is only a re-pin in the diff and could not
+      be tied to a prose fix. The Scout (25 s, 8 calls), four claim checkers
+      and two reviewers match the toolCounts. 11-29 (#3780, dd123bb58) and
+      11-28 (#3740, 71cc98af5) stay on main with no revert in 14 days; #3740's
+      "no prose changed" matches the earlier note. Known repeats: the
+      dispatch-read guard blocked a first call (11-28; 11-30 read it first; 4
+      of 6 runs); the code-review call omitted the head sha (nit, n=4); the
+      Stop hook forced WIP commits mid-run (11-30, n=3); step 3's by-concept
+      read is unconfirmed (n=10) and the Scout's range and the orient.ts index
+      result are unrecorded (n=11), with the same shallow 25-second pattern. A
+      double-background guard hit once on 11-29. New, minor, n=1: on 11-30 the
+      GitHub MCP tools were retired mid-run, so the verdict comment went
+      through gh api after the provenance guard refused a body file;
+      pr-workflow.md has no fallback for that, which the log proposes adding
+      (the open Seedling #3815 covers it). The 11-30 docsRead lists 26 files
+      and the subagents' 13 include unrelated Skills, which is checker
+      wandering. Grade routine, unchanged. Idea: add "read dispatch-subagents"
+      at the start of step 3, before the Scout call, since runs that read it
+      first had no blocked call; and have the script's write mode print pages
+      left unpinned because of an edited range, the 11-29 test-failure
+      friction. Next focus: whether the step 3 by-concept read changes any
+      page; sample one prose-flagged page's diff against a claim, such as the
+      11-30 data-fetching edit, and read the Scout's range from its
+      transcript.

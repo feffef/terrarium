@@ -9,22 +9,11 @@ role: >-
   PR, except a trial changing an ADR or its summary rule starts only with a
   Trusted user and a human merges it.
 auditSummary:
-  date: "2026-11-30"
-  text: "Cuts one problem's instructions down to their goal and lets later sessions judge the cut, and every recent run opened or judged a trial correctly. Reviewers keep catching worked examples or rules that a cut removed by mistake."
+  date: "2026-12-01"
+  text: "Cuts instructions to their goal and leaves the cut standing as a trial, and every recent run delivered and marked its trial. Review often has to restore content the cut dropped, and a trial entry's word count can go stale."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 8/8 runs clean. The one ADR-touching trial (CLAUDE.md +
-      ADR-0029 cut, session_01CzkKVxSTE7a4amfXnxrvF9) confirmed genuinely
-      Trusted-user-approved (owner approved PR #2166 first, matching
-      ADR-0027's one exception) rather than self-initiated. No reverts of a
-      judged verdict found; a live find-trial-window.ts run matches the
-      ledger's 7 open trials exactly. Minor ledger-gloss imprecision found
-      (the pr-workflow.md trial's "only nit/minor" undercounts one moderate
-      friction) but the verdict itself stays correct either way - not
-      escalating, extends the 10-20 "mechanism working as designed"
-      observation. Grade/role unchanged.
   - date: "2026-10-24"
     note: >-
       Verified silent failure (audit-skills behaviour check), recurrence of
@@ -273,3 +262,45 @@ observations:
       Idea: add one line to section 4 before the probe: diff old against new text and list every worked example, quoted pitfall and numbered rule dropped; the entry's "kept" claim must match that list.
 
       Next focus: the SHA each probe reports in subagent output, and whether the 11-27 survey-brief rate rise led to a filed issue.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQXqFgSJQrDyLQLxJW (11-28),
+      session_013zxzeTBTk6VzRUkZr3FP9c (11-29) and
+      session_013zxzePKUaYV51pcSWHiRHj (11-30). No watchFor items, no
+      non-using sessions. SKILL.md is unchanged since 8ad7600ff (11-22), so
+      every run is graded on the current 183-line text. The subagent read all
+      three logs and checked git. Delivery held and nothing was reverted.
+      11-28, PR #3747 (f6f817ed3), opened a dispatch-subagents trial (entry at
+      .agents/prune-trials.yml line 44); 11-29, PR #3784 (99a4d6c73) judged
+      the verifying-ui trial as holds (f849c38c9) and opened a log-session and
+      close-session trial (line 74); 11-30, PR #3811 (ff81d8458) removed the
+      judged pr-workflow entry and opened the environment-caveats trial (line
+      104, proven true), with the file at +67/-92. harness-proxy-blocks is
+      marked on-trial, the sixth consecutive run the marking step held.
+      find-trial-window lists three open trials, none judgeable yet (floors
+      12-01, 12-02, 12-03). Each run opened a trial, so no retire signal. New
+      findings. (1) Minor, n=1: the 11-30 entry says "-234 words: 1172 ->
+      938", but follow-up commit 28a5827f8 restored session pointers after
+      review and the file is 947 words, so the delta is -225; the same run's
+      friction was a hand-written delta corrected in review, and the corrected
+      number then went stale. Section 5 names a command for the line delta but
+      not for words, and does not fix the order of review fixes against the
+      entry. (2) Unverified: the log says the covered shares fell "8/143 to
+      1/34 and 4/143 to 0/34"; a rerun of friction-rates gives 4/128 to 0/34
+      and 7/128 to 1/34, in the same direction, and the ledger was re-surveyed
+      in 9d31c0fd7 so denominators plausibly moved; the verdict holds either
+      way. (3) Known gap: worktree-guard-blocks-compound-bash is still open on
+      main; the run rewrote its worktree bullet but did not set it on trial,
+      and says so, so a rate rise there would not be judged. Repeats: review
+      caught content lost by the prune again, now n=4 (word delta, a missing
+      probe SHA, cut session pointers); git-conventions read late (11-28
+      self-reported); a background launch with a trailing ampersand was
+      blocked (11-29); a code-review call lacked the head sha (11-29); the
+      11-30 run read only page one of 186 regression titles, which it logs
+      itself. Probe SHAs live in subagent output the logs do not hold, and
+      whether a survey-brief rate-rise issue was filed could not be told. Role
+      and gist were not reread. Grade routine, unchanged. Idea: add to section
+      5 to recompute the entry's word delta with wc -w against the final merge
+      state and to list any dropped worked example before the probe. Next
+      focus: the SHA each probe reports, whether a survey-brief rise issue was
+      filed (search by label), and the Inventory role and gist.

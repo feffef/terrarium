@@ -9,28 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-11-30"
-  text: "Checks the other Skills against their promises and keeps the Inventory up to date, and its last runs delivered every note and issue. It still makes small slips with long notes and comments, and sometimes repeats a checker's idea without reading the thread."
+  date: "2026-12-01"
+  text: "Checks our Skills against their promises and keeps their grades current, and every run in the window landed its Inventory PR. Hand-writing notes keeps causing small slips such as invented session ids and overlong notes."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check: 7/7 usedIn runs' Inventory PRs re-confirmed YAML-only, no
-      unevidenced grade change. NEW, repeated finding escalated as issue
-      #2352: step 5's own citation rule (append only when citing an
-      uncited session/PR/issue) fails on first draft in 4 of 7 runs
-      (session_01TFojzwXEByz1nbqt3wcKNL 5/12, session_01Q4KbJ3FxhATe3QXaMbo1AM
-      3/14, session_011xvPjJVknZzx45v7NjhebT 2/12,
-      session_019xiqcwnB2itTcdugr6EFZL on blog-post's entry), caught every
-      time only by the mandatory code-review gate - never self-caught. That
-      gate itself was found silently skipped twice (10-11, 10-12) and run
-      out of order once (10-14, the very run with 5/12 misses), so step 5's
-      own "done when every entry matches the evidence" criterion isn't
-      actually met on a first pass; rescued each time by a backstop with
-      its own known failure history. Also commented adr-check's new
-      evidence (self-reported + 4 silent sweep-session misses) onto #2286.
-      Grade/role unchanged (routine) - the finding is about a drafting-step
-      self-check gap, not this Skill's delivered outcome.
   - date: "2026-10-22"
     note: >-
       Self-check: dispatched 14 behaviour-check subagents plus a
@@ -294,3 +277,41 @@ observations:
       Idea: extend prune-observations.ts into an append-observation script that wraps text, rejects notes over 500 words, runs check-states and prints each grade; add to step 4 "read the thread's comments before commenting".
 
       Next focus: the raw subagent reports and per-Skill role/gist verdicts, whether runs after 757933c5d keep reading the glossary first, and whether the 11-29 #3634 comment landed.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQi2wG6G8UMWa2bHxB (11-28),
+      session_013zxzeRuABPzCAHRFWrpMG7 (11-29) and
+      session_013zxzeNz81BcbXf2owP8Uiy (11-30). No watchFor items and no
+      non-using sessions. The glossary-first line (757933c5d) landed after
+      11-28 and before the other two; 17767dcff touched only the scorecard
+      script. The subagent read the logs in full and verified the 11-30 PR.
+      Delivery held. PR #3801 (11-30) merged as 0ca821aee with 26 files, 10
+      routine files and 16 skill files, nothing else, matching filesEdited. A
+      script found 14 notes dated 11-30 of 429 to 492 words, each ending Next
+      focus, and 14 auditSummary lines of 24 to 46 words; importance was
+      unchanged in all 16 files. Ten routine rows and ten cost lines were
+      added. Of 54 session ids in the added lines only the orphan RSWo...UF9
+      lacks a log, by design, and the eleven missing from the current folder
+      are archived, so the made-up-id friction was caught before commit.
+      Escalations carry this Skill's header: comment 7265625154 on #3634 and
+      7265625569 on #3729 (11-30). The #3729 comment avoided the 11-29 mistake
+      of relaying an idea the owner had rejected. No revert since 11-17. The
+      glossary-first Next focus held a second time: the Journal glossary is
+      first in docsRead on 11-29 and 11-30, though per-write order is not
+      visible. Known repeats: git and GitHub docs read after the first command
+      (11-28, 11-30, nit); hand-written note tooling costing time (invented or
+      shortened session ids, check-states rewordings, notes over 500 words);
+      counts copied from subagents without recounting (third run in a row);
+      the subagent count was wrong again (15 stated, 17 agents ran); a
+      double-background guard block on 11-29 and 11-30. New and minor: the
+      11-30 friction says pr-workflow.md names
+      scripts/github/list-human-only-paths.ts, which was not found at that
+      path (unverified). The 11-29 note claimed a gist rewrite that never
+      landed (47dec1047 and 31061130d changed no gist or role line); the 11-30
+      run rewrote it, and the current gist and role read current. Grade
+      routine, unchanged. Idea: extend prune-observations.ts into an
+      append-observation script that wraps text, rejects notes over 500 words
+      and unknown session ids, and runs check-states; the same friction
+      appeared in all three runs. Next focus: the per-Skill role and gist
+      verdicts from the subagent reports, which the logs do not hold, and
+      per-write order of the glossary read against the first Inventory edit.
