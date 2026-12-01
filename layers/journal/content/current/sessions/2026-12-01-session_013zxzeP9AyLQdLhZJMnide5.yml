@@ -1,13 +1,14 @@
 schemaVersion: 1
 session: session_013zxzeP9AyLQdLhZJMnide5
 startedAt: 2026-12-01T13:09:32Z
-endedAt: 2026-12-01T13:17:33Z
+endedAt: 2026-12-01T13:21:40Z
 kind: autonomous
 goal: Scheduled prune trial of agent instructions
-status: in-review
-outcome: Judged the dispatch-subagents trial (cut holds) and opened a new trial on the pr-workflow review section; PR about to open
-summary: "Scheduled run, no human involved; all work agent-initiated under the prune-trial Skill. Judged the dispatch-subagents trial: rate of subagent-brief-defects rose 15/141 to 6/35 but mostly guard denials and clear-backlog workflow briefs, and the one moderate Friction (repo copy in .throwaway) did not trace to the cut, so the entry was deleted and both ledger entries set to tracked. The other two trials were not yet judgeable. A search subagent ranked failed rules; I pruned the review section and recipe step 4 of docs/agents/pr-workflow.md (-21 words, small because the doc was already tight and merge-pr.ts enforces most of it), opened the trial, and a Sonnet probe pinned to the post-prune SHA answered six situations correctly. Gate passed; code-review Standards found one lost condition, which I restored. Open: the PR itself and its merge."
-prs: []
+status: completed
+outcome: Judged the dispatch-subagents trial (cut holds), opened a new trial on the pr-workflow review section; PR 3845 merged
+summary: "Scheduled run, no human involved; all work agent-initiated under the prune-trial Skill. Judged the dispatch-subagents trial: rate of subagent-brief-defects rose 15/141 to 6/35 but mostly guard denials and clear-backlog workflow briefs, and the one moderate Friction (repo copy in .throwaway) did not trace to the cut, so the entry was deleted and both ledger entries set to tracked. The other two trials were not yet judgeable. A search subagent ranked failed rules; I pruned the review section and recipe step 4 of docs/agents/pr-workflow.md (-21 words, small because the doc was already tight and merge-pr.ts enforces most of it), opened the trial, and a Sonnet probe pinned to the post-prune SHA answered six situations correctly. Gate passed; code-review Standards found one lost condition, which I restored. PR 3845 merged after CI green and my posted verdict."
+prs:
+  - "3845"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -44,15 +45,21 @@ frictions:
   - description: A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each.
     solution: None needed; the guards' messages were enough.
     severity: nit
-durationSec: 481
+  - description: Wrote the PR and verdict bodies into a file in the same Bash call as gh api; the provenance guard blocked both and I had to read github-integration.md and split the writes.
+    solution: Name the write-then-post split in prune-trial or pr-workflow where the PR is opened, or read github-integration.md before the first gh write.
+    severity: minor
+durationSec: 728
 models:
-  claude-sonnet-5-5: 94
+  claude-sonnet-5-5: 111
 toolCounts:
-  Bash: 36
+  Bash: 42
   Read: 5
   Agent: 4
-  Skill: 4
+  Skill: 5
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  Write: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials.yml
   - docs/agents/pr-workflow.md
@@ -218,28 +225,28 @@ subagents:
     durationSec: 49
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 9.5
+    tokenShare: 7.9
   - type: general-purpose
     task: Sonnet probe of pruned doc
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.3
   - type: general-purpose
     task: Standards review of prune diff
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.4
+    tokenShare: 3.7
   - type: general-purpose
     task: Spec review of prune diff
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 5.3
+    tokenShare: 4.4
 gitBranch: claude/practical-rubin-8z8rhz
 entrypoint: remote_trigger
 cliVersion: 2.1.333
