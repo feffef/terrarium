@@ -121,7 +121,10 @@ trials:
       for this Skill in-session (#3729 follow-up), so the criterion-1 search
       subagent did not run. `trial-territory.ts` run this run on the Skill and
       its script: no overlap. `harvest.ts` still accepts any `stopped:` line:
-      changing it is not a prune, so #3729 keeps the hook fix.
+      changing it is not a prune, so #3729 keeps the hook fix. Sonnet probe
+      pinned to 31a799a7d53b passed on the stop rule (refused a cost stop,
+      wrote the exact line); its gaps (which clusters the cap cuts, retro when
+      nothing passed) were in the old text too.
     territory:
       paths:
         - ".agents/skills/harvest/SKILL.md"
@@ -129,7 +132,7 @@ trials:
         - harvest
         - stopped reason
     opened: 2026-12-01
-    proven: false
+    proven: true
     check: >
       Damage is a major or blocker Friction where a harvest run stopped early
       on a reason the cut text would have ruled out, skipped a step or test it
