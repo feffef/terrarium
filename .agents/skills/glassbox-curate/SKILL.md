@@ -228,7 +228,10 @@ every changed page.
    writing-pages.md, owner-decisions.md and the glassbox-content rule, without
    the code-smell baseline, and say the page checks already ran. Its Spec
    reviewer names each page the change needed read that is missing from
-   `pagesRead`: read it, recheck the change against it, add it.
+   `pagesRead`: read it, recheck the change against it, add it. A sentence
+   changed for a review finding goes back through step 5 and step 6.1 (the
+   sonnet claim checker, changed sentences only) before the push; say so in the
+   run entry.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
