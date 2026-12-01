@@ -84,7 +84,7 @@ trials:
       NOT damage: a proxy block of a host the doc still names.
   - problem: >
       `docs/agents/pr-workflow.md` "Review before opening the PR" and recipe step 4
-      plainly condensed (-34 words: 1222 -> 1188 by `wc -w`; 28 added, 33 deleted
+      plainly condensed (-21 words: 1222 -> 1201 by `wc -w`; 29 added, 33 deleted
       by `git diff --numstat`): six steps merged to five, the "Done when" line and
       restatements cut; the simple-change test, every headed section and step
       number kept (`merge-pr.ts` and ADR-0004 cite "recipe step 5", "step 4").
