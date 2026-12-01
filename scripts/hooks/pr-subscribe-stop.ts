@@ -13,7 +13,7 @@ import { extractTrace } from '../session/transcript-trace.ts'
 
 // `gh api` on repos/<owner>/<repo>/pulls itself (not pulls/N/...) that POSTs:
 // an explicit POST method, or a -f/-F field with no method (which implies POST).
-const PULLS = /\bgh api\b.*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
+const PULLS = /\bgh api\b(?:[^\n]|\\\n)*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
 const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
 const FIELD = /\s(?:-[fF]|--(?:raw-)?field)\b/
