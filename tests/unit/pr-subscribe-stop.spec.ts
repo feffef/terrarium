@@ -34,6 +34,21 @@ describe('the PR-subscribe Stop hook', () => {
   it('passes without an opened PR', () => {
     expect(run(false, [tool('Bash', { command: 'ls' })])).toBe('')
   })
+  const bash = (command: string) => tool('Bash', { command })
+  const gh = 'gh api repos/feffef/terrarium/pulls'
+  it.each([`${gh} -X POST -f title=t`, `${gh} --method POST --input body.json`, `${gh} -f title=t -f head=b -f base=main`])(
+    'blocks a PR opened through gh api: %s',
+    (command) => {
+      expect(JSON.parse(run(false, [bash(command)])).decision).toBe('block')
+      expect(run(false, [bash(command), subscribe])).toBe('')
+    },
+  )
+  it.each([gh, `${gh}/12`, `${gh}/12/files`, `${gh} --method GET -f state=open`, 'gh api repos/feffef/terrarium/issues -f title=t'])(
+    'passes a gh api call that opens no PR: %s',
+    (command) => {
+      expect(run(false, [bash(command)])).toBe('')
+    },
+  )
   it('passes a re-entered stop', () => {
     expect(run(true)).toBe('')
   })
