@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQdkDRJ3skr3JajYc3
 startedAt: 2026-12-01T07:32:56Z
-endedAt: 2026-12-01T07:42:05Z
+endedAt: 2026-12-01T07:45:15Z
 kind: autonomous
 goal: Scheduled sync of the Glass Box guide pages to the latest main commit
-status: in-review
-outcome: "PR 3833 open: 85 pages re-pinned, one false claim removed, rotation dates updated"
-summary: Scheduled glassbox-update run (agent-initiated, no human prompts). Pinned every guide page to c11a036b9, shifted two excerpt ranges, and had a Scout and four sonnet claim-check readers cover the 23 flagged pages plus the 5 oldest-checked rotation pages. One false claim (visitor-loop rulings "family") was confirmed against the source and removed; the other pages held. No new topics, no long lessons. code-review (Standards, Spec) and gate:scoped were clean; PR 3833 is open with the verdict posted, awaiting CI and merge.
+status: completed
+outcome: "PR 3833 merged: 85 pages re-pinned, one false claim removed, rotation dates updated"
+summary: Scheduled glassbox-update run (agent-initiated, no human prompts). Pinned every guide page to c11a036b9, shifted two excerpt ranges, and had a Scout and four sonnet claim-check readers cover the 23 flagged pages plus the 5 oldest-checked rotation pages. One false claim (visitor-loop rulings "family") was confirmed against the source and removed; the other pages held. No new topics, no long lessons. code-review (Standards, Spec) and gate:scoped were clean; PR 3833 is merged after green CI.
 prs:
   - "3833"
 docsRead:
@@ -97,17 +97,19 @@ frictions:
   - description: The code-review Skill call was refused once because I omitted the head sha from args; I had to rerun verdict-line --review-call and paste it whole.
     solution: pr-workflow step 3 should say to paste the printed args whole, including the sha.
     severity: nit
-durationSec: 549
+durationSec: 739
 models:
-  claude-sonnet-5-5: 102
+  claude-sonnet-5-5: 111
 toolCounts:
   Read: 6
-  Bash: 32
+  Bash: 34
   Agent: 8
   ScheduleWakeup: 1
   Skill: 4
   Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/checks/update.yml
   - layers/glassbox/content/guide/pages/verification/85.usability-testing.md
@@ -437,49 +439,49 @@ subagents:
     durationSec: 24
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 6.7
+    tokenShare: 6.3
   - type: general-purpose
     task: Claim check batch 0
     model: sonnet
     durationSec: 39
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 4.8
+    tokenShare: 4.5
   - type: general-purpose
     task: Claim check batch 1
     model: sonnet
     durationSec: 73
     toolCalls: 15
     modelCalls: 14
-    tokenShare: 7.8
+    tokenShare: 7.3
   - type: general-purpose
     task: Claim check batch 2
     model: sonnet
     durationSec: 161
     toolCalls: 33
     modelCalls: 29
-    tokenShare: 20.1
+    tokenShare: 18.8
   - type: general-purpose
     task: Claim check batch 3
     model: sonnet
     durationSec: 59
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 6.2
+    tokenShare: 5.8
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 19
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.8
+    tokenShare: 2.6
 gitBranch: claude/relaxed-einstein-mpe96o
 entrypoint: remote_trigger
 cliVersion: 2.1.333
