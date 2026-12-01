@@ -1,0 +1,92 @@
+schemaVersion: 1
+session: session_013zxzeSBkpqj3pRx9JcX5mF
+startedAt: 2026-12-01T10:34:05Z
+endedAt: 2026-12-01T10:42:00Z
+kind: interactive
+goal: Reassess a parked harvest Skill issue and post a verdict
+status: completed
+outcome: Verdict comment posted on the issue; no code changed, no PR
+summary: "The user's prompt was only \"Read 3729\", so I asked what it meant (human-instructed: read the issue, then reassess and post a verdict). I read the issue and its six comments, then checked source: the harvest check accepts any non-empty stopped line, the Skill allows only two stops, and the two neighbouring issues were already closed. I posted a verdict that the problem persists and that the owner-preferred fix (accept only two stop forms) should be built once the owner agrees. Nothing was built. The run counts come from the audit comments, not from my own reading of the session logs, and the comment says so."
+prs: []
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git log on harvest files before reading git-conventions.md, which CLAUDE.md requires before any non-read-only git command; a hook then sent me to the doc.
+    solution: Read git-conventions.md before the first log call used to draw a conclusion.
+    severity: nit
+  - description: Local checkout lagged origin/main, and git fetch origin main did not create origin/main as a ref here, so I read history via FETCH_HEAD and one rev-parse failed.
+    solution: Use FETCH_HEAD after the fetch; the git-conventions doc could say so for this clone.
+    severity: nit
+durationSec: 474
+models:
+  claude-sonnet-5-5: 33
+toolCounts:
+  Read: 4
+  Bash: 11
+  Skill: 2
+  Write: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on the comment
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: posted a verdict, built nothing
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/git-conventions.md
+gitBranch: ccr-aa026754-sjvxmh
+entrypoint: remote_mobile
+cliVersion: 2.1.333
+learnings:
+  - In this clone git fetch origin main leaves only FETCH_HEAD, not origin/main
+landedBy: Stop
