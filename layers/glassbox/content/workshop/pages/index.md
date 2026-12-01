@@ -22,46 +22,24 @@ Each guide page is named by its title, then its file under `layers/glassbox/cont
 
 ### Weak spots
 
-- **The Installed skills pages say little of their own.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium. Only a few of their facts are about choices Terrarium made.
-
-### Recurring problems
-
-- **New text has contained false claims.** Twice, a newly written page or fix said something its source contradicted, and it was only noticed a day later. Older text can be false too: a claim check found *Mermaid pre-rendering* saying unmapped colours fall back to Mermaid's own defaults, when they are fixed light colours.
+- **The Installed skills pages say little of their own.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium. Trim each to the facts about choices Terrarium made.
 
 ### The owner's direction
 
-These are the owner's goals for the guide. A run builds toward them directly; a PR that adds a Lesson, changes a Subject or changes a Skill, the glassbox-lesson docs or the page checks waits for the owner's merge.
-
-1. **Finish the web standards Subject.** It holds *CSS custom properties*, *SVG*, *ARIA*, *Colour and motion settings*, *Web Storage*, *Colour contrast*, *Minimum target size* and *Responsive layout*.
-2. **Make structure and titles consistent.** Titles should name the general concept and follow one pattern within a Subject, and file names should match their titles.
-3. **Fill what is missing entirely.** This covers a Lesson, or a whole Subject, for something Terrarium relies on that no page teaches yet.
+No missing topic is named now. A PR that adds a Lesson, changes a Subject or changes a Skill, the glassbox-lesson docs or the page checks waits for the owner's merge.
 
 ### Wording fresh readers still find hard
 
-None of these is false.
+None of these is false. Each can be fixed by rewriting the page.
 
-
-- **Claude Code.** *MCP servers*: no source says why the read-first hint matches the whole server while the guards list tools; ask the owner or leave it a plain fact.
-- **Hooks.** *Session transcripts*: `isMeta` has no source in the docs.
-- **Agents.** *Workflow scripts*: the `pipeline()` multi-stage form has no source beyond the script. *Cloud sessions*: no source says whether the agent proxy and the GitHub proxy are one, and the page has one Why bullet.
-- **Git & GitHub.** *Dependabot grouping*: no source says why Terrarium counts a 0.x minor as a major (the page gives the Semantic Versioning rule only), nor why `merge-pr.ts` refuses a Dependabot pull request that touches any file besides `package.json` and the lockfile. *Path-based labels*: the Why bullet on copied areas names no alternative to copying.
+- **Git & GitHub.** *Dependabot grouping*: add a Why for `merge-pr.ts` refusing a Dependabot pull request that touches any file besides `package.json` and the lockfile, from the owner's reason in `owner-decisions.md`.
 - **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative, and the audit paragraph in In Terrarium is one long sentence-chain.
-- **Installed skills.** *Wayfinder*: the installed Skill gives no reason a session resolves one ticket and research tickets are excepted; "HITL", "frontier" and "fog" arrive as a list before any example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
-- **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late. *Content database*: no source says why a failed download is retried once, and `tenant-layers.md` is cited without its content. *MDC components*: no Nuxt Content docs are installed to show the YAML-props form. *Mermaid pre-rendering*: sentinel colour is a word the page never defines, and who serves the font is easy to misread.
-- **Web standards.** *Responsive layout*: no source says why the Blog's and Glass Box's breakpoints are `.99rem` and `.98px` below the next one, or why Tinkerfund's story uses a container query; the page states them as mechanism. The `horizontal-overflow` draft covers the sideways-scroll side. *SVG*: the Tinkerfund byte budget (4096 for a figure, 1024 for an icon) has no stated reason; the code comment only names a story. *ARIA*: no source says why the Journal's row is a `div` and not a `button`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used. *Colour contrast*: WCAG's levels and how brightness is worked out are not explained.
-
-### Fixes waiting
-
-
-- **Verification.** *Zod refinements*: no source says why the `pages` rule ties the `page` type to the name `pages`. *Headless browser checks*: no repo source says who sets up the cloud proxy; the `--no-sandbox` and `--disable-gpu` flags have only the code comment "the flags every launch needs in this sandbox".
+- **Installed skills.** *Wayfinder*: "HITL", "frontier" and "fog" arrive as a list before any example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
+- **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late.
+- **Web standards.** *SVG*: add a Why for the Tinkerfund byte budget (4096 for a figure, 1024 for an icon), from the owner's reason in `owner-decisions.md`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
 
 ### Waiting for owner decision
 
-- **Binary images.** No ADR or rule says binary images are kept out of the repository (the repo just holds none), so no web standards page teaches that. Ask the owner whether to record one.
-- **ARIA.** *ARIA* cites components and tests only, because no accessibility practice is recorded. Ask the owner whether to record one.
-- **Chips per row.** The owner capped the overview at three chips a row. Walkthrough stops may hold five, and several rows in other Walkthroughs hold four or five. Ask the owner whether the cap covers them.
-- **Decide how pages say "a person merges" a Human-only file.** Since the owner waiver (ADR-0004), an agent may merge one when the owner says so in the session. *Protected paths*, *Human-only* and the overview say so. These still state it flatly, each true as the default: *Path-specific rules*, *Decision records*, *Merge gate*, *Claude Code hooks* (twice), *GitHub Actions*, *Cross-tenant reads* and *Asking an agent for a change*. Ask the owner whether to name the waiver there or keep one home.
-- No page teaches how the `glassbox-curate` Skill runs in two modes (a loop session and an instruction session) and pauses for `glassbox-update`; a textbook about its own upkeep may not suit the guide. Nearest page: *Scheduled tasks*.
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 
 ### Claims to check
@@ -69,7 +47,7 @@ None of these is false.
 Each may be true; a later run should read the tool's source or run it.
 
 - *pnpm and the lockfile*: the lead-in says pnpm.io's unversioned pages describe a newer major. The 12.x, 11.x and 10.x docs exist (`pnpm/pnpm.io` `versions.json`), but pnpm.io was blocked, so which major the unversioned pages show is unchecked.
-- *Outside contributions* (`terrarium-practice/90.outside-contributions`): it says a comment that opens with an agent's session header is skipped, but the code skips any comment with an agent mark (the header at the start of the text, or an older footer anywhere); reword or check.
+- *Outside contributions* (`terrarium-practice/90.outside-contributions`): it says a comment that opens with an agent's session header is skipped, but `hasAuthorshipMarker` (`scripts/lib/provenance-header.ts`) matches the header, an older footer or a harness footer; reword.
 - *Session transcripts* (`hooks/40.session-transcripts`): the record types and fields, the 2 KB preview, and a subagent's `transcript_path` inside tool hooks.
 
 ### Soft decisions
