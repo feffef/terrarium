@@ -8,108 +8,93 @@ disable-model-invocation: true
 Its approval covers only the steps below (ADR-0003): it files issues and
 changes nothing in the repo but its own session log.
 
-`harvest` files positive ideas the Friction Ledger does not carry, preferring
-those for Tenants, content and the UI; `frictions-to-fixes` owns the pains. A
-Seedling (GLOSSARY.md) is labelled
-`ready-for-human` and waits for a Trusted user's green light. State lives in the
-Seedlings themselves: a `Harvested:` key line on any issue marks its entry as
-taken, so a rerun or a missed run files each entry once. The helper is
-`pnpm exec tsx .agents/skills/harvest/scripts/harvest.ts`; below it is `harvest`.
+Goal: turn the last 7 days of ideas and learnings that nobody has filed, built
+or rejected into Seedlings (GLOSSARY.md) a Trusted user can green-light. Prefer
+ideas for Tenants, content and the UI; `frictions-to-fixes` owns the pains. A
+Seedling is labelled `ready-for-human`. A `Harvested:` key line on any issue
+marks its entry as taken, so each entry is filed once. The helper is
+`pnpm exec tsx .agents/skills/harvest/scripts/harvest.ts`; below it is
+`harvest`. The argument `ideas` or `learnings` harvests that kind alone; with
+none, both.
 
-The argument `ideas` or `learnings` harvests that kind alone; with none, the run
-harvests both.
-
-1. **Extract.** `harvest extract --out <scratchpad>/harvest-extract.json`, plus
-   `--kind ideas` or `--kind learnings` when the run has that argument.
-   It lists unharvested entries from the last 7 days (archived logs
-   included), newest first within a kind, the kinds alternating, idea first.
-   Then redirect `harvest list <scratchpad>/harvest-extract.json` to
-   `<scratchpad>/harvest-list.txt` and read it with Read in pages of about 150
-   lines until its last line: every entry in that order, with each session's
-   start, PRs, goal, outcome and source file printed once before its first
-   entry. It holds everything steps 2 and 3 read; use `jq` on the JSON only for
-   more on an entry (the list's last lines show how). Done when you have the
-   counts per kind and the last entry's number equals the count `extract`
-   printed.
-2. **Cluster.** Merge near-duplicate entries into clusters, taking
-   entries from the top, and label each cluster **product** (what a visitor or
-   the owner sees or uses on the site: a Tenant, its content, the UI) or
-   **workflow** (how agents are instructed, fenced or equipped: `CLAUDE.md`,
-   rules, ADRs, Skills, guards, hooks, the gate, scripts agents run).
-   Stop when step 4's quota is filled or 30 clusters have been checked; write why
-   as `stopped: <why>` atop step 3's file.
+1. **Extract.** `harvest extract --out <scratchpad>/harvest-extract.json`
+   (add `--kind ideas` or `--kind learnings` for an argument). Redirect
+   `harvest list <that file>` to `<scratchpad>/harvest-list.txt` and read all of
+   it with Read, about 150 lines a page. Done when the last entry's number
+   equals the count `extract` printed.
+2. **Cluster.** Merge near-duplicate entries into clusters, from the top of the
+   list, each labelled **product** (what a visitor or the owner sees or uses: a
+   Tenant, its content, the UI) or **workflow** (how agents are instructed,
+   fenced or equipped: `CLAUDE.md`, rules, ADRs, Skills, guards, hooks, the
+   gate, scripts agents run). Keep going until step 4's quota is filled or 30
+   clusters are checked. The run has no budget cap, so never stop for cost,
+   time or tiredness. Start step 3's file with exactly `stopped: quota` or
+   `stopped: 30 clusters`.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
-   cluster: a `## <name>` line, then `label:`
-   (product or workflow), `entries:` (their numbers, comma-separated),
-   `sessions:` (a count), one `field: evidence` line per test below (`unbuilt`,
-   `unfiled`, `unrejected`, `ledger`, `unacted`, and `simplifying` for a
-   workflow cluster only) and `verdict:` `open` or `dropped <test>`.
-   A dropped cluster needs only the failed test's evidence. Evidence is what you
-   read or ran, and a search that printed nothing is not evidence until you know
-   its pattern can match. Do not filter script output with `head` or `tail`.
-   Redirect `harvest digest --extract <extract.json>` to
-   `<scratchpad>/harvest-digest.txt` once and read it in pages of about 200
-   lines until its last line: the owner's rulings, every issue title with its
-   state and close reason, every Ledger summary. Judge each cluster against
-   it. Step 4 starts only when
-   `harvest check-clusters <that file> --extract <extract.json>` passes. A
-   cluster is open when all of these hold:
+   cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
+   (comma-separated numbers), `sessions:` (a count), one `field: evidence` line
+   per test below (`unbuilt`, `unfiled`, `unrejected`, `ledger`, `unacted`, and
+   `simplifying` for a workflow cluster only) and `verdict:` `open` or
+   `dropped <test>`. A dropped cluster needs only the failed test's evidence.
+   Evidence is what you read or ran; a search that printed nothing counts only
+   once you know its pattern can match. Never filter script output with `head`
+   or `tail`. Redirect `harvest digest --extract <extract.json>` to
+   `<scratchpad>/harvest-digest.txt` once and read it all, about 200 lines a
+   page (the owner's rulings, every issue title with state and close reason,
+   every Ledger summary), and judge each cluster against it. Step 4 starts only
+   when `harvest check-clusters <that file> --extract <extract.json>` passes.
+   A cluster is open when all of these hold:
    - **Unbuilt.** Name the file or symbol it would change and read it now. Run
-     `pnpm exec tsx scripts/git/list-merges-since.ts` from its session's start
-     (`started` in the list). For a learning, grep `CLAUDE.md`, `.claude/rules/`, `docs/agents/`
-     and the Skills for the fact itself.
-   - **Unfiled.** Entries the list marks "same session in issues" were possibly
-     reworded: read those issues. A digest issue on the cluster's topic: closed
-     `completed` settles the cluster, `not_planned` rejects it. Any other closed
+     `pnpm exec tsx scripts/git/list-merges-since.ts` from its session's
+     `started` time. For a learning, grep `CLAUDE.md`, `.claude/rules/`,
+     `docs/agents/` and the Skills for the fact itself.
+   - **Unfiled.** Read the issues behind entries the list marks "same session
+     in issues": they may be reworded. A digest issue on the topic closed
+     `completed` settles the cluster; `not_planned` rejects it; any other closed
      issue goes in the Seedling as the reason to reopen.
-   - **Unrejected.** No ruling, no `wontfix` issue, and not under an open
-     Prune Trial (`pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts
+   - **Unrejected.** No ruling, no `wontfix` issue, and not under an open Prune
+     Trial (`pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts
      <files or words>`).
-   - **Beyond the Ledger.** A digest ledger entry that names the cluster's
-     problem, whatever its status, means `frictions-to-fixes` owns it.
-     A cluster the Ledger covers in part stays, narrowed to the part it misses.
+   - **Beyond the Ledger.** A digest ledger entry that names the problem, in
+     any status, means `frictions-to-fixes` owns it. A cluster the Ledger covers
+     in part stays, narrowed to the part it misses.
    - **Simplifying** (workflow clusters only; a product cluster that adds files
-     is welcome). An idea gives the Platform a capability it lacks or
-     makes it simpler, and retires as much as it adds: a new flag, file, check or
-     concept names the one it replaces. A learning is a fact for its home doc:
-     it passes when the doc lacks it and two sessions raised it or it cost one a
-     wrong turn.
+     is welcome). An idea gives the Platform a capability it lacks or makes it
+     simpler, and retires as much as it adds: a new flag, file, check or concept
+     names the one it replaces. A learning passes when its home doc lacks the
+     fact and two sessions raised it or it cost one a wrong turn.
    - **Unacted.** Its source log's `prs` and outcome do not show the session
      already did it.
 4. **File one Seedling per passing cluster,** at most 10 in total and, when
-   harvesting both kinds, 5 per kind, unless the other kind has fewer passing
-   (then it fills the rest). At most 3 of them are workflow clusters, however
-   few product clusters passed. A cluster that joins ideas and learnings counts
-   toward the kind of most of its entries, ties to idea; its product or workflow
-   label still decides the 3-workflow cap. Learnings that belong in one doc
+   harvesting both kinds, 5 per kind (the other kind fills what one leaves
+   unused). At most 3 are workflow clusters. A cluster that mixes kinds counts
+   toward the kind of most of its entries, ties to idea. Learnings for one doc
    share one Seedling. Read `docs/agents/issue-tracker.md` and
    `triage-labels.md` first, once. For each:
    - Read what `harvest block <extract.json> <n> [n...]` prints to stderr for
      its entries: the entry alone lacks the story.
    - Write the body to a scratchpad file as [`body-template.md`](body-template.md)
-     says (read it first).
-   - If the Seedling would add or change what visitors or the owner see, list
-     the three questions of `clear-backlog` §2 as its open questions.
+     says (read it first). If the Seedling changes what visitors or the owner
+     see, list the three questions of `clear-backlog` §2 as its open questions.
    - `harvest check-body <file> --extract <extract.json> --title "Seedling: ..."`
      must print `ok`.
    - Post it through MCP `issue_write` with that title, the label
      `ready-for-human` and its area labels (`auto-triage`'s "Area labels").
    - `harvest check-posted <number> <file>` must print that the issue stores the
-     checked keys. On a mismatch repair once with `issue_write` update and the
-     file's full body (an update replaces the description), check again, and
-     stop the run naming the issue if it still fails.
+     checked keys. On a mismatch, repair once with `issue_write` update and the
+     file's full body (an update replaces the description) and check again; if
+     it still fails, stop the run naming the issue.
    Done when every filed issue's stored keys equal its file's keys and you have
    listed every number.
-5. **Retro.** Read and follow `.agents/skills/retro/SKILL.md` (it is installed and
-   never edited; read the file, the Skill tool refuses a model call of it), applied to
+5. **Retro.** Read and follow `.agents/skills/retro/SKILL.md` (installed, never
+   edited; read the file, the Skill tool refuses a model call of it), applied to
    this run and limited to this Skill's steps, `body-template.md` and the
-   helper; problems elsewhere stay Frictions in the session log. Skip a candidate
-   an open issue or open Ledger entry holds, naming it. Its final step, to
-   present candidates, becomes one more Seedling in the retro's order of
-   severity, outside step 4's caps, titled `Seedling: retro ...` and keyed
-   `Harvested: <your session id> retro`
-   (`check-body` accepts that key alone). Write, check, post and verify it as
-   step 4's bullets say. Nothing to file: say so.
-6. **Close.** Invoke `close-session` once; done when it has run. Its summary
-   counts the clusters checked, passed and dropped. A run where nothing passed
-   says so and files no issue.
+   helper; problems elsewhere stay Frictions in the session log. Skip a
+   candidate an open issue or open Ledger entry holds, and name it. Its final
+   step becomes one more Seedling, outside step 4's caps, titled
+   `Seedling: retro ...` and keyed `Harvested: <your session id> retro`
+   (`check-body` accepts that key alone), written, checked, posted and verified
+   as in step 4. Nothing to file: say so.
+6. **Close.** Invoke `close-session` once. Its summary counts the clusters
+   checked, passed and dropped. A run where nothing passed says so and files no
+   issue.

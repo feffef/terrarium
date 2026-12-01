@@ -110,3 +110,30 @@ trials:
       stopped. Compare the share of `prepush-gate-review-skipped` with
       `friction-rates.ts`; a clear rise is damage. NOT damage: a `merge-pr.ts`
       refusal doing its job.
+  - problem: >
+      `.agents/skills/harvest/SKILL.md` plainly rewritten (-140 words: 1149 ->
+      1009 by `wc -w`; -15 lines by `git diff --numstat`, 68 added, 83 deleted):
+      a goal sentence added, step 1 and 3 shortened, step 2's free-text
+      `stopped: <why>` replaced by the two forms the Skill allows
+      (`stopped: quota`, `stopped: 30 clusters`) with "no budget cap, never stop
+      for cost" (#3729); every step number, test, cap and helper command kept
+      (`body-template.md` cites "harvest step 4"). Chosen because the user asked
+      for this Skill in-session (#3729 follow-up), so the criterion-1 search
+      subagent did not run. `trial-territory.ts` run this run on the Skill and
+      its script: no overlap. `harvest.ts` still accepts any `stopped:` line:
+      changing it is not a prune, so #3729 keeps the hook fix.
+    territory:
+      paths:
+        - ".agents/skills/harvest/SKILL.md"
+      keywords:
+        - harvest
+        - stopped reason
+    opened: 2026-12-01
+    proven: false
+    check: >
+      Damage is a major or blocker Friction where a harvest run stopped early
+      on a reason the cut text would have ruled out, skipped a step or test it
+      carried, or filed past a cap. Compare the shares of
+      `harvest-first-pass-shallow` and `harvest-list-read-cost` with
+      `friction-rates.ts`; a clear rise is damage. NOT damage: a stop line that
+      names one of the two allowed forms, or a drop for a failed test.
