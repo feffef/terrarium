@@ -147,8 +147,8 @@ observations:
       Window check of the two sessions that used it, 11-28 to 11-30,
       from their logs only; this
       Skill is not in the
-      behaviour checks, SKILL.md has no changes in the window and the
-      audit read no raw events, so delivery is judged from what the
+      behaviour checks, SKILL.md changed only in two 11-27 audit-docs edits
+      (c18d36ec0, ee90d1a8f), before both runs, and the audit read no raw events, so delivery is judged from what the
       sessions say. session_013zxzeNjMkETRciBPKPEja5 (11-28) lists it
       among its Skills with the reason "found the owner-merge
       notification record in Po4m", which is the case the Skill exists
