@@ -36,7 +36,7 @@ describe('the PR-subscribe Stop hook', () => {
   })
   const bash = (command: string) => tool('Bash', { command })
   const gh = 'gh api repos/feffef/terrarium/pulls'
-  it.each([`${gh} -X POST -f title=t`, `${gh} --method POST --input body.json`, `${gh} -f title=t -f head=b -f base=main`, `${gh} -F title=t`, `${gh} -XPOST -f title=t`, 'gh api \\\n  repos/feffef/terrarium/pulls \\\n  -f title=t'])(
+  it.each([`${gh} -X POST -f title=t`, `${gh} --method POST --input body.json`, `${gh} --input body.json`, `${gh} -f title=t -f head=b -f base=main`, `${gh} -F title=t`, `${gh} -XPOST -f title=t`, 'gh api \\\n  repos/feffef/terrarium/pulls \\\n  -f title=t'])(
     'blocks a PR opened through gh api: %s',
     (command) => {
       expect(JSON.parse(run(false, [bash(command)])).decision).toBe('block')

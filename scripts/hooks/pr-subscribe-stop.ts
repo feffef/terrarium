@@ -16,7 +16,7 @@ import { extractTrace } from '../session/transcript-trace.ts'
 const PULLS = /\bgh api\b(?:[^\n]|\\\n)*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
 const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
-const FIELD = /\s(?:-[fF]|--(?:raw-)?field)\b/
+const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
 
 function opensPrViaGh(records: Record<string, unknown>[]): boolean {
   return records.some((rec) => {
