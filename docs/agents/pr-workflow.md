@@ -9,32 +9,29 @@ The `mcp__github__*` tool surface (retries, polling, overflow traps):
 
 ## Review before opening the PR
 
-Push early; a push opens nothing. Open the PR only after these steps, in this
-order. Exempt: a session-log commit, and a Skill whose own steps review the diff
-before the PR (`midden-catalogue` §4).
+Push early; a push opens nothing. Open the PR only once the head you push has
+been reviewed and `pnpm gate:scoped` passed on it, in this order. Exempt: a
+session-log commit, and a Skill whose own steps review the diff before the PR
+(`midden-catalogue` §4).
 
 1. Name the test or gate step that fails if this change regresses. If none
    would, add a test, or the PR needs a human merge (ADR-0004).
 2. Check no PR exists for the branch, then commit.
-3. Review the commit. Run
-   `pnpm exec tsx scripts/github/verdict-line.ts --review-call` and make the
-   [`code-review`](../../.agents/skills/code-review/SKILL.md) call it prints,
-   in the checkout that holds the commit: `merge-pr.ts` looks for its sha in
-   your transcript (recipe step 5). A simple change gets your own read of its
-   full diff instead.
-4. Fix the findings, then review each fix as in step 3.
-5. Run `pnpm gate:scoped` on the final head; edit nothing while it runs.
-6. Push that head, then open the PR.
-
-**Done when** the PR is open on a head that `code-review` reviewed (or that
-passed your own read of a simple diff) and `gate:scoped` passed.
+3. Review the commit: run `pnpm exec tsx scripts/github/verdict-line.ts --review-call`
+   and make the [`code-review`](../../.agents/skills/code-review/SKILL.md) call
+   it prints, in the checkout that holds the commit (`merge-pr.ts` looks for its
+   sha in your transcript, recipe step 5). A simple change gets your own read of
+   its full diff instead.
+4. Fix the findings, and review each fix as in step 3.
+5. Run `pnpm gate:scoped` on the final head; edit nothing while it runs. Then
+   push that head and open the PR.
 
 The gate skips `test`, `build` and `test:e2e` for some Markdown-only changes
 (`scripts/gate/gate.ts` has the exact paths), so a unit test that reads a
 Markdown file can fail first on `main`.
 
-**A simple change.** Count it; don't judge by how plain it looks. It is simple
-only when all of these hold:
+**A simple change.** Count it; don't judge by how plain it looks. All of these
+must hold:
 
 - at most 2 files and 10 lines, each file counting the larger of its added and
   deleted lines;
@@ -45,12 +42,11 @@ only when all of these hold:
   or token-estimate restamp), or the meaning of a Skill, rule, ADR or agent doc
   (a typo, rewrap, or broken link or path is fine).
 
-`merge-pr.ts` checks the first three bullets. A follow-up commit after a review
-takes the same test; a larger one gets `code-review` on its own diff.
-
-A later push to an open PR that changes only prose or docs may skip
-`gate:scoped` and rely on CI's gate. If `gate:scoped` passed but CI failed,
-check for base drift, then log a `major` Friction.
+`merge-pr.ts` checks the first three. A follow-up commit after a review takes the
+same test; a larger one gets `code-review` on its own diff. A later push to an
+open PR that changes only prose or docs may skip `gate:scoped` and rely on CI's
+gate; if `gate:scoped` passed but CI failed, check for base drift, then log a
+`major` Friction.
 
 ## Assembling several stories into one integration PR
 
@@ -73,16 +69,16 @@ see how correct stories interact (#1421). Don't re-review each story.
    as-is": the merge must never be the only trace. End it with the pasted output
    of `pnpm exec tsx scripts/github/verdict-line.ts <pr-number>`, run in the
    checkout holding the reviewed head (or add `--sha <the SHA in the builder's
-   GATE line>`). Its `Reviewed:` line names the sha `code-review` ran on. After
-   only your own read of a simple diff, add `--own-read`; `merge-pr.ts` refuses it
-   unless the diff passes the simple-change test. If you pushed after
-   the review, end with `Reviewed: <reviewed sha>` (`--sha`, without the PR
-   number) and `Own-read: <head>`, accepted when the review is in your
-   transcript and the fix is simple; a fix that isn't simple needs a new
-   `code-review` and verdict. Post it as `event=COMMENT` or `add_issue_comment`,
-   never an APPROVE review: on a fork PR that would fake the human merge
-   authority [`guest-contributions.md`](./guest-contributions.md) reserves. With
-   no `mcp__github__*` tools, post it through `gh api`
+   GATE line>`); its `Reviewed:` line names the sha `code-review` ran on. After
+   only your own read of a simple diff, add `--own-read`; `merge-pr.ts` refuses
+   it unless the diff is simple. If you pushed a simple fix after the review, end
+   with `Reviewed: <reviewed sha>` (`--sha`, no PR number) and `Own-read: <head>`,
+   accepted when that review is in your transcript and the fix is simple;
+   a fix that isn't simple needs a new `code-review` and verdict. Post it as
+   `event=COMMENT` or `add_issue_comment`, never an APPROVE review: on a fork PR
+   that would fake the human merge authority
+   [`guest-contributions.md`](./guest-contributions.md) reserves. With no
+   `mcp__github__*` tools, use `gh api`
    ([`github-integration.md`](./github-integration.md)).
 5. Land through `scripts/github/merge-pr.ts <pr-number>`, the only merge path;
    never call `enable_pr_auto_merge`. It refuses what it can see (its header
