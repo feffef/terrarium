@@ -805,6 +805,13 @@ describe('docsReadViaShell (issues #1074, #1545)', () => {
         expect(trace.docsReadViaShell, file).toEqual([])
       }
     })
+
+    it('skips .throwaway, so a repo copy there never turns a real doc line into a sink line', () => {
+      const root = mkdtempSync(join(tmpdir(), 'doc-index-'))
+      for (const d of ['docs', '.throwaway/c/docs']) mkdirSync(join(root, d), { recursive: true })
+      for (const f of ['docs/a.md', '.throwaway/c/docs/a.md']) writeFileSync(join(root, f), 'A sufficiently long and distinctive line of doc prose.\n')
+      expect(new Set(loadDocLineIndex(root).byLine.values())).toEqual(new Set(['docs/a.md']))
+    })
   })
 })
 
