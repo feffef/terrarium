@@ -111,20 +111,19 @@ trials:
       `friction-rates.ts`; a clear rise is damage. NOT damage: a `merge-pr.ts`
       refusal doing its job.
   - problem: >
-      `.agents/skills/harvest/SKILL.md` plainly rewritten (-140 words: 1149 ->
-      1009 by `wc -w`; -15 lines by `git diff --numstat`, 68 added, 83 deleted):
-      a goal sentence added, step 1 and 3 shortened, step 2's free-text
-      `stopped: <why>` replaced by the two forms the Skill allows
-      (`stopped: quota`, `stopped: 30 clusters`) with "no budget cap, never stop
-      for cost" (#3729); every step number, test, cap and helper command kept
-      (`body-template.md` cites "harvest step 4"). Chosen because the user asked
-      for this Skill in-session (#3729 follow-up), so the criterion-1 search
-      subagent did not run. `trial-territory.ts` run this run on the Skill and
-      its script: no overlap. `harvest.ts` still accepts any `stopped:` line:
-      changing it is not a prune, so #3729 keeps the hook fix. Sonnet probe
-      pinned to 31a799a7d53b passed on the stop rule (refused a cost stop,
-      wrote the exact line); its gaps (which clusters the cap cuts, retro when
-      nothing passed) were in the old text too.
+      `.agents/skills/harvest/SKILL.md` plainly rewritten (-141 words: 1149 ->
+      1008 by `wc -w`; -15 lines by `git diff --numstat`, 68 added, 83 deleted):
+      a plain rewrite, not a goal-only cut: a goal sentence added, steps 1 and
+      3 to 6 reworded (helper-output descriptions dropped), step 2's free-text
+      `stopped: <why>` replaced by `stopped: quota` or `stopped: 30 clusters`
+      with "no budget cap, never stop for cost" (#3729); every step number,
+      test, cap and helper command kept (`body-template.md` cites "harvest
+      step 4"). Chosen because the user asked for this Skill in-session, so the
+      criterion-1 search subagent did not run. `trial-territory.ts` run this
+      run: no overlap. `harvest.ts` still accepts any `stopped:` line; changing
+      it is not a prune, so #3729 keeps the hook fix. Sonnet probe pinned to
+      31a799a7d53b passed on the stop rule; its gaps (which clusters the cap
+      cuts, retro when nothing passed) were in the old text too.
     territory:
       paths:
         - ".agents/skills/harvest/SKILL.md"

@@ -27,8 +27,8 @@ none, both.
    Tenant, its content, the UI) or **workflow** (how agents are instructed,
    fenced or equipped: `CLAUDE.md`, rules, ADRs, Skills, guards, hooks, the
    gate, scripts agents run). Keep going until step 4's quota is filled or 30
-   clusters are checked. The run has no budget cap, so never stop for cost,
-   time or tiredness. Start step 3's file with exactly `stopped: quota` or
+   clusters are checked. The run has no budget cap, so never stop for cost
+   or time. Start step 3's file with exactly `stopped: quota` or
    `stopped: 30 clusters`.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
    cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
