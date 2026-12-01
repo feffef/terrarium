@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-19"
     summary: "pr-workflow.md's pre-PR section now asks the author to name the test or gate step that would fail on a regression, else add a test or expect a human merge (ADR-0004)."
 occurrences:
-  - session: session_013zxzeP4NViUQL8i9LwF7Nj
-    date: "2026-11-16"
-    severity: moderate
-    description: "Recognised only after opening the PR that ADR-0004 reserves a human merge for changes no test observes; no test asserted the rendered row text, so I needed a verdict, an owner question, a second review and a second gate run."
-    solution: "At the pre-PR step, check the diff against ADR-0004's untested-behaviour exception and add the missing e2e or unit assertion before the first push."
   - session: session_013zxzeRjfC32pkbUMmiaMnN
     date: "2026-11-18"
     severity: nit

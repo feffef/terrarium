@@ -1,0 +1,18 @@
+name: parallel-prs-same-file-conflict
+surface: safe
+summary: Several PRs from one run edited the same file, so the later ones conflicted once the first merged and cost a hand-resolved merge and a repeat gate or review.
+cause: "A run splits work into parallel branches whose diffs overlap (a shared page or memory file) and merges them one after another; after the first merge the others conflict, and merging main in adds files that void an Own-read or earlier gate. Signals: 'went conflicting after PRs ... merged', 'three PRs each edited the same page', 'merge-pr refused an Own-read', 'second full gate'."
+status: open
+notes: |-
+  2026-12-01 design: dropped: clear-backlog's grouping rule is right (the split was a merge-routing choice); sequencing glassbox-curate runs trades throughput for conflicts, a human's choice; cost is one extra gate or review
+occurrences:
+  - session: session_013zxzeSjSaBBU2LWJNdDRS2
+    date: "2026-11-28"
+    severity: minor
+    description: "PR 3771 went conflicting after PRs 3769 and 3770 merged, though the overlap was predicted; it cost a hand-resolved merge, a typecheck, e2e and a second full gate."
+    solution: "When grouping branches that share a file, build them in sequence or merge the sibling first, instead of gating both from the same base."
+  - session: session_013zxzeSBrXPCYmTQHuvpY5i
+    date: "2026-11-30"
+    severity: minor
+    description: "Three PRs each edited the same memory page, so the second merge conflicted, and merging main added files that made merge-pr refuse an Own-read and demand a fresh code-review."
+    solution: "Have glassbox-curate say to merge each PR before opening the next on the memory page, or to expect a review of the merge head."

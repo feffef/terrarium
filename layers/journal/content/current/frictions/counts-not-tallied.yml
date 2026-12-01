@@ -26,26 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzeQE5BDH58h5e21zafo
-    date: "2026-11-15"
-    severity: minor
-    description: "I first posted wrong finding counts (10 findings, 1 CONFIRMED) in the PR body and verdict comment, counted from memory; I recounted and corrected both."
-    solution: "Count verdicts from the checker's table before writing the body (CLAUDE.md Verify before you state)."
-  - session: session_013zxzePH9gQTPAHjR7vCj71
-    date: "2026-11-15"
-    severity: minor
-    description: "Posted the issue 3017 comments with miscounts and one wrong claim about which agents said what, and fixed them by editing the comments three times."
-    solution: "Recompute every count from the log with a command, and re-read each claim against the replies, before posting."
-  - session: session_013zxzePNLUgD6AbfEmXykEJ
-    date: "2026-11-15"
-    severity: nit
-    description: "I told the owner 26 Skills had observations; the actual count was 23. Corrected the next message."
-    solution: "Count with a script before stating a number, as CLAUDE.md says."
-  - session: session_013zxzeQESWGW1qj9P1Egphc
-    date: "2026-11-15"
-    severity: minor
-    description: "I tallied and relayed about fifteen sets of self-reported counts by hand; each was marked unverified, but one figure (sessions with a passing backed) was wrong and had to be corrected."
-    solution: "Have sessions post structured counts and sum them with a script, not by hand in the reply."
   - session: session_013zxzeSgAcwDrJXAMFAC4Qf
     date: "2026-11-17"
     severity: nit
@@ -96,3 +76,8 @@ occurrences:
     severity: minor
     description: "Copied many subagent counts and attributions into notes without recounting them; I marked the key ones unverified but did not recheck each against its source."
     solution: "Have subagents give a command per count, and recount only the ones a note's verdict rests on."
+  - session: session_013zxzePKUaYV51pcSWHiRHj
+    date: "2026-11-30"
+    severity: minor
+    description: "I wrote -155 words in the trial entry by hand; wc -w gave -234 (1172 to 938). Both reviewers caught it."
+    solution: "Compute the delta with a command before writing it, as the Skill says for the line delta."

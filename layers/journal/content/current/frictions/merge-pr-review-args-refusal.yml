@@ -4,8 +4,6 @@ summary: A code-review call made with hand-written args (no sha, or a sha that d
 cause: "merge-pr.ts accepts a verdict only when the code-review call's args name the reviewed head sha (review-proof.ts looks for a 7-40 hex sha); a session that called code-review with bare origin/main or hand-written args was refused at merge and had to re-run review. Since PR #3591 a guard denies a call with no sha at all (see review-call-sha-guard-denial), so what remains is hand-written args whose sha does not match the head. Signals: 'merge-pr.ts refused', 'head sha', 'printed args', 'hand-written args'."
 status: open
 related:
-  - entry: verdict-line-asserts-unchecked-review
-    rule: The verdict claimed a review that never ran and merge-pr.ts accepted it; here merge-pr.ts refused and the cost was a retry.
   - entry: merge-pr-review-args-amend-after-printing
     rule: That entry is a review call whose sha went stale after an amend or rename; here the args named no sha at all.
   - entry: merge-pr-own-read-refusal

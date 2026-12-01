@@ -9,6 +9,8 @@ ref: "issue #1499 closed 2026-10-12 by PR #1825, but #1499 is the worktree-isola
 related:
   - entry: double-background
     rule: "The call is run_in_background: true plus a trailing & or nohup."
+  - entry: subagent-background-guard-refuses-wait
+    rule: A subagent's background or Monitor call was refused by the subagent guard, with a long gate to outlast.
 notes: |-
   2026-10-20 design: a CLAUDE.md clause (end your turn; the notification wakes you) dropped: the guard denials already name the alternative, each occurrence costs a call or two, and the clause would cost words in every session.
   2026-10-25 design: no change: the five later occurrences are all nits that cost one denied call each and recovered by the denial's own message, no guard changed since 10-20, ScheduleWakeup is a harness tool we cannot hide, and the CLAUDE.md clause would still cost words in every session.
@@ -17,21 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeQsCq5g9jeQpmsULPZ
-    date: "2026-11-16"
-    severity: nit
-    description: "A Monitor loop using pgrep -f matched its own command line and ended at once, giving a false idle signal."
-    solution: "CLAUDE.md already warns against pgrep -f; wait on the agent notification instead."
-  - session: session_013zxzeNd2Fg2jp3GvNmr9mb
-    date: "2026-11-15"
-    severity: nit
-    description: "I used pgrep -f to find a preview PID for stopping it, against CLAUDE.md's pgrep -f warning; the server was already gone."
-    solution: "Capture the PID printed by preview start."
-  - session: session_013zxzeP4NViUQL8i9LwF7Nj
-    date: "2026-11-16"
-    severity: nit
-    description: "Waited on a background capture with an until-loop over pgrep -f, which CLAUDE.md says never to do because it matches itself; it happened to finish."
-    solution: "Wait on the task's completion notification or a log-file marker, as CLAUDE.md says; a guard could deny pgrep -f in an until loop."
   - session: session_013zxzeSzFoDpB5RtwFTLdo8
     date: "2026-11-18"
     severity: nit
@@ -107,3 +94,13 @@ occurrences:
     severity: nit
     description: "A foreground sleep to wait for the build was blocked, costing a retry and a Monitor setup."
     solution: "In .claude/skills/visitor-loop/SKILL.md step 1 say to run pnpm build in the background with a log and wait with Monitor."
+  - session: session_013zxzeSBrXPCYmTQHuvpY5i
+    date: "2026-11-30"
+    severity: nit
+    description: "ScheduleWakeup was blocked by the loop-only guard because this was a scheduled run, not a /loop session; the skill's wait advice assumes it."
+    solution: "Say in glassbox-curate that a scheduled run waits by ending its turn for subagent notifications."
+  - session: session_013zxzeQsyEFhvsmncJ9JjnA
+    date: "2026-11-30"
+    severity: nit
+    description: "Waited for the fact-check subagent by spawning a dummy agent and by repeated end-of-turn messages instead of just ending the turn once."
+    solution: "End the turn and let the completion notification wake the session."

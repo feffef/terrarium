@@ -14,26 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzeSECfNzcU6b53GPzxG
-    date: "2026-11-15"
-    severity: minor
-    description: "The SubagentStart rule-use hook made all four reviewers run echo twice and judge steered or backed with no evidence; unrelated to the review task."
-    solution: "Ask once, after the work, in the rule-use hook under scripts/hooks/ (exact file unverified)."
-  - session: session_013zxzePoe14MeL6kTvYZMX8
-    date: "2026-11-15"
-    severity: nit
-    description: "SubagentStart rule-use step made read-only visitors spend two Bash echo calls each, reported by the blind visitor's retro (unverified at the hook source)."
-    solution: "Exempt read-only visitor subagents from the rule-use step in the SubagentStart hook."
-  - session: session_013zxzeTChey8pdC2fuTTH7i
-    date: "2026-11-16"
-    severity: minor
-    description: "The rule-use echo hook ran twice for read-only builders and reviewers, reported by 18 of the 20 agents asked, with no use for the work."
-    solution: "Skip the SubagentStart rule-use echo for read-only agents, or make it one call (scripts/hooks)."
-  - session: session_013zxzeRCPF7mHwN6aT8t7RQ
-    date: "2026-11-16"
-    severity: minor
-    description: "The rule-use echo hook asked 18 of 23 small-task or read-only agents for two extra Bash calls each, for rules they judged unrelated; the overhead was reported by builders and reviewers."
-    solution: "Ask for rule-use once at the end, and skip it for read-only reviewers (hook scripts under scripts/hooks)."
   - session: session_013zxzeS9acFkKg79nkVrA5R
     date: "2026-11-17"
     severity: minor

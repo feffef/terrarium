@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "print-ledger-occurrence --append --skip-held skips sessions the entry already holds and prints each skip"
 occurrences:
-  - session: session_013zxzeSyRCdzfotAbmBuiPp
-    date: "2026-11-16"
-    severity: minor
-    description: "Survey report's window start was ambiguous (extract-frictions prefix 2026-11-13T02:27 versus first session 2026-11-12T23:06) and its ledger append refused all 84 triples over 15 held sessions, needing a throwaway filter script."
-    solution: "Print one canonical window start; let print-ledger-occurrence --append skip held sessions with a flag."
   - session: session_013zxzeSZQpKBLnM3DK1cPRQ
     date: "2026-11-17"
     severity: minor

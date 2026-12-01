@@ -9,16 +9,6 @@ related:
 notes: |-
   2026-11-17 design: commit-msg prints a trailer confirmation. dropped: .githooks is Human-only and the trailer landed in both sessions.
 occurrences:
-  - session: session_013zxzeQESWGW1qj9P1Egphc
-    date: "2026-11-15"
-    severity: nit
-    description: "Did not check that the commit trailer landed on my third commit, which ADR-0017 asks for; the first two were checked and my message carried the trailer."
-    solution: "Have the commit-msg hook or a Stop check report a missing Claude-Session trailer."
-  - session: session_013zxzeP4NViUQL8i9LwF7Nj
-    date: "2026-11-16"
-    severity: nit
-    description: "Checked the ADR-0017 commit trailer on the first commit only, not on the two follow-up commits, though git-conventions asks for the check after each."
-    solution: "Have the commit-msg hook print a one-line trailer confirmation so each commit shows it landed."
   - session: session_013zxzeSgAcwDrJXAMFAC4Qf
     date: "2026-11-17"
     severity: nit

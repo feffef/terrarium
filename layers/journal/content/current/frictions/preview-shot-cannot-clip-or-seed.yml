@@ -6,21 +6,13 @@ status: open
 related:
   - entry: preview-dev-server-stale-or-unhydrated
     rule: The dev server showed old code, old CSS or an unhydrated page.
+  - entry: sample-shown-to-owner-incomplete
+    rule: The agent's own shot choice left the sample flawed, not a tool limit.
 fixes:
   - pr: 3166
     date: "2026-11-12"
     summary: "preview.ts shot and review take a repeatable --storage KEY=VALUE that seeds localStorage before the page loads; clipping one element is not covered."
 occurrences:
-  - session: session_013zxzePH9gQTPAHjR7vCj71
-    date: "2026-11-15"
-    severity: minor
-    description: "Previewing needed a temporary copy of a real log in the content folder and a hand-written Playwright script, and the original card's head was not clickable, so no side-by-side shot."
-    solution: "A preview option that takes a fixture session log and expands a named card would spare the manual steps."
-  - session: session_013zxzeNd2Fg2jp3GvNmr9mb
-    date: "2026-11-15"
-    severity: minor
-    description: "Finding a log with the new values took three screenshot-script runs; the feed holds 180 cards and a card id lookup timed out."
-    solution: "A preview flag or script that opens a card by session id."
   - session: session_013zxzePBxPjfMQRm8C4FwqZ
     date: "2026-11-18"
     severity: nit

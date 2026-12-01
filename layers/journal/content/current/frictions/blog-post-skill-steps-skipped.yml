@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-15"
     summary: "blog-post Steps now say run every step, skip only when the owner names it, ask if unsure"
 occurrences:
-  - session: session_013zxzeQ65iPt7YSAHWJBs1q
-    date: "2026-11-15"
-    severity: minor
-    description: "I ran the fact-check before code-review, against the Skill's order (commit, review, then fact-check); review then changed the post, so the checker ran twice more."
-    solution: "Follow step 9's order: code-review first, then dispatch the fact-checker on the reviewed text."
   - session: session_013zxzePjedjMk4SeDKFvzPt
     date: "2026-11-17"
     severity: minor

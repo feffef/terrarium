@@ -36,31 +36,6 @@ fixes:
     date: "2026-11-13"
     summary: "gate-edit-guard.ts also denies git add, stash, checkout and reset (not only commit) while a gate runs, per worktree; scripted Bash writes are left alone."
 occurrences:
-  - session: session_013zxzePH9gQTPAHjR7vCj71
-    date: "2026-11-15"
-    severity: minor
-    description: "Started pnpm gate:scoped before running code-review, so the gate-edit guard blocked the review fixes and I had to stop the gate and rerun it."
-    solution: "Follow pr-workflow order, review first, then gate only on the final head; the doc already says it."
-  - session: session_013zxzePNLUgD6AbfEmXykEJ
-    date: "2026-11-15"
-    severity: minor
-    description: "I edited audit-skills SKILL.md while gate:scoped was running, which aborted it before e2e and cost a full re-run."
-    solution: "Read the pr-workflow rule that nothing may change during a gate before starting one; finish all edits first."
-  - session: session_013zxzeRzd6VkoZYwUYQuzAn
-    date: "2026-11-16"
-    severity: nit
-    description: "Tried to commit while gate:scoped ran in the background; the gate-edit guard blocked it and I had to wait a turn."
-    solution: "Commit before starting the gate, or wait for the gate before staging."
-  - session: session_013zxzeP4NViUQL8i9LwF7Nj
-    date: "2026-11-16"
-    severity: nit
-    description: "Started pnpm gate:scoped before the code-review finished; pr-workflow orders review, fixes, then the gate on the final head, so a review fix would have wasted a full gate run."
-    solution: "State in pr-workflow that the gate starts only after review findings are fixed, or accept a concurrent start when the diff is under review."
-  - session: session_013zxzeRCPF7mHwN6aT8t7RQ
-    date: "2026-11-16"
-    severity: minor
-    description: "The #3386 builder ran the gate on an uncommitted test fix, so HEAD moved afterwards. That forced a reviewer re-check and a second full gate, about ten extra minutes."
-    solution: "Tell the builder in its rules to commit before it gates, or to gate only a clean tree."
   - session: session_013zxzeSgAcwDrJXAMFAC4Qf
     date: "2026-11-17"
     severity: minor

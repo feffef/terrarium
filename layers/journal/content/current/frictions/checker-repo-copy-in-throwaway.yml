@@ -1,0 +1,12 @@
+name: checker-repo-copy-in-throwaway
+surface: safe
+summary: A checker subagent unpacked a full repo copy under .throwaway/, so a Platform spec that scans the repo failed the first gate run on a test the diff could not affect.
+cause: "CLAUDE.md sends throwaway scripts to .throwaway/<name>/; a checker given a repo archive or worktree extracted it there, and tests that walk the tree (transcript-trace.spec) then read the copy and failed; the run lost a full gate and a diagnosis. Signals: 'extracted a full repo copy into .throwaway/', 'transcript-trace.spec failed', 'a test my diff could not affect'."
+status: tracked
+ref: "fix dispatched 2026-12-01: skip .throwaway in loadDocLineIndex"
+occurrences:
+  - session: session_013zxzeRrUhtJkaURo2wiDGL
+    date: "2026-12-01"
+    severity: moderate
+    description: "A checker subagent extracted a full repo copy into .throwaway/, which made transcript-trace.spec fail, so the first gate:scoped run failed on a test my diff could not affect; it cost a full gate run and a diagnosis."
+    solution: "Tell subagent briefs to keep copies of the repo outside the checkout, or have the filesystem-index test and the gate ignore .throwaway/."

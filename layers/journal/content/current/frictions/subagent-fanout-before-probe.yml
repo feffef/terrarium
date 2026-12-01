@@ -6,6 +6,8 @@ status: open
 related:
   - entry: audit-skills-run-cost
     rule: Agents were dispatched by design, one per Skill, and their replies were short repeats.
+  - entry: github-mcp-tools-retired
+    rule: The cost is a wide fan-out; here the missing GitHub MCP tools are the cause and the fan-out was one symptom.
 notes: |-
   2026-11-10 design: a dispatch-subagents §1 line (probe one before fanning out) dropped: one owner-directed session, the cause is a data omission, and the Skill sits beside an open Prune Trial. Re-raise on a second occurrence.
 occurrences:

@@ -66,3 +66,18 @@ occurrences:
     severity: minor
     description: "Retro, reviewers: the findings-file path and shape were given only in the resume message, and the brief names a StructuredOutput tool a reviewer lacked (their claim, unverified)."
     solution: "Name the findings file path and shape in reviewPrompt() and match its hand-off wording to the reviewer's tools."
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (builder, Standards, Spec reviewers): the three agents met two or three different hand-off channels (StructuredOutput, SubagentHandback, a JSON file plus a one-line reply) and could not tell which applied; a relayed owner line about gh api reached a review-only agent and confused it."
+    solution: "State each turn's hand-off channel in the brief in .claude/workflows/clear-backlog-build.js and leave user-request relays out of review-only briefs."
+  - session: session_013zxzeNdosW5TrJip5GDgzB
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (builder, Both, Standards, Spec): three agents say the brief asks for StructuredOutput on turn one but the harness gives only SubagentHandback on later turns; a relayed owner reply (8 yes) also sat in their briefs as noise."
+    solution: "Name one hand-off mechanism in the brief template of .claude/workflows/clear-backlog-build.js, and drop the relayed owner text from briefs. Reported by the agents, not checked by me."
+  - session: session_013zxzeNXzdg9JZSjxMAvVCz
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (reviewers, unverified file read): first-turn StructuredOutput and the later SubagentHandback are two hand-off channels, and the brief names only the first; reviewers were unsure which to use on re-checks."
+    solution: "Name the single hand-off channel for first-round and re-check turns in reviewPrompt() in .claude/workflows/clear-backlog-build.js."

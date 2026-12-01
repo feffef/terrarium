@@ -10,6 +10,8 @@ ref: "issue #2426 closed not planned on 2026-10-26: the owner accepts the cost. 
 related:
   - entry: double-background
     rule: The call combined run_in_background with a trailing & or nohup.
+  - entry: subagent-background-guard-refuses-wait
+    rule: A subagent's background build was refused, which left only the foreground.
 fixes:
   - pr: 1790
     date: "2026-10-11"
@@ -21,11 +23,6 @@ fixes:
     date: "2026-10-23"
     summary: "Cut long-command backgrounding to one home: CLAUDE.md's Self-verification bullet tightened and blog-post §10's restatement dropped."
 occurrences:
-  - session: session_013zxzeQESWGW1qj9P1Egphc
-    date: "2026-11-15"
-    severity: nit
-    description: "Ran pnpm typecheck in the foreground twice instead of in the background, though CLAUDE.md says to background anything that can take over two minutes."
-    solution: "List pnpm typecheck beside the gate and build in CLAUDE.md's background-run line."
   - session: session_013zxzePp9GLW2F1VvQUhWEy
     date: "2026-11-21"
     severity: minor

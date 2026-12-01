@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "Round 3 was forced by the mechanical 10-line rule after a small refactor; it found only nits and cost two more reviewer agents."
     solution: "Let the orchestrator skip round N+1 when all re-checks are clean and the fix commits add no logic."
+  - session: session_013zxzeRFQoxg8jrLEQazuFF
+    date: "2026-11-30"
+    severity: nit
+    description: "My follow-up commit renamed the post file, so it failed the simple-change test and needed a second full code-review on the new head."
+    solution: "Rename a draft post in the scratchpad before committing, so fixes after review stay one-file prose edits."

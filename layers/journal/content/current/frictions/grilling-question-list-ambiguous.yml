@@ -1,7 +1,7 @@
 name: grilling-question-list-ambiguous
 surface: safe
 summary: Owners answered a grilling question list ambiguously (a bare letter, a number that matched another question, or a reply that skipped some) and the orchestrator had to ask again or guess.
-cause: "The orchestrator's numbered question list gives no lettered options, or numbers drift from the owner's reply, or states a question's scope unclearly, so the owner's short reply ('5a', '11a 12a', 'cut the cluster') cannot be mapped to one question. Signals: 'ambiguous', 'unanswered twice', 'had to ask again', question numbers Q10/Q11 or Q3/Q6 in a long thread."
+cause: "The orchestrator's numbered question list gives no lettered options, or numbers drift from the owner's reply, or states a question's scope unclearly or in the Platform's own jargon, so the owner's short reply ('5a', '1a ... a 6a', 'cut the cluster') cannot be mapped to one question, or the owner says they do not know what the issue was. Signals: 'ambiguous', 'unanswered twice', 'had to ask again', 'jargon', question numbers Q10/Q11 or Q3/Q6 in a long thread."
 status: open
 notes: |-
   2026-11-23 design: lettered-options/scope line dropped: clear-backlog §2 already says label options a), b), c) and one line per issue; grilling is installed (ADR-0015); slips, not a missing rule
@@ -21,3 +21,13 @@ occurrences:
     severity: nit
     description: "Q5 of the grilling list had no lettered options, so the owner's answer '5a' was ambiguous and I had to interpret it as accepting my picks."
     solution: "Label every choice a), b), c) even when the only choice is accept or change; clear-backlog already says so."
+  - session: session_013zxzeNjMkETRciBPKPEja5
+    date: "2026-11-28"
+    severity: minor
+    description: "Q4 on #3729 was written in jargon (watchFor, stop line, clusters); the owner said they did not know what the issue was, costing two rounds."
+    solution: "Open each grill question with one plain sentence on what the thing does, as the Skill asks for one line on what the issue is."
+  - session: session_013zxzeNXzdg9JZSjxMAvVCz
+    date: "2026-11-30"
+    severity: nit
+    description: "I read the owner's reply '1a ... a 6a' as 5a and left Q7 unanswered, so one extra confirmation round was needed before the build."
+    solution: "Number every option line in the grilling format and ask Q7-style catch-alls as a separate final message."

@@ -17,16 +17,6 @@ fixes:
     date: "2026-11-16"
     summary: "Each behaviour-check subagent reads the last 3 days of runs in full plus earlier observations to a budget, and reports a known repeat in one line; which Skills are checked is unchanged."
 occurrences:
-  - session: session_013zxzeS7ZJqB5FMcd5d5fza
-    date: "2026-11-15"
-    severity: minor
-    description: "Subagent reports from 16 per-Skill checks cost about 1.7M subagent tokens and mostly re-confirmed known repeats; I verified only the two I escalated."
-    solution: "Have the scorecard flag Skills whose logs show no new friction so those checks can be skipped or run at lower breadth."
-  - session: session_013zxzePnUYHpbwDsDER2swv
-    date: "2026-11-16"
-    severity: minor
-    description: "Heavy run: 17 subagent reports for a mostly-repeat result; several claims (non-user counts, session ids) were unverifiable from my side and had to be reworded."
-    solution: "Have subagents return only deltas against the earlier observations, with counts checked against the data file."
   - session: session_013zxzeTBn6kP1nZ2KA22n9i
     date: "2026-11-17"
     severity: minor

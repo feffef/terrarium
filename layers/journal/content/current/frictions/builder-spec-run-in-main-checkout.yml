@@ -2,9 +2,11 @@ name: builder-spec-run-in-main-checkout
 surface: safe
 summary: A builder in a worktree ran a spec or a preview from the main checkout instead of its worktree, so the result described the wrong tree.
 cause: "A builder in a worktree ran a spec from the main checkout (67 tests, not 49), or after a hand-back its session cwd moved to the main checkout and a preview screenshot showed stale content, so the result did not describe its branch. Signals: spec or preview ran in the main checkout, test count or screenshot differs from the worktree's; the cwd move is the builder's claim, unverified."
-status: open
+status: tracked
+ref: "issue #3826 (open, opened 2026-12-01)"
 notes: |-
   2026-11-27 design: none. One occurrence, mechanism unverified (builders already run in an isolated worktree); a pwd/-C line would add prose without a shown cause. Reopen on a second occurrence showing the command and cwd.
+  2026-12-01 survey: third occurrence (NXzd, builder vitest ran in the main checkout, 57 tests not 65); audit-skills filed issue #3826; status set to tracked.
 occurrences:
   - session: session_013zxzeQLTeC8GETW73Aho8C
     date: "2026-11-26"
@@ -16,3 +18,8 @@ occurrences:
     severity: minor
     description: "Retro, Tinkerfund builder: after its first hand-back the session cwd moved to the main checkout, so a preview screenshot showed stale content; rules() has no line telling a resumed agent to re-anchor on its worktree (builder unverified; it did not read the workflow file)."
     solution: "In rules() of .claude/workflows/clear-backlog-build.js, tell a resumed agent to run pnpm and preview commands as cd <worktree> && ..., and state the no-cd exception beyond the gate."
+  - session: session_013zxzeNXzdg9JZSjxMAvVCz
+    date: "2026-11-30"
+    severity: minor
+    description: "Retro (builder, unverified file read): a builder's pnpm vitest ran in the main checkout after a subagent hand-off because cwd drifted; it reported 57 tests instead of 65 and caught it by the RUN path."
+    solution: "Add 'run pnpm as pnpm --dir <worktree> and check the RUN path line' to rules() in .claude/workflows/clear-backlog-build.js."

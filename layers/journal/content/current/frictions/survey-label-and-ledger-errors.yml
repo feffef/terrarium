@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-16"
     summary: "survey-brief §3: check direct commits on a named doc path before never-fixed; confirm only likely picks."
 occurrences:
-  - session: session_013zxzeRLqFejsZTowNzt1Lt
-    date: "2026-11-15"
-    severity: minor
-    description: "Survey report labelled glassbox-page-conventions-found-late never-fixed though later commits had fixed it; the design agent found it, costing one extra check and a dropped design."
-    solution: "Survey brief step 3 should check git log on the doc's own territory since the earliest session before labelling never-fixed."
   - session: session_013zxzeSZQpKBLnM3DK1cPRQ
     date: "2026-11-17"
     severity: minor

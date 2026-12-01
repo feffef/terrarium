@@ -1,0 +1,33 @@
+name: sample-shown-to-owner-incomplete
+surface: safe
+summary: "A sample shown to the owner was flawed or incomplete in a way the agent could have seen first (a duplicated title or link, a cropped screenshot, one colour scheme), costing a revised round. see: built-before-owner-decided-ui (the UI was built before the owner saw any sample); preview-shot-cannot-clip-or-seed (the tool could not clip or seed the shot)."
+cause: "Before the owner confirms a sample the agent does not check it against the template, the full page or both colour schemes, so the owner catches a duplicate label, a top-only screenshot or a light-mode-only shot and the sample is redone. Signals: 'the sample showed the title twice', 'two links to the same page', 'screenshots showed only the top', 'light mode only', 'caught by the owner'."
+status: open
+related:
+  - entry: built-before-owner-decided-ui
+    rule: UI built before the owner settled labels or saw any sample; here a sample was shown but was flawed.
+  - entry: preview-shot-cannot-clip-or-seed
+    rule: The preview tool could not clip one element or seed state; here the agent chose a partial or single-scheme shot.
+notes: |-
+  2026-12-01 design: a verifying-ui-changes.md bullet dropped: --scheme, --full and #anchor already exist in preview.ts shot; three of four are nits; the duplicate-title check is judgement a doc line does not enforce
+occurrences:
+  - session: session_013zxzeStBRt2KjgPqdvQfSn
+    date: "2026-11-29"
+    severity: minor
+    description: "Asked the owner to approve a 'Lesson of the day: <title>' label; the sample showed the lesson title twice, a duplicate I should have seen from the template before asking."
+    solution: "Read the card template before proposing a label wording, and show the duplicate in the question itself."
+  - session: session_013zxzeNdosW5TrJip5GDgzB
+    date: "2026-11-30"
+    severity: nit
+    description: "The grilling sample's workshop intro had two links to the same page; the owner caught it, costing a revised sample round."
+    solution: "Before showing a copy sample, check each link's target for duplicates; add this to the UI sample checks in ui-verification.md."
+  - session: session_013zxzeNXzdg9JZSjxMAvVCz
+    date: "2026-11-30"
+    severity: nit
+    description: "My first two sample screenshots of the Midden front door showed only the top of the page; I re-shot with tall viewports to reach Latest finds."
+    solution: "Let screenshot.ts take a selector or anchor to scroll to, like preview.ts shot's #anchor, in docs/agents/verifying-ui-changes.md."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: nit
+    description: "My #3703 sample screenshots were light mode only; the Skill and Glass Box rules ask for both schemes."
+    solution: "preview.ts screenshot.ts should take a scheme flag so dark shots are one call."

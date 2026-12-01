@@ -14,21 +14,6 @@ fixes:
     date: "2026-11-17"
     summary: "Stop hook counts a merge only when merge-pr.ts's own result reports merged: true"
 occurrences:
-  - session: session_013zxzeRLqFejsZTowNzt1Lt
-    date: "2026-11-15"
-    severity: minor
-    description: "Stop hook twice demanded close-session claiming a PR merged while merge-pr.ts was still polling CI, and again after one PR merged with the other and the closing PR unfinished."
-    solution: "Fire the hint only after merge-pr.ts reports merged, and only when no run work remains."
-  - session: session_013zxzeTChey8pdC2fuTTH7i
-    date: "2026-11-16"
-    severity: nit
-    description: "Stop hook said a PR merged and demanded close-session, though this session opened and merged none; cost an extra closure pass."
-    solution: "Have the hook check the session's own PRs, not any merge event, before demanding close-session."
-  - session: session_013zxzeNzhyuFe3JhwD9usjS
-    date: "2026-11-16"
-    severity: minor
-    description: "Stop hook repeatedly said a PR merged and demanded close-session while no PR existed yet and subagents were still running, costing several turns of redundant status replies."
-    solution: "Gate the merge-close Stop hook on a PR this session actually opened or merged."
   - session: session_013zxzeQgh4aLo2xMP4FzXZJ
     date: "2026-11-17"
     severity: minor
