@@ -13,21 +13,19 @@ import { extractTrace } from '../session/transcript-trace.ts'
 
 // `gh api` on repos/<owner>/<repo>/pulls itself (not pulls/N/...) that POSTs:
 // an explicit POST method, or a -f/-F field with no method (which implies POST).
-const PULLS = /\bgh api\b.*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/s
-const POST = /(?:-X|--method)[ =]POST\b/i
+const PULLS = /\bgh api\b.*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
+const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
 const FIELD = /\s(?:-[fF]|--(?:raw-)?field)\b/
 
 function opensPrViaGh(records: Record<string, unknown>[]): boolean {
   return records.some((rec) => {
     const content = (rec.message as { content?: unknown } | undefined)?.content
-    return (
-      Array.isArray(content) &&
-      content.some((b: { type?: string; name?: string; input?: { command?: unknown } }) => {
-        const cmd = b?.type === 'tool_use' && b.name === 'Bash' ? b.input?.command : undefined
-        return typeof cmd === 'string' && PULLS.test(cmd) && (POST.test(cmd) || (!METHOD.test(cmd) && FIELD.test(cmd)))
-      })
-    )
+    if (!Array.isArray(content)) return false
+    return content.some((b) => {
+      const cmd = b?.type === 'tool_use' && b.name === 'Bash' ? b.input?.command : undefined
+      return typeof cmd === 'string' && PULLS.test(cmd) && (POST.test(cmd) || (!METHOD.test(cmd) && FIELD.test(cmd)))
+    })
   })
 }
 
