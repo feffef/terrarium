@@ -3,14 +3,11 @@ category: platform-operation
 importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
-  Improves the Glass Box guide and widens what it covers by working through
-  its memory page's backlog. With no argument it loops: it takes the most
-  important item, writes, checks, reviews and gates the change, opens one PR
-  and goes on at once, and takes the next item until step 2 finds nothing to
-  pick or 30 minutes have passed. With an instruction it researches the topic,
-  grills the person until they confirm an outline, then builds the outline
-  unattended. It merges each PR once its checks are green. Each Loop session
-  leaves the memory page with fewer items than it found.
+  Improves the Glass Box guide from its memory page's backlog. With no
+  argument it loops: one reviewed, gated PR per item until nothing is left to
+  pick or 30 minutes pass. With an instruction it researches the topic, agrees
+  an outline with the person, then builds it unattended. Merges each PR on
+  green.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
@@ -22,8 +19,6 @@ watchFor:
 auditSummary:
   date: "2026-12-01"
   text: "Improves the Glass Box guide with reviewed, merged PRs and its edits stood. It skips the full Subject read for non-cut items and does not re-check sentences it rewords after review."
-
-
 observations:
   - date: "2026-11-07"
     note: >-
@@ -258,9 +253,9 @@ observations:
       three PRs edited the memory page in turn, costing merges, full
       re-reviews and waits; step 7.5's "don't wait for its checks" invites the
       overlap. ScheduleWakeup was denied on a scheduled run, mostly covered by
-      step 8. Role is stale: it still says the loop ends when context is
-      full,. The watchFor item 4 carries the same wording; the audit never
-      edits it. No grade change. Idea: step 3 should name what a non-cut
+      step 8. The role said the loop ends when context is full; this
+      audit rewrote it to the step 8 rule and cut it to about 50 words. The
+      watchFor item 4 carries the old wording; the audit never edits it. No grade change. Idea: step 3 should name what a non-cut
       one-sentence fix reads, namely the focus page, its links and the
       Spec-check pages, and step 6 should say to rerun the claim checker on
       changed sentences. Next focus: whether the 30-minute clock is honoured

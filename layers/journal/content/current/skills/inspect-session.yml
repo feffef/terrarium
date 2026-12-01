@@ -9,8 +9,8 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-11-26"
-  text: "Nobody needed to read another session's events this week, so it was quiet, which is what a rarely used helper should be. Its heavier paths remain untested, and the log-and-PR answer is still not stated as a complete use."
+  date: "2026-12-01"
+  text: "Two sessions used it this week and one found the owner-merge record it needed. Its first step can still pull far more text into the asking session than the Skill says, so its size estimate is out of date."
 observations:
   - date: "2026-10-22"
     note: >-
@@ -142,3 +142,41 @@ observations:
   - date: "2026-11-26"
     note: >-
       Behaviour check over the window 11-19 to 11-26: there were no runs to grade, no watchFor items and SKILL.md is unchanged (last Skill-folder commit 966cfc7af, per git log origin/main -3 on its folder). The audit grepped the session logs for list_events and get_event (0 of 91 logs; the data file lists 92 sessions, a one-session gap left unresolved) and counted get_session (9 logs: PPb9G 2, RsaS 1, TKSi 1, PVqg 1, RKMT 1, T3Z 1, SjAh 1, Sk9y 1, R2f7 3). By goal none of the listed sessions asks what another session did, read, dispatched or failed, or for its cost. Opened evidence for four of the nine: TKSi line 121 only says to copy the id verbatim from the Claude-Session trailer or get_session, so own-id; R2f7 lines 86 to 87 are a friction about checking its own session id before posting (I read it as own-id use and did not confirm whether any of its 3 counted calls read another session); PVqg and Sk9y only had their toolCounts lines read, so which session id they passed is unverified; T3Z, RsaS, RKMT, SjAh and PPb9G were not opened and are carried from earlier notes. The name inspect-session appears in 13 logs: seven audit-skills runs (it is the audit target there), the audit-docs runs Pk8A and QqSg, PPb9G, and the earlier clean users Sbz6 (11-19, log and PR), SSEy (11-20, cost sources) and T3Z (11-21). The one candidate session, the 11-26 digest 013zxzeSK7b, writes about Journal content and has no hit for list_events, get_event or get_session; digest and harvest sessions summarise logs they are given and match nothing in the description. Persistence: the 14-day git log by -i --grep=inspect-session and by -G returns only audit notes, ledger and session-log commits; nothing reverts a delivered result. No findings: no silent failure and no missed invocation. Known repeats: the heavy path (partial or full read, flatten, search, ranges) has no use in a parent session, at least 15 days now by the 11-25 count plus one; ledger entry inspect-session-skipped has no new case; the get_session cost lag did not recur; the log-and-PR answer as a complete use is still absent from SKILL.md (4th mention); unverified from earlier notes is whether T3Z's 56 s subagent ran the flatten and search scripts. Role and gist were not rechecked as SKILL.md did not change. Importance stays specialist: a quiet Skill used only on request is expected quiet, and there are fewer than two windowed sessions of evidence to move it. Idea kept: move the non-user scan into a script under scripts/session/ (for example a --tool list_events flag on the existing session scripts) that prints sessions with a given tool in toolCounts, since six notes in a row re-ran the same grep by hand and the 11-24 and 11-25 notes counted the non-users differently. Next focus: whether T3Z's subagent ran flatten and search, and the get_session targets in PVqg and Sk9y, which stay unopened.
+  - date: "2026-12-01"
+    note: >-
+      Window check of the two sessions that used it, 11-28 to 11-30,
+      from their logs only; this
+      Skill is not in the
+      behaviour checks, SKILL.md has no changes in the window and the
+      audit read no raw events, so delivery is judged from what the
+      sessions say. session_013zxzeNjMkETRciBPKPEja5 (11-28) lists it
+      among its Skills with the reason "found the owner-merge
+      notification record in Po4m", which is the case the Skill exists
+      for: reading a sibling session's history to learn what happened at
+      a merge. It read the SKILL.md (docsRead); the order of its reads is not in the log.
+      session_013zxzeSabG3FmkKE5wKkn5B (11-30) lists it with "read the
+      other session's failed GitHub writes", also a fitting use, and
+      logged one minor friction: step 2's list_events call with kinds
+      result returned pages of tens of thousands of characters into its
+      own context, against the Skill's estimate of about 3k per turn.
+      Its proposed fix is either to run step 2 in a subagent or to
+      correct the size estimate for turns that carry subagent hand-back
+      bodies. This is a single sighting and unverified beyond the log,
+      so it stays an observation, not an issue; if another session
+      reports the same oversize result it becomes a repeated finding to
+      file against the Skill. The same run also reported a session's log
+      claim about a mid-run MCP retirement before checking the events,
+      which is the gap the Skill's answer-from-the-log-first step
+      leaves, since a log is a self-report; the events later showed no
+      such error. That is an argument for the Skill's own advice to
+      check a log claim against its events, not a defect in the text. No
+      missed invocation was assessed, because the audit was not given
+      sessions that skipped it. Role and gist look current against the
+      log evidence. Grade stays specialist: two windowed uses are
+      evidence of a working fit, not of a change, and no grade move is
+      proposed. Idea: correct the per-turn size estimate in step 2, or
+      tell the reader to cap the kinds filter and page size, since the
+      one real friction in the window was the estimate. Next focus:
+      whether other sessions' list_events results run as large as
+      SabG3's, and whether the owner-merge record in the 11-26 session
+      was found by the log or by the events.
