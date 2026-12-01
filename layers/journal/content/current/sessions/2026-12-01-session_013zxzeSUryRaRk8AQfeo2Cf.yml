@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSUryRaRk8AQfeo2Cf
 startedAt: 2026-12-01T08:51:06Z
-endedAt: 2026-12-01T09:49:54Z
+endedAt: 2026-12-01T09:51:22Z
 kind: interactive
 goal: Clear the open issue backlog with the clear-backlog Skill
 status: in-review
 outcome: Four issues triaged, grilled and built into five gated PRs; CI, merges and retro still to come
-summary: "Human-instructed: the owner started /clear-backlog and answered the grilling (Q1 a, Q2 a, Q3 a, Q4 b, Q6 a; Q5 moot after Q4 b), and asked me to relay their answers to the explore agents for follow-ups. Explore covered the four uncommented needs-triage issues (3824-3827); the Seedlings and 3729 were skipped because an AI wrote the last comment. 3825 and 3826 went ready-for-agent without grilling; 3824 and 3827 were grilled. Agent-initiated: splitting 3824 into a Human-only hook PR and an agent-mergeable Skill PR, which the owner confirmed. Five branches were built, reviewed (the hook branch got two rounds) and gated, then PRs 3836-3840 opened and subscribed. Merged by me through merge-pr.ts: 3837, 3838, 3840 (3825 and 3827 closed with them). 3836 touches scripts/hooks and waits for the owner. 3839 waits on CI. The hook builder reverted its Glass Box page edit because the excerpt is pinned to a revision, so that page lags the hook until glassbox-update repins it. Still open: 3836 human merge, 3839 merge, closing 3824 after both its PRs land, the retro."
+summary: "Human-instructed: the owner started /clear-backlog and answered the grilling (Q1 a, Q2 a, Q3 a, Q4 b, Q6 a; Q5 moot after Q4 b), and asked me to relay their answers to the explore agents for follow-ups. Explore covered the four uncommented needs-triage issues (3824-3827); the Seedlings and 3729 were skipped because an AI wrote the last comment. 3825 and 3826 went ready-for-agent without grilling; 3824 and 3827 were grilled. Agent-initiated: splitting 3824 into a Human-only hook PR and an agent-mergeable Skill PR, which the owner confirmed. Five branches were built, reviewed (the hook branch got two rounds) and gated, then PRs 3836-3840 opened and subscribed. Merged by me through merge-pr.ts: 3837, 3838, 3839, 3840 (3825, 3826, 3827 closed with them). 3836 touches scripts/hooks and waits for the owner. Retro replies are logged as frictions. The hook builder reverted its Glass Box page edit because the excerpt is pinned to a revision, so that page lags the hook until glassbox-update repins it. Still open: 3836 human merge, closing 3824 after both its PRs land, the retro."
 prs:
   - "3836"
   - "3837"
@@ -99,20 +99,38 @@ frictions:
   - description: "merge-pr.ts refused PR 3838: its final head (a one-nit trim commit) was never shown to a reviewer, since the builder reported recheck none. Needed a SendMessage review."
     solution: The builder rules could require a reviewer re-check whenever any commit follows the reviewed sha, even a one-word fix.
     severity: minor
-durationSec: 3528
+  - description: "Retro, hook builder: brief said edit the Glass Box excerpt only if stale, but the gate compares it with the page's pinned revision, so any edit fails; cost two commits and a gate rerun."
+    solution: Say in rules() of .claude/workflows/clear-backlog-build.js that Glass Box pages are pinned and left to glassbox-update.
+    severity: minor
+  - description: "Retro, hook builder: hooks demanded late reads (tenant-glossary guard blocked the Glass Box edit until the GLOSSARY was read; ADR-reading prompts after edits)."
+    solution: The brief could name the likely reads up front; small cost.
+    severity: nit
+  - description: "Retro, Both reviewer: the brief points at code-review section 3, mostly a parent-skill procedure; only the smell list (lines 34-60) was usable. Round 1 re-found only a one-word nit."
+    solution: Point the reviewer brief straight to the smell list in .agents/skills/code-review/SKILL.md.
+    severity: nit
+  - description: "Retro, Standards reviewer: two hand-off shapes (StructuredOutput, then file plus one-line reply) and a late SubagentHandback channel left it inferring which reply counted; triage.md is one long line per item."
+    solution: State the single reply channel once in reviewPrompt() in .claude/workflows/clear-backlog-build.js; make triage.md one row per finding.
+    severity: minor
+  - description: "Retro, Spec reviewer: brief told it to read the layer GLOSSARY and open screenshots, useless on a diff with neither; it could not check the real gh api command shape (unverified)."
+    solution: Have the builder paste one real gh api PR-open command into decisions.md, or say none exists; make glossary and screenshot steps conditional.
+    severity: nit
+  - description: "Retro review value: round 1 found real gaps in the hook (stale teaches line, missing -F test, -XPOST); round 2 found two nits; the Both rounds on the four small branches found only nits."
+    solution: Keep review for code branches; consider no review round for one-sentence Skill edits after a gate, per the simple-change bar.
+    severity: nit
+durationSec: 3616
 models:
-  claude-sonnet-5-5: 145
+  claude-sonnet-5-5: 162
 toolCounts:
-  Bash: 42
+  Bash: 47
   Read: 6
   Skill: 5
   Workflow: 3
   ToolSearch: 2
   PushNotification: 2
-  SendMessage: 20
+  SendMessage: 24
   mcp__claude-code-remote__subscribe_pr_activity: 5
   Write: 1
-  ReadNotifications: 1
+  ReadNotifications: 2
 filesEdited:
   - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/clear-backlog/SKILL.md
@@ -514,6 +532,19 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/implement/SKILL.md
@@ -528,19 +559,6 @@ ruleUse:
         trigger: docs/adr/0005-skill-model.md
     reported: []
   - by: general-purpose
-    subagent: 11
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: general-purpose
     subagent: 12
     answered: false
     loads:
@@ -553,8 +571,21 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 14
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -585,7 +616,7 @@ ruleUse:
         trigger: .agents/skills/audit-docs/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 14
+    subagent: 15
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -611,19 +642,6 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: native
         trigger: docs/adr/0027-prune-trials.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 15
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 16
@@ -663,6 +681,19 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: docs/agents/git-conventions.md
@@ -689,7 +720,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 19
+    subagent: 20
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -714,7 +745,7 @@ ruleUse:
         trigger: docs/adr/0027-prune-trials.md
     reported: []
   - by: workflow-subagent
-    subagent: 20
+    subagent: 21
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -727,7 +758,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 21
+    subagent: 22
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -750,19 +781,6 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: native
         trigger: docs/adr/0005-skill-model.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 22
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 23
@@ -789,12 +807,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 25
@@ -808,9 +820,28 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 27
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -850,7 +881,7 @@ ruleUse:
         trigger: layers/journal/content/current/frictions/save-handback-skipped.yml
     reported: []
   - by: workflow-subagent
-    subagent: 27
+    subagent: 28
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -881,7 +912,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 28
+    subagent: 29
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -916,7 +947,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 29
+    subagent: 30
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -961,21 +992,21 @@ subagents:
     durationSec: 940
     toolCalls: 26
     modelCalls: 15
-    tokenShare: 5.5
+    tokenShare: 5.2
   - type: general-purpose
     task: a0c63d427e0fe060a
     model: claude-sonnet-5-5
     durationSec: 639
     toolCalls: 28
     modelCalls: 20
-    tokenShare: 4
+    tokenShare: 3.8
   - type: general-purpose
     task: a175b40d844f5dddb
     model: claude-sonnet-5-5
     durationSec: 553
     toolCalls: 35
     modelCalls: 24
-    tokenShare: 4.7
+    tokenShare: 4.5
   - type: general-purpose
     task: a43042f8469973981
     model: claude-sonnet-5-5
@@ -986,9 +1017,9 @@ subagents:
   - type: general-purpose
     task: a5c476ea6823f81b7
     model: claude-sonnet-5-5
-    durationSec: 504
-    toolCalls: 8
-    modelCalls: 5
+    durationSec: 794
+    toolCalls: 9
+    modelCalls: 6
     tokenShare: 2
   - type: general-purpose
     task: a76b9e06bfa731d6c
@@ -996,28 +1027,28 @@ subagents:
     durationSec: 956
     toolCalls: 23
     modelCalls: 16
-    tokenShare: 5.2
+    tokenShare: 4.9
   - type: general-purpose
     task: a7d8f7f727970e7d6
     model: claude-sonnet-5-5
-    durationSec: 230
-    toolCalls: 6
-    modelCalls: 5
-    tokenShare: 1
+    durationSec: 1403
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 1.3
   - type: general-purpose
     task: a91c228befb0fbb21
     model: claude-sonnet-5-5
-    durationSec: 1168
-    toolCalls: 84
-    modelCalls: 49
-    tokenShare: 9.5
+    durationSec: 1476
+    toolCalls: 85
+    modelCalls: 50
+    tokenShare: 9.2
   - type: general-purpose
     task: ab9a2a95d440342c9
     model: claude-sonnet-5-5
     durationSec: 549
     toolCalls: 32
     modelCalls: 22
-    tokenShare: 4.4
+    tokenShare: 4.2
   - type: general-purpose
     task: ae049b9c0c8e33d9d
     model: claude-sonnet-5-5
@@ -1026,19 +1057,26 @@ subagents:
     modelCalls: 6
     tokenShare: 1.1
   - type: general-purpose
+    task: ae319cfcd8ba4a655
+    model: claude-sonnet-5-5
+    durationSec: 793
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.1
+  - type: general-purpose
     task: aeb8edb0d38662813
     model: claude-sonnet-5-5
     durationSec: 683
     toolCalls: 33
     modelCalls: 22
-    tokenShare: 4.3
+    tokenShare: 4.1
   - type: general-purpose
     task: aecfcafc14f2668a7
     model: claude-sonnet-5-5
     durationSec: 1298
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: aef12a02a439cf274
     model: claude-sonnet-5-5
@@ -1052,14 +1090,14 @@ subagents:
     durationSec: 70
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: workflow-subagent
     task: build fix-3824-clear-backlog-pr-open-step
     model: claude-sonnet-5-5
     durationSec: 73
     toolCalls: 23
     modelCalls: 15
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Spec fix-3824-pr-subscribe-hook-gh-api r1
     model: claude-sonnet-5-5
@@ -1080,21 +1118,21 @@ subagents:
     durationSec: 15
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build fix-3824-pr-subscribe-hook-gh-api
     model: claude-sonnet-5-5
     durationSec: 136
     toolCalls: 35
     modelCalls: 20
-    tokenShare: 3.7
+    tokenShare: 3.5
   - type: workflow-subagent
     task: build fix-3825-glassbox-curate-post-review-check
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: workflow-subagent
     task: Both fix-3826-builder-worktree-anchor r1
     model: claude-sonnet-5-5
@@ -1108,7 +1146,7 @@ subagents:
     durationSec: 88
     toolCalls: 22
     modelCalls: 13
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Both fix-3825-glassbox-curate-post-review-check r1
     model: claude-sonnet-5-5
@@ -1129,7 +1167,7 @@ subagents:
     durationSec: 16
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: Spec fix-3824-pr-subscribe-hook-gh-api r2
     model: claude-sonnet-5-5
@@ -1143,28 +1181,28 @@ subagents:
     durationSec: 118
     toolCalls: 25
     modelCalls: 14
-    tokenShare: 3.3
+    tokenShare: 3.2
   - type: workflow-subagent
     task: "triage #3825"
     model: claude-sonnet-5-5
     durationSec: 99
     toolCalls: 24
     modelCalls: 13
-    tokenShare: 3.5
+    tokenShare: 3.3
   - type: workflow-subagent
     task: "triage #3824"
     model: claude-sonnet-5-5
     durationSec: 85
     toolCalls: 18
     modelCalls: 12
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: "triage #3826"
     model: claude-sonnet-5-5
     durationSec: 137
     toolCalls: 29
     modelCalls: 16
-    tokenShare: 4.8
+    tokenShare: 4.6
 gitBranch: ccr-f83c0305-3sfixc
 entrypoint: remote_mobile
 cliVersion: 2.1.333
