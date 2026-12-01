@@ -8,21 +8,11 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-11-30"
-  text: "Rules for handing work to helper agents safely, and nothing handed off was left stranded or lost in the last runs. Briefs sometimes state an unchecked fact or omit a reminder for a resumed helper."
+  date: "2026-12-01"
+  text: "Gets briefs, worktrees and hand-backs right, and no work was stranded or undone. A resumed builder still sometimes drifts to the main checkout, and the first dispatch is often blocked until the Skill is read."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 10/10 newest usedIn clean, including a 26-subagent
-      scripts/ restructure with correct worktree isolation at scale. Noted,
-      not escalated: a push-responsibility ambiguity in SKILL.md section 3
-      when the build agent is worktree-isolated (session_01VH74k3Z27QtjR19XNC76qm,
-      self-caught, no damage); recurrences of the closed-wontfix
-      #1480/#1586 shapes (self-caught); a major screenshot-read-loop
-      incident (session_01CtktRkpbF4wQ3TTQVYUqLz, 10-17) already fixed the
-      next day via merged PR #2235. ~123 nonUsers triaged by goal, no new
-      missed invocation found. Grade/role unchanged.
   - date: "2026-10-22"
     note: >-
       Self-check, 10/10 usedIn clean (no stranding, no merge-pr.ts-to-subagent,
@@ -300,3 +290,47 @@ observations:
       Idea: add to section 3 "a file attached to a brief is part of the brief; check each path, URL and claim in it against its source before sending".
 
       Next focus: sections 2 and 7 from raw events, whether a resumed builder is re-anchored to its worktree, and friction-rates.ts on subagent-brief-defects once #3747 has more runs.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of 32 runs, 11-28 02:07Z to 11-30 21:57Z, from log
+      fields only; raw event streams were not read, so every run-level claim
+      is self-reported. No watchFor items. SKILL.md changed once, f6f817ed3
+      (PR #3747, 11-28 13:25Z), a 46-word condensation with three clauses
+      restored; 24 runs started after it. Delivery held. The 32 runs claim 61
+      PR numbers and each appears as "#N" in git log origin/main since 11-10;
+      git worktree list shows one line and .claude/worktrees does not exist,
+      so nothing is stranded; no revert subject in 14 days, and the Skill's
+      own commits undo nothing. Prune-trial damage check (author-level, no
+      friction-rates run): of 24 post-change runs, only four frictions are
+      major or moderate, all unrelated (a relayed guard lockout, deep-research
+      spend, the MCP retirement and orient.ts), and none names a missing SHA
+      pin, worktree isolation, commit-before-stop, foreground check or scope
+      line. No damage. The 24 non-using sessions are ruled out: nine
+      dispatched nothing and fifteen dispatched and had the Skill read.
+      Findings. (1) Silent failure, minor, second sighting, filed as #3826: a
+      resumed builder is not re-anchored to its worktree.
+      session_013zxzeStBRt2KjgPqdvQfSn logged that its cwd moved to the main
+      checkout after the first hand-back and a preview screenshot showed stale
+      content; session_013zxzeNXzdg9JZSjxMAvVCz logged a builder's vitest ran
+      in the main checkout and reported 57 tests instead of 65, caught by the
+      RUN path. Both builder-reported. Section 6 says only to spell out the
+      check. (2) Save-rule lapse, n=1: session_013zxzeR6LrotJhTCAjSLHo5
+      (audit-docs) hand-wrote handbacks instead of using save-handback.ts,
+      filed as #3827 with that Skill. Known repeats, by keyword count: the
+      dispatch-read guard denied the first Agent call in 5 runs; the
+      review-call sha guard in 8; the double-background guard in 4;
+      git-conventions read late in about 17; github-integration, triage-labels
+      or issue-tracker late in about 13; the survey brief's "confirm every
+      label" is impossible over 131 entries in 3; hand-off channel confusion
+      in clear-backlog-build briefs in 6, since the workflow script never
+      names SubagentHandback. Brief claims unchecked against source appeared
+      in session_013zxzeS4TXVZHAe2sotVqf4, and one writer brief pinned a
+      commit not on main. Section 6 was used heavily, and a SendMessage to a
+      mistyped agent id failed harmlessly. Sections 1, 2 and 7 could not be
+      graded without raw events. Role and gist were not reread; earlier notes
+      call them current but missing sections 6 and 7. Grade essential,
+      unchanged. Idea: in section 6 say to name the worktree path in every
+      resume message and run pnpm, git and preview against it, reporting the
+      RUN path. Next focus: sections 2 and 7 from raw events, whether the
+      first dispatch followed the Skill read, and friction-rates on
+      subagent-brief-defects now that #3747 has 24 runs.

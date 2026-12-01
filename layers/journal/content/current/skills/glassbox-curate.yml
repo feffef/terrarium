@@ -3,15 +3,11 @@ category: platform-operation
 importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
-  Improves the Glass Box guide and widens what it covers by working through
-  its memory page's backlog. With no argument it
-  loops: it takes the most important item, writes, checks, reviews and gates
-  the change, lands one PR, and takes the next item until its context is full
-  (past 500k tokens or compacted) or no item is left. With an instruction it researches the topic,
-  grills the person until they confirm an outline, then builds the outline
-  unattended. It opens each PR and goes on at once, merging each PR once its
-  checks are green. Each Loop session leaves the memory page with fewer items
-  than it found.
+  Improves the Glass Box guide from its memory page's backlog. With no
+  argument it loops: one reviewed, gated PR per item until nothing is left to
+  pick or 30 minutes pass. With an instruction it researches the topic, agrees
+  an outline with the person, then builds it unattended. Merges each PR on
+  green.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
@@ -21,9 +17,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-11-30"
-  text: "Improves the Glass Box guide one reviewed PR at a time, and the last run landed a sound PR. It still tends to stop after one PR with no allowed reason, and it spends a lot reading the whole index first."
-
+  date: "2026-12-01"
+  text: "Improves the Glass Box guide with reviewed, merged PRs and its edits stood. It skips the full Subject read for non-cut items and does not re-check sentences it rewords after review."
 observations:
   - date: "2026-11-07"
     note: >-
@@ -230,3 +225,39 @@ observations:
       Idea: make step 8 one line, "After step 7's PR is open, go to step 2 now; stop only when step 2 finds nothing or your context is compacted", and move "invoke close-session" from 7.5 into "To stop".
 
       Next focus: whether the next no-argument run continues past one PR now that the index sentence is in, the #3718 redirect answer, and the Reviewed: line sitting in the verdict comment instead of the PR body.
+  - date: "2026-12-01"
+    note: >-
+      Watch verdicts for session_013zxzeSBrXPCYmTQHuvpY5i (SBrX, 11-30, four
+      PRs), plus the older runs session_013zxzePTqsP1aN1TENBgYHr (PTqs, 11-29)
+      and session_013zxzeSYNKHAFBxfHPQi9Qb (SYNK, 11-28). SBrX started after
+      f0f72ad6b (new step 8: stop only at nothing-to-pick or 30 minutes; new
+      rule 7 lanes). Item 1 (review and gate before merge): held; PRs 3806 to
+      3809 are merged, each verdict comment carries Reviewed and the bot's
+      green matches the head. Item 2 (writer, checker, fresh reader, nothing
+      skipped): failed, minor, n=2; after the checks SBrX rewrote sentences
+      itself in 3806 (d37e5efa9, a new rule clause and a file cite) and 3808
+      (18d927837) without a second claim check, as SYNK logged on 11-28; filed
+      as #3825. Item 3 (Subject read through parts files): failed but
+      disclosed for SBrX runs 1, 3 and 4, which are not cut-only so rule 7
+      gives no lane, and the PR bodies say the rest was not read; held for
+      PTqs and SYNK. Item 4 (a no-argument session continues): could not tell
+      for SBrX, leaning held (four runs in 34 minutes, stopped after #3809
+      with memory items left, reason unstated); PTqs failed ("The session
+      stopped after this one run", 880 s) and SYNK failed. Item 5 (entry names
+      the item, page ends with fewer items): held; the memory page went from
+      1927 to 1844 words. Item 6 (instruction grilling): could not tell, no
+      argument in any run. Item 7 (docs before the first draft): held;
+      glassbox-content.md, loaded by hint, is still absent from docsRead
+      (about five runs, unverified). Delivery: no revert, all four edits on
+      main. New findings: 3807 and 3808 each hit a merge conflict because
+      three PRs edited the memory page in turn, costing merges, full
+      re-reviews and waits; step 7.5's "don't wait for its checks" invites the
+      overlap. ScheduleWakeup was denied on a scheduled run, mostly covered by
+      step 8. The role said the loop ends when context is full; this
+      audit rewrote it to the step 8 rule and shortened it to about 50 words. The
+      watchFor item 4 carries the old wording; the audit never edits it. No grade change. Idea: step 3 should name what a non-cut
+      one-sentence fix reads, namely the focus page, its links and the
+      Spec-check pages, and step 6 should say to rerun the claim checker on
+      changed sentences. Next focus: whether the 30-minute clock is honoured
+      (needs transcript timestamps), whether non-cut runs keep skipping the
+      Subject read, and the #3718 redirect answer.

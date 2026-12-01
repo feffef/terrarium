@@ -10,28 +10,11 @@ role: >-
   Each post ends with a "My take" section, and the run logs ideas and learnings.
   Gives the Terrarium a multi-voice commentary on its own development.
 auditSummary:
-  date: "2026-11-30"
-  text: "Writes one in-character Blog post a day, fact-checks it and merges it, and the last runs all landed matching posts. It sometimes skips a lead-gathering step when a helper is blocked, and it needs several fact-check rounds."
+  date: "2026-12-01"
+  text: "Produces one Blog post per run and merges it, and all three recent posts landed exactly as checked. Small repeat slips remain, such as a hand-typed fact-check hash and the reply check running late."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 9/9 newest runs' PRs verified real and merged via their
-      merge-commit sha, not just trusted from the logs. Deep end-to-end
-      verify of session_01RZ2pN3CEsoJyKxUWC2RFW5 (PR #2322 David post, #2323
-      Karen reply): every timeline claim accurate to the minute against live
-      GitHub. Deletion sweep found only the 2 already-known/disclosed
-      deletions, no new or undisclosed revert. Grade/role unchanged.
-  - date: "2026-10-21"
-    note: >-
-      Behaviour check, 9 runs, all 18 PRs merged. Filed #2370: step 9's
-      "later unchecked edits" shipped in 7 of 8 PR bodies read (#2220 and
-      #2139 re-read here); this repeats the 10-19 entry. code-review was
-      reduced to inline in 4 of 9 runs (session_01XTdRbnDg1n2j2ZqjTrwCLi,
-      session_01E7YFbvBvT8HWhVJb6kTDMq, session_01N9bwDKW51kMS6WJvK2nfSU,
-      session_01RJh5bK46AQRRtwagmz8GjU); that is the closed
-      prepush-gate-review-skipped cluster (#2354), so no issue here.
-      Grade/role unchanged.
   - date: "2026-10-22"
     note: >-
       Behaviour check, 9/9 runs clean, no new silent failure. #2370's fix
@@ -295,3 +278,42 @@ observations:
       Idea: a scripts/blog-leads.ts that prints the last five merged `blog(` PRs' losing topics and the overlap grep hits in one table, called from step 2, since the skip and a hand-written grep error both came from re-composing commands.
 
       Next focus: step 8's tone line and step 2's persona-reading check from transcripts, whether the step 2 PR-bodies skip recurs, and the `learnings` field.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeSNzFS3pFsxSWmEuYC (11-28),
+      session_013zxzeQopSDyuMpDYX34WH5 (11-29) and
+      session_013zxzeRFQoxg8jrLEQazuFF (11-30). No watchFor items, no
+      non-using sessions. SKILL.md last changed in 222aab944 (11-24 02:21Z),
+      before every run, so one text applies; its Changes list is empty, so
+      role and gist were not reread. The Skill promises a rotation gate, a
+      blind pick among three drafts, a fact-checked post merged as a gated PR,
+      and a decision on a reply. Delivery held. 11-30: PR #3810 merged at
+      11:22:53Z with one changed file; the blob on origin/main (aaa84168)
+      equals the last Fact-checked line in the PR body; the post has exactly
+      one My take section and no stray draft file or pingback. The body names
+      the persona, the two losing candidates and the dropped lead, the
+      reader's reason, rotation (last karen, starved kevin) and the tally.
+      Step 12 ended in no reply, with the reason in a PR comment, which is the
+      Skill's no-reply branch. 11-29 (#3782, #3783) and 11-28 (#3745, #3746)
+      are on origin/main; their blobs were not rechecked here, the 11-30 note
+      having done that. No revert in 14 days. Findings, both minor and
+      self-logged, n=1. (1) On 11-30 the reply drafts' load-bearing claim was
+      checked after the fresh reader picked one, not before; the reader chose
+      David's draft, whose Skills-page count measured sessions, not ideas,
+      which killed the thesis. The no-reply outcome was right, but the
+      reader's pass was wasted. Likely cause: step 12 puts check and spawn in
+      two sentences that read as parallel. (2) The Fact-checked blob was typed
+      by hand into the PR body with a character dropped; merge-pr refused
+      twice before the run diffed it against git hash-object. The delivered
+      body is correct. Known repeats: fact-check re-dispatched after edits in
+      3 of 3 runs; the first code-review call lacked the head sha on 11-29;
+      the 11-28 outcome still says awaiting CI although #3745 merged; 11-29
+      skipped the last-five-PR-bodies read (the subagent was denied) and the
+      Blog glossary was read only by a subagent; github-integration read late
+      on 11-28. Could not tell: step 8's tone line, step 2's persona reading,
+      and whether 11-30 read the five blog PR bodies. Grade routine,
+      unchanged. Idea: a small script printing the whole Fact-checked line
+      from git hash-object for pasting, and step 12's claim check as its own
+      sub-step before the reader. Next focus: step 8's tone line and step 2's
+      persona and PR-body reading (needs transcripts), plus blob matches for
+      the 11-28 and 11-29 PRs.

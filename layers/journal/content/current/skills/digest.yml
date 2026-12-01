@@ -9,21 +9,11 @@ role: >-
   against the PRs' diffs, and merges its own gated PR on green. Scheduled; run
   by hand to catch up.
 auditSummary:
-  date: "2026-11-30"
-  text: "Writes the daily Digest of Platform activity and archives old content, and every recent run landed a correct page. Its first drafts keep containing wrong claims that the fact-check then catches."
+  date: "2026-12-01"
+  text: "Writes each day's catch-up page and merges it, and the latest three pages stood up to checking against git. The first draft is wrong in some way every time, and the fact-check pass is what catches it."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check (audit-skills behaviour check): no new silent failure, 22
-      consecutive clean daily audits since the single 2026-09-28 #1478
-      case. Newly verified: session_011G3PKUqDog2WRSuqypmuJX (2026-10-19
-      digest, PR #2308 - rollup matches footer, fact-check caught 4 wrong
-      claims pre-merge, correctly attributed PR #2303 to the homepage files
-      unlike the original #1478 error class) and session_01Dz5nEANXqTtZzTki1C5ArD
-      (2026-10-20 digest, PR #2351 - rollup matches, fact-check fixed 2
-      claims pre-merge). Retention sweep holds exactly 7 consecutive dates.
-      No reverts in the 2-week sweep. Grade/role unchanged.
   - date: "2026-10-23"
     note: >-
       Fourth occurrence of the "retention sweep's side effects reach
@@ -287,3 +277,40 @@ observations:
       Idea: have digest.ts gather print, per PR, the touched-file list and the day's session counts by kind, since drafting from titles needed fact-check fixes in 3 of 3 runs.
 
       Next focus: the #3725 and #3765 fact-check tallies and CI state (unchecked), whether verdict-line.ts --review-call is used, and whether a draft with the weekday heading and glossary-first read stays stable over more post-70cffd40d runs.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeRQ1F3VRQq468Arrc4 (12-01),
+      session_013zxzeQsyEFhvsmncJ9JjnA (11-30) and
+      session_013zxzeTESLEzqQdzHHV4gJj (11-29). No watchFor items, no
+      non-using sessions. SKILL.md changed in the window (757933c5d,
+      70cffd40d); both landed before the 12-01 run, which is graded on the
+      current text, while 11-29 predates the second change. The subagent read
+      all three logs and checked the 12-01 PR on GitHub. Delivery held. PR
+      #3823 merged at 00:25:46Z as 17871c04b with 13 files: one new Digest
+      (2026-11-30.md) and twelve renames, which step 6 allows; its check run
+      succeeded. The PR body carries a tally of about 25 claims with 5 fixed.
+      The 11-30 Digest checks out: the footer (14 sessions, all completed; 72
+      problems, 2 moderate, 29 minor, 41 nit) matches a recount over current
+      and archived logs; the heading is a weekday date; the prose is 206
+      words; the blog link target exists; merges #3818, #3820 to #3822, #3817
+      and #3811 are on main. Unverified: the 100-agent research run and
+      stopped-twice claims. 11-29 and 11-30 were re-confirmed only at
+      log-to-merge level. No revert in 14 days and each day 11-21 to 11-30 has
+      one add commit. Known repeats: git-conventions read after the first git
+      command in all three runs; pr-workflow and github-integration read after
+      the review or first GitHub call in all three; the first draft was wrong
+      and caught by the fact-check in all three (11-29: one wrong; 11-30:
+      session-kind count and two misfiled items; 12-01: five wrong, including
+      a PR-title line count of 28 against a real 25), six of six across the
+      last two notes; the dispatch-subagents guard blocked the first Agent
+      call on 11-30 and 12-01. The glossary-first line held in all three runs
+      from docsRead order, which is inferred. New nit: the 12-01 PR body says
+      review ran on df6b7261a and later commits were prose-only; the
+      review-call verdict form was not verified, and could not be told on any
+      run. Role and gist current (the archive sweep is still absent, accepted
+      earlier). Grade routine, unchanged; all three runs were scheduled. Idea:
+      have digest.ts gather print, per PR, touched files and net lines from
+      git show --numstat, plus the day's session counts by kind, since six of
+      six first drafts were built from titles. Next focus: whether
+      verdict-line.ts --review-call is used, the #3725 and #3765 tallies and
+      CI, and whether the gather idea is adopted.

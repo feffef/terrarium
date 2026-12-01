@@ -9,32 +9,11 @@ role: >-
   gated PR on green (ADR-0003/0004), filing an issue only for a factual conflict
   it can't resolve. Use it when docs and code drift apart.
 auditSummary:
-  date: "2026-11-30"
-  text: "Finds and fixes unclear or stale writing in the docs, and the last runs all landed their changes. Its checkers reject many proposed cuts, and the coverage note it should leave in the log is sometimes missing."
+  date: "2026-12-01"
+  text: "Finds and fixes docs that drift from the code, and its fixes have stayed in place. Its fact-check rejects most reviewer findings, and its own coverage report is often incomplete or names docs nobody read."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 9/9 PRs confirmed merged, no reverts. Resolved the 10-20
-      observation's open question: the save-handback.ts fix (PR #2269,
-      merged 10-19T06:25) held on its first live use -
-      session_012XnetQuxWoyaVFYw1BqMoy (started after the fix) logged no
-      save-handback friction; session_0183U5MkKrjuhRKdjpFxD9Xj's identical
-      hit on the same already-tracked #2262 bug confirms pre-fix timing, not
-      a new occurrence. Side note, not scored: a same-day prune-trial
-      rewrite of audit-docs/SKILL.md self-caught and restored an unapproved
-      cut before merging (PR #2343). Grade/role unchanged (routine).
-  - date: "2026-10-21"
-    note: >-
-      Behaviour check, 9 runs, all PRs merged, no reverts. Verified, not
-      escalated: session_012XnetQuxWoyaVFYw1BqMoy (PR #2317) listed five
-      source conflicts under "Not in this PR (needs a human)" and filed no
-      needs-triage issue or escalation PR, though SKILL.md then said to file
-      one for a true factual conflict. One of them (ADR-0004 vs merge-pr.ts
-      on minor/patch bumps) is still live and untracked; #1889 is closed.
-      Single run, nothing damaged; a second such run clears the bar. Also
-      unverified: whether session_01HcMFbKDTkG7hs2VhByAs4b's pool.md held
-      both agents' findings. Grade/role unchanged (routine).
   - date: "2026-10-22"
     note: >-
       Escalated as issue #2395: the 2026-10-21 "second run clears the bar"
@@ -307,3 +286,42 @@ observations:
       Idea: replace step 6.3's prose with one log template, `Verdicts C/CB/W: n/n/n. Covered: <areas>`, and give each reviewer an explicit file list that ends with its unread files.
 
       Next focus: reviewer-reported unread lists and Agent A's orphan grep (neither is logged), Inventory-entry coverage, and who merged escalation PR #3738.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzePb2iHVgvh4p9Sa7hk (11-28),
+      session_013zxzeQrvxyVqdhbC4sZmQq (11-29) and
+      session_013zxzeR6LrotJhTCAjSLHo5 (11-30). No watchFor items, no
+      non-using sessions. SKILL.md last changed in 8f39440ad (merged
+      b32d3fa49, 11-28 02:23Z), before all three runs, so one text applies.
+      The subagent read all three logs, though ruleUse in the 11-28 and 11-29
+      logs was not read, and checked git on origin/main. The Skill promises a
+      sweep of live docs and Skills against the code, fact-checked findings,
+      bold fixes, and a self-merged gated PR. Delivery held. 11-30: PR #3803
+      merged as 6dedba4f2 and touches only docs/agents/verifying-ui-changes.md
+      and the harvest body template, matching filesEdited; the preview.ts
+      usage lines match scripts/ui/preview.ts:66-67 and no later commit
+      touched either file. 11-29: PR #3776 merged (0d1ae55d3), its row is
+      still at guards.md:34. 11-28: PRs #3737 and #3738 merged; #3738 touched
+      the ADR-0004 files and shows merged_by feffef with a three-hour gap
+      before merge, which fits a human merge of the escalation PR, though the
+      login cannot prove it (unverified). No revert since 11-17. Findings. (1)
+      Handbacks saved by hand on 11-30, second sighting after 11-26: the log
+      says B and C were hand-written copies instead of save-handback.ts, so
+      the checker read paraphrases; it then called 8 of 12 findings wrong,
+      which paraphrase noise may partly explain. The four fixes that landed
+      check out. Filed as #3827 because it repeats. (2) The Covered line named
+      README.md, SECURITY.md and deploy/README.md, none in docsRead or
+      docsReadBySubagents (13th mismatch, though grep-only reading could
+      explain it). (3) 11-28 has no Covered line and no verdict split; 11-30
+      merged the split ("4 CONFIRMED/CONFIRMED-BUT, 8 WRONG"); 14 reviewer
+      findings pooled but 13 accounted for. (4) Checker rejection stays high:
+      8 of 12 on 11-30, 3 of 4 on 11-29. Whether the reviewer-bar text from
+      b32d3fa49 reached the briefs cannot be told. (5) ADR reads came after
+      edits on 11-28 and 11-30, and the Inventory entries were unread in all
+      three runs. Role and gist are current apart from omitting the
+      human-merged escalation PR, a nit. Grade stays routine; all three were
+      scheduled runs. Idea: make step 1.4 one command that writes the pool and
+      fails on a non-verbatim reply, and make step 6.3 a fixed template for
+      the verdict split and Covered line. Next focus: Inventory-entry
+      coverage, the reviewer-reported unread lists and Agent A's orphan grep
+      (neither is logged), and who merged escalation PR #3738.

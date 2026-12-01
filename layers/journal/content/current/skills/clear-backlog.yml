@@ -8,21 +8,11 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-11-30"
-  text: "Turns the backlog into reviewed, merged PRs with the owner deciding the open questions, and the last runs delivered every PR. It sometimes skips a required owner question, treats an unanswered question as a yes, or merges a wording-only change itself."
+  date: "2026-12-01"
+  text: "Turns the backlog into reviewed, merged PRs with the owner deciding open questions, and the latest runs again delivered every PR. Opening a PR is often followed by a missed subscribe or log step, and wording-only PRs may merge without a human."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, all 39 PRs across the 10 newest runs verified real and
-      merged via a live list_pull_requests cross-check. Human-only PRs
-      (#2272, #2120) confirmed merged_by the repo owner, not the agent -
-      ADR-0004's human-merge rule held in practice. Gate-to-verdict-to-merge
-      ordering independently verified on PR #2240 (not a rubber stamp). A
-      "reversed" PR described in session_012f7o6FcYxq1MWxvsdgKS6m's log was
-      an ordinary same-day follow-up PR (#2321), not a git revert - both
-      stand merged. No reverts in the 2-week sweep. Grade/role unchanged
-      (specialist).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 10 runs, all 42 PRs merged. Unverified, from logs
@@ -290,3 +280,43 @@ observations:
       Idea: add to §4 "a PR whose change no test or gate step observes (copy, wording, styling) waits for a human merge, whatever list-human-only-paths.ts prints", since session_013zxzeNcuZCqA6JsRvGJND1 merged such PRs while session_013zxzeStBRt2KjgPqdvQfSn and session_013zxzeSjSaBBU2LWJNdDRS2 held theirs.
 
       Next focus: session_013zxzeNjMkETRciBPKPEja5's events for the one-in-seven subscribe, whether session_013zxzeNcuZCqA6JsRvGJND1's #3792 was an agent merge, the ruleUse and subagent bulk of all six logs, and whether session_013zxzeStBRt2KjgPqdvQfSn's and session_013zxzeNcuZCqA6JsRvGJND1's grilling lists covered the visitor-visible questions.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three owner-invoked runs:
+      session_013zxzeNXzdg9JZSjxMAvVCz (NXzd, 11-30, five PRs),
+      session_013zxzeNdosW5TrJip5GDgzB (Ndos, 11-30, two) and
+      session_013zxzeRUba9NPHECxHvDkdf (RUba, 11-30, one). No watchFor items.
+      The only SKILL.md change in the window is 94290b6e5 (11-28 04:10Z),
+      before all nine window runs, so one text applies; the six older runs
+      were covered by the 11-30 note. Delivery held. RUba's PR #3805 merged
+      and #3634 closed; Ndos's #3816 and #3817 merged and #3794 and #3812
+      closed; NXzd's #3818 to #3822 merged. #3815 stays ready-for-human, as its
+      log says, and four other issues were closed. Every PR body starts with the
+      right session header and carries decisions, judgement calls and a gate
+      line, and no Human-only path appears in any of the eight diffs. No
+      revert. merged_by is feffef for every PR, so agent merges cannot be told
+      from owner merges. Findings, all repeats, filed as #3824. (1) NXzd made
+      five create calls and no subscribe_pr_activity call, where Ndos and RUba
+      subscribed; an earlier note saw one subscribe for seven PRs in
+      session_013zxzeNjMkETRciBPKPEja5. The GitHub MCP retirement may be the
+      cause (unverified). (2) Ndos and RUba ended the PR-open turn without
+      invoking close-session; both logged it as a friction ("only the Stop
+      hook caught it after the merge"), and their logs were committed
+      22:17:29Z and 08:02:11Z after the merges. NXzd's log commit also
+      followed its merges and logs no friction. This repeats the 11-24 and
+      11-25 observation: the PR-open steps live in CLAUDE.md and the ADRs, not
+      in step 4. (3) Possible ADR-0004 inconsistency, repeated: #3818 (docs
+      only, its body says the builder could not confirm whether a human must
+      merge), #3819 and #3805 (Skill text, only partly test-backed) merged
+      without a visible human, as #3791 did earlier. Whether prose counts as
+      behaviour no test observes needs an owner call. Self-logged single
+      slips: RUba applied owner pick 4c too broadly; Ndos sent two links to
+      one page; NXzd misread an owner reply and sent a SendMessage to a
+      mistyped id and a builder ran in the main checkout (57 tests against
+      65). Read-first docs were late in all three runs. Review earned its
+      rounds on NXzd and RUba, and found only nits on Ndos's small diffs. Role
+      and gist current; importance stays specialist. Idea: add to step 4 "then
+      subscribe to each PR and invoke close-session before the turn ends", and
+      state the rule for prose-only PRs. Next focus: whether the grilling
+      lists asked which Spaces show a visitor-visible change, NXzd's subscribe
+      calls in its events, and the ruleUse bulk.

@@ -9,29 +9,11 @@ role: >-
   changes no code and opens no PR. An idea that contradicts a line in
   `decisions.md` is dropped, so rejected ideas stay rejected.
 auditSummary:
-  date: "2026-11-30"
-  text: "Sends blind visitors through one Tenant per day and files what they find as issues, and the last runs filed well-evidenced issues. Its new page list makes visitors pick URLs rather than follow links."
+  date: "2026-12-01"
+  text: "Sends visitors through the live site and files verified bugs, and the latest two bugs it filed were fixed within days. Its context file for the homepage focus is too thin, so visitors crawl breadth-first and waste pages."
+
 
 observations:
-  - date: "2026-10-21"
-    note: >-
-      Self-check, 8/8 newest runs clean. Freshly verified: the Atlas run
-      (PR #2326/#2328 merged; its out-of-remit finding became issue #2329,
-      closed via merged fix #2346) and the homepage run (PR #2303 merged,
-      owner-memory batching confirmed still fixed post-#2241). The
-      previously escalated issues #1515/#1721/#1912/#2229 all independently
-      reconfirmed closed via real merged fixes, none reopened. No reverts
-      beyond the already-tracked cases. Grade/role unchanged.
-  - date: "2026-10-21"
-    note: >-
-      Filed #2369 (verified, repeated): the owner removed the session-log
-      explainer (built 10-15, session_019e468BFBTvDPXZuGzLMAL7, #2092) and
-      the Glass Box Try it page (session_01CXxyUmwkN3Rx5DTSK2s391, #2226;
-      sidebar from session_01Ai3w5epHj4PWgBC8XSoEwz, #2255) in a2127e01d on
-      10-18, recording both in decisions.md. Owner memory worked after the
-      fact; nothing predicted the rejection. Hypothesis only: picks are
-      filtered by decisions.md lines written after a rejection. Other 5 runs
-      clean. Grade/role unchanged (routine).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 7 runs, all 13 PRs merged, no revert. Verified silent
@@ -275,3 +257,45 @@ observations:
       Idea: add "Follow rendered links; the context file's pages are reference, not a route list; prefer detail pages over listings" to visitor-brief.md.
 
       Next focus: whether context.ts output holds on non-glassbox focuses (tinkerfund routes, a journal listing-only focus), and whether #3794's workshop-menu half was addressed by 72a44a2fb.
+  - date: "2026-12-01"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQ2zB3QFao1RiKTUgU (11-28,
+      tinkerfund), session_013zxzeRKc5RLgPopxbSw2BT (11-29, glassbox) and
+      session_013zxzeRnaomkhThVSvNrsX8 (11-30, homepage). No watchFor items,
+      no non-using sessions. The 11-29 and 11-30 runs started after a52c4abd5
+      (adds context.ts), so the current text applies; 11-28 is graded on
+      a52c4abd5^, whose step 2 built the pages section by hand. febe884bb
+      (11-30 23:46Z) postdates all three and changed only context.ts and
+      visitor-brief.md. The subagent read all three logs and checked issues on
+      GitHub. Delivery held. #3812 (11-30) has the session header on line one,
+      counts, the source line (WorkshopRuns.vue:35), a fix and a related note;
+      it is closed completed, cross-referenced by PR #3816, which merged.
+      #3794 (11-29) is closed completed, cross-referenced by #3817 (merged),
+      whose commit 0b54502e0 matches the code-card half; the menu-button half
+      is unverified. #3755 and #3756 (11-28) were verified closed earlier. All
+      three logs have no PRs, a focus, per-lens yield, filter misses, retros,
+      ideas and learnings, and took 374, 317 and 317 seconds. No revert; only
+      Skill edits since 11-17. No silent failure and no missed invocation.
+      Step 3 checking held again: on 11-30 it dropped five claims after
+      verification (the "16 012" text in tinkerfund SVG, the glassbox brand
+      square that has a title, a "bare" 404 that curl without an Accept header
+      answers as JSON, a stale Journal line, and the jar overlap already
+      logged 11-23) and confirmed 100 identical "session log" links before
+      filing. New, minor: on 11-30 context.ts for the homepage focus printed
+      only "/", reproduced by the subagent, so the informed visitors had no
+      Tenant entry URLs, crawled breadth-first into 12 blog posts, and one
+      guessed a 404; a Space focus works (tinkerfund prints 56 lines). No
+      shared crawl or tap-target script existed, so the blind visitor wrote
+      its own and its first crawl printed about 70 repeated sidebar links per
+      page. Nit: the first issue create was blocked because the body file was
+      written in the same command, which step 4 does not mention. Known
+      repeats: git before git-conventions (3 of 3); triage-labels not read
+      before filing (2 of 3); breadth-first crawl wasting the page budget (3
+      of 3); launchChromium boilerplate; a foreground sleep blocked on 11-29.
+      Role and gist: the Changes list touches SKILL.md but the entry was not
+      reread, so unverified. Grade routine, unchanged. Idea: have context.ts
+      print each Tenant's entry path for the homepage focus and add "follow
+      rendered links; prefer detail pages over listings" to visitor-brief.md.
+      Next focus: whether febe884bb fixed the homepage gap and added a depth
+      rule, the Inventory role and gist text, and the menu-button half of
+      #3794.
