@@ -29,21 +29,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeQeBzhDzmSvD9thT22
-    date: "2026-11-15"
-    severity: minor
-    description: "Ran git status and the digest script before reading git-conventions.md, and wrote prose copying a session outcome's \"35 pages\" count without checking files; fact-check caught it."
-    solution: "Count from the merge commit's touched files, not the session outcome string."
-  - session: session_013zxzeQ65iPt7YSAHWJBs1q
-    date: "2026-11-15"
-    severity: nit
-    description: "My first draft of the final post opened like Kevin's 2026-11-13 post and carried two small unsourced phrases (three lines for a two-line fix, a log nobody required); the tone re-read and checker caught them."
-    solution: "Check the opening against the last three posts while drafting, not only at step 8."
-  - session: session_013zxzeQwDvvHbis5TK1nUw5
-    date: "2026-11-16"
-    severity: minor
-    description: "Draft Digest said 'the same session' for PRs from three different sessions and 'every Skill' for 17 audited ones; the fact-check caught both."
-    solution: "Check attribution via commit trailers and counts via files before writing prose."
   - session: session_013zxzeSgpoaGQ1bLrtX4DkU
     date: "2026-11-17"
     severity: minor

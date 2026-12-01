@@ -49,16 +49,6 @@ notes: |-
   2026-11-13 survey: Le6nsJ (2026-11-12) dispatched PAGES_PLACEHOLDER and FULL_PLACEHOLDER unfilled; the #3064 guard pattern (@@NAME@@ or braces) does not match that form. Issue #3227 (audit-skills, opened 2026-11-13) tracks unfilled placeholders.
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
 occurrences:
-  - session: session_013zxzePH9gQTPAHjR7vCj71
-    date: "2026-11-15"
-    severity: minor
-    description: "Told subagents to run no command while also asking them to read each rule's paths, so four could not verify their path-based labels."
-    solution: "Paste each rule's paths into the brief, or allow reading the rule files."
-  - session: session_013zxzeNzhyuFe3JhwD9usjS
-    date: "2026-11-16"
-    severity: nit
-    description: "First dispatch brief held an unfilled placeholder and the dispatch guard rejected it."
-    solution: "Inline the assignment text when writing the brief instead of a placeholder."
   - session: session_013zxzeQgh4aLo2xMP4FzXZJ
     date: "2026-11-17"
     severity: nit

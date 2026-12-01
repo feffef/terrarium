@@ -24,16 +24,6 @@ fixes:
     date: "2026-11-22"
     summary: "clear-backlog section 3 step 4: a missing-test starts round N+1 only if still open after round N's re-checks on a branch above 50 changed lines; one already fixed and re-checked clean no longer does."
 occurrences:
-  - session: session_013zxzeTChey8pdC2fuTTH7i
-    date: "2026-11-16"
-    severity: minor
-    description: "Round 3 for merge-pr-retry ran four agents over a missing-test already refused with proof and accepted by the re-check."
-    solution: "clear-backlog §3 step 4: a missing-test the re-check accepted as refused-with-proof should not trigger a further round."
-  - session: session_013zxzeRCPF7mHwN6aT8t7RQ
-    date: "2026-11-16"
-    severity: moderate
-    description: "The second-round rule fired on four small branches because round 1 held a spec-mismatch, defect or both, though each fix was one line or one sentence. Round 2 found only nits, costing about 600k subagent tokens and four extra workflow runs."
-    solution: "Let a small branch stop after a clean re-check of its fix (extend the small flag), or limit round 2 to defects above a size."
   - session: session_013zxzeSbz6S2A8goaq25ibN
     date: "2026-11-19"
     severity: minor

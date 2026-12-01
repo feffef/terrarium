@@ -6,11 +6,6 @@ status: open
 notes: |-
   2026-11-17 design: no change: validate-skill-cadence.ts is the mechanism and caught both in seconds; a doc line would land in a Human-only rule for a self-correcting nit.
 occurrences:
-  - session: session_013zxzeRzd6VkoZYwUYQuzAn
-    date: "2026-11-16"
-    severity: nit
-    description: "The owner's mid-turn request for 'daily' conflicts with the glassbox-content rule against when-something-runs in prose; resolved by using 'automatically'."
-    solution: "None needed; the rule gave a clear answer, but the owner may want to be told the rule exists when asking."
   - session: session_013zxzeTBn6kP1nZ2KA22n9i
     date: "2026-11-17"
     severity: nit

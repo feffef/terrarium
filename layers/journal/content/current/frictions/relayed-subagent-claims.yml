@@ -33,21 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSECfNzcU6b53GPzxG
-    date: "2026-11-15"
-    severity: minor
-    description: "Builder claimed the SKILL.md line was already rewrapped; both round-2 reviewers found it still about 120 columns, costing an extra fix and re-check cycle."
-    solution: "Builder wrap check should print the measured columns in its reply, so the claim is checkable."
-  - session: session_013zxzeQ65iPt7YSAHWJBs1q
-    date: "2026-11-15"
-    severity: nit
-    description: "The fact-checker called step 12 not the last step, citing a step 13 that existed only at an old commit; I re-read origin/main's headings to settle it."
-    solution: "Brief the checker to read Skill text only from origin/main, naming the command."
-  - session: session_013zxzeNd2Fg2jp3GvNmr9mb
-    date: "2026-11-15"
-    severity: nit
-    description: "The Standards subagent reported dead CSS that was live (main pills still use it) and skipped the glossary docs."
-    solution: "Tell reviewers to grep consumers before reporting dead code."
   - session: session_013zxzePBxPjfMQRm8C4FwqZ
     date: "2026-11-18"
     severity: minor
@@ -63,11 +48,6 @@ occurrences:
     severity: minor
     description: "Two visitor claims were false (routines bars lacking aria; skills 0 sessions read as a 7-day window) and passed to me unchecked; only my own source and DOM checks caught them."
     solution: "Ask visitors in visitor-brief.md to quote the element or text that backs each accessibility or count claim."
-  - session: session_013zxzeNzhyuFe3JhwD9usjS
-    date: "2026-11-16"
-    severity: minor
-    description: "Claim-check subagents read page text and line numbers from my stale checked-out tree, so they reported already-fixed excerpt ranges as false claims and I re-verified each by hand."
-    solution: "The glassbox-update brief should tell checkers to compare excerpt ranges only against git show of the commit and to ignore ranges the script already shifted."
   - session: session_013zxzeRKMTCrTfnEGHcTwAZ
     date: "2026-11-21"
     severity: minor

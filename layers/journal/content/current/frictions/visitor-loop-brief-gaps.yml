@@ -23,11 +23,6 @@ fixes:
     date: "2026-11-30"
     summary: "visitor-brief.md gains a per-element overflow scan and a line on twin controls hidden by width; context.ts NOTES gain Tenant lines for Tinkerfund search and Blog tags."
 occurrences:
-  - session: session_013zxzeQsCq5g9jeQpmsULPZ
-    date: "2026-11-16"
-    severity: minor
-    description: "Visitors' retros say the brief gives no page-spread guidance for a one-page focus (homepage) or a single big section; the blind crawl spent 16 pages in the Blog."
-    solution: "visitor-brief.md: cap pages per section and say whether a single-page focus needs browser visits or only status checks."
   - session: session_013zxzeSLYR7qbBXfqwKYbcc
     date: "2026-11-18"
     severity: nit

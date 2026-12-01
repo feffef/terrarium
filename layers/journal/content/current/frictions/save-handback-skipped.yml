@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-14"
     summary: "dispatch-subagents saves a hand-back with save-handback.ts only when the reply must outlive the context."
 occurrences:
-  - session: session_013zxzeQE5BDH58h5e21zafo
-    date: "2026-11-15"
-    severity: minor
-    description: "I saved two reviewer replies as hand-condensed summaries instead of with save-handback.ts, so the pool is not verbatim as the Skill requires."
-    solution: "Run save-handback.ts for every reply; the brief's step 4 already says so, I skipped it for speed."
   - session: session_013zxzeSUNxM2snCnM3Wwi6o
     date: "2026-11-26"
     severity: nit

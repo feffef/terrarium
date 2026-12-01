@@ -36,21 +36,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeRzd6VkoZYwUYQuzAn
-    date: "2026-11-16"
-    severity: minor
-    description: "Edited Glass Box content without reading layers/glassbox/GLOSSARY.md or glassbox-lesson/owner-decisions.md, as the tenant-glossary and glassbox-content rules direct."
-    solution: "Read the Tenant glossary and owner decisions before the first edit under layers/glassbox; the rule loaded only after the first read of the page."
-  - session: session_013zxzeQwDvvHbis5TK1nUw5
-    date: "2026-11-16"
-    severity: nit
-    description: "Drafted prose from gather output before reading the ADR-0010 page text I had only cat'd alongside other output; no harm."
-    solution: "Read the ADR on its own before drafting."
-  - session: session_013zxzePNLUgD6AbfEmXykEJ
-    date: "2026-11-15"
-    severity: nit
-    description: "I explained how Skill observations and the Journal work without first reading the overview page CLAUDE.md requires."
-    solution: "Read layers/glassbox/content/guide/pages/index.md before explaining the Platform."
   - session: session_013zxzeSgAcwDrJXAMFAC4Qf
     date: "2026-11-17"
     severity: nit

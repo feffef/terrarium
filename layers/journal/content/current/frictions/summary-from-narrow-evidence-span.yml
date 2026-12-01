@@ -12,11 +12,6 @@ notes: |-
   2026-11-17 survey: issue #3363 closed completed 2026-11-16 by PR #3376, a ledger-only split (not a fix); status reset from tracked.
   2026-11-29 design: ask-what-it-must-cover instruction or a Glass Box rule path for subjects.ts dropped: three occurrences have three different sources (Skill history, issue comments, Tenant structure), a generic line is what #3363 never built, and the Glass Box rule edit fixes one of three
 occurrences:
-  - session: session_013zxzePNLUgD6AbfEmXykEJ
-    date: "2026-11-15"
-    severity: moderate
-    description: "My first backfill lines drew only on each Skill's latest notes, so the owner had to ask for an overall verdict and I redid all 17 lines in a second PR."
-    solution: "Read a Skill's whole observation history before summarising it; the owner's wording \"last week's runs\" invited a short window, so ask what span the summary covers."
   - session: session_013zxzeTKxE9MSXFCu6Nqhr9
     date: "2026-11-25"
     severity: minor

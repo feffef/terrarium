@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-22"
     summary: "clear-backlog section 5 Retro goes to one builder plus one reviewer per review kind used in the run, not every builder and reviewer."
 occurrences:
-  - session: session_013zxzeTChey8pdC2fuTTH7i
-    date: "2026-11-16"
-    severity: minor
-    description: "The retro resumed 20 agents at 75k-130k subagent tokens each, about 1.9M tokens, for replies of about six lines."
-    solution: "Ask the retro in the last message each agent already receives, or run it as one cheap workflow call."
   - session: session_013zxzeNxx3w5ES8hysf6R4P
     date: "2026-11-18"
     severity: minor

@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "The dispatch-read guard's deny message now says to reword the text if it only names the placeholder; the regex is unchanged."
 occurrences:
-  - session: session_013zxzeSyRCdzfotAbmBuiPp
-    date: "2026-11-16"
-    severity: minor
-    description: "The dispatch-read guard denied my first survey Agent call until I read dispatch-subagents; a second call was denied because my brief text held the literal placeholder token, though I had filled the value."
-    solution: "Have the guard test for an unfilled value, not the literal token, or name this in the Skill's dispatch lines."
   - session: session_013zxzeSZQpKBLnM3DK1cPRQ
     date: "2026-11-17"
     severity: minor

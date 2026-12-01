@@ -14,11 +14,6 @@ notes: |-
   2026-11-13 design: run-entry writer script or Skill line dropped: only 2 of the 4 new occurrences hit run-entry YAML (both nits, caught in-run), the wrapping is the session's own and no script owns the entry.
   2026-11-14 design: no change: a guard or prose line dropped: every slip was caught by an assertion, diff or git, a guard is Human-only and would flag legitimate migration scripts. Cause text cites a CLAUDE.md Read-tool rule that is not in CLAUDE.md.
 occurrences:
-  - session: session_013zxzeQ65iPt7YSAHWJBs1q
-    date: "2026-11-15"
-    severity: nit
-    description: "A scripted text edit after the worker restart removed a paragraph break; I saw it only when I printed the file."
-    solution: "Print the edited lines right after any scripted rewrite before committing."
   - session: session_013zxzeSgAcwDrJXAMFAC4Qf
     date: "2026-11-17"
     severity: nit

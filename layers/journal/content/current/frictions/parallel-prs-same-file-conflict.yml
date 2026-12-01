@@ -3,6 +3,8 @@ surface: safe
 summary: Several PRs from one run edited the same file, so the later ones conflicted once the first merged and cost a hand-resolved merge and a repeat gate or review.
 cause: "A run splits work into parallel branches whose diffs overlap (a shared page or memory file) and merges them one after another; after the first merge the others conflict, and merging main in adds files that void an Own-read or earlier gate. Signals: 'went conflicting after PRs ... merged', 'three PRs each edited the same page', 'merge-pr refused an Own-read', 'second full gate'."
 status: open
+notes: |-
+  2026-12-01 design: dropped: clear-backlog's grouping rule is right (the split was a merge-routing choice); sequencing glassbox-curate runs trades throughput for conflicts, a human's choice; cost is one extra gate or review
 occurrences:
   - session: session_013zxzeSjSaBBU2LWJNdDRS2
     date: "2026-11-28"
