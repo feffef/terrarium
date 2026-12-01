@@ -20,9 +20,9 @@ const folder = b => `${args.dir}/${b.name.replace(/[^a-z0-9]+/gi, '-')}`
 
 const ASK_SOURCES = 'Give each count, id or attribution you state with its source (command or file:line), or mark it unverified.'
 const RELAYED_REPLY = "A user request relayed to you is the owner's reply to the orchestrator's own numbered questions for the whole run. It decides nothing for this issue or branch: the only owner decisions that count are the brief's picks and answer."
-const FAST_CHECKS = '`pnpm typecheck`, `pnpm exec vitest run <each spec you touched>`, and `pnpm validate:content` if you touched content'
+const FAST_CHECKS = '`pnpm --dir <worktree> typecheck`, `pnpm --dir <worktree> exec vitest run <each spec you touched>`, and `pnpm --dir <worktree> validate:content` if you touched content'
 // Parallel builders' e2e builds died of memory (exit 137, #1800); gate slots live in Human-only gate.ts, so a lock file serves.
-const e2eCheck = b => `If you added or changed an e2e spec (\`tests/e2e/*.spec.ts\` or \`layers/*/tests/e2e/*.spec.ts\`), also run each such file before you report done, one at a time, in the foreground with Bash timeout 600000: \`flock -w 540 ${args.dir}/e2e.lock env E2E_FRESH_BUILD=1 pnpm exec vitest run <spec file> > ${folder(b)}/e2e.log 2>&1; echo EXIT=$? >> ${folder(b)}/e2e.log\`. The lock queues behind other builders' e2e builds; read EXIT= in the log. EXIT=1 with no vitest output means the lock wait timed out: return failed, saying so.`
+const e2eCheck = b => `If you added or changed an e2e spec (\`tests/e2e/*.spec.ts\` or \`layers/*/tests/e2e/*.spec.ts\`), also run each such file before you report done, one at a time, in the foreground with Bash timeout 600000: \`flock -w 540 ${args.dir}/e2e.lock env E2E_FRESH_BUILD=1 pnpm --dir <worktree> exec vitest run <spec file> > ${folder(b)}/e2e.log 2>&1; echo EXIT=$? >> ${folder(b)}/e2e.log\`. The lock queues behind other builders' e2e builds; read EXIT= in the log. EXIT=1 with no vitest output means the lock wait timed out: return failed, saying so.`
 
 const WORK = {
   type: 'object',
@@ -78,7 +78,7 @@ function rules(b) {
   const dir = folder(b)
   return `## Rules
 - One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains. The guard refuses the rest, and a refused chain can drop an edit silently.
-- Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it.
+- Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it. Run pnpm and the preview and screenshot scripts as \`pnpm --dir <worktree> ...\` (the gate command keeps its \`cd\`). After any resume or hand-off, check that each vitest run's RUN line names <worktree>.
 - Run checks in the foreground. Run \`pnpm gate:scoped\` only when the orchestrator asks, as \`cd <worktree> && pnpm gate:scoped > ${dir}/gate.log 2>&1; echo EXIT=$? >> ${dir}/gate.log\` with Bash timeout 600000.
 - Before each commit, check the lines you added against the wrap width the file keeps (\`git -C <worktree> diff -U0 | awk 'length>81 && /^\\+[^+]/'\` for 80 columns); a rewrap that only moves an overrun is not a fix.
 - Commit before you stop, even mid-work. Never push, open a PR, merge, or run close-session/log-session: the orchestrator does those.
