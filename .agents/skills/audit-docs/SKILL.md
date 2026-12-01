@@ -61,9 +61,12 @@ lenses.
    Tell each to end its reply with the Live files it did not read. Tell them
    the bar in §3 step 2 for a rewrite or cut, and to propose no edit to an
    Inventory entry's `watchFor` (ADR-0015).
-4. Save each agent's reply verbatim into the pool, a new scratchpad folder:
-   `pnpm exec tsx scripts/session/save-handback.ts <agent-id> <pool>/<agent-id>.md`.
-   Never resume a reviewer to finish; the next run covers what it skipped.
+4. Once all three have replied, save them in one call into a new scratchpad
+   folder, even if a reply is short or already in context: `pnpm exec tsx
+   scripts/session/save-handback.ts <idA> <pool>/A.md <idB> <pool>/B.md <idC>
+   <pool>/C.md`. The checkers read these files, so a retyped copy gets
+   fact-checked in place of the reply. Never resume a reviewer to finish; the
+   next run covers what it skipped.
 
 **Agent A, Freshness.** Start from `git log --since="48 hours ago"
 origin/main` and its diff.
