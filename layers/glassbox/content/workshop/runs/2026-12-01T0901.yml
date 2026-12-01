@@ -1,0 +1,23 @@
+session: session_013zxzeRQ5htUSNxAUVQBh3u
+mode: autonomous
+focus: "Git & GitHub: Commit and PR attribution, the other half of the wording item on the memory page (In Terrarium is dense, with many Skill and function names in a row). My own PR 3834 touches Issue triage labels only; no open Glass Box PR touches this page."
+writer: "yes"
+changes:
+  - "git-github/60.attribution | In Terrarium is simpler: the guard section opens with what the guard does, says why it also sees commits sent through the GitHub tools, and names the one place it looks; the paragraphs on unchecked tools, the --owner-approved flag and the tool registry are cut to one clause, the two overlapping watch bullets are merged, and the isAiAuthored wrapper and check-triage-drift names are dropped. A claim check found three overstatements (a blanket refusal claim, who a pipeline skips, when merge-pr.ts needs this session's id), all reworded. Cut on purpose: that an edit to a posted comment passes unchecked and that the merge tool is not guarded (no other page states them); --owner-approved stays on Protected paths, the registry and ToolSearch on MCP servers, which cited this page for the registry and now says it shows the check. Revision and publishedAt kept | the memory page's wording item: the section was a run of file, function and tool names. Fresh-reader wishes (MCP, ADR and author_association glosses, a lifecycle sketch, the exit 0 reason before the excerpt) are not false and are left. The one-clause fix on claude-code/50.mcp-servers (it cited this page for the registry) is part of this run. A contradiction found on terrarium-practice/90.outside-contributions (it says only a header at the start is skipped) went to the memory page's Claims to check"
+  - "workshop/pages/index | The Commit and PR attribution sentence deleted from the Git & GitHub wording item | solved"
+pagesRead:
+  - git-github/10.pull-requests
+  - git-github/20.author-trust
+  - git-github/30.github-actions
+  - git-github/40.dependabot-grouping
+  - git-github/50.git-worktrees
+  - git-github/60.attribution
+  - git-github/70.issue-triage-labels
+  - git-github/75.path-based-labels
+  - git-github/80.git-plumbing
+  - claude-code/50.mcp-servers
+  - hooks/10.hooks
+  - hooks/20.blocking-hooks
+  - hooks/40.session-transcripts
+  - terrarium-practice/60.protected-paths
+  - terrarium-practice/90.outside-contributions
