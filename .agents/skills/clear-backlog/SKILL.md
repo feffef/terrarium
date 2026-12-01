@@ -253,7 +253,7 @@ unpushed. Open its PR with the branch's decisions (its folder's
 <worktree>` prints (a non-zero exit means the list couldn't be read: stop
 and report it). Once each PR is open, subscribe to it
 (`subscribe_pr_activity`) and invoke `close-session` now, before you land
-one. Land it with `docs/agents/pr-workflow.md`. For a later
+any. Land it with `docs/agents/pr-workflow.md`. For a later
 fix (CI, a PR comment), resume the branch's builder with it (it records the
 fix in `triage.md`), re-check a code change as in §3 step 3, and gate it as in §3 step 5 unless `pr-workflow.md`
 lets the push rely on CI. A PR built from a Public issue waits for a human merge
