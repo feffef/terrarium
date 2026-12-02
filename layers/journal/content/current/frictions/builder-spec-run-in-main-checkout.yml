@@ -1,12 +1,16 @@
 name: builder-spec-run-in-main-checkout
 surface: safe
 summary: A builder in a worktree ran a spec or a preview from the main checkout instead of its worktree, so the result described the wrong tree.
-cause: "A builder in a worktree ran a spec from the main checkout (67 tests, not 49), or after a hand-back its session cwd moved to the main checkout and a preview screenshot showed stale content, so the result did not describe its branch. Signals: spec or preview ran in the main checkout, test count or screenshot differs from the worktree's; the cwd move is the builder's claim, unverified."
-status: tracked
-ref: "issue #3826 (open, opened 2026-12-01)"
+cause: "A builder in a worktree ran a spec from the main checkout (67 tests, not 49; 57 not 65; 4 tests of the old spec), or after a hand-back its session cwd moved to the main checkout and a preview screenshot showed stale content, so the result did not describe its branch. Signals: spec or preview ran in the main checkout, test count or screenshot differs from the worktree's; the cwd move is the builder's claim, unverified. Since PR #3839 (2026-12-01T09:50Z) the clear-backlog-build builder rules say to run pnpm with --dir <worktree> and check the RUN line; a run in a session started after that is a new occurrence."
+status: open
 notes: |-
   2026-11-27 design: none. One occurrence, mechanism unverified (builders already run in an isolated worktree); a pwd/-C line would add prose without a shown cause. Reopen on a second occurrence showing the command and cwd.
   2026-12-01 survey: third occurrence (NXzd, builder vitest ran in the main checkout, 57 tests not 65); audit-skills filed issue #3826; status set to tracked.
+  2026-12-02 survey: issue #3826 closed completed 2026-12-01T09:50:17Z by PR #3839 (merged 2026-12-01T09:50:16Z, recorded in fixes); status reset from tracked. The 12-01 SUry occurrence (08:51Z) predates the fix.
+fixes:
+  - pr: 3839
+    date: "2026-12-01"
+    summary: "clear-backlog-build rules() tell builders to run pnpm as 'pnpm --dir <worktree>' and to check each vitest RUN line names the worktree after a resume or hand-off (closes #3826)."
 occurrences:
   - session: session_013zxzeQLTeC8GETW73Aho8C
     date: "2026-11-26"
@@ -23,3 +27,8 @@ occurrences:
     severity: minor
     description: "Retro (builder, unverified file read): a builder's pnpm vitest ran in the main checkout after a subagent hand-off because cwd drifted; it reported 57 tests instead of 65 and caught it by the RUN path."
     solution: "Add 'run pnpm as pnpm --dir <worktree> and check the RUN path line' to rules() in .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: minor
+    description: "The hook builder ran its first vitest after edits in the main checkout and tested the old spec (4 tests); it caught the slip and reran in the worktree."
+    solution: "This is issue 3826, whose fix (pnpm --dir plus the RUN-path check) is PR 3838."

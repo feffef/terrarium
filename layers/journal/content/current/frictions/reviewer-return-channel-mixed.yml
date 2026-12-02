@@ -81,3 +81,8 @@ occurrences:
     severity: minor
     description: "Retro (reviewers, unverified file read): first-turn StructuredOutput and the later SubagentHandback are two hand-off channels, and the brief names only the first; reviewers were unsure which to use on re-checks."
     solution: "Name the single hand-off channel for first-round and re-check turns in reviewPrompt() in .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: minor
+    description: "Retro, Standards reviewer: two hand-off shapes (StructuredOutput, then file plus one-line reply) and a late SubagentHandback channel left it inferring which reply counted; triage.md is one long line per item."
+    solution: "State the single reply channel once in reviewPrompt() in .claude/workflows/clear-backlog-build.js; make triage.md one row per finding."

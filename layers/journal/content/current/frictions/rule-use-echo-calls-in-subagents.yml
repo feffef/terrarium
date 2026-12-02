@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzeS9acFkKg79nkVrA5R
-    date: "2026-11-17"
-    severity: minor
-    description: "The SubagentStart rule-use echo ritual ran twice per agent and read-only reviewers had no rule to rate; 15 of 17 retro answers named it."
-    solution: "Ask once at the end, or skip it for read-only reviewer subagents, in the hook that emits it under scripts/hooks."
   - session: session_013zxzePptQQ7GBhnq1eKsbV
     date: "2026-11-18"
     severity: minor

@@ -20,10 +20,6 @@ The agents that maintain this guide, alone or in a session with the owner, forge
 
 Each guide page is named by its title, then its file under `layers/glassbox/content/guide/pages/`. A Lesson teaches one concept, a Walkthrough follows one story across Lessons, and a Subject groups Lessons. A *pin* ties a page to one commit of the code it describes.
 
-### Weak spots
-
-- **The Installed skills pages say little of their own.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium. Only a few of their facts are about choices Terrarium made.
-
 ### Recurring problems
 
 - **New text has contained false claims.** Twice, a newly written page or fix said something its source contradicted, and it was only noticed a day later. Older text can be false too: a claim check found *Mermaid pre-rendering* saying unmapped colours fall back to Mermaid's own defaults, when they are fixed light colours.
@@ -45,9 +41,9 @@ None of these is false.
 - **Hooks.** *Session transcripts*: `isMeta` has no source in the docs.
 - **Agents.** *Workflow scripts*: the `pipeline()` multi-stage form has no source beyond the script. *Cloud sessions*: no source says whether the agent proxy and the GitHub proxy are one, and the page has one Why bullet.
 - **Git & GitHub.** *Dependabot grouping*: no source says why Terrarium counts a 0.x minor as a major (the page gives the Semantic Versioning rule only), nor why `merge-pr.ts` refuses a Dependabot pull request that touches any file besides `package.json` and the lockfile. *Path-based labels*: the Why bullet on copied areas names no alternative to copying.
-- **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative, and the audit paragraph in In Terrarium is one long sentence-chain.
+- **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative.
 - **Installed skills.** *Wayfinder*: the installed Skill gives no reason a session resolves one ticket and research tickets are excepted; "HITL", "frontier" and "fog" arrive as a list before any example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
-- **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late. *Content database*: no source says why a failed download is retried once, and `tenant-layers.md` is cited without its content. *MDC components*: no Nuxt Content docs are installed to show the YAML-props form. *Mermaid pre-rendering*: sentinel colour is a word the page never defines, and who serves the font is easy to misread.
+- **Nuxt Content.** *Content database*: no source says why a failed download is retried once, and `tenant-layers.md` is cited without its content. *MDC components*: no Nuxt Content docs are installed to show the YAML-props form. *Mermaid pre-rendering*: sentinel colour is a word the page never defines, and who serves the font is easy to misread.
 - **Web standards.** *Responsive layout*: no source says why the Blog's and Glass Box's breakpoints are `.99rem` and `.98px` below the next one, or why Tinkerfund's story uses a container query; the page states them as mechanism. The `horizontal-overflow` draft covers the sideways-scroll side. *SVG*: the Tinkerfund byte budget (4096 for a figure, 1024 for an icon) has no stated reason; the code comment only names a story. *ARIA*: no source says why the Journal's row is a `div` and not a `button`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used. *Colour contrast*: WCAG's levels and how brightness is worked out are not explained.
 
 ### Fixes waiting
@@ -57,6 +53,7 @@ None of these is false.
 
 ### Waiting for owner decision
 
+- **Installed skills pages.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe skills that come from outside Terrarium, and only a few facts are about Terrarium's choices. Cutting the outside part leaves the concept sections thin, and a soft decision below keeps *Planning skills* from being folded into *Installed skills*. Ask the owner whether to thin them.
 - **Binary images.** No ADR or rule says binary images are kept out of the repository (the repo just holds none), so no web standards page teaches that. Ask the owner whether to record one.
 - **ARIA.** *ARIA* cites components and tests only, because no accessibility practice is recorded. Ask the owner whether to record one.
 - **Chips per row.** The owner capped the overview at three chips a row. Walkthrough stops may hold five, and several rows in other Walkthroughs hold four or five. Ask the owner whether the cap covers them.

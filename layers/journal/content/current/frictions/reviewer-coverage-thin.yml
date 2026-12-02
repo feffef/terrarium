@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzePiqmgzsVGM4zghBUs
-    date: "2026-11-17"
-    severity: minor
-    description: "Reviewers B and C read only part of their focus lists (B six files, C mostly rules and ADRs) and A mostly grepped, so this run's coverage is thin."
-    solution: "Split each lens's focus list across two agents, or cap each agent's list to what it can read in full."
   - session: session_013zxzePwfhRzFTnSPtXLumX
     date: "2026-11-21"
     severity: minor

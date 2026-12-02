@@ -88,3 +88,8 @@ occurrences:
     severity: minor
     description: "The brief gives visitors no crawl or tap-target script; each wrote its own, and a breadth-first crawl printed about 70 repeated sidebar links per page."
     solution: "Add a shared crawl-and-measure script under .agents/skills/visitor-loop/scripts/ that dedupes nav links, and name it in visitor-brief.md."
+  - session: session_013zxzeQATdWheSdokB6rMnV
+    date: "2026-12-01"
+    severity: nit
+    description: "The context file's ideas section listed ideas that are already built (landing sentence, now-marker), so the informed visitor spent a check on them."
+    solution: "ideas.ts (or the context step in .agents/skills/visitor-loop/SKILL.md) should skip an idea whose page a merged PR in the last 7 days names."

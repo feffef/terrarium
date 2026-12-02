@@ -4,28 +4,11 @@ summary: Agents typed or guessed their own session id and got it wrong.
 cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session."
 status: open
 related:
-  - entry: commit-trailer-check-skipped
-    rule: The commit trailer was not checked after a later commit.
   - entry: github-body-unchecked-value
     rule: The unchecked value is a path, commit or phrase, not the session id.
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzeSgpoaGQ1bLrtX4DkU
-    date: "2026-11-17"
-    severity: nit
-    description: "I typed the session id by hand in a commit message trailer and got it wrong; I caught it with get_session before committing."
-    solution: "Copy the id from the attribution reminder, never retype it."
-  - session: session_013zxzeSZQpKBLnM3DK1cPRQ
-    date: "2026-11-17"
-    severity: minor
-    description: "Survey agent: ledger append refused three already-held session triples after --unledgered, and it first typed the commit-trailer session id by hand; design agent: audit-skills output dumps 66KB, no path lookup for trial territory, no guidance when every pick is no change."
-    solution: "Add session-level pre-filtering to --unledgered, a doc-counts mode for audit-skills, and a no-change clause in design-brief section 6."
-  - session: session_013zxzeQgh4aLo2xMP4FzXZJ
-    date: "2026-11-17"
-    severity: minor
-    description: "I typed a made-up session id into fix A's dispatch prompt inside a self-correcting NO line, before reading the real id from the commit trailer."
-    solution: "Copy the id from the Claude-Session trailer; never type one into a brief."
   - session: session_013zxzePDuDw1pEuTakjKjF7
     date: "2026-11-18"
     severity: nit
