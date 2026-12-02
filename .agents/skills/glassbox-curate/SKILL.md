@@ -215,8 +215,8 @@ every changed page.
    owner decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
    `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
-4. Follow `docs/agents/pr-workflow.md`, "Review before opening the PR",
-   always with the `code-review` call, never the own read of a simple change.
+4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening
+   the PR", always with the `code-review` call, never the own read of a simple change.
    Add as its standards the Lesson contract, writing-pages.md,
    owner-decisions.md and the glassbox-content rule, without the code-smell
    baseline, and say the page checks already ran. If its Spec reviewer names a

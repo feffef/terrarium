@@ -29,8 +29,8 @@ trials:
       every rule, numbered step, "Done when" line and stop condition kept (step
       numbers are cited by `workshop.spec.ts`). Chosen after a search subagent
       this run searched the ledger `fixes:` lists and the open and closed issue
-      titles (500 read): `glassbox-curate-steps-skipped` (5 fixes, #3507, #3610,
-      #3634 each recurred) was the largest prose mass of the failed rules; nothing
+      titles (500 read): `glassbox-curate-steps-skipped` (5 fixes; #3610 and
+      #3634 recurred after earlier ones) was the largest prose mass of the failed rules; nothing
       wired enforces its steps or the loop. `trial-territory.ts` run this run: no
       overlap.
     territory:
