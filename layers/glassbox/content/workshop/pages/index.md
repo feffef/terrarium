@@ -53,7 +53,7 @@ None of these is false.
 
 ### Waiting for owner decision
 
-- **Installed skills pages.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe Skills that come from outside Terrarium, and only a few facts are about Terrarium's choices. Cutting the outside part leaves the concept sections thin, and folding them into *Installed skills* was weighed before (a soft decision below). Ask the owner whether to thin them.
+- **Installed skills pages.** *Planning skills* (`skill-pack/20.planning-skills`) and *Engineering skills* (`skill-pack/30.engineering-skills`) mostly describe skills that come from outside Terrarium, and only a few facts are about Terrarium's choices. Cutting the outside part leaves the concept sections thin, and a soft decision below keeps *Planning skills* from being folded into *Installed skills*. Ask the owner whether to thin them.
 - **Binary images.** No ADR or rule says binary images are kept out of the repository (the repo just holds none), so no web standards page teaches that. Ask the owner whether to record one.
 - **ARIA.** *ARIA* cites components and tests only, because no accessibility practice is recorded. Ask the owner whether to record one.
 - **Chips per row.** The owner capped the overview at three chips a row. Walkthrough stops may hold five, and several rows in other Walkthroughs hold four or five. Ask the owner whether the cap covers them.

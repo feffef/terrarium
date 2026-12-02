@@ -3,12 +3,15 @@ mode: autonomous
 focus: "Terrarium practice wording item: Skill inventory, whose In Terrarium audit paragraph is one long sentence-chain. The earlier items (Installed skills weak spot, the owner's directions) name no change a run can make without an owner call; the one open Glass Box PR (3843) touches only the memory page."
 writer: yes
 changes:
-  - "self-improvement/50.skill-inventory | The 'A routine grades' paragraph is now short pieces: who runs the audit and what it writes, the five grades each defined (supporting and peripheral were not), the rule for moving a grade, and the watchFor check as four numbered steps, with watchFor and observation glossed at first use. The brief.md path and the data-file detail are cut on purpose (no other page teaches them; the audit skill does). A claim check found the routine grade overstated (a hand-run skill never gets it); reworded to the source's 'not routine until scheduled sessions run it', a one-clause fix taken from SKILL.md:135-148 and not re-checked. Revision and publishedAt kept | the memory page's wording item. Fresh-reader wishes (window, routine as term and grade, scorecard row and frictions unglossed, the Checks bullet) are not false and are left; the Why bullets still lack costs and alternatives"
+  - "self-improvement/50.skill-inventory | The 'A routine grades' paragraph is now short pieces: who runs the audit and what it writes, the five grades each defined (supporting and peripheral were not), the rule for moving a grade, and the watchFor check as four numbered steps, with watchFor and observation glossed at first use. The brief.md path and the data-file detail are cut on purpose (no other page teaches them; the audit skill does). A claim check found the routine grade overstated (a hand-run skill never gets it); reworded to the source's 'not routine until scheduled sessions run it', a one-clause fix taken from SKILL.md:134-136 and 147-148, which the run itself then read; the Spec reviewer named the linked pages missing from pagesRead (Subagents, Scheduled tasks, Claude Code skills, and the Subject's other pages), and they were read and added, with Scheduled tasks' own line on the routine grade found consistent. Revision and publishedAt kept | the memory page's wording item. Fresh-reader wishes (window, routine as term and grade, scorecard row and frictions unglossed, the Checks bullet) are not false and are left; the Why bullets still lack costs and alternatives"
   - "workshop/pages/index | The audit-paragraph clause deleted from the Skill inventory item; the Installed skills weak spot moved to Waiting for owner decision with its question | solved; not a run's call (a cut would thin the concept sections, and folding was weighed before)"
 pagesRead:
-  - self-improvement/50.skill-inventory
+  - self-improvement/10.self-improvement-loop
+  - self-improvement/20.session-logs
+  - self-improvement/30.ideas-and-lessons-learned
   - self-improvement/40.pruning-instructions
+  - self-improvement/50.skill-inventory
   - skill-pack/10.installed-skills
-  - skill-pack/20.planning-skills
-  - skill-pack/30.engineering-skills
-  - skill-pack/40.wayfinder
+  - agents/10.subagents
+  - agents/40.scheduled-tasks
+  - claude-code/30.skills
