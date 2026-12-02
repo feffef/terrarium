@@ -36,10 +36,8 @@
 //     just the trial(s) whose problem text contains this
 import { fetchOriginMain, git } from '../../../../scripts/lib/git.ts'
 import { root, runIfMain } from '../../../../scripts/lib/cli.ts'
+import { OLD_LEDGER_PATH, TRIAL_DIR } from '../../../../scripts/gate/validate-prune-trials.ts'
 import { parse as parseYaml } from 'yaml'
-
-export const TRIAL_DIR = '.agents/prune-trials'
-const OLD_LEDGER_PATH = '.agents/prune-trials.yml'
 const WINDOW_MS = 3 * 24 * 60 * 60 * 1000 // the trial window (ADR-0027); this constant is its home
 // The Routine that opens a trial also judges it three days later, so a trial
 // lands a few minutes after a run starts while the judging run starts at a

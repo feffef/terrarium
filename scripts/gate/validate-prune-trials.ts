@@ -13,7 +13,7 @@ import { parse as parseYaml } from 'yaml'
 import { root, runIfMain } from '../lib/cli.ts'
 
 export const TRIAL_DIR = '.agents/prune-trials'
-const OLD_LEDGER_PATH = '.agents/prune-trials.yml'
+export const OLD_LEDGER_PATH ='.agents/prune-trials.yml'
 const FILE_NAME = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.yml$/
 
 export interface PruneTrialsValidation {
@@ -51,17 +51,25 @@ export function validatePruneTrialFile(fileName: string, yamlText: string): Prun
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
 
-function main(): void {
+/** Every error for the trial folder: its files by name (text), and whether the
+ *  old shared ledger has come back. Pure, so the CLI's checks are testable. */
+export function validateTrialFolder(files: Record<string, string>, oldLedgerExists: boolean): string[] {
   const errors: string[] = []
-  if (existsSync(join(root, OLD_LEDGER_PATH))) {
+  if (oldLedgerExists) {
     errors.push(`${OLD_LEDGER_PATH}: trials live one per file in ${TRIAL_DIR}/; move each entry there`)
   }
-  const dir = join(root, TRIAL_DIR)
-  const names = existsSync(dir) ? readdirSync(dir).sort() : []
-  for (const name of names) {
-    const result = validatePruneTrialFile(name, readFileSync(join(dir, name), 'utf8'))
+  for (const [name, text] of Object.entries(files)) {
+    const result = validatePruneTrialFile(name, text)
     if (!result.ok) errors.push(`${TRIAL_DIR}/${name}: ${result.error}`)
   }
+  return errors
+}
+
+function main(): void {
+  const dir = join(root, TRIAL_DIR)
+  const files: Record<string, string> = {}
+  for (const name of existsSync(dir) ? readdirSync(dir).sort() : []) files[name] = readFileSync(join(dir, name), 'utf8')
+  const errors = validateTrialFolder(files, existsSync(join(root, OLD_LEDGER_PATH)))
   for (const error of errors) console.error(`\n${error}`)
   console.log(`\nvalidate-prune-trials: ${errors.length ? 'FAIL' : 'PASS'}`)
   if (errors.length) process.exit(1)

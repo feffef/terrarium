@@ -2,7 +2,7 @@
 // per-file check for `.agents/prune-trials/`. Exercised against fixture
 // strings, never the repo's own trial files.
 import { describe, expect, it } from 'vitest'
-import { validatePruneTrialFile } from '../../scripts/gate/validate-prune-trials.ts'
+import { validatePruneTrialFile, validateTrialFolder } from '../../scripts/gate/validate-prune-trials.ts'
 
 const NAME = '2026-08-23-pkill.yml'
 const TRIAL = `problem: >
@@ -23,6 +23,23 @@ check: >
 const CORRUPTED = `${TRIAL}${TRIAL}`
 
 const withTerritory = (territory: string) => `problem: >\n  Wall of prose.\n${territory}opened: 2026-08-23\n`
+
+describe('validateTrialFolder()', () => {
+  it('passes a folder of clean files', () => {
+    expect(validateTrialFolder({ [NAME]: TRIAL }, false)).toEqual([])
+  })
+
+  it('fails when the old shared ledger reappears', () => {
+    const [error] = validateTrialFolder({ [NAME]: TRIAL }, true)
+    expect(error).toContain('.agents/prune-trials.yml')
+  })
+
+  it('names the bad file in the folder', () => {
+    const errors = validateTrialFolder({ [NAME]: TRIAL, 'bad.yml': TRIAL }, false)
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('.agents/prune-trials/bad.yml')
+  })
+})
 
 describe('validatePruneTrialFile()', () => {
   it('accepts a clean trial file', () => {
