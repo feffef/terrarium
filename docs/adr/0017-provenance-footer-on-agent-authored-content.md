@@ -16,7 +16,7 @@ opens with a one-line header; a commit ends with a two-line trailer.
   where a cloud session's carries `session_<id>`. The model name is optional;
   the session log records it.
 - **GitHub bodies are blocked without the header.** The tool-call guard
-  denies a write through the MCP tools, or through `gh api` or `curl` in a
+  denies a write through the GitHub tools, or through `gh api` or `curl` in a
   shell command, that lacks this session's header, has it in another shape,
   or cannot be checked.
 - **The header alone marks a post as written by an agent.** It needs no
@@ -70,7 +70,8 @@ all work.
   accepting every mark ever written, or it reads old agent posts as human.
 - The guard reads a shell command's text, not the shell running it, so a
   `gh api` or `curl` write it cannot see (inside a script, say) goes
-  unchecked. Agents write through the MCP tools, which it always sees.
+  unchecked. Agents write through the GitHub tools when present, which it
+  always sees, and otherwise through a plain `gh api` call it can read.
 
 ## See
 

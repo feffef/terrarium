@@ -505,12 +505,13 @@ describe('Bash `gh api` and `curl` writes (#1900)', () => {
   const check = (command: string, cwd = root): ReturnType<typeof checkBashGithubWrite> =>
     checkBashGithubWrite(command, 'session_REAL', cwd)
 
-  it('denies an inline body field with no header, naming the header and MCP', () => {
+  it('denies an inline body field with no header, naming the header and the write path', () => {
     const finding = check(`gh api repos/o/r/issues/1/comments -f body='just a comment'`)
     expect(finding).toMatchObject({ kind: 'missing', expected: 'session_REAL' })
     const msg = formatGuardMessage(finding!)
     expect(msg).toContain('\u{1F916} [<your model name>](https://claude.ai/code/session_REAL)')
-    expect(msg).toContain('mcp__github__add_issue_comment')
+    expect(msg).toContain('mcp__github__*')
+    expect(msg).toContain('-F body=@/absolute/path')
   })
 
   it('passes an inline body whose first line is this session\'s header', () => {
