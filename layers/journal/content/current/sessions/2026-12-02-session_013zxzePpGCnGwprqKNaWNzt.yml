@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePpGCnGwprqKNaWNzt
 startedAt: 2026-12-02T13:09:40Z
-endedAt: 2026-12-02T13:18:29Z
+endedAt: 2026-12-02T13:25:09Z
 kind: autonomous
 goal: "Scheduled prune trial: judge open trials, prune one problem"
-status: in-review
-outcome: "PR 3862 open for a human merge: one trial judged (holds), glassbox-curate Skill condensed as a new trial"
-summary: "Scheduled prune-trial run, no human prompt; all work was agent-initiated by the Skill. Judged the log-session/close-session trial (landed 2026-11-29, 39 sessions since): it holds. Two minor Frictions mention close-session, both sessions skipping CLAUDE.md's close-at-PR-open rule that the cut did not touch; one covered share rose 2.1% to 6.3% (2 of 32 sessions), judged not caused by the cut, with issues 3824 and 3837 already covering the skip. The other two trials are not yet judgeable. A search subagent ranked failed-prose rules; I took glassbox-curate (largest prose mass, steps-skipped entry with five fixes and recurring issues, nothing wired to enforce it) and cut 95 words (2983 to 2888), keeping every rule, step and Done-when line. Standards and Spec reviewers both caught that I had dropped \"every step\" in step 7.4, which I restored. A Sonnet probe pinned to the post-prune SHA passed seven situations. The edit is small because the Skill was already tight; most of the remaining mass is rules. The PR waits for a human merge because it edits a Skill."
+status: completed
+outcome: "PR 3862 merged by a human: one trial judged (holds), glassbox-curate Skill condensed as a new trial"
+summary: "Scheduled prune-trial run, no human prompt; all work was agent-initiated by the Skill. Judged the log-session/close-session trial (landed 2026-11-29, 39 sessions since): it holds. Two minor Frictions mention close-session, both sessions skipping CLAUDE.md's close-at-PR-open rule that the cut did not touch; one covered share rose 2.1% to 6.3% (2 of 32 sessions), judged not caused by the cut, with issues 3824 and 3837 already covering the skip. The other two trials are not yet judgeable. A search subagent ranked failed-prose rules; I took glassbox-curate (largest prose mass, steps-skipped entry with five fixes and recurring issues, nothing wired to enforce it) and cut 95 words (2983 to 2888), keeping every rule, step and Done-when line. Standards and Spec reviewers both caught that I had dropped \"every step\" in step 7.4, which I restored. A Sonnet probe pinned to the post-prune SHA passed seven situations. The edit is small because the Skill was already tight; most of the remaining mass is rules. The PR edited a Skill, so a human merged it (about 7 minutes after CI went green); no review comments came."
 prs:
   - "3862"
 docsRead:
@@ -49,18 +49,19 @@ frictions:
   - description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
     solution: prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call.
     severity: nit
-durationSec: 529
+durationSec: 929
 models:
-  claude-sonnet-5-5: 86
+  claude-sonnet-5-5: 101
 toolCounts:
-  Bash: 26
+  Bash: 28
   Read: 7
   Agent: 5
   Edit: 7
-  Skill: 4
+  Skill: 5
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 4
 filesEdited:
   - .agents/skills/glassbox-curate/SKILL.md
   - .agents/prune-trials.yml
@@ -231,28 +232,28 @@ subagents:
     durationSec: 50
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 6.1
+    tokenShare: 5.1
   - type: general-purpose
     task: Probe pruned glassbox-curate Skill
     model: sonnet
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 6.2
+    tokenShare: 5.2
   - type: general-purpose
     task: Standards review of prune diff
     model: sonnet
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.8
+    tokenShare: 4
   - type: general-purpose
     task: Spec review of prune diff
     model: sonnet
     durationSec: 27
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 6
+    tokenShare: 5
 gitBranch: claude/practical-rubin-44qror
 entrypoint: remote_trigger
 cliVersion: 2.1.334
