@@ -2,7 +2,8 @@ name: glassbox-curate-steps-skipped
 surface: safe
 summary: "A glassbox-curate run skipped Skill steps or ended its loop with budget left, on its own judgement, and the owner had to ask why. see: blog-post-skill-steps-skipped (the same slip in a blog-post run); glassbox-curate-read-first-skipped (the skipped steps are the required first reads)."
 cause: "The glassbox-curate Skill listed Scout, writer, claim checker, fresh reader, code-review and the gate per run and a Loop step; runs skipped most of them as too large for the change ('by judgement not rule', 'calling it budget') or ended the turn mid-loop with budget left, and the owner found the gap afterwards. PR #3461 (2026-11-18) dropped the budget wording; PR #3537 (2026-11-20) rewrote the Skill as two modes with numbered steps and a stop only at full context; PR #3593 (2026-11-22) has each run push its own branch, because runs had stopped after one PR on a belief they could push only the harness branch. PR #3805 (2026-11-30) changed step 8 to stop the Loop only at nothing-to-pick or 30 minutes and added a rename-only and a cut-only lane that skip the whole-Subject read by rule. PR #3838 (2026-12-01T09:49Z) sends sentences edited after review back through the writer and claim check. A skip or stop in a session started after 2026-11-30T08:01Z is a new occurrence. Signals: 'skipped the Scout, writer, claim checker', 'ended the turn mid-loop', 'I stopped mid run', 'user had to ask why', 'may push only one assigned branch'."
-status: open
+status: on-trial
+ref: "Prune Trial opened 2026-12-02 (.agents/prune-trials.yml): territory .agents/skills/glassbox-curate/SKILL.md"
 related:
   - entry: blog-post-skill-steps-skipped
     rule: The skipped Skill is blog-post, not glassbox-curate.

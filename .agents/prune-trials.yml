@@ -23,36 +23,31 @@
 #            topic's tools correctly.
 trials:
   - problem: >
-      `.agents/skills/log-session/SKILL.md` and `.agents/skills/close-session/SKILL.md`
-      plainly condensed (log-session -372 words: 1656 -> 1284; close-session -33:
-      463 -> 430, by `wc -w`; line delta in the PR title): status, kind, severity,
-      learnings, quoting and id-recovery prose and issue citations shortened; every
-      rule, numbered step, heading and marker (`HUMAN-PROMPTED-CLOSURE`,
-      `SHELL-READ-DETECTION`) kept ("step 3" is cited by `audit-skills`). Chosen
-      after a search subagent this run searched the ledger `fixes:` lists and
-      "Regression" issue titles: `close-session-bypassed-by-hand-log` (6 fixes,
-      PRs #2452 .. #3754; regressions #2913, #3714) ranked first because
-      `merge-close-stop.ts`, `read-first-hint.ts` and `log-session.ts` already
-      enforce the merge case. CLAUDE.md's close-session bullet left as is
-      (`trial-territory.ts` run this run: no overlap).
+      `.agents/skills/glassbox-curate/SKILL.md` plainly condensed (-95 words: 2983
+      -> 2888 by `wc -w`; line delta in the PR title): mode, step 1, step 2 pick
+      and nothing-to-pick, step 7.4 and the memory-page State bullets shortened;
+      every rule, numbered step, "Done when" line and stop condition kept (step
+      numbers are cited by `workshop.spec.ts`). Chosen after a search subagent
+      this run searched the ledger `fixes:` lists and the open and closed issue
+      titles (500 read): `glassbox-curate-steps-skipped` (5 fixes, #3507, #3610,
+      #3634 each recurred) was the largest prose mass of the failed rules; nothing
+      wired enforces its steps or the loop. `trial-territory.ts` run this run: no
+      overlap.
     territory:
       paths:
-        - ".agents/skills/log-session/SKILL.md"
-        - ".agents/skills/close-session/SKILL.md"
+        - ".agents/skills/glassbox-curate/SKILL.md"
       keywords:
-        - log-session
-        - close-session
-        - session log
-    opened: 2026-11-29
+        - glassbox-curate
+        - memory page
+    opened: 2026-12-02
     proven: true
     check: >
-      Damage is a major or blocker Friction where a session wrote a log the cut
-      text would have steered right: wrong `status` (completed with a PR open),
-      a derived field authored, an unquoted scalar mangled, a re-invoke that
-      appended a delta instead of replacing, or a missed `HUMAN-PROMPTED-CLOSURE`.
-      Compare the share of `close-session-bypassed-by-hand-log` with
-      `friction-rates.ts`; a clear rise is damage. NOT damage: a Stop-hook block
-      the hooks raise by design.
+      Damage is a major or blocker Friction where a glassbox-curate session
+      skipped a step or stopped its loop early in a way the cut text would have
+      prevented, or misapplied a pick or State rule. Compare the share of
+      `glassbox-curate-steps-skipped` with `friction-rates.ts`; a clear rise is
+      damage (the entry was already failing, so judge the change against its
+      pre-cut rate). NOT damage: a stop at step 8's two named reasons.
   - problem: >
       `docs/agents/environment-caveats.md` plainly condensed (-234 words: 1172 ->
       938 by `wc -w`; line delta in the PR title): incident narration, probe
