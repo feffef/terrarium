@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP4Si8iBK4C7zS6d57
 startedAt: 2026-12-02T07:33:04Z
-endedAt: 2026-12-02T07:46:23Z
+endedAt: 2026-12-02T07:50:29Z
 kind: autonomous
 goal: Weekly sync of the Glass Box textbook pages with the code
-status: in-review
-outcome: "PR #3856 open and subscribed, gate green; 85 pages re-pinned, one page edited, 5 rotation pages checked"
-summary: "Scheduled glassbox-update run, agent-initiated by the schedule (no human prompt). Advanced pins to 645231cbd, scouted 83 commits for missing topics (none), read the diffs against 28 flagged pages, and had five sonnet readers claim-check them (25 scoped, 5 rotation full). Only hooks/25.stop-hooks needed an edit (pr-subscribe-stop now counts a gh api POST to pulls; excerpt re-lined and its fence updated after a reader caught the stale fence). A rotation reader called a sample git fatal line false; I reproduced git and found it right in the page's own scenario, so left it. Code review found nothing blocking; gate:scoped passed on the final head after one aborted run. Open: PR #3856 awaits CI and merge."
+status: completed
+outcome: "PR #3856 merged: 85 pages re-pinned, one page edited, 5 rotation pages checked"
+summary: "Scheduled glassbox-update run, agent-initiated by the schedule (no human prompt). Advanced pins to 645231cbd, scouted 83 commits for missing topics (none), read the diffs against 28 flagged pages, and had five sonnet readers claim-check them (25 scoped, 5 rotation full). Only hooks/25.stop-hooks needed an edit (pr-subscribe-stop now counts a gh api POST to pulls; excerpt re-lined and its fence updated after a reader caught the stale fence). A rotation reader called a sample git fatal line false; I reproduced git and found it right in the page's own scenario, so left it. Code review found nothing blocking; gate:scoped passed on the final head after one aborted run. PR #3856 merged after green CI."
 prs:
   - "3856"
 docsRead:
@@ -67,18 +67,19 @@ frictions:
   - description: Read only the first 150 lines of layers/glassbox/GLOSSARY.md before editing Glass Box pages, though tenant-glossary.md asks for its terms in full; the guard did not block.
     solution: Read the whole Tenant glossary with one Read before the first edit under the layer.
     severity: nit
-durationSec: 799
+durationSec: 1045
 models:
-  claude-sonnet-5-5: 144
+  claude-sonnet-5-5: 156
 toolCounts:
-  Bash: 57
+  Bash: 61
   Read: 5
   Agent: 9
   ScheduleWakeup: 1
   Edit: 1
-  Skill: 4
+  Skill: 5
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/glassbox/content/guide/pages/terrarium-practice/60.protected-paths.md
   - layers/glassbox/content/guide/pages/hooks/25.stop-hooks.md
@@ -407,49 +408,49 @@ subagents:
     durationSec: 21
     toolCalls: 7
     modelCalls: 3
-    tokenShare: 4.7
+    tokenShare: 4.4
   - task: Claim check rotation pages
     model: sonnet
     durationSec: 223
     toolCalls: 36
     modelCalls: 35
-    tokenShare: 16
+    tokenShare: 15
   - task: Scoped claim check 1
     model: sonnet
     durationSec: 113
     toolCalls: 21
     modelCalls: 19
-    tokenShare: 9.3
+    tokenShare: 8.8
   - task: Scoped claim check 2
     model: sonnet
     durationSec: 118
     toolCalls: 24
     modelCalls: 24
-    tokenShare: 9.5
+    tokenShare: 8.9
   - task: Scoped claim check 3
     model: sonnet
     durationSec: 34
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 2.5
+    tokenShare: 2.4
   - task: Scoped claim check 4
     model: sonnet
     durationSec: 58
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 3.1
+    tokenShare: 2.9
   - task: Standards review of branch
     model: sonnet
     durationSec: 24
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 2.5
+    tokenShare: 2.4
   - task: Spec review of branch
     model: sonnet
     durationSec: 42
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.3
+    tokenShare: 3.1
 gitBranch: claude/relaxed-einstein-hx6ra2
 entrypoint: remote_trigger
 cliVersion: 2.1.334
