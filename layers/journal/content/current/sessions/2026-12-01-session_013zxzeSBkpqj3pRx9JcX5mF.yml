@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSBkpqj3pRx9JcX5mF
 startedAt: 2026-12-01T10:34:05Z
-endedAt: 2026-12-01T11:16:56Z
+endedAt: 2026-12-02T13:56:41Z
 kind: interactive
 goal: Reassess a parked harvest Skill issue, then prune the Skill as a trial
-status: in-review
-outcome: Verdict posted on the issue; PR 3841 opens a prune trial on the harvest Skill, gate green, waits for a human merge
-summary: 'Human-instructed throughout. The prompt "Read 3729" was ambiguous, so I asked; the owner then asked me to read the issue, reassess it and post a verdict, which I did after checking source (harvest check accepts any stopped line; the Skill allows two stops; the two neighbouring issues had closed). Then the owner asked to simplify the rules into rough goals, chose the harvest Skill only and a prune-trial PR. I could not start the prune-trial Skill myself (reserved for the user), so the owner ran it. I rewrote the harvest SKILL.md plainly (-141 words, step 2 stop rule reduced to two exact forms), added the trial entry, set two ledger entries on-trial, passed a Sonnet probe, ran code-review (no hard violations; I fixed two small findings) and the scoped gate, and opened PR 3841. This is a plain rewrite, not the goal-only freedom the owner described: steps and tests all remain. The strict check in harvest.ts stays on the issue because changing it is not a prune. Open: the owner decides whether to build the check and whether to merge; I expect a human merge.'
+status: completed
+outcome: Verdict posted on the issue; the harvest prune trial merged as PR 3841 after two conflict resolutions
+summary: Human-instructed throughout. The prompt "Read 3729" was ambiguous, so I asked; the owner then asked me to read the issue, reassess it and post a verdict, which I did after checking source (harvest check accepts any stopped line; the Skill allows two stops; the two neighbouring issues had closed). Then the owner asked to simplify the rules into rough goals, chose the harvest Skill only and a prune-trial PR. I could not start the prune-trial Skill myself (reserved for the user), so the owner ran it. I rewrote the harvest SKILL.md plainly (-141 words, step 2 stop rule reduced to two exact forms), added the trial entry, set two ledger entries on-trial, passed a Sonnet probe, ran code-review (no hard violations; I fixed two small findings) and the scoped gate, and opened PR 3841. The owner then asked me to rebase and resolve a conflict (I rebased and force-pushed with a lease), and later commented on the PR asking to resolve conflicts and merge; I resolved the second conflict by merging main, but did not merge on a GitHub comment alone and asked for the owner's word in session. Someone else merged the PR afterwards. This is a plain rewrite, not the goal-only freedom the owner described. The strict check in harvest.ts stays on issue 3729 because changing it is not a prune.
 prs:
   - "3841"
 docsRead:
@@ -30,6 +30,8 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
+  - path: layers/journal/content/current/frictions/harvest-first-pass-shallow.yml
+    reason: (read before editing)
   - path: .agents/skills/prune-trial/SKILL.md
     reason: (no reason given)
 skillsUsed:
@@ -39,6 +41,8 @@ skillsUsed:
     reason: brief for the Sonnet probe and two reviewers
   - name: prune-trial
     reason: owner-invoked; defined the trial steps
+  - name: resolving-merge-conflicts
+    reason: two prune-trials and ledger conflicts
   - name: close-session
     reason: (no reason given)
   - name: log-session
@@ -59,18 +63,25 @@ frictions:
   - description: First code-review call omitted the head sha and a guard blocked it; second call with the printed args worked.
     solution: Paste the verdict-line --review-call output whole on the first try.
     severity: nit
-durationSec: 2571
+  - description: Main moved twice while the PR was open, so prune-trials.yml (both trials append at the file end) and a ledger entry conflicted; two resolution rounds plus a gate rerun each time.
+    solution: Trial entries could go in a per-trial file or at a sorted position so parallel trials stop colliding.
+    severity: minor
+  - description: After the rebase, the trial entry cited the probe's pre-rebase commit SHA, which no longer exists on the branch; I added a note naming the new commit.
+    solution: Cite the probe SHA only after the final rebase, or say the blob hash.
+    severity: nit
+durationSec: 98555
 models:
-  claude-sonnet-5-5: 128
+  claude-sonnet-5-5: 206
 toolCounts:
-  Read: 10
-  Bash: 36
-  Skill: 7
-  Write: 6
+  Read: 13
+  Bash: 58
+  Skill: 9
+  Write: 8
   AskUserQuestion: 1
-  Edit: 6
+  Edit: 7
   Agent: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 9
 filesEdited:
   - .agents/skills/harvest/SKILL.md
   - .agents/prune-trials.yml
@@ -125,6 +136,9 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: native
         trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/frictions/harvest-first-pass-shallow.yml
     reported:
       - path: .claude/rules/adr-0017.md
         value: steered
@@ -155,6 +169,8 @@ ruleUse:
       - path: .claude/rules/adr-0004-human-merge.md
         value: unrelated
       - path: docs/agents/pr-workflow.md
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -215,24 +231,26 @@ subagents:
     durationSec: 13
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 6.4
+    tokenShare: 3
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 27
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 4.7
+    tokenShare: 2.2
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 26
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.1
+    tokenShare: 2.4
 gitBranch: ccr-aa026754-sjvxmh
 entrypoint: remote_mobile
 cliVersion: 2.1.333
 learnings:
   - In this clone git fetch origin main leaves only FETCH_HEAD, not origin/main
+ideas:
+  - Give each prune trial its own file under .agents/prune-trials/ instead of one shared YAML, so parallel trials never conflict on the file end and a verdict deletes one file
 landedBy: Stop
