@@ -13,7 +13,7 @@ import { parse as parseYaml } from 'yaml'
 import { root, runIfMain } from '../lib/cli.ts'
 
 export const TRIAL_DIR = '.agents/prune-trials'
-export const OLD_LEDGER_PATH ='.agents/prune-trials.yml'
+export const OLD_LEDGER_PATH = '.agents/prune-trials.yml'
 const FILE_NAME = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.yml$/
 
 export interface PruneTrialsValidation {
