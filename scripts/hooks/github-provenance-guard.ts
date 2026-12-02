@@ -150,13 +150,12 @@ function prescribedMarker(surface: ProvenanceSurface, url: string): string {
  *  an agent that has read no doc. */
 export function formatGuardMessage(f: ProvenanceFinding): string {
   const message = formatFinding(f)
-  return f.tool.startsWith('Bash') ? `${message}\n\n${USE_MCP}` : message
+  return f.tool.startsWith('Bash') ? `${message}\n\n${WRITE_PATH}` : message
 }
 
-const USE_MCP =
-  'Write GitHub bodies through the GitHub MCP tools (`mcp__github__add_issue_comment`, ' +
-  '`mcp__github__issue_write`, `mcp__github__create_pull_request`, …), not `gh api` or `curl` ' +
-  '(docs/agents/github-integration.md).'
+const WRITE_PATH =
+  'Write GitHub bodies through the GitHub tools (`mcp__github__*`) if present, else `gh api` ' +
+  'with an inline body or `-F body=@/absolute/path` (docs/agents/github-integration.md).'
 
 function formatFinding(f: ProvenanceFinding): string {
   const head = `Blocked by the ADR-0017 provenance guard: \`${f.tool}\``
