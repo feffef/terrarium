@@ -2,5 +2,15 @@ session: session_013zxzeRxqwdGXYmSEKezZ5X
 mode: autonomous
 focus: "Nuxt Content wording item: Multi-tenant isolation names useSpace, pagesKey and path before it glosses them, and explains the catalog's one-table-at-a-time reads late. The remaining items ask for a source nobody can supply or an owner call. My own PR 3858 touches Content collections and queryCollection only."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "nuxt-content/20.multi-tenant-isolation | In Terrarium after the key example now runs map, resolver, composable, direct callers, catalog: the routing map in one sentence, then resolveSpaceRoute with what it takes and returns (pagesKey, collections, path) and that it returns nothing for an unknown tenant or space, then useSpace as the wrapper that throws the 404, then a page above any space, then the catalog ending with the plain statement that each collection is queried on its own and the rows merged in code, never with a table join. The writer's reason sentence (a typed key skips the shared lookup) and its ADR cite were cut: a design reason belongs in Why, which already holds it. The claim check found all sentences true, two mildly absolute ('never builds one', 'a page above any space'); the first was reworded, the second kept as the old page's own claim. Fresh-reader wishes (a returned-object example, a nested map example, the catalog defined before use, the catch-all page glossed earlier) are not false and are left. Revision and publishedAt kept | the memory page's wording item: useSpace, pagesKey and path came before their gloss, and the one-table-at-a-time point sat in an aside"
+  - "workshop/pages/index | The Multi-tenant isolation clause deleted from the Nuxt Content wording item | solved"
+pagesRead:
+  - nuxt-content/10.content-collections
+  - nuxt-content/20.multi-tenant-isolation
+  - nuxt-content/30.content-database
+  - nuxt-content/40.query-collection
+  - nuxt-content/50.mdc-components
+  - nuxt-content/60.mermaid-pre-rendering
+  - nuxt-vue/30.file-routing
+  - terrarium-practice/70.cross-tenant-reads
