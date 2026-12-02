@@ -9,26 +9,10 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-01"
-  text: "Checks our Skills against their promises and keeps their grades current, and every run in the window landed its Inventory PR. Hand-writing notes keeps causing small slips such as invented session ids and overlong notes."
-
+  date: "2026-12-02"
+  text: "Produces a fresh scorecard and keeps the Inventory current, and its filed issues and notes land as promised. Weaknesses are small: it once repeated an option the owner had rejected, and its helpers can leave stray repo copies that break a test."
 
 observations:
-  - date: "2026-10-22"
-    note: >-
-      Self-check: dispatched 14 behaviour-check subagents plus a
-      usage-fetch subagent for all 55 routineRuns sessions; verified every
-      report against primary sources before use. Escalated audit-docs'
-      ADR-0004/merge-pr.ts gap as issue #2395 (detail on audit-docs's own
-      entry). Caught a false claim in this run's own adr-check subagent
-      before it could be escalated — detail on adr-check's own entry, not
-      restated here. The rest (blog-post, clear-backlog, close-session,
-      digest, dispatch-subagents, frictions-to-fixes, glassbox-update,
-      inspect-session, log-session, prune-trial, visitor-loop) came back
-      clean or only extended an already-tracked note on their own entries.
-      Step 3: orphan scan clean (1549 merged PRs, 1393 with a session),
-      both candidates carry resolvedBy, humanPromptedClosures and
-      manuallyRescuedClosures both empty. Grade/role unchanged (routine).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 8 runs, all 8 PRs merged and YAML-only. Repeated:
@@ -315,3 +299,47 @@ observations:
       appeared in all three runs. Next focus: the per-Skill role and gist
       verdicts from the subagent reports, which the logs do not hold, and
       per-write order of the glossary read against the first Inventory edit.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeRrUhtJkaURo2wiDGL (PR #3828, merge
+      commit baa0816cf) and session_013zxzeNz81BcbXf2owP8Uiy. Both ran on the
+      current text (757933c5d on 11-28 and 17767dcff on 11-29 predate them).
+      Delivery held for 12-01: the PR touches exactly 25 files, 10 routines
+      and 15 skills, matching its log; 15 Skill entries carry a 2026-12-01
+      note ending in Next focus (378 to 441 words), and the auditSummary lines
+      run 28 to 42 words. Fifteen notes for 14 checkers is explained by
+      inspect-session, which the Spec review caught was missing and added.
+      Issues #3824 to #3827 exist with the header on line one, were labelled
+      needs-triage within seconds, and were closed as completed after the
+      owner relabelled them. Comment 7296818196 on #3729 exists with the
+      header. Glossary-first held a third time (layers/journal/GLOSSARY.md
+      first in docsRead; order per write is not visible). No revert. Findings.
+      (1) Minor repeat, 2 of 3 runs (11-30 avoided it): the #3729 comment
+      again relayed the idea "stopped: budget <n> clusters", which the owner
+      had called baseless in comment 7241698531 (11-28). The owner's 12-01
+      reassessment went with option a) anyway, so no damage; the cause looks
+      like pasting a checker's idea without reading the thread. Corrected in a
+      new comment on #3729 today. (2) New, n=1, moderate by the run's own
+      rating: a checker subagent left a full repo copy under .throwaway/, so
+      the first gate:scoped failed transcript-trace.spec and cost a full gate
+      run. The brief's "scratch files in a scratchpad subfolder" and
+      CLAUDE.md's ".throwaway/ for repo-importing scripts" pull apart; #3830
+      hardened the script since. (3) Unverified: seven roles run over the
+      ~50-word limit by the checker's count (blog-post 75, glassbox-update 64,
+      close-session 59, visitor-loop 59, frictions-to-fixes 58, prune-trial
+      57, audit-docs 56); only close-session was confirmed stale, so only its
+      role was rewritten today. (4) One occurrence: step 5 is ambiguous on
+      whether every Skill with windowed uses gets a note, and a "no changes in
+      the window" claim for inspect-session was written from the scorecard
+      without git (the review caught both); counts copied from subagents
+      unchecked is now the fourth run in a row. Known repeats: git and GitHub
+      docs read after the first command; subagent counts that do not reconcile
+      (log says 16, toolCounts shows 19 Agent calls). This run's own work: the
+      orphan session was resolved by #3766, so nothing new to file, and the
+      main red gate found by the digest check became issue #3850. Role and
+      gist: current (47 words). Grade routine, unchanged. Idea, kept: add
+      "never extract a repo copy under the checkout; use git show or the
+      scratchpad" to the brief, and "read the thread's comments before
+      commenting" to step 4. Next focus: per-write order of the glossary read
+      against the first Inventory edit (still not visible in logs), and
+      whether the seven over-length roles are intended.

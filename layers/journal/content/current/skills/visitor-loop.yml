@@ -9,9 +9,8 @@ role: >-
   changes no code and opens no PR. An idea that contradicts a line in
   `decisions.md` is dropped, so rejected ideas stay rejected.
 auditSummary:
-  date: "2026-12-01"
-  text: "Sends visitors through the live site and files verified bugs, and the latest two bugs it filed were fixed within days. Its context file for the homepage focus is too thin, so visitors crawl breadth-first and waste pages."
-
+  date: "2026-12-02"
+  text: "Runs informed visitors across a focus each day, checks their claims against the source, and files real bugs that get fixed. It sometimes confirms intended behaviour as a bug and its homepage focus crawls too little."
 
 observations:
   - date: "2026-10-25"
@@ -299,3 +298,46 @@ observations:
       Next focus: whether febe884bb fixed the homepage gap and added a depth
       rule, the Inventory role and gist text, and the menu-button half of
       #3794.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeQATdWheSdokB6rMnV (atlas),
+      session_013zxzeRnaomkhThVSvNrsX8 (homepage) and
+      session_013zxzeRKc5RLgPopxbSw2BT (glassbox). Role and gist are current
+      (visitor-loop.yml lines 4 to 10); the one SKILL.md change, d34ce517c, is
+      a two-line wording diff dropping "or its family" from the decisions.md
+      bullet. All three runs started after a52c4abd5 (11-29); 12-01 also
+      postdates febe884bb (context.ts and visitor-brief.md) and d34ce517c.
+      Delivery held. Issue #3812 (11-30) is closed completed (fixed by
+      91b91ce9b in PR #3816) and #3794 (11-29) is closed completed (PR #3817;
+      0b54502e0 covers the keyboard-reachable code-card half); the menu-button
+      half is answered by the owner's 11-29 comment that "workshop has no
+      menu" is deliberate. 12-01 filed nothing. All three logs carry prs [],
+      focus, per-lens yield, filter misses, retros, ideas and learnings;
+      durations 263, 317 and 317 s. No revert: commit 6115f5b1f, which names
+      visitor-loop, only edits a Glass Box lesson. Step 3 checking held again:
+      12-01 dropped claims by source or decisions (the PhaseNote "day N of the
+      next year" claim, lowercase notes), 11-30 dropped five and 11-29 dropped
+      two plus a tabindex claim. Findings, minor. (1) 11-29 filed "workshop
+      has no menu button at 390px" as a bug it "confirmed", but the source
+      sets it deliberately; nothing in decisions.md or the context file marks
+      the workshop menu-less, and the check read the rendered page only, so
+      step 3's "check against the source" missed intent. (2) The homepage
+      focus gap is not fixed by febe884bb: context.ts still returns only "/"
+      for homepage (checked today), so the 11-30 friction (informed visitors
+      crawled blog posts and guessed a 404) stands, n=1; the next homepage run
+      is 12-05. (3) The "follow rendered links, prefer detail pages" depth
+      rule asked for by the 11-29 and 11-30 retros is still absent from
+      visitor-brief.md; 2 of 3 runs were breadth-first (the 12-01 atlas run
+      was fine at 12 to 16 pages each). Repeats: git before git-conventions.md
+      in 3 of 3; launchChromium or crawl boilerplate rewritten by visitors, 2
+      of 3; triage-labels.md is not named in step 4 and both filing runs read
+      only issue-tracker.md; foreground sleep blocked (11-29); gh issue create
+      blocked for a same-command body file (11-30); the context file lists
+      already built ideas as open (12-01, n=1). No watchFor section. Grade
+      routine, unchanged. Idea, kept: add to visitor-brief.md "follow rendered
+      links; the context file's pages are reference, not a route list; prefer
+      detail pages over listings", make context.ts print each Tenant's entry
+      path for homepage, and have ideas.ts drop ideas whose pages merged PRs
+      touched. Next focus: step 4's issue body against issue-tracker.md's
+      "Filing an issue" format on the next filed issue, and whether the next
+      homepage run (12-05) still wanders.

@@ -9,9 +9,8 @@ role: >-
   PR, except a trial changing an ADR or its summary rule starts only with a
   Trusted user and a human merges it.
 auditSummary:
-  date: "2026-12-01"
-  text: "Cuts instructions to their goal and leaves the cut standing as a trial, and every recent run delivered and marked its trial. Review often has to restore content the cut dropped, and a trial entry's word count can go stale."
-
+  date: "2026-12-02"
+  text: "Opens and judges trials correctly and its pruned text has not been undone, though a review often finds something the prune lost. Recurring slips are writing the proof before the test, and no clear path exists for an owner-chosen target."
 
 observations:
   - date: "2026-10-24"
@@ -304,3 +303,47 @@ observations:
       state and to list any dropped worked example before the probe. Next
       focus: the SHA each probe reports, whether a survey-brief rise issue was
       filed (search by label), and the Inventory role and gist.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeTBTk6VzRUkZr3FP9c,
+      session_013zxzePKUaYV51pcSWHiRHj, session_013zxzeSBkpqj3pRx9JcX5mF
+      (12-01 10:34Z, interactive) and session_013zxzeP9AyLQdLhZJMnide5
+      (13:09Z, scheduled). SKILL.md was unchanged (183 lines), so every run
+      was graded on the current text; role and gist were not reread. Delivery
+      held, no silent failure, no revert. The 13:09 run's PR #3845 is merged
+      (ded6de117): 07ce03c13 judged the dispatch-subagents trial (28 lines
+      deleted from .agents/prune-trials.yml, subagent-brief-defects now
+      tracked) and a43fae6f3 pruned the pr-workflow review section and opened
+      the trial (29 added and 33 deleted lines, 1222 to 1201 words by wc -w,
+      matching the entry at prune-trials.yml lines 86 to 96);
+      prepush-gate-review-skipped is on-trial, so the marking step held again.
+      Follow-ups 85054ea1b (restore a transcript condition, name the probe
+      SHA) and dcfdb94f7 (word-delta correction) came inside the PR. The
+      interactive run's PR #3841 (harvest SKILL.md rewrite, 102 added and 85
+      deleted) is still open for a human merge; its trial entry is not on
+      main, so its marking was not checked. The 11-29 and 11-30 deliveries
+      (99a4d6c73 via #3784, ff81d8458 via #3811) stand and the earlier -234
+      versus 947 word finding is fixed (28a5827f8). Repeats: review caught
+      content lost by a prune, n=5 (this time "one lost condition", restored
+      in 85054ea1b); git-conventions read late in two runs; code-review called
+      without the head sha, 3 of 4 runs; background and chaining blunders,
+      each blocked once; proven: true written before the probe, the third
+      recurrence (11-27, 11-28, 12-01), since section 4 never says when to
+      write it. The stale hand-typed word delta did not recur. Probe SHA and
+      the survey-brief rate rise could not be told from logs. New. (1) Minor,
+      n=1: the PR body and verdict were written in the same Bash call as gh
+      api and the provenance guard blocked both, the fourth tool-guard blunder
+      in a row, each recovered. (2) Gap, n=1: the interactive run had no Skill
+      path for an owner-chosen target; disable-model-invocation meant the
+      session could not start it, so it skipped the section 2 search subagent
+      and section 1 judging and did a plain rewrite, which section 3 covers
+      only after the search. Probably a deliberate owner request, not a
+      failure. (3) Unverified: the 12-01 rate claim "subagent-brief-defects
+      rose 15/141 to 6/35" (10.6 to 17.1 percent) was judged mostly guard
+      denials with no issue mentioned; section 1 says a clear share rise draws
+      an issue or comment, so it may be under-triaged. Grade routine,
+      unchanged. Idea, kept: in section 4, write proven: and the probe SHA
+      only after the probe returns, and order the PR-body write and the gh
+      post as two Bash calls. Next focus: whether the 12-01
+      subagent-brief-defects rise drew a filed issue, and the SHA each probe
+      reports.

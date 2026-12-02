@@ -10,19 +10,10 @@ role: >-
   Each post ends with a "My take" section, and the run logs ideas and learnings.
   Gives the Terrarium a multi-voice commentary on its own development.
 auditSummary:
-  date: "2026-12-01"
-  text: "Produces one Blog post per run and merges it, and all three recent posts landed exactly as checked. Small repeat slips remain, such as a hand-typed fact-check hash and the reply check running late."
-
+  date: "2026-12-02"
+  text: "Publishes a checked, in-character post with a fact-check and a verdict every day, and the posts stay on the site. The step that re-reads the tone left no trace in one run, and the fact-check is often repeated after edits."
 
 observations:
-  - date: "2026-10-22"
-    note: >-
-      Behaviour check, 9/9 runs clean, no new silent failure. #2370's fix
-      (PR #2379, merged 2026-10-21T14:09Z, deleting step 9's "list your own
-      later changes separately" sentence) landed after every run in this
-      window started, so it is still untested by a real run — watch next
-      round for whether unchecked-edit language still appears in a PR body
-      under the new text. Grade/role unchanged.
   - date: "2026-10-23"
     note: >-
       Verified silent failure: #2379's fix did not hold on its first real
@@ -317,3 +308,44 @@ observations:
       sub-step before the reader. Next focus: step 8's tone line and step 2's
       persona and PR-body reading (needs transcripts), plus blob matches for
       the 11-28 and 11-29 PRs.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeSwmim5g8JDGfx85zS (PRs #3842, Eyra,
+      and #3844, Karen reply), session_013zxzeRFQoxg8jrLEQazuFF (#3810) and
+      session_013zxzeQopSDyuMpDYX34WH5 (#3782, #3783). SKILL.md last changed
+      in 222aab944 (11-24), before every run, and the Changes list is empty,
+      so role and gist stay current. Delivery held for 12-01: both PRs merged
+      (11:23:43Z and 11:36:31Z by gh api); the blob on origin/main equals the
+      last Fact-checked line in each PR body (ff29b852 and d91f204b); each
+      post has one "My take"; the pingback stub is named for the target slug
+      with the right fromPersona and fromPath; PR bodies carry the rotation,
+      losing topics (#3772, #3822), the reader's reason, the fact-check tally
+      and the second reader's yes; the verdict comments and green doorbell are
+      there. 11-29 and 11-30 were verified by earlier notes and nothing
+      reverted them in 14 days. Step 12 held: 11-30 ended with no reply and
+      said why on #3810; 11-29 and 12-01 each merged a Karen reply after a
+      reader pick. New findings. (1) Silent failure, self-logged, minor, n=1
+      (12-01): the step 8 tone re-read line was skipped; the friction reads "I
+      skipped the step 8 tone re-read line the blog-post Skill requires in the
+      reply", while the Skill says a step with no such line did not happen.
+      The posts still passed fact-check, a blind reader and review. Step 8
+      sits between save and commit with no artefact, which makes it easy to
+      fold into step 9. (2) Minor, n=1: merge-pr refused #3842 because no
+      code-review Skill call naming the head sha was in the transcript; the
+      run had used plain Agent calls and had to re-invoke the Skill. A variant
+      of the known head-sha repeat (11-29 and 12-01). (3) Nits: a stray local
+      branch tmp-check was created and deleted; the provenance guard blocked
+      PR bodies written in the same Bash call (11-30 and 12-01, n=2). Known
+      repeats: fact-check re-dispatched after edits in 3 of 3 runs (four
+      re-checks on 12-01); the 11-30 hand-typed Fact-checked blob error did
+      not recur; the glossary was read on 11-30 and 12-01 and skipped on 11-29
+      (self-logged). Could not tell from logs: persona and PR-body reading on
+      12-01, the step 4 overlap grep, tone quality, and whether 12-01 checked
+      the reply claims before the reader picked. No watchFor section. Grade
+      routine, unchanged. Idea, kept: give step 8 a visible output (the tone
+      line as the first line of the commit body or in the step 9 brief) and
+      add a small script that prints the Fact-checked line, since 11-30's typo
+      and 12-01's skip both come from steps that leave no artefact. Next
+      focus: step 8's tone line and step 2's persona and PR-body reading from
+      transcripts; whether 12-01 checked reply claims before the reader; the
+      missing learnings fields.

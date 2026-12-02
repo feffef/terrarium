@@ -3,15 +3,13 @@ category: platform-operation
 importance: essential
 gist: Wraps up a session and writes its honest closing diary entry.
 role: >-
-  The model-facing front door for Session closure: checks the session against
-  CLAUDE.md and the always-loaded rules (already in context), logs a Friction
-  for each rule broken and writes the session log via `log-session`. It makes
-  the self-judged "invoke at closure" rule fire reliably; its invocation rate is the evidence for ADR-0009's choice
-  of a Skill over a reminder hook.
+  Front door for Session closure: checks the session against CLAUDE.md and the
+  always-loaded rules, logs a Friction for each rule broken, and writes the
+  session log via `log-session`. Its invocation rate is the evidence for
+  ADR-0009's choice of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-12-01"
-  text: "Reliably gets every session logged, and every log in the window landed on main soon after its merge. Owner-driven runs have recently skipped the log at PR-open and only the Stop hook caught it."
-
+  date: "2026-12-02"
+  text: "Gets nearly every session logged with an honest status, and the log lands within about a minute of the last merge. The gap where owner-driven sessions logged only after merging closed once the new PR-open prompts landed, though only three samples so far."
 
 observations:
   - date: "2026-10-23"
@@ -263,3 +261,42 @@ observations:
       means invoking close-session with the log marked in review before the
       turn ends. Next focus: transcript order of events at PR-open in
       owner-driven runs, and the logs read only at field level.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of 39 runs from 11-29 02:07Z to 12-02 00:23Z, by script
+      over every log plus gh api for PRs 3775 to 3849; full reads were done
+      only for session_013zxzeQvP65LvkFQhj7aneq,
+      session_013zxzeSBkpqj3pRx9JcX5mF and session_013zxzeNZ2doHMspgvFuBVZs,
+      and the rest were checked at field and friction level. Delivery held:
+      all 39 logs list close-session and log-session in skillsUsed except one
+      known run that lists close-session alone (kZr3FP9c), 36 are completed
+      and 3 in-review, and all three in-review PRs (#3841, #3843, #3849) are
+      still open on GitHub, so those statuses are honest. Every log has a
+      journal(sessions) commit on origin/main, none carries HUMAN-PROMPTED
+      (the newest is still session_013zxzePo4mtQsMpDHLLDFmb from 11-26), and
+      the last log lands 16 to 66 seconds after the last merge in the 28 runs
+      that merged (#3823 merged 00:25:47Z, log 00:26:18Z). No revert: the only
+      Skill commits are the prune (c7e6ea32d), the Stop-hook commits
+      (caf8be6a4, d81816da9) and #3837 (d95346d93). Prune trial: 31 runs
+      started after 99a4d6c73 and used the pruned text; none logged a major or
+      blocker friction, and the four moderate ones (a live-count e2e test, the
+      MCP retirement, a .throwaway copy, a 100-agent workflow) are unrelated;
+      friction-rates.ts was not run, so the trial stays open. New positive
+      finding: the earlier gap where owner-driven sessions ended a turn with a
+      PR open and no log (ip5GDgzB with PRs 3816 and 3817, RUba9, jxMAvVCz
+      with PRs 3818 to 3822: no log before the first merge) closed after #3836
+      and #3837 landed on 12-01: PR 3841 was created 11:16:16Z and logged
+      11:17:01Z, 3843 at 11:21:01Z and 11:23:51Z, 3849 at 00:22:45Z and
+      00:23:23Z. That is three samples, so promising, not fixed; it is the
+      case tracked in #3824, so no new issue. Autonomous runs that self-merge
+      in one turn show one log after the merge; git alone cannot show whether
+      close-session ran first. Known repeats: step 2's look-back leaves no
+      trace in 36 of 36 completed logs (weak signal); late reads of
+      git-conventions, dispatch-subagents and ADRs in at least ten logs,
+      nearly all nits. Role is stale on length: 59 words against the ~50
+      limit, rewritten today to 44 words; gist current. Grade essential,
+      unchanged. Idea, kept: add an optional Friction kind (late or detour)
+      that log-session accepts, so audits can count step 2's output; if the
+      kinds never appear, cut step 2. Next focus: transcript-level order of
+      events at PR-open in autonomous self-merging runs, and whether the
+      PR-open log fix holds in more owner-driven sessions.
