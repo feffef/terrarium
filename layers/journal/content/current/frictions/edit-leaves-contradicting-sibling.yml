@@ -24,11 +24,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzeSgAcwDrJXAMFAC4Qf
-    date: "2026-11-17"
-    severity: minor
-    description: "Cluster moves and the join left stale causes, refs and notes and three misplaced occurrences that the two Opus review rounds found, though I had just added a checklist for exactly that."
-    solution: "After each move or join, re-read every touched entry and grep the others for its name before committing, as the new brief step says."
   - session: session_013zxzeRjfC32pkbUMmiaMnN
     date: "2026-11-18"
     severity: nit

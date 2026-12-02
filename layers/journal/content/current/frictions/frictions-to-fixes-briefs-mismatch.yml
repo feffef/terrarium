@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeSZQpKBLnM3DK1cPRQ
-    date: "2026-11-17"
-    severity: minor
-    description: "Survey brief tells the agent to pass --merges-only to list-merges-since.ts, which rejects that flag; the survey agent filtered by hand."
-    solution: "Fix survey-brief.md section 3 to match the script, or add the flag."
   - session: session_013zxzeQwgxgxjDKMhS9WDVG
     date: "2026-11-19"
     severity: minor

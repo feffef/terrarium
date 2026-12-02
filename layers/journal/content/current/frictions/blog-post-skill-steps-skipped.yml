@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-15"
     summary: "blog-post Steps now say run every step, skip only when the owner names it, ask if unsure"
 occurrences:
-  - session: session_013zxzePjedjMk4SeDKFvzPt
-    date: "2026-11-17"
-    severity: minor
-    description: "Blog-post step 2 asks for the newest three posts of all four Personas and the last five blog( PR bodies; I listed filenames and read only David's three posts."
-    solution: "Give the step a script that prints those posts and PR bodies in one call, so skipping the read costs more than doing it."
   - session: session_013zxzeQopSDyuMpDYX34WH5
     date: "2026-11-29"
     severity: minor

@@ -2,7 +2,7 @@ name: ledger-severe-count-breaks-journal-e2e
 surface: safe
 summary: "A journal e2e test that counts live Friction Ledger clusters went red when the content changed (an archive sweep, or the passing days), so a PR's scoped gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
 cause: "layers/journal/tests/e2e/journal.spec.ts:480-502 asserts more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days push the count under 10 and the e2e fails at gate time, on the PR or on main itself (issue #3850: main's head gate failed before the sweep PR). Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', a Digest or ledger-pruning PR that cannot self-merge."
-status: open
+status: tracked
 ref: "issue #3850 (open): the digest side of a red main"
 related:
   - entry: rule-path-narrowing-breaks-pinned-test

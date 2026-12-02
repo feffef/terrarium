@@ -37,11 +37,6 @@ occurrences:
     severity: major
     description: "Ended the turn mid-loop twice with budget left, so the user had to say I stopped mid run; the Skill's Loop step says to continue until the budget is spent."
     solution: "Read the Loop step at every Land and never end the turn while budget remains and a focus is open."
-  - session: session_013zxzeQ8sddaeWL4KijZQnp
-    date: "2026-11-17"
-    severity: minor
-    description: "The curate Skill's full run (Scout, writer, claim checker, fresh reader, code-review, gate:scoped) is far larger than a one-clause fix; I skipped most steps, by judgement not rule."
-    solution: "Let the Skill name a lighter path for a wording-only fix of one clause, so skipping is sanctioned."
   - session: session_013zxzeNfqQhFTf6j6WBEjgF
     date: "2026-11-22"
     severity: minor

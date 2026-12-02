@@ -4,11 +4,6 @@ summary: Agents called a deferred tool under the wrong name or without loading i
 cause: "A deferred MCP tool (subscribe_pr_activity, Monitor) is called with a guessed prefix or before ToolSearch loads its schema; resolution is by fully-qualified name only (github-integration.md 'Resolving deferred tool names'). Signals: 'No such tool available', 'mcp__github__subscribe_pr_activity', 'without loading its schema'."
 status: open
 occurrences:
-  - session: session_013zxzeSpYABZ15tUzNbPJN9
-    date: "2026-11-17"
-    severity: nit
-    description: "Tried subscribe_pr_activity and the GitHub tools under the wrong namespace first; they were deferred or in the claude-code-remote server, costing extra calls."
-    solution: "Load deferred GitHub tools by name up front and use the claude-code-remote namespace for subscribing."
   - session: session_013zxzeSBTTxHztyPoJeEwAj
     date: "2026-11-24"
     severity: nit
