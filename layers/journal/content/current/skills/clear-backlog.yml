@@ -8,9 +8,8 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-12-01"
-  text: "Turns the backlog into reviewed, merged PRs with the owner deciding open questions, and the latest runs again delivered every PR. Opening a PR is often followed by a missed subscribe or log step, and wording-only PRs may merge without a human."
-
+  date: "2026-12-02"
+  text: "Clears the backlog by building, reviewing and merging small fixes, and its last run landed five PRs and closed four issues. Builders still drift into the main checkout or skip re-review of a final commit, which the merge guard catches."
 
 observations:
   - date: "2026-10-25"
@@ -320,3 +319,45 @@ observations:
       state the rule for prose-only PRs. Next focus: whether the grilling
       lists asked which Spaces show a visitor-visible change, NXzd's subscribe
       calls in its events, and the ruleUse bulk.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeSUryRaRk8AQfeo2Cf (12-01 08:51 to
+      10:30Z, read to line 400 of its log); the six older runs were covered by
+      the 11-30 and 12-01 notes and only their log times were rechecked. SUry
+      started before the SKILL.md edits d95346d93 and 71e24c69c (PR #3837, its
+      own work), so it was graded on the earlier text. Delivery held: gh api
+      shows PRs #3836 to #3840 merged (3837 at 09:48:56Z, 3840 at 09:49:07Z,
+      3838 at 09:49:33Z, 3839 at 09:50:16Z, 3836 at 10:30:06Z) and issues 3824
+      to 3827 closed. Every PR body starts with the header, has a Human-only
+      paths section and a gate line (pnpm gate:scoped EXIT=0 on the sha).
+      #3836 touches scripts/hooks/pr-subscribe-stop.ts, said "Waits for a
+      human merge", and the owner merged it at 10:30Z; #3837 to #3840 touch
+      only Skill or workflow files. subscribe_pr_activity ran five times and
+      close-session is in skillsUsed. Notably the first log commit (3ca66a1dc,
+      09:48:23Z) precedes the first merge (09:48:56Z): the first run in this
+      series where the PR-open log happened before the merges. The fix (the §4
+      line "subscribe ... and invoke close-session now, before you land any")
+      was written by this very run, so no run has yet been graded against it.
+      No revert. Self-logged findings, n=1 each: merge-pr.ts refused #3838
+      because its final head, a one-nit trim commit, was never shown to a
+      reviewer (builder reported recheck none), costing a SendMessage review;
+      the hook builder edited the pinned Glass Box page and failed
+      glassbox-pages.spec, reverting at the cost of two commits and a gate
+      run; per-branch ref pushes versus the system prompt's session-branch
+      rule. #3837, a wording-only Skill PR, was agent-merged on the owner's
+      recorded pick ("Q2 a"), the first run where the owner's pick settles the
+      prose-only question for ADR-0004; merged_by is feffef for all five, so
+      authorship cannot be told from the login. Known repeats: read-first docs
+      late; the builder ran vitest in the main checkout and tested the old
+      spec (issue #3826, fixed in #3839 after the run); reviewer-brief defects
+      in clear-backlog-build.js (the "section 3" pointer, 4th sighting; two
+      hand-off channels for the Standards reviewer; glossary and screenshot
+      steps useless on a diff with neither); low-yield Both rounds on small
+      Skill edits (nits only, the owner's call per #3774). Missed invocations:
+      none. Role and gist current. Grade specialist, unchanged. Idea, kept:
+      add one line to rules() in .claude/workflows/clear-backlog-build.js:
+      "Glass Box pages pin hook excerpts: never edit them; any commit after
+      the reviewed sha needs a reviewer re-check." Next focus: whether the
+      next run reads the new §4 PR-open step and follows it; ruleUse of SUry's
+      subagents 5 onward; the explore comments on 3824 to 3827; whether the
+      re-check friction recurs.

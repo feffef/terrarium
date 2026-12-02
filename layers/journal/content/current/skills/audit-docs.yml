@@ -9,23 +9,10 @@ role: >-
   gated PR on green (ADR-0003/0004), filing an issue only for a factual conflict
   it can't resolve. Use it when docs and code drift apart.
 auditSummary:
-  date: "2026-12-01"
-  text: "Finds and fixes docs that drift from the code, and its fixes have stayed in place. Its fact-check rejects most reviewer findings, and its own coverage report is often incomplete or names docs nobody read."
-
+  date: "2026-12-02"
+  text: "Finds and fixes stale or wrong docs through a reviewed PR every day, and each sweep has landed. It still lets checkers reject many findings, and its list of what it covered is not always backed by what it read."
 
 observations:
-  - date: "2026-10-22"
-    note: >-
-      Escalated as issue #2395: the 2026-10-21 "second run clears the bar"
-      condition is now met. Independently re-verified in source: package.json
-      sits unconditionally on the Human-only paths list, and
-      merge-pr.ts's dependabotBumpRefusal only fires for dependabot[bot] —
-      so ADR-0004's "an agent may merge its own minor/patch bump" promise
-      holds only for Dependabot, never an agent's own direct bump, a gap
-      #1889's closing PR never addressed. Two runs named it and filed
-      nothing: session_017xginqTj2NjZ8XgrbRqvkm (PR #2110/#2111) and
-      session_012XnetQuxWoyaVFYw1BqMoy (PR #2317, after #1889 closed). Full
-      detail on #2395. Grade/role unchanged (routine).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 7 runs, all 9 PRs merged (#2237 through #2482), no
@@ -325,3 +312,43 @@ observations:
       the verdict split and Covered line. Next focus: Inventory-entry
       coverage, the reviewer-reported unread lists and Agent A's orphan grep
       (neither is logged), and who merged escalation PR #3738.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeNzLeQdsKe3HzHxV8r (PR #3832),
+      session_013zxzeR6LrotJhTCAjSLHo5 (#3803) and
+      session_013zxzeQrvxyVqdhbC4sZmQq (#3776). All three started after
+      b32d3fa49 (11-28), so the 12-01 run still ran the old step 1.4 ("save
+      each agent's reply" by hand); the rewrite e6be343f8 landed afterwards as
+      #3840 (d6cdf0745, 12-01 09:49Z). Delivery held in all three: #3832 is
+      merged (merge commit d34ce517c, 6 files, no Human-only path, so no
+      escalation PR was due), its midden-survey pointer resolves
+      (layers/midden/GLOSSARY.md:91, "The inclusion bar"), and no commit
+      reverted it. The pr-workflow "first three bullets" wording was later
+      rewritten by the prune-trial commit a43fae6f3, which is drift, not a
+      revert. 12-01 verdict accounting is clean: 1 CONFIRMED, 6 CONFIRMED-BUT,
+      6 WRONG and 1 unchecked watchFor edit, 14 in all, with a Covered line.
+      The 11-29 log gave counts in prose rather than the split. Silent
+      failure, known, not seen this window: the hand-copied handback gap. It
+      saved cleanly on 12-01 and logged no friction; the fix (#3840) is
+      untested because no run has used the new text. Checker rejection stays
+      high (12-01: 6 of 13 WRONG; 11-30: 8 of 12; 11-29: 3 of 4). A new cause
+      appeared on 12-01: two of four "GitHub-MCP-only step is stale" findings
+      were wrong because github-integration.md already holds the gh api
+      fallback. Repeats: the 12-01 Covered line names journal pages and
+      "Inventory role/gist for 10 Skills" that appear in no docsRead list
+      (14th sighting); Inventory entries are absent from docsRead for a fourth
+      run; rule reads came after edits on 11-30 and 12-01. New minor, n=1: the
+      PR comment said "6 fixes" while 7 were applied (the log admits it), and
+      code-review caught two gaps in the first commit (a copied rule list in a
+      glassbox-curate role, and an atlas wrap), fixed in 4759899b1. Role and
+      gist are current; the role omits the human-merged escalation PR, a nit.
+      No watchFor section exists for this Skill. Grade routine, unchanged: the
+      Skill is a Routine's job and ran every day in the window. Idea, kept:
+      let a script, not the model, save checker replies (save-handback.ts
+      taking the three ids and failing when a file is shorter than the reply)
+      and add a fixed log line "Verdicts C/CB/W: n/n/n. Covered: ..." so the
+      11-29 verdict-split gap and the hand-copy gap close together. It
+      replaces step 1.4's hand work rather than adding a step. Next focus:
+      Inventory-entry coverage; reviewer-reported unread lists (not logged);
+      whether Agent A's orphan grep ran; the first run on the #3840 step 1.4
+      text.

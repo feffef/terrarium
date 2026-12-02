@@ -9,9 +9,8 @@ role: >-
   against the PRs' diffs, and merges its own gated PR on green. Scheduled; run
   by hand to catch up.
 auditSummary:
-  date: "2026-12-01"
-  text: "Writes each day's catch-up page and merges it, and the latest three pages stood up to checking against git. The first draft is wrong in some way every time, and the fact-check pass is what catches it."
-
+  date: "2026-12-02"
+  text: "Writes and merges a checked daily Digest, but the latest run could not land because the repo gate was red and it blamed the wrong cause. The Skill has no step for a red main or an already open Digest PR."
 
 observations:
   - date: "2026-10-23"
@@ -314,3 +313,43 @@ observations:
       six first drafts were built from titles. Next focus: whether
       verdict-line.ts --review-call is used, the #3725 and #3765 tallies and
       CI, and whether the gather idea is adopted.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeQvP65LvkFQhj7aneq (PR #3849),
+      session_013zxzeRQ1F3VRQq468Arrc4 (PR #3823) and
+      session_013zxzeQsyEFhvsmncJ9JjnA (PR #3800), all scheduled runs on the
+      current text (757933c5d and 70cffd40d landed before 11-30). 11-30 and
+      12-01 were clean: #3800 merged as ecfa4e311 and #3823 as 17871c04b with
+      a green gate, and both verdict comments carry the shape verdict-line.ts
+      prints ("Reviewed: df6b7261a", "Own-read: 1a42887e4"), so that tool was
+      probably used in both. No Digest path was deleted or reverted since
+      11-18. The 12-02 run delivered honestly but did not land: #3849 (15
+      files: the 2026-12-01 Digest plus 14 renames) is open, head f1a0011881,
+      gate red, and the 12-01 Digest is not on main; the log says in-review.
+      Silent failure (partial), significant: the run, its PR body and comment
+      say the archive sweep is "probably the cause" of two failing e2e tests
+      (journal.spec.ts:480-502, the Friction Ledger severe section needs more
+      than 10 entries and reads days=90 on live content). I verified through
+      gh api that main's head 9c4aa9a28 (a session-log commit with no sweep)
+      has gate = failure and the commit before it, 890ba0a42, has gate =
+      success, so main went red independently of the PR. A time-windowed
+      content count is the likelier cause (unverified; I did not read the
+      annotation). Step 6 has no red-main case, the second instance after
+      11-27 (#3710). The next run, starting from a main with no 12-01 Digest,
+      may list 12-01 again and open a duplicate beside #3849 (unverified).
+      Filed as issue #3850. Minor: the 12-01 Digest says "docs audit (7
+      fixes)" for #3832, whose body says 5 findings; the run flagged it
+      unverified in its PR body and left it in. Other checkable claims held
+      (four issues #3824 to #3827; footer 13 sessions, 11 completed, 2 in
+      review, 65 problems; 219-word prose; both Blog files exist). Known
+      repeats, 3 of 3: git-conventions and pr-workflow read after the first
+      command; the dispatch guard blocked the first Agent call; a first draft
+      wrong and caught by fact-check or review (9 of 9 over three notes);
+      glossary-first held in all three. Role and gist current; the archive
+      sweep is still absent from the role, accepted earlier. Grade routine,
+      unchanged. Idea, kept: at the top of step 2, check origin/main's gate
+      and any open Digest PR; if main is red or a Digest PR is open, say so in
+      the PR body, leave the PR open and skip that day's re-listing. Next
+      focus: whether the 12-03 run duplicates or collides with open #3849,
+      whether main's gate went green and why, and the "7 versus 5" audit-docs
+      claim.

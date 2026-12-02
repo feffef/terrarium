@@ -8,25 +8,10 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-12-01"
-  text: "Gets briefs, worktrees and hand-backs right, and no work was stranded or undone. A resumed builder still sometimes drifts to the main checkout, and the first dispatch is often blocked until the Skill is read."
-
+  date: "2026-12-02"
+  text: "The hand-off rules mostly hold: work lands and nothing is left stranded. Builders that are resumed still sometimes work in the wrong checkout or skip re-review, and checkers leave repo copies that break tests."
 
 observations:
-  - date: "2026-10-22"
-    note: >-
-      Self-check, 10/10 usedIn clean (no stranding, no merge-pr.ts-to-subagent,
-      no new branch/worktree collision beyond the already-closed-not_planned
-      #1480/#1586 shapes recurring self-caught). NEW, single-instance, not
-      escalated: session_01Y8rMxQ5cH3oLqzHegyQnFx found that
-      clear-backlog-build's fix loop spawns a fresh Workflow-tool agent per
-      review round rather than resuming one, because the Workflow API can't
-      continue a stopped run — directly contrary to this Skill's "never
-      re-dispatch, always resume" rule (now §6), and the fresh agent's
-      prompt omits the prior round's build decisions. No open issue names
-      it; the session's own outcome left it for the owner to decide rather
-      than filing. Worth escalating if it recurs or if a human wants it
-      filed now. Grade/role unchanged (essential).
   - date: "2026-10-23"
     note: >-
       10/10 usedIn clean (no stranding, no merge-pr.ts-to-subagent, no new
@@ -334,3 +319,45 @@ observations:
       RUN path. Next focus: sections 2 and 7 from raw events, whether the
       first dispatch followed the Skill read, and friction-rates on
       subagent-brief-defects now that #3747 has 24 runs.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check by log fields of 29 runs (12-02 00:15Z back to 11-29
+      02:07Z); raw event streams were not read, so run-level claims are
+      self-reported. SKILL.md was last changed by f6f817ed3 (PR #3747, 11-28),
+      before every run, so all were graded on the current text; role and gist
+      needed no recheck. The prune trial on this Skill was judged "cut holds"
+      by 07ce03c13 (12-01): subagent-brief-defects rose from 15 of 141 to 6 of
+      35, mostly guard denials and clear-backlog briefs. Delivery held: the
+      runs claim 51 distinct PRs, 48 appear on main and the other three
+      (#3841, #3843, #3849) are open with matching in-review logs; git
+      worktree list shows one line and .claude/worktrees does not exist, so
+      nothing is stranded; no revert. Issue #3826 (the resumed-builder
+      checkout drift) was fixed by #3839 (fe780ff60, 4851030cd) in
+      clear-backlog-build.js, not SKILL.md, because of the open trial. Of the
+      24 non-user sessions, 9 dispatched nothing and 15 had the SKILL.md in
+      docsRead (three were first denied by the dispatch-read guard), so none
+      is a missed invocation. Findings, all minor. (1) Third sighting of
+      builder cwd drift: session_013zxzeSUryRaRk8AQfeo2Cf ran its first vitest
+      in the main checkout and tested the old spec; the fix landed after the
+      run. (2) n=1: in the same run merge-pr.ts refused #3838 because its
+      final head, a one-nit trim commit, was never shown to a reviewer;
+      section 3 promises resume and re-review for every fix, and only the
+      guard caught it. (3) n=1: session_013zxzeRrUhtJkaURo2wiDGL's checker
+      extracted a full repo copy into .throwaway/, which broke
+      transcript-trace.spec and cost a full gate; section 3 tells read-only
+      agents to use git show or a detached worktree but names no place for
+      copies (#3830 hardened the script). (4) n=1: a reply-draft reader judged
+      a thesis whose load-bearing count the lead had not checked. Keyword
+      counts over the 29 runs' frictions: dispatch-read guard denied the first
+      call 7; review-call head-sha guard 8; double-background guard 6;
+      git-conventions read late 15; github docs late 12; survey brief "confirm
+      every label" 3; hand-off channel confusion (StructuredOutput versus
+      SubagentHandback) in builders and reviewers 6; provenance guard blocking
+      a same-call body file 12. Resume was used heavily and all work landed
+      (SUry 24 SendMessage, NXzd 23, StBR 19). Sections 1 and 2 and 7 are not
+      gradable from logs. Grade essential, unchanged. Idea, kept: add to
+      section 3's read-only bullet "never put a copy of the repo under
+      .throwaway/ or anywhere git-ignored; read other revisions with git show
+      only". Next focus: sections 2 and 7 and whether builder cwd drift
+      stopped after #3839, from raw events of the next clear-backlog run;
+      whether the first dispatch followed the Skill read.

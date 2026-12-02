@@ -17,8 +17,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-01"
-  text: "Improves the Glass Box guide with reviewed, merged PRs and its edits stood. It skips the full Subject read for non-cut items and does not re-check sentences it rewords after review."
+  date: "2026-12-02"
+  text: "Lands one reviewed improvement to the Glass Box guide per focus and stops on the clock, with no revert. Facts added after the claim check still go unchecked, though a new rule after the latest run targets that."
 observations:
   - date: "2026-11-07"
     note: >-
@@ -261,3 +261,46 @@ observations:
       changed sentences. Next focus: whether the 30-minute clock is honoured
       (needs transcript timestamps), whether non-cut runs keep skipping the
       Subject read, and the #3718 redirect answer.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeRQ5htUSNxAUVQBh3u (PRs #3834 and
+      #3835), session_013zxzeSBrXPCYmTQHuvpY5i (#3806 to #3809) and
+      session_013zxzePTqsP1aN1TENBgYHr (#3781); the last two were covered
+      earlier and only re-read. The 12-01 run started after f0f72ad6b (step 8
+      stops at nothing to pick or 30 minutes; rule 7 lanes) and before the
+      post-review rule (388ff89c7 and 6450133a9, merged as 1814b1703), which
+      adds 7.4's "a sentence changed for a review finding goes back through
+      step 5 and step 6.1". Role and gist are current. WatchFor on 12-01: (1)
+      HELD: #3834 and #3835 merged at 09:05:08Z and 09:17:55Z; the verdict
+      comments carry Reviewed: and Own-read: shas equal to each head
+      (3d7932ce5, d24fce3ef); CI colour itself was not read. (2) FAILED again,
+      minor, known (#3825): each PR got one claim check, yet factual sentences
+      changed afterwards. In #3834, commit 7c767be08 added a sentence on
+      to-spec, to-tickets, harvest and the guest pipeline to
+      70.issue-triage-labels; in #3835, c90f2e8a4 added "(or, for a commit,
+      the trailer)" and "or any agent's mark when the session id can't be
+      read" to 60.attribution. The logs call these one-word edits. The same
+      failure showed on session_013zxzeSYNKHAFBxfHPQi9Qb and
+      session_013zxzeSBrXPCYmTQHuvpY5i, so three or more runs; #3838's 7.4
+      rule landed at 09:49Z after the run, so its effect is untested. (3)
+      HELD: pagesRead lists 14 and 15 pages including outside pages the PRs
+      edited; the cut-only lane was not used. (4) HELD under the clock: 1957
+      s, second merge at 09:17:55Z, "the loop stopped because 30 minutes had
+      passed"; no date -u stamps, so the clock is unverified. (5) Likely held,
+      count unverified. (6) Couldn't tell: no argument in any run. (7) HELD
+      with the known gap: glassbox-content.md arrived by hint in the main
+      session and is absent from its docsRead; a subagent read it. Delivery:
+      no revert in two weeks; the three guide pages carry only later
+      glassbox-update pin advances; run entries 0846.yml and 0901.yml exist.
+      Repeats: the orient and index read cost (22 KB plus 108 KB for a wording
+      run, n=6 or more); a page cut left claude-code/50.mcp-servers citing the
+      cut fact, found only by the Spec reviewer; provenance guard and
+      double-background nits. The Spec reviewer's pagesRead check (7.4)
+      worked: it caught a missing pagesRead and a restored sentence, which is
+      the process working. Grade routine, unchanged. Idea, kept: give
+      orient.ts a --wording <page> mode printing only that page's Subject
+      index and linked pages; two runs logged 100 KB-plus index reads for a
+      one-page change and a third skipped the Subject read for that reason.
+      Next focus: whether 7.4's "changed sentences go back through step 5 and
+      6.1" rule is followed in the first run after 1814b1703, and the
+      memory-page item counts before and after each run.

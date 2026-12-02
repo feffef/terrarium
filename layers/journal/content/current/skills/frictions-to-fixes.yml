@@ -12,9 +12,8 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-01"
-  text: "Keeps the Friction Ledger, and the latest run correctly filed nothing when nothing qualified. Its survey brief asks for a check that cannot be done over a ledger this size."
-
+  date: "2026-12-02"
+  text: "Surveys the friction list, files issues and gets chosen fixes built and recorded, with no regressions missed. It is held back by a stale survey brief and a rule to confirm every label that no run can meet."
 
 observations:
   - date: "2026-10-25"
@@ -313,3 +312,48 @@ observations:
       no-change or dropped design with no later evidence. Next focus: the
       11-28 and 11-29 design-brief handoffs, and whether the glossary read
       came before the survey agent's first ledger write.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeQb7xFFrwo8mv7gizz (log read in full),
+      session_013zxzePibdNp9Caw9qUc7h2 and session_013zxzeSyRhEu66j1BWWBMGF
+      (summary, prs, frictions and docsRead only; earlier audits covered
+      them). All three used the current text; the newest change, 757933c5d
+      (11-28), added the glossary-first line. Role and gist are current.
+      WatchFor: (1) top-three rule HELD on 12-01. The checker ran
+      summarizeLedger('2026-12-01') on the survey commit 356f9eb4c's ledger:
+      137 entries, 50 still recurring, since-values 40 minor and 10 nit, none
+      moderate, so filing no regression issue was correct. The run took 3 of
+      up to 10 never-fixed entries (checker-repo-copy-in-throwaway,
+      sample-shown-to-owner-incomplete, parallel-prs-same-file-conflict) and
+      logs no reason for skipping the rest (adr-read-after-edit, 27 in
+      horizon, carries a 2026-10-30 design note), so that part couldn't be
+      told. (2) Designed clusters end fixed, filed or noted: HELD on 12-01.
+      checker-repo-copy-in-throwaway was built and merged as #3830 (4e07a166e,
+      +10/-2 in transcript-trace.ts and its test) and recorded by #3831
+      (6d2612869); the other two carry dated "design: dropped" notes. Held in
+      every exercisable run (11-30 had no design agent), so the owner may
+      retire item 2. Delivery: ledger PRs #3829 (96e1d04df) and #3831 and fix
+      PRs #3805, #3818 and #3819 are on main; #3815 is open and #3824, #3826
+      and #3827 are closed; the survey commit (38 files, +464/-11) matches its
+      message. Run cost: 2181 s, 8 Agent calls (1 denied), 68 Bash calls;
+      11-30 took 768 s and 11-29 1109 s. No revert. Findings, minor.
+      Survey-brief lines 9 and 10 still tell the agent to ToolSearch
+      mcp__github__list_issues, which is retired; the agent improvised with gh
+      api, as the brief itself does at lines 80 and 81. Two entries were left
+      "for the next run" with missing see: lines. About a dozen near-empty
+      sleep-poll calls ran during a gate despite CLAUDE.md's "end your turn".
+      Repeats, 6 of 6 audited runs: the dispatch-read guard denied the first
+      survey brief; survey-brief section 3's "confirm every never-fixed or
+      regression label" is impossible at 131 to 137 entries; a ledger-only PR
+      paid a two-agent code-review. A caution for later audits:
+      prune-friction-ledger.ts --summary ignores the cwd and reads the live
+      checkout, so import summarizeLedger and pass the extracted tree.
+      Glossary-first held in all three runs (order against the first ledger
+      write not visible). Grade routine, unchanged. Idea, kept: rewrite
+      survey-brief.md lines 9 and 10 to use gh api and point at
+      github-integration.md, and change section 3 to "confirm the top 15
+      ranked and any candidate with a major or blocker occurrence; mark the
+      rest unconfirmed", which is how the agent already works unsaid. Next
+      focus: whether the glossary read precedes the survey agent's first
+      ledger write; the 11-28 and 11-29 design-brief handoffs; the reasons it
+      gives for picking 3 of up to 10.

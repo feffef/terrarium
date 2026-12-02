@@ -9,9 +9,8 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-01"
-  text: "Gets every session's honest log onto main, and all 41 recent logs landed with completed status. A re-invoked log can keep a stale one-line outcome after the work finishes."
-
+  date: "2026-12-02"
+  text: "Every audited session left a log, statuses match what GitHub shows, and none was rebuilt by hand. Its reliability is the best evidence, though the rating fields could not be checked from the logs."
 
 observations:
   - date: "2026-10-25"
@@ -320,3 +319,45 @@ observations:
       the outcome beside the status. Next focus: friction-rates share of
       close-session-bypassed-by-hand-log before and after the prune, PR diffs
       against summaries, and whether any run authored a derived field.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check by script of 38 runs (11-29 02:07Z to 12-02 00:15Z) plus
+      the two non-users, reading every log through git show origin/main
+      (9c4aa9a28); friction texts outside a keyword and severity filter and PR
+      diffs beyond one spot check were not read. SKILL.md was last changed by
+      8fe711d19 and 99a4d6c73; the role matches its purpose and its "usually
+      invoked by close-session", so role and gist are current. Delivery held:
+      all 40 log files exist on origin/main; 35 of 38 runs are completed
+      (landedBy Stop) and three are in-review (#3843, #3841 and #3849), all
+      three PRs still open on GitHub, so in-review is right. Every one
+      of the 38 lists close-session and log-session. The 59 distinct PR
+      numbers in the logs all appear on main except those three open ones; a
+      spot check of the digest run's claim of 14 archive moves matched #3849
+      (15 files, 14 renames, plus the Digest). No revert: git log shows only
+      99a4d6c73, the prune c7e6ea32d, the Stop hook caf8be6a4 and earlier
+      guard commits. Prune trial check on 31 runs starting 11-29 13:57Z or
+      later: no major or blocker friction; the moderate ones (the MCP
+      retirement and a wasted workflow, a .throwaway repo copy, the archive
+      sweep versus journal e2e tests) do not concern log-session text; no goal
+      or outcome is shorter than three words (so no mangled scalar); no
+      friction mentions a hand-written derived field or human-prompted
+      closure; no completed log has an outcome saying open or awaiting. The
+      earlier note's one stale outcome (session_013zxzeSNzFS3pFsxSWmEuYC) is
+      outside this window and did not recur. Non-users
+      session_013zxzeTBTk6VzRUkZr3FP9c (prune-trial) and
+      session_013zxzeRuABPzCAHRFWrpMG7 (audit-skills) list close-session
+      without log-session, but both logs are on main, completed, landedBy
+      Stop, so they are ruled out as missed invocations (2 of 2 known
+      pattern). Known repeats: gh api and provenance-guard friction in about
+      ten post-prune logs, not about this Skill. Weak spot: every log shows
+      reported empty, so rule ratings could not be audited through that field;
+      the logs carry ruleUse instead. That is a gap in the check, not a
+      finding. The close-the-trial rise test on
+      close-session-bypassed-by-hand-log was not run, but nothing in the
+      frictions suggested a rise. No watchFor section. Grade essential,
+      unchanged. Idea, kept: make log-session --author print the status, a
+      one-line outcome and any open-PR status side by side, and refuse a
+      completed status when the outcome says open or awaiting; cheap insurance
+      against the one stale outcome seen earlier. Next focus: whether any run
+      authored a derived field (checked only by keyword), PR diffs against
+      summaries beyond #3849, and full friction text in the pre-prune runs.

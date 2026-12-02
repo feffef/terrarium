@@ -10,9 +10,8 @@ role: >-
   page, for glassbox-curate. Fired by a Routine; keeps Glass Box honest as the
   Platform changes.
 auditSummary:
-  date: "2026-12-01"
-  text: "Keeps the Glass Box pages pinned to the code and its latest PR matched its diff, with no reverts. The first scouting step looks shallow and a blocked dispatch call is still common."
-
+  date: "2026-12-02"
+  text: "Re-pins the guide to the code each day and corrects false claims, and its merged PRs stand. Remaining costs are a first dispatch blocked for not reading the dispatch rules and a shallow scout whose range is never recorded."
 
 observations:
   - date: "2026-10-25"
@@ -324,3 +323,45 @@ observations:
       page; sample one prose-flagged page's diff against a claim, such as the
       11-30 data-fetching edit, and read the Scout's range from its
       transcript.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeQdkDRJ3skr3JajYc3 (PR #3833),
+      session_013zxzeQiHZqbKT2G45BUAda (#3804) and
+      session_013zxzeRSBie5H3UHjwcfbwR (#3780). SKILL.md was last changed by
+      6bc87aae4 (11-25); the only listed change, f0f72ad6 (11-30), touches
+      glassbox-curate's orient.ts (a writer: line this Skill does not use), so
+      role and gist are current. Delivery verified for 12-01: gh api shows
+      #3833 merged with 86 files (+179/-179, merge commit fe8d2b5d8), matching
+      "85 pages re-pinned" plus update.yml; exactly five checked dates moved
+      from 11-13 to 12-01, the five rotation pages; the false-claim fix
+      6115f5b1f removed "an idea in the same family as a ruling is dropped
+      too" from the usability-testing page, and grep finds nothing for
+      "family" in .agents/skills/visitor-loop/decisions.md while
+      visitor-loop/SKILL.md:98 says only "ruled out by a line in
+      decisions.md"; two transcript-trace.ts excerpts were re-lined. Counts
+      match toolCounts (a Scout of 24 s and 6 calls, four claim checkers, two
+      reviewers); it found 1 false claim in 28 pages. No revert; later
+      glassbox-curate commits are forward work (3c2cade84 is a curate-side
+      fix). #3804 and #3780 stand. No new silent failure or missed invocation.
+      Repeats (12-01 unless noted): the dispatch-read guard blocked the first
+      Agent call, 5 of 7 recent runs, and every run that read
+      dispatch-subagents first had no block; the code-review call omitted the
+      head sha, n=5; the Scout's range and the orient.ts --index result are
+      unrecorded again, n=12, with the same shallow pattern; the step 3
+      by-concept read is unconfirmed, n=11; Stop-hook WIP commits (11-30 only,
+      n=3); the double-background guard (11-29). New nit, n=1: 12-01 tried
+      ScheduleWakeup to wait for readers; the loop-only guard refused it and
+      the readers self-notified (ReadNotifications: 2). docsRead noise: the
+      run lists 33 files and its checkers' lists hold 24 unrelated Skills and
+      ADRs, as on 11-30, with no false claim from it. The 11-30 GitHub MCP
+      retirement is closed on this run's side. Unverified: that "no long
+      lessons" holds (page-checks.ts --long was not run) and whether the
+      verdict comment on #3833 went through MCP. No watchFor section. Grade
+      routine, unchanged: it ran every day with no human prompt (12-01: 739 s,
+      111 model calls). Idea, kept: begin step 3 with "read dispatch-subagents
+      first" and add "readers notify on completion; do not wait", since the
+      guard blocked the first call in 5 of 7 runs and 12-01's refused wakeup
+      was the same kind of cost. Next focus: whether step 3's by-concept read
+      changes any page (sample one prose-flagged page's diff against a claim),
+      and the Scout's actual range and depth from its transcript, both still
+      unobserved after 12 runs.

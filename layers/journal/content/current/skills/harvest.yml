@@ -14,9 +14,8 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-01"
-  text: "Files well-formed, sourced Seedlings from the week's logs and none has been undone. It often stops early with a free-text reason, which is the repeated problem already tracked."
-
+  date: "2026-12-02"
+  text: "Files well-formed, sourced Seedlings from the past week of logs and none has been undone. It often stops early on its own judgement, which is the repeated problem already tracked and was ruled on by the owner."
 
 observations:
   - date: "2026-11-13"
@@ -236,3 +235,48 @@ observations:
       and print it into the summary. Next focus: whether the list and digest
       were read by Read or Bash (needs session events), the 11-29
       check-clusters error text, and not_planned duplicates by body.
+  - date: "2026-12-02"
+    note: >-
+      Behaviour check of session_013zxzeRrwVLaM6QKyvtaJUd (93 entries, 17
+      clusters, 3 Seedlings #3846 to #3848), session_013zxzeNXgmmB9fAH7hNnVbz
+      (30 clusters, 3 filed, #3813 to #3815) and
+      session_013zxzePtYAwKa616ChAQJrN (25 clusters, 5 filed, #3795 to #3799).
+      The last SKILL.md change was 57f8ea3a6 (11-29 15:38Z) and the last
+      harvest-file change 6dedba4f2 (11-30, body-template.md), so the 11-30
+      and 12-01 runs used the new template. No revert: git log shows only
+      forward fixes (dcb1b2c21, cbd09a84e, 57f8ea3a6) and prunes. Role and
+      gist were not reopened this run; the previous note judged them current
+      and SKILL.md has not changed since. WatchFor: (1) stop reason FAILED on
+      12-01 and 11-29, held on 11-30. The 12-01 summary says "I stopped at 17
+      clusters, short of the 30 cap, after the product clusters were
+      exhausted" and the friction "Stopped clustering at 17 of 30 clusters
+      with the quota unfilled, on my own judgement"; 11-29 gives no reason;
+      11-30 says "94 entries read, 30 clusters checked". The stopped: line
+      lives in a checks file the logs do not keep, so all of this is
+      unverified; early or unstated stops now number 8 of the last 9 runs
+      (unverified). It repeats open issue #3729, where the owner's 12-01
+      reassessment chose to make check-clusters accept only quota, 30 clusters
+      or a numbered budget; commented today with the 12-01 evidence. (2)
+      Seedlings exist and are well formed: HELD. gh api shows all 11 issues
+      (#3795 to #3799, #3813 to #3815, #3846 to #3848) with the header on line
+      one and a ready label plus an area label; the bodies of #3846 to #3848
+      carry every section including the UI-question triple, and each key
+      appears in exactly one issue. #3797, #3799, #3813 and #3814 are closed
+      completed; the rest are open. (3) No whole-list read of the issue list:
+      couldn't tell; the 12-01 run read a 1545-line digest "in four pages of
+      200 to 500 lines", over the Skill's 200-line size, and its Read count
+      cannot account for it, so Bash was probably used. (4) No duplicates:
+      HELD on a title scan only (search is unreliable). Findings, minor: #3846
+      says "Not verified: the Textor absens pull-quote text itself; I did not
+      open that page", a disclosed assumption. Repeats: GitHub MCP absent so
+      posting used gh api while step 4 still says issue_write (open #3815 and
+      the github-mcp-tools-retired ledger entry); git-conventions read late in
+      3 of 3; digest cost; the Atlas glossary read mid-run on 12-01; harvest
+      block printing one story twice (nit); check-clusters rejecting session
+      counts on 11-29 (nit). Waste: 12-01 filed 3 of a quota of 10 after
+      dropping 14 of 17 clusters. Grade routine, unchanged. Idea, kept: make
+      check-clusters accept stopped: only as quota, 30 clusters or budget <n>
+      clusters, fail without it and print it into the summary, since free-text
+      stops make every verdict unverifiable. Next focus: whether the 12-01
+      list and digest were read by Read or Bash (needs session events), the
+      checks files' stopped: lines, and whether #3846 to #3848 get green-lit.
