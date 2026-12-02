@@ -26,7 +26,6 @@ commit under review.
 - Read a file from main with `git show origin/main:<path>`. Never
   `git checkout <ref> -- <path>` (stages it) or `git checkout origin/main`
   (detaches HEAD).
-
 - `.claude/skills/<name>` is a symlink, so `git show <ref>:.claude/skills/<name>/SKILL.md`
   fails; use the `.agents/skills/<name>` path.
 
