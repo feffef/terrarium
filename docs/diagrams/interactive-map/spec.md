@@ -642,7 +642,7 @@ Every panel has the same rows, in this order. An empty row is hidden.
 | `visitor` | `docs/agents/guest-contributions.md`, `scripts/lib/author-trust.ts` | ADR-0020 |
 | `routines` | none: each timer is set in claude.ai | – |
 | each routine | `.agents/skills/<name>/` | ADR-0003 |
-| `prune-trial`, also | `.agents/prune-trials.yml` | ADR-0027 |
+| `prune-trial`, also | `.agents/prune-trials/` | ADR-0027 |
 | `sessions`, `cloud`, `local` | none; see `rules` and `guards` | ADR-0003 |
 | `helper-agents` | `.agents/skills/dispatch-subagents/` | – |
 | `rules` | `CLAUDE.md`, `GLOSSARY-MAP.md`, `GLOSSARY.md`, `layers/<tenant>/GLOSSARY.md`, `docs/agents/`, `docs/adr/` | ADR-0021, ADR-0029, ADR-0030 |

@@ -1,86 +1,70 @@
-// Gate check for `.agents/prune-trials.yml`'s YAML validity (ADR-0027, issue
-// #1222). A prior prune's hand-edit once omitted a `- problem:` list-item
-// boundary, merging two trial entries into one mapping with duplicate
-// `problem`/`territory`/`opened`/`proven`/`check` keys. Nothing in the gate
-// parsed this file, so the corruption shipped unnoticed (whatever produced it
-// used a lenient YAML parser that silently mangled the merged entry instead
-// of erroring) and only surfaced later, on an unrelated branch, when
-// `.agents/skills/prune-trial/scripts/find-trial-window.ts` — which uses the strict `yaml` package —
-// threw a `DUPLICATE_KEY` parse error.
+// Gate check for the trial files in `.agents/prune-trials/` (ADR-0027, issues
+// #1222, #3868): one strictly parsed YAML mapping per trial, named
+// `<date>-<slug>.yml`. A lenient parse once let two merged entries ship with
+// duplicate keys; `yaml`'s `parse()` rejects a duplicate key in any mapping by
+// default, so one clean strict parse answers that. The old shared
+// `.agents/prune-trials.yml` is gone; a branch that brings it back fails here.
 //
-// This script mirrors `find-trial-window.ts`'s use of `yaml`'s `parse()`.
-// That parser rejects a duplicate key in ANY mapping by default (verified:
-// `DUPLICATE_KEY`), and a merged-entry corruption is exactly a duplicate key
-// inside one trial's own mapping — so a single clean strict parse already
-// answers both "does this parse?" and "are there duplicate top-level trial
-// keys?"; no separate duplicate-key pass is needed on top of it.
-//
-// Usage: pnpm validate:content (runs after the other three checks; see
-//   package.json). Exits 0 (silent beyond the summary line) when the ledger
-//   parses cleanly and every trial's territory lists strings, 1 with the
-//   error otherwise.
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+// Usage: pnpm validate:content (see package.json). Exits 0 when every file
+//   is valid, 1 with the errors otherwise.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import { root, runIfMain } from '../lib/cli.ts'
 
-export const LEDGER_PATH = '.agents/prune-trials.yml'
+export const TRIAL_DIR = '.agents/prune-trials'
+const OLD_LEDGER_PATH = '.agents/prune-trials.yml'
+const FILE_NAME = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.yml$/
 
 export interface PruneTrialsValidation {
   ok: boolean
   error?: string
 }
 
-/** Parses the ledger's raw YAML text with the same strict parser
- *  `find-trial-window.ts` uses. Pure — no file I/O — so it's directly
- *  testable against a fixture string. */
-export function validatePruneTrialsYaml(yamlText: string): PruneTrialsValidation {
+/** Checks one trial file's name and text. Pure, so it is testable against a
+ *  fixture string. */
+export function validatePruneTrialFile(fileName: string, yamlText: string): PruneTrialsValidation {
+  if (!FILE_NAME.test(fileName)) return { ok: false, error: `file name must look like 2026-12-01-slug.yml` }
   let doc: unknown
   try {
     doc = parseYaml(yamlText)
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) }
   }
-  const trials = (doc as { trials?: unknown } | null)?.trials
-  if (trials !== undefined && !Array.isArray(trials)) {
-    return { ok: false, error: '"trials:" must be a list when present' }
+  if (typeof doc !== 'object' || doc === null || Array.isArray(doc)) {
+    return { ok: false, error: 'must hold one trial as a mapping' }
   }
-  for (const [i, trial] of (trials ?? []).entries()) {
-    const error = territoryError(trial)
-    if (error) return { ok: false, error: `${trialLabel(trial, i)}: ${error}` }
+  const trial = doc as { problem?: unknown; opened?: unknown; trials?: unknown; territory?: Record<string, unknown> }
+  if (trial.trials !== undefined) return { ok: false, error: 'a file holds one trial, not a "trials:" list' }
+  if (typeof trial.problem !== 'string' || !trial.problem.trim()) return { ok: false, error: '"problem" must be text' }
+  if (trial.opened === undefined) return { ok: false, error: '"opened" is missing' }
+  // An unquoted `- Reviewed:` list item parses as the mapping `{Reviewed: null}`,
+  // not a string (issue #2288).
+  for (const key of ['paths', 'keywords']) {
+    const list = trial.territory?.[key]
+    if (!Array.isArray(list)) return { ok: false, error: `territory.${key} must be a list` }
+    const at = list.findIndex((item) => typeof item !== 'string')
+    if (at >= 0) return { ok: false, error: `territory.${key} holds a non-string item ${JSON.stringify(list[at])}` }
   }
   return { ok: true }
-}
-
-// An unquoted `- Reviewed:` list item parses as the mapping `{Reviewed: null}`,
-// not a string (issue #2288).
-function territoryError(trial: unknown): string | undefined {
-  const territory = (trial as { territory?: Record<string, unknown> } | null)?.territory
-  for (const key of ['paths', 'keywords']) {
-    const list = territory?.[key]
-    if (!Array.isArray(list)) return `territory.${key} must be a list`
-    const at = list.findIndex((item) => typeof item !== 'string')
-    if (at >= 0) return `territory.${key} holds a non-string item ${JSON.stringify(list[at])}`
-  }
-}
-
-function trialLabel(trial: unknown, index: number): string {
-  const problem = (trial as { problem?: unknown } | null)?.problem
-  const start = typeof problem === 'string' ? problem.trim().replace(/\s+/g, ' ').slice(0, 50) : ''
-  return start ? `trial ${index} ("${start}")` : `trial ${index}`
 }
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
 
 function main(): void {
-  const yamlText = readFileSync(resolve(root, LEDGER_PATH), 'utf8')
-  const result = validatePruneTrialsYaml(yamlText)
-  if (!result.ok) {
-    console.error(`\n${LEDGER_PATH} failed validation:\n  ${result.error}`)
+  const errors: string[] = []
+  if (existsSync(join(root, OLD_LEDGER_PATH))) {
+    errors.push(`${OLD_LEDGER_PATH}: trials live one per file in ${TRIAL_DIR}/; move each entry there`)
   }
-  const status = result.ok ? 'PASS' : 'FAIL'
-  console.log(`\nvalidate-prune-trials: ${status}`)
-  if (!result.ok) process.exit(1)
+  const dir = join(root, TRIAL_DIR)
+  const names = existsSync(dir) ? readdirSync(dir).sort() : []
+  for (const name of names) {
+    const result = validatePruneTrialFile(name, readFileSync(join(dir, name), 'utf8'))
+    if (!result.ok) errors.push(`${TRIAL_DIR}/${name}: ${result.error}`)
+  }
+  for (const error of errors) console.error(`\n${error}`)
+  console.log(`\nvalidate-prune-trials: ${errors.length ? 'FAIL' : 'PASS'}`)
+  if (errors.length) process.exit(1)
 }
 
 runIfMain(import.meta.url, main)

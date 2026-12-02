@@ -12,6 +12,7 @@ import {
   isJudgeable,
   parseTrials,
   rawProblemFirstLines,
+  readOpenTrials,
   selectTrials,
   type TrialWithSearchKey,
 } from '../../scripts/find-trial-window.ts'
@@ -49,6 +50,90 @@ describe('parseTrials()', () => {
 
   it('returns an empty list for a ledger with no trials', () => {
     expect(parseTrials('trials: []\n')).toEqual([])
+  })
+})
+
+const TRIAL_FILE = `problem: >
+  A single-file trial about pkill teardown that wraps across
+  several lines once YAML folds it.
+territory:
+  paths:
+    - CLAUDE.md
+opened: 2026-12-01
+`
+
+describe('one trial per file', () => {
+  it('parseTrials reads a single trial mapping', () => {
+    const [trial, ...rest] = parseTrials(TRIAL_FILE)
+    expect(rest).toEqual([])
+    expect(trial!.opened).toBe('2026-12-01')
+  })
+
+  it('rawProblemFirstLines finds the top-level problem line', () => {
+    expect(rawProblemFirstLines(TRIAL_FILE)).toEqual(['A single-file trial about pkill teardown that wraps across'])
+  })
+
+  it('does not take a "problem: >" inside folded prose for a trial', () => {
+    expect(rawProblemFirstLines(`check: >\n  say problem: > here\nproblem: >\n  Real.\n`)).toEqual(['Real.'])
+  })
+})
+
+describe('trial files on origin/main (issue #3868)', () => {
+  const makeRepo = () => {
+    const repo = mkdtempSync(join(tmpdir(), 'prune-trial-files-'))
+    const git = (args: string[], date?: string) =>
+      execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false', '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], {
+        cwd: repo,
+        encoding: 'utf8',
+        env: date ? { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } : process.env,
+      }).trim()
+    git(['init', '-q', '-b', 'main'])
+    mkdirSync(join(repo, '.agents/prune-trials'), { recursive: true })
+    const commit = (date: string, files: Record<string, string | null>) => {
+      for (const [path, text] of Object.entries(files)) {
+        if (text === null) git(['rm', '-q', path])
+        else writeFileSync(join(repo, path), text)
+      }
+      git(['add', '-A'])
+      git(['commit', '-qm', date], date)
+      git(['update-ref', 'refs/remotes/origin/main', 'HEAD'])
+      return git(['rev-parse', 'HEAD'])
+    }
+    return { repo, commit }
+  }
+  const OLD = '.agents/prune-trials.yml'
+  const oldLedger = 'trials:\n  - problem: >\n      Old ledger entry.\n    opened: 2026-11-30\n'
+  const moved = 'problem: >\n  Old ledger entry.\nopened: 2026-11-30\n'
+
+  it('keeps an old-ledger trial window after the trial moves into its own file', () => {
+    const { repo, commit } = makeRepo()
+    const landed = commit('2026-11-30T10:00:00Z', { [OLD]: oldLedger })
+    commit('2026-12-02T10:00:00Z', { [OLD]: null, '.agents/prune-trials/2026-11-30-old.yml': moved })
+
+    const [found] = buildWindows(readOpenTrials(repo), new Date('2026-12-02T11:00:00Z'), repo)
+    expect(found!.landing).toEqual({ hash: landed, isoCommitTime: '2026-11-30T10:00:00.000Z' })
+    expect(found!.judgeableNow).toBe(false)
+    expect(found!.earliestJudgeableAtUtc).toBe('2026-12-03T09:00:00.000Z')
+  })
+
+  it('dates a trial that only ever lived in the folder by its own commit', () => {
+    const { repo, commit } = makeRepo()
+    commit('2026-12-02T10:00:00Z', { '.agents/prune-trials/2026-12-02-new.yml': 'problem: >\n  Fresh entry.\nopened: 2026-12-02\n' })
+    const added = commit('2026-12-03T10:00:00Z', { '.agents/prune-trials/2026-12-03-two.yml': 'problem: >\n  Second entry.\nopened: 2026-12-03\n' })
+
+    const windows = buildWindows(readOpenTrials(repo), new Date('2026-12-04T00:00:00Z'), repo)
+    expect(windows.map((w) => w.landing?.isoCommitTime)).toEqual(['2026-12-02T10:00:00.000Z', '2026-12-03T10:00:00.000Z'])
+    expect(windows[1]!.landing!.hash).toBe(added)
+  })
+
+  it('reads the old ledger and the folder together, and nothing off the trial paths', () => {
+    const { repo, commit } = makeRepo()
+    commit('2026-12-02T10:00:00Z', {
+      [OLD]: oldLedger,
+      '.agents/prune-trials/2026-12-02-new.yml': 'problem: >\n  Fresh entry.\nopened: 2026-12-02\n',
+      '.agents/other.yml': 'problem: >\n  Not a trial.\n',
+    })
+    expect(readOpenTrials(repo).map((p) => p.searchKey).sort()).toEqual(['Fresh entry.', 'Old ledger entry.'])
   })
 })
 

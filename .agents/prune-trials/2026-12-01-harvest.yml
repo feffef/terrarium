@@ -1,0 +1,30 @@
+problem: >
+  `.agents/skills/harvest/SKILL.md` plainly rewritten (-141 words: 1149 ->
+  1008 by `wc -w`; -15 lines by `git diff --numstat`, 68 added, 83 deleted):
+  a plain rewrite, not a goal-only cut: a goal sentence added, steps 1 and
+  3 to 6 reworded (helper-output descriptions dropped), step 2's free-text
+  `stopped: <why>` replaced by `stopped: quota` or `stopped: 30 clusters`
+  with "no budget cap, never stop for cost" (#3729); every step number,
+  test, cap and helper command kept (`body-template.md` cites "harvest
+  step 4"). Chosen because the user asked for this Skill in-session, so the
+  criterion-1 search subagent did not run. `trial-territory.ts` run this
+  run: no overlap. `harvest.ts` still accepts any `stopped:` line; changing
+  it is not a prune, so #3729 keeps the hook fix. Sonnet probe pinned to
+  31a799a7d53b (35aa5e985 after a rebase, same text) passed on the stop
+  rule; its gaps (which clusters the cap
+  cuts, retro when nothing passed) were in the old text too.
+territory:
+  paths:
+    - ".agents/skills/harvest/SKILL.md"
+  keywords:
+    - harvest
+    - stopped reason
+opened: 2026-12-01
+proven: true
+check: >
+  Damage is a major or blocker Friction where a harvest run stopped early
+  on a reason the cut text would have ruled out, skipped a step or test it
+  carried, or filed past a cap. Compare the shares of
+  `harvest-first-pass-shallow` and `harvest-list-read-cost` with
+  `friction-rates.ts`; a clear rise is damage. NOT damage: a stop line that
+  names one of the two allowed forms, or a drop for a failed test.

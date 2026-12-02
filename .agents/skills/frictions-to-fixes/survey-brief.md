@@ -87,7 +87,7 @@ it refuses a result the schema rejects) or `prune-friction-ledger.ts --move`
 5. **Reset stale statuses.** Leave a `tracked` entry with no `ref` alone (a fix
    in flight). A `tracked` or `on-trial` entry whose PR closed unmerged, or
    whose `ref` names no open issue, open PR or trial in
-   `.agents/prune-trials.yml`, goes back to `open`; if its issue closed as not
+   `.agents/prune-trials/`, goes back to `open`; if its issue closed as not
    planned (not as superseded), to `accepted` with the reason in `notes`. One
    whose `ref` PR merged (not the fix a new cause came from) goes to `open` too, and that PR's `fixes` `date` becomes its `merged_at` (the same call).
 
@@ -130,7 +130,7 @@ never-fixed or regression and any you rank high, and mark the rest unconfirmed.
 1. **Drop what isn't ours to change:** a candidate whose only fix edits an
    installed Skill's `SKILL.md` (ADR-0015; that is `audit-skills`' job).
 2. **Drop what is on trial:** a fix that would restore prose inside an open
-   Prune Trial's territory (`.agents/prune-trials.yml`) is the trial's evidence
+   Prune Trial's territory (`.agents/prune-trials/`) is the trial's evidence
    (ADR-0027). Quote the matching `territory` path or keyword verbatim; with no
    quotable match, it is not on trial. A `blocker` on trial is still listed, as a
    drop flagged `blocker`; the main session files it, naming the trial.
