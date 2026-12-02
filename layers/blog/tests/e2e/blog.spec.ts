@@ -466,6 +466,24 @@ describe('blog Tenant', async () => {
     }
   })
 
+  // WCAG 2.5.8 (#3863): thread links in the Threads view and the post-page nav.
+  it('keeps the thread links at least 24px tall on a phone', async () => {
+    const page = await createPage()
+    try {
+      await page.setViewportSize({ width: 390, height: 844 })
+      for (const path of ['/t/blog?view=threads', '/t/blog/karen/2026-07-05-after-themselves']) {
+        await page.goto(url(path), { waitUntil: 'hydration' })
+        const heights = await page
+          .locator('.thread a')
+          .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        expect(heights.length).toBeGreaterThan(0)
+        for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
   // WCAG 2.5.8 (#3675): the tag summary and the tag-meanings button.
   it('keeps the tag disclosure controls at least 24px tall on a phone', async () => {
     const page = await createPage()

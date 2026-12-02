@@ -417,7 +417,9 @@ body.bl-page {
 .bl .thread li { display: flex; gap: 0.6rem; padding: 0.15rem 0; }
 .bl .thread .who { flex: none; min-width: 3.2rem; }
 .bl .thread li > :last-child { min-width: 0; }
-.bl .thread a { color: var(--bl-accent); text-decoration: none; }
+/* 24px tap target with no layout shift (#3863). Stays inline: inline-block
+   would push the date below a wrapped title. */
+.bl .thread a { padding-block: 5px; color: var(--bl-accent); text-decoration: none; }
 .bl .thread a:hover { text-decoration: underline; }
 .bl .thread-here { color: var(--bl-ink); font-weight: 600; }
 .bl .feed-views { display: flex; gap: 1.1rem; margin: 0 0 1.2rem; font-family: var(--bl-mono); font-size: 0.8rem; }
