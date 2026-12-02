@@ -59,3 +59,8 @@ occurrences:
     severity: nit
     description: "I made the code-review call by hand (merge-base args plus an amendment) instead of the call verdict-line.ts --review-call prints; the printed one names origin/main and the head sha."
     solution: "Print the review call first and add amendments after it."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: minor
+    description: "merge-pr.ts refused PR 3842 because no code-review Skill call naming the head sha was in my transcript; I had reviewed with plain Agent calls, so I re-invoked the Skill and retried."
+    solution: "Make the code-review Skill call itself, with verdict-line.ts --review-call args, before relying on reviewer agents."

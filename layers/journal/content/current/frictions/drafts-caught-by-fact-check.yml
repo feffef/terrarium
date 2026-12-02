@@ -29,16 +29,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeSgpoaGQ1bLrtX4DkU
-    date: "2026-11-17"
-    severity: minor
-    description: "My first fact-check was too lenient: it let 'daily' through; the later review caught that cadence word, so I reran the gate once more."
-    solution: "Brief the fact-checker to flag every cadence word the Skill lists, not just ones it can disprove."
-  - session: session_013zxzePjedjMk4SeDKFvzPt
-    date: "2026-11-17"
-    severity: minor
-    description: "The first fact-check pass found an inexact quote, an ambiguous within-a-day claim and an unverifiable that-morning time, forcing two re-check rounds."
-    solution: "At drafting time, quote primary text verbatim and state time claims as explicit UTC times from the event."
   - session: session_013zxzePp6Xf4HuGyQNDdBpB
     date: "2026-11-20"
     severity: minor
@@ -159,3 +149,13 @@ occurrences:
     severity: minor
     description: "The first fact-check showed 5 wrong claims, including a PR-title line count (-28) repeated unchecked; the draft trusted titles and focus tags."
     solution: "The digest Skill could tell the writer to take counts from diffs, not PR titles."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: minor
+    description: "Draft stated the fix merged about five hours after the issue; it was six. I mixed up an updated_at-like timestamp with the issue's created_at."
+    solution: "Take times from created_at and merged_at in one gh api call before drafting; the fact-check step caught it."
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: nit
+    description: "First Digest draft used the unsourced cadence word \"weekly\" and \"scheduled\", and a loose \"guards\" wording; fact-check and code-review caught them, I fixed them before the PR."
+    solution: "Digest Skill could remind that session goals such as \"Weekly check\" are not cadence sources."

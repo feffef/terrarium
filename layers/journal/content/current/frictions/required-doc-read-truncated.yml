@@ -22,11 +22,6 @@ fixes:
     date: "2026-10-28"
     summary: "CLAUDE.md says to read a required doc whole if you can, no longer in one Read call: partial reads are encouraged against, not required."
 occurrences:
-  - session: session_013zxzeSgAcwDrJXAMFAC4Qf
-    date: "2026-11-17"
-    severity: nit
-    description: "Read docs/agents/git-conventions.md with sed lines 1-60 only, against CLAUDE.md's read-it-whole rule, before committing; the later sections went unread."
-    solution: "Read the whole doc with the Read tool before the first non-read-only git command."
   - session: session_013zxzeQvbyxpaugrq79fNtZ
     date: "2026-11-21"
     severity: nit

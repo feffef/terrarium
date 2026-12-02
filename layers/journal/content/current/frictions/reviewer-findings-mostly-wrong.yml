@@ -35,3 +35,13 @@ occurrences:
     severity: nit
     description: "code-review's Spec subagent claimed a quote of Kevin's own earlier post was invented after a grep that missed it; I had to re-grep to refute it."
     solution: "Tell review briefs to confirm a quote's absence with a fixed-string grep before calling it invented."
+  - session: session_013zxzeNzLeQdsKe3HzHxV8r
+    date: "2026-12-01"
+    severity: nit
+    description: "Reviewers flagged GitHub-MCP-only steps in Skills as stale; two of four such findings were WRONG because github-integration.md already holds the fallback."
+    solution: "Tell reviewers github-integration.md owns the MCP fallback, so Skills need no copy."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: nit
+    description: "The Spec reviewer wrongly reported that no role line changed, though close-session's role did; I caught it by reading the diff myself."
+    solution: "Tell reviewers to use git diff -U0 without a keyword filter on folded YAML fields."

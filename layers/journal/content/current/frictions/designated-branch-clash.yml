@@ -32,3 +32,8 @@ occurrences:
     severity: nit
     description: "Escalation PR needed its own branch but the session branch had already merged; the system prompt forbids other branches, so I restarted the merged branch name from main."
     solution: "Say in audit-docs section 6 which branch name the escalation PR uses."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: minor
+    description: "Pushed five per-branch refs besides the session branch, as the clear-backlog Skill prescribes, while the system prompt restricts pushes to the session branch."
+    solution: "The Skill and the cloud-session branch rule should agree; the Skill could say per-branch pushes are allowed there."
