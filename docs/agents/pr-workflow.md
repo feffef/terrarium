@@ -133,8 +133,8 @@ outside that scope rides in.
 4. If the gate is red, check it on `origin/main` before blaming your diff, and
    say in the PR body which it is. If main is red too, fix it in its own
    worktree and PR, then continue this one once that merges. A fix of more than
-   one cause or about 50 lines, or one touching a Human-only file (ADR-0004) or
-   a dependency, goes to a human instead of waiting idle. If the red is
-   otherwise not yours, or anything outside the Skill's own scope rode into the
-   diff, leave the PR open and escalate to a human instead of merging: a
-   scheduled run merges only what its SKILL.md allows (ADR-0003).
+   one cause or over about 50 lines, or one touching a Human-only file
+   (ADR-0004) or a dependency, goes to a human instead of waiting idle. If the
+   red has another cause not yours, or anything outside the Skill's own scope
+   rode into the diff, leave the PR open and escalate to a human instead of
+   merging: a scheduled run merges only what its SKILL.md allows (ADR-0003).
