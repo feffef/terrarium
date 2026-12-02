@@ -121,8 +121,7 @@ check: how you would tell this broke — written now, while you still
        topic's tools correctly.
 ```
 
-Set each Friction Ledger entry that its
-`check` names to `on-trial` with
+Set each Friction Ledger entry that its `check` names to `on-trial` with
 `pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/ledger-set.ts <entry> --status on-trial --ref "Prune Trial opened <date> (.agents/prune-trials/<file>): territory <territory>"`.
 Commit both **with** the prune.
 Before committing, grep the repo for inbound references to anything you deleted —

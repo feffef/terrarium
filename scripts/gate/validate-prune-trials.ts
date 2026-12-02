@@ -24,7 +24,7 @@ export interface PruneTrialsValidation {
 /** Checks one trial file's name and text. Pure, so it is testable against a
  *  fixture string. */
 export function validatePruneTrialFile(fileName: string, yamlText: string): PruneTrialsValidation {
-  if (!FILE_NAME.test(fileName)) return { ok: false, error: `file name must look like 2026-12-01-slug.yml` }
+  if (!FILE_NAME.test(fileName)) return { ok: false, error: 'file name must look like 2026-12-01-slug.yml' }
   let doc: unknown
   try {
     doc = parseYaml(yamlText)

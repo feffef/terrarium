@@ -26,8 +26,9 @@
 //
 // Each open trial is one file in `.agents/prune-trials/` (issue #3868). Trials
 // opened before that lived as entries in `.agents/prune-trials.yml`; both
-// places are read while that file exists in history, and the landing lookup
-// checks it first so a migrated trial keeps its original landing commit.
+// places are read while that file exists on origin/main, and the landing
+// lookup checks its history first so a migrated trial keeps its original
+// landing commit.
 //
 // Usage:
 //   tsx .agents/skills/prune-trial/scripts/find-trial-window.ts
