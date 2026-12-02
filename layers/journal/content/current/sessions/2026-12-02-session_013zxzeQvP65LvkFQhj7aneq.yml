@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQvP65LvkFQhj7aneq
 startedAt: 2026-12-02T00:15:45Z
-endedAt: 2026-12-02T00:23:21Z
+endedAt: 2026-12-02T13:29:26Z
 kind: autonomous
 goal: Write the 2026-12-01 Journal Digest and archive old content
-status: in-review
-outcome: PR 3849 open with the 2026-12-01 Digest and 14 archive moves; gate red on two Friction Ledger e2e tests, left for a human
-summary: "Scheduled Digest run, agent-initiated by the schedule; no human instruction. One closed day (2026-12-01) needed a Digest. I gathered its material, wrote the page, and a Sonnet fact-checker checked 27 claims with none wrong (one loose wording fixed). The code-review Standards and Spec axes both flagged the unsourced cadence words \"weekly\" and \"scheduled\", which I removed. The archive sweep moved 1 Digest and 13 session logs. gate:scoped then failed 2 e2e tests in layers/journal/tests/e2e/journal.spec.ts (Friction Ledger \"severe\" section has 9 clusters, tests need more than 10). The archive sweep is the likely cause (fewer sessions in current) but I did not run the gate on main to confirm. A fix needs a test or retention change outside this Skill's scope, so I opened PR 3849 without merging, subscribed to it and notified the owner. Open: whether to change the test or the retention."
+status: completed
+outcome: PR 3849 merged with the 2026-12-01 Digest and 14 archive moves after the gate went green on a refreshed head
+summary: Scheduled Digest run, agent-initiated by the schedule. One closed day (2026-12-01) needed a Digest. I wrote it from the gathered material; a Sonnet fact-checker checked 27 claims with none wrong, and code-review caught unsourced cadence words, which I removed. The archive sweep moved 1 Digest and 13 session logs. The gate first failed 2 Friction Ledger e2e tests (9 severe clusters, tests need more than 10), so I opened PR 3849 unmerged, notified the owner and commented. Later the owner (feffef) commented on the PR "Resolve conflicts and merge"; that was a GitHub comment, not live input, but it matched my own plan. I merged main (no conflicts), the gate passed locally and in CI because new session logs lifted the cluster count, merge-pr.ts demanded a review of the new head so I re-ran code-review (no blockers), and the PR merged. The red-gate cause is inferred, not confirmed on main.
 prs:
   - "3849"
 docsRead:
@@ -30,7 +30,7 @@ docsRead:
     reason: (no reason given)
 skillsUsed:
   - name: code-review
-    reason: Standards and Spec review of the Digest PR before opening
+    reason: "reviewed twice: before opening and again after the main merge"
   - name: dispatch-subagents
     reason: read after the guard blocked my first fact-check brief
   - name: close-session
@@ -52,17 +52,20 @@ frictions:
   - description: The archive sweep reduced the Friction Ledger's severe clusters to 9, failing two journal e2e tests that need more than 10; found only at gate time and it blocked self-merge.
     solution: Make those tests not depend on live content counts (seed fixtures), or have the sweep check them; for a human to decide.
     severity: moderate
-durationSec: 456
+  - description: merge-pr.ts refused because the merge of main made a new head with no review in my transcript, so I re-ran a full two-agent code-review on an unchanged Digest diff.
+    solution: Let verdict-line or merge-pr accept a clean main-merge when the diff against origin/main is identical to the reviewed one.
+    severity: minor
+durationSec: 47620
 models:
-  claude-sonnet-5-5: 68
+  claude-sonnet-5-5: 112
 toolCounts:
-  Bash: 23
+  Bash: 38
   Read: 6
-  Write: 2
-  Agent: 4
-  ReadNotifications: 1
+  Write: 3
+  Agent: 6
+  ReadNotifications: 5
   Edit: 3
-  Skill: 3
+  Skill: 6
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 1
   PushNotification: 1
@@ -91,8 +94,8 @@ rulesGlobal:
 rulesFollowedUp:
   - .claude/rules/adr-0010.md
 docsReadBySubagents:
-  - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/digest/SKILL.md
+  - .agents/skills/audit-docs/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -135,16 +138,16 @@ ruleUse:
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
-        why: ran gate:scoped and code-review before PR
+        why: gate and code-review before merge
       - path: .claude/rules/adr-0003.md
         value: steered
-        why: left PR for a human on red gate
+        why: left red-gate PR for a human
       - path: .claude/rules/adr-0010.md
         value: steered
         why: Digest by PR, not to main
       - path: .claude/rules/adr-0017.md
         value: steered
-        why: provenance header, trailer checked
+        why: provenance header on every comment
       - path: .claude/rules/adr-0009.md
         value: unrelated
       - path: .claude/rules/adr-0021.md
@@ -256,6 +259,67 @@ ruleUse:
       - rule: .claude/rules/adr-0030.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-01.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-01.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-01.md
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Fact-check 2026-12-01 digest
@@ -267,25 +331,40 @@ subagents:
     durationSec: 72
     toolCalls: 35
     modelCalls: 13
-    tokenShare: 19.3
+    tokenShare: 10.4
   - type: general-purpose
     task: Standards review of digest PR
     model: sonnet
     durationSec: 18
     toolCalls: 9
     modelCalls: 4
-    tokenShare: 10.5
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of digest PR
     model: sonnet
     durationSec: 24
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 11.7
+    tokenShare: 6.3
+  - type: general-purpose
+    task: Standards review of digest PR
+    model: sonnet
+    durationSec: 16
+    toolCalls: 9
+    modelCalls: 4
+    tokenShare: 5.5
+  - type: general-purpose
+    task: Spec review of digest PR
+    model: sonnet
+    durationSec: 28
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 6.5
 gitBranch: claude/compassionate-lovelace-e90mhe
 entrypoint: remote_trigger
 cliVersion: 2.1.334
 trigger: digest
 learnings:
   - The journal e2e Friction Ledger tests depend on live content volume, so an archive sweep can turn the gate red with no code change (inferred from the failing assertion, not confirmed against main)
+  - A red gate caused by content volume (a count threshold in an e2e test) can clear by itself once new session logs land; inferred from the second gate run, not confirmed against main
 landedBy: Stop
