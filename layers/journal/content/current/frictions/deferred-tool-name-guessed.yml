@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "subscribe_pr_activity is under mcp__claude-code-remote, but the PR text says use mcp__github tools; my first call used the wrong namespace and failed."
     solution: "Name the full tool in ADR-0003 or pr-workflow.md where subscription is required."
+  - session: session_013zxzeNcuZCqA6JsRvGJND1
+    date: "2026-11-29"
+    severity: nit
+    description: "issue_write, SendMessage, PushNotification and create_pull_request were deferred tools; each needed a ToolSearch round trip before first use."
+    solution: "List the deferred tools clear-backlog needs in its opening so one ToolSearch loads them."

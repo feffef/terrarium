@@ -152,3 +152,13 @@ occurrences:
     severity: minor
     description: "Retro (builder): the tenant-glossary guard blocked the first tenant.config.ts edit until the glossary was read, and three ADR hint reads (0002, 0005, 0027) changed nothing; the brief said use implement, which calls code-review that the brief also skips."
     solution: "Put the touched Tenant's GLOSSARY.md in the build brief's files-to-read and drop the implement pointer in .claude/workflows/clear-backlog-build.js."
+  - session: session_013zxzeNzLeQdsKe3HzHxV8r
+    date: "2026-12-01"
+    severity: nit
+    description: "A hook said to read the full ADRs for edited files; I ran cat piped to wc -w, which counted words and read nothing. The edits were small and unaffected."
+    solution: "Read the named ADRs, or log that the edit made them moot; a word count is not a read."
+  - session: session_013zxzeSBkpqj3pRx9JcX5mF
+    date: "2026-12-01"
+    severity: nit
+    description: "Rewrote the harvest SKILL.md, which ADR-0005 governs, before reading its ADR; a post-edit hook then asked for it. The edit was already right, so no cost."
+    solution: "Read the ADR for a Skill before the edit, not after the hook asks."

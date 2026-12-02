@@ -71,3 +71,18 @@ occurrences:
     severity: nit
     description: "Retro (all three reviewers): on diffs of 1 to 22 lines, a review round found only nits and nothing that mattered; its use was confirming the diff matched the brief."
     solution: "Weigh keeping the round for small content-only diffs; evidence here is one run, so keep the safety net until more runs agree."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Retro review value: round 1 found real gaps in the hook (stale teaches line, missing -F test, -XPOST); round 2 found two nits; the Both rounds on the four small branches found only nits."
+    solution: "Keep review for code branches; consider no review round for one-sentence Skill edits after a gate, per the simple-change bar."
+  - session: session_013zxzeNdosW5TrJip5GDgzB
+    date: "2026-11-30"
+    severity: nit
+    description: "Retro (all reviewers): the review round re-found only nits on two tiny diffs (9 and about 40 lines): a missing count assertion, a stale test title. The re-check step was cheap and clear."
+    solution: "One run is too little evidence to cut a step. The small-branch Both reviewer already helps; keep the rounds and watch diffs above 40 lines. Kept as is."
+  - session: session_013zxzeNXzdg9JZSjxMAvVCz
+    date: "2026-11-30"
+    severity: nit
+    description: "Retro (Spec reviewer): Standards and Spec reviewers raised the same duplicate-regex and glossary-split findings, so round 1 cost twice for overlapping items; the useful Spec-only find was the missing screenshot."
+    solution: "Tell the Spec reviewer in reviewPrompt() to skip duplicates and test gaps the Standards axis owns."

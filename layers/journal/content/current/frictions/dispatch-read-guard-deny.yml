@@ -166,3 +166,18 @@ occurrences:
     severity: nit
     description: "Spawned the fact-check subagent before reading dispatch-subagents; the guard blocked the call, costing one retry."
     solution: "Read dispatch-subagents before the first brief in any Skill that dispatches."
+  - session: session_013zxzeQdkDRJ3skr3JajYc3
+    date: "2026-12-01"
+    severity: nit
+    description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents; the Scout brief was written before that."
+    solution: "Read dispatch-subagents at step 3 of glassbox-update before writing any brief; name it in the step."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: minor
+    description: "Wrote a subagent brief before reading dispatch-subagents; the dispatch-read guard blocked both Agent calls and I retried after reading."
+    solution: "Read the dispatch-subagents Skill before drafting the first brief."
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: minor
+    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; I read it and retried."
+    solution: "The digest Skill step 3 could name dispatch-subagents before the fact-check spawn."

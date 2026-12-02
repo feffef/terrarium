@@ -80,3 +80,8 @@ occurrences:
     severity: minor
     description: "Most never-fixed ledger entries already carried a design-dropped note, so picking them spent a design agent on dropped solutions; the survey does not flag a prior drop."
     solution: "Have the survey's ranked list show each candidate's latest design-dropped note date, so picks skip repeats."
+  - session: session_013zxzeQb7xFFrwo8mv7gizz
+    date: "2026-12-01"
+    severity: minor
+    description: "code-review on the 80-file data-only ledger PR cost two subagents (about 190k tokens) and found only wording points; the simple-change test cannot apply to ledger PRs."
+    solution: "Let a ledger-only PR that passes the ledger content spec take an own-read verdict, as frictions-to-fixes step 5.4 already implies."

@@ -167,3 +167,18 @@ occurrences:
     severity: nit
     description: "A run_in_background Bash call that also ended in a bare ampersand was blocked by the double-background guard."
     solution: "Pass run_in_background alone with a foreground command."
+  - session: session_013zxzeRQ5htUSNxAUVQBh3u
+    date: "2026-12-01"
+    severity: nit
+    description: "A PR body file written in the same Bash call as gh api was refused by the provenance guard, and a double-background Bash call was refused."
+    solution: "Write the body file in an earlier call; run background commands without a trailing ampersand. Both are in the docs; I had not applied them."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: nit
+    description: "A Bash call combined run_in_background with a trailing ampersand and the double-background guard blocked it."
+    solution: "Pass run_in_background alone with a plain foreground command."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: nit
+    description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
+    solution: "None needed; the guards' messages were enough."

@@ -47,3 +47,8 @@ occurrences:
     severity: minor
     description: "Skill step 3 asks for a whole-Subject read per run; I read only the focus page and linked pages for small wording fixes, then added pages after the Spec reviewer named them."
     solution: "Let glassbox-curate scope the read to linked pages for a one-sentence wording fix."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: minor
+    description: "Edited Glass Box content without reading layers/glassbox/GLOSSARY.md, which the tenant-glossary rule and glassbox-curate step 1 both require."
+    solution: "Read the Tenant glossary at the start of any work under layers/<tenant>/."

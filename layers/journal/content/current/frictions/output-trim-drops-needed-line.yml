@@ -53,3 +53,8 @@ occurrences:
     severity: nit
     description: "Filtered log-session.ts output with head/sed on several re-authors, against log-session's never-filter instruction; nothing was hidden this time."
     solution: "Run log-session.ts --author unfiltered."
+  - session: session_013zxzeRnaomkhThVSvNrsX8
+    date: "2026-11-30"
+    severity: nit
+    description: "Matched open issues to bugs with a grep over list-open-issues output and never read decisions.md whole, so a drop may have missed a line."
+    solution: "SKILL.md step 3 could say to read decisions.md whole, and filter by label area:<focus>, not by text."

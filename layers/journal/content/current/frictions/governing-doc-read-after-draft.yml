@@ -236,3 +236,8 @@ occurrences:
     severity: minor
     description: "Retro (builder): the workflow's rules() never name the Tenant glossary, so the builder lost one blocked parallel edit and a 203-line read to the guard; the implement SKILL.md also contradicts the brief on skipping code-review."
     solution: "Have rules() say to read layers/<tenant>/GLOSSARY.md before the first edit when files sit under a layer. The builder's claim, unverified by me."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Retro, hook builder: hooks demanded late reads (tenant-glossary guard blocked the Glass Box edit until the GLOSSARY was read; ADR-reading prompts after edits)."
+    solution: "The brief could name the likely reads up front; small cost."

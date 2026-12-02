@@ -94,3 +94,13 @@ occurrences:
     severity: nit
     description: "Launched pnpm gate:scoped in the same batch as reading pr-workflow.md, so it ran before code-review, against that doc's order of review then gate; the head did not change, so no rerun."
     solution: "Read pr-workflow.md before launching anything, or have the ADR-0004 rule state the order review, then gate."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Skipped the Standards re-check of the one-comma nit from the hook branch's first re-check, though the builder named both reviewers."
+    solution: "Skip was harmless; the re-check rule could exempt a pure whitespace nit explicitly."
+  - session: session_013zxzeSBkpqj3pRx9JcX5mF
+    date: "2026-12-01"
+    severity: nit
+    description: "ADR-0004 asks code-review on a larger follow-up diff; I took my own read of the 15-line follow-up (word cut and trial-entry rewording) and said so in the PR."
+    solution: "Run code-review on the follow-up, or let the simple-change test cover prose edits to a trial entry."

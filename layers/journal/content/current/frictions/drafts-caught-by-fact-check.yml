@@ -159,3 +159,13 @@ occurrences:
     severity: minor
     description: "The first fact-check showed 5 wrong claims, including a PR-title line count (-28) repeated unchecked; the draft trusted titles and focus tags."
     solution: "The digest Skill could tell the writer to take counts from diffs, not PR titles."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: minor
+    description: "Draft stated the fix merged about five hours after the issue; it was six. I mixed up an updated_at-like timestamp with the issue's created_at."
+    solution: "Take times from created_at and merged_at in one gh api call before drafting; the fact-check step caught it."
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: nit
+    description: "First Digest draft used the unsourced cadence word \"weekly\" and \"scheduled\", and a loose \"guards\" wording; fact-check and code-review caught them, I fixed them before the PR."
+    solution: "Digest Skill could remind that session goals such as \"Weekly check\" are not cadence sources."

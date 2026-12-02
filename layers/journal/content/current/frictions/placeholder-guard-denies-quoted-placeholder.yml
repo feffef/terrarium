@@ -71,3 +71,8 @@ occurrences:
     severity: nit
     description: "First Agent call was blocked by the dispatch-read guard for a literal placeholder name in the brief, and the first code-review call by the review-call sha guard; one retry each."
     solution: "None needed beyond the guards' own messages; both worked as designed."
+  - session: session_013zxzeQb7xFFrwo8mv7gizz
+    date: "2026-12-01"
+    severity: nit
+    description: "The dispatch-read guard denied my first survey dispatch because the brief text still held the placeholder name; I had to reword the instruction."
+    solution: "Briefs that merely name a placeholder should not trip the guard, or the Skill should say to paste values rather than name placeholders."

@@ -565,3 +565,43 @@ occurrences:
     severity: nit
     description: "Ran git fetch and gh api issue listing before reading git-conventions.md and github-integration.md, which CLAUDE.md requires first; no harm, the hooks told me afterwards."
     solution: "Read both docs at session start in any run that will fetch or call gh."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Ran gh api reads before reading docs/agents/github-integration.md, and git log in worktrees before docs/agents/git-conventions.md; hooks flagged both afterwards."
+    solution: "Hooks flag it after the call; a pre-call reminder on first gh or git use would have sent me to the doc first."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: nit
+    description: "Ran git log and git log -S before reading docs/agents/git-conventions.md; a hook reminded me afterwards."
+    solution: "Read git-conventions.md when the first git command is more than a plain status or diff."
+  - session: session_013zxzeSBkpqj3pRx9JcX5mF
+    date: "2026-12-01"
+    severity: nit
+    description: "Ran git log on harvest files before reading git-conventions.md, which CLAUDE.md requires before any non-read-only git command; a hook then sent me to the doc."
+    solution: "Read git-conventions.md before the first log call used to draw a conclusion."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: nit
+    description: "Ran git fetch and log through a script and shell before reading git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; a hook reminded me."
+    solution: "Read git-conventions.md first in prune-trial's step 1, before find-trial-window."
+  - session: session_013zxzeQATdWheSdokB6rMnV
+    date: "2026-12-01"
+    severity: nit
+    description: "I ran `git fetch` and `git log` before reading docs/agents/git-conventions.md; a hook hint arrived only after."
+    solution: "No change needed: the hint arrived right away and nothing was affected."
+  - session: session_013zxzeRrwVLaM6QKyvtaJUd
+    date: "2026-12-01"
+    severity: nit
+    description: "Ran list-merges-since.ts, which fetches origin, before reading git-conventions.md; the hook hint arrived after the call."
+    solution: "No change needed; nothing was affected."
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: minor
+    description: "Ran git status and a script that fetches before reading git-conventions.md; pr-workflow.md and github-integration.md were also read after my first git and gh calls. Hooks reminded me."
+    solution: "Read the three docs at run start; the digest Skill could name them in its step 1."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: nit
+    description: "Ran git fetch and gh api before reading git-conventions.md and github-integration.md; hooks reminded me after the first call."
+    solution: "Read both docs as the first action of any scheduled run that will use git or gh."

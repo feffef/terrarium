@@ -159,3 +159,8 @@ occurrences:
     severity: nit
     description: "The PR workflow doc names scripts/github/list-human-only-paths.ts but it is not at that path, so I judged the Human-only check from the rule's path list."
     solution: "Fix the script path in pr-workflow.md or restore the script."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Retro, Spec reviewer: brief told it to read the layer GLOSSARY and open screenshots, useless on a diff with neither; it could not check the real gh api command shape (unverified)."
+    solution: "Have the builder paste one real gh api PR-open command into decisions.md, or say none exists; make glossary and screenshot steps conditional."

@@ -73,3 +73,8 @@ occurrences:
     severity: minor
     description: "A Spec reviewer found one landing misattributed in the frictions-to-fixes note (a later fix cited as the run's own); I had copied it from a checker report without opening the commit."
     solution: "Open the commit named for any landing a note cites, before writing it in."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: moderate
+    description: "I treated most checker findings as verified from their reports, checking only a few counts (main's gate, issue states); step 2 says to check each against its cited source."
+    solution: "Add a cheap source-check step or have a script re-verify cited counts; I recorded the rest as reports in the notes."
