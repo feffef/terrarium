@@ -1,0 +1,172 @@
+schemaVersion: 1
+session: session_013zxzeQATdWheSdokB6rMnV
+startedAt: 2026-12-01T16:02:47Z
+endedAt: 2026-12-01T16:07:10Z
+kind: autonomous
+goal: Scheduled visitor-loop run on the Atlas
+status: completed
+outcome: Three visitors reviewed the Atlas; no bug survived checking, so no issue was filed; ideas and learnings are logged
+summary: "Agent-run by schedule, no human instruction. Focus row 0 was atlas. Built and served a production preview, then sent a blind first-time visitor, an informed content editor and an informed UI tester through /t/atlas (12 to 16 pages each at 390px). Yield: blind 8 findings and 3 ideas, editor 8 findings and 3 ideas, UI tester about 5 findings and 3 ideas. Every finding failed the bug test or was already known. Dropped as not reproduced or by design: lowercase sentence starts in observation notes (they are field-note voice in layers/atlas/content/*/observations/*.yml, which all start lowercase); \"day 154 of the next year\" (intended by PhaseNote.vue:49); catalogue link names without a separator (the accessibility snapshot shows a space); the near-empty relations diagram on phones (owner decision keeps cropped text-free webs); plate numerals and undrawn rows, the landing's \"what is Terrarium\" sentence and the now-marker (all already logged or built, and the UI tester found the last two in context.md). Filter misses: the ideas list in the context file included two ideas that were already built, which cost the UI tester a check. Visitor retros: blind NOTHING; UI tester asked that the context file drop built ideas and noted its own crawl script skipped the 404 screenshot; editor asked the brief to say whether a text-only pass suffices for its lens and noted the context file has no plate or rarity data."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: The context file's ideas section listed ideas that are already built (landing sentence, now-marker), so the informed visitor spent a check on them.
+    solution: ideas.ts (or the context step in .agents/skills/visitor-loop/SKILL.md) should skip an idea whose page a merged PR in the last 7 days names.
+    severity: nit
+  - description: I ran `git fetch` and `git log` before reading docs/agents/git-conventions.md; a hook hint arrived only after.
+    solution: "No change needed: the hint arrived right away and nothing was affected."
+    severity: nit
+durationSec: 263
+models:
+  claude-sonnet-5-5: 50
+toolCounts:
+  Bash: 17
+  Skill: 3
+  Agent: 3
+  ToolSearch: 1
+  SendMessage: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened no branch or PR on a scheduled run
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: logged this session via close-session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 113
+    toolCalls: 9
+    modelCalls: 9
+    tokenShare: 14.4
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 115
+    toolCalls: 8
+    modelCalls: 8
+    tokenShare: 15.8
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 109
+    toolCalls: 12
+    modelCalls: 9
+    tokenShare: 15.4
+gitBranch: claude/lucid-heisenberg-kn7kf7
+entrypoint: remote_trigger
+cliVersion: 2.1.333
+trigger: visitor-loop
+learnings:
+  - Atlas observation notes (layers/atlas/content/*/observations/*.yml) deliberately start in lowercase, so a lowercase sentence start after a full stop on a plate's sightings is field-note voice, not a typo.
+  - Atlas "day N → day M of the next year" in PhaseNote.vue is deliberate for phases that wrap the New Year; it is not a clock conflict.
+ideas:
+  - '[content editor, first-time visitor] /t/atlas: the landing says "Last observation recorded 2026-10-19" while today is 1 December, so the guide looks abandoned. Add a line saying how often surveys happen or when the next is due (or new Settling and Radiator Months sightings), so a newcomer does not read the guide as dead.'
+  - "[content editor] /t/atlas/pool/nocturna-brevis and /t/atlas/pool/echo-cantans: the reciprocal relation notes are word for word identical on both pages. Write each side from its own creature's viewpoint, so a reader moving between plates gets a second view."
+  - '[content editor] /t/atlas/canopy: the text reads "the morning delivered to him in instalments", assuming a male naturalist while the guide speaks as "we". Change to "delivered to us in instalments".'
+  - '[blind] /t/atlas/pool/echo-cantans: the "MYTHIC" rarity glyph has no legend on the plate; the scale sits at /t/atlas/canopy#on-rarity. Link the glyph to that anchor, so a visitor can learn what the rarity means.'
+  - '[UI tester] /t/atlas/<wing>: Daily choreography bars show only a visual "now" mark. Add a text line under each bar ("abroad now" or "asleep until 06:00"), so screen-reader and colour-blind visitors get the answer.'
+  - '[UI tester] /t/atlas: after scrubbing the almanac dial a visitor cannot get back to today. Add a "Today" button that snaps the dial to the current day.'
+  - '[blind, content editor] /t/atlas: add a short "how to read a plate" legend covering colour dots, rarity glyph and "reconstructed from a partial sighting", so newcomers meet the vocabulary before the plates.'
+  - "[blind] /t/atlas: each wing card is one link and the creature nicknames inside it are plain text. Make each nickname its own link to its plate, so a visitor can reach a creature from the landing."
+  - "[UI tester] /t/atlas and plates: breadcrumb and relation links are 15 to 18px tall at 390px. Add padding so they reach about 24px, for easier tapping."
+  - '[content editor] /t/atlas/floor/textor-absens: the pull-quote repeats the phase body ("finer thread, tighter draw") and the ledger entry restates it. Cut or rewrite the pull-quote to a distinct line.'
+landedBy: Stop

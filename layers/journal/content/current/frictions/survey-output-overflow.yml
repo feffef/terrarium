@@ -8,8 +8,6 @@ status: open
 related:
   - entry: output-trim-drops-needed-line
     rule: The agent trimmed output with head, tail or grep and lost the needed line.
-  - entry: audit-skills-output-overflow
-    rule: The output came from a bare audit-skills.ts run.
 fixes:
   - pr: 1918
     date: "2026-10-14"
@@ -47,3 +45,8 @@ occurrences:
     severity: moderate
     description: "harvest evidence printed 488 lines of mostly unrelated hits (glossary lines, old closed issues) so I verified by hand instead."
     solution: "Require two keyword matches per hit and skip glossary files in the rulings block."
+  - session: session_013zxzeSabG3FmkKE5wKkn5B
+    date: "2026-11-30"
+    severity: minor
+    description: "inspect-session step 2 list_events with kinds result returned pages of tens of thousands of characters into my own context, against the Skill's estimate of about 3k per turn."
+    solution: "Have inspect-session's step 2 run in a subagent, or correct the size estimate for turns that carry subagent hand-back bodies."

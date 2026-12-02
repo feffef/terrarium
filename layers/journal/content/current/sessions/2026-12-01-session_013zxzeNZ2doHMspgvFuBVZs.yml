@@ -1,0 +1,239 @@
+schemaVersion: 1
+session: session_013zxzeNZ2doHMspgvFuBVZs
+startedAt: 2026-12-01T09:32:55Z
+endedAt: 2026-12-01T11:23:45Z
+kind: interactive
+goal: Clean the Glass Box workshop memory page down to actionable items
+status: in-review
+outcome: "PR 3843 open: memory page cleaned, four owner decisions recorded; waits for the owner's merge"
+summary: "The owner asked (direct ask) for a cleanup of the Glass Box workshop memory page so only items the glassbox-curate Skill can act on remain, with addressed items removed and a grill of the owner where notes were vague. I read the page, checked each note against the guide pages and sources by grep, and found about a third already addressed (web standards pages exist, Mermaid false claim and MCP/contrast/sentinel notes fixed in the guide, Zod rule sourced in code). I grilled the owner in two rounds; they confirmed dropping all \"no source says\" notes, gave reasons for the merge-pr Dependabot file refusal and the SVG byte budget, and settled the chip cap and the Human-only waiver wording. I wrote those as four owner-decisions lines (owner's explicit answers), rewrote the memory page, validated content, reviewed with code-review (two subagents), reworded two lines they flagged, ran gate:scoped, and opened PR 3843 on the owner's explicit yes. Agent-initiated: the subagent review split and the rewording follow-up commit. Open: the PR touches the glassbox-lesson docs, so it waits for a human merge. The three Claims to check stay open for curate."
+prs:
+  - "3843"
+docsRead:
+  - path: .agents/skills/grill-with-docs/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/grilling/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/domain-modeling/SKILL.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/workshop/pages/index.md
+    reason: (read before editing)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (read before editing)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+skillsUsed:
+  - name: grilling
+    reason: two rounds of owner questions via grill-with-docs
+  - name: domain-modeling
+    reason: loaded by grill-with-docs, no glossary change needed
+  - name: code-review
+    reason: review before opening the PR
+  - name: dispatch-subagents
+    reason: briefs for the two review subagents
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git log and git log -S before reading docs/agents/git-conventions.md; a hook reminded me afterwards.
+    solution: Read git-conventions.md when the first git command is more than a plain status or diff.
+    severity: nit
+  - description: Wrote a subagent brief before reading dispatch-subagents; the dispatch-read guard blocked both Agent calls and I retried after reading.
+    solution: Read the dispatch-subagents Skill before drafting the first brief.
+    severity: minor
+  - description: A Bash call combined run_in_background with a trailing ampersand and the double-background guard blocked it.
+    solution: Pass run_in_background alone with a plain foreground command.
+    severity: nit
+  - description: The code-review call first went out without the head sha, so the sha guard blocked it; I reran verdict-line.ts --review-call output whole.
+    solution: Paste the printed review-call args whole on the first call.
+    severity: nit
+  - description: Edited Glass Box content without reading layers/glassbox/GLOSSARY.md, which the tenant-glossary rule and glassbox-curate step 1 both require.
+    solution: Read the Tenant glossary at the start of any work under layers/<tenant>/.
+    severity: minor
+durationSec: 6650
+models:
+  claude-sonnet-5-5: 95
+toolCounts:
+  Glob: 3
+  Bash: 31
+  Read: 10
+  Skill: 4
+  Agent: 4
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/skills/glassbox-lesson/owner-decisions.md
+  - layers/glassbox/content/workshop/pages/index.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/glassbox-lesson/writing-pages.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/grill-with-docs/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/grill-with-docs/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: .agents/skills/domain-modeling/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/domain-modeling/SKILL.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: .agents/skills/domain-modeling/SKILL.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/workshop/pages/index.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/workshop/pages/index.md
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review and gate:scoped before PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session for the log
+      - path: .claude/rules/adr-0003.md
+        value: in-scope
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on PR body and commits
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: steered
+        why: kept page free of diary style
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "skipped: never read the Glass Box glossary"
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/mermaid-lanes.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: in-scope
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0018.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .agents/skills/glassbox-curate/SKILL.md
+      - path: .agents/skills/glassbox-lesson/owner-decisions.md
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/grilling/SKILL.md
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Standards review of memory cleanup
+    denied: true
+  - type: general-purpose
+    task: Spec review of memory cleanup
+    denied: true
+  - type: general-purpose
+    task: Standards review of memory cleanup
+    durationSec: 40
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 7.7
+  - type: general-purpose
+    task: Spec review of memory cleanup
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 6.2
+gitBranch: ccr-4343c562-5baesw
+entrypoint: remote_mobile
+cliVersion: 2.1.333
+learnings:
+  - grill-with-docs is only a wrapper that loads the grilling and domain-modeling Skills
+  - Many memory page notes were already fixed in the guide; a grep of the page before asking the owner saves a question
+landedBy: Stop

@@ -1,0 +1,163 @@
+schemaVersion: 1
+session: session_013zxzeRrwVLaM6QKyvtaJUd
+startedAt: 2026-12-01T17:06:09Z
+endedAt: 2026-12-01T17:11:21Z
+kind: autonomous
+goal: Scheduled harvest of ideas and learnings into Seedlings
+status: completed
+outcome: "Three Atlas Seedlings filed (#3846, #3847, #3848); 14 other clusters dropped; no retro candidate."
+summary: "Agent-run by schedule, no human instruction. Extracted 93 unharvested entries (50 ideas, 43 learnings), read the full list and the 1545-line digest, and checked 17 clusters. Three passed (all Atlas visitor-loop ideas): prose slips, plate legend with rarity and nickname links, and a Today button on the almanac dial. Filed each as a ready-for-human Seedling through gh api, because the GitHub MCP tools were absent; check-body and check-posted passed. Fourteen clusters were dropped as already built, settled by a closed issue or ruled out by an owner decision. No learning passed the two-session or wrong-turn bar and no workflow idea passed the simplifying test. I stopped at 17 clusters, short of the 30 cap, after the product clusters were exhausted; remaining entries were single-session workflow facts. The retro found nothing new that an open issue or Ledger entry did not already hold (read cost, MCP retirement, shallow first pass)."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/atlas/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran list-merges-since.ts, which fetches origin, before reading git-conventions.md; the hook hint arrived after the call.
+    solution: No change needed; nothing was affected.
+    severity: nit
+  - description: Ran gh api reads before reading github-integration.md; the hint arrived only after the call.
+    solution: No change needed; the doc matched what I did.
+    severity: nit
+  - description: Harvest step 4 says post through MCP issue_write, but those tools were absent, so posting went through gh api.
+    solution: Covered by open issue 3815 and the github-mcp-tools-retired Ledger entry.
+    severity: minor
+  - description: The digest was 1545 lines read in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little.
+    solution: Held by the harvest-list-read-cost Ledger entry.
+    severity: minor
+  - description: Stopped clustering at 17 of 30 clusters with the quota unfilled, on my own judgement that the rest were workflow learnings.
+    solution: Held by the harvest-first-pass-shallow Ledger entry; the stopped line says why.
+    severity: minor
+durationSec: 312
+models:
+  claude-sonnet-5-5: 77
+toolCounts:
+  Bash: 35
+  Read: 6
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed only ready-for-human Seedlings
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every issue body
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log goes via close-session"
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "late: read Atlas glossary mid-run"
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/triage-labels.md
+gitBranch: claude/eager-cerf-xkigc7
+entrypoint: remote_trigger
+cliVersion: 2.1.333
+trigger: harvest
+landedBy: Stop

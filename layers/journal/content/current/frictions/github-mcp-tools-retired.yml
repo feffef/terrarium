@@ -49,3 +49,8 @@ occurrences:
     severity: nit
     description: "The explore agent could not load the GitHub MCP tools and its gh api comment was rejected by the provenance guard when the body came from a file."
     solution: "Brief explore agents that bodies must be inline with -f for gh api; or make the provenance guard accept a file body that starts with the header."
+  - session: session_013zxzeRrwVLaM6QKyvtaJUd
+    date: "2026-12-01"
+    severity: minor
+    description: "Harvest step 4 says post through MCP issue_write, but those tools were absent, so posting went through gh api."
+    solution: "Covered by open issue 3815 and the github-mcp-tools-retired Ledger entry."

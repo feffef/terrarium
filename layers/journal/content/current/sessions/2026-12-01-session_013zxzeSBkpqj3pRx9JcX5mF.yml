@@ -1,13 +1,14 @@
 schemaVersion: 1
 session: session_013zxzeSBkpqj3pRx9JcX5mF
 startedAt: 2026-12-01T10:34:05Z
-endedAt: 2026-12-01T10:42:00Z
+endedAt: 2026-12-01T11:16:56Z
 kind: interactive
-goal: Reassess a parked harvest Skill issue and post a verdict
-status: completed
-outcome: Verdict comment posted on the issue; no code changed, no PR
-summary: "The user's prompt was only \"Read 3729\", so I asked what it meant (human-instructed: read the issue, then reassess and post a verdict). I read the issue and its six comments, then checked source: the harvest check accepts any non-empty stopped line, the Skill allows only two stops, and the two neighbouring issues were already closed. I posted a verdict that the problem persists and that the owner-preferred fix (accept only two stop forms) should be built once the owner agrees. Nothing was built. The run counts come from the audit comments, not from my own reading of the session logs, and the comment says so."
-prs: []
+goal: Reassess a parked harvest Skill issue, then prune the Skill as a trial
+status: in-review
+outcome: Verdict posted on the issue; PR 3841 opens a prune trial on the harvest Skill, gate green, waits for a human merge
+summary: 'Human-instructed throughout. The prompt "Read 3729" was ambiguous, so I asked; the owner then asked me to read the issue, reassess it and post a verdict, which I did after checking source (harvest check accepts any stopped line; the Skill allows two stops; the two neighbouring issues had closed). Then the owner asked to simplify the rules into rough goals, chose the harvest Skill only and a prune-trial PR. I could not start the prune-trial Skill myself (reserved for the user), so the owner ran it. I rewrote the harvest SKILL.md plainly (-141 words, step 2 stop rule reduced to two exact forms), added the trial entry, set two ledger entries on-trial, passed a Sonnet probe, ran code-review (no hard violations; I fixed two small findings) and the scoped gate, and opened PR 3841. This is a plain rewrite, not the goal-only freedom the owner described: steps and tests all remain. The strict check in harvest.ts stays on the issue because changing it is not a prune. Open: the owner decides whether to build the check and whether to merge; I expect a human merge.'
+prs:
+  - "3841"
 docsRead:
   - path: docs/agents/github-integration.md
     reason: (no reason given)
@@ -17,9 +18,27 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
   - path: .agents/skills/harvest/SKILL.md
+    reason: (read before editing)
+  - path: .agents/prune-trials.yml
+    reason: (read before editing)
+  - path: docs/adr/0005-skill-model.md
+    reason: (no reason given)
+  - path: docs/adr/0003-agent-operating-model-and-governance.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
     reason: (no reason given)
 skillsUsed:
+  - name: code-review
+    reason: reviewed the prune before opening the PR
+  - name: dispatch-subagents
+    reason: brief for the Sonnet probe and two reviewers
+  - name: prune-trial
+    reason: owner-invoked; defined the trial steps
   - name: close-session
     reason: (no reason given)
   - name: log-session
@@ -31,19 +50,52 @@ frictions:
   - description: Local checkout lagged origin/main, and git fetch origin main did not create origin/main as a ref here, so I read history via FETCH_HEAD and one rev-parse failed.
     solution: Use FETCH_HEAD after the fetch; the git-conventions doc could say so for this clone.
     severity: nit
-durationSec: 474
+  - description: Rewrote the harvest SKILL.md, which ADR-0005 governs, before reading its ADR; a post-edit hook then asked for it. The edit was already right, so no cost.
+    solution: Read the ADR for a Skill before the edit, not after the hook asks.
+    severity: nit
+  - description: ADR-0004 asks code-review on a larger follow-up diff; I took my own read of the 15-line follow-up (word cut and trial-entry rewording) and said so in the PR.
+    solution: Run code-review on the follow-up, or let the simple-change test cover prose edits to a trial entry.
+    severity: nit
+  - description: First code-review call omitted the head sha and a guard blocked it; second call with the printed args worked.
+    solution: Paste the verdict-line --review-call output whole on the first try.
+    severity: nit
+durationSec: 2571
 models:
-  claude-sonnet-5-5: 33
+  claude-sonnet-5-5: 128
 toolCounts:
-  Read: 4
-  Bash: 11
-  Skill: 2
-  Write: 1
+  Read: 10
+  Bash: 36
+  Skill: 7
+  Write: 6
+  AskUserQuestion: 1
+  Edit: 6
+  Agent: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/skills/harvest/SKILL.md
+  - .agents/prune-trials.yml
+  - layers/journal/content/current/frictions/harvest-first-pass-shallow.yml
+  - layers/journal/content/current/frictions/harvest-list-read-cost.yml
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0005.md
+adrHints:
+  - adr: 5
+    via: path
+    readAfter: true
+    by: main
+  - adr: 3
+    via: text
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -60,30 +112,124 @@ ruleUse:
         via: native
         trigger: docs/agents/github-integration.md
       - rule: .claude/rules/adr-0005.md
-        via: hint
+        via: native
+        trigger: .agents/skills/harvest/SKILL.md
       - rule: .claude/rules/adr-0022.md
         via: native
         trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
     reported:
       - path: .claude/rules/adr-0017.md
         value: steered
-        why: session header on the comment
+        why: session header on comment and PR
       - path: .claude/rules/adr-0003.md
         value: steered
-        why: posted a verdict, built nothing
+        why: opened the PR; no code beyond approved scope
       - path: .claude/rules/adr-0004.md
-        value: unrelated
+        value: steered
+        why: ran review and gate before the PR
       - path: .claude/rules/adr-0009.md
         value: in-scope
       - path: .claude/rules/adr-0005.md
-        value: in-scope
+        value: missed
+        why: "late: edited the Skill before its hook-sent read"
       - path: .claude/rules/adr-0027.md
-        value: unrelated
+        value: steered
+        why: trial entry and territory check
       - path: .claude/rules/adr-0022.md
         value: unrelated
       - path: docs/agents/github-integration.md
       - path: docs/agents/issue-tracker.md
       - path: docs/agents/git-conventions.md
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Probe harvest rewrite on Sonnet
+    model: sonnet
+    durationSec: 13
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 6.4
+  - type: general-purpose
+    task: Review standards axis
+    model: sonnet
+    durationSec: 27
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Review spec axis
+    model: sonnet
+    durationSec: 26
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 5.1
 gitBranch: ccr-aa026754-sjvxmh
 entrypoint: remote_mobile
 cliVersion: 2.1.333

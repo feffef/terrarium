@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "The mandatory whole-guide index read (about 100 KB over three files) and a full Subject read cost far more than the one-bullet change they led to."
     solution: "Let a run that picks a single-page gap skip the full index read, or print a shorter index for it."
+  - session: session_013zxzeRQ5htUSNxAUVQBh3u
+    date: "2026-12-01"
+    severity: minor
+    description: "Orientation output was 22 KB plus 108 KB of guide index; most of it was not used for a small wording run."
+    solution: "A compact orient mode that lists only the focus Subject's pages would spare about 100 KB of reads for a wording-only focus."

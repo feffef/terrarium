@@ -24,3 +24,8 @@ occurrences:
     severity: minor
     description: "A builder edited a Glass Box page pinned to a revision, which failed the gate, and reverted it after review; HEAD moved after review and the re-check had to be run by me, with the reviewer raising a false defect."
     solution: "Say in the build brief or the glassbox-lesson Skill that a pinned page is never edited to follow a code change, and have rules() ask a builder to name any file outside the brief before the first commit."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: minor
+    description: "The hook builder edited the Glass Box stop-hooks page; its excerpt is pinned to a revision, so glassbox-pages.spec failed and the page edit was reverted."
+    solution: "The builder brief for a hook edit should say Glass Box pages pin hook excerpts and are repinned by glassbox-update, not edited."

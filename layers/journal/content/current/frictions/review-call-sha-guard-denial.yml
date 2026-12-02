@@ -98,3 +98,33 @@ occurrences:
     severity: nit
     description: "First Agent call was blocked by the dispatch-read guard for a literal placeholder name in the brief, and the first code-review call by the review-call sha guard; one retry each."
     solution: "None needed beyond the guards' own messages; both worked as designed."
+  - session: session_013zxzeQdkDRJ3skr3JajYc3
+    date: "2026-12-01"
+    severity: nit
+    description: "The code-review Skill call was refused once because I omitted the head sha from args; I had to rerun verdict-line --review-call and paste it whole."
+    solution: "pr-workflow step 3 should say to paste the printed args whole, including the sha."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: nit
+    description: "The code-review call first went out without the head sha, so the sha guard blocked it; I reran verdict-line.ts --review-call output whole."
+    solution: "Paste the printed review-call args whole on the first call."
+  - session: session_013zxzeSBkpqj3pRx9JcX5mF
+    date: "2026-12-01"
+    severity: nit
+    description: "First code-review call omitted the head sha and a guard blocked it; second call with the printed args worked."
+    solution: "Paste the verdict-line --review-call output whole on the first try."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: nit
+    description: "First code-review call was refused by the sha guard because I omitted the head sha from args, costing one retry."
+    solution: "Run verdict-line.ts --review-call before invoking code-review."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: nit
+    description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
+    solution: "None needed; the guards' messages were enough."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: nit
+    description: "First code-review call omitted the head sha and the review-call guard blocked it; I reran with verdict-line --review-call output."
+    solution: "Run verdict-line --review-call before the Skill call, as pr-workflow says."

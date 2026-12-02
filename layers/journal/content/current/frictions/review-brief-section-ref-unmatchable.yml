@@ -78,3 +78,8 @@ occurrences:
     severity: nit
     description: "Retro (Both reviewer): the review prompt points at a Skill section that sets up sub-agents it cannot spawn; it only needed the smell list."
     solution: "Have reviewPrompt() name the exact smell-baseline line range of the code-review Skill."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "Retro, Both reviewer: the brief points at code-review section 3, mostly a parent-skill procedure; only the smell list (lines 34-60) was usable. Round 1 re-found only a one-word nit."
+    solution: "Point the reviewer brief straight to the smell list in .agents/skills/code-review/SKILL.md."

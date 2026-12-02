@@ -2,7 +2,7 @@ name: frictions-to-fixes-briefs-mismatch
 summary: >-
   The frictions-to-fixes survey and design briefs disagreed with the repo or left steps out, so their helper agents lost rounds or worked by hand.
 cause: >-
-  survey-brief.md and design-brief.md (not SKILL.md) carry broken or outdated instructions: a dangling fragment and a glob that matches nothing, mixed window dates, no status for closed-not-planned or on-trial entries, no named way to find merged PRs missing from the ledger, an impossible 'read every full log' ask, no owner/repo slug, and a design-brief wanting only docReadCounts from a 40 KB audit-skills JSON with no filter. PR #2733 (2026-10-31) gave the survey brief {SCRATCH_DIR} output paths and an all-or-nothing note for --append and redirected the design brief's audit-skills output; PR #2891 (2026-11-06) replaced its closed-issue MCP paging, which contradicted github-integration.md, with list-open-issues.ts --closed. Signals: a survey or design subagent reporting the brief 'says ... but', a glob matching nothing, work done by hand that the brief should have pointed to. PR #3091 (2026-11-11) added the closed_by_pull_requests read for closed regressions to the survey brief. PR #3414 (2026-11-17) added the related-only rule for a new entry's distinction; PR #3477 (2026-11-18) made step 5 skip a tracked entry with no ref.
+  survey-brief.md and design-brief.md (not SKILL.md) carry broken or outdated instructions: a dangling fragment and a glob that matches nothing, mixed window dates, no status for closed-not-planned or on-trial entries, no named way to find merged PRs missing from the ledger, an impossible 'read every full log' ask, no owner/repo slug, and a design-brief wanting only docReadCounts from a 40 KB audit-skills JSON with no filter. PR #2733 (2026-10-31) gave the survey brief {SCRATCH_DIR} output paths and an all-or-nothing note for --append and redirected the design brief's audit-skills output; PR #2891 (2026-11-06) replaced its closed-issue MCP paging, which contradicted github-integration.md, with list-open-issues.ts --closed. Signals: a survey or design subagent reporting the brief 'says ... but', a glob matching nothing, work done by hand that the brief should have pointed to. PR #3091 (2026-11-11) added the closed_by_pull_requests read for closed regressions to the survey brief. PR #3414 (2026-11-17) added the related-only rule for a new entry's distinction; PR #3477 (2026-11-18) made step 5 skip a tracked entry with no ref. On 2026-12-01 (after #3477) survey-brief.md still named mcp__github__ tools and a ToolSearch for them, which no longer exist, and asked to confirm every never-fixed or regression label though the candidates file lists 137 entries, so the agent could only confirm the top ranks.
 surface: safe
 status: open
 related:
@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeSZQpKBLnM3DK1cPRQ
-    date: "2026-11-17"
-    severity: minor
-    description: "Survey brief tells the agent to pass --merges-only to list-merges-since.ts, which rejects that flag; the survey agent filtered by hand."
-    solution: "Fix survey-brief.md section 3 to match the script, or add the flag."
   - session: session_013zxzeQwgxgxjDKMhS9WDVG
     date: "2026-11-19"
     severity: minor
@@ -99,3 +94,8 @@ occurrences:
     severity: minor
     description: "The survey brief's section 3 asks to confirm every never-fixed or regression label, impossible over 131 entries; it also says to mark the rest unconfirmed, and its steps 2.4 and 2.5 overlap."
     solution: "Reword section 3 to confirm only the top-ranked labels, and merge steps 2.4 and 2.5 into one fix-recording step."
+  - session: session_013zxzeQb7xFFrwo8mv7gizz
+    date: "2026-12-01"
+    severity: minor
+    description: "survey-brief.md still names mcp__github__ tools and a ToolSearch for them, which no longer exist; the survey agent had to improvise with gh api."
+    solution: "Rewrite survey-brief.md's GitHub lines for gh api, pointing at docs/agents/github-integration.md."
