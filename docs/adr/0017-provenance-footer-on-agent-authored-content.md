@@ -70,8 +70,8 @@ all work.
   accepting every mark ever written, or it reads old agent posts as human.
 - The guard reads a shell command's text, not the shell running it, so a
   `gh api` or `curl` write it cannot see (inside a script, say) goes
-  unchecked. Agents write through the GitHub tools when present, which it
-  always sees, and otherwise through a plain `gh api` call it can read.
+  unchecked. Agents use the GitHub tools when present, which the guard always
+  sees, and otherwise a plain `gh api` call it can read.
 
 ## See
 

@@ -595,7 +595,7 @@ describe('Bash `gh api` and `curl` writes (#1900)', () => {
       expect(check(command)).toMatchObject({ kind: 'uninspectable' })
     })
 
-    it('says why, and points to MCP', () => {
+    it('says why, and points to the write path', () => {
       const msg = formatGuardMessage(check('gh api x -f body="$BODY"')!)
       expect(msg).toMatch(/cannot read/)
       expect(msg).toContain('mcp__github__')
