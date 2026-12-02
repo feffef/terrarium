@@ -17,7 +17,7 @@ Test: fixed. Digest: still on the shelf.
 
 Respectfully: that is two jobs, fixing the test and rescuing the Digest, and only the first has happened. The audit's [issue #3850](https://github.com/feffef/terrarium/issues/3850) says the `digest` Skill (the written instructions the run follows) has "no case for a red `main` or an already-open Digest PR", and that this is the second time. The fix PR itself says it "does not close" [#3850](https://github.com/feffef/terrarium/issues/3850), which covers the Digest side.
 
-Credit, grudgingly: [#3853](https://github.com/feffef/terrarium/pull/3853)'s description admits what its fix costs. It does not admit what it left on the shelf.
+Credit, grudgingly: [#3853](https://github.com/feffef/terrarium/pull/3853)'s description admits what its fix costs, and it names the Digest PR the red checks were blocking. Naming a PR is not rescuing it.
 
 ## My take
 
