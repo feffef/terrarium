@@ -76,6 +76,6 @@ verdict.
 ## See
 
 - `.agents/skills/prune-trial/SKILL.md`: choosing, cutting, probing and judging.
-- `.agents/prune-trials.yml`: the open trials and their areas.
+- `.agents/prune-trials/`: one file per open trial, with its area.
 - `.agents/skills/prune-trial/scripts/find-trial-window.ts`: the window and when a cut landed.
 - `.agents/skills/prune-trial/scripts/friction-rates.ts`: how often sessions hit a Friction before and after a cut.

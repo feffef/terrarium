@@ -28,7 +28,7 @@ name resolution, see [`github-integration.md`](./github-integration.md).
   A missing target file is not the only way an issue goes stale. Search for a
   merged PR or commit that already solved it another way
   (`scripts/git/list-merges-since.ts`, or a tracker search). Check whether its territory
-  overlaps an open Prune Trial (`.agents/prune-trials.yml`, ADR-0027):
+  overlaps an open Prune Trial (`.agents/prune-trials/`, ADR-0027):
   implementing over a trial re-legislates prose the trial is still weighing.
 - **Before locking a design that merges, moves or deletes a file, grep for its
   importers and what it imports.** One grep rules out an import cycle up front;

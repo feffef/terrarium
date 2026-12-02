@@ -1,10 +1,9 @@
 // Says which open Prune Trial covers a file or word (ADR-0027), so a session
-// edits no text an open trial owns. Reads .agents/prune-trials.yml from origin/main so a
-// stale branch does not hide a newly merged trial.
+// edits no text an open trial owns. Reads every trial under .agents/prune-trials/ from
+// origin/main so a stale branch does not hide a newly merged trial.
 //   tsx .agents/skills/prune-trial/scripts/trial-territory.ts <path-or-word>...
-import { git } from '../../../../scripts/lib/git.ts'
-import { root, runIfMain } from '../../../../scripts/lib/cli.ts'
-import { parseTrials, rawProblemFirstLines, type Trial } from './find-trial-window.ts'
+import { runIfMain } from '../../../../scripts/lib/cli.ts'
+import { readOpenTrials, type Trial } from './find-trial-window.ts'
 
 export interface Hit {
   problem: string
@@ -28,11 +27,14 @@ export function matchTerritory(trials: Trial[], input: string): Hit[] {
   return hits
 }
 
+/** Every open trial on origin/main. The parsed folded problem is one long
+ *  string; the search key (raw first line) is the short label. */
+export function loadTrials(cwd?: string): Trial[] {
+  return readOpenTrials(cwd).map(({ trial, searchKey }) => ({ ...trial, problem: searchKey }))
+}
+
 function main(): void {
-  const yaml = git(['show', 'origin/main:.agents/prune-trials.yml'], root)
-  const firstLines = rawProblemFirstLines(yaml)
-  // the parsed folded problem is one long string; the raw first line is the short label
-  const trials = parseTrials(yaml).map((t, i) => ({ ...t, problem: firstLines[i] ?? t.problem }))
+  const trials = loadTrials()
   for (const input of process.argv.slice(2)) {
     const hits = matchTerritory(trials, input)
     console.log(hits.length ? `${input}:` : `${input}: none`)

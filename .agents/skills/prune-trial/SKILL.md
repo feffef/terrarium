@@ -19,7 +19,8 @@ One **new** trial per run; §1 may close several.
 
 ## 1. Judge the open trials
 
-Open trials are in `.agents/prune-trials.yml`.
+Each open trial is one file in `.agents/prune-trials/`, named
+`<opened date>-<slug>.yml` (the shape is in §3).
 
 **A trial is judgeable only once its prune has landed on `main` and sessions
 have run against it since.** Run
@@ -59,7 +60,7 @@ Frictions and the rates, say why you judge a small sample's rise real, and
 propose a restored line or a hook (§3) if one fits; a person decides. Name the
 entries you picked and their rates in the PR either way.
 
-Delete every entry you judged — git holds the history.
+Delete every trial file you judged — git holds the history.
 
 ## 2. Choose the problem
 
@@ -99,9 +100,29 @@ chasing. Write that, in the plainest words that stay exact, in one home. Delete
 the rest: the incident histories, the restatements, the step-by-step for
 decisions the reader is capable of making.
 
-Write the trial entry as you prune. Set each Friction Ledger entry that its
-`check` names to `on-trial` with
-`pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/ledger-set.ts <entry> --status on-trial --ref "Prune Trial opened <date> (.agents/prune-trials.yml): territory <territory>"`.
+Write the trial as a new file, `.agents/prune-trials/<opened date>-<slug>.yml`,
+as you prune. It is one YAML mapping, with no `trials:` list, so parallel trials
+never share a line. The window runs from when the prune lands on `main`, not
+from `opened:`; `find-trial-window.ts` gives it. The file ships in the prune's
+own commit, so `git log` on it reads back what was cut.
+
+```yaml
+problem: what the pruned prose was trying to prevent
+territory:                     # the next trial must not overlap these
+  paths:
+    - path/or/file/touched
+  keywords:
+    - keyword or phrase
+opened: 2026-08-23
+proven: false                  # only when §4's Sonnet probe could not run
+check: how you would tell this broke — written now, while you still
+       remember what the prose was for. Prose, not a command; say what
+       distinguishes real damage from a session simply using the pruned
+       topic's tools correctly.
+```
+
+Set each Friction Ledger entry that its `check` names to `on-trial` with
+`pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/ledger-set.ts <entry> --status on-trial --ref "Prune Trial opened <date> (.agents/prune-trials/<file>): territory <territory>"`.
 Commit both **with** the prune.
 Before committing, grep the repo for inbound references to anything you deleted —
 Skills, docs and code comments cite sections by name, and the Gate does not catch

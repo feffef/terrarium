@@ -1,0 +1,28 @@
+problem: >
+  `docs/agents/pr-workflow.md` "Review before opening the PR" and recipe step 4
+  plainly condensed (-21 words: 1222 -> 1201 by `wc -w`; 29 added, 33 deleted
+  by `git diff --numstat`): six steps merged to five, the "Done when" line and
+  restatements cut; the simple-change test, every headed section and step
+  number kept (`merge-pr.ts` and ADR-0004 cite "recipe step 5", "step 4").
+  Chosen after a search subagent this run searched the ledger, the 186
+  "Regression" issue titles and the corpus: ledger `prepush-gate-review-skipped`
+  ranked first (its counts are unverified here, so none are cited); `merge-pr.ts` already enforces the verdict and
+  the countable simple-change bullets. `.claude/rules/adr-0004.md` (an ADR
+  summary rule) left as is. `trial-territory.ts` run this run: no overlap.
+  Sonnet probe pinned to a43fae6f382f passed (6 situations).
+territory:
+  paths:
+    - "docs/agents/pr-workflow.md"
+  keywords:
+    - pr-workflow
+    - simple change
+    - review before opening the PR
+opened: 2026-12-01
+proven: true
+check: >
+  Damage is a major or blocker Friction where a session opened a PR (or pushed
+  a head) without `code-review` or `gate:scoped` on the final head, or
+  treated a non-simple diff as simple, in a way the cut text would have
+  stopped. Compare the share of `prepush-gate-review-skipped` with
+  `friction-rates.ts`; a clear rise is damage. NOT damage: a `merge-pr.ts`
+  refusal doing its job.

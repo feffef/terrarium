@@ -24,18 +24,22 @@
 // is normal and fine; judging it before is the one thing that's wrong. Don't
 // read `judgeable from:` below as something to hit precisely.
 //
+// Each open trial is one file in `.agents/prune-trials/` (issue #3868). Trials
+// opened before that lived as entries in `.agents/prune-trials.yml`; both
+// places are read while that file exists on origin/main, and the landing
+// lookup checks its history first so a migrated trial keeps its original
+// landing commit.
+//
 // Usage:
 //   tsx .agents/skills/prune-trial/scripts/find-trial-window.ts
-//     every open trial in .agents/prune-trials.yml
+//     every open trial on origin/main
 //   tsx .agents/skills/prune-trial/scripts/find-trial-window.ts <problem-substr>
 //     just the trial(s) whose problem text contains this
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { parse as parseYaml } from 'yaml'
 import { fetchOriginMain, git } from '../../../../scripts/lib/git.ts'
 import { root, runIfMain } from '../../../../scripts/lib/cli.ts'
+import { OLD_LEDGER_PATH, TRIAL_DIR } from '../../../../scripts/gate/validate-prune-trials.ts'
+import { parse as parseYaml } from 'yaml'
 
-const LEDGER_PATH = '.agents/prune-trials.yml'
 const WINDOW_MS = 3 * 24 * 60 * 60 * 1000 // the trial window (ADR-0027); this constant is its home
 // The Routine that opens a trial also judges it three days later, so a trial
 // lands a few minutes after a run starts while the judging run starts at a
@@ -72,11 +76,11 @@ export interface TrialWindow {
 
 // ── Pure core (unit-tested) ────────────────────────────────────────────────
 
-/** Parses the ledger's `trials:` list. The file's leading block is a `#`
- *  comment (this header included) — ordinary YAML, no special handling. */
+/** Parses one trial file (a single mapping), or the old ledger's `trials:` list. */
 export function parseTrials(yamlText: string): Trial[] {
-  const doc = parseYaml(yamlText) as { trials?: Trial[] } | null
-  return doc?.trials ?? []
+  const doc = parseYaml(yamlText) as ({ trials?: Trial[] } & Partial<Trial>) | null
+  if (doc?.trials) return doc.trials
+  return doc?.problem ? [doc as Trial] : []
 }
 
 /** `git log -S` matches literal bytes in the file, but YAML's `>` folded
@@ -86,13 +90,13 @@ export function parseTrials(yamlText: string): Trial[] {
  *  nothing. Each entry's raw first content line (up to its own line break) is
  *  never wrapped, so it always IS a literal substring — use that as the
  *  search key instead. Returned in document order, matched to `parseTrials`'
- *  output by position (both walk the same `- problem: >` occurrences); if
+ *  output by position (both walk the same `problem: >` occurrences); if
  *  that pairing were ever to drift, the failure mode is a `-S` miss, i.e.
  *  "NOT FOUND" — which leaves the trial unjudged: missing evidence
  *  never counts as a pass (ADR-0027). */
 export function rawProblemFirstLines(yamlText: string): string[] {
   const lines: string[] = []
-  const re = /-\s*problem:\s*>\s*\n\s+(.+)\n/g
+  const re = /^[ \t]*(?:-[ \t]*)?problem:[ \t]*>[ \t]*\n[ \t]+(.+)\n/gm
   let m: RegExpExecArray | null
   while ((m = re.exec(yamlText))) lines.push(m[1]!.trimEnd())
   return lines
@@ -133,16 +137,35 @@ export function selectTrials(pairs: TrialWithSearchKey[], filterSubstr: string):
 
 const FIELD_SEP = '\x1f'
 
-/** The newest first-parent `origin/main` commit that changed how often
- *  `problemText` appears in the ledger (see the header). `null` when none. */
-function findLandingCommit(problemText: string, cwd = root): LandingCommit | null {
+function newestMatch(problemText: string, cwd: string, extra: string[], path: string): LandingCommit | null {
   const out = git(
-    ['log', 'origin/main', '--first-parent', '-1', `--format=%H${FIELD_SEP}%cI`, `-S${problemText}`, '--', LEDGER_PATH],
+    ['log', 'origin/main', '--first-parent', '-1', `--format=%H${FIELD_SEP}%cI`, ...extra, `-S${problemText}`, '--', path],
     cwd,
   ).trim()
   const [hash = '', isoCommitTime = ''] = out.split(FIELD_SEP)
   if (!hash || !isoCommitTime) return null
   return { hash, isoCommitTime: new Date(isoCommitTime).toISOString() }
+}
+
+/** The newest first-parent `origin/main` commit that changed how often
+ *  `problemText` appears in the trial files (see the header). `null` when none.
+ *  The old ledger is searched first and without its deletion: the commit that
+ *  moved a trial into its own file must not restart that trial's window. */
+export function findLandingCommit(problemText: string, cwd = root): LandingCommit | null {
+  return newestMatch(problemText, cwd, ['--diff-filter=AM'], OLD_LEDGER_PATH) ?? newestMatch(problemText, cwd, [], TRIAL_DIR)
+}
+
+/** Every open trial on origin/main with its search key: one per file in the
+ *  trial folder, plus the entries of the old ledger while it still exists. */
+export function readOpenTrials(cwd = root): TrialWithSearchKey[] {
+  const paths = git(['ls-tree', '-r', '--name-only', 'origin/main', '--', OLD_LEDGER_PATH, TRIAL_DIR], cwd)
+    .split('\n')
+    .filter((p) => p.endsWith('.yml'))
+  return paths.flatMap((path) => {
+    const text = git(['show', `origin/main:${path}`], cwd)
+    const keys = rawProblemFirstLines(text)
+    return parseTrials(text).map((trial, i) => ({ trial, searchKey: keys[i] ?? trial.problem }))
+  })
 }
 
 export function buildWindows(pairs: TrialWithSearchKey[], now = new Date(), cwd = root): TrialWindow[] {
@@ -180,11 +203,7 @@ function formatWindow(w: TrialWindow): string {
 function main(): void {
   const filterSubstr = process.argv.slice(2).join(' ')
   fetchOriginMain(root)
-  const yamlText = readFileSync(resolve(root, LEDGER_PATH), 'utf8')
-  const trials = parseTrials(yamlText)
-  const searchKeys = rawProblemFirstLines(yamlText)
-  const pairs: TrialWithSearchKey[] = trials.map((trial, i) => ({ trial, searchKey: searchKeys[i] ?? trial.problem }))
-  const selected = selectTrials(pairs, filterSubstr)
+  const selected = selectTrials(readOpenTrials(), filterSubstr)
   if (selected.length === 0) {
     console.log(filterSubstr ? 'No open trial matches that text.' : 'No open trials.')
     return

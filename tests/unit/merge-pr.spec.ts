@@ -676,7 +676,7 @@ describe('humanMergeRefusal() — the Human-only paths (ADR-0004)', () => {
   })
 
   it('refuses an ADR change even alongside a Prune Trial ledger entry (ADR-0004)', () => {
-    const files = ['docs/adr/0004-objective-safety-gate.md', '.agents/prune-trials.yml']
+    const files = ['docs/adr/0004-objective-safety-gate.md', '.agents/prune-trials/2026-12-01-harvest.yml']
     expect(humanMergeRefusal(files, globs)).toContain('docs/adr/0004-objective-safety-gate.md')
   })
 })
