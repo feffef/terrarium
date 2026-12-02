@@ -1,0 +1,20 @@
+session: session_013zxzeRxqwdGXYmSEKezZ5X
+mode: autonomous
+focus: "Nuxt Content wording item: Content collections and queryCollection pack several terms into one sentence beside the manifest, the kind and the search query. The earlier items name no change a run can make (they ask for a source nobody can supply, or an owner call). My own PR 3857 touches Skill inventory only."
+writer: yes
+changes:
+  - "nuxt-content/10.content-collections | The manifest-check paragraph is a three-item list (unknown keys fail, a data collection needs a schema or a kind, only pages gets URLs and type and name are tied both ways), with kind glossed where it first appears; the expand paragraph says what expand does, then the key format, then the uniqueness check, with a sample key | the memory page's wording item: the paragraph packed five rules and three links into one run. Fresh-reader wishes (tenant, space and kind defined after the paragraph that uses them, an expanded item shown, the cwd and prefix paragraph) are not false and are left. The claim checker found three overstatements (the name charset omitted that a name starts with a letter, the kind's readers, and 'only the fields the results show'), all reworded; those one-clause fixes were checked against the checker's quoted lines and not re-run through a second check, and the claim about orWhere that a reviewer doubted was checked in Nuxt Content's query.js (lines 3-6, 80-83: the group joins with OR). Revision and publishedAt kept"
+  - "nuxt-content/40.query-collection | The keys paragraph says a page never writes a collection name and lists the three cases (inside a space, above any space, across tenants) separately; the one-document paragraph moves before the search; the Tinkerfund search paragraph now says the SQL is a prefilter (substring match on title, description or a found inventor's stem) and a word-start filter in JavaScript decides the match, and defines stem. The old sentence said the query asked for pages whose title or description matches, which left the JavaScript step out. A review finding (a count in prose, 'four fields') was reworded to 'only the fields the filter and the results use' without a second writer or claim check, against the selected fields in search.ts. Revision and publishedAt kept: every cited source is unchanged between the pin and main. Fresh-reader wishes (why the word-start test is not in SQL, the Try it not exercising orWhere) are not false and are left | the memory page's wording item, and a search claim that was incomplete"
+  - "workshop/pages/index | The Content collections and queryCollection clause deleted from the Nuxt Content wording item | solved"
+pagesRead:
+  - nuxt-content/10.content-collections
+  - nuxt-content/20.multi-tenant-isolation
+  - nuxt-content/30.content-database
+  - nuxt-content/40.query-collection
+  - nuxt-content/50.mdc-components
+  - nuxt-content/60.mermaid-pre-rendering
+  - terrarium-practice/70.cross-tenant-reads
+  - nuxt-vue/30.file-routing
+  - verification/30.content-validation
+  - nuxt-vue/10.layers
+  - nuxt-vue/70.data-fetching

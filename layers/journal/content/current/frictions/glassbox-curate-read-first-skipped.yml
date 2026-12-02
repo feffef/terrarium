@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-09"
     summary: "glassbox-curate SKILL.md states the Subject read as a Done-when (every Subject page read in full, plus outside pages a change would edit) and drops the removal-only exemption."
 occurrences:
-  - session: session_013zxzePMRv24VHZ1q24seyG
-    date: "2026-11-17"
-    severity: nit
-    description: "Land says to read every guide page the Spec reviewer names as missing from pagesRead; I skipped the nine linked lessons because the diff changes only diagram labels."
-    solution: "Say in glassbox-curate that a diagram-only change needs only the page's own stops read."
   - session: session_013zxzeQyUcqMctvqKtP4sHL
     date: "2026-11-20"
     severity: nit
@@ -47,3 +42,8 @@ occurrences:
     severity: minor
     description: "Skill step 3 asks for a whole-Subject read per run; I read only the focus page and linked pages for small wording fixes, then added pages after the Spec reviewer named them."
     solution: "Let glassbox-curate scope the read to linked pages for a one-sentence wording fix."
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: minor
+    description: "Edited Glass Box content without reading layers/glassbox/GLOSSARY.md, which the tenant-glossary rule and glassbox-curate step 1 both require."
+    solution: "Read the Tenant glossary at the start of any work under layers/<tenant>/."

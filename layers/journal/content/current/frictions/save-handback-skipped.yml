@@ -1,18 +1,21 @@
 name: save-handback-skipped
 surface: safe
 summary: Agents skipped save-handback.ts for subagent replies and worked from the messages in context.
-cause: "dispatch-subagents section 3 asks to keep each subagent's final reply with save-handback.ts; orchestrators skip it for all replies, and a resumed agent's first report is lost since it keeps only the latest. Signals: 'save-handback.ts', 'kept none of the hand-backs'."
-status: tracked
-ref: "issue #3827 (open, opened 2026-12-01): audit-docs reviewer handbacks hand-written; R6Lr 2026-11-30 minor"
+cause: "dispatch-subagents section 3 asks to keep each subagent's final reply with save-handback.ts; orchestrators skip it for all replies, and a resumed agent's first report is lost since it keeps only the latest. Since PR #3840 (2026-12-01) audit-docs step 1.4 names one save-handback.ts call for all three reviewer replies. Signals: 'save-handback.ts', 'kept none of the hand-backs'."
+status: open
 related:
   - entry: subagent-brief-omits-verdict-ask
     rule: The brief omitted a line CLAUDE.md asks every brief to carry.
 notes: |-
   2026-11-15 survey: issue #3295 closed completed 2026-11-14 (PR #3304, recorded in fixes); status reset from tracked. Session_013zxzeRbcVWW7Upv1bSok39 (2026-11-13) lost two first reports because save-handback.ts keeps only a resumed agent's latest reply.
+  2026-12-02 survey: issue #3827 closed completed 2026-12-01T09:49:09Z by PR #3840 (merged 2026-12-01T09:49:07Z, recorded in fixes); status reset from tracked.
 fixes:
   - pr: 3304
     date: "2026-11-14"
     summary: "dispatch-subagents saves a hand-back with save-handback.ts only when the reply must outlive the context."
+  - pr: 3840
+    date: "2026-12-01"
+    summary: "audit-docs step 1.4 says to save all three reviewer replies in one save-handback.ts call, even a short one, with the reason (issue #3827)."
 occurrences:
   - session: session_013zxzeSUNxM2snCnM3Wwi6o
     date: "2026-11-26"

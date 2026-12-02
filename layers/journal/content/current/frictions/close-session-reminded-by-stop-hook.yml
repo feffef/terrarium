@@ -1,14 +1,23 @@
 name: close-session-reminded-by-stop-hook
 summary: A session merged a PR and went on without invoking close-session again, and the Stop hook for it reminded the session, costing a prompt.
-cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'."
+cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Since PR #3837 (2026-12-01) clear-backlog says to invoke close-session at PR open, and since PR #3836 the subscribe Stop hook counts a gh api PR creation. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'."
 surface: guard-or-hook
-status: tracked
-ref: "issue #3824 (open, opened 2026-12-01): PR-open steps skipped in owner-driven runs. Comes from close-session-bypassed-by-hand-log, fix PR #2937"
+status: open
+ref: "Comes from close-session-bypassed-by-hand-log, fix PR #2937"
 related:
   - entry: close-session-bypassed-by-hand-log
     rule: The owner had to ask for the log, or the session wrote it by hand.
   - entry: merge-close-hint-fires-without-merge
     rule: A hook said a PR merged when it had not, or the session merged none.
+notes: |-
+  2026-12-02 survey: issue #3824 closed completed 2026-12-01T10:30:24Z after PRs #3837 and #3836 (recorded in fixes); status reset from tracked.
+fixes:
+  - pr: 3837
+    date: "2026-12-01"
+    summary: "clear-backlog §4 tells the run to subscribe to each PR and invoke close-session at PR open, before landing it (issue #3824)."
+  - pr: 3836
+    date: "2026-12-01"
+    summary: "pr-subscribe-stop.ts counts a Bash 'gh api' POST to repos/<o>/<r>/pulls as a PR opened (issue #3824)."
 occurrences:
   - session: session_013zxzeQQP2yCoP7hw7GD1Gx
     date: "2026-11-22"

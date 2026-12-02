@@ -104,3 +104,18 @@ occurrences:
     severity: nit
     description: "Waited for the fact-check subagent by spawning a dummy agent and by repeated end-of-turn messages instead of just ending the turn once."
     solution: "End the turn and let the completion notification wake the session."
+  - session: session_013zxzeQdkDRJ3skr3JajYc3
+    date: "2026-12-01"
+    severity: nit
+    description: "I tried ScheduleWakeup to wait for background agents; the loop-only guard refused it, though subagents notify on completion anyway."
+    solution: "Say in glassbox-update step 5 that dispatched readers self-notify, so no wait tool is needed."
+  - session: session_013zxzeQb7xFFrwo8mv7gizz
+    date: "2026-12-01"
+    severity: minor
+    description: "Waiting for a long gate, the Stop hook demanded close-session and my sleep-poll loops returned early, so I spent about a dozen near-empty polling calls."
+    solution: "End the turn and wait for the background notification, or have the stop hook accept a running gate."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: nit
+    description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
+    solution: "None needed; the guards' messages were enough."

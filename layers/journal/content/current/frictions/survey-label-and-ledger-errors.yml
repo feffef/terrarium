@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-16"
     summary: "survey-brief §3: check direct commits on a named doc path before never-fixed; confirm only likely picks."
 occurrences:
-  - session: session_013zxzeSZQpKBLnM3DK1cPRQ
-    date: "2026-11-17"
-    severity: minor
-    description: "The survey labelled verdict-line-asserts-unchecked-review never-fixed though open issue #3395 covered it; I found it only by reading the open-issue titles myself."
-    solution: "Survey brief should match each new entry's session against open issue bodies, not only titles and a keyword scan."
   - session: session_013zxzeQLrTRb5hCDjSRuQHb
     date: "2026-11-21"
     severity: minor

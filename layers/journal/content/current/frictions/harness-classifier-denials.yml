@@ -30,3 +30,8 @@ occurrences:
     severity: nit
     description: "The Spec reviewer's archive dry run was denied by the classifier, so it could not confirm the sweep result independently."
     solution: "Give a reviewer the sweep output pasted in the brief rather than asking it to re-run the script."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: nit
+    description: "Pushing the reset session branch after the first PR merged: the force-with-lease push was denied by the classifier, then the remote branch turned out to be deleted anyway."
+    solution: "Fetch the branch first; if it is gone, push plainly instead of forcing."

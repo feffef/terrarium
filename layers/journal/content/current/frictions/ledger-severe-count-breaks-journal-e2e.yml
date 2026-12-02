@@ -1,0 +1,26 @@
+name: ledger-severe-count-breaks-journal-e2e
+surface: safe
+summary: "A journal e2e test that counts live Friction Ledger clusters went red when the content changed (an archive sweep, or the passing days), so a PR's scoped gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
+cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850: main's head gate failed before the sweep PR). Fix #3853 made both tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', a Digest or ledger-pruning PR that cannot self-merge."
+status: open
+ref: "issue #3850 (open): the digest side of a red main"
+related:
+  - entry: rule-path-narrowing-breaks-pinned-test
+    rule: That entry is a scoped gate passing and main going red after a rule-paths change; here the live content count fell under a test's threshold.
+  - entry: edit-leaves-contradicting-sibling
+    rule: That entry is an edit leaving another statement contradicting it, caught by review or the gate; here the cause is a test pinned to live content counts.
+fixes:
+  - pr: 3853
+    date: "2026-12-02"
+    summary: "Journal e2e Friction Ledger tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters, instead of needing more than 10 live."
+occurrences:
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: moderate
+    description: "The archive sweep reduced the Friction Ledger's severe clusters to 9, failing two journal e2e tests that need more than 10; found only at gate time and it blocked self-merge."
+    solution: "Make those tests not depend on live content counts (seed fixtures), or have the sweep check them; for a human to decide."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: moderate
+    description: "main's own gate was already red (journal.spec.ts Friction Ledger tests), so the scoped gate failed on a reason outside the diff and the PR could not self-merge."
+    solution: "Fix main's red e2e (issue 3850 covers the digest side); the Skill's step 6 could say to check main's gate before the review round."

@@ -157,8 +157,7 @@ locally and in CI; CI's run decides the merge. Its steps form two tiers,
 The **Gate** tier that always runs, whatever changed.
 
 ### Heavy
-The costly **Gate** tier, skipped when every changed path is **Inert**; Skill
-files get a narrower skip (`scripts/gate/gate.ts`).
+The costly **Gate** tier, skipped when every changed path is **Inert** (`scripts/gate/gate.ts`).
 
 ### Full gate
 **Floor** plus **Heavy**.
