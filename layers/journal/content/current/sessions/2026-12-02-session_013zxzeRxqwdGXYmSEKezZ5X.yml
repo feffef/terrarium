@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeRxqwdGXYmSEKezZ5X
 startedAt: 2026-12-02T08:45:44Z
-endedAt: 2026-12-02T09:11:07Z
+endedAt: 2026-12-02T09:18:53Z
 kind: autonomous
 goal: "Scheduled Glass Box curate loop: simplify guide pages from the memory-page backlog"
-status: partial
-outcome: Two runs merged (Skill inventory, Content collections and queryCollection); a third (Multi-tenant isolation) is under review, PR not yet open
-summary: Agent-initiated by the glassbox-curate Routine; no human prompt. Run 1 simplified the Skill inventory audit paragraph (PR 3857, merged). Run 2 simplified packed paragraphs on Content collections and queryCollection (PR 3858, merged); its writer found the Tinkerfund search paragraph incomplete (the SQL is only a prefilter, JavaScript decides the match), a claim checker found three overstatements, and a reviewer's doubt about orWhere was settled by reading Nuxt Content's query.js. Run 3 (Multi-tenant isolation routing paragraphs) has its writer, claim check and fresh reader done and is in code-review; it still needs the gate, a PR and the merge. Each run used a fresh reader, an opus writer, a sonnet claim checker, code-review and gate:scoped, and merged with a verdict comment.
+status: completed
+outcome: Three curate runs landed as merged PRs (Skill inventory, Content collections and queryCollection, Multi-tenant isolation)
+summary: Agent-initiated by the glassbox-curate Routine; no human prompt. Three runs, each one focus and one PR, all merged after green CI with a verdict comment. Run 1 simplified the Skill inventory audit paragraph (PR 3857) and moved the Installed skills weak spot to Waiting for owner decision. Run 2 simplified packed paragraphs on Content collections and queryCollection (PR 3858); its writer found the Tinkerfund search paragraph incomplete (the SQL is only a prefilter), and a claim checker's three overstatements were reworded. Run 3 reordered the routing paragraphs on Multi-tenant isolation (PR 3859). Each run used a fresh reader, an opus writer with sources, a sonnet claim checker, code-review and gate:scoped. Run 3's own-read verdict was refused because a merge of main added a long session log to the diff, so code-review was re-run on the head. Stopped at the 30 minute limit; remaining memory-page items ask for a source nobody can supply or an owner call, or are wording items on other pages (Content database, MDC components, Mermaid pre-rendering, Web standards) for a later run.
 prs:
   - "3857"
   - "3858"
+  - "3859"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -88,17 +89,20 @@ frictions:
   - description: The Stop hook asked to commit uncommitted changes while a writer subagent was still editing, which would have committed half-done work.
     solution: Make the hook skip when a subagent is running in the checkout.
     severity: nit
-durationSec: 1523
+  - description: merge-pr refused an Own-read verdict because merging main added a 337-line session log to the diff since the reviewed sha, costing a second code-review round.
+    solution: Have merge-pr.ts count only the PR's own files against the reviewed sha, or document merging main before the review.
+    severity: minor
+durationSec: 1989
 models:
-  claude-sonnet-5-5: 264
+  claude-sonnet-5-5: 299
 toolCounts:
-  Bash: 86
+  Bash: 96
   Read: 26
-  Agent: 20
+  Agent: 22
   Edit: 1
-  Skill: 6
-  mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  Skill: 8
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 9
 filesEdited:
   - layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
   - layers/glassbox/content/guide/pages/nuxt-content/20.multi-tenant-isolation.md
@@ -626,127 +630,196 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 21
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - task: "Fresh reader: Skill inventory page"
     model: sonnet
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.7
   - task: Write simpler audit paragraph
     model: opus
     durationSec: 87
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 2.3
+    tokenShare: 1.9
   - task: Claim check changed sentences
     model: sonnet
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: Fresh reader re-read of page
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Standards review of diff
     model: sonnet
     durationSec: 26
     toolCalls: 7
     modelCalls: 2
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: Spec review of diff
     model: sonnet
     durationSec: 14
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: "Fresh reader: Content collections"
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: "Fresh reader: queryCollection"
     model: sonnet
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Write simpler In Terrarium paragraphs
     model: opus
     durationSec: 200
     toolCalls: 37
     modelCalls: 30
-    tokenShare: 5.9
+    tokenShare: 4.9
   - task: Claim check Nuxt Content edits
     model: sonnet
     durationSec: 44
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 1.2
+    tokenShare: 1
   - task: Fresh reader re-read Content collections
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Fresh reader re-read queryCollection
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Standards review of run 2 diff
     model: sonnet
     durationSec: 26
     toolCalls: 7
     modelCalls: 2
-    tokenShare: 0.8
+    tokenShare: 0.7
   - task: Spec review of run 2 diff
     model: sonnet
     durationSec: 15
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 0.8
+    tokenShare: 0.6
   - task: "Fresh reader: Multi-tenant isolation"
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Write clearer routing paragraphs
     model: opus
     durationSec: 98
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 2.4
+    tokenShare: 2
   - task: Claim check routing paragraphs
     model: sonnet
     durationSec: 20
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - task: Fresh reader re-read Multi-tenant isolation
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - task: Standards review of run 3 diff
     model: sonnet
     durationSec: 19
     toolCalls: 7
     modelCalls: 2
-    tokenShare: 0.7
+    tokenShare: 0.6
   - task: Spec review of run 3 diff
     model: sonnet
     durationSec: 17
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.8
+  - task: Standards re-review of head
+    model: sonnet
+    durationSec: 19
+    toolCalls: 7
+    modelCalls: 3
+    tokenShare: 1.1
+  - task: Spec re-review of head
+    model: sonnet
+    durationSec: 19
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.1
 gitBranch: claude/compassionate-bardeen-h3kprz
 entrypoint: remote_trigger
 cliVersion: 2.1.334
