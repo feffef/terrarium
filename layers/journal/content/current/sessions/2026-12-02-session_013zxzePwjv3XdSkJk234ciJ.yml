@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePwjv3XdSkJk234ciJ
 startedAt: 2026-12-02T18:57:17Z
-endedAt: 2026-12-02T19:22:35Z
+endedAt: 2026-12-02T20:14:54Z
 kind: interactive
 goal: Clear the open issue backlog with the clear-backlog workflow
-status: in-review
-outcome: "One issue fixed and merged (#3870 closed #3863); the other waits for a human merge (#3871 for #3850)"
-summary: "The owner started /clear-backlog (human-instructed). The sweep found 16 open issues; only #3863 and #3850 were eligible (the rest were Seedlings or already answered by an agent), both uncommented, so explore triaged them (agent-run). Two grilling rounds, answered by the owner, settled: #3863 fix every `.bl .thread` link with the no-shift padding, nothing displayed changes (picks 1c, 2 yes); #3850 add one clause to `pr-workflow.md` \"Closing a scheduled run's PR\" step 4, plus an owner-added instruction to fix a red main in its own worktree and PR with a size ceiling, no ADR-0003 edit (picks 3b, 5a, 5c, 4 yes). I flagged that `pr-workflow.md` sits in an open prune trial's territory and recommended closing #3850 instead; the owner chose b) anyway and the builder touched only text the trial did not cut. Main's gate was green when the owner asked about fixing it, so no unblock PR was needed. Builders built each branch; one Standards and Spec round found only nits plus one real catch on #3863: the #3557 inline-block pattern pushed dates under wrapped titles (rows 8598px to 10686px), so the fix became an inline link with `padding-block: 5px` (identical layout, links at least 25px). Both branches gated EXIT=0. #3870 merged (agent-initiated merge on green, e2e test observes the tap size) and closed #3863. #3871 stays open: no test observes an agent instruction, so ADR-0004 reserves it for a human. Retro replies from one builder and both reviewer kinds are logged as Frictions. Open: the owner merges #3871."
+status: completed
+outcome: "Both issues landed: #3870 closed #3863 and #3871 closed #3850; a human merged #3871"
+summary: "The owner started /clear-backlog (human-instructed). The sweep found 16 open issues; only #3863 and #3850 were eligible (the rest were Seedlings or already answered by an agent), both uncommented, so explore triaged them (agent-run). Two grilling rounds, answered by the owner, settled: #3863 fix every `.bl .thread` link with the no-shift padding, nothing displayed changes (picks 1c, 2 yes); #3850 add one clause to `pr-workflow.md` \"Closing a scheduled run's PR\" step 4, plus an owner-added instruction to fix a red main in its own worktree and PR with a size ceiling, no ADR-0003 edit (picks 3b, 5a, 5c, 4 yes). I flagged that `pr-workflow.md` sits in an open prune trial's territory and recommended closing #3850 instead; the owner chose b) anyway and the builder touched only text the trial did not cut. Main's gate was green when the owner asked about fixing it, so no unblock PR was needed. Builders built each branch; one Standards and Spec round found only nits plus one real catch on #3863: the #3557 inline-block pattern pushed dates under wrapped titles (rows 8598px to 10686px), so the fix became an inline link with `padding-block: 5px` (identical layout, links at least 25px). Both branches gated EXIT=0. #3870 merged (agent-initiated merge on green, an e2e test observes the tap size) and closed #3863. #3871 waited for a human because no test observes an agent instruction (ADR-0004); the owner merged it and #3850 closed. The retro replies from one builder and both reviewer kinds are logged as Frictions. Nothing is open."
 prs:
   - "3870"
   - "3871"
@@ -83,20 +83,23 @@ frictions:
   - description: "Retro (Spec reviewer): it could only flag 'not measured' as unverified because decisions.md never said whether a browser measurement was taken."
     solution: Have reviewPrompt() in clear-backlog-build.js require decisions.md to state any measurement taken, or none.
     severity: nit
-durationSec: 1518
+  - description: Ran git worktree remove from a shell whose cwd was that worktree; the call errored on the vanished cwd and the second removal had to be re-issued.
+    solution: "dispatch-subagents section 5 could say: cd to the main checkout before removing a worktree you ran commands in (verdict-line.ts and merge-pr.ts need the worktree)."
+    severity: nit
+durationSec: 4656
 models:
-  claude-sonnet-5-5: 160
+  claude-sonnet-5-5: 173
 toolCounts:
-  Bash: 38
+  Bash: 40
   Read: 8
-  Skill: 4
+  Skill: 5
   Workflow: 2
   ToolSearch: 2
   PushNotification: 1
   SendMessage: 10
   mcp__claude-code-remote__subscribe_pr_activity: 2
-  Write: 2
-  ReadNotifications: 4
+  Write: 3
+  ReadNotifications: 6
 filesEdited:
   - docs/agents/pr-workflow.md
   - layers/blog/app/assets/theme.css
@@ -513,92 +516,94 @@ subagents:
     durationSec: 161
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: general-purpose
     task: aa321dc9612193353
     model: claude-sonnet-5-5
     durationSec: 967
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 5.6
+    tokenShare: 5.4
   - type: general-purpose
     task: ab91190144da9e503
     model: claude-sonnet-5-5
     durationSec: 876
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: general-purpose
     task: acf3d93f16b8b7a7b
     model: claude-sonnet-5-5
     durationSec: 269
     toolCalls: 36
     modelCalls: 26
-    tokenShare: 8.7
+    tokenShare: 8.3
   - type: general-purpose
     task: adfb3e49f64095e8b
     model: claude-sonnet-5-5
     durationSec: 1002
     toolCalls: 53
     modelCalls: 32
-    tokenShare: 16.4
+    tokenShare: 15.7
   - type: workflow-subagent
     task: Spec cb-3850-red-main-check r1
     model: claude-sonnet-5-5
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: Standards cb-3850-red-main-check r1
     model: claude-sonnet-5-5
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Standards cb-3863-blog-thread-tap-targets r1
     model: claude-sonnet-5-5
     durationSec: 17
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: Spec cb-3863-blog-thread-tap-targets r1
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build cb-3850-red-main-check
     model: claude-sonnet-5-5
     durationSec: 34
     toolCalls: 18
     modelCalls: 12
-    tokenShare: 4.8
+    tokenShare: 4.5
   - type: workflow-subagent
     task: build cb-3863-blog-thread-tap-targets
     model: claude-sonnet-5-5
     durationSec: 126
     toolCalls: 28
     modelCalls: 17
-    tokenShare: 6.4
+    tokenShare: 6.1
   - type: workflow-subagent
     task: "triage #3863"
     model: claude-sonnet-5-5
     durationSec: 96
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 4.7
+    tokenShare: 4.5
   - type: workflow-subagent
     task: "triage #3850"
     model: claude-sonnet-5-5
     durationSec: 105
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 5.9
+    tokenShare: 5.7
 gitBranch: ccr-560e2ef0-juxqwz
 entrypoint: remote_mobile
 cliVersion: 2.1.334
+learnings:
+  - "An inline link with padding-block grows its tap area without changing row height; inline-block plus negative margin reflows wrapped text, so the #3557 pattern only suits short single-line links (builder measured 163 rows at 390px)"
 landedBy: Stop
