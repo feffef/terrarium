@@ -1,0 +1,441 @@
+schemaVersion: 1
+session: session_013zxzeRxqwdGXYmSEKezZ5X
+startedAt: 2026-12-02T08:45:44Z
+endedAt: 2026-12-02T08:58:49Z
+kind: autonomous
+goal: "Scheduled Glass Box curate loop: simplify guide pages from the memory-page backlog"
+status: partial
+outcome: Run 1 merged (Skill inventory audit paragraph); run 2 (Nuxt Content pages) built but not yet landed
+summary: "Agent-initiated by the glassbox-curate Routine; no human prompt. Run 1 took the Skill inventory wording item: a fresh reader flagged the audit paragraph, an opus writer rewrote it as short pieces with sources, a sonnet claim checker found one overstatement (the routine grade, fixed to the source's wording), code-review (Standards and Spec) found a lowercase word, a reworded sentence and an incomplete pagesRead (all fixed), the gate passed, and the PR (3857) was merged after a verdict comment. The Installed skills weak spot was moved to Waiting for owner decision because a cut would thin the pages. Run 2 started on the Nuxt Content wording item (Content collections and queryCollection); readers reported, a writer is rewriting and checking whether the Tinkerfund search paragraph misstates the query's logic. Run 2 still needs claim check, page checks, review, gate and a PR."
+prs:
+  - "3857"
+docsRead:
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-3.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-2.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/agents/10.subagents.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/agents/40.scheduled-tasks.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/claude-code/30.skills.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
+    reason: (read before editing)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/brief.md
+    reason: (no reason given)
+skillsUsed:
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: glassbox-curate
+    reason: (invoked as a slash command)
+frictions:
+  - description: I wrote a wrong session id in the first run entry and had to fix it before commit.
+    solution: Have orient.ts print the run entry already filled in so it is pasted, not retyped.
+    severity: nit
+  - description: Run 1's pagesRead omitted pages the changed page links; the Spec reviewer caught it after the review, costing a read round.
+    solution: Step 3 could list the pages a focus page links so they are read up front.
+    severity: minor
+  - description: The Stop hook asked to commit uncommitted changes while a writer subagent was still editing, which would have committed half-done work.
+    solution: Make the hook skip when a subagent is running in the checkout.
+    severity: nit
+durationSec: 785
+models:
+  claude-sonnet-5-5: 144
+toolCounts:
+  Bash: 46
+  Read: 20
+  Agent: 9
+  Edit: 1
+  Skill: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+filesEdited:
+  - layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
+  - layers/glassbox/content/guide/pages/nuxt-content/10.content-collections.md
+  - layers/glassbox/content/guide/pages/nuxt-content/40.query-collection.md
+  - layers/glassbox/content/workshop/runs/2026-12-02T0855.yml
+  - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/workshop/runs/2026-12-02T0846.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0015.md
+docsReadBySubagents:
+  - .agents/skills/audit-skills/brief.md
+  - .agents/skills/glassbox-curate/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR and subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR and comment, trailer checked
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: ran close-session after the merge
+      - path: .claude/rules/glassbox-content.md
+        value: duplicate
+        why: "skill: the curate Skill's step 1 says read it"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: layers/glassbox/GLOSSARY.md
+      - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: .agents/skills/glassbox-lesson/owner-decisions.md
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/SKILL.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/nuxt-content/10.content-collections.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+    reported: []
+subagents:
+  - task: "Fresh reader: Skill inventory page"
+    model: sonnet
+    durationSec: 12
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.9
+  - task: Write simpler audit paragraph
+    model: opus
+    durationSec: 87
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 4.9
+  - task: Claim check changed sentences
+    model: sonnet
+    durationSec: 17
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.8
+  - task: Fresh reader re-read of page
+    model: sonnet
+    durationSec: 10
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
+  - task: Standards review of diff
+    model: sonnet
+    durationSec: 26
+    toolCalls: 7
+    modelCalls: 2
+    tokenShare: 1.7
+  - task: Spec review of diff
+    model: sonnet
+    durationSec: 14
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 1.7
+  - task: "Fresh reader: Content collections"
+    model: sonnet
+    durationSec: 10
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
+  - task: "Fresh reader: queryCollection"
+    model: sonnet
+    durationSec: 12
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
+  - task: Write simpler In Terrarium paragraphs
+    model: opus
+    durationSec: 170
+    toolCalls: 36
+    modelCalls: 29
+    tokenShare: 12.1
+gitBranch: claude/compassionate-bardeen-h3kprz
+entrypoint: remote_trigger
+cliVersion: 2.1.334
+trigger: glassbox-curate
+landedBy: Stop
