@@ -138,5 +138,6 @@ outside that scope rides in.
    red has another cause not yours, or anything outside the Skill's own scope
    rode into the diff, leave the PR open and escalate to a human instead of
    merging: a scheduled run merges only what its SKILL.md allows (ADR-0003).
-   Any other session whose gate is red on a test its diff cannot touch reads
-   main's check runs first ([`github-integration.md`](./github-integration.md)).
+   Outside a scheduled run, a session whose gate is red on a test its diff
+   cannot touch reads `origin/main`'s check runs before blaming its diff
+   ([`github-integration.md`](./github-integration.md)).
