@@ -13,11 +13,6 @@ occurrences:
     severity: moderate
     description: "I commented on #3462 and #3464 but never closed them, then reported them closed in two summaries; the owner asked and a check showed both still open."
     solution: "After a close decision, close with issue_write and verify the state with gh api before reporting it."
-  - session: session_013zxzeSgAcwDrJXAMFAC4Qf
-    date: "2026-11-17"
-    severity: nit
-    description: "Told the owner typecheck was clean from a grep for error lines that printed nothing, not from the command's exit status."
-    solution: "Report typecheck from its exit status, or from the gate's own result."
   - session: session_013zxzeQAV89N7K2uJN1FbsR
     date: "2026-11-20"
     severity: nit
@@ -38,3 +33,8 @@ occurrences:
     severity: nit
     description: "Wrote 'no findings' in the PR body for code-review, though the Standards reviewer listed one low judgement note about the exemption list living in two places."
     solution: "Quote each reviewer's verdict line when summarizing a review in a PR body."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: minor
+    description: "Wrote proven: true in the new trial entry before the Sonnet probe ran; I only noticed when planning the probe, and fixed the entry afterwards."
+    solution: "Write the trial entry after the probe, or set proven last."

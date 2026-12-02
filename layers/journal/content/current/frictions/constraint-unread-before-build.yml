@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "A builder found only at gate time that ADR-0015 and a schema comment said observations are not shown, then re-stamped a rule and widened a Glass Box glob; HEAD moved after review and cost an extra re-check and gate."
     solution: "Brief builders of a new displayed value to grep every statement saying it is not shown (docs, ADRs, schema comments, Glass Box pages) before building."
+  - session: session_013zxzeRrUhtJkaURo2wiDGL
+    date: "2026-12-01"
+    severity: minor
+    description: "First review round showed the glassbox-curate role was 102 words against a limit of 50 and a note sentence contradicted the commit; I had checked word counts only on notes, not on the role."
+    solution: "Count the role's words with the same script that counts notes."

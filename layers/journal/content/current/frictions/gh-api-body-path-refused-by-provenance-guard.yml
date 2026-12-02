@@ -57,3 +57,38 @@ occurrences:
     severity: nit
     description: "Posted issues with a gh api body path held in a shell variable; the provenance guard blocked it and I redid the five calls with literal paths."
     solution: "github-integration.md already says literal path only; the audit-skills SKILL.md step 4 could repeat it."
+  - session: session_013zxzeQb7xFFrwo8mv7gizz
+    date: "2026-12-01"
+    severity: minor
+    description: "gh api body path via a shell variable, then a body file written in the same command, were each blocked by the provenance guard; two retries."
+    solution: "Already tracked as gh-api-body-path-refused-by-provenance-guard; the guard's block text should state the literal-path, earlier-call rule."
+  - session: session_013zxzeNzLeQdsKe3HzHxV8r
+    date: "2026-12-01"
+    severity: nit
+    description: "Wrote the verdict file and ran gh api in one Bash call; the provenance guard refused it and I redid it in two calls."
+    solution: "github-integration.md already says to write the body file in an earlier call; read it before the first gh api write."
+  - session: session_013zxzeRQ5htUSNxAUVQBh3u
+    date: "2026-12-01"
+    severity: nit
+    description: "A PR body file written in the same Bash call as gh api was refused by the provenance guard, and a double-background Bash call was refused."
+    solution: "Write the body file in an earlier call; run background commands without a trailing ampersand. Both are in the docs; I had not applied them."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: nit
+    description: "First gh api issue comment built its body from a shell variable; the ADR-0017 provenance guard blocked it, so I resent with literal bodies."
+    solution: "github-integration.md could say in its gh api bullet that bodies must be literal text, not variables."
+  - session: session_013zxzeSwmim5g8JDGfx85zS
+    date: "2026-12-01"
+    severity: nit
+    description: "Several PR body and commit attempts were blocked by the provenance guard because the body file was created in the same command or via a shell variable path; each needed a retry."
+    solution: "Write the body with the Write tool first and pass a literal path to gh api."
+  - session: session_013zxzeP9AyLQdLhZJMnide5
+    date: "2026-12-01"
+    severity: minor
+    description: "Wrote the PR and verdict bodies into a file in the same Bash call as gh api; the provenance guard blocked both and I had to read github-integration.md and split the writes."
+    solution: "Name the write-then-post split in prune-trial or pr-workflow where the PR is opened, or read github-integration.md before the first gh write."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: nit
+    description: "Passed a shell variable path as the gh api body file; the provenance guard blocked it until I used a literal absolute path."
+    solution: "Name the literal-path rule in the audit-skills issue-filing step."

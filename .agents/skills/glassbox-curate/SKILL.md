@@ -25,15 +25,13 @@ it found.
 
 The only thing that decides the mode is whether the invocation has an argument.
 
-- **No argument: Loop.** Whoever started it (the Routine or a person), you
-  decide everything and ask nothing; a person who is there can interrupt you.
-  Do step 1 once, then steps 2 to 8 for each run. Step 8 decides whether the
-  next run starts. The run entry's `mode` is `autonomous`.
-- **An argument: Instruction.** You ask the person questions only in I2. Do
-  steps 1, I1 and I2. Then, for each PR in the outline (each PR is one run), do
-  *Merging your PRs* and steps 3 to 7, without waiting for the person. Then do
-  I3. If your context is full when a run has ended, go to I3. The run entry's
-  `mode` is `interactive`.
+- **No argument: Loop.** You decide everything and ask nothing, whoever
+  started you. Do step 1 once, then steps 2 to 8 per run; step 8 decides
+  whether another run starts. Run entry `mode`: `autonomous`.
+- **An argument: Instruction.** Ask the person questions only in I2. Do steps
+  1, I1 and I2; then for each PR in the outline (one run each) do *Merging your
+  PRs* and steps 3 to 7 without waiting for the person; then I3 (also when your
+  context is full after a run). Run entry `mode`: `interactive`.
 
 ## Rules for every run
 
@@ -84,14 +82,12 @@ Read these in full:
 - the Lenses and State sections at the end of this file.
 
 Loop only: run `date -u +%s` and note it; step 8's clock starts here. Then run
-`pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no
-flag). Read its output whole, never through `head`; if the tool saves it to a
-file, read that file whole. Read each guide index file it names whole, one Read
-per file. It prints the run entry's skeleton, the open PRs, the memory page,
-the recent runs and the page-check warnings.
-
-The guide index read is essential: you need the whole guide in view to decide
-what to link, update or avoid duplicating; never skip or shorten it.
+`pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no flag). It
+prints the run entry's skeleton, the open PRs, the memory page, the recent runs
+and the page-check warnings. Read its output whole, never through `head` (if it
+is saved to a file, read that file), then each guide index file it names whole,
+one Read per file. Never skip or shorten the index read: you need the whole
+guide in view to decide what to link, update or not duplicate.
 
 **Done when** every file above is read in full, and you know the open PRs and
 the memory page's items.
@@ -112,21 +108,18 @@ the memory page's items.
    An item is a bullet or numbered entry under the memory page's *Agent
    notes*; *Soft decisions* and *Waiting for owner decision* are not items.
 
-   Within a group, take the first item on the page. Skip an item that carries
-   a line saying an earlier run failed on it. Take an item that needs a new
-   Lesson: rule 6 leaves its PR for the owner's merge. Check that it still
-   stands: grep the guide for its key terms and read where they appear. If it
-   no longer stands, does not suit a guide page (a Skill-detail gap, say), or
-   its only open part is a question for the owner, note it and take the next
-   one; step 7 deletes or moves it.
-3. **Nothing to pick.**
-   - If items are left but open PRs block all of them, and one of those PRs is
-     yours with its checks still running, or is a `glassbox-update` PR (it
-     touches every page), subscribe to that PR's activity and end your turn.
-     This is a pause, not a stop: the PR's activity (its checks, the gate's
-     comment, its merge) wakes you. Then start this step again.
-   - Otherwise stop the session (step 8) and say in your final message which
-     items are left and which PR blocks each.
+   Within a group, take the first item. Skip one that carries a line saying an
+   earlier run failed on it. Take one that needs a new Lesson (rule 6 leaves
+   its PR for the owner). Check it still stands: grep the guide for its key
+   terms and read where they appear. If it no longer stands, doesn't suit a
+   guide page (a Skill-detail gap, say), or only a question for the owner is
+   left, note it and take the next; step 7 deletes or moves it.
+3. **Nothing to pick.** If items are left but open PRs block all of them, and
+   one of those PRs is yours with checks still running or is a
+   `glassbox-update` PR (it touches every page), subscribe to its activity and
+   end your turn: this is a pause, not a stop. Its activity wakes you; start
+   this step again. Otherwise stop (step 8) and say in your final message which
+   items are left and which PR blocks each.
 
 **Done when** you hold one focus.
 
@@ -223,14 +216,14 @@ every changed page.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
    `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
 4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening
-   the PR", always with the `code-review` call, never the own read of a simple
-   change. For its `code-review` call, add as standards the Lesson contract,
-   writing-pages.md, owner-decisions.md and the glassbox-content rule, without
-   the code-smell baseline, and say the page checks already ran. Its Spec
-   reviewer names each page the change needed read that is missing from
-   `pagesRead`: read it, recheck the change against it, add it. A sentence
-   changed for a review finding goes back through step 5 and step 6.1, changed
-   sentences only, before the push; say so in the run entry.
+   the PR", always with the `code-review` call, never the own read of a simple change.
+   Add as its standards the Lesson contract, writing-pages.md,
+   owner-decisions.md and the glassbox-content rule, without the code-smell
+   baseline, and say the page checks already ran. If its Spec reviewer names a
+   page the change needed read that `pagesRead` lacks, read it, recheck the
+   change against it and add it. A sentence changed for a review finding goes
+   back through steps 5 and 6.1 (changed sentences only) before the push; say so
+   in the run entry.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
@@ -327,16 +320,15 @@ All in `layers/glassbox/content/workshop/`.
 **The memory page** (`pages/index.md`) is the backlog. Write it in simple,
 plain words. State a count only after counting its items in their source.
 - Delete an item once it is solved. Never mark one done.
-- While you work, you may add a weak spot, a gap or an idea you find outside
-  your focus, and, under *Waiting for owner decision*, a question only the
-  owner can answer. Add only what you can't fix now and what clearly
-  matters.
-- A fact the next run still needs stays as a plain current fact under a heading
-  that fits. What a run did goes in its run entry, not here.
-- The word cap (`glassboxWorkshopWordCap` in `layers/glassbox/app/utils/workshop.ts`) is a ceiling,
-  not a target. If you hit it, never squeeze the wording: cut whole items not
-  worth pursuing. An item that has stood a long time and that no run took up
-  goes first (`git log -S` on it); items added in the last few runs go last.
+- You may add a weak spot, gap or idea you find outside your focus, and, under
+  *Waiting for owner decision*, a question only the owner can answer; only what
+  you can't fix now and clearly matters.
+- A fact the next run still needs stays as a plain current fact under a fitting
+  heading. What a run did goes in its run entry.
+- The word cap (`glassboxWorkshopWordCap` in `layers/glassbox/app/utils/workshop.ts`)
+  is a ceiling, not a target. At the cap, never squeeze wording: cut whole items
+  not worth pursuing, longest-standing untaken ones first (`git log -S`), the
+  last few runs' additions last.
 - **Soft decisions** (its heading): decisions you, a reviewer or a claim checker
   made that a later run would otherwise redo or reverse. Write each as it is
   made, with what decided it. They are not rules: overrule or delete one with

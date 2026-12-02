@@ -1,6 +1,6 @@
 name: edit-leaves-contradicting-sibling
 summary: >-
-  An edit to a doc, Skill or rule left other statements or references that contradicted it or pointed at removed text, caught only by review; see: rule-path-narrowing-breaks-pinned-test.
+  An edit to a doc, Skill or rule left other statements or references that contradicted it or pointed at removed text, caught only by review; see: rule-path-narrowing-breaks-pinned-test, rewrite-pass-scope-drift, ledger-severe-count-breaks-journal-e2e.
 cause: >-
   After adding, changing, moving or cutting a section, rule, field or test, the author did not grep the same file and its consumers (docs, Skills, scripts, tests, typechecked callers, code comments, cross-references) for statements it overrides or references it breaks. Signals: a leftover line contradicting a new section, a dangling section reference, callers pointing at a removed section, a required field breaking another spec's typecheck, a test assertion built on a matcher or order the suite lacks; caught by code-review or the gate.
 surface: safe
@@ -11,6 +11,8 @@ related:
     rule: A rewrite or trim lost meaning in the text it changed.
   - entry: rule-path-narrowing-breaks-pinned-test
     rule: That entry is a scoped gate passing and main going red after a rule-paths change; here an edit left a sibling statement contradicting it.
+  - entry: ledger-severe-count-breaks-journal-e2e
+    rule: That entry is a journal e2e test pinned to a live ledger count that content changes pushed under its threshold; here an edit left a sibling statement contradicting it.
 notes: |-
   2026-11-11 survey: issue #3047 closed not planned 2026-11-11: the owner leaves the Friction logged as accepted noise; a diff-based gate check would have caught 1 of 3 recent occurrences and audit-docs already greps the nouns the last 48 hours removed. Reopen if it turns moderate or recurs at a higher rate.
   2026-11-13 survey: gzxT (2026-11-12, moderate: row text changed with only unit tests run, an e2e assertion on the old text failed the gate) and sxKz (minor) appended; the 2026-11-11 note's reopen condition (turns moderate) is met, left accepted for the owner to decide.
@@ -22,11 +24,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzeSgAcwDrJXAMFAC4Qf
-    date: "2026-11-17"
-    severity: minor
-    description: "Cluster moves and the join left stale causes, refs and notes and three misplaced occurrences that the two Opus review rounds found, though I had just added a checklist for exactly that."
-    solution: "After each move or join, re-read every touched entry and grep the others for its name before committing, as the new brief step says."
   - session: session_013zxzeRjfC32pkbUMmiaMnN
     date: "2026-11-18"
     severity: nit
@@ -67,3 +64,13 @@ occurrences:
     severity: minor
     description: "A writer subagent edited a Where next list on a page that an open PR rewrites, against rule 3; I reverted it. The first full gate then failed an e2e test that reads one Journal row in a Where next list, and a run entry line with a colon, unquoted, failed validate:content."
     solution: "The Skill could say in step 5 that a Where next swap must keep any Journal row a layer e2e test reads (cloud-sessions), and the writer brief template should name the open-PR pages to leave alone."
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: nit
+    description: "The builder's decisions.md still said the Instruction-mode sentence was removed after the sentence was restored, so the file the PR cites was stale."
+    solution: "Have the builder rewrite the matching decisions.md line in the same commit as a fix that reverses it."
+  - session: session_013zxzeRQ5htUSNxAUVQBh3u
+    date: "2026-12-01"
+    severity: minor
+    description: "A page cut left another guide page citing it for the cut fact; found only by the Spec reviewer, because no step greps inbound citations before the review."
+    solution: "Step 6.4 of glassbox-curate should name a grep of the guide for the page's slug and title before the review, for every cut fact."

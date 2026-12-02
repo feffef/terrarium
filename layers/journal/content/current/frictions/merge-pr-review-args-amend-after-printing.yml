@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "Read the PR verdict doc and ran verdict-line twice; its Own-read output names the reviewed sha, not the head, so I wrote the follow-up verdict lines by hand."
     solution: "verdict-line should accept a separate head for Own-read."
+  - session: session_013zxzeSUryRaRk8AQfeo2Cf
+    date: "2026-12-01"
+    severity: minor
+    description: "merge-pr.ts refused PR 3838: its final head (a one-nit trim commit) was never shown to a reviewer, since the builder reported recheck none. Needed a SendMessage review."
+    solution: "The builder rules could require a reviewer re-check whenever any commit follows the reviewed sha, even a one-word fix."
