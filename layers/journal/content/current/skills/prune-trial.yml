@@ -4,10 +4,9 @@ importance: routine
 gist: Tries cutting a rule to see whether anyone actually needed it.
 role: >-
   Subtraction as a scheduled Routine: each run cuts one problem's instructions
-  to their goal and leaves the cut as a trial; later sessions' frictions decide
-  whether the prose was load-bearing. Merges like any agent's PR, except a
-  trial changing an ADR or its summary rule needs a Trusted user and a human
-  merge.
+  to their goal and leaves the cut as a trial; later frictions decide whether
+  the prose was load-bearing. Merges like any agent's PR, except a trial
+  changing an ADR or its summary rule needs a Trusted user and a human merge.
 auditSummary:
   date: "2026-12-03"
   text: "Delivers one cut per run as a merged trial, judges earlier trials and restores lost text. Recorded word deltas go stale when a review restores text, and the guard blocks its PR-body writes in a recurring way."

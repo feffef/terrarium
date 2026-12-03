@@ -6,7 +6,7 @@ role: >-
   Improves the Glass Box guide from its memory page's backlog. With no argument
   it loops, one reviewed gated PR per item, until nothing is left or 30 minutes
   pass; with an instruction it researches the topic and builds it. Merges on
-  green, except PRs its rule 6 holds for the owner.
+  green, bar PRs its rule 6 holds for the owner.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
