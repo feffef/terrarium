@@ -28,7 +28,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None of these is false. Each can be fixed by rewriting the page.
 
-- **Git & GitHub.** *Dependabot grouping*: add a Why for `merge-pr.ts` refusing a Dependabot pull request that touches any file besides `package.json` and the lockfile, from the owner's reason in `owner-decisions.md`.
 - **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative.
 - **Installed skills.** *Wayfinder*: "HITL", "frontier" and "fog" arrive as a list before any example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
 - **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late.
