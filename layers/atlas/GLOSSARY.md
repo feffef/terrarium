@@ -71,4 +71,4 @@ in-fiction note. Append-only in spirit: old entries are never rewritten. The che
 
 ## Product decisions
 
-- Atlas has no cross-Biome root pages beyond its index. `/t/atlas/plates` and `/t/atlas/random` were removed (#1984).
+- Atlas has no cross-Biome root pages beyond its index (#1984).

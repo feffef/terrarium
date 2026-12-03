@@ -67,8 +67,7 @@ confirm (see `OUT-OF-SCOPE.md`).
 
 ## Area labels
 
-Add `area:<tenant>` (`journal`, `blog`, `atlas`, `midden`, `marquee`,
-`tinkerfund`, `glassbox`, `commons`) for each Tenant where the issue's problem
+Add `area:<tenant>` (a Tenant from `GLOSSARY-MAP.md`, not the Platform) for each Tenant where the issue's problem
 shows up or its fix lands, `area:homepage` for the home page
 (`app/pages/index.vue`, `app/components/HomeShowcase.vue`), and `area:platform`
 if any part lies elsewhere; every issue gets at least one. For an issue built on
