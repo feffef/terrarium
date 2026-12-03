@@ -61,15 +61,21 @@ Terrarium applies them without reading the source.
 - **Reading progress.** A lesson is *read* once its Where next heading, or the
   `Lessons already read` section that replaces it, has scrolled into view in this
   browser; walkthroughs and the workshop are never marked. The list lives in
-  this browser only and is applied only after the page mounts, so the cached
-  server render is the same for every visitor (ADR-0028). Read lessons get a ✓
-  in the sidebar, on their subject page and, in place of the book, in links to
-  them. A subject's count reads `3/8` in the sidebar and `3 of 8 read` on its
-  page once any is read. A lesson's or walkthrough's hand-written Where next
-  links that are read move into a `Lessons already read` section right below it;
-  Where next, heading included, vanishes once all are read, and the section is
-  hidden while none is. Only that section holds the `Reset reading progress`
-  button, which clears just that key. No sync.
+  this browser only and is applied only after the page mounts,
+  so the cached server render is the same for every visitor (ADR-0028). Read
+  lessons get a ✓ after their title in the sidebar, where a
+  subject's count reads `3/8` once any is read. A subject page ticks them the
+  same way, shows a book after each unread title, and its count line reads
+  `3 of 8 read` once any is read; it has no reset. Every row of a subject's
+  list, the sidebar's subject rows, Where next and `Lessons already read` is one
+  link across its whole width, and hovering it, or a previous or next card,
+  turns the title accent-coloured. In a lesson or walkthrough, an inline link or chip to a read lesson
+  shows that ✓ in place of the book. A lesson's or walkthrough's
+  hand-written Where next links that are read move out of Where next into a
+  `Lessons already read` section right below it (subject, title, description, ✓); Where
+  next, heading included, vanishes once all are read, and the section is hidden
+  while none is. Only that section holds the
+  `Reset reading progress` button, which clears just that key. No sync.
 - **Where to begin.** The platform homepage shows Glass Box first, beside the
   Journal, under the hero: links to the guide and the workshop, a guide lesson
   of the day and a button in, for a visitor who is new to Terrarium. Its `pages`

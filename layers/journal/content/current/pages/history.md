@@ -418,7 +418,7 @@ part of the audit was dropped; working it out cost about 270,000 helper tokens,
 because runs didn't record how many findings each part produced. On 10 November
 rule use started being captured outside the agent's own report, replacing the
 grades each session gave its rules, and every rule a session loaded now gets a
-rating, steered or confirmed, shown on its card in the
+rating (such as steered or confirmed), shown on its card in the
 [Journal](/t/journal/current).
 
 The same weeks made the machinery safer against its own agents. On 25 October
