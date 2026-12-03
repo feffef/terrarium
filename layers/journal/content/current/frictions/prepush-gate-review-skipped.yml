@@ -49,16 +49,6 @@ fixes:
     date: "2026-11-19"
     summary: "Review comes before opening the PR as numbered steps in pr-workflow.md; merge-pr.ts requires proof behind a Reviewed: line and applies the full simple-change test to an Own-read verdict."
 occurrences:
-  - session: session_013zxzeQty154cpRRShQjRhX
-    date: "2026-11-18"
-    severity: minor
-    description: "The follow-up commit changed 4 files, over the simple-change limit of 2; I did my own read instead of code-review and disclosed it in the verdict."
-    solution: "Fold wording nits into one file, or let the simple limit count data-only files differently."
-  - session: session_013zxzeQbSZQ554vFZiT2f2D
-    date: "2026-11-18"
-    severity: moderate
-    description: "Treated a change that adds a run-entry file as simple and skipped code-review and gate:scoped, though pr-workflow.md says a added file is never simple."
-    solution: "The curate Skill could say its run entry file means code-review or gate:scoped still applies, or that the run entry is exempt."
   - session: session_013zxzePpCyqm2oL5M11axMq
     date: "2026-11-19"
     severity: nit

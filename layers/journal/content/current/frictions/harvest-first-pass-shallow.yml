@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-26"
     summary: "Harvest step 2 drops the product-before-workflow ordering and the workflowSeen check, so a mid-way stop covers both kinds; the 3-workflow cap and a non-empty stopped: line stay."
 occurrences:
-  - session: session_013zxzeNYPwVfq4WoT28Nfuu
-    date: "2026-11-18"
-    severity: minor
-    description: "Did not read every source log whole before filing as step 4 requires; relied on the block summaries."
-    solution: "Budget the reads per Seedling before choosing the count."
   - session: session_013zxzeNr2qY7wyodkaD7vXX
     date: "2026-11-19"
     severity: minor

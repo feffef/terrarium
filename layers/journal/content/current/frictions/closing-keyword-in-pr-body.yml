@@ -10,11 +10,6 @@ notes: |-
   2026-11-08 design: a PreToolUse guard denying negated or labelled closing keywords in PR bodies dropped: it needs a Human-only guard (.claude/settings.json, scripts/hooks/**) for two low-severity events, pr-workflow.md:74 already warns and both sessions read it, and merge-pr.ts already refuses the labelled form.
   2026-11-19 design: no change dropped: merge-pr.ts already refuses the keyword on a non-ready-for-agent issue; a guard is Human-only; one self-recovering body edit.
 occurrences:
-  - session: session_013zxzeNd9wP36dUYyykDdBv
-    date: "2026-11-18"
-    severity: nit
-    description: "merge-pr.ts refused #3478 because its Closes keyword named a ready-for-human issue the owner had already agreed to close; I edited the PR body and closed the issue by hand."
-    solution: "When an owner pick closes an issue, write 'relates to' from the start and close it by hand after the merge."
   - session: session_013zxzeNjMkETRciBPKPEja5
     date: "2026-11-28"
     severity: nit

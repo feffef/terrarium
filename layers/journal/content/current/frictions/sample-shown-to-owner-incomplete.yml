@@ -6,8 +6,6 @@ status: open
 related:
   - entry: built-before-owner-decided-ui
     rule: UI built before the owner settled labels or saw any sample; here a sample was shown but was flawed.
-  - entry: preview-shot-cannot-clip-or-seed
-    rule: The preview tool could not clip one element or seed state; here the agent chose a partial or single-scheme shot.
 notes: |-
   2026-12-01 design: a verifying-ui-changes.md bullet dropped: --scheme, --full and #anchor already exist in preview.ts shot; three of four are nits; the duplicate-title check is judgement a doc line does not enforce
 occurrences:

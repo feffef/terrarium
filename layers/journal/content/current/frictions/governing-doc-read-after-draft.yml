@@ -36,31 +36,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeQty154cpRRShQjRhX
-    date: "2026-11-18"
-    severity: nit
-    description: "Edited layers/journal Inventory files without reading layers/journal/GLOSSARY.md, which the tenant-glossary rule asks for before Tenant work."
-    solution: "Have audit-skills step 5 name the Journal glossary as read-first."
-  - session: session_013zxzeQxKAZzjCV61mM31sR
-    date: "2026-11-18"
-    severity: nit
-    description: "Edited Friction Ledger YAML under layers/journal without reading layers/journal/GLOSSARY.md (tenant-glossary rule); the edit removed two link lines and added no prose."
-    solution: "Scope the tenant-glossary rule to prose edits, or exempt data-only ledger changes."
-  - session: session_013zxzeNx4V4gWZvzs8HQ3sZ
-    date: "2026-11-18"
-    severity: nit
-    description: "I read only one section of the Blog glossary before drafting, though the tenant-glossary rule says to read the Tenant's terms."
-    solution: "Read layers/blog/GLOSSARY.md whole at step 2."
-  - session: session_013zxzePBxPjfMQRm8C4FwqZ
-    date: "2026-11-18"
-    severity: nit
-    description: "Blog page ADR rules (0006, 0012, 0016, 0025) loaded only after my first sample edit, so I read the ADRs after editing; the edit turned out fine."
-    solution: "Load ui-verification's agree-on-a-sample step before the edit, or add paths so the ADR rules load when reading the page files."
-  - session: c8d9ced5-3fe1-47f1-981f-8dcc4b5191f7
-    date: "2026-11-18"
-    severity: nit
-    description: "Edited a Glass Box page without first reading layers/glassbox/GLOSSARY.md, as tenant-glossary.md requires; edit was a one-word removal."
-    solution: "Read the Tenant glossary before any edit under layers/, however small."
   - session: session_013zxzePpCyqm2oL5M11axMq
     date: "2026-11-19"
     severity: nit

@@ -36,11 +36,6 @@ fixes:
     date: "2026-11-13"
     summary: "gate-edit-guard.ts also denies git add, stash, checkout and reset (not only commit) while a gate runs, per worktree; scripted Bash writes are left alone."
 occurrences:
-  - session: session_013zxzePDuDw1pEuTakjKjF7
-    date: "2026-11-18"
-    severity: minor
-    description: "I edited the Digest wording while gate:scoped ran, so it aborted on a changed tree and I reran it, costing about a minute."
-    solution: "Gather review fixes first; start the gate only once every edit is done."
   - session: session_013zxzeRhr3pqcz2wZXYQPXK
     date: "2026-11-20"
     severity: minor

@@ -3,9 +3,8 @@ surface: safe
 summary: "A builder started in a fresh worktree without running pnpm install, so its first gate failed on missing node_modules and the failed run's log was lost."
 cause: "The build brief's step 1 says to install, but builders in a new worktree skipped it, and the gate log is written with > so the failed run's evidence was overwritten by the rerun. Signals: a builder's first gate:scoped failing on missing node_modules or a missing module in a fresh worktree."
 status: open
-related:
-  - entry: gate-local-env-failures
-    rule: That entry is a local machine's environment failing after an install; this is a builder that never ran the install.
+notes: |-
+  2026-12-03 design: dropped: clear-backlog-build.js:109 and dispatch-subagents SKILL.md:41 already say pnpm install, and gate.ts ensureFreshDeps installs when node_modules is stale; a self-corrected nit
 occurrences:
   - session: session_013zxzeTKSiBSmkCLfn4BYL6
     date: "2026-11-20"

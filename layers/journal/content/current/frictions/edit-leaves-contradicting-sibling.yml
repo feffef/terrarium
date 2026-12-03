@@ -24,11 +24,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzeRjfC32pkbUMmiaMnN
-    date: "2026-11-18"
-    severity: nit
-    description: "Closed issue 3143 although the hook then asked for triage-labels.md; I never read it, treating a plain close as outside labelling."
-    solution: "State in CLAUDE.md whether closing an issue counts as triage, or have the hook fire before the first issue write."
   - session: session_013zxzeRypyCMruPYBQnRskt
     date: "2026-11-19"
     severity: minor

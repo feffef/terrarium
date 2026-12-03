@@ -2,7 +2,8 @@ name: main-moved-while-pr-open
 surface: safe
 summary: "A PR waited open while main moved, so merging main in raised a conflict or a new head, and the review and gate ran again on an identical diff. see: parallel-prs-same-file-conflict (sibling PRs of one run overlapped); merge-pr-review-args-amend-after-printing (the head moved by the author's own amend or rename)."
 cause: "Between a branch's review and its merge, main gains commits (another PR, a session log, a second trial entry at the same file end); the owner's merge ask or a conflict forces a merge of main, merge-pr.ts sees a head with no review in the transcript or a diff that no longer fits an Own-read, and the full two-agent review and a gate run repeat, or a hand-resolved conflict takes two rounds. Signals: 'merge of main made a new head', 'no review in my transcript', 'the PR sat two days', 'main moved twice', 'merging main added a 337-line session log'."
-status: open
+status: tracked
+ref: "#3878"
 related:
   - entry: parallel-prs-same-file-conflict
     rule: That entry is overlapping branches of one run that conflict after the first merges; here a single PR meets main's own movement.

@@ -49,11 +49,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzeNd9wP36dUYyykDdBv
-    date: "2026-11-18"
-    severity: minor
-    description: "My typescript-7 brief said to add each alias 'if required' and did not require showing each dependency was exercised; the first build added two inert packages and cost a fix round."
-    solution: "Brief template for dependency trials: each added package needs a command showing something uses it, or it is dropped."
   - session: session_013zxzePUNdDXiqJrj8m6Bjs
     date: "2026-11-19"
     severity: nit

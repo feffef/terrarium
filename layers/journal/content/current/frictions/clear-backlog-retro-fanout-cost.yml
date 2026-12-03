@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-22"
     summary: "clear-backlog section 5 Retro goes to one builder plus one reviewer per review kind used in the run, not every builder and reviewer."
 occurrences:
-  - session: session_013zxzeNxx3w5ES8hysf6R4P
-    date: "2026-11-18"
-    severity: minor
-    description: "Retro asked all 18 builders and reviewers the same questions; each resume cost 75k to 111k subagent tokens for mostly identical answers about the same hook and hand-off wording."
-    solution: "Ask one builder and one reviewer per run, or a sample, once answers repeat; clear-backlog section 5 could say so."
   - session: session_013zxzeT3ZUhBeG84jQUD1Hw
     date: "2026-11-21"
     severity: moderate
