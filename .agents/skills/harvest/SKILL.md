@@ -84,9 +84,9 @@ none, both.
      `-F body=@/absolute/path` (the checked file).
    - `harvest check-posted <number> <file>` must print that the issue stores the
      checked keys. On a mismatch, repair once with `issue_write` update
-     (or the same `gh api` call without the GitHub tools) and the file's full
-     body (an update replaces the description) and check again; if it still
-     fails, stop the run naming the issue.
+     (or `gh api` updating that issue without the GitHub tools) and the
+     file's full body (an update replaces the description) and check again; if
+     it still fails, stop the run naming the issue.
    Done when every filed issue's stored keys equal its file's keys and you have
    listed every number.
 5. **Retro.** Read and follow `.agents/skills/retro/SKILL.md` (installed, never
