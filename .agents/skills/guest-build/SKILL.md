@@ -45,8 +45,8 @@ against #555 before a human stepped in).
 - **Claim it before dispatching.** Before step 1 below, add
   `guest-in-flight` to the issue's label set via `issue_write`
   (pass the full label set, `ready-for-agent` included: `docs/agents/github-integration.md`).
-  Without the GitHub tools, use `gh api` there instead; a label update and a
-  comment are then two calls, and every `issue_write` below maps the same way.
+  Without the GitHub tools, use `gh api` instead; the comment and the label
+  update are then two calls, and every `issue_write` below maps the same way.
   If `poll-guest-tickets.ts` supplied the candidate list, the marker is
   already known absent-or-stale for every issue in it; if you're checking an
   issue by hand instead, read its labels first (`issue_read` `get_labels`)
