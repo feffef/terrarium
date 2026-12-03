@@ -7,32 +7,27 @@ You've reached **Session closure**. Goal: the Journal holds an honest log of
 this session, with its final status.
 
 1. **Check this session against CLAUDE.md and the always-loaded rules** (already
-   in your context; do not reopen the files). For every rule or step in them that
-   this session broke or skipped, log a Friction that names the rule, even if you
-   fixed it later. Say what impact breaking it had or could have had, and what
-   would have made you read it at the time.
-2. **Look back once more when this close sets `completed`.** From memory, with
-   no transcript read, hunt what the whole session cost: knowledge you found
-   too late that would have changed your route, and detours (repeated
-   searches, re-reads, retries, an expensive tool call, a long way round to a
-   fact). Log each one not yet logged as a Friction, as usual. When what you
-   found late was inferred rather than read, also record it as a learning.
-   When the session inspires a higher-level proposal, reaching well past any
-   one Friction's fix, record it as an idea (`GLOSSARY.md` → Session, Idea).
+   in context). For each rule or step this session broke or skipped, even if
+   you fixed it later, log a Friction naming the rule, its actual or possible
+   impact, and what would have made you read it at the time.
+2. **When this close sets `completed`, look back once more,** from memory.
+   Log as Frictions what the whole session cost: knowledge found too late that
+   would have changed your route, and detours (repeated searches, re-reads,
+   retries, a long way round to a fact). If what you found late was inferred
+   rather than read, also record a learning. A proposal reaching well past one
+   Friction's fix is an idea (`GLOSSARY.md` → Session, Idea).
 3. **Invoke `/log-session`** with an honest `status` (`log-session` defines the
    five values). Never default a stalled or abandoned session to `completed`.
    If a PR-open step (`subscribe_pr_activity`, or this Skill) was rejected, log
    anyway, as `in-review`, and name the skipped step.
 
-**Re-invoke** `/close-session` whenever more work follows, such as another PR or
-the merge. Each log replaces the last.
+**Re-invoke** `/close-session` whenever more work follows (another PR, the
+merge). Each log replaces the last.
 
-**You are done logging only when** the scratch has the **final** status
-(`completed` once the PR merged) and `git fetch origin main` then
-`git log origin/main --grep=<this session's id>` shows the `Stop` hook's commit
-(it fires at end of turn; check in a later turn). A scheduled run has no
-human to notice a missing log, so authoring it yourself is the only way one
-gets committed (issue #176).
+**You are done only when** the scratch has the **final** status (`completed`
+once the PR merged) and, in a later turn, `git fetch origin main` then
+`git log origin/main --grep=<this session's id>` shows the `Stop` hook's commit.
+A scheduled run has no human to notice a missing log (issue #176).
 
 **If a human had to prompt this closure** after a PR opened or merged, log a
 `major` Friction (fixed grade) whose `description` contains

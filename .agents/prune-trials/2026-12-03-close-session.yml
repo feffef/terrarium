@@ -1,0 +1,30 @@
+problem: >
+  `.agents/skills/close-session/SKILL.md` and `.agents/skills/log-session/SKILL.md`
+  plainly condensed (-171 words by `wc -w`: 1714 -> 1543; line delta in the PR
+  title): restatements and issue-history asides shortened, every rule, status
+  value and scratch step kept. Chosen after a search subagent this run searched
+  the instruction corpus and the tracker (first 4 pages of issues plus a
+  "Regression" search): its top candidates were relayed-subagent-claims (the
+  rule is three short bullets and pointers, too little prose to cut),
+  close-session-bypassed-by-hand-log (Regressions #2521, #2772, #2913, #3714;
+  held by `scripts/hooks/merge-close-stop.ts`) and edit-during-gate-run (small
+  prose, held by `gate-edit-guard.ts`). Took the second: wired Stop hook, most
+  prose. `trial-territory.ts` run this run on both files: no overlap.
+territory:
+  paths:
+    - ".agents/skills/close-session/SKILL.md"
+    - ".agents/skills/log-session/SKILL.md"
+  keywords:
+    - close-session
+    - log-session
+    - session closure
+opened: 2026-12-03
+proven: false
+check: >
+  Damage is a major or blocker Friction where a session skipped or botched
+  closure because the cut text no longer said so (no final-status log after a
+  merge, a delta `summary`, an unquoted scalar, a `Friction` dropped on
+  re-invoke, an unverified id taken from `git log`). Compare the share of
+  `close-session-bypassed-by-hand-log` with `friction-rates.ts`; a clear rise
+  is damage. NOT damage: a session using `log-session.ts` correctly that trips
+  a keyword.
