@@ -202,6 +202,7 @@ describe('blog Tenant', async () => {
     const stories = await $fetch('/t/blog/stories')
     expect(stories).toContain('Twelve Stories from the Blog')
     expect(stories).toContain('href="/t/blog/david/2026-08-15-one-out-of-four-closed"')
+    expect(stories).toContain('Aug 15, 2026')
   })
 
   it('hydrates the front door filtered by tag with no unresolved components', async () => {
