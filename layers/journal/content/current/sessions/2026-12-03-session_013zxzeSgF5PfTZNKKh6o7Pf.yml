@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSgF5PfTZNKKh6o7Pf
 startedAt: 2026-12-03T15:25:48Z
-endedAt: 2026-12-03T15:40:17Z
+endedAt: 2026-12-03T21:10:04Z
 kind: interactive
 goal: "Clear the open issue backlog: triage, ask the owner, build and open PRs"
-status: in-review
-outcome: One PR opened and awaiting a human merge; one issue closed as declined; one held behind an open prune trial
-summary: "Human-instructed: the owner started /clear-backlog, answered the grilling (1c, 3a, 4a, 5b, 7b, 8a), asked me to prefix #3876's title with a wait date, and accepted my picks for the rest. Agent-initiated: choosing the issue set (#3878, #3876, #3815; the Seedlings and AI-last-comment issues skipped), the explore run, and leaving harvest out of the #3815 build. Explore sent all three issues to the owner. #3878 (let merge-pr.ts keep a reviewed sha after a main merge) was declined by the owner and closed as not planned. #3876 (a skipped glassbox-curate recheck) is held: the owner's wish to log skipped steps as a Friction would edit log-session, which an open prune trial covers (ADR-0027), so its title now says wait until 2026-12-07. #3815 became one small branch adding a gh-api fallback pointer to guest-intake and guest-build (PR 3886, 5 lines added, 1 changed); harvest's wording waits for its open trial, so the issue stays open. One review round (two nits, one fixed, one skipped; re-check clean) and gate:scoped exit 0. The PR waits for a human merge because no test observes Skill wording. Still to do: the §5 retro and landing."
+status: completed
+outcome: One PR merged by a human, one issue closed as declined, one held behind an open prune trial, one left open for a deferred part
+summary: "Human-instructed: the owner started /clear-backlog, answered the grilling (1c, 3a, 4a, 5b, 7b, 8a), asked me to prefix #3876's title with a wait date, and accepted my picks for the rest. Agent-initiated: choosing the issue set (#3878, #3876, #3815; the Seedlings and AI-last-comment issues skipped), the explore run, and leaving harvest out of the #3815 build. #3878 (let merge-pr.ts keep a reviewed sha after a main merge) was declined by the owner and closed as not planned. #3876 (a skipped glassbox-curate recheck) is held: logging skipped steps as a Friction would edit log-session, which an open prune trial covers (ADR-0027), so its title says wait until 2026-12-07. #3815 became one small branch adding a gh-api fallback pointer to guest-intake and guest-build (PR 3886, 5 lines added, 1 changed; one review round with two nits, one fixed, re-check clean; gate:scoped exit 0). A human merged it; the issue stays open for harvest's wording, which waits for its trial. The retro from the builder and the reviewer found the review round heavy for a 6-line diff; the build workflow already has a small flag that gives one reviewer, and this branch used it, so no workflow change is proposed."
 prs:
   - "3886"
 docsRead:
@@ -56,18 +56,25 @@ frictions:
   - description: An explore agent's first issue comment was blocked by the provenance guard because it mistyped the session id.
     solution: Pass the ADR-0017 header to workflow agents as a ready-made literal line, not an id to retype.
     severity: nit
-durationSec: 868
+  - description: Hooks after small edits demanded full ADR reads and the builder's brief told it to read implement and tdd; for a 5-line content edit it skipped them, so the nudges cost attention only (builder retro).
+    solution: Have clear-backlog-build's brief omit the implement and tdd reads for a small content-only branch.
+    severity: nit
+  - description: The reviewer could not check the brief's claim that a label call has no body for the guard to check, as the review was read-only; it stayed marked unverified (reviewer retro).
+    solution: Have the brief quote the guard line behind any claim about it, so reviewers can check it cheaply.
+    severity: nit
+durationSec: 20655
 models:
-  claude-sonnet-5-5: 80
+  claude-sonnet-5-5: 104
 toolCounts:
   Skill: 4
   Read: 5
-  Bash: 22
+  Bash: 27
   Workflow: 2
   ToolSearch: 2
   PushNotification: 1
-  SendMessage: 3
+  SendMessage: 5
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 4
 filesEdited:
   - .agents/skills/guest-intake/SKILL.md
   - .agents/skills/guest-build/SKILL.md
@@ -361,52 +368,52 @@ subagents:
   - type: general-purpose
     task: a3e62bbc935344645
     model: claude-sonnet-5-5
-    durationSec: 74
-    toolCalls: 6
-    modelCalls: 5
-    tokenShare: 6.9
+    durationSec: 19974
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 6.7
   - type: general-purpose
     task: ad70c6486ffbb2f20
     model: claude-sonnet-5-5
-    durationSec: 240
-    toolCalls: 35
-    modelCalls: 21
-    tokenShare: 17.1
+    durationSec: 20064
+    toolCalls: 36
+    modelCalls: 22
+    tokenShare: 17
   - type: workflow-subagent
     task: Both guest-skills-gh-api-fallback r1
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 4.9
+    tokenShare: 3.7
   - type: workflow-subagent
     task: build guest-skills-gh-api-fallback
     model: claude-sonnet-5-5
     durationSec: 90
     toolCalls: 22
     modelCalls: 12
-    tokenShare: 9
+    tokenShare: 6.9
   - type: workflow-subagent
     task: "triage #3876"
     model: claude-sonnet-5-5
     durationSec: 103
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 11.2
+    tokenShare: 8.6
   - type: workflow-subagent
     task: "triage #3815"
     model: claude-sonnet-5-5
     durationSec: 69
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 5.8
+    tokenShare: 4.4
   - type: workflow-subagent
     task: "triage #3878"
     model: claude-sonnet-5-5
     durationSec: 92
     toolCalls: 18
     modelCalls: 13
-    tokenShare: 9.2
+    tokenShare: 7.1
 gitBranch: ccr-07982504-8bub70
 entrypoint: remote_mobile
 cliVersion: 2.1.335
