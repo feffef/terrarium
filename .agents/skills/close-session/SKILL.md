@@ -13,7 +13,7 @@ this session, with its final status.
 2. **When this close sets `completed`, look back once more,** from memory.
    Log as Frictions what the whole session cost: knowledge found too late that
    would have changed your route, and detours (repeated searches, re-reads,
-   retries, a long way round to a fact). If what you found late was inferred
+   retries, an expensive tool call, a long way round to a fact). If what you found late was inferred
    rather than read, also record a learning. A proposal reaching well past one
    Friction's fix is an idea (`GLOSSARY.md` → Session, Idea).
 3. **Invoke `/log-session`** with an honest `status` (`log-session` defines the

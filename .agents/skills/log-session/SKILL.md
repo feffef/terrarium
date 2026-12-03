@@ -21,7 +21,8 @@ no intent to resume. Pick what actually happened.
 
 Re-invoking is safe. Lists (`frictions`, `prs`, …) union with your earlier
 passes; prose is replaced, so write `summary`, `goal` and `outcome` whole and
-current each time, never a delta. To correct or remove an authored friction,
+current each time, never a delta (`summary: "just fixed the CI flake"` would become
+the entire summary). To correct or remove an authored friction,
 delete `.session-logs/pending.scratch.json` first.
 
 Be honest, **especially about friction**; a flattering log is worse than none.
