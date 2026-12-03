@@ -107,9 +107,10 @@ rendered page. Then `scripts/ui/preview.ts stop <pid>`.
 
 For each bug, give its URL, what breaks, how you confirmed it, and a
 proposed fix. Add the *amend #N* bugs to their issue as one comment per issue
-(`add_issue_comment`; never edit the issue body). Group the other bugs that
-are closely related (one page or component, or one fault across pages) and
-file one issue per group, labelled `needs-triage`, with a body per
+(`add_issue_comment`, or `gh api` when the GitHub tools are absent, per
+`docs/agents/github-integration.md`; never edit the issue body). Group the
+other bugs that are closely related (one page or component, or one fault across
+pages) and file one issue per group, labelled `needs-triage`, with a body per
 `docs/agents/issue-tracker.md`'s "Filing an issue".
 
 Then write the log's entries in a draft YAML in your scratchpad, in
