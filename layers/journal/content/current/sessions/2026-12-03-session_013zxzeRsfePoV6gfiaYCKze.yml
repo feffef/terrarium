@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRsfePoV6gfiaYCKze
 startedAt: 2026-12-03T21:09:43Z
-endedAt: 2026-12-03T21:37:52Z
+endedAt: 2026-12-03T21:40:09Z
 kind: interactive
 goal: Clear five loosely related Seedling issues (wording and Skill-text fixes)
-status: in-review
-outcome: Five PRs opened; four merged (3889 to 3892), 3893 waiting on CI
-summary: "The owner asked for five loosely related Seedlings; I listed the 12 open ones and asked what \"loosely related\" meant. The owner chose a theme of small prose and wording fixes and said the already-ready #3815 counts as one, so the five were #3815, #3846, #3795, #3864 and #3867 (human-instructed). I ran clear-backlog explore, grilled the owner on 9 questions, and relabelled the four Seedlings ready-for-agent on their answers (agent action following the owner's picks). The owner also chose to include harvest despite its open prune trial, a lesson title (the first pick was over the 28-character page cap, so a second round chose \"Installing external skills\"), and no preview or sample for the wording. Five branches were built in worktrees and reviewed with Standards and Spec reviewers. The workflow's builders could not be resumed, so fresh builders took over from a saved args file. PRs 3889 to 3893 are open and subscribed, all gated locally; 3889 to 3892 merged after green CI (3890 without the screenshot I had said I would attach; the owner had waived a sample). Still open: CI and merge of 3893, the retro and the screenshot for the blog stories page that the owner said to attach to the PR."
+status: completed
+outcome: All five Seedlings built, reviewed and merged (PRs 3889 to 3893); their issues are closed
+summary: "The owner asked for five loosely related Seedlings; I listed the 12 open ones and asked what \"loosely related\" meant. The owner chose a theme of small prose and wording fixes and said the already-ready #3815 counts as one, so the five were #3815, #3846, #3795, #3864 and #3867 (human-instructed). I ran clear-backlog explore, grilled the owner on 9 questions, and relabelled the four Seedlings ready-for-agent on their answers (agent action following the owner's picks). The owner also chose to include harvest despite its open prune trial, a lesson title (the first pick was over the 28-character page cap, so a second round chose \"Installing external skills\"), and no preview or sample for the wording. Five branches were built in worktrees and reviewed with Standards and Spec reviewers. The workflow's builders could not be resumed, so fresh builders took over from a saved args file. PRs 3889 to 3893 are open and subscribed, all gated locally; 3889 to 3892 merged after green CI (3890 without the screenshot I had said I would attach; the owner had waived a sample). All five merged; the retro replies are in the Frictions."
 prs:
   - "3889"
   - "3890"
@@ -116,21 +116,27 @@ frictions:
   - description: clear-backlog has no step for owner-picked Seedlings, which auto-triage skips; I relabelled them by hand and chose the explore mode myself.
     solution: Add one line to clear-backlog section 1 on how an owner-chosen Seedling enters the set and gets its label.
     severity: minor
-durationSec: 1689
+  - description: "Builder retro: rules() bans &&, ; and heredocs, which forced python and sed one-liners for multi-line edits; the brief and reviewers never state page-check caps, so the title cap surfaced late."
+    solution: In clear-backlog-build.js rules(), allow multi-line edits explicitly and list the layer's page-check caps in the brief; tell reviewers to file each finding under one axis only, to cut duplicate nits.
+    severity: minor
+  - description: "Retro, reviewers: the Spec reviewer read none of the docs its brief mandated and wrongly counted the opener in a quantitative pick; the Standards reviewer's first diff printed 33KB and was truncated into a file."
+    solution: "In clear-backlog-build.js reviewPrompt(): have Spec reviewers count only added or changed lines for a quantitative pick, and have reviewers start with git diff --stat then read per file."
+    severity: minor
+durationSec: 1826
 models:
-  claude-sonnet-5-5: 202
+  claude-sonnet-5-5: 226
 toolCounts:
   Grep: 1
   Read: 7
-  Bash: 57
+  Bash: 63
   ToolSearch: 2
   PushNotification: 3
   Workflow: 2
-  SendMessage: 22
+  SendMessage: 25
   Agent: 5
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  Skill: 4
-  ReadNotifications: 4
+  Skill: 6
+  ReadNotifications: 6
 filesEdited:
   - .agents/skills/tinkerfund-campaign/SKILL.md
   - layers/atlas/content/floor/pages/textor-absens.md
@@ -1223,104 +1229,104 @@ ruleUse:
 subagents:
   - type: general-purpose
     task: Fix findings glassbox 3795
-    durationSec: 542
-    toolCalls: 17
-    modelCalls: 14
-    tokenShare: 3.1
+    durationSec: 845
+    toolCalls: 18
+    modelCalls: 15
+    tokenShare: 3
   - type: general-purpose
     task: Fix findings atlas 3846
     durationSec: 410
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Fix findings blog 3864
     durationSec: 365
     toolCalls: 18
     modelCalls: 14
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Fix findings tinkerfund 3867
     durationSec: 87
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 1.8
+    tokenShare: 1.6
   - type: general-purpose
     task: Fix findings github fallback 3815
     durationSec: 209
     toolCalls: 15
     modelCalls: 14
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: general-purpose
     task: Spec glassbox-guide-seedling-3795 r1
     model: claude-sonnet-5-5
-    durationSec: 173
-    toolCalls: 9
-    modelCalls: 7
-    tokenShare: 1.9
+    durationSec: 929
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 2.5
   - type: general-purpose
     task: Spec atlas-wording-seedling-3846 r1
     model: claude-sonnet-5-5
     durationSec: 247
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build tinkerfund-skill-seedling-3867
     model: claude-sonnet-5-5
     durationSec: 56
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Standards blog-stories-seedling-3864 r1
     model: claude-sonnet-5-5
     durationSec: 854
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: build atlas-wording-seedling-3846
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 31
     modelCalls: 15
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards github-fallback-seedling-3815 r1
     model: claude-sonnet-5-5
     durationSec: 217
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec github-fallback-seedling-3815 r1
     model: claude-sonnet-5-5
     durationSec: 779
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: build github-fallback-seedling-3815
     model: claude-sonnet-5-5
     durationSec: 85
     toolCalls: 24
     modelCalls: 16
-    tokenShare: 2.1
+    tokenShare: 2
   - type: general-purpose
     task: Standards glassbox-guide-seedling-3795 r1
     model: claude-sonnet-5-5
-    durationSec: 283
-    toolCalls: 13
-    modelCalls: 10
-    tokenShare: 2.4
+    durationSec: 929
+    toolCalls: 14
+    modelCalls: 11
+    tokenShare: 3
   - type: workflow-subagent
     task: build glassbox-guide-seedling-3795
     model: claude-sonnet-5-5
     durationSec: 168
     toolCalls: 51
     modelCalls: 26
-    tokenShare: 5.2
+    tokenShare: 4.8
   - type: general-purpose
     task: Standards atlas-wording-seedling-3846 r1
     model: claude-sonnet-5-5
@@ -1334,7 +1340,7 @@ subagents:
     durationSec: 93
     toolCalls: 28
     modelCalls: 16
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: workflow-subagent
     task: Spec glassbox-guide-seedling-3795 r1
     model: claude-sonnet-5-5
@@ -1355,7 +1361,7 @@ subagents:
     durationSec: 56
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Standards blog-stories-seedling-3864 r1
     model: claude-sonnet-5-5
@@ -1369,21 +1375,21 @@ subagents:
     durationSec: 79
     toolCalls: 31
     modelCalls: 15
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: workflow-subagent
     task: Standards github-fallback-seedling-3815 r1
     model: claude-sonnet-5-5
     durationSec: 15
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards tinkerfund-skill-seedling-3867 r1
     model: claude-sonnet-5-5
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: Spec github-fallback-seedling-3815 r1
     model: claude-sonnet-5-5
@@ -1397,14 +1403,14 @@ subagents:
     durationSec: 85
     toolCalls: 24
     modelCalls: 16
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: Standards glassbox-guide-seedling-3795 r1
     model: claude-sonnet-5-5
     durationSec: 33
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: Spec blog-stories-seedling-3864 r1
     model: claude-sonnet-5-5
@@ -1425,56 +1431,56 @@ subagents:
     durationSec: 168
     toolCalls: 51
     modelCalls: 26
-    tokenShare: 5.2
+    tokenShare: 4.8
   - type: workflow-subagent
     task: Standards atlas-wording-seedling-3846 r1
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build blog-stories-seedling-3864
     model: claude-sonnet-5-5
     durationSec: 93
     toolCalls: 28
     modelCalls: 16
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #3864"
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: "triage #3846"
     model: claude-sonnet-5-5
     durationSec: 77
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: "triage #3795"
     model: claude-sonnet-5-5
     durationSec: 94
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 3
+    tokenShare: 2.8
   - type: workflow-subagent
     task: "triage #3867"
     model: claude-sonnet-5-5
     durationSec: 73
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: "triage #3815"
     model: claude-sonnet-5-5
     durationSec: 67
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 1.6
+    tokenShare: 1.5
 gitBranch: ccr-193fbc4d-yf7t7b
 entrypoint: remote_mobile
 cliVersion: 2.1.336
