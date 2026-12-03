@@ -8,8 +8,8 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-12-02"
-  text: "Clears the backlog by building, reviewing and merging small fixes, and its last run landed five PRs and closed four issues. Builders still drift into the main checkout or skip re-review of a final commit, which the merge guard catches."
+  date: "2026-12-03"
+  text: "Plans, builds, reviews and merges grouped fixes, and the new PR-open step now works: PRs are subscribed and logged before merge. It still leaks briefs with unchecked claims and over-reviews tiny doc diffs."
 
 observations:
   - date: "2026-10-25"
@@ -361,3 +361,43 @@ observations:
       next run reads the new §4 PR-open step and follows it; ruleUse of SUry's
       subagents 5 onward; the explore comments on 3824 to 3827; whether the
       re-check friction recurs.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check of the two newest runs, session_013zxzePwjv3XdSkJk234ciJ
+      (12-02 18:57Z, PRs #3870 and #3871) and session_013zxzeSxyedwqaPJSYYysAn
+      (12-02 20:15Z, PRs #3872 to #3874); the four older runs were covered by
+      earlier notes. SKILL.md in effect was 71e24c69c (12-01), the text that added
+      the section 4 PR-open step; both runs are the first graded against it. Last
+      note's Next focus: does the next run follow the new step? It held both times.
+      PwjV created #3870 and #3871 at 19:13:55Z and 19:13:58Z, logged the session
+      at 19:15:05Z (37bbfab13), before the first merge at 19:21:33Z, and called
+      subscribe_pr_activity twice. SxyE created #3872 to #3874 at 20:54 to 20:58Z,
+      logged at 20:59:47Z (d4649cc49) before the merges at 21:01:57Z, and
+      subscribed three times. So three runs in a row now log before the merge, and
+      the earlier misses (Ndos, RUba, NXzd) look fixed, though five post-fix
+      samples is thin. Delivery verified with gh api: PR #3870 was
+      agent-merged on green and closed issue #3863 because an e2e test observes the tap size; #3871 (a
+      human merge, as its body says) closed #3850; #3872 to #3874 merged and #3868
+      and #3869 were closed with 'Done in' comments; #3815 stays open as logged.
+      Every PR body carries the right header, decisions, a gate line and a
+      Human-only line. No revert in the window. Prose-only agent-doc PRs (#3871,
+      #3873) waited for a human while code with observable tests merged, consistent
+      with ADR-0004. No silent failure and no missed invocation. Findings, mostly
+      self-logged: a repeat of fetching before reading git-conventions in both runs
+      and relabelling without triage-labels.md in PwjV; SxyE marked #3869 small
+      although its own body says it changes an agent doc's meaning (an orchestrator
+      slip, since the Skill already ties small to pr-workflow's test); SxyE's brief
+      said repoint every consumer and the builder repointed three pinned Glass Box
+      pages, a reviewer flagged them and it reverted (the same trap SUry hit, so
+      n=2); PwjV's brief called an inline-block pattern the existing no-shift
+      pattern, which pushed dates under wrapped titles and cost a fix round; both
+      retros complain that reviewers re-find the same nits on 2 to 8 line doc
+      diffs, and one reviewer got unfiltered 31 KB and 41.9 KB diffs. New, n=1: the
+      explore agent chose an option for issue #3850 without checking whether a
+      prune trial covers it; the orchestrator caught it. Role and gist: carried from the 12-01
+      note, not re-opened this run. Idea, kept: add one line to the rules() text in
+      clear-backlog-build.js: pinned-revision Tenant pages (Glass Box) are never
+      repointed, read issues via gh api, and give each fix-round reviewer a
+      per-path diff command. Next focus: whether a run asks the owner what an
+      ambiguous argument means; whether subscribe and the pre-merge log commit hold
+      on a third run; the ruleUse and subagent bulk of both logs.

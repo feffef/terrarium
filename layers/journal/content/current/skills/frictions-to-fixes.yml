@@ -4,16 +4,15 @@ importance: routine
 gist: Turns agents' logged annoyances into filed and fixed bugs.
 role: >-
   The consuming half of the loop `log-session` feeds. Keeps the Friction
-  Ledger (frictions by root cause, with their fix PRs), takes up to 10, has a
-  design agent design and risk-rate each fix, files risky ones as issues, has
-  impl agents build the rest, and merges those PRs itself, escalating only
-  high-risk ones. Use when frictions pile up.
+  Ledger, takes up to 10 frictions, has a design agent risk-rate each fix,
+  files risky ones as issues, has impl agents build the rest and merges those
+  PRs, escalating high-risk ones.
 watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-02"
-  text: "Surveys the friction list, files issues and gets chosen fixes built and recorded, with no regressions missed. It is held back by a stale survey brief and a rule to confirm every label that no run can meet."
+  date: "2026-12-03"
+  text: "Surveys the Ledger, ranks Frictions and ships the safe fixes, with its ranking rule applied correctly and fix PRs merged. Its briefs still point at GitHub tools that do not exist and ask for impossible confirmation."
 
 observations:
   - date: "2026-10-25"
@@ -357,3 +356,42 @@ observations:
       focus: whether the glossary read precedes the survey agent's first
       ledger write; the 11-28 and 11-29 design-brief handoffs; the reasons it
       gives for picking 3 of up to 10.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-02 (session_013zxzeNXyPEuBn2xVpZT89c), 12-01
+      (session_013zxzeQb7xFFrwo8mv7gizz) and 11-30
+      (session_013zxzePibdNp9Caw9qUc7h2). All three started before 54aebd3b2 (12-02
+      21:02Z, design and survey brief changes), so they ran the earlier briefs;
+      SKILL.md last changed in 0c3254dc8 and 757933c5d. Role carried from the 12-02
+      note and trimmed to the word limit this run. Watch for item 1, top-three
+      rule: held on 12-02 (the subagent rebuilt the ledger at survey commit
+      571f97614 and ran summarizeLedger: 132 entries, 51 still recurring, and the
+      only moderate entries are accepted ones, so filing no regression issue was
+      right); held on 12-01 and 11-30 per earlier recomputation, not redone.
+      Caveat: three never-fixed non-accepted moderate entries were skipped
+      (stated-action-done-not-verified, summary-from-narrow-evidence-span,
+      usage-limit-kills-agents), each with a dated design-dropped note, but section
+      3's skip rule does not name a design-dropped skip, so the skip is only
+      implicitly licensed; whether the agent saw the notes is unknown. Item 2,
+      designed clusters end fixed, filed or noted: held on 12-02 (the one design
+      became fix PR #3853, merge 56072b635, and closing ledger PR #3854, 33da803d9)
+      and on 12-01 (#3830 plus two dropped notes); 11-30 had no design agent. It
+      has held in every exercisable run since 11-17, so the owner may retire it.
+      Delivery: #3852 (ledger, 72 files, 273bb646b), #3853 and #3854 merged 02:25
+      to 02:35Z on 12-02; no revert in journal.spec.ts or transcript-trace.ts
+      history. New minor findings, 12-02: survey counts relayed unverified (review
+      briefs repeated 5 deleted and 42 appended entries; the spec reviewer found 4
+      and 38); a bare cd into the builder's worktree moved the session cwd; the
+      survey agent's shell-quoted python edit emptied a ledger entry's cause and it
+      restored it after seeing the diff; the design brief's sections 2 and 3 are
+      vacuous for a test fix (n=3). Repeats: survey-brief lines 9 to 10 still tell
+      the agent to ToolSearch mcp__github__ tools, in two runs; section 3's confirm
+      every label is impossible at 131 to 137 rows, 3 of 3; a ledger-only PR pays
+      two-agent code-review, 3 of 3; the dispatch-read guard denied the first
+      survey brief in two runs; the first code-review call lacked the head sha in
+      two. Costs: 12-02 1750 s, 12-01 2181 s, 11-30 768 s. No silent failure and no
+      missed invocation. Idea, kept: rewrite survey-brief lines 9 to 10 to use gh
+      api and point at github-integration.md, and change section 3 to confirm the
+      top 15 ranked plus any major or blocker occurrence. Next focus: why a
+      moderate never-fixed entry with a dropped-design note is skipped;
+      glossary-read order against the first ledger write; survey count accuracy.

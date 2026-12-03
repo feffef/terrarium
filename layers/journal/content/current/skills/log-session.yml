@@ -9,8 +9,8 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-02"
-  text: "Every audited session left a log, statuses match what GitHub shows, and none was rebuilt by hand. Its reliability is the best evidence, though the rating fields could not be checked from the logs."
+  date: "2026-12-03"
+  text: "Every audited run left a completed log on main with its status, outcome and rule ratings in place. The one stale outcome seen on 11-28 has not recurred, and no run was missed."
 
 observations:
   - date: "2026-10-25"
@@ -361,3 +361,44 @@ observations:
       against the one stale outcome seen earlier. Next focus: whether any run
       authored a derived field (checked only by keyword), PR diffs against
       summaries beyond #3849, and full friction text in the pre-prune runs.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check of all 38 logged runs in the window (11-30 02:07Z to 12-03
+      00:16Z) plus the three non-users, by a script over every log read through git
+      show origin/main (tip 97ef3aa66); I scanned friction and outcome text by
+      keyword and read only a few summaries in full, so not every friction text was
+      read. SKILL.md was last touched by 6a44b6f80, c7e6ea32d and 8b995a750 (11-28
+      to 11-29), before all runs; role and gist current. Grade stays essential.
+      Delivery held: all 38 logs and the three non-user logs are on origin/main
+      with status completed and landedBy Stop; close-session and log-session are in
+      skillsUsed for every run; the logs claim 57 distinct PR numbers and all 57
+      appear as #N in the last 4,500 origin/main subjects; archive-move counts
+      claimed for #3875, #3849 and #3823 (11, 14, 12) match git diff --summary -M
+      renames. The three runs that were in review last time (#3843, #3841, #3849)
+      are completed and merged. Outcome wording: three keyword hits for open or
+      awaiting were all false positives (for example '#3815 left open', which is
+      still open), so the 11-28 stale-outcome finding did not recur in about 80
+      runs. No goal under 5 words, every summary states human versus agent
+      initiation, and no friction mentions a hand-written derived field or mangled
+      scalar. Correction to the last note's weak spot: the ratings are not empty;
+      they sit under ruleUse[].reported. Across the 40 main-agent entries no loaded
+      rule is unrated (unrelated 269, steered 147, confirmed 52, in-scope 39,
+      missed 8, duplicate 3); the 474 subagent entries carry no ratings, matching
+      the post-#3741 design, so rule ratings are auditable from the logs. The
+      log-session/close-session prune trial is no longer open: a209d9e57 (#3862,
+      12-02) removed it as judged holds; the Inventory's older open trial wording
+      is stale. Nine of 38 runs hold a moderate friction (including
+      session_013zxzeSxyedwqaPJSYYysAn, session_013zxzePYFYFXbny7PXn4DET,
+      session_013zxzeQvP65LvkFQhj7aneq, session_013zxzeRrUhtJkaURo2wiDGL,
+      session_013zxzeSabG3FmkKE5wKkn5B and session_013zxzeRUba9NPHECxHvDkdf); those
+      scanned concern other Skills. Three sessions did not use log-session:
+      session_013zxzeRvus1zEAfrkw12ymR (visitor-loop),
+      session_013zxzeTBTk6VzRUkZr3FP9c (prune-trial, 11-29) and
+      session_013zxzeRuABPzCAHRFWrpMG7 (audit-skills, 11-29); each lists
+      close-session, has a completed Stop-landed log on main and delivered its
+      outcome, so none is a missed invocation (the known pattern, 3 of 3). No
+      revert in 14 days. Idea, kept: have --author print status, outcome and any
+      PR's open or merged state side by side and refuse completed when the outcome
+      says open; or cut step 3's rating prose in favour of --pending output. Next
+      focus: PR diffs against summaries beyond archive counts; the full friction
+      text of the nine moderate-friction runs.

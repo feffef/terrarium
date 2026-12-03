@@ -3,14 +3,13 @@ category: platform-operation
 importance: routine
 gist: Sweeps the docs for outdated, confusing, or duplicated writing.
 role: >-
-  The prose counterpart to `audit-skills`: an autonomous sweep of every live doc
-  and Skill against the code for correctness, single-homing and
-  clarity. It fact-checks each finding, fixes it bravely, and self-merges its
-  gated PR on green (ADR-0003/0004), filing an issue only for a factual conflict
-  it can't resolve. Use it when docs and code drift apart.
+  The prose counterpart to `audit-skills`: an autonomous sweep of every live
+  doc and Skill against the code. It fact-checks each finding, fixes it, and
+  self-merges its gated PR on green (ADR-0003/0004); a factual conflict it
+  cannot settle becomes an issue, and a Human-only edit a human-merged PR.
 auditSummary:
-  date: "2026-12-02"
-  text: "Finds and fixes stale or wrong docs through a reviewed PR every day, and each sweep has landed. It still lets checkers reject many findings, and its list of what it covered is not always backed by what it read."
+  date: "2026-12-03"
+  text: "Finds and fixes doc errors well, merging small PRs that stay on main. Falls short on coverage: the files it says it covered often were not the ones its reviewers read, and most reviewer proposals are rejected on check."
 
 observations:
   - date: "2026-10-25"
@@ -352,3 +351,41 @@ observations:
       Inventory-entry coverage; reviewer-reported unread lists (not logged);
       whether Agent A's orphan grep ran; the first run on the #3840 step 1.4
       text.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 11-30 (session_013zxzeR6LrotJhTCAjSLHo5), 12-01
+      (session_013zxzeNzLeQdsKe3HzHxV8r) and 12-02
+      (session_013zxzePPFJPXnYYrzMk2QFb). Role is current apart from omitting the
+      human-merged escalation PR, a nit seen before; gist current. Grade stays
+      routine: all three ran scheduled with no human prompt. Delivery held. PR
+      #3855 (12-02) merged as 8217951f5 with the two files the log lists
+      (GLOSSARY.md, git-conventions.md): the Heavy glossary entry now ends 'skipped
+      when every changed path is Inert (scripts/gate/gate.ts)', and the cut clause
+      is true against gate.ts:4, so the detail has a home. PR #3832 (12-01,
+      d34ce517c, 6 files) and #3803 (11-30, 6dedba4f2, 2 files) also match their
+      logs, and none touched a Human-only path. A 14-day grep for reverts found
+      nothing. The 12-02 run is the first on the e6be343f8 step 1.4 text, which
+      saves all hand-backs in one call: it logged no hand-copy friction, unlike
+      11-26 and 11-30, so the fix looks to have held, though Bash commands are not
+      logged and use of save-handback.ts cannot be confirmed. Known repeats: the
+      Covered line in the log names files the session did not read (12-02 names
+      CLAUDE.md, GLOSSARY-MAP.md, tests/README.md and a tenant-layers rule that
+      appear in neither docsRead list; 11-30 names README.md, SECURITY.md and
+      deploy/README.md likewise; 12-01 lists ten Skill Inventory entries with no
+      reads shown). This is the 15th sighting by earlier counts, so repeated.
+      Reviewer coverage is thin: the three 12-02 reviewers ran about 35 s each and
+      Skills were essentially unread. The checker rejects most reviewer findings as
+      WRONG: 7 of 9 on 12-02, 6 of 13 on 12-01, 8 of 12 on 11-30, so 21 of 34
+      (arithmetic from the logs), often because reviewers propose cuts ADR-0021
+      forbids, such as file maps in Tenant glossaries. The CONFIRMED versus
+      CONFIRMED-BUT split was dropped on 12-02 and 11-30. Smaller items: foreground
+      sleep was blocked on 12-02 and Monitor used instead; late ADR reads (11-30);
+      a provenance-guard block on a body file written in the same call (12-01,
+      12-02). The 12-01 PR comment says 6 fixes while 7 were applied; the log
+      admits it. No missed invocation. No escalation: coverage drift is minor,
+      self-reported and long known. Idea, kept for the session log: have reviewers
+      write their own Read and Unread file lists into the pool and generate the
+      Covered line and verdict split from them, replacing prose with derived data.
+      Next focus: Skill and Inventory-entry coverage (12-02 reviewers barely
+      touched Skills); whether step 1.4 really used save-handback.ts;
+      reviewer-reported Unread lists.

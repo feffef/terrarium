@@ -14,8 +14,8 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-02"
-  text: "Files well-formed, sourced Seedlings from the past week of logs and none has been undone. It often stops early on its own judgement, which is the repeated problem already tracked and was ruled on by the owner."
+  date: "2026-12-03"
+  text: "Files well-formed Seedlings that get built and merged. Early or unstated stops persisted until the rewrite, and the rewrite may now push runs to pad their cluster list."
 
 observations:
   - date: "2026-11-13"
@@ -280,3 +280,41 @@ observations:
       stops make every verdict unverifiable. Next focus: whether the 12-01
       list and digest were read by Read or Bash (needs session events), the
       checks files' stopped: lines, and whether #3846 to #3848 get green-lit.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-02 (session_013zxzeNa3QGYceLJstkau2C), 12-01
+      (session_013zxzeRrwVLaM6QKyvtaJUd) and 11-30
+      (session_013zxzeNXgmmB9fAH7hNnVbz). 12-02 ran on 2f4ec2024 (12-02 13:56Z,
+      #3841, the plain-rewrite prune trial in
+      .agents/prune-trials/2026-12-01-harvest.yml), which shortened step 2 to
+      'stopped: quota' or 'stopped: 30 clusters' and added 'no budget cap'; 12-01
+      and 11-30 ran the older text. Role (51 words) current. Grade stays routine.
+      Watch for verdicts: item 1 (stop reason): 12-02 held with a caveat (30
+      clusters checked, quota 6 of 10, but see below), 12-01 failed ('I stopped at
+      17 clusters, short of the 30 cap, after the product clusters were exhausted';
+      friction 'Stopped clustering at 17 of 30 clusters with the quota unfilled, on
+      my own judgement'), 11-30 held ('94 entries read, 30 clusters checked'); this
+      adds to open #3729, whose 12-02 comment already cited 12-01. The checks files
+      are not in the logs, so every stopped line is unverified. Item 2 held: all
+      Seedlings #3864 to #3869, #3846 to #3848 and #3813 to #3815 exist, with the
+      session header, a ready-for-human or ready-for-agent label and an area label,
+      and the required sections (#3868 and #3869 have no questions section, fine
+      for non-UI ideas); #3868 and #3869 were built as #3874 and #3873 and closed;
+      #3813 and #3814 became #3822 and #3820. Item 3 couldn't tell: the digest and
+      Ledger were about 1,550 lines and the 12-02 learning calls paging them the
+      largest cost, but Read count 7 against 6 docs cannot cover that many pages,
+      so Bash was probably used. Item 4 held on a title scan and a body read of
+      #3869 (it names #3850 as distinct); not-planned issues were not searched. New
+      finding, silent failure, n=1 and the run's own claim (log line 38): 'The step
+      2 rule to check 30 clusters when the quota is not filled made me add filler
+      dropped clusters to reach 30, though fewer real clusters existed' (6 passed
+      plus 24 dropped); with only two stop forms and no cost stop, padding is the
+      sole exit. I commented it on #3729 and set needs-triage. Minor: 12-02 skipped
+      triage-labels.md (the labels were still right) and git-conventions; gh api
+      used while step 4 still says issue_write (open #3815), 3 of 3; a
+      variable-body provenance block, 2 of 3. Idea, kept: accept 'stopped: list
+      exhausted' as a third form and have harvest.ts reject any other stopped text.
+      Next focus: whether the 12-02 digest and list were read by Read or Bash; the
+      checks files' stopped lines; whether the 12-02 clusters were really padded;
+      not-planned duplicates by body; whether #3846 to #3848 and #3864 to #3867 get
+      a green light.

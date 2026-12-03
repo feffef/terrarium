@@ -3,11 +3,10 @@ category: platform-operation
 importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
-  Improves the Glass Box guide from its memory page's backlog. With no
-  argument it loops: one reviewed, gated PR per item until nothing is left to
-  pick or 30 minutes pass. With an instruction it researches the topic, agrees
-  an outline with the person, then builds it unattended. Merges each PR on
-  green, except the PRs its rule 6 holds for the owner.
+  Improves the Glass Box guide from its memory page's backlog. With no argument
+  it loops, one reviewed gated PR per item, until nothing is left or 30 minutes
+  pass; with an instruction it researches the topic and builds it. Merges on
+  green, bar PRs its rule 6 holds for the owner.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
@@ -17,8 +16,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-02"
-  text: "Lands one reviewed improvement to the Glass Box guide per focus and stops on the clock, with no revert. Facts added after the claim check still go unchecked, though a new rule after the latest run targets that."
+  date: "2026-12-03"
+  text: "Ships reviewed, merged Glass Box guide improvements and keeps its backlog memory tidy. Its rule that a reworded sentence goes back through the claim check was skipped the first time it applied."
 observations:
   - date: "2026-11-07"
     note: >-
@@ -304,3 +303,38 @@ observations:
       Next focus: whether 7.4's "changed sentences go back through step 5 and
       6.1" rule is followed in the first run after 1814b1703, and the
       memory-page item counts before and after each run.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check of session_013zxzeRxqwdGXYmSEKezZ5X (12-02, PRs #3857 to
+      #3859) read in full, with session_013zxzeRQ5htUSNxAUVQBh3u and
+      session_013zxzeSBrXPCYmTQHuvpY5i re-read from logs only. It ran after
+      1814b1703 (the 7.4 rule) and before a209d9e57 (the prune-trial condensation,
+      merged 1436c3cbd). Role (63 words) is current and trimmed this run; grade
+      stays routine. Watch for verdicts: item 1 held (the three PRs merged
+      08:58:17Z, 09:09:47Z and 09:18:36Z, each verdict comment carries Reviewed and
+      Own-read shas matching the heads, and #3859 re-ran code-review on its exact
+      head after a merge of main); item 2 failed (minor, disclosed): the writer,
+      claim checker and fresh reader ran in every run, but the 7.4 rule was broken
+      in the first run after it landed, as run entry 0855 states ('a count in
+      prose, four fields, was reworded ... without a second writer or claim check',
+      commit a0c771429 in #3858) and one-clause claim-check fixes were 'not re-run
+      through a second check'; this repeats #3825 (closed) for a fourth run, so I
+      filed #3876 naming it; item 3 held (subject parts in docsRead; the Spec
+      reviewer again found linked pages missing from pagesRead, n=3 or more); item
+      4 held under the clock, unverified (run 3 merged about 33 minutes after the
+      08:45:44Z start and the summary says it stopped at the 30 minute limit, with
+      no date stamps visible; the item's 500k token wording is a known stale
+      phrase, never edited by this audit); item 5 held weakly (agent-note items
+      outside Soft decisions and Waiting went from 17 to 16 by heading count); item
+      6 couldn't tell (no argument in any run); item 7 held with the known gap
+      (glassbox-content.md arrived by hint and only a subagent read it, about 7
+      runs). Delivery: all three PRs are merge commits on origin/main (b0f5cc227,
+      c33af5582, aba0f73bd) and no revert since. Repeats: orient and index read
+      cost not logged; merging main adds a session log so merge-pr refuses the
+      Own-read and a second code-review is needed (n=2); the Stop hook wanting a
+      commit while a writer subagent edits. No missed invocation. Idea, kept: make
+      7.4 mechanical by running the claim checker on any git diff since the
+      reviewed sha that touches guide/ before the push. No watch item is suggested
+      for retirement: item 1 held in all three runs graded, too few to retire it.
+      Next focus: whether the prune-trialled SKILL.md (1436c3cbd) changes how a run
+      treats a post-review sentence edit; real 30-minute stamps from a transcript.

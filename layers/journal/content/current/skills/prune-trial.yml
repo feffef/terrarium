@@ -4,13 +4,12 @@ importance: routine
 gist: Tries cutting a rule to see whether anyone actually needed it.
 role: >-
   Subtraction as a scheduled Routine: each run cuts one problem's instructions
-  to their goal and leaves the cut standing as a trial; later sessions'
-  frictions decide whether the prose was load-bearing. Merges like any agent's
-  PR, except a trial changing an ADR or its summary rule starts only with a
-  Trusted user and a human merges it.
+  to their goal and leaves the cut as a trial; later frictions decide whether
+  the prose was load-bearing. Merges like any agent's PR, except a trial
+  changing an ADR or its summary rule needs a Trusted user and a human merge.
 auditSummary:
-  date: "2026-12-02"
-  text: "Opens and judges trials correctly and its pruned text has not been undone, though a review often finds something the prune lost. Recurring slips are writing the proof before the test, and no clear path exists for an owner-chosen target."
+  date: "2026-12-03"
+  text: "Delivers one cut per run as a merged trial, judges earlier trials and restores lost text. Recorded word deltas go stale when a review restores text, and the guard blocks its PR-body writes in a recurring way."
 
 observations:
   - date: "2026-10-24"
@@ -347,3 +346,44 @@ observations:
       post as two Bash calls. Next focus: whether the 12-01
       subagent-brief-defects rise drew a filed issue, and the SHA each probe
       reports.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 11-30 to 12-02, four sessions:
+      session_013zxzePKUaYV51pcSWHiRHj (11-30, PR #3811),
+      session_013zxzeP9AyLQdLhZJMnide5 (12-01, #3845),
+      session_013zxzeSBkpqj3pRx9JcX5mF (12-01 interactive, #3841) and
+      session_013zxzePpGCnGwprqKNaWNzt (12-02, #3862). SKILL.md changed after all
+      four (54aebd3b2, #3868, per-file trials), so each was graded on the 183-line
+      text from 8ad7600ff. Role (57 words) trimmed this run; it may still say
+      .agents/prune-trials.yml, a stale pointer unchecked. Grade stays routine.
+      Delivery held with no revert (git log grep since 11-19 empty). #3845 merged
+      as ded6de117; the pr-workflow entry says 1222 to 1201 words and git show
+      confirms both counts. #3841 merged as 2f4ec2024 with the harvest trial file;
+      the owner ran the Skill because the session could not. #3862 merged 13:24:52Z
+      (3 files): a209d9e57 changed SKILL.md +43/-51 and judged the log-session
+      trial held (8th consecutive step held, proven true); 22ef35e2c restored
+      'every step' in 7.4. Issues #3824 and #3837 cited for the close-session skip
+      exist (both now closed); the 2.1% to 6.3% share rise and the 39-session count
+      were not rerun. Findings, minor (the environment-caveats count I verified
+      myself with wc -w; the glassbox-curate delta is the subagent's count): the
+      glassbox-curate trial says -95 words (2983 to 2888); a209d9e57 has 2888 but
+      after restore commit 22ef35e2c the file is 2891, so the delta is -92 and the
+      restore did not recompute it; and the correction to the 12-02 note: the
+      environment-caveats entry '-234 words: 1172 to 938' is not fixed, because git
+      show 28a5827f8:docs/agents/environment-caveats.md and HEAD both give 947
+      words, so the true delta is -225. Stale refs from #3868: the
+      harness-proxy-blocks and prepush-gate-review-skipped ledger refs still read
+      .agents/prune-trials.yml, which no longer exists. Repeats: git-conventions
+      read late in 3 of 4; ADR-0005, 0027 and 0029 read after the first edit in 2
+      of 4; code-review without the head sha in 3 of 4; background and chaining
+      guard blocks in 2; proven true written before the probe (12-01 P9AyLQ only,
+      4th occurrence overall); a PR body written in the same call as gh api in 2 of
+      4; review caught content lost by the prune in 2 of 4 (one lost condition, and
+      'every step' in 7.4). Probe SHAs live in subagent output, not logs. The 12-01
+      subagent-brief-defects rise (15/141 to 6/35) and whether an issue was filed
+      are unsettled. No silent failure and no missed invocation. Idea, kept: after
+      the last review fix and before the PR opens, recompute each wc -w figure in
+      the trial file from the branch tip, since two entries are now off. Next
+      focus: friction-rates reruns for the 12-02 verdict and the 12-01
+      subagent-brief-defects rise; Inventory role and gist against the #3868
+      SKILL.md changes.
