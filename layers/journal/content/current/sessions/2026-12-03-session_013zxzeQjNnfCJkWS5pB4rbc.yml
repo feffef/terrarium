@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQjNnfCJkWS5pB4rbc
 startedAt: 2026-12-03T08:46:25Z
-endedAt: 2026-12-03T09:14:37Z
+endedAt: 2026-12-03T09:22:26Z
 kind: autonomous
 goal: "Scheduled curation of the Glass Box guide: clear the memory-page backlog"
-status: in-review
-outcome: One run merged (Installed skills pages trimmed); a second run (Dependabot grouping Why) is reviewed and waits to open its PR
-summary: "Agent-initiated scheduled glassbox-curate Loop; no human prompt beyond the schedule. Run 1 took the owner's weak-spot direction to trim Planning skills and Engineering skills to Terrarium's own choices: fresh readers, an opus writer, two claim checks, code-review, gate, PR 3881, merged with a verdict comment. The claim checks caught real overstatements (triage placement in the route, an only on the file list, a workflow described as doing the later steps), all fixed. Run 2 added the owner's recorded reason for merge-pr.ts refusing Dependabot PRs that touch files besides package.json and the lockfile; its code-review is running and its PR is not yet open. Left open: Planning skills' In Terrarium still has the triage-before-spec wording a reader may find odd, and fresh-reader wishes were left as non-false."
+status: completed
+outcome: "Two Glass Box PRs merged: Installed skills pages trimmed, and the Dependabot refusal reason added"
+summary: "Agent-initiated scheduled glassbox-curate Loop; no human prompt beyond the schedule. Run 1 took the owner's weak-spot direction to trim Planning skills and Engineering skills to Terrarium's own choices: fresh readers, an opus writer, two claim checks, code-review, gate, PR 3881, merged with a verdict comment. The claim checks caught real overstatements (triage placement in the route, an only on the file list, a workflow described as doing the later steps), all fixed. Run 2 added the owner's recorded reason for merge-pr.ts refusing Dependabot PRs that touch files besides package.json and the lockfile (PR 3882, merged); its Standards review moved publishedAt and teaches. Stopped after the second run at the 30-minute mark; the memory page now lists no weak spot and one fewer wording clause. Left open: fresh-reader wishes judged not false (a sample agent brief, why the config does not exclude 0.x, a when-not-to-group paragraph)."
 prs:
   - "3881"
+  - "3882"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -109,18 +110,21 @@ frictions:
   - description: The first run entry's pagesRead omitted three linked pages until the Spec review named them; I then read them in full and added them.
     solution: List every linked or overlapping page read in full before the review.
     severity: minor
-durationSec: 1693
+  - description: Run 2 first kept publishedAt although its new Why bullet taught a new reason; the Standards review caught it and I moved publishedAt and teaches before the PR.
+    solution: Judge the Pin rule against what the edit teaches before commit, not only against the revision.
+    severity: nit
+durationSec: 2161
 models:
-  claude-sonnet-5-5: 213
+  claude-sonnet-5-5: 233
 toolCounts:
-  Bash: 67
+  Bash: 72
   Read: 20
   Agent: 15
   SendMessage: 1
   Edit: 4
-  Skill: 5
-  mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 2
+  Skill: 6
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 5
 filesEdited:
   - layers/glassbox/content/guide/pages/skill-pack/30.engineering-skills.md
   - layers/glassbox/content/guide/pages/skill-pack/20.planning-skills.md
@@ -560,7 +564,7 @@ subagents:
     durationSec: 21
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: "Fresh reader: Engineering skills"
     model: sonnet
     durationSec: 18
@@ -572,55 +576,55 @@ subagents:
     durationSec: 600
     toolCalls: 44
     modelCalls: 42
-    tokenShare: 12.6
+    tokenShare: 11.4
   - task: Claim-check skill-pack edits
     model: sonnet
     durationSec: 134
     toolCalls: 18
     modelCalls: 14
-    tokenShare: 4.7
+    tokenShare: 4.3
   - task: "Fresh re-read: Planning skills"
     model: sonnet
     durationSec: 18
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: "Fresh re-read: Engineering skills"
     model: sonnet
     durationSec: 17
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Re-check changed sentences
     model: sonnet
     durationSec: 60
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.1
+    tokenShare: 1.9
   - task: Standards review of skill-pack trim
     model: sonnet
     durationSec: 53
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 2.1
+    tokenShare: 1.9
   - task: Spec review of skill-pack trim
     model: sonnet
     durationSec: 27
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 1.5
+    tokenShare: 1.4
   - task: Write Dependabot Why bullet
     model: opus
     durationSec: 186
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 3
+    tokenShare: 2.7
   - task: "Fresh reader: Dependabot grouping"
     model: sonnet
     durationSec: 18
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Claim-check Dependabot Why bullet
     model: sonnet
     durationSec: 18
@@ -638,13 +642,13 @@ subagents:
     durationSec: 30
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.2
+    tokenShare: 1.1
   - task: Spec review of Dependabot Why
     model: sonnet
     durationSec: 24
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.2
+    tokenShare: 1
 gitBranch: claude/compassionate-bardeen-ouakus
 entrypoint: remote_trigger
 cliVersion: 2.1.335
