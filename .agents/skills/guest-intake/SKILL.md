@@ -141,7 +141,9 @@ Same marker and rationale as `guest-build`'s "Concurrency" section (issue #570, 
   step for an issue (post the next question round, the reframe proposals, the
   confirmation summary, the green-light, or the escalation), add
   `guest-in-flight` to that issue's label set first — via `issue_write`, passing
-  the full label set (`docs/agents/github-integration.md`).
+  the full label set (`docs/agents/github-integration.md`). Without the GitHub
+  tools, use `gh api` there instead; a label update and a comment are then two
+  calls, and every `issue_write` below maps the same way.
 - **Release it when you're done with that step** — in the same `issue_write`
   call that applies the step's resulting label (`needs-info`,
   `ready-for-agent`, `ready-for-human`, …), drop `guest-in-flight` from the
