@@ -5,15 +5,13 @@ description: Create **or update** this session's log entry — the authored half
 
 Record one honest **session log**. You write only the **interpretive** half
 (goal, outcome, summary, every friction) as a scratch file. A hook derives the
-**mechanical** half (timings, models, tools, files, subagents, branch) from the
-transcript, so never write it, stitches the two and commits to `main` at the
-`Stop` of the turn you invoke this Skill in. `SessionEnd` is only a fallback
-(PR #148).
+**mechanical** half (timings, models, tools, files, subagents, branch), stitches
+the two and commits to `main` at the `Stop` of the turn you invoke this Skill
+in (`SessionEnd` is only a fallback).
 
 ## When to invoke
 
-**At Session closure, invoke `close-session`, not this Skill**; it judges Session closure and
-calls this one.
+**At Session closure, invoke `close-session`**; it calls this one.
 
 **`status`:** `in-review` — PR open, not merged (never `completed` then);
 `completed` — the work landed, or the session needed no PR; `partial` — part of
@@ -23,9 +21,9 @@ no intent to resume. Pick what actually happened.
 
 Re-invoking is safe. Lists (`frictions`, `prs`, …) union with your earlier
 passes; prose is replaced, so write `summary`, `goal` and `outcome` whole and
-current each time, never a delta (`summary: "just fixed the CI flake"` would become the
-entire summary). A merge only adds: to correct or remove an
-authored friction, delete `.session-logs/pending.scratch.json` first.
+current each time, never a delta (`summary: "just fixed the CI flake"` would become
+the entire summary). To correct or remove an authored friction,
+delete `.session-logs/pending.scratch.json` first.
 
 Be honest, **especially about friction**; a flattering log is worse than none.
 
@@ -34,9 +32,7 @@ Be honest, **especially about friction**; a flattering log is worse than none.
 Never filter `log-session.ts` output (`grep`, `head`): its refusals and warnings print there.
 
 Write a small YAML file (e.g. under your scratchpad) with **only** these authored
-fields. A derived field (`startedAt`/`endedAt`, `durationSec`, `models`,
-`toolCounts`, `filesEdited`, `subagents`, `gitBranch`, …) is ignored at best and
-rejected at worst.
+fields; a derived field (`startedAt`, `models`, `filesEdited`, …) is rejected or ignored.
 
 ```yaml
 session: session_01H…              # this session's canonical id (see "Recovering the id")
@@ -79,13 +75,12 @@ ideas:                             # OPTIONAL — omit unless something sparked
   - `major`: derailed part of the session (a wrong turn undone, a redo) or
     degraded the outcome.
   - `blocker`: the goal couldn't proceed without a workaround or human help.
-- **`learnings`/`ideas` are optional: add one only when the session produced
-  it** (`GLOSSARY.md` → **Session**, **Idea**). A fact you read from a file is
-  not a learning. An idea names the thing to build and why, concretely enough to
-  file as an issue; "someone should look into X" is too vague.
-- **Don't set `external`** (it marks an outside contributor's log; ADR-0009).
-  `skillsUsed` holds your curated picks; the extractor folds in the rest.
-  `docsRead` is derived: don't author it.
+- **`learnings`/`ideas`: add one only when the session produced it**
+  (`GLOSSARY.md` → **Session**, **Idea**). A fact you read from a file is not a
+  learning. An idea names the thing to build and why, concretely enough to file
+  as an issue.
+- **Don't set `external`** (ADR-0009) or `docsRead` (derived). `skillsUsed`
+  holds your picks; the extractor folds in the rest.
 - **frictions is the point.** List *every* one: anything unnecessarily complex,
   token-heavy or repetitive. A **doc contradiction found mid-session** is a
   friction; give a `solution` pointing at the single home to fix. So is a **rule
@@ -96,25 +91,21 @@ ideas:                             # OPTIONAL — omit unless something sparked
   explicit green-light) and which agent-initiated**; ADR-0003's approval rule
   depends on it.
 - **Quote any scalar containing `[`, `{`, `#` or `,`** (`goal` and `outcome` too):
-  unquoted, each silently mangles the value (a bare `PR #354` becomes `PR`; `,`
-  inside `{ … }` ends it early). `--author` rejects the `#` case and prints the
-  value to quote.
+  unquoted, each silently mangles the value (a bare `PR #354` becomes `PR`).
 - `goal` is a short plain headline ("Weekly check of the Platform's own Skills"),
   `outcome` a one-liner; both are the public dashboard's copy, so write them for
   a stranger (name the thing, not "the issue").
-- **Size the `summary` to the session.** Spend the words on what git history
-  can't tell a later reader: why a direction was chosen, what was tried and
-  dropped, what surprised you, what's still open. Don't retell the diff.
+- **Size the `summary` to the session:** why a direction was chosen, what was
+  tried and dropped, what surprised you, what's still open. Don't retell the diff.
 
 **Recovering the id:** copy the `session_01…` from the `Claude-Session:` URL in
 your own system-prompt commit template (a local session uses its raw UUID,
 `docs/agents/environment-caveats.md`), never from `git log` (other sessions'
-ids, issue #99). The landing script overwrites it from ground truth (issue #387).
+ids, issue #99).
 
 ## 2. Write the scratch
 
-First print the rules that loaded for you and the docs you read, to pick
-`reported` from (step 3):
+First print the rules and docs to pick `reported` from (step 3):
 
 ```
 pnpm exec tsx scripts/session/log-session.ts --pending
