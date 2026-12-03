@@ -4,14 +4,12 @@ importance: routine
 gist: Keeps every Glass Box guide page pinned to what the code does.
 role: >-
   The one-way code-to-pages sync for the Glass Box textbook: re-pins every
-  guide page and term to a commit, flags the ones whose prose
-  or diagrams may now be stale, and lands a self-merging PR once they're
-  re-checked. Its Scout lists each new topic no page teaches on the memory
-  page, for glassbox-curate. Fired by a Routine; keeps Glass Box honest as the
-  Platform changes.
+  guide page and term to a commit, flags pages whose prose or diagrams may be
+  stale, and lands a self-merging PR once they are re-checked. Its Scout lists
+  untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-02"
-  text: "Re-pins the guide to the code each day and corrects false claims, and its merged PRs stand. Remaining costs are a first dispatch blocked for not reading the dispatch rules and a shallow scout whose range is never recorded."
+  date: "2026-12-03"
+  text: "Re-pins the Glass Box guide pages daily and lands the sync PR with prose fixes that match the source. Its Scout and per-concept reading leave little trace, and the dispatch guard keeps blocking its first agent call."
 
 observations:
   - date: "2026-10-25"
@@ -365,3 +363,44 @@ observations:
       changes any page (sample one prose-flagged page's diff against a claim),
       and the Scout's actual range and depth from its transcript, both still
       unobserved after 12 runs.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-02 (session_013zxzeP4Si8iBK4C7zS6d57), 12-01
+      (session_013zxzeQdkDRJ3skr3JajYc3) and 11-30
+      (session_013zxzeQiHZqbKT2G45BUAda). SKILL.md was last changed in 6bc87aae4,
+      before all three; the one listed change (f0f72ad6) touches glassbox-curate's
+      orient.ts. Role (64 words) trimmed to the limit this run; gist current. Grade
+      stays routine: scheduled, no human prompt, 1045, 739 and 759 s. Delivery held. PR
+      #3856 (12-02) merged 07:50:16Z as 26b276e09 with 86 files, +180/-179;
+      update.yml moved exactly five checked dates from 2026-11-14 to 2026-12-02,
+      matching the rotation; the one prose edit, hooks/25.stop-hooks (the
+      PR-subscribe hook also reads shell calls for a gh api POST), matches
+      scripts/hooks/pr-subscribe-stop.ts:38-39 on main. A claim reader's flag on
+      the protected-paths git error line was wrong and was caught by reproducing
+      it: commits 2cd54995c then afa0ae7af changed the sample and put it back, so
+      the net diff is pin lines only, as the log says. Subagent counts match
+      toolCounts (a 21 s Scout over 83 commits, five readers, two reviewers, nine
+      Agent calls including one denied). #3833 (12-01, fe8d2b5d8) and #3804 (11-30,
+      2657adc0a) have no revert. Findings, n=1 unless noted: the run edited two
+      pages while gate:scoped ran, aborting and repeating the gate; step 8 does not
+      say to wait for it; it read only 150 lines of layers/glassbox/GLOSSARY.md
+      although step 1 and the tenant-glossary rule want it whole; the PR body
+      heredoc in the same call as gh api was blocked by the provenance guard;
+      cross-session pin drift, since #3824 and #3868 (10c8a4f27) edited pages this
+      Skill pins and the stop-hooks page was then re-edited, which suggests no
+      guard exists. Repeats: the dispatch-read guard blocked the first Agent call
+      on 12-01 and 12-02 (about 6 of 9 by earlier count, unverified);
+      ScheduleWakeup refused by the loop-only guard on 12-01 and 12-02 (n=2); the
+      code-review call omitted the head sha on 11-30 and 12-01 (n=6 with earlier
+      ones); the Scout's range and orient.ts index result unrecorded in all three
+      (n=15), with the shallow 21 to 25 s Scouts holding; step 3's by-concept read
+      unconfirmed in all three (n=14), though the 12-02 summary says diffs were
+      read against 28 flagged pages without per-page evidence. Stop-hook WIP
+      commits (11-30 only, n=3 overall). Unverified: that the no-long-lessons check
+      holds, since page-checks.ts --long output is not in the logs. No silent
+      failure and no missed invocation. Idea, kept: begin step 3 with 'read
+      dispatch-subagents first; dispatched readers notify on completion, so never
+      wait or schedule a wakeup', and add a step 8 line to wait for the gate before
+      applying review fixes. Next focus: the step 3 by-concept read (sample one
+      prose-flagged page's diff against a claim) and the Scout's real range and
+      depth from its transcript.

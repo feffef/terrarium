@@ -9,8 +9,8 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-02"
-  text: "Produces a fresh scorecard and keeps the Inventory current, and its filed issues and notes land as promised. Weaknesses are small: it once repeated an option the owner had rejected, and its helpers can leave stray repo copies that break a test."
+  date: "2026-12-03"
+  text: "Delivers its weekly notes, grades and Inventory PR reliably. It still copies checker counts without recounting and types word counts by hand, and several role lines run past the stated limit."
 
 observations:
   - date: "2026-10-25"
@@ -343,3 +343,43 @@ observations:
       commenting" to step 4. Next focus: per-write order of the glossary read
       against the first Inventory edit (still not visible in logs), and
       whether the seven over-length roles are intended.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-01 (session_013zxzeRrUhtJkaURo2wiDGL) and 12-02
+      (session_013zxzePYFYFXbny7PXn4DET). SKILL.md and the scorecard script were
+      unchanged since both runs; role (47 words) and gist current. Grade stays
+      routine. Delivery held: PR #3851 (12-02) merged as 898df92d2 with 25 files
+      (10 routines and 15 Skill entries, nothing else), each Skill file carrying a
+      12-02 note of 386 to 488 words ending in a Next focus line and an
+      auditSummary of 37 to 46 words (the subagent counted from git show). PR #3828
+      (12-01) was verified in the last note. Issue #3850 carries the session header
+      and is closed completed; 56b3f6586 fixed it. Comment 7331054486 on #3729
+      corrected the earlier relayed idea the owner had rejected, and 12-02 read the
+      thread first so the relay did not recur. The owner's comment on #3851 asked
+      to resolve conflicts and merge, and the verdict comment followed. No revert
+      in 14 days apart from c455a1de8, the run's own role-length fix. Silent
+      failure, repeated (5 consecutive runs): checker counts and findings are
+      copied without recounting. The 12-02 friction admits 'treated most checker
+      findings as verified from their reports' against step 2's 'check each finding
+      against the source it cites'; the summary says 14 checkers, skillsUsed says
+      15 agents, toolCounts shows 19 Agent calls, and 15 notes were written, never
+      reconciled (the 12-01 run had the same shape: 16 agents, 19 calls). A typed
+      count was wrong again: close-session's role was called 47 words and the
+      script printed 44, costing a commit and a CI round; 12-01 had a 102-word
+      role. At 898df92d2 the roles of blog-post (75), glassbox-update (64),
+      glassbox-curate (63), frictions-to-fixes (58), prune-trial (57), digest (56)
+      and audit-docs (56) exceed the ~50 limit; this run trims them, since nothing
+      enforces the limit. New, n=1: the 12-02 scoped gate was red on main's own
+      journal e2e failure (#3850), so the PR could not self-merge and sat about 12
+      hours until the owner stepped in; after the owner's merge request a clean
+      merge of main changed the head and repeated a whole review round on a
+      byte-identical diff. #3873 (1c0cbbbbd) already covers part of it. Also new,
+      n=1: the Spec reviewer wrongly reported no role line changed because its diff
+      filter folded the YAML; the run caught it by reading the diff. This run's own
+      verification: I checked the harvest and glassbox-curate quotes against the
+      logs before escalating, and recounted the environment-caveats word count (947
+      at HEAD); other subagent counts above are unverified. Idea, kept: generate
+      word counts in notes and roles from script output and add an over-50-word
+      role check. Next focus: per-write order of the glossary read against the
+      first Inventory edit (coarse docsRead order held again); whether the
+      over-limit roles stay trimmed.

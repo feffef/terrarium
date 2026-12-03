@@ -8,20 +8,10 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-12-02"
-  text: "The hand-off rules mostly hold: work lands and nothing is left stranded. Builders that are resumed still sometimes work in the wrong checkout or skip re-review, and checkers leave repo copies that break tests."
+  date: "2026-12-03"
+  text: "Dispatched work landed in all 28 runs checked, with nothing stranded. Briefs still sometimes state unchecked facts as true, costing a fix round, and leads occasionally cd into a worktree."
 
 observations:
-  - date: "2026-10-23"
-    note: >-
-      10/10 usedIn clean (no stranding, no merge-pr.ts-to-subagent, no new
-      collision beyond the already-closed-not_planned #1480/#1586 shapes
-      recurring self-caught); check:worktrees passes. One new,
-      single-instance, unverified-severity note: session_01JkRFBik4MUWwZcP45q7egk
-      found SKILL.md's "run the gate in the foreground" line contradicts
-      CLAUDE.md's "background anything over 2 minutes" rule; it followed
-      CLAUDE.md and the gate passed, no damage. Worth escalating if it ever
-      causes a real backgrounding failure. Grade/role unchanged (essential).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 10 runs, all PRs merged. Unverified (from logs):
@@ -361,3 +351,43 @@ observations:
       only". Next focus: sections 2 and 7 and whether builder cwd drift
       stopped after #3839, from raw events of the next clear-backlog run;
       whether the first dispatch followed the Skill read.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check by log fields only, 28 runs (11-30 02:07Z to 12-02 20:15Z)
+      plus 24 non-users; no raw event streams read, so run-level claims are
+      self-reported. SKILL.md last changed in 11-28 (PR #3747: f6f817ed3,
+      96bdcd848, 10841085b), before every run, so all graded on current text. Role
+      and gist not re-read; the earlier gap that they omit sections 6 and 7 stands.
+      Grade stays essential. Delivery held: the 28 runs claim 46 distinct PRs and
+      each appears as #N in git log origin/main subjects since 11-10, none missing;
+      git worktree list shows one line and .claude/worktrees does not exist, so
+      nothing is stranded; no revert in the window beyond trial commits (96bdcd848,
+      10841085b, 07ce03c13, eaba4ee02). Last note's Next focus: builder cwd drift
+      after #3839 (fe780ff60, 4851030cd, 12-01 09:27Z) held, but only two
+      clear-backlog runs follow it (session_013zxzePwjv3XdSkJk234ciJ and
+      session_013zxzeSxyedwqaPJSYYysAn) and neither logs a builder in the wrong
+      checkout; the last sightings (session_013zxzeNXzdg9JZSjxMAvVCz,
+      session_013zxzeSUryRaRk8AQfeo2Cf) predate the fix, and #3826 is closed. Six
+      of 28 runs logged a dispatch-read guard denial of the first Agent call. All
+      24 non-users are ruled out: 9 dispatched nothing and 15 dispatched with the
+      Skill in docsRead (one, session_013zxzeP4Si8iBK4C7zS6d57, was denied first
+      and then read it). Findings, minor: unchecked claims in briefs cost a round
+      in 4 of 28 runs (SxyE 'repoint every consumer', PwjV 'the existing no-shift
+      pattern', SUry the same Glass Box pin trap, NXyP survey counts of 5 deleted
+      and 42 appended where the spec reviewer found 4 and 38); the Glass Box pin
+      trap is a clear-backlog-build.js rules() gap hit twice. New, n=2: a lead cd'd
+      into a worktree (session_013zxzeNXyPEuBn2xVpZT89c, and PwjV removing a
+      worktree from a shell inside it); section 5 says to cd back but nothing says
+      not to cd in. Repeats by count: provenance-guard blocks 18 (up from 12), late
+      git-conventions read 15, review-call head-sha guard 9, merge-pr refusing a
+      new head after a merge of main 5, StructuredOutput versus SubagentHandback
+      confusion 4 (all before #3839), .throwaway repo copy 1 (before #3830). One
+      merge-pr refusal (#3838, a final one-nit commit never reviewed) was caught
+      only by the guard although section 3 promises re-review. Unverified: SxyE's
+      docsRead lacks the SKILL.md although skillsUsed lists the Skill. Sections 2
+      and 7 cannot be graded from logs. No silent failure and no missed invocation.
+      Idea, kept: add to section 3's re-read line that a claim in the brief about
+      the repo (a pattern works, a path is editable, a count) is a value too, to be
+      checked against source or marked unverified. Next focus: sections 2 and 7
+      from raw events; whether builder cwd drift and hand-off confusion stay gone
+      over more post-#3839 runs.

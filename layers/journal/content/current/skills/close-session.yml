@@ -8,22 +8,10 @@ role: >-
   session log via `log-session`. Its invocation rate is the evidence for
   ADR-0009's choice of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-12-02"
-  text: "Gets nearly every session logged with an honest status, and the log lands within about a minute of the last merge. The gap where owner-driven sessions logged only after merging closed once the new PR-open prompts landed, though only three samples so far."
+  date: "2026-12-03"
+  text: "Gets sessions logged at their true final status, usually before the PR merges and again after. The older miss where a turn ended after opening a PR without closing has not recurred since the fix."
 
 observations:
-  - date: "2026-10-23"
-    note: >-
-      Self-check (audit-skills behaviour check), 0/10 silent failures, 0/10
-      missed invocations; all PRs and log commits verified live, including
-      this window's own SKILL.md change (#2417/#2418 look-back step, landed
-      intact, no revert). One further confirmed instance of the
-      already-tracked re-invocation/closing-late pattern:
-      session_01EjH3TbrydEY2sArBMYE5Gy self-logged a major
-      HUMAN-PROMPTED-CLOSURE friction (wrote the completed log directly
-      instead of invoking close-session after PR #2418 merged); matches
-      prior instances (10-04, 10-12, 10-13), no damage, correct once
-      prompted. Grade/role unchanged (essential).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 10 runs, all 11 PRs merged, every log named
@@ -300,3 +288,43 @@ observations:
       kinds never appear, cut step 2. Next focus: transcript-level order of
       events at PR-open in autonomous self-merging runs, and whether the
       PR-open log fix holds in more owner-driven sessions.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check of all 38 logged runs, 11-30 02:07Z to 12-03 00:16Z, by
+      script over the logs and git log per session id; I read only the newest run
+      (session_013zxzeRi9eu6QbqyeCxNGt3) and the frictions of all 38 in full, and
+      no transcripts. The pruned SKILL.md (99a4d6c73, 11-29) applied to every run;
+      role (44 words) and gist current. Grade stays essential. Delivery held: all
+      38 logs have status completed and at least one journal(sessions) commit on
+      origin/main; all 55 PR numbers listed in the logs' prs have a merge commit;
+      none carries a HUMAN-PROMPTED-CLOSURE friction. The log lands 16 to 40
+      seconds after the last merge in the runs measured (#3875 merged 00:28:01Z,
+      logged 00:28:17Z; #3851 13:34:26Z, logged 13:34:56Z; #3872 to #3874 merged
+      21:01:56Z to 21:02:39Z, logged 21:03:15Z). Last note's Next focus, whether
+      the PR-open log fix holds in owner-driven sessions: PwjV (PRs #3870, #3871)
+      logged at 19:15:05Z before the first merge at 19:21:31Z, with re-logs 66 and
+      42 seconds after the merges; SxyE (PRs #3872 to #3874) logged at 20:59:47Z
+      before its merges. Two 11-30 sessions, RUba and NdosW, logged the earlier
+      miss themselves ('I ended the turn after opening PR 3805 without invoking
+      close-session'); both predate #3837 (12-01 09:26Z). Five post-fix samples
+      show no miss: promising, not proven, and event order was not checked from
+      transcripts. One session, session_013zxzeRvus1zEAfrkw12ymR (visitor-loop,
+      12-02, no PRs) lists close-session but not log-session; it still has a
+      completed log on main, so the outcome was delivered (1 of 38). Closure
+      signals for this window: the one orphan, session_013zxzeRSWoXMFrjotsqrUF9, is
+      already tracked by #3766 and its suppression entry (resolved-annotation,
+      resolvedBy #3766) is plausibly that session's own annotation; the one
+      human-prompted closure, session_013zxzePo4mtQsMpDHLLDFmb (ended 11-26
+      19:28:54Z), predates the 12-01 fix and has no recurrence, so I file no
+      standing thread and note it here; the orphan scan was conclusive (scanned
+      true, 136 merged PRs, 68 issues). The prune trial on this Skill was judged
+      and removed by a209d9e57 (12-02); six runs after 11-29 logged moderate
+      frictions, none about closure. Repeats: step 2's look-back leaves no trace in
+      the logs (not re-tested field by field, so unverified); late reads after hook
+      reminders (nit); the Stop hook firing while subagents work, in three runs;
+      one run's Stop hook demanded close-session mid-gate, producing a dozen empty
+      polling calls, a hook friction rather than a Skill failure. No silent
+      failure. Idea, kept: add an optional Friction kind such as late or detour so
+      the audit can count step 2's output, and cut step 2 if it never appears over
+      about 30 runs. Next focus: transcript-level event order at PR-open in
+      owner-driven runs; whether step 2 runs at all.

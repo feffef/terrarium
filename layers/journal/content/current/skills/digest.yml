@@ -4,26 +4,14 @@ importance: routine
 gist: Writes the daily catch-up summary of what happened on the site.
 role: >-
   Writes the Journal's daily Digests (ADR-0010): one per closed UTC day, a
-  short catch-up from git history and session logs. A tested helper gathers
-  the facts; the Skill writes the prose, has a separate pass fact-check it
-  against the PRs' diffs, and merges its own gated PR on green. Scheduled; run
-  by hand to catch up.
+  short catch-up from git history and session logs. A helper gathers the facts,
+  a separate pass fact-checks the prose, and the Skill merges its own gated PR
+  on green. Scheduled.
 auditSummary:
-  date: "2026-12-02"
-  text: "Writes and merges a checked daily Digest, but the latest run could not land because the repo gate was red and it blamed the wrong cause. The Skill has no step for a red main or an already open Digest PR."
+  date: "2026-12-03"
+  text: "Writes, fact-checks and merges a daily Digest that lands on main with correct figures. It has no step for a red main or an open Digest PR, and one Digest still carries a wrong fix count."
 
 observations:
-  - date: "2026-10-23"
-    note: >-
-      Fourth occurrence of the "retention sweep's side effects reach
-      outside its own Space" pattern, as #2105's closing comment asked to
-      be reopened for: session_01T4UbBvJmjSunCwb3cUN68Q (PR #2394) hit a
-      hardcoded path in tests/unit/log-session.spec.ts, a different root
-      cause than the first three (#2108's e2e prose-assertion fix doesn't
-      cover it). Caught and fixed loudly in-session, correctly left for
-      human merge (test fix outside digest's allowed diff, ADR-0003).
-      Reopened #2105 with this evidence; relabeled needs-triage. Grade/role
-      unchanged (routine).
   - date: "2026-10-24"
     note: >-
       Verified silent failure (audit-skills behaviour check):
@@ -353,3 +341,43 @@ observations:
       focus: whether the 12-03 run duplicates or collides with open #3849,
       whether main's gate went green and why, and the "7 versus 5" audit-docs
       claim.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-01 (session_013zxzeRQ1F3VRQq468Arrc4), 12-02
+      (session_013zxzeQvP65LvkFQhj7aneq) and 12-03
+      (session_013zxzeRi9eu6QbqyeCxNGt3). SKILL.md has had no commit since 11-28,
+      so all three ran on current text; role current (the archive sweep still
+      absent, accepted earlier) but trimmed to the word limit this run. Grade stays
+      routine. Delivery held on all three. #3875 (12-03 run) merged as f2e9c5dff
+      with one added Digest (2026-12-02.md) and eleven R100 renames, matching the
+      PR comment; check run gate succeeded; the verdict comment's Reviewed line
+      names the head ffda9d6ff. Its footer ('Sessions: 14 · Problems 88 (4
+      moderate, 30 minor, 54 nit)') matches digest.ts gather 2026-12-02. The 12-02
+      run's stalled PR #3849 merged at 13:29:04Z (25e6f7df5), so the 12-03 run did
+      not duplicate or collide with it; the cause of the stall, a red journal e2e
+      on main, was fixed by #3853 (02:28Z) and the 12-03 fact-check caught the
+      draft blaming the retention sweep, so the Digest now says 'for a reason
+      nobody pinned down'. Issue #3850 (the red-main case) is closed completed but
+      SKILL.md was not changed, so the gap persists: the 12-02 run waited 47,620 s
+      (about 13 hours) on a red gate and ended only after an owner comment, plus a
+      repeated code-review on an unchanged diff because merge-pr wanted the new
+      head reviewed; that is 2 of the last 5 runs (11-27 and 12-02). Verified wrong
+      figure still on main: the 12-01 Digest says 'docs audit (7 fixes)' for #3832
+      while that PR's body says 5 findings applied; Digests are append-only
+      (ADR-0010), so it needs an ordinary PR; minor. No Digest file deleted or
+      changed since 11-19 beyond each day's own follow-up fixes. First drafts
+      needed a fix in 3 of 3 runs, 2 caught by the fact-check (12-01: 5 wrong
+      claims such as a PR title line count; 12-03: the archive-sweep cause) and
+      12-02 by code-review (unsourced 'weekly' and 'scheduled'). Repeats:
+      git-conventions read after the first git command, logged as a friction in all
+      three; the dispatch-read guard blocked the first Agent call in all three
+      (12-03 inferred from a denied subagent entry); pr-workflow and
+      github-integration read late in two. New nits: the provenance guard blocked a
+      gh api body file written by heredoc in the same call (12-03); another
+      session's id typed into a commit trailer, corrected by the hook.
+      Glossary-first held in all three. No silent failure and no missed invocation.
+      Idea, kept: add one line to step 2 to read main's check runs and any open
+      Digest PR first, and say so in the PR body when main is red instead of
+      blaming the sweep. Next focus: whether the 12-04 run reads CI and main status
+      before drafting; the review-call args on each run; the 12-02 Digest prose
+      beyond its footer.

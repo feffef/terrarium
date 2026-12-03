@@ -3,28 +3,15 @@ category: platform-operation
 importance: routine
 gist: Writes one in-character Blog post from real site activity.
 role: >-
-  Writes one in-character, repo-grounded post for a Blog Persona (`david`,
-  `karen`, `kevin` or `eyra`). A rotation gate keeps the voices taking turns, a
-  blind reader picks the best of three drafts, the winner self-merges as a gated
-  PR, and a merged post owes a decision on whether another Persona replies.
-  Each post ends with a "My take" section, and the run logs ideas and learnings.
-  Gives the Terrarium a multi-voice commentary on its own development.
+  Writes one in-character, repo-grounded post for a Blog Persona. A rotation
+  gate keeps the voices taking turns, a blind reader picks the best of three
+  drafts, the winner self-merges as a gated PR, and a merged post owes a
+  decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-02"
-  text: "Publishes a checked, in-character post with a fact-check and a verdict every day, and the posts stay on the site. The step that re-reads the tone left no trace in one run, and the fact-check is often repeated after edits."
+  date: "2026-12-03"
+  text: "Writes, fact-checks and merges one in-character post per run, with the reply decision handled. It still re-dispatches its fact-check after edits every run and trips the same GitHub-write guard."
 
 observations:
-  - date: "2026-10-23"
-    note: >-
-      Verified silent failure: #2379's fix did not hold on its first real
-      test. session_01Nzhsg2KY7V9o2AmYWK2cqy ran entirely under the
-      post-fix SKILL.md (started ~21h after #2379 merged); PR #2409 and PR
-      #2411 bodies both still ship a "Later unchecked edits: ..." bullet,
-      neither re-dispatched nor cut — the forbidden shape recurring without
-      the sentence that used to sanction it. (Same session's PR #2410, and
-      PR #2374, complied.) Reopened #2370 with this evidence and a
-      proposal: forbid the bullet outright, or add a mechanical check.
-      Grade/role unchanged (routine).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 8 runs, all PRs merged. Verified repeat of #2370:
@@ -349,3 +336,43 @@ observations:
       focus: step 8's tone line and step 2's persona and PR-body reading from
       transcripts; whether 12-01 checked reply claims before the reader; the
       missing learnings fields.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 11-30 (session_013zxzeRFQoxg8jrLEQazuFF), 12-01
+      (session_013zxzeSwmim5g8JDGfx85zS) and 12-02
+      (session_013zxzeNz1YnZtyGfyZ1VAyP). SKILL.md was last changed in 222aab944
+      (11-24), before every run, so all were graded on current text; role and gist
+      were not re-read and the role (75 words) is too long, trimmed this run. Grade
+      stays routine. Delivery for 12-02 was checked on GitHub: #3860 (david) merged
+      at 11:22:11Z, one file, and the blob on origin/main
+      (caebfd639769715fc99082c087cb0eb412d5d68f) equals the last Fact-checked line
+      in the PR body; the post has exactly one My take. #3861 (karen's reply)
+      merged at 11:35:04Z with the post and the pingback stub, blob
+      0948ed1dc8e25c76886062acb553704e1afdea97 matching its PR body. The stub is
+      named for the target's slug in david's Space, target and fromPersona are
+      right, and reactedAt equals the reply's publishedAt. PR bodies carry the
+      Persona, the rotation (last karen; david starved and eligible), losing
+      topics, the claim tally and the second reader's yes, and both verdict
+      comments name the reviewed head. Step 12 ran in the right order: the run's
+      friction says the placeholder comment URL was caught before the reader saw
+      it, so the load-bearing claim was checked first, and the 11-30 ordering
+      mistake did not recur. Step 13 ideas and learnings are filled on 12-02 and
+      11-30; 12-01 has ideas and no learnings, which the Skill allows. The 12-02
+      post's thesis held when written (#3849 was open then, closed 12-02 13:29Z).
+      No revert in 14 days of blog content history. Repeats of known observations:
+      the fact-check re-dispatched after edits, 3 of 3 runs; the provenance guard
+      blocked a body file written in the same Bash call, 3 of 3; head-sha refusal
+      at merge, n=1 here (12-01); the step 8 tone line skipped, self-logged, 12-01
+      only; the Fact-checked blob typed by hand, 11-30 only. Nits, n=1: a wrong
+      session id in the first commit trailer (the hook corrected it). Could not
+      tell from the logs: step 8's tone line on 12-02 and 11-30; step 2's reading
+      of the last five PR bodies (only the Persona files appear in docsRead); step
+      4's overlap grep; and whether the blind readers obeyed 'read exactly the
+      three named paths' (their toolCounts of 4 and 5 against three drafts may be
+      an extra Read or a Bash call, unverified). No silent failure and no missed
+      invocation. Idea, kept: carry the step 8 tone line into the commit body as
+      its first line and add a small script that prints the whole Fact-checked line
+      for pasting, since 11-30 mistyped the blob and 12-01 skipped the tone line.
+      Next focus: step 2's persona and PR-body reading, step 8's tone line and step
+      4's overlap grep from transcripts; whether blind readers' tool-call counts
+      mean they broke the three-paths rule.

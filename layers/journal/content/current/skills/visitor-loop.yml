@@ -3,14 +3,13 @@ category: platform-operation
 importance: routine
 gist: Sends test visitors through the site and files what they find.
 role: >-
-  The visit run: three Sonnet visitors (one blind, two informed) each
-  browse one rotating part of a live build through a different lens. It files
-  verified bugs as issues and logs ideas and learnings for `harvest`; it
-  changes no code and opens no PR. An idea that contradicts a line in
-  `decisions.md` is dropped, so rejected ideas stay rejected.
+  The visit run: three Sonnet visitors (one blind, two informed) each browse
+  one rotating part of a live build through a different lens. It files verified
+  bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
+  idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-02"
-  text: "Runs informed visitors across a focus each day, checks their claims against the source, and files real bugs that get fixed. It sometimes confirms intended behaviour as a bug and its homepage focus crawls too little."
+  date: "2026-12-03"
+  text: "Files verified, well-written bugs that get fixed fast and correctly files nothing when claims fail. Visitors still waste crawl budget on query variants and ignore the context list as a route."
 
 observations:
   - date: "2026-10-25"
@@ -341,3 +340,45 @@ observations:
       touched. Next focus: step 4's issue body against issue-tracker.md's
       "Filing an issue" format on the next filed issue, and whether the next
       homepage run (12-05) still wanders.
+  - date: "2026-12-03"
+    note: >-
+      Behaviour check, runs 12-02 blog (session_013zxzeRvus1zEAfrkw12ymR), 12-01
+      atlas (session_013zxzeQATdWheSdokB6rMnV) and 11-30 homepage
+      (session_013zxzeRnaomkhThVSvNrsX8); the three logs were read in full and
+      checked with gh api and git log origin/main. SKILL.md's last change,
+      d34ce517c, predates 12-01 04:15Z, so 12-02 ran on current text; 11-30
+      predates d34ce517c and febe884bb. Role (59 words) trimmed this run; gist
+      current. Grade stays routine. Delivery held in all three. 12-02: #3863 filed
+      16:06:52Z with labels bug, ready-for-agent and area:blog, the session header
+      on line one, the URL, the 8 links measured at 15px, source lines
+      theme.css:417-420 and index.vue:166-178, a proposed fix and a Not claimed
+      section; it was closed completed on 12-02 at 19:21Z by PR #3870 ('Blog: give
+      thread links a 24px tap target'). 12-01 filed nothing and said so: every
+      finding was dropped with a reason (lowercase field-note voice, PhaseNote
+      'next year', an accessibility snapshot showing a space), which is Step 3
+      working. 11-30's #3812 was verified last time (closed, fixed by #3816) and
+      not refetched. All three logs have prs [], a focus, per-lens yield, filter
+      misses, retros, ideas and learnings, and took 323, 263 and 317 s. No revert
+      in 14 days. Known repeats: git or fetch before git-conventions.md, 3 of 3,
+      with a new angle on 12-02 (the brief allows log, show and diff while
+      CLAUDE.md demands the read, so the guidance conflicts); built ideas listed as
+      open in the context file (12-02 persona strip and 404, 12-01 landing sentence
+      and now-marker; n=3 with 11-30); a body file written in the same call as gh
+      api blocked by the provenance guard, 12-02 and 11-30, costing three calls on
+      12-02; the context pages list luring informed visitors into sampling rather
+      than following links (12-02, and a breadth-first complaint on 11-30); the
+      homepage focus printing only '/' because context.ts:65 returns ['/'] (the
+      next homepage run is 12-05); triage-labels.md not named in step 4 and unread
+      in all 3 filing runs. New, minor: the 12-02 blind visitor spent its first
+      16-page crawl on ?tag= and ?view= variants; list-open-issues.ts prints JSON
+      with no label filter, so step 2's area filter needed ad hoc code (the
+      subagent grepped the script for 'area:' and found none); it ran
+      list-open-issues.ts before github-integration.md (nit); subagents inherit
+      CLAUDE.md's roughly 100-line startup block, unverified beyond the retro; the
+      log's claim that no open area:blog issues existed was not verified. No silent
+      failure and no missed invocation. Idea, kept: add one visitor-brief.md line
+      to count pages by distinct path, skip ?query variants, follow rendered links
+      rather than the context list, and exempt read-only log, show and diff from
+      the git-conventions read. Next focus: whether the 12-05 homepage run still
+      wanders; step 4's issue body against issue-tracker.md's filing format;
+      whether ideas.ts drops built ideas.
