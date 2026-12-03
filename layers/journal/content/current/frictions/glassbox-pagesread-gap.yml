@@ -19,3 +19,8 @@ occurrences:
     severity: minor
     description: "The run entry's pagesRead missed four pages the change touched or overlapped; the Spec and Standards reviewers caught it, not me."
     solution: "List pages the Where next swaps remove and the overlapping draft when writing pagesRead."
+  - session: session_013zxzeRxqwdGXYmSEKezZ5X
+    date: "2026-12-02"
+    severity: minor
+    description: "Run 1's pagesRead omitted pages the changed page links; the Spec reviewer caught it after the review, costing a read round."
+    solution: "Step 3 could list the pages a focus page links so they are read up front."

@@ -124,3 +124,18 @@ occurrences:
     severity: minor
     description: "Drafted notes with shortened or partly invented session ids, from subagent shorthand; I caught it by checking the scorecard before committing."
     solution: "Have audit-skills subagents report full session ids, or have the append step reject ids not found in the sessions folder."
+  - session: session_013zxzeRxqwdGXYmSEKezZ5X
+    date: "2026-12-02"
+    severity: nit
+    description: "I wrote a wrong session id in the first run entry and had to fix it before commit."
+    solution: "Have orient.ts print the run entry already filled in so it is pasted, not retyped."
+  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
+    date: "2026-12-02"
+    severity: nit
+    description: "I typed a wrong session id in my first commit trailer; the commit hook silently corrected it, so I could not tell the trailer check would have caught it."
+    solution: "Copy the id from the system prompt attribution line, as ADR-0017 says."
+  - session: session_013zxzeRi9eu6QbqyeCxNGt3
+    date: "2026-12-03"
+    severity: nit
+    description: "Typed another session's id in my first commit trailer; the commit hook silently corrected it, so I had to check the trailer landed."
+    solution: "Copy the id from the system-prompt trailer, not from gather output."

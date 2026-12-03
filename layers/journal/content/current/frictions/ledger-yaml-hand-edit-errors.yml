@@ -56,3 +56,13 @@ occurrences:
     severity: minor
     description: "My first apply script re-serialized every Inventory yml (1815 deleted lines) because the yaml library reflowed old block notes; I redid it as a text append."
     solution: "audit-skills could ship a small append-observation script so each run does not hand-roll one."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: minor
+    description: "Survey agent's shell-quoted python edit with an apostrophe emptied a ledger entry's cause; it caught this in git diff and restored it."
+    solution: "Have the survey brief say to edit causes only with ledger-set.ts --cause fed from a heredoc."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: minor
+    description: "Rewrote 14 Inventory files through the yaml library, which reflowed every untouched line into a 7,600-line diff; I reverted and redid the edit as text appends."
+    solution: "A small script in audit-skills that appends a note and replaces auditSummary and role by text would avoid the library reflow."

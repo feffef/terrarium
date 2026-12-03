@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The survey subagent reported the survey brief section 3 asks to label every candidate but cannot confirm 157 entries; append aborts on repeated sessions within one call."
     solution: "Say which subset to confirm in survey-brief section 3 (inside an open prune trial's territory, so left for the trial)."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "print-ledger-occurrence --append refuses a whole call when one session is already held; the survey agent needed --skip-held, which the brief mentions only in parentheses."
+    solution: "Make --skip-held the default or name it in survey-brief §2 step 1 as the normal path."

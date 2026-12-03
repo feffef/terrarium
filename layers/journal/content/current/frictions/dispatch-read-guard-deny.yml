@@ -146,3 +146,18 @@ occurrences:
     severity: minor
     description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; I read it and retried."
     solution: "The digest Skill step 3 could name dispatch-subagents before the fact-check spawn."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: minor
+    description: "Dispatched the Scout subagent before reading dispatch-subagents, which CLAUDE.md requires first; the dispatch-read guard denied the call once."
+    solution: "Read dispatch-subagents before writing any brief; the skill's own trigger line already says so."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Dispatched the first subagent before reading dispatch-subagents; the guard blocked the call and I read the Skill then."
+    solution: "Read dispatch-subagents at the start of a prune-trial run, since §2 and §4 always dispatch."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: minor
+    description: "Dispatched all 15 agents before reading dispatch-subagents; the dispatch-read guard blocked every call, so I read it and re-sent each call unchanged."
+    solution: "Read dispatch-subagents at the start of step 1, where the Skill first says to dispatch; add that pointer to audit-skills step 1."

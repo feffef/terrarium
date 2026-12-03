@@ -81,3 +81,8 @@ occurrences:
     severity: minor
     description: "The gate-edit guard blocked git add and the commit while pnpm gate:scoped ran, yet the Stop hook kept asking me to commit and push; I could only wait about ten minutes with the change uncommitted."
     solution: "Have the Stop hook skip, or say wait, while a gate run is active."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: minor
+    description: "Edited two pages while pnpm gate:scoped was running after review findings, so the gate aborted and had to be rerun, costing several minutes."
+    solution: "Wait for the gate notification before applying review fixes, then run the gate once on the final head."

@@ -1,9 +1,8 @@
 name: ledger-severe-count-breaks-journal-e2e
 surface: safe
 summary: "A journal e2e test that counts live Friction Ledger clusters went red when the content changed (an archive sweep, or the passing days), so a PR's scoped gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
-cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850: main's head gate failed before the sweep PR). Fix #3853 made both tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', a Digest or ledger-pruning PR that cannot self-merge."
+cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850: main's head gate failed before the sweep PR). Fix #3853 made both tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', a Digest or ledger-pruning PR that cannot self-merge. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff, covering the digest side (#3850); a red-main run started after 2026-12-02T21:02Z is a new occurrence."
 status: open
-ref: "issue #3850 (open): the digest side of a red main"
 related:
   - entry: rule-path-narrowing-breaks-pinned-test
     rule: That entry is a scoped gate passing and main going red after a rule-paths change; here the live content count fell under a test's threshold.
@@ -13,6 +12,12 @@ fixes:
   - pr: 3853
     date: "2026-12-02"
     summary: "Journal e2e Friction Ledger tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters, instead of needing more than 10 live."
+  - pr: 3871
+    date: "2026-12-02"
+    summary: "pr-workflow.md step 4 of closing a scheduled run PR: when the gate is red, check it on origin/main before blaming the diff and say which in the PR body."
+  - pr: 3873
+    date: "2026-12-02"
+    summary: "Widens that step to any session: read origin/main's check runs before blaming its diff when the gate is red on an unrelated test."
 occurrences:
   - session: session_013zxzeQvP65LvkFQhj7aneq
     date: "2026-12-02"

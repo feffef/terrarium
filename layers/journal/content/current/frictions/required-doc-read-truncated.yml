@@ -47,3 +47,8 @@ occurrences:
     severity: minor
     description: "Read only part of docs/agents/pr-workflow.md (the recipe) before opening the PR, not the whole doc as CLAUDE.md asks."
     solution: "Read it whole before opening the PR."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: nit
+    description: "Read only the first 150 lines of layers/glassbox/GLOSSARY.md before editing Glass Box pages, though tenant-glossary.md asks for its terms in full; the guard did not block."
+    solution: "Read the whole Tenant glossary with one Read before the first edit under the layer."

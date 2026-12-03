@@ -152,3 +152,13 @@ occurrences:
     severity: nit
     description: "Rewrote the harvest SKILL.md, which ADR-0005 governs, before reading its ADR; a post-edit hook then asked for it. The edit was already right, so no cost."
     solution: "Read the ADR for a Skill before the edit, not after the hook asks."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Edited the glassbox-curate Skill before reading ADR-0005 and ADR-0027, which the post-edit hook then demanded; the edits were already consistent."
+    solution: "Name ADR-0005 in the prune-trial Skill's step 3, or load the ADR rule on first read of a Skill."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: minor
+    description: "Retro, builder: PostToolUse read-in-full notices for ADR-0005/0015/0021/0029 fired after nearly every path-repoint edit; gh issue view 3868 failed 403 so the issue comment was never read."
+    solution: "Brief should give gh api repos/OWNER/REPO/issues/N/comments; hooks could skip pure path-string edits (unverified)."

@@ -159,3 +159,8 @@ occurrences:
     severity: nit
     description: "First Digest draft used the unsourced cadence word \"weekly\" and \"scheduled\", and a loose \"guards\" wording; fact-check and code-review caught them, I fixed them before the PR."
     solution: "Digest Skill could remind that session goals such as \"Weekly check\" are not cadence sources."
+  - session: session_013zxzeRi9eu6QbqyeCxNGt3
+    date: "2026-12-03"
+    severity: minor
+    description: "Drafted the Digest blaming the archive sweep for the red main, from a blog post and PR body; the fact-check caught it as wrong."
+    solution: "The digest Skill could tell authors to treat a cause named in a blog post as unverified until a commit or log shows it."

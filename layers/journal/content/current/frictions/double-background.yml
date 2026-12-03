@@ -162,3 +162,8 @@ occurrences:
     severity: nit
     description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
     solution: "None needed; the guards' messages were enough."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
+    solution: "prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call."

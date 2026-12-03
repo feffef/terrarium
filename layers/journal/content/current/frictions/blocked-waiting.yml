@@ -119,3 +119,13 @@ occurrences:
     severity: nit
     description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
     solution: "None needed; the guards' messages were enough."
+  - session: session_013zxzePPFJPXnYYrzMk2QFb
+    date: "2026-12-02"
+    severity: nit
+    description: "Foreground sleep to wait for reviewers was blocked by the harness; had to use Monitor instead."
+    solution: "audit-docs could say wait for subagent notifications, never sleep."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: nit
+    description: "Called ScheduleWakeup outside a /loop session; the loop-only guard denied it."
+    solution: "Waiting on subagents needs no wakeup; end the turn."

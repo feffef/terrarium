@@ -17,3 +17,8 @@ occurrences:
     severity: minor
     description: "Retro: the #3541 builder skipped step 1's pnpm install, so its first gate failed on missing node_modules; gate.log is written with > so the failed run's evidence was lost."
     solution: "rules() gate command: write each run to gate-<n>.log and run pnpm install --frozen-lockfile in the same command."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: nit
+    description: "The #3850 builder's first gate failed because its worktree lacked node_modules (builder-reported, unverified); it ran pnpm install and reran."
+    solution: "Add the pnpm install step to rules() in clear-backlog-build.js, as dispatch-subagents already says for briefs."

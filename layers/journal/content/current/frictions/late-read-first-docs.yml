@@ -545,3 +545,38 @@ occurrences:
     severity: nit
     description: "Ran git fetch and gh api before reading git-conventions.md and github-integration.md; hooks reminded me after the first call."
     solution: "Read both docs as the first action of any scheduled run that will use git or gh."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "I ran gh api before reading docs/agents/github-integration.md, so its late-read hint fired after my first GitHub call."
+    solution: "Read github-integration.md at the start of the Skill run; CLAUDE.md already requires it before the first GitHub call."
+  - session: session_013zxzeRvus1zEAfrkw12ymR
+    date: "2026-12-02"
+    severity: nit
+    description: "I ran git fetch (not on CLAUDE.md's read-only list) before reading git-conventions.md; the PostToolUse hook reminded me after. The doc showed the call was right."
+    solution: "No change; the existing hook reminder caught it with no cost."
+  - session: session_013zxzeNa3QGYceLJstkau2C
+    date: "2026-12-02"
+    severity: nit
+    description: "Ran read-only git log and ran fetch-style git commands before reading git-conventions.md and github-integration.md; the hooks reminded me afterwards and the docs showed the calls were fine."
+    solution: "None needed; the hook reminder caught it at no cost."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: minor
+    description: "Relabeled #3850 and #3863 ready-for-agent without reading docs/agents/triage-labels.md, which CLAUDE.md requires before labeling an issue."
+    solution: "Read it before any label write; clear-backlog section 2 could name triage-labels.md where it says to set the implied label."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: nit
+    description: "Ran git fetch before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command."
+    solution: "Read git-conventions.md alongside the other GitHub docs at session start."
+  - session: session_013zxzeRi9eu6QbqyeCxNGt3
+    date: "2026-12-03"
+    severity: nit
+    description: "Ran git fetch in the same command as a read, before reading all of docs/agents/git-conventions.md; a hook reminded me afterwards."
+    solution: "Read git-conventions.md first in the Skill's step 1."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: nit
+    description: "Ran git log and git show to draw conclusions, then gh api search, before reading git-conventions.md and github-integration.md; hooks reminded me after the fact."
+    solution: "audit-skills step 4 could name both docs before its first search; a known repeat across Skills."

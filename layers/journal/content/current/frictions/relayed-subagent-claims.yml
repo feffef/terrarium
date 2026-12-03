@@ -78,3 +78,13 @@ occurrences:
     severity: moderate
     description: "I treated most checker findings as verified from their reports, checking only a few counts (main's gate, issue states); step 2 says to check each against its cited source."
     solution: "Add a cheap source-check step or have a script re-verify cited counts; I recorded the rest as reports in the notes."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "My review briefs repeated the survey's unverified claims of 5 deleted entries and 42 appended entries; the spec reviewer found 4 and 38."
+    solution: "Verify each survey count against git diff before pasting it into a brief or PR body."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: moderate
+    description: "Relayed most subagent counts and some findings as checked without recounting, including calling the 12-01 digest figure 7 fixes verified wrong; the Spec reviewer and a PR body check showed it defensible."
+    solution: "Step 2 asks to check each finding against its cited source; a one-line source check per kept finding, written into the note, would have caught it before the first commit."

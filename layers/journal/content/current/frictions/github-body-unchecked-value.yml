@@ -39,3 +39,8 @@ occurrences:
     severity: minor
     description: "I typed the Fact-checked blob hash into the PR body by hand and dropped a character; merge-pr refused twice (unchecked-post) before I diffed it against git hash-object."
     solution: "blog-post step 11 should have a script print the Fact-checked line from git hash-object, to paste whole; a hand-typed hash is the same fabrication risk as a typed SHA."
+  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
+    date: "2026-12-02"
+    severity: nit
+    description: "Reply draft cited a placeholder comment URL (issuecomment-1) before I fetched the real one; caught before the reader saw it."
+    solution: "Fetch citation ids before drafting, not after."

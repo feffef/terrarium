@@ -87,3 +87,8 @@ occurrences:
     severity: nit
     description: "Stop hook asked me to push an unpushed commit twice while the push was already in flight or done."
     solution: "Hook could compare against origin after a push is running."
+  - session: session_013zxzeRxqwdGXYmSEKezZ5X
+    date: "2026-12-02"
+    severity: nit
+    description: "The Stop hook asked to commit uncommitted changes while a writer subagent was still editing, which would have committed half-done work."
+    solution: "Make the hook skip when a subagent is running in the checkout."

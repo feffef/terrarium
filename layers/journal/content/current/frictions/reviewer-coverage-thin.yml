@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Reviewer agents covered only a fraction of their assigned files, so most Live docs went unaudited this run."
     solution: "Split each lens into several narrower reviewers by file area."
+  - session: session_013zxzePPFJPXnYYrzMk2QFb
+    date: "2026-12-02"
+    severity: minor
+    description: "Reviewers B and C read only a few files each; Skills and most docs went uncovered in a 3-agent run."
+    solution: "Brief each reviewer with an explicit file list so coverage is spread, not self-chosen."

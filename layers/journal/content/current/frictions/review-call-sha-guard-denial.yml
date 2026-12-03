@@ -128,3 +128,18 @@ occurrences:
     severity: nit
     description: "First code-review call omitted the head sha and the review-call guard blocked it; I reran with verdict-line --review-call output."
     solution: "Run verdict-line --review-call before the Skill call, as pr-workflow says."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "First code-review call used args without the head sha; the review-call sha guard refused it and I reran with the printed args."
+    solution: "Paste the printed --review-call args whole into the first call."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
+    solution: "prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: nit
+    description: "First code-review call lacked the head sha and the review-call sha guard blocked it; I reran with the printed args."
+    solution: "Run verdict-line --review-call right before the call, as pr-workflow says."
