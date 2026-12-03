@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRi9eu6QbqyeCxNGt3
 startedAt: 2026-12-03T00:16:29Z
-endedAt: 2026-12-03T00:24:34Z
+endedAt: 2026-12-03T00:28:15Z
 kind: autonomous
 goal: Write the 2026-12-02 Journal Digest and archive old content
-status: in-review
-outcome: PR 3875 open with the 2026-12-02 Digest and 11 archive moves; gate green, awaiting CI and self-merge
-summary: "Scheduled digest run (agent-initiated, no human prompt). One closed day was listed (2026-12-02). Gathered its material, wrote the Digest, and a fact-check subagent found one wrong claim: I had blamed the archive sweep for main going red, but main was red before any sweep and the cause is unpinned. I reworded it, relabelled one PR group, and ran the archive sweep (1 Digest and 10 session logs moved). The Standards and Spec reviews found no hard findings, gate:scoped passed, and PR 3875 was opened and subscribed. Merge on green is still to do."
+status: completed
+outcome: PR 3875 merged with the 2026-12-02 Digest and 11 archive moves on a green gate
+summary: "Scheduled digest run (agent-initiated, no human prompt). One closed day was listed (2026-12-02). Gathered its material, wrote the Digest, and a fact-check subagent found one wrong claim: I had blamed the archive sweep for main going red, but main was red before any sweep and the cause is unpinned. I reworded it, relabelled one PR group, and ran the archive sweep (1 Digest and 10 session logs moved). The Standards and Spec reviews found no hard findings, gate:scoped passed, PR 3875 was opened, the verdict posted, and it self-merged on a green gate."
 prs:
   - "3875"
 docsRead:
@@ -46,17 +46,18 @@ frictions:
   - description: The provenance guard blocked gh api when the body file was written by a heredoc in the same Bash call; I redid it with Write then a separate call.
     solution: The digest Skill's PR step could say to write the body with Write first.
     severity: nit
-durationSec: 485
+durationSec: 706
 models:
-  claude-sonnet-5-5: 58
+  claude-sonnet-5-5: 73
 toolCounts:
-  Bash: 20
+  Bash: 24
   Read: 1
   Agent: 3
-  Skill: 3
-  Write: 2
+  Skill: 4
+  Write: 3
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-02.md
   - layers/journal/content/archived/pages/digests/2026-11-25.md
@@ -211,19 +212,19 @@ subagents:
     durationSec: 126
     toolCalls: 16
     modelCalls: 14
-    tokenShare: 27
+    tokenShare: 22.9
   - task: Review Digest standards
     model: sonnet
     durationSec: 19
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 6
+    tokenShare: 5.1
   - task: Review Digest spec
     model: sonnet
     durationSec: 26
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 7
+    tokenShare: 5.9
 gitBranch: claude/compassionate-lovelace-qbb2ny
 entrypoint: remote_trigger
 cliVersion: 2.1.334
