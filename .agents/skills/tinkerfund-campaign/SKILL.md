@@ -84,6 +84,8 @@ the tests a new Campaign disturbs.
 
 Content dates are offsets from "now" (`-12d`, `+36h`) and `prod` follows real
 time, so a Campaign holds its state forever: pick offsets for the state, not a date.
+Relative time in an Update ("a day left") is checked against that Update's own
+published offset and the Campaign's launch and end offsets, not the clock.
 
 - Scale: goal €8k–€40k, 150–4,000 Backers, Rewards €19–€149, Add-ons below the
   cheapest Reward.
