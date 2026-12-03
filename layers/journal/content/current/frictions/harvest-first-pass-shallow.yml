@@ -1,7 +1,7 @@
 name: harvest-first-pass-shallow
 surface: safe
 summary: A first harvest run stopped after a few clusters, or skipped a step of its Skill, so the owner had to challenge it before a real pass.
-cause: "The harvest Skill's steps are read and then compressed: the list is read in part, a learning is judged by the idea test, or the list-merges step is skipped, so a run files nothing or records no per-cluster result. PR #3106 made step 1 read the list whole and step 3 name the failed test; PR #3137 made the per-cluster record and the source read checked. The stop is a free-text stopped: line that any reason satisfies; step 2 used to put every product cluster before the first workflow one, so an early stop never checked a workflow cluster (#3680). PR #3707 (2026-11-26) dropped that ordering and its check so a stop covers both kinds. Signals: 'first pass stopped after about ten clusters', 'filed nothing', 'skipped the Skill's list-merges-since step', 'head -300'."
+cause: "The harvest Skill's steps are read and then compressed: the list is read in part, a learning is judged by the idea test, or the list-merges step is skipped, so a run files nothing or records no per-cluster result. PR #3106 made step 1 read the list whole and step 3 name the failed test; PR #3137 made the per-cluster record and the source read checked. The stop is a free-text stopped: line that any reason satisfies; step 2 used to put every product cluster before the first workflow one, so an early stop never checked a workflow cluster (#3680). PR #3707 (2026-11-26) dropped that ordering and its check so a stop covers both kinds. Signals: 'first pass stopped after about ten clusters', 'filed nothing', 'skipped the Skill's list-merges-since step', 'head -300'. The opposite slip also occurs: the step 2 rule to check 30 clusters when the quota is not filled made a run pad the pass with filler dropped clusters (2026-12-02)."
 status: on-trial
 ref: "Prune Trial opened 2026-12-01 (.agents/prune-trials.yml): territory .agents/skills/harvest/SKILL.md; issue #3729 (open) covers the free-text stop reason"
 related:
@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-26"
     summary: "Harvest step 2 drops the product-before-workflow ordering and the workflowSeen check, so a mid-way stop covers both kinds; the 3-workflow cap and a non-empty stopped: line stay."
 occurrences:
-  - session: session_013zxzeNYPwVfq4WoT28Nfuu
-    date: "2026-11-18"
-    severity: minor
-    description: "Did not read every source log whole before filing as step 4 requires; relied on the block summaries."
-    solution: "Budget the reads per Seedling before choosing the count."
   - session: session_013zxzeNr2qY7wyodkaD7vXX
     date: "2026-11-19"
     severity: minor
@@ -56,3 +51,8 @@ occurrences:
     severity: minor
     description: "Stopped clustering at 17 of 30 clusters with the quota unfilled, on my own judgement that the rest were workflow learnings."
     solution: "Held by the harvest-first-pass-shallow Ledger entry; the stopped line says why."
+  - session: session_013zxzeNa3QGYceLJstkau2C
+    date: "2026-12-02"
+    severity: minor
+    description: "The step 2 rule to check 30 clusters when the quota is not filled made me add filler dropped clusters to reach 30, though fewer real clusters existed."
+    solution: "Let the stop rule accept the list being exhausted; the harvest Skill is under an open prune trial, so not changed here."

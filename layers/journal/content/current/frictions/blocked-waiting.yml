@@ -19,16 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeSzFoDpB5RtwFTLdo8
-    date: "2026-11-18"
-    severity: nit
-    description: "A foreground sleep to wait on the gate was blocked by the harness; I ended the turn and used the completion notification instead."
-    solution: "Name Monitor or end-turn as the wait method in the audit-docs gate step."
-  - session: session_013zxzeNx4V4gWZvzs8HQ3sZ
-    date: "2026-11-18"
-    severity: nit
-    description: "I tried a foreground sleep to wait for the gate and it was blocked; CLAUDE.md says to end the turn."
-    solution: "End the turn after starting a background gate run."
   - session: session_013zxzeRsaSP4XhVGZDUk153
     date: "2026-11-19"
     severity: nit
@@ -119,3 +109,13 @@ occurrences:
     severity: nit
     description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
     solution: "None needed; the guards' messages were enough."
+  - session: session_013zxzePPFJPXnYYrzMk2QFb
+    date: "2026-12-02"
+    severity: nit
+    description: "Foreground sleep to wait for reviewers was blocked by the harness; had to use Monitor instead."
+    solution: "audit-docs could say wait for subagent notifications, never sleep."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: nit
+    description: "Called ScheduleWakeup outside a /loop session; the loop-only guard denied it."
+    solution: "Waiting on subagents needs no wakeup; end the turn."

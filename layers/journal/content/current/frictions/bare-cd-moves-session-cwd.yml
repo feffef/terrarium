@@ -11,11 +11,6 @@ fixes:
     date: "2026-10-25"
     summary: "dispatch-subagents §3 and clear-backlog-build.js now say run git as git -C <worktree-root>, never cd: the Bash tool keeps its cwd and parallel calls share it."
 occurrences:
-  - session: session_013zxzeNd9wP36dUYyykDdBv
-    date: "2026-11-18"
-    severity: nit
-    description: "Ran a worktree-scoped cd in a Bash call, moving the main session's working directory into a builder's worktree until the next call."
-    solution: "Use absolute paths with git -C only, as dispatch-subagents says; no new text needed."
   - session: session_013zxzeQwgxgxjDKMhS9WDVG
     date: "2026-11-19"
     severity: nit
@@ -56,3 +51,13 @@ occurrences:
     severity: nit
     description: "The shell's working directory kept resetting between calls, so several commands ran from a wrong folder or needed absolute paths."
     solution: "Use absolute paths from the start."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: minor
+    description: "A bare cd into the dispatched worktree moved my session cwd there; later commands ran from it until I cd'd back, and log-session would have refused from it."
+    solution: "Use git -C and absolute paths for a subagent's worktree, never cd."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: nit
+    description: "Ran git worktree remove from a shell whose cwd was that worktree; the call errored on the vanished cwd and the second removal had to be re-issued."
+    solution: "dispatch-subagents section 5 could say: cd to the main checkout before removing a worktree you ran commands in (verdict-line.ts and merge-pr.ts need the worktree)."

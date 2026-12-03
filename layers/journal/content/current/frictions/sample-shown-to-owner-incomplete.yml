@@ -1,13 +1,11 @@
 name: sample-shown-to-owner-incomplete
 surface: safe
-summary: "A sample shown to the owner was flawed or incomplete in a way the agent could have seen first (a duplicated title or link, a cropped screenshot, one colour scheme), costing a revised round. see: built-before-owner-decided-ui (the UI was built before the owner saw any sample); preview-shot-cannot-clip-or-seed (the tool could not clip or seed the shot)."
+summary: "A sample shown to the owner was flawed or incomplete in a way the agent could have seen first (a duplicated title or link, a cropped screenshot, one colour scheme), costing a revised round. see: built-before-owner-decided-ui (the UI was built before the owner saw any sample)."
 cause: "Before the owner confirms a sample the agent does not check it against the template, the full page or both colour schemes, so the owner catches a duplicate label, a top-only screenshot or a light-mode-only shot and the sample is redone. Signals: 'the sample showed the title twice', 'two links to the same page', 'screenshots showed only the top', 'light mode only', 'caught by the owner'."
 status: open
 related:
   - entry: built-before-owner-decided-ui
     rule: UI built before the owner settled labels or saw any sample; here a sample was shown but was flawed.
-  - entry: preview-shot-cannot-clip-or-seed
-    rule: The preview tool could not clip one element or seed state; here the agent chose a partial or single-scheme shot.
 notes: |-
   2026-12-01 design: a verifying-ui-changes.md bullet dropped: --scheme, --full and #anchor already exist in preview.ts shot; three of four are nits; the duplicate-title check is judgement a doc line does not enforce
 occurrences:

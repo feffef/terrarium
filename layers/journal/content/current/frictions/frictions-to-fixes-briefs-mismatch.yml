@@ -99,3 +99,8 @@ occurrences:
     severity: minor
     description: "survey-brief.md still names mcp__github__ tools and a ToolSearch for them, which no longer exist; the survey agent had to improvise with gh api."
     solution: "Rewrite survey-brief.md's GitHub lines for gh api, pointing at docs/agents/github-integration.md."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: minor
+    description: "Survey brief names mcp__github__ tools and a ToolSearch that no longer exist; the survey agent had to fall back to gh api on my note."
+    solution: "Rewrite survey-brief.md line 10 to say gh api REST and the scripts/github helpers."

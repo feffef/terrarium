@@ -33,11 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzePBxPjfMQRm8C4FwqZ
-    date: "2026-11-18"
-    severity: minor
-    description: "I relayed the explore agent's stale claim 'max tag count is 12, not 82' in Q1 without re-running the count; the sample later showed bugs 82, so the claim was wrong."
-    solution: "Re-run a counted staleClaim myself before putting it in a question (CLAUDE.md verify-before-state); explore results should carry the command."
   - session: session_013zxzeSbz6S2A8goaq25ibN
     date: "2026-11-19"
     severity: minor
@@ -78,3 +73,13 @@ occurrences:
     severity: moderate
     description: "I treated most checker findings as verified from their reports, checking only a few counts (main's gate, issue states); step 2 says to check each against its cited source."
     solution: "Add a cheap source-check step or have a script re-verify cited counts; I recorded the rest as reports in the notes."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "My review briefs repeated the survey's unverified claims of 5 deleted entries and 42 appended entries; the spec reviewer found 4 and 38."
+    solution: "Verify each survey count against git diff before pasting it into a brief or PR body."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: moderate
+    description: "Relayed most subagent counts and some findings as checked without recounting, including calling the 12-01 digest figure 7 fixes verified wrong; the Spec reviewer and a PR body check showed it defensible."
+    solution: "Step 2 asks to check each finding against its cited source; a one-line source check per kept finding, written into the note, would have caught it before the first commit."

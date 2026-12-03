@@ -11,3 +11,8 @@ occurrences:
     severity: minor
     description: "gate:scoped failed on validate-skill-cadence because a note said a Skill runs daily; this cost a fix commit, a second review round and two more gate runs."
     solution: "State the never-say-when convention in audit-skills step 5 where notes are written, instead of only in the validator."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: minor
+    description: "Wrote daily, weekly and a clock time into notes and summaries against the never-say-when convention; validate:content and the Standards reviewer caught them, costing a follow-up commit and a second review round."
+    solution: "Step 5 could state the convention beside the role word limit, or run validate-skill-cadence before the commit."

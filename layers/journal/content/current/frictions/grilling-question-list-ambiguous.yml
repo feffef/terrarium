@@ -31,3 +31,8 @@ occurrences:
     severity: nit
     description: "I read the owner's reply '1a ... a 6a' as 5a and left Q7 unanswered, so one extra confirmation round was needed before the build."
     solution: "Number every option line in the grilling format and ask Q7-style catch-alls as a separate final message."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: nit
+    description: "My Q2 was a yes/no, but the owner answered 2b, mapped onto the wrong question; it cost a clarifying round."
+    solution: "Give every grilling question lettered options, even yes/no ones, so answers like 2b are unambiguous."

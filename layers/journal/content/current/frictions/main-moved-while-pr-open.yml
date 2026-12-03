@@ -1,0 +1,37 @@
+name: main-moved-while-pr-open
+surface: safe
+summary: "A PR waited open while main moved, so merging main in raised a conflict or a new head, and the review and gate ran again on an identical diff. see: parallel-prs-same-file-conflict (sibling PRs of one run overlapped); merge-pr-review-args-amend-after-printing (the head moved by the author's own amend or rename)."
+cause: "Between a branch's review and its merge, main gains commits (another PR, a session log, a second trial entry at the same file end); the owner's merge ask or a conflict forces a merge of main, merge-pr.ts sees a head with no review in the transcript or a diff that no longer fits an Own-read, and the full two-agent review and a gate run repeat, or a hand-resolved conflict takes two rounds. Signals: 'merge of main made a new head', 'no review in my transcript', 'the PR sat two days', 'main moved twice', 'merging main added a 337-line session log'."
+status: tracked
+ref: "#3878"
+related:
+  - entry: parallel-prs-same-file-conflict
+    rule: That entry is overlapping branches of one run that conflict after the first merges; here a single PR meets main's own movement.
+  - entry: merge-pr-review-args-amend-after-printing
+    rule: That entry is a head moved by the author's own amend or rename after the review call printed; here main's commits moved it.
+occurrences:
+  - session: session_013zxzeNZ2doHMspgvFuBVZs
+    date: "2026-12-01"
+    severity: nit
+    description: "The PR sat two days and main edited the same memory page meanwhile, so the owner's merge request met a conflict I then resolved."
+    solution: "Land memory-page cleanups quickly or keep them small; the curate loop edits this page every run."
+  - session: session_013zxzeSBkpqj3pRx9JcX5mF
+    date: "2026-12-01"
+    severity: minor
+    description: "Main moved twice while the PR was open, so prune-trials.yml (both trials append at the file end) and a ledger entry conflicted; two resolution rounds plus a gate rerun each time."
+    solution: "Trial entries could go in a per-trial file or at a sorted position so parallel trials stop colliding."
+  - session: session_013zxzeQvP65LvkFQhj7aneq
+    date: "2026-12-02"
+    severity: minor
+    description: "merge-pr.ts refused because the merge of main made a new head with no review in my transcript, so I re-ran a full two-agent code-review on an unchanged Digest diff."
+    solution: "Let verdict-line or merge-pr accept a clean main-merge when the diff against origin/main is identical to the reviewed one."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: minor
+    description: "After the owner's merge ask the merge commit changed the head, so the whole review round (two subagents) and a gate run had to repeat for an identical diff."
+    solution: "Let a clean merge of main into a reviewed branch count as covered by the earlier review when the PR's own diff is byte-identical (verdict-line or merge-pr could check that)."
+  - session: session_013zxzeRxqwdGXYmSEKezZ5X
+    date: "2026-12-02"
+    severity: minor
+    description: "merge-pr refused an Own-read verdict because merging main added a 337-line session log to the diff since the reviewed sha, costing a second code-review round."
+    solution: "Have merge-pr.ts count only the PR's own files against the reviewed sha, or document merging main before the review."

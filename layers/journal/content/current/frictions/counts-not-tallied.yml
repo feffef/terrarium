@@ -71,3 +71,8 @@ occurrences:
     severity: minor
     description: "I wrote -155 words in the trial entry by hand; wc -w gave -234 (1172 to 938). Both reviewers caught it."
     solution: "Compute the delta with a command before writing it, as the Skill says for the line delta."
+  - session: session_013zxzePYFYFXbny7PXn4DET
+    date: "2026-12-02"
+    severity: nit
+    description: "A note in the pushed commit said the close-session role was cut to 47 words when the script printed 44; found only after the second review, needing another commit and CI round."
+    solution: "Generate word counts in notes from the apply script instead of typing them."

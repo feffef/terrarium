@@ -17,16 +17,6 @@ notes: |-
   2026-10-28 design: another digest Skill line dropped: it already says to read ADR-0010 before the first Digest; the hint is the designed backstop and the late read changed nothing. dropped: a guard would be Human-only.
   2026-10-30 design: change the hint or its rules' paths (issue #2575's candidates) dropped: all Human-only files; 85 of 86 late reads changed nothing, 0 'no' verdicts, so the cost is one call
 occurrences:
-  - session: session_013zxzePBxPjfMQRm8C4FwqZ
-    date: "2026-11-18"
-    severity: nit
-    description: "The ADR-0008 read-in-full hook fired after my first Journal page edit, so the ADR was read after the edit; it did not change the edit."
-    solution: "Load rules that govern a page file when it is read, not only after the first edit."
-  - session: session_013zxzeRjfC32pkbUMmiaMnN
-    date: "2026-11-18"
-    severity: nit
-    description: "The ADR read-first demand for the edited SKILL.md arrived in a hook note after the Edit; the rule can't order a step before the read that loads it, so three ADRs were read after editing."
-    solution: "Mention in clear-backlog's SKILL.md header that ADR-0005, 0022 and 0027 govern it, so a session can read them before editing; or accept the late read."
   - session: session_013zxzeQwgxgxjDKMhS9WDVG
     date: "2026-11-19"
     severity: nit
@@ -152,3 +142,13 @@ occurrences:
     severity: nit
     description: "Rewrote the harvest SKILL.md, which ADR-0005 governs, before reading its ADR; a post-edit hook then asked for it. The edit was already right, so no cost."
     solution: "Read the ADR for a Skill before the edit, not after the hook asks."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Edited the glassbox-curate Skill before reading ADR-0005 and ADR-0027, which the post-edit hook then demanded; the edits were already consistent."
+    solution: "Name ADR-0005 in the prune-trial Skill's step 3, or load the ADR rule on first read of a Skill."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: minor
+    description: "Retro, builder: PostToolUse read-in-full notices for ADR-0005/0015/0021/0029 fired after nearly every path-repoint edit; gh issue view 3868 failed 403 so the issue comment was never read."
+    solution: "Brief should give gh api repos/OWNER/REPO/issues/N/comments; hooks could skip pure path-string edits (unverified)."

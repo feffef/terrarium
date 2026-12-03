@@ -1,9 +1,9 @@
 name: gh-api-body-path-refused-by-provenance-guard
 surface: guard-or-hook
 summary: "The provenance guard refused a gh api call whose body file path sat in a shell variable or whose file was written in the same command, so the call was redone with a literal path. see: github-mcp-tools-retired (no MCP tool, so gh api was the only route)."
-cause: "scripts/hooks/github-provenance-guard.ts reads a -F body=@path file before the command runs; github-integration.md (Local CLI vs cloud session) says the path must be literal and the file written in an earlier Bash call. Sessions that use gh api for lack of MCP tools write the file in the same command or pass $VAR, so the guard cannot read it and denies the call; the cost is one retry, up to five calls redone. Signals: 'the provenance guard blocked', 'body path came from a shell variable', 'file was written in the same Bash command', 'a literal path passed'. PR #3818 (2026-11-30) documents the accepted body forms; a session started after 2026-11-30T23:46Z that is still refused is a new occurrence."
+cause: "scripts/hooks/github-provenance-guard.ts reads a -F body=@path file before the command runs; github-integration.md (Local CLI vs cloud session) says the path must be literal and the file written in an earlier Bash call. Sessions that use gh api for lack of MCP tools write the file in the same command or pass $VAR, so the guard cannot read it and denies the call; the cost is one retry, up to five calls redone. Signals: 'the provenance guard blocked', 'body path came from a shell variable', 'file was written in the same Bash command', 'a literal path passed'. PR #3818 (2026-11-30) documents the accepted body forms; a session started after 2026-11-30T23:46Z that is still refused is a new occurrence. PR #3872 (2026-12-02T21:01Z) reworded the guard's deny message and the ADR-0017 rule to allow gh api when the tools are absent; a session started after that and still told to use MCP by the guard is a new occurrence."
 status: tracked
-ref: "issue #3815 (open): the guard's block message is a human-merged follow-up to PR #3818"
+ref: "issue #3815 (open): PR #3872 fixed the guard message, ADR-0017 rule and ADR; the Skills' MCP wording (harvest, guest-intake, guest-build) is left alone by the owner's pick"
 related:
   - entry: github-mcp-tools-retired
     rule: The MCP tools were absent and the session lost turns finding that out; here gh api was in use and the guard refused the body path.
@@ -11,6 +11,9 @@ fixes:
   - pr: 3818
     date: "2026-11-30"
     summary: "github-integration.md now gives the gh api body forms the guard accepts (inline, or a literal absolute path to a file written in an earlier Bash call)."
+  - pr: 3872
+    date: "2026-12-02"
+    summary: "Provenance guard message, the ADR-0017 rule and ADR text say use the GitHub tools if present, else gh api, and point to github-integration.md for the recipe (USE_MCP renamed WRITE_PATH)."
 occurrences:
   - session: session_013zxzeQiHZqbKT2G45BUAda
     date: "2026-11-30"
@@ -92,3 +95,53 @@ occurrences:
     severity: nit
     description: "Passed a shell variable path as the gh api body file; the provenance guard blocked it until I used a literal absolute path."
     solution: "Name the literal-path rule in the audit-skills issue-filing step."
+  - session: session_013zxzeNXyPEuBn2xVpZT89c
+    date: "2026-12-02"
+    severity: nit
+    description: "I put a shell variable in the -F body=@ path of gh api; the provenance guard blocked the call and I had to retype the absolute path."
+    solution: "Use the literal absolute path in the first call, as github-integration.md says."
+  - session: session_013zxzePPFJPXnYYrzMk2QFb
+    date: "2026-12-02"
+    severity: nit
+    description: "gh api comment body path built with a shell variable was blocked by the provenance guard; retried with a literal path."
+    solution: "github-integration.md could say the -F body=@path must be literal, no variables."
+  - session: session_013zxzeP4Si8iBK4C7zS6d57
+    date: "2026-12-02"
+    severity: nit
+    description: "Wrote the PR body with a heredoc in the same Bash call as gh api; the provenance guard refused it, so the body went through the Write tool and a later call."
+    solution: "Write the body file in an earlier call, as github-integration.md says."
+  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
+    date: "2026-12-02"
+    severity: nit
+    description: "The provenance guard refused gh api -F body=@file when the file was written by a heredoc in the same Bash call, then again after the Bash call was blocked; the Write tool plus a separate call worked."
+    solution: "github-integration.md already says to write the file in an earlier call; the heredoc-in-same-command case could be named."
+  - session: session_013zxzePpGCnGwprqKNaWNzt
+    date: "2026-12-02"
+    severity: nit
+    description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
+    solution: "prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call."
+  - session: session_013zxzeRvus1zEAfrkw12ymR
+    date: "2026-12-02"
+    severity: minor
+    description: "My gh api issue call was blocked by the provenance guard because the body file was written in the same command (the blocked command never wrote it), costing three calls."
+    solution: "In .agents/skills/visitor-loop/SKILL.md step 4 and docs/agents/github-integration.md: with no MCP tools, write the body with Write first, then call gh api -F body=@file alone."
+  - session: session_013zxzeNa3QGYceLJstkau2C
+    date: "2026-12-02"
+    severity: minor
+    description: "First gh api issue post used a shell variable for the body path and was blocked by the provenance guard; reposted with literal paths, one call per issue."
+    solution: "Harvest step 4 should say to use a literal body path with gh api when MCP tools are absent (held by an open issue on GitHub instructions without the tools)."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: minor
+    description: "Two PR-creation calls built the body in a shell variable; the provenance guard failed closed and told me to use MCP tools that do not exist here."
+    solution: "Land the #3872 wording and re-read the inline -f body recipe in github-integration.md before the first gh api write."
+  - session: session_013zxzeRi9eu6QbqyeCxNGt3
+    date: "2026-12-03"
+    severity: nit
+    description: "The provenance guard blocked gh api when the body file was written by a heredoc in the same Bash call; I redid it with Write then a separate call."
+    solution: "The digest Skill's PR step could say to write the body with Write first."
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: nit
+    description: "Two gh api calls with the body path in a shell variable were blocked by the provenance guard; I re-ran with the literal absolute path."
+    solution: "audit-skills step 4 could say the body file path must be literal in the gh api command."

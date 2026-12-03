@@ -86,3 +86,8 @@ occurrences:
     severity: nit
     description: "Retro (Spec reviewer): Standards and Spec reviewers raised the same duplicate-regex and glossary-split findings, so round 1 cost twice for overlapping items; the useful Spec-only find was the missing screenshot."
     solution: "Tell the Spec reviewer in reviewPrompt() to skip duplicates and test gaps the Standards axis owns."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: nit
+    description: "Retro (reviewers, unverified): Standards and Spec both re-found the same small wording nits on an 8-line doc diff, so the second axis was duplicate cost."
+    solution: "In clear-backlog-build.js, allow one combined review for diffs under about 15 changed lines; the small flag currently needs the stricter simple-change test."

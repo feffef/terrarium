@@ -33,11 +33,6 @@ fixes:
     date: "2026-12-01"
     summary: "glassbox-curate step 7.4 sends a sentence changed for a review finding back through step 5 (writer) and step 6.1 (claim checker) before the push (closes #3825)."
 occurrences:
-  - session: session_013zxzeQbSZQ554vFZiT2f2D
-    date: "2026-11-18"
-    severity: major
-    description: "Ended the turn mid-loop twice with budget left, so the user had to say I stopped mid run; the Skill's Loop step says to continue until the budget is spent."
-    solution: "Read the Loop step at every Land and never end the turn while budget remains and a focus is open."
   - session: session_013zxzeNfqQhFTf6j6WBEjgF
     date: "2026-11-22"
     severity: minor

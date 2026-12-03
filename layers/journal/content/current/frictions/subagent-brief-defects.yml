@@ -49,11 +49,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzeNd9wP36dUYyykDdBv
-    date: "2026-11-18"
-    severity: minor
-    description: "My typescript-7 brief said to add each alias 'if required' and did not require showing each dependency was exercised; the first build added two inert packages and cost a fix round."
-    solution: "Brief template for dependency trials: each added package needs a command showing something uses it, or it is dropped."
   - session: session_013zxzePUNdDXiqJrj8m6Bjs
     date: "2026-11-19"
     severity: nit
@@ -159,3 +154,13 @@ occurrences:
     severity: nit
     description: "Retro, Spec reviewer: brief told it to read the layer GLOSSARY and open screenshots, useless on a diff with neither; it could not check the real gh api command shape (unverified)."
     solution: "Have the builder paste one real gh api PR-open command into decisions.md, or say none exists; make glossary and screenshot steps conditional."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: minor
+    description: "My #3863 brief called the #3557 inline-block pattern the existing no-shift pattern; it pushed dates under wrapped titles, costing a measurement and a fix round."
+    solution: "A brief should say a pattern was proven only for short single-line links, and require a before/after row-height measurement up front."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: moderate
+    description: "My build brief said repoint every consumer excluding only journal and blog; the builder repointed three pinned Glass Box pages, a reviewer flagged them, and the builder reverted them."
+    solution: "Brief template in clear-backlog-build.js rules() should say pinned-revision Tenant pages are left to glassbox-update, and name the gh api issue-read command."

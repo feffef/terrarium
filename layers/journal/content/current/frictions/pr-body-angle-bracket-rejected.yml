@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-11-17 design: add a PR-body line. dropped: github-integration.md already says to fence them, a guard denies it, and it costs one retry.
 occurrences:
-  - session: session_013zxzeNYPwVfq4WoT28Nfuu
-    date: "2026-11-18"
-    severity: nit
-    description: "Altered a quoted entry in one Seedling to dodge check-body's bare angle bracket rule instead of fencing it as the template says."
-    solution: "Fence the quote in a code block."
   - session: session_013zxzeRcU6k3FNodWxgCMJg
     date: "2026-11-20"
     severity: nit

@@ -19,3 +19,8 @@ occurrences:
     severity: nit
     description: "My Q7 text promised no visible layout shift, but my own after-sample shifted the next line about 8px; I only saw it when I viewed the screenshots."
     solution: "Measure the position of the next element in the sample before writing a no-shift promise into a question."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: minor
+    description: "Retro (builder, unverified): the brief asked to measure the 24px and no-shift claim at 390px, but fast checks and decisions.md steered it to typecheck plus e2e; a reviewer found the shift."
+    solution: "In clear-backlog-build.js rules(), make before/after measurement for any CSS layout change a numbered step recorded in decisions.md."

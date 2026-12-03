@@ -41,3 +41,13 @@ occurrences:
     severity: minor
     description: "Retro (Glass Box reviewers): the builder's 390px evidence was a 15500px-tall full-page shot plus a crop of two boxes, so the 12px label check could not be verified from files."
     solution: "Require the builder to save a whole-diagram 390px crop and write the computed label size into decisions.md."
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: nit
+    description: "Retro (Spec reviewer): it could only flag 'not measured' as unverified because decisions.md never said whether a browser measurement was taken."
+    solution: "Have reviewPrompt() in clear-backlog-build.js require decisions.md to state any measurement taken, or none."
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: minor
+    description: "Retro, Spec reviewer: full diff output truncated at 41.9KB; told not to run validate:content so check results stayed unverified claims."
+    solution: "reviewPrompt() in clear-backlog-build.js: pre-list changed files so reviewers slice the diff."

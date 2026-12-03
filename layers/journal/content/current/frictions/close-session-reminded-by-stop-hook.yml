@@ -7,8 +7,6 @@ ref: "Comes from close-session-bypassed-by-hand-log, fix PR #2937"
 related:
   - entry: close-session-bypassed-by-hand-log
     rule: The owner had to ask for the log, or the session wrote it by hand.
-  - entry: merge-close-hint-fires-without-merge
-    rule: A hook said a PR merged when it had not, or the session merged none.
 notes: |-
   2026-12-02 survey: issue #3824 closed completed 2026-12-01T10:30:24Z after PRs #3837 and #3836 (recorded in fixes); status reset from tracked.
 fixes:

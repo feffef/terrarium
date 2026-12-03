@@ -9,21 +9,6 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzePDuDw1pEuTakjKjF7
-    date: "2026-11-18"
-    severity: nit
-    description: "I typed a made-up session id into a commit message file before noticing the hook adds the real trailer; no commit used it."
-    solution: "Never write the trailer by hand; the commit-msg hook supplies it."
-  - session: session_013zxzeQty154cpRRShQjRhX
-    date: "2026-11-18"
-    severity: nit
-    description: "Drafted the issue header with a session id typed from memory; it was wrong. get_session gave the right id before the issue was posted."
-    solution: "Print the session id once from get_session at the start of the run and reuse it."
-  - session: session_013zxzePDgqR59VAHUMyVxvA
-    date: "2026-11-18"
-    severity: nit
-    description: "Hand-edited the session id in a commit message file with several sed calls and mangled it; dropped the line and let the commit-msg hook add the trailer."
-    solution: "Never type the trailer; the hook adds it."
   - session: session_013zxzeRsaSP4XhVGZDUk153
     date: "2026-11-19"
     severity: minor
@@ -124,3 +109,18 @@ occurrences:
     severity: minor
     description: "Drafted notes with shortened or partly invented session ids, from subagent shorthand; I caught it by checking the scorecard before committing."
     solution: "Have audit-skills subagents report full session ids, or have the append step reject ids not found in the sessions folder."
+  - session: session_013zxzeRxqwdGXYmSEKezZ5X
+    date: "2026-12-02"
+    severity: nit
+    description: "I wrote a wrong session id in the first run entry and had to fix it before commit."
+    solution: "Have orient.ts print the run entry already filled in so it is pasted, not retyped."
+  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
+    date: "2026-12-02"
+    severity: nit
+    description: "I typed a wrong session id in my first commit trailer; the commit hook silently corrected it, so I could not tell the trailer check would have caught it."
+    solution: "Copy the id from the system prompt attribution line, as ADR-0017 says."
+  - session: session_013zxzeRi9eu6QbqyeCxNGt3
+    date: "2026-12-03"
+    severity: nit
+    description: "Typed another session's id in my first commit trailer; the commit hook silently corrected it, so I had to check the trailer landed."
+    solution: "Copy the id from the system-prompt trailer, not from gather output."
