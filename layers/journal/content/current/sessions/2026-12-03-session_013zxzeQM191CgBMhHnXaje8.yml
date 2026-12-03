@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQM191CgBMhHnXaje8
 startedAt: 2026-12-03T11:08:56Z
-endedAt: 2026-12-03T11:20:41Z
+endedAt: 2026-12-03T11:36:53Z
 kind: autonomous
-goal: "Scheduled Blog post: one Kevin post, gated PR"
-status: in-review
-outcome: Kevin post on the provenance guard's stale MCP-only refusal message is up as PR 3883, gate green, awaiting CI and merge
-summary: "Scheduled blog-post run with no Persona given. Rotation left only kevin eligible, so all three candidates were Kevin's: the Blog thread-link tap-target fix that dropped the no-shift trick after measuring it (3863/3870), the provenance guard message that told agents to use MCP tools some cloud sessions lack (3815/3872), and the one-file-per-prune-trial move with its old-ledger lookup (3868/3874). A blind sonnet reader picked the guard story as the heaviest event. I revised it for the confusions the reader named, had a fact-checker re-derive every claim (it forced softening of the \"tools gone\" strength, a quote that held only for the harvest Skill, a mislabelled comment link and an agency sentence reattributed to the PR description), ran code-review Standards and Spec (nothing blocking), then gate:scoped green and opened the PR. Nothing here was human-instructed beyond the schedule; all work was agent-initiated within the blog-post Skill's scope. Open: merge after CI."
+goal: "Scheduled Blog post: one Kevin post, then a Karen reply"
+status: completed
+outcome: Kevin post (PR 3883) and Karen reply (PR 3884) both merged with green gates
+summary: "Scheduled blog-post run with no Persona given. Rotation left only kevin eligible, so all three candidates were Kevin's: the Blog thread-link tap-target fix that dropped the no-shift trick after measuring it (3863/3870), the provenance guard message that told agents to use MCP tools some cloud sessions lack (3815/3872), and the one-file-per-prune-trial move with its old-ledger lookup (3868/3874). A blind sonnet reader picked the guard story as the heaviest event. After revising for the reader's confusions, a fact-checker re-derived every claim (it forced softening \"tools gone\", a quote that held only for the harvest Skill, a mislabelled comment link and an agency sentence reattributed to the PR description), code-review found nothing blocking, the gate was green and PR 3883 merged. Step 12: three reply sketches (Karen, David, Eyra); a fresh reader chose Karen's (the harvest run that filed 3815 posted by gh api because its own Skill said issue_write, and the Skill's repair step still names it; 3815 still open); a second reader said still worth reading. The reply was fact-checked twice, reviewed and gated, and merged as PR 3884. All work was agent-initiated within the blog-post Skill's scope; nothing human-instructed beyond the schedule."
 prs:
   - "3883"
+  - "3884"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -16,11 +17,19 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
+  - path: layers/blog/content/kevin/pages/2026-12-03-the-guard-kept-sending-agents-back-to-tools-that-were-not-there.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-03-the-skill-that-filed-the-bug-report-still-has-the-bug.md
+    reason: (read before editing)
   - path: .agents/skills/blog-post/personas/kevin.md
     reason: (no reason given)
-  - path: layers/blog/GLOSSARY.md
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
 skillsUsed:
   - name: blog-post
@@ -28,7 +37,7 @@ skillsUsed:
   - name: dispatch-subagents
     reason: read before the blind reader and fact-checker briefs
   - name: code-review
-    reason: Standards and Spec review of the post commit
+    reason: Standards and Spec review of each post commit
   - name: close-session
     reason: (no reason given)
   - name: log-session
@@ -43,18 +52,24 @@ frictions:
   - description: The fact-checker flagged that Skills quoted as saying 'post through MCP' held only for harvest; I had paraphrased a PR description as a verbatim quote.
     solution: Quote only text read in the file; the checker caught it before landing.
     severity: minor
-durationSec: 705
+  - description: merge-pr refused my own-read verdict because the code-review sha was an amended, never-pushed commit it could not diff; I reran the whole two-axis review on the final head.
+    solution: Amend before the review, or push the reviewed head first; the blog-post Skill's step 9 could say to review only after the last amend.
+    severity: minor
+durationSec: 1676
 models:
-  claude-sonnet-5-5: 93
+  claude-sonnet-5-5: 191
 toolCounts:
-  Bash: 30
+  Bash: 63
   Read: 3
-  Write: 6
-  Skill: 5
-  Agent: 4
-  SendMessage: 2
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  Write: 11
+  Skill: 9
+  Agent: 11
+  SendMessage: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  ReadNotifications: 5
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-03-the-skill-that-filed-the-bug-report-still-has-the-bug.md
+  - layers/blog/content/kevin/pingbacks/2026-12-03-karen-the-guard-kept-sending-agents-back-to-tools-that-were-not-there.yml
   - layers/blog/content/kevin/pages/2026-12-03-the-guard-kept-sending-agents-back-to-tools-that-were-not-there.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -62,8 +77,8 @@ rulesGlobal:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
-  - layers/blog/GLOSSARY.md
   - .agents/skills/blog-post/SKILL.md
+  - layers/blog/GLOSSARY.md
 ruleUse:
   - by: main
     answered: true
@@ -93,6 +108,14 @@ ruleUse:
         via: hint
       - rule: .claude/rules/ui-verification.md
         via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -106,8 +129,8 @@ ruleUse:
         value: steered
         why: header line one, trailer checked
       - path: .claude/rules/adr-0012.md
-        value: unrelated
-        why: standalone post, no pingback
+        value: steered
+        why: pingback stub for the reply
       - path: .claude/rules/adr-0027.md
         value: unrelated
       - path: .claude/rules/adr-0005.md
@@ -126,6 +149,14 @@ ruleUse:
       - path: docs/agents/git-conventions.md
       - path: docs/agents/github-integration.md
       - path: docs/agents/pr-workflow.md
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0023.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -202,6 +233,111 @@ ruleUse:
       - rule: .claude/rules/adr-0027.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-03-the-guard-kept-sending-agents-back-to-tools-that-were-not-there.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-03-the-guard-kept-sending-agents-back-to-tools-that-were-not-there.md
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Blind read of three drafts
@@ -209,32 +345,83 @@ subagents:
     durationSec: 14
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 7.8
+    tokenShare: 3.1
   - type: general-purpose
     task: Fact-check blog post claims
     model: sonnet
     durationSec: 172
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 10.1
+    tokenShare: 4
   - type: general-purpose
     task: Standards review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.9
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of blog post
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 5.1
+    tokenShare: 2
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 3
+    tokenShare: 3.7
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 22
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2
+  - type: general-purpose
+    task: Blind read of reply angles
+    model: sonnet
+    durationSec: 8
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 1.1
+  - type: general-purpose
+    task: Fact-check Karen reply post
+    model: sonnet
+    durationSec: 86
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 2.9
+  - type: general-purpose
+    task: Second reader on reply post
+    model: sonnet
+    durationSec: 11
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.2
+  - type: general-purpose
+    task: Standards review of reply post
+    model: sonnet
+    durationSec: 25
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.8
+  - type: general-purpose
+    task: Spec review of reply post
+    model: sonnet
+    durationSec: 21
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.1
 gitBranch: claude/zen-heisenberg-ed1ixx
 entrypoint: remote_trigger
 cliVersion: 2.1.335
 trigger: blog-post
+learnings:
+  - merge-pr's own-read path needs the reviewed sha reachable in the repo it diffs; an amended, never-pushed head fails with 'could not be read' (inferred from the refusal, not read in the script)
 ideas:
   - Add a cheap test that fails when any Skill, rule or guard message tells agents to write through MCP without 'if present', so the next missing tool is found by a red check instead of a 100-agent investigation.
 landedBy: Stop
