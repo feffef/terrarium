@@ -80,9 +80,12 @@ none, both.
      must print `ok`.
    - Post it through MCP `issue_write` with that title, the label
      `ready-for-human` and its area labels (`auto-triage`'s "Area labels").
+     Without the GitHub tools, use `gh api` with `-F body=@/absolute/path` (the
+     checked file) instead.
    - `harvest check-posted <number> <file>` must print that the issue stores the
      checked keys. On a mismatch, repair once with `issue_write` update and the
-     file's full body (an update replaces the description) and check again; if
+     file's full body (an update replaces the description; `gh api` works the
+     same, `-F body=@/absolute/path`) and check again; if
      it still fails, stop the run naming the issue.
    Done when every filed issue's stored keys equal its file's keys and you have
    listed every number.

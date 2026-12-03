@@ -107,7 +107,8 @@ rendered page. Then `scripts/ui/preview.ts stop <pid>`.
 
 For each bug, give its URL, what breaks, how you confirmed it, and a
 proposed fix. Add the *amend #N* bugs to their issue as one comment per issue
-(`add_issue_comment`; never edit the issue body). Group the other bugs that
+(`add_issue_comment`, or `gh api` with the ADR-0017 header when the GitHub tools
+are absent; never edit the issue body). Group the other bugs that
 are closely related (one page or component, or one fault across pages) and
 file one issue per group, labelled `needs-triage`, with a body per
 `docs/agents/issue-tracker.md`'s "Filing an issue".
