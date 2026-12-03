@@ -1,0 +1,211 @@
+schemaVersion: 1
+session: session_013zxzeSpq1XUaNowBYKM1r8
+startedAt: 2026-12-03T16:02:43Z
+endedAt: 2026-12-03T16:07:52Z
+kind: autonomous
+goal: "Scheduled visitor-loop: three visitors tour the Journal"
+status: completed
+outcome: Journal toured by three visitors; one bug filed (#3887), ideas and learnings logged
+summary: "Scheduled run, no human prompts. Focus row 2 (Journal, entry /t/journal/current). Built origin/main, served the production preview, wrote a context file (pages, merged PRs, ideas of the last week; no open area:journal issues) and sent a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet, briefs assembled by script from visitor-brief.md, passed as file paths). Yield: blind 7 findings + 3 ideas (mostly wording/jargon, tap targets, stale history page); editor 8 findings + 3 ideas; UI tester about 9 findings + 3 ideas. Sorting: one confirmed bug, filed as #3887 (Skill pages overflow to 443-701px at 390px once Audit observations is opened; I measured it myself on 4 pages). Dropped: footer lacking Marquee/Commons (decisions.md: footer stays five sites), the UI tester's claim that the 404 page has no Journal link (it links / and /t/journal/current; not reproduced), 11-26 and 11-27 identical chart rows (not checked, unverified). Filter misses: the UI tester repeated three already-logged ideas it had judged stale; the blind visitor's tap-target counts and the editor's tile-vs-chart window gap (494 vs 530) are left as ideas. Retros: blind - crawler took deepest links first so 9 of 16 pages were Skill pages, add a breadth-first line to the brief; editor - context.md pages list carries about 70 archived-digest URLs of noise and the brief gives no launchChromium import; UI tester - brief says nothing on measuring closed details open or on launchChromium returning a wrapper (chromium.ts:97)."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: read before first dispatch
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: context.ts prints every archived Digest URL (~1,400), so the editor's context file was mostly noise for a visit starting at /current.
+    solution: Cap or group archived pages in .agents/skills/visitor-loop/scripts/context.ts output.
+    severity: minor
+  - description: visitor-brief.md gives no launchChromium import path or return shape; two visitors guessed (m.browser ?? m, absolute path).
+    solution: Add the import line and return shape to .agents/skills/visitor-loop/visitor-brief.md.
+    severity: minor
+  - description: visitor-brief.md says nothing on measuring overflow with every details open; the UI tester found the one real bug only by forcing them open.
+    solution: Add 'open every details before the overflow scan' to the measure bullet in .agents/skills/visitor-loop/visitor-brief.md.
+    severity: minor
+  - description: Blind visitor's link order was unconstrained, so 9 of 16 pages were thin Skill pages and sessions/digests went unseen.
+    solution: Add 'breadth-first by page type, at most 3 of a type' to the blind access wording in visitor-brief.md.
+    severity: minor
+  - description: No script assembles the three briefs from visitor-brief.md; I wrote a throwaway Python substituter by hand, and the build took several minutes with a blocked sleep chain.
+    solution: Add a brief-assembly script under .agents/skills/visitor-loop/scripts/ and note the build time in SKILL.md step 1.
+    severity: minor
+  - description: A gh api issue call with body file written in the same blocked Bash command failed twice with the provenance guard before I used Write.
+    solution: State in visitor-loop SKILL.md step 4 to write the issue body with Write first, then call gh api -F body=@path.
+    severity: nit
+durationSec: 309
+models:
+  claude-sonnet-5-5: 63
+toolCounts:
+  Bash: 22
+  Skill: 3
+  Monitor: 2
+  Agent: 3
+  Write: 2
+  ToolSearch: 1
+  SendMessage: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed bug only, no branch or PR
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: issue body led with provenance header
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 170
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 10.1
+  - task: Informed content editor
+    model: sonnet
+    durationSec: 172
+    toolCalls: 14
+    modelCalls: 13
+    tokenShare: 16.8
+  - task: Informed UI tester
+    model: sonnet
+    durationSec: 169
+    toolCalls: 18
+    modelCalls: 13
+    tokenShare: 14.5
+gitBranch: claude/lucid-heisenberg-cjvhy7
+entrypoint: remote_trigger
+cliVersion: 2.1.335
+trigger: visitor-loop
+learnings:
+  - "Closed details elements hide horizontal overflow: a default-state scrollWidth scan misses the Journal Skill pages' Audit observations overflow until every details is opened."
+ideas:
+  - "[UI tester] /t/journal/current/skills/<name>: audit notes carry session UUIDs inside running prose, wrapping into a ragged column. Move ids to a trailing Sessions line or link them, so the notes read as sentences."
+  - "[blind, content editor] /t/journal/current: the Frictions tile says 530 for the last week while the chart beside it sums to 494 (it stops at yesterday), and no window is printed. Caption the tile and chart with their windows so the numbers do not look contradictory."
+  - "[UI tester] /t/journal/current: tap targets under 24px (about 21 on home, 38 on history, 33 on Skills), e.g. the blk and runs chips and the Skill list links. Add padding or min-height so phones can hit them."
+  - "[UI tester] /t/journal/current: the Ideas tile button wraps its arrow alone on a second line at 390px. Shorten the label or use nowrap so the pill reads cleanly."
+  - "[blind, content editor] /t/journal/current/history: says every count is as of 11 November, three weeks old. Add a since-then line from the live counts so the story is not stale beside live tiles."
+  - "[content editor] /t/journal/archived/digests/<date>: the archived Digest page heads only with the ISO date while current Digests head with the weekday date, and the body format differs. Use the same heading so a reader moves between them without a jolt."
+  - "[content editor] /t/journal/current/skills/close-session: shows '0 ideas from sessions it started' on essential Skills used in nearly every session. Hide zero rows so it does not read as dead data."
+  - "[UI tester] Page titles on Journal pages end in the slug (The Journal · journal/current; Digest — 2026-12-02 · journal/current). Use 'Journal' as the suffix and a spelled-out date so browser tabs read plainly."
+  - "[UI tester] All Journal pages: no skip-to-content link, and the first Tab lands on the breadcrumb with a default 1px outline. Add a skip link and a stronger focus-visible outline for keyboard users."
+  - "[content editor] /t/journal/current/frictions: clusters read as internal notes (fail-closed guard, provenance-guard, fan-out). Open each cluster with one plain sentence on what went wrong so a newcomer can follow."
+landedBy: Stop
