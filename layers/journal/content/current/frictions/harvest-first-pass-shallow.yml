@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-26"
     summary: "Harvest step 2 drops the product-before-workflow ordering and the workflowSeen check, so a mid-way stop covers both kinds; the 3-workflow cap and a non-empty stopped: line stay."
 occurrences:
-  - session: session_013zxzeNr2qY7wyodkaD7vXX
-    date: "2026-11-19"
-    severity: minor
-    description: "The Skill gives no rule for stopping early on budget; I stopped with the quota unfilled and wrote an ad hoc stopped line in the checks file."
-    solution: "Say in step 2 what to write when the run stops for cost, or make evidence cheap enough that it never happens."
   - session: session_013zxzeRcU6k3FNodWxgCMJg
     date: "2026-11-20"
     severity: moderate

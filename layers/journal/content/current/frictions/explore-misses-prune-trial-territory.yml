@@ -2,7 +2,7 @@ name: explore-misses-prune-trial-territory
 surface: safe
 summary: An explore or planning agent proposed or confirmed edits without checking whether the text sits inside an open Prune Trial's territory, so the owner or orchestrator found the conflict only after answers or a choice.
 cause: "Observed: explore agents picked or confirmed edits in pr-workflow.md-type territory without grepping .agents/prune-trials/ (ADR-0027), so the owner or orchestrator found the conflict later (an extra question round). Signals: 'open prune trial', 'territory', an extra owner question round."
-status: open
+status: tracked
 occurrences:
   - session: session_013zxzePwjv3XdSkJk234ciJ
     date: "2026-12-02"

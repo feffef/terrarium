@@ -2,7 +2,7 @@ name: visitor-context-file-noise
 surface: safe
 summary: "The Journal visitor loop's context file listed far more than the visitors needed (a 245-line pages list, about 1,400 Digest URLs), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.)"
 cause: "Observed: the visitor context file listed a 245-line pages list and about 1,400 archived Digest URLs (context.ts); source not read by this survey. Signals: 'context file', 'context.ts', 'Digest URL', visitors sampling URLs."
-status: open
+status: tracked
 related:
   - entry: visitor-loop-brief-gaps
     rule: The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.

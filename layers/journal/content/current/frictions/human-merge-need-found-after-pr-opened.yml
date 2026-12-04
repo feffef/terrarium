@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-19"
     summary: "pr-workflow.md's pre-PR section now asks the author to name the test or gate step that would fail on a regression, else add a test or expect a human merge (ADR-0004)."
 occurrences:
-  - session: session_013zxzePBiGUC5ThCkjDhzN7
-    date: "2026-11-19"
-    severity: nit
-    description: "Told the owner an edit to a Skill needed no Trusted-user approval and was probably not Human-only, without checking; the PR then needed a human merge anyway for untestable behaviour."
-    solution: "Check pr-workflow step 1 (a test that fails on regression) before saying who merges."
   - session: session_013zxzeT6Ss7hjULbaTx2PS2
     date: "2026-11-23"
     severity: minor

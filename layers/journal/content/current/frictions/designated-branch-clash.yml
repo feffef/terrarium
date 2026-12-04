@@ -12,11 +12,6 @@ notes: |-
   2026-10-20 design: a repo doc granting pushes to other branches dropped: the harness pins one pushable branch and a repo doc cannot grant that; issue-tracker.md already says to flag it upfront and ask.
 fixes: []
 occurrences:
-  - session: session_013zxzePPb9GTvLBJgGBgspQ
-    date: "2026-11-19"
-    severity: minor
-    description: "audit-docs requires two PRs but the session instructions name one development branch; I cut a second branch for the escalation PR."
-    solution: "Say in audit-docs and the system prompt that the escalation PR gets its own branch."
   - session: session_013zxzeNfqQhFTf6j6WBEjgF
     date: "2026-11-22"
     severity: minor

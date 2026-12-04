@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeQwgxgxjDKMhS9WDVG
-    date: "2026-11-19"
-    severity: minor
-    description: "design-brief.md says run §1 to §5 for each pick but gives no short form for a no-change pick; the survey brief omits the ledger commit hash and the create-entry recipe, and its §2.5 does not cover a tracked entry whose issue closed with no PR."
-    solution: "Add a one-line no-change answer to design-brief, and the hash and create recipe to survey-brief."
   - session: session_013zxzeQEGaun1DYXBUuVEmu
     date: "2026-11-20"
     severity: minor
