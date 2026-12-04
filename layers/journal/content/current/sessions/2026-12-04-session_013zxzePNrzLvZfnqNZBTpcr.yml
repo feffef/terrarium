@@ -1,0 +1,184 @@
+schemaVersion: 1
+session: session_013zxzePNrzLvZfnqNZBTpcr
+startedAt: 2026-12-04T16:02:42Z
+endedAt: 2026-12-04T16:06:45Z
+kind: autonomous
+goal: Visitor-loop run on the Midden
+status: completed
+outcome: "Three visitors toured the Midden; one contrast bug filed as #3906, ideas and learnings logged"
+summary: "Scheduled agent-initiated run, no human prompts. Focus (row 3): midden. Built and served the production preview, wrote a context file, sent a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet). Yield: blind 7 findings and 3 ideas; editor 8 findings and 3 ideas; UI tester 6 findings and 3 ideas. Sorted: 1 bug confirmed (faint muted text colour rgb(162,144,111) on rgb(236,226,202), about 2.4:1, filed as #3906); inline-link tap targets dropped as not a bug (WCAG 2.5.8 exempts inline links in prose; I measured 3-5 inline links under 24px per page); the Stores duplicate seasons, jump list, bogus-cause note, condition-key wording and the Latest finds legend were already logged in the last week and dropped; the Elsewhere footer is ruled by decisions.md. Wording ideas and a few new ideas went to the log. Filter misses: none found; I did not check the UI tester's skip-link claim (only 6 Tabs observed), so it is unverified and left out. Retros: all three said the context file's line \"/t/midden/trench/... (+6 more pages)\" hides which pages exist (context.md line 14, from context.ts); the blind visitor's crawl counted ?cause= variants as pages and could not read the UI doc that scripts/lib/chromium.ts points to; the UI tester wanted a launchChromium import example in the brief; the editor noted the 900-word cap conflicts with citing every count."
+prs: []
+docsRead:
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: brief the three visitors
+  - name: log-session
+    reason: write this log
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: context.ts prints '/t/midden/trench/… (+6 more pages)'; two visitors could not tell which pages exist and crawled blind to coverage.
+    solution: Print the full page list in .agents/skills/visitor-loop/scripts/context.ts, or cap lines higher.
+    severity: minor
+  - description: A single Bash call that wrote the issue body with a heredoc and ran gh api was blocked by the provenance guard; the body file was never written, so a retry failed too.
+    solution: "Say in .agents/skills/visitor-loop/SKILL.md step 4: write the body with the Write tool first, then post with -F body=@literal-path in a separate call."
+    severity: minor
+  - description: Visitor brief has no counting rule for crawled pages (query variants counted as pages) and no launchChromium usage line; blind access cannot read the UI doc the chromium.ts header names.
+    solution: Add a one-line import example and 'strip the query string when counting pages' to .agents/skills/visitor-loop/visitor-brief.md.
+    severity: nit
+  - description: I ran git fetch before reading docs/agents/git-conventions.md; the hook flagged it late, and fetch is not in CLAUDE.md's read-only list.
+    solution: Add fetch to the read-only git commands in CLAUDE.md, or have the visitor-loop Skill say to read git-conventions.md first.
+    severity: nit
+durationSec: 243
+models:
+  claude-sonnet-5-5: 53
+toolCounts:
+  Bash: 19
+  Agent: 3
+  Write: 2
+  ToolSearch: 1
+  SendMessage: 3
+  Read: 1
+  Edit: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: issue body header; guard blocked shell-built body
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR, only issue
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 111
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 13.5
+  - task: Informed content editor
+    model: sonnet
+    durationSec: 111
+    toolCalls: 10
+    modelCalls: 10
+    tokenShare: 16.6
+  - task: Informed UI tester
+    model: sonnet
+    durationSec: 115
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 13.5
+gitBranch: claude/lucid-heisenberg-za6jk5
+entrypoint: remote_trigger
+cliVersion: 2.1.336
+trigger: visitor-loop
+learnings:
+  - Midden's --midden-faint (#a2906f, layers/midden/app/assets/theme.css:53) is used by about 20 rules and its colour is pinned by layers/midden/tests/e2e/midden.spec.ts:141; any contrast fix must update that test.
+  - A gh api body from a file must be written in an earlier call with the Write tool and passed as -F body=@literal-absolute-path; a heredoc in the same Bash call blocks the whole command, so no file exists.
+ideas:
+  - "[content editor] /t/midden/trench/what-the-record-claimed: the report says 'the third onramp' and 'killed in one word' without saying what an onramp is. Add 'a proposed third Journal onramp (an explainer page for newcomers)', so a visitor from outside the Journal follows the find."
+  - "[content editor] /t/midden/trench/toward-the-defaults: the teaser says the root component was 'trimmed back toward' the defaults, but the find was removed whole and had never rendered (layers/midden/content/trench/pages/toward-the-defaults.md:3). Reword to 'removed after three days; it never rendered', so the teaser matches the cause."
+  - "[content editor] /t/midden/trench/short-lives: the intro says finds were taken down 'within a few weeks' but lists under two days, under four and about ten (layers/midden/content/trench/pages/short-lives.md:6). Say 'within ten days', so the intro matches its own numbers."
+  - "[content editor] /t/midden/trench/the-simpler-verdict: 'a sibling tenant's throwaway decision bench' does not name the Tenant, and lowercase 'tenant' differs from the glossary. Name the Tenant and use the glossary term, so the find is checkable."
+  - "[blind, content editor] /t/midden: the third Latest finds card (the tail-pipe guard) shows only a setup sentence, 'Some commands an agent runs take a long time' (layers/midden/content/trench/artifacts/the-tail-pipe-guard.yml:19). Lead each card note with what the find was and how it ended, so a visitor can choose a report from the card."
+  - "[blind] /t/midden: nothing says what the Terrarium or its owner is, and only an odd mid-page Tenant gloss helps. Add one plain sentence under the intro, 'an experiment where AI agents build small sites; the owner reviews the risky changes', so a stranger knows whose discarded work this is."
+  - "[blind] /t/midden/trench: cause chips total 29 across 16 reports, which confuses. Say '29 cause tags across 16 finds' beside the chips, so the numbers add up."
+  - "[UI tester] /t/midden/trench: after a cause filter, show the result count ('9 of 16') so the filter's effect is clear. The count is the new part of the logged unknown-cause idea."
+  - "[content editor] /t/midden/trench/<dig report>: each find could carry a 'how it was found' line (audit, review, retrospective), so a reader sees which checks surface dead entries."
+landedBy: Stop
