@@ -28,3 +28,8 @@ occurrences:
     severity: nit
     description: "The first check-clusters run rejected five clusters for wrong session counts; the errors gave no counts to copy."
     solution: "Have the helper print the expected count per cluster."
+  - session: session_013zxzeTApoFRwkhLAXexCgp
+    date: "2026-12-03"
+    severity: minor
+    description: "check-clusters demanded the failed test's own field on dropped clusters, which I wrote under other test names; a script patch was needed to rerun it."
+    solution: "Say in step 3 that a dropped cluster's evidence goes under the failed test's field name."

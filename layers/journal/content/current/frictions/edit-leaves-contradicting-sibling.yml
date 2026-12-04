@@ -24,16 +24,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzeRypyCMruPYBQnRskt
-    date: "2026-11-19"
-    severity: minor
-    description: "Raised the note length without grepping the consumers of observations; only code review found the 30,000-character budget in audit-skills.ts that would cut the history. CLAUDE.md says grep consumers in the same edit."
-    solution: "Grep the scripts that read a field (here observations in scripts/session/audit-skills.ts) before changing a limit on it."
-  - session: session_013zxzeRVd5oef56BLsas85y
-    date: "2026-11-19"
-    severity: minor
-    description: "The first writer-less fix left a contradicting watch bullet on the same page; only the Spec reviewer caught it."
-    solution: "After a fact edit, grep the page for the old phrasing before committing."
   - session: session_013zxzeSSEyKMAcAZESc5L4b
     date: "2026-11-20"
     severity: moderate
@@ -69,3 +59,8 @@ occurrences:
     severity: minor
     description: "A page cut left another guide page citing it for the cut fact; found only by the Spec reviewer, because no step greps inbound citations before the review."
     solution: "Step 6.4 of glassbox-curate should name a grep of the guide for the page's slug and title before the review, for every cut fact."
+  - session: session_013zxzePkHqJGTKXkuwtNbvr
+    date: "2026-12-03"
+    severity: minor
+    description: "Checker confirmed the auto-triage Tenant-list cut without finding tests/unit/area-labels.spec.ts, so the gate failed and a gate run was wasted."
+    solution: "Tell checkers to grep tests for any text a finding removes before verdict; audit-docs section 3 step 2."

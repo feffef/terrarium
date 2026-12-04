@@ -30,11 +30,6 @@ fixes:
     date: "2026-11-08"
     summary: "SKILL.md §2 files regression issues only for still-recurring entries at moderate or worse (top three of those); the ledger PR gets the simple-change review."
 occurrences:
-  - session: session_013zxzeQwgxgxjDKMhS9WDVG
-    date: "2026-11-19"
-    severity: minor
-    description: "SKILL.md sends the ledger PR to the simple-change test, but a 38-file ledger update can never pass it, so a full two-agent code-review ran on script-made data; the Skill never says whether that is intended."
-    solution: "State in frictions-to-fixes SKILL.md §5 that a script-made ledger PR gets code-review or a named lighter path."
   - session: session_013zxzeQEGaun1DYXBUuVEmu
     date: "2026-11-20"
     severity: minor
@@ -70,3 +65,8 @@ occurrences:
     severity: minor
     description: "code-review on the 80-file data-only ledger PR cost two subagents (about 190k tokens) and found only wording points; the simple-change test cannot apply to ledger PRs."
     solution: "Let a ledger-only PR that passes the ledger content spec take an own-read verdict, as frictions-to-fixes step 5.4 already implies."
+  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
+    date: "2026-12-03"
+    severity: nit
+    description: "Review found my survey-derived prune deleted five entries whose fixes were not handed on; the prune step's effect on fixes is not described in the Skill."
+    solution: "Say in the Skill that prune drops aged entries with their fixes, so reviewers do not flag it."

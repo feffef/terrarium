@@ -1,0 +1,16 @@
+name: explore-misses-prune-trial-territory
+surface: safe
+summary: An explore or planning agent proposed or confirmed edits without checking whether the text sits inside an open Prune Trial's territory, so the owner or orchestrator found the conflict only after answers or a choice.
+cause: "Observed: explore agents picked or confirmed edits in pr-workflow.md-type territory without grepping .agents/prune-trials/ (ADR-0027), so the owner or orchestrator found the conflict later (an extra question round). Signals: 'open prune trial', 'territory', an extra owner question round."
+status: tracked
+occurrences:
+  - session: session_013zxzePwjv3XdSkJk234ciJ
+    date: "2026-12-02"
+    severity: minor
+    description: "The explore agent picked option b for #3850 without checking whether pr-workflow.md sits in an open prune trial's territory; it admitted this, and I had to grep the trials file."
+    solution: "Have explore agents run trial-territory.ts on each result's files before they pick."
+  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
+    date: "2026-12-03"
+    severity: moderate
+    description: "Explore never flagged that three of the owner's wanted edits sat inside open prune-trial territory (ADR-0027); I learned it only after the answers, costing an extra question round."
+    solution: "Have clear-backlog-explore run trial-territory.ts on each result's files and return the overlap, so grilling asks it up front."

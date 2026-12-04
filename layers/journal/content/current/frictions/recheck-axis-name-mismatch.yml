@@ -3,9 +3,6 @@ surface: safe
 summary: A builder's re-check request named a review axis (Both, Standards) that the branch's reviewer set did not have, so the orchestrator had to map it by hand.
 cause: "Builders reply with 'recheck Both' or 'Standards' using the clear-backlog axis names, but a small branch has only a Both reviewer and a larger one has a Standards plus Spec pair, so the name is ambiguous or absent for the branch. Signals: 'recheck Both', 'asked for a Standards re-check', 'small Blog branch'."
 status: open
-related:
-  - entry: recheck-brief-thin
-    rule: That entry is a re-check brief too thin to judge a refusal; here the builder's requested axis name does not match the branch's reviewers.
 occurrences:
   - session: session_013zxzePVqgGH7hbNFvSCqQR
     date: "2026-11-21"

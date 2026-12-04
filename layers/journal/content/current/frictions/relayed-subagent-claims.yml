@@ -33,16 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSbz6S2A8goaq25ibN
-    date: "2026-11-19"
-    severity: minor
-    description: "The explore agent for #3483 said its PRs contradicted the Friction, but PR #3444 was opened 11 s after its commit and reviewed only afterwards; it never compared timestamps."
-    solution: "For a regression report, the explore brief should compare PR created_at with the review subagents' order or times before calling a premise false."
-  - session: session_013zxzeT9rFXvusQJoECfbbV
-    date: "2026-11-19"
-    severity: minor
-    description: "Two visitor claims were false (routines bars lacking aria; skills 0 sessions read as a 7-day window) and passed to me unchecked; only my own source and DOM checks caught them."
-    solution: "Ask visitors in visitor-brief.md to quote the element or text that backs each accessibility or count claim."
   - session: session_013zxzeRKMTCrTfnEGHcTwAZ
     date: "2026-11-21"
     severity: minor
@@ -83,3 +73,8 @@ occurrences:
     severity: moderate
     description: "Relayed most subagent counts and some findings as checked without recounting, including calling the 12-01 digest figure 7 fixes verified wrong; the Spec reviewer and a PR body check showed it defensible."
     solution: "Step 2 asks to check each finding against its cited source; a one-line source check per kept finding, written into the note, would have caught it before the first commit."
+  - session: session_013zxzeSmY5WhsyHodcLffzf
+    date: "2026-12-04"
+    severity: moderate
+    description: "Wrote most Inventory notes from subagent reports without recounting their counts, ids or tallies myself; only word counts, issue states and the #3729 evidence were checked directly."
+    solution: "Have a script recount word counts, PR states and ids per note, or limit notes to claims the audit itself verified."

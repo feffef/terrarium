@@ -11,16 +11,6 @@ fixes:
     date: "2026-11-20"
     summary: "clear-backlog-build common(b): one sentence says the first turn ends with the structured result and a resume message names the whole hand-off."
 occurrences:
-  - session: session_013zxzeSbz6S2A8goaq25ibN
-    date: "2026-11-19"
-    severity: minor
-    description: "Retro, 3 reviewers: round 1 returns findings via StructuredOutput but re-checks via a Bash-written JSON file plus a one-line reply, two contracts in one agent's life."
-    solution: "clear-backlog-build.js reviewPrompt(): state both return contracts up front in round 1."
-  - session: session_013zxzePUNdDXiqJrj8m6Bjs
-    date: "2026-11-19"
-    severity: minor
-    description: "Reviewers got three hand-off channels in one run (StructuredOutput in the brief, SubagentHandback and a findings file in later messages); five of them said it was unclear which to use."
-    solution: "State one hand-off channel once in reviewPrompt() in .claude/workflows/clear-backlog-build.js."
   - session: session_013zxzeTKSiBSmkCLfn4BYL6
     date: "2026-11-20"
     severity: minor

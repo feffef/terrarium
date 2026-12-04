@@ -1,0 +1,16 @@
+name: reviewer-first-diff-overflow
+surface: safe
+summary: A Standards reviewer ran an unfiltered diff of the branch whose 31 to 33 KB output was truncated or flooded its context.
+cause: "reviewPrompt() in .claude/workflows/clear-backlog-build.js told reviewers to read the whole 'git diff origin/main...HEAD' in one call, so a 31 to 33 KB diff printed at once and was truncated. Signals: 'first diff printed 33KB', 'dumped about 31KB', truncated into a file."
+status: tracked
+occurrences:
+  - session: session_013zxzeSxyedwqaPJSYYysAn
+    date: "2026-12-02"
+    severity: minor
+    description: "Retro, Standards reviewer: its first unfiltered diff dumped about 31KB; round-2 message named a triage file but not finding ids. One re-check only re-found a spacing nit."
+    solution: "reviewPrompt() in clear-backlog-build.js: give a per-path diff command and name finding ids in resume messages."
+  - session: session_013zxzeRsfePoV6gfiaYCKze
+    date: "2026-12-03"
+    severity: minor
+    description: "Retro, reviewers: the Spec reviewer read none of the docs its brief mandated and wrongly counted the opener in a quantitative pick; the Standards reviewer's first diff printed 33KB and was truncated into a file."
+    solution: "In clear-backlog-build.js reviewPrompt(): have Spec reviewers count only added or changed lines for a quantitative pick, and have reviewers start with git diff --stat then read per file."
