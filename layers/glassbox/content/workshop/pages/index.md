@@ -29,7 +29,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 None of these is false. Each can be fixed by rewriting the page.
 
 - **Installed skills.** *Wayfinder*: "HITL", "frontier" and "fog" are defined as a list after a short example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
-- **Web standards.** *SVG*: add a Why for the Tinkerfund byte budget (4096 for a figure, 1024 for an icon), from the owner's reason in `owner-decisions.md`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
+- **Web standards.** *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
 
 ### Waiting for owner decision
 
