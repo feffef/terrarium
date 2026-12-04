@@ -9,8 +9,8 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-03"
-  text: "Delivers its notes, grades and Inventory PR reliably. It still copies reviewer counts without recounting and types word counts by hand, and several role lines run past the stated limit."
+  date: "2026-12-04"
+  text: "Delivers a merged Inventory update every day, with notes that follow the format. It still relays subagent counts without recounting, and hand-edited notes cause rework."
 
 observations:
   - date: "2026-10-25"
@@ -383,3 +383,46 @@ observations:
       role check. Next focus: per-write order of the glossary read against the
       first Inventory edit (coarse docsRead order held again); whether the
       over-limit roles stay trimmed.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeNYn18EaafJDwrNHe9 (12-03) and
+      session_013zxzePYFYFXbny7PXn4DET (12-02); the running 12-04 run is excluded.
+      Both started after the last SKILL.md change (757933c5d, 11-28), so one text
+      applies. Delivery held. PR #3851 (12-02) merged as 898df92d2 and sits in git
+      log origin/main; its 46,100 s duration is the red-main wait the earlier note
+      covered. PR #3877 (12-03) merged as 24d51655e with 24 files, 10 under
+      routines and 14 under skills, matching the log's filesEdited. A script over
+      the merged tree found 14 notes dated 2026-12-03, each 405 to 467 words and
+      each ending "Next focus:", and auditSummary lines of 31 to 42 words. Issue
+      #3876 exists, is open, carries the session header and cites #3825 (closed
+      completed). Comment 7363672541 on #3729 exists with the header and its quote
+      matches the 12-02 harvest log (friction line 38). No revert in 14 days; the
+      only later commit is c536d7623, inside #3877. The glossary was first in
+      docsRead on 12-03, so the glossary-first check held for the fourth run;
+      per-write order is not visible. Next-focus check: at 24d51655e the
+      over-limit roles blog-post and glassbox-update (47 words each) are within
+      the limit, while glassbox-curate (51), harvest (51) and prune-trial (52) are
+      still one or two words over; nothing enforces the limit. Findings. Known
+      repeat, silent failure (sixth consecutive run): subagent counts and findings
+      are relayed without recounting. The 12-03 friction (moderate) says "Relayed
+      most subagent counts and some findings as checked without recounting"; the
+      12-02 friction says checker findings were treated as verified from their
+      reports. New, n=1: the 12-03 run dispatched all 15 checkers before reading
+      dispatch-subagents, and the guard blocked every call; the same happened on
+      11-20. SKILL.md step 2 does not point at that Skill. Repeats: git and GitHub
+      docs read after the first command; a shell-variable body path blocked by the
+      provenance guard (both runs); the first code-review call lacking a head sha
+      (both runs); hand-typed or hand-edited notes causing rework (12-03: a
+      yaml-library rewrite reflowed 14 files and was reverted, and
+      validate:content caught schedule words; 12-02's typed word count of 47
+      against a printed 44). The 12-03 subagent arithmetic reconciles: 14
+      checkers, one usage agent and two reviewers make 17 subagents, and the Agent
+      toolCount of 32 equals 15 blocked calls, 15 re-sent and 2 reviewers (the
+      log's arithmetic, not verified by event). Role and gist read current (47
+      words, no ids). Grade routine, unchanged: it is the scheduled Routine
+      itself. Idea, kept: add scripts/session/append-note.ts that appends a note
+      and auditSummary as text, rejects over 500 words, roles over 50 words and
+      schedule words, and prints word counts; about six earlier notes record the
+      same need. Next focus: per-write order of the glossary read against the
+      first Inventory edit, and whether the three roles at 51 to 52 words stay
+      trimmed.

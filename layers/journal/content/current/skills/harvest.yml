@@ -14,8 +14,8 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-03"
-  text: "Files well-formed Seedlings that get built and merged. Early or unstated stops persisted until the rewrite, and the rewrite may now push runs to pad their cluster list."
+  date: "2026-12-04"
+  text: "Files well-formed Seedlings that are built and merged. Since the stop-reason rewrite, runs pad their cluster count to meet it, and reading the digest still costs about 1,500 lines a run."
 
 observations:
   - date: "2026-11-13"
@@ -318,3 +318,41 @@ observations:
       checks files' stopped lines; whether the 12-02 clusters were really padded;
       not-planned duplicates by body; whether #3846 to #3848 and #3864 to #3867 get
       a green light.
+  - date: "2026-12-04"
+    note: >-
+      Watch for. (1) Stop reason: mixed. 12-03 failed ("32 clusters checked, 1
+      passed, 31 dropped", friction "every entry was checked with the quota
+      unfilled; I split clusters to reach 32 to write an honest form", so neither
+      stop form is true). 12-02 held on its face ("30 clusters checked", 6 of 10
+      filed) but admits "add filler dropped clusters to reach 30". 12-01 failed
+      ("stopped at 17 clusters, short of the 30 cap"; older text). (2) Seedlings
+      exist and are well formed: held (#3888; #3864 to #3869; #3846 to #3848, each
+      with the header, labels and sections; several already built). (3) No
+      whole-list read into context: couldn't tell; the digest was 1,556 lines yet
+      the run made 9 Read calls, and step 3 requires reading it all, so this item
+      is arguably mis-specified. (4) No duplicates: held on a title scan and a
+      body read (#3888 names #3887 as distinct); not-planned issues were not
+      searched. Behaviour check of session_013zxzeTApoFRwkhLAXexCgp (12-03, in
+      full), session_013zxzeNa3QGYceLJstkau2C (12-02) and
+      session_013zxzeRrwVLaM6QKyvtaJUd (12-01); ruleUse of the last two was not
+      read and the checks files are not in the logs, so every stopped line is
+      unverified. 12-03 and 12-02 ran on 2f4ec2024 (two stop forms); c317b78e8
+      (#3892, after all runs) added the gh api fallback, closing the earlier
+      repeat. New finding, a silent failure, n=2 on the current text: padding
+      clusters to reach 30 or 32 to satisfy the two-form rule, with no exit for an
+      exhausted list; I added the 12-03 evidence to open #3729 (comment
+      7397251512). Minor, n=1: check-clusters demanded the failed test's own field
+      on dropped clusters, so the run patched the script. Yield: 1 of 32 clusters
+      filed on 12-03, 6 of 30 on 12-02, 3 of 17 on 12-01; no retro Seedling on any
+      run, with reasons. Repeats: git-conventions and github-integration read late
+      (about 6 of 6); a body path blocked by the provenance guard; gh api used
+      when MCP tools were absent (now covered by c317b78e8); the 1,500-line digest
+      read in 3 of 3. No revert (only forward changes and prunes: #3841, #3892,
+      check-clusters errors). The harvest prune trial covers the stop text, so the
+      owner decides. Role and gist current by the previous note, not rechecked.
+      Grade routine, unchanged. Idea, kept: add a third stop form, stopped: list
+      exhausted, and have check-clusters reject any other stopped text; it removes
+      padding and makes every verdict checkable. Next focus: whether the digest
+      was read by Read or Bash, the checks files' stopped lines, not-planned
+      duplicates by body, whether #3847, #3848, #3865, #3866 and #3888 get
+      green-lit, and whether the 12-04 run exercises the gh api fallback.

@@ -9,8 +9,8 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-03"
-  text: "Every audited run left a completed log on main with its status, outcome and rule ratings in place. The one stale outcome seen on 11-28 has not recurred, and no run was missed."
+  date: "2026-12-04"
+  text: "Every session in the window has a completed, accurate log on main with rated rules. The condensed text shows no damage after five runs, and an open trial blocks one wanted improvement."
 
 observations:
   - date: "2026-10-25"
@@ -402,3 +402,48 @@ observations:
       says open; or cut step 3's rating prose in favour of --pending output. Next
       focus: PR diffs against summaries beyond archive counts; the full friction
       text of the nine moderate-friction runs.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of 34 runs (12-01 02:07Z to 12-04 00:15Z) plus three
+      non-users, by script over every log read with git show origin/main
+      (3a5fb997f after a fetch). Full text was read for the five post-prune runs
+      (SgF5PfTZNKKh6o7Pf, Spq1XUaNowBYKM1r8, TApoFRwkhLAXexCgp, RsfePoV6gfiaYCKze,
+      T99bTEdaz5d9qav5f); friction text for four other moderate runs; the rest
+      scanned by script for outcome, status and friction counts, not every
+      friction read. The 2c930e994 merge (#3885, 12-03 13:21Z) applies to those
+      five; the other 29 ran on the 6a44b6f80 and a209d9e57 text. No Watch for
+      section. Delivery held: all 34 logs exist on main with status completed,
+      landedBy Stop, and close-session and log-session in skillsUsed; 53 PR
+      numbers appear across the 37 logs and all are in the last 4000 main
+      subjects. Spot checks match: #3894 has 13 renames, #3875 11, #3886 is +5/-1
+      over two files. All 490 main-agent rule loads across the 37 logs carry a
+      rating (251 unrelated, 139 steered, 51 confirmed, 41 in-scope, 5 missed, 3
+      duplicate, none unrated); the top-level reported key is absent, with ratings
+      under ruleUse[].reported as the 12-03 note said. No summary is under 40
+      words, none has a mangled goal or outcome, and no completed log has a stale
+      open outcome. Post-prune check: none of the five has a moderate-or-worse
+      friction about closure, a delta summary, a quoted scalar, a dropped friction
+      or an id from git log; their moderates concern workflow builders (RsfePo)
+      and explore missing trial territory (SgF5). Moderates elsewhere (NYn18,
+      SxyedwqaP, PYFYFX, QvP65) concern audit-skills source checks, a
+      clear-backlog brief, a red main gate and an archive sweep. No revert in 14
+      days. The open trial (.agents/prune-trials/2026-12-03-close-session.yml)
+      could not be judged: friction-rates.ts printed "No frictions-to-fixes survey
+      has reached main since the trial landed: no rates yet". Minor, 1 of 5
+      post-prune runs (SgF5, read in the log; the issue itself is unverified):
+      issue #3876 (logging skipped steps as a Friction) cannot proceed because it
+      would edit log-session under the open trial, deferred to 12-07, which is the
+      trial working as designed but blocking a requested change. Nit, n=1: T99b's
+      shell-read report listed four subagent commands that never ran in its shell,
+      touching step 3's closing paragraph. Known repeat: the three non-users
+      (RvuS1zEAfrkw12ymR, TBTk6VzRUkZr3FP9c, RuABPzCAHRFWrpMG7) list close-session
+      without log-session but each has a completed Stop-landed log and its
+      docsRead lists this SKILL.md, so none is a missed invocation (3 of 3). No
+      new silent failure. Role and gist match the text (read from
+      layers/journal/content/current/skills/log-session.yml); auditSummary date
+      12-03 is still accurate. Grade essential, unchanged. Idea, kept: let
+      audit-skills run friction-rates.ts against each open trial's landing time
+      and print its output or "no survey yet" so a trial's verdict does not wait
+      on one Routine. Next focus: the friction texts of the 29 pre-prune runs
+      outside the moderate ones, a rise test on close-session-bypassed-by-hand-log
+      once a survey lands, and --author refusals and warnings against transcripts.

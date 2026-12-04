@@ -9,8 +9,8 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-01"
-  text: "Two sessions used it this week and one found the owner-merge record it needed. Its first step can still pull far more text into the asking session than the Skill says, so its size estimate is out of date."
+  date: "2026-12-04"
+  text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
   - date: "2026-10-25"
     note: >-
@@ -168,3 +168,45 @@ observations:
       whether other sessions' list_events results run as large as
       SabG3's, and whether the owner-merge record in the 11-26 session
       was found by the log or by the events.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check for the window 11-28 to 12-04: no Watch for section, no
+      listed Changes, and SKILL.md is unchanged (newest commits c18d36ec0 and
+      ee90d1a8f, 11-27). One run lists the Skill: session_013zxzeNYn18EaafJDwrNHe9
+      (12-03, audit-skills), logged in skillsUsed with no reason. It is not a use:
+      its toolCounts show one get_session (its own cost lookup) and no list_events
+      or get_event, the Skill appears only as one of 14 behaviour-check targets,
+      and its docsRead lacks the Skill's SKILL.md. That mislabel is the logger's,
+      not a Skill failure. The effective run set is therefore zero real uses for
+      the fourth note in a row, and I read the 99 listed non-user sessions by
+      grepping logs for list_events, get_event, get_session and inspect-session;
+      14 had a hit and none asks what another session did, read, dispatched or
+      failed, or for its cost. Hits: audit-skills runs (Rr Uh 12-01, PYFY 12-02,
+      Nz81 11-30, Qi2w 11-28, RuAB 11-29) each have one own-cost get_session and
+      name the Skill as audit target; audit-docs runs R6Lr (11-30) and PkHq
+      (12-03) read the SKILL.md as audit target, and PkHq's summary logs
+      "unsettled ambiguity (inspect-session page rate, no source settles it, not
+      filed)", a docs-drift note unverified as ever raised again; glassbox runs
+      PYUBs (11-27), SW2va (11-28) and SBrXP (11-30) have the SKILL.md in docsRead
+      (SBrXP also rule-trigger lines at 269, 272, 306, 309), which looks like
+      pointer reading by pages that cite it, unverified beyond those lines; SL3eQ
+      (11-27) used one get_session on its own id; RF9wS edited the ledger entry
+      inspect-session-skill-skipped only. All ruled out by goal and log, so no
+      missed invocation. Persistence: two-week git log by name shows no revert.
+      Next-focus answers: oversize list_events results like SabG3's could not be
+      checked, since no log in the window has list_events or get_event in
+      toolCounts, so that friction stays a single sighting; the 11-26 owner-merge
+      record origin was outside the window and not checked. Known repeats: the
+      heavy path (partial read, full read, flatten, search, ranges) is unexercised
+      in any parent session for at least 20 days (15 days on 11-26); the
+      log-and-PR answer is still not stated as a complete use in SKILL.md; the
+      hand grep for non-users was re-run for the eighth note in a row; the ledger
+      entry has no new case; no cost-lag recurrence. Role and gist were not
+      rechecked (SKILL.md unchanged). Grade stays specialist: zero real uses in
+      the window is expected for an on-request Skill and gives no evidence to move
+      it. Idea, kept: add a flag to the existing session-log scripts that prints
+      sessions whose toolCounts include list_events or get_event, so the non-user
+      hunt stops being hand-grepped and a real use is told from a skillsUsed
+      mislabel. Next focus: SBrXP's rule-trigger lines 269 to 309 and PkHq's
+      page-rate ambiguity were only grepped, not opened, and whether any session
+      needs a parent-level heavy read.

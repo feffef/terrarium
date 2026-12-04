@@ -8,8 +8,8 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-03"
-  text: "Re-pins the Glass Box guide pages and lands the sync PR with prose fixes that match the source. Its topic scan and per-concept reading leave little trace, and a guard keeps blocking its first agent call."
+  date: "2026-12-04"
+  text: "Keeps the pinned Glass Box pages in step with their code, merging a day's changes with five dates moved. It repeatedly hits the dispatch-read guard, and its per-page reading cannot be seen in logs."
 
 observations:
   - date: "2026-10-25"
@@ -404,3 +404,45 @@ observations:
       applying review fixes. Next focus: the step 3 by-concept read (sample one
       prose-flagged page's diff against a claim) and the Scout's real range and
       depth from its transcript.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeP4Si8iBK4C7zS6d57 (12-02) and
+      session_013zxzeQdkDRJ3skr3JajYc3 (12-01); both logs read in full. SKILL.md
+      has not changed since 6bc87aae4 (11-25); the one listed change (f0f72ad6)
+      touches only glassbox-curate's orient.ts. Delivery held. PR #3856 (12-02)
+      merged 07:50:16Z as 26b276e09 with 86 files; apart from pins, the only prose
+      change is hooks/25.stop-hooks, whose excerpt was re-lined and whose sentence
+      now says the hook reads shell calls for a gh api POST to pulls; that matches
+      scripts/hooks/pr-subscribe-stop.ts at 645231cbd (opensPrViaGh and the PULLS
+      regex). update.yml moved exactly five checked dates (11-14 to 12-02). The
+      scout ran 21 s over 83 commits, and the Agent count of 9 matches (one
+      denied, eight run). PR #3833 (12-01) merged 07:45:01Z as fe8d2b5d8 with 86
+      files; apart from pins, two transcript-trace excerpts were re-lined and
+      6115f5b1f removed a false visitor-loop "family" claim, consistent with
+      visitor-loop/SKILL.md:98; five checked dates moved. Both are on main; no
+      revert, and later commits are forward edits (3c2cade84, 10c8a4f27 which
+      leaves pinned pages to this Skill). A false reader flag about the
+      protected-paths error line was rejected by reproducing git, as step 5 says.
+      No new silent failure and no missed invocation. Repeats: the dispatch-read
+      guard denied the first Agent call in both runs (denied true in the logs);
+      ScheduleWakeup was refused by the loop-only guard in both; the scout's range
+      and orient.ts --index output are unrecorded in both (now 17, earlier 15);
+      step 3's per-page by-concept reading is unconfirmed (now 16, earlier 14);
+      the 12-01 code-review call omitted the head sha. New, n=1, self-logged on
+      12-02: edits made while gate:scoped ran aborted the gate and cost a rerun
+      (step 8 says nothing about waiting); only 150 lines of
+      layers/glassbox/GLOSSARY.md were read although step 1 requires reading it
+      whole (the log's ruleUse marks tenant-glossary missed); the provenance guard
+      blocked a heredoc body in the same call as gh api. Unverified: whether the
+      12-01 removal of the "cost" clause leaves its bullet uneven (the gate
+      passed); whether the scout read full diffs or only stats; whether the no
+      long lessons check held; a by-concept sample of 7e6b858b9 against the edited
+      stop-hooks sentence was consistent and a check of two 12-02 pr-workflow
+      commits found no stale claim, but those pages were not read in full. Role
+      and gist were not re-opened since the change does not touch this Skill.
+      Grade routine, unchanged. Idea, kept: put "read dispatch-subagents first;
+      readers notify on completion, never wait or schedule a wakeup" at the head
+      of step 3 and add to step 8 that review fixes go in only after the gate
+      finishes; evidence is the guard denial and the wakeup refusal in both logs
+      and the aborted gate on 12-02. Next focus: the scout's real range and depth
+      from its transcript, and a per-page by-concept sample.

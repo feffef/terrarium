@@ -11,8 +11,8 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-03"
-  text: "Surveys the Ledger, ranks Frictions and ships the safe fixes, with its ranking rule applied correctly and fix PRs merged. Its briefs still point at GitHub tools that do not exist and ask for impossible confirmation."
+  date: "2026-12-04"
+  text: "Surveys the Friction Ledger and files tracked fixes that land. Its top-three rule holds, but its survey brief still points at retired tool names and asks for impossible confirmations."
 
 observations:
   - date: "2026-10-25"
@@ -395,3 +395,46 @@ observations:
       top 15 ranked plus any major or blocker occurrence. Next focus: why a
       moderate never-fixed entry with a dropped-design note is skipped;
       glossary-read order against the first ledger write; survey count accuracy.
+  - date: "2026-12-04"
+    note: >-
+      Watch for. (1) Top-three rule: held on 12-03. At survey commit 3934f040b the
+      ledger had 129 entries, 48 still recurring; the only one with since at
+      moderate is subagent-brief-defects, which is tracked, so filing no
+      regression issue was right (checked with summarizeLedger). Five never-fixed
+      moderate entries carry dated "design: dropped" notes and the run designed
+      only two of up to ten picks; whether skipping them is licensed is a
+      couldn't-tell, because section 3's skip list does not name a design-dropped
+      skip. (2) Designed clusters end fixed, filed or noted: held on 12-03 (the
+      main-moved ledger entry became #3878, later closed not planned by the owner;
+      builder-worktree-install-skipped got a dropped note) and on 12-02 and 12-01
+      by their logs; this item has held in every exercisable run since 11-17, so
+      the owner may retire it. Behaviour check of session_013zxzeS1PyY9Ju1nDwDDYVi
+      (12-03, read in full), session_013zxzeNXyPEuBn2xVpZT89c (12-02) and
+      session_013zxzeQb7xFFrwo8mv7gizz (12-01), the latter two to summary and
+      frictions. 54aebd3b2 (12-02 21:02Z) swapped the prune-trials path in two
+      briefs and affects only 12-03. Glossary-first held in all three (docsRead).
+      Delivery held: PR #3879 merged 2026-12-03T02:25:34Z as 96cbb3b80 (74 files);
+      the log's 65 occurrences match the diff (65 added session lines) and its
+      five pruned entries match five deleted files; recorded fixes #3872 and #3873
+      are on main; no fix PRs, so sections 6 to 8 were correctly skipped; no
+      revert. Findings, all minor. New, n=1: the prune step silently deletes aged
+      entries together with their fixes and the Skill does not say so (the
+      reviewer flagged it); the design brief names the subagents field but not
+      docsReadBySubagents; the provenance guard blocked the issue filing twice
+      (body written in the same call). Repeats: survey-brief.md lines 9 and 10
+      still tell the agent to ToolSearch mcp__github__ tools, in 3 of 3 runs, and
+      the agent fell back to gh api each time; section 3's "confirm those that
+      read never-fixed or regression" is impossible with 129 to 137 candidates, 3
+      of 3; the dispatch-read guard denied the first brief in 2 of 3; a
+      ledger-only PR paid two-agent review in 3 of 3; late reads of
+      github-integration.md or git-conventions.md on 12-02 and 12-03. A stale
+      tracked entry without a ref (subagent-brief-defects) hides a moderate
+      regression from the exclusion rule. The design brief's doc steps are vacuous
+      for non-doc fixes (n=2). Costs: 1,112 s with five Agent calls on 12-03. Role
+      and gist are current. Grade routine, unchanged. Idea, kept (five audits
+      now): rewrite survey-brief lines 9 and 10 to use gh api REST and point at
+      github-integration.md, change the confirm line to the top 15 ranked plus any
+      major or blocker, and say in section 3 that an entry whose latest note is a
+      dropped design with no newer evidence is skipped. Next focus: whether the
+      survey ever shows the design-dropped notes to the picker and why only two of
+      ten picks were taken on 12-03.

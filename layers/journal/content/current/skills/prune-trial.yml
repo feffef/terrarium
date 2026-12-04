@@ -8,21 +8,10 @@ role: >-
   the prose was load-bearing. Merges like any agent's PR, except a trial
   changing an ADR or its summary rule needs a Trusted user and a human merge.
 auditSummary:
-  date: "2026-12-03"
-  text: "Delivers one cut per run as a merged trial, judges earlier trials and restores lost text. Recorded word deltas go stale when a review restores text, and the guard blocks its PR-body writes in a recurring way."
+  date: "2026-12-04"
+  text: "Cuts text to its goal and lands trial files with probes and reviews that catch lost content. The word-count deltas it records are stale in three runs in a row, and four ledger entries cite a deleted path."
 
 observations:
-  - date: "2026-10-24"
-    note: >-
-      Verified silent failure (audit-skills behaviour check), recurrence of
-      #2228 on a different trial: session_0149fVyZ37qWGMuwVPw3Uryc (PR #2412)
-      reported its pr-workflow.md prune as "-3 net: 118 to 115" in the live,
-      unjudged ledger entry; `git show` gives 118 to 116, -2. #2228 (closed
-      via #2245) fixed the same defect shape for PR #2063's trial, but
-      nothing re-verifies a self-reported delta against `git show` before it
-      lands in the ledger. Escalated as new issue #2471; the entry is still
-      live, so the number should be corrected before a verdict is judged
-      against it. Grade/role unchanged.
   - date: "2026-10-25"
     note: >-
       Behaviour check, 9 runs, all PRs on main, none reverted. Unverified:
@@ -387,3 +376,49 @@ observations:
       focus: friction-rates reruns for the 12-02 verdict and the 12-01
       subagent-brief-defects rise; Inventory role and gist against the #3868
       SKILL.md changes.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of four runs read in full: session_013zxzeSBkpqj3pRx9JcX5mF
+      (12-01, interactive), P9AyLQ (12-01), PpGCnG (12-02) and
+      session_013zxzeRykG4XFRdbG6JCrsB (12-03). 54aebd3b2 (12-02 21:02Z) changed
+      the trial path, so the first three were graded on the old 183-line text and
+      12-03 on the 204-line text, and 12-03 followed the new per-file steps; its
+      ledger entry close-session-bypassed-by-hand-log is on-trial with a ref
+      naming the new trial file. No Watch for section and no non-users. Delivery
+      held for 12-03 (PR #3885, merge 2c930e994): the environment-caveats trial
+      file was deleted, the new trial file added, close-session and log-session
+      SKILL.md trimmed, and two ledger files changed; harness-proxy-blocks is
+      tracked, judged not on-trial. My rerun of friction-rates.ts 2026-12-01
+      harness-proxy-blocks gave 1/131 (0.8%) to 0/27 (0.0%) against the log's 0.7%
+      to 0.0%; the windows differ, so the direction is confirmed and the exact
+      figure is not; the 36-session count is unverified. Proven true was written
+      after the probe in 12-03 (900666f0c after 93b77093b), the first run in five
+      where that held. Minor, n=1 for this form but the third stale delta in a
+      row: the trial entry says -171 words (1714 to 1543); the merge state after
+      review restored two cuts is 1558, so the true delta is -156. Earlier: 11-30
+      (-234 vs -225) and 12-02 (-95 vs -92). Stale refs, extending the known
+      finding: four ledger entries still cite the deleted .agents/prune-trials.yml
+      (glassbox-curate-steps-skipped, harvest-first-pass-shallow,
+      harvest-list-read-cost, prepush-gate-review-skipped); their "Prune Trial
+      opened <date>" text still resolves so judging is not blocked, but
+      validate-prune-trials.ts:16 bans the old path in the tree and not in refs,
+      and two of the trials become judgeable from 12-04 and 12-05. Other runs:
+      PpGCnG (#3862) confirmed with the earlier note, not rechecked (the
+      glassbox-curate trial is judgeable from 12-05); P9AyLQ (#3845) merged,
+      pr-workflow trial judgeable from 12-04T12:21Z; SBkpqj (#3841) landed the
+      harvest trial, and its friction about two resolution rounds is the collision
+      #3868 fixed. Its owner-chosen plain rewrite without the search subagent is
+      still a Skill-path gap. find-trial-window lists four open trials, none
+      judgeable on 12-03. Repeats: git-conventions read late in 3 of 4; ADR-0005
+      and ADR-0027 read after the first edit in 2 of 4; code-review called without
+      the head sha in 3 of 4; chaining or background guard blocks in 2 of 4; a PR
+      body written in the same call as gh api in 2 of 4; review caught content
+      lost by the prune in 3 of 4 (12-03: two restores in 416f75c0c). 12-03's
+      frictions are both nits. Role and gist are current (the gist mentions no
+      ledger path). Grade routine, unchanged. No new silent failure and no missed
+      invocation. Idea, kept: after the last review fix and before opening the PR,
+      have the run recompute each wc -w figure in the trial file from the branch
+      tip, and add a ref-path check to validate-prune-trials.ts for ledger refs
+      naming the deleted file. Next focus: friction-rates reruns for the 12-02
+      verdict, the 12-01 subagent-brief-defects rise, the probe-reported SHAs, and
+      the 12-03 search subagent's content.

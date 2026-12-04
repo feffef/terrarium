@@ -8,8 +8,8 @@ role: >-
   session log via `log-session`. Its invocation rate is the evidence for
   ADR-0009's choice of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-12-03"
-  text: "Gets sessions logged at their true final status, usually before the PR merges and again after. The older miss where a turn ended after opening a PR without closing has not recurred since the fix."
+  date: "2026-12-04"
+  text: "Wraps up every session with a log that lands on main, even on owner-driven multi-PR runs. Its look-back step still cannot be counted from the logs."
 
 observations:
   - date: "2026-10-25"
@@ -328,3 +328,45 @@ observations:
       the audit can count step 2's output, and cut step 2 if it never appears over
       about 30 runs. Next focus: transcript-level event order at PR-open in
       owner-driven runs; whether step 2 runs at all.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of 36 runs (12-01 02:07Z to 12-04 00:15Z), by script over
+      every log plus git log origin/main per session id and gh api for PR times.
+      Only session_013zxzeT99bTEdaz5d9qav5f and the head of
+      session_013zxzeRsfePoV6gfiaYCKze were read in full; all 36 frictions were
+      read, non-nits in full. No transcripts, so the audit is partial. SKILL.md
+      was condensed by the 2c930e994 merge (#3885, 12-03 13:21Z); 31 runs used the
+      11-29 text and five (SgF5, RsfePo, Spq1, TApo, T99b) the new text; the open
+      trial is .agents/prune-trials/2026-12-03-close-session.yml. Delivery held:
+      all 36 logs are status completed with at least one journal(sessions) commit
+      on main (one for PR-less runs, up to 20), none carries HUMAN-PROMPTED, and
+      every PR number in the logs has a merge (3829 to 3894). The final log lands
+      1 to 75 s after the last merge in sampled cases (#3894 merged 00:26:27Z, log
+      00:26:59Z; #3893 21:39:16Z, 21:40:14Z; #3886 21:08:54Z, 21:10:08Z; #3885
+      13:21:26Z, 13:21:54Z). No revert; the searches find only the prune and
+      condense commits, Stop-hook commits, #3837 and journal commits. Next-focus
+      item held in two more owner-driven runs: SgF5 created #3886 at 15:39:33Z and
+      logged at 15:40:22Z; RsfePo created #3889 to #3892 at 21:33:26Z to 21:33:34Z
+      and logged at 21:34:29Z, before the first merge at 21:35:55Z, then re-logged
+      after merges (four logs after five merges). That is still event order from
+      commit times, not transcripts. The trial shows no damage: the five
+      post-change runs have no major or blocker closure friction (their moderates
+      concern workflow builders and explore missing trial territory);
+      friction-rates.ts was not run, so the trial is not judged, and five runs are
+      too few. The three non-user sessions that list close-session without
+      log-session (including session_013zxzeRvus1zEAfrkw12ymR) still have
+      completed Stop-landed logs. Step 2's look-back remains untestable: no
+      friction kind or field marks it, and late-knowledge frictions cannot be
+      attributed to it. Hook-after-act reads (git-conventions, dispatch-subagents,
+      triage-labels) appear in about seven logs, nits. Stop hook firing while a
+      subagent works: two nit-level cases. Step 3 orphan checks, in this run's own
+      scorecard: scanned true, one orphan candidate
+      (session_013zxzeRSWoXMFrjotsqrUF9) already resolvedBy #3766, one
+      suppression-log entry (resolved-annotation, not a misfile-cleanup), no
+      human-prompted or manually rescued closures. Role (44 words) and gist are
+      current. Grade essential, unchanged. No new silent failure and no missed
+      invocation. Idea, kept: add an optional Friction kind late to log-session
+      and have step 2 say to log each such item that way, so the audit can count
+      step 2's output; if it never appears in about 30 runs, cut step 2. Next
+      focus: transcript-level event order at PR-open and after merge, and whether
+      step 2 runs at all in the five post-condense runs.
