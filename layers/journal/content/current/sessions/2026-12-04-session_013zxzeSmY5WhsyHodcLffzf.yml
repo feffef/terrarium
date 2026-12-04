@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSmY5WhsyHodcLffzf
 startedAt: 2026-12-04T00:45:48Z
-endedAt: 2026-12-04T01:01:56Z
+endedAt: 2026-12-04T01:22:36Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills (audit-skills, 2026-12-04)
-status: in-review
-outcome: Inventory PR 3895 open for 15 Skills and 9 Routines; one evidence comment filed on an open issue
-summary: "Scheduled run of audit-skills, started by the schedule with no human prompt; all work was agent-initiated within the Skill's scope. Built the 7-day scorecard, had one subagent fetch usage for 9 runs and 15 subagents check one Skill each (all 16 first calls were blocked by the dispatch-read guard because I had not read dispatch-subagents; re-sent after reading it). All 15 checks reported delivery held, no missed invocation. Escalation: one comment on #3729 (harvest padded its cluster count on the second run in a row); every other finding went into observations, since none was significant and none repeated an open issue. Step 3 closure signals: orphan scan ran, one candidate already resolved, no human-prompted closures. Wrote 15 dated notes and auditSummary lines, appended Routine run costs, no grade or role change. Code-review (Standards and Spec) found one breach, a three-sentence summary, fixed in a one-line follow-up; the other remarks (jargon and counts in some summaries) were left as written. gate:scoped passed on the reviewed head; PR 3895 is open and waits for CI, then merge-pr."
+status: completed
+outcome: Inventory PR 3895 merged for 15 Skills and 9 Routines; one evidence comment filed on an open issue
+summary: "Scheduled run of audit-skills, started by the schedule with no human prompt; all work was agent-initiated within the Skill's scope. Built the 7-day scorecard, had one subagent fetch usage for 9 runs and 15 subagents check one Skill each (all 16 first calls were blocked by the dispatch-read guard because I had not read dispatch-subagents; re-sent after reading it). All 15 checks reported delivery held, no missed invocation. Escalation: one comment on #3729 (harvest padded its cluster count on the second run in a row); every other finding went into observations, since none was significant and none repeated an open issue. Step 3 closure signals: orphan scan ran, one candidate already resolved, no human-prompted closures. Wrote 15 dated notes and auditSummary lines, appended Routine run costs, no grade or role change. Code-review (Standards and Spec) found one breach, a three-sentence summary, fixed in a one-line follow-up; the other remarks (jargon and counts in some summaries) were left as written. gate:scoped passed on the reviewed head; PR 3895 was merged with merge-pr.ts after CI went green."
 prs:
   - "3895"
 docsRead:
@@ -118,16 +118,17 @@ frictions:
   - description: Writing 15 notes of 300 to 500 words by hand took two word-count rounds (one over by 31 words, one by 12) and a rewrite of two files.
     solution: Add a script that appends a note and auditSummary and prints word counts, as earlier notes propose.
     severity: minor
-durationSec: 968
+durationSec: 2207
 models:
-  claude-sonnet-5-5: 132
+  claude-sonnet-5-5: 154
 toolCounts:
-  Bash: 35
+  Bash: 43
   Read: 2
   Agent: 34
-  Write: 5
-  Skill: 3
+  Write: 6
+  Skill: 4
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 3
 filesEdited:
   - layers/journal/content/current/skills/inspect-session.yml
   - layers/journal/content/current/routines/audit-docs.yml
@@ -212,6 +213,8 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -246,6 +249,9 @@ ruleUse:
       - path: docs/agents/github-integration.md
       - path: docs/agents/pr-workflow.md
       - path: docs/agents/issue-tracker.md
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: no Human-only path touched"
   - by: general-purpose
     subagent: 16
     answered: false
@@ -733,109 +739,109 @@ subagents:
     durationSec: 18
     toolCalls: 13
     modelCalls: 4
-    tokenShare: 2.3
+    tokenShare: 2
   - task: Audit skill audit-docs
     model: sonnet
     durationSec: 80
     toolCalls: 16
     modelCalls: 9
-    tokenShare: 4.4
+    tokenShare: 4
   - task: Audit skill audit-skills
     model: sonnet
     durationSec: 71
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 3.2
+    tokenShare: 2.8
   - task: Audit skill blog-post
     model: sonnet
     durationSec: 66
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 3.8
+    tokenShare: 3.4
   - task: Audit skill clear-backlog
     model: sonnet
     durationSec: 89
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 4.1
+    tokenShare: 3.7
   - task: Audit skill close-session
     model: sonnet
     durationSec: 121
     toolCalls: 14
     modelCalls: 13
-    tokenShare: 4.6
+    tokenShare: 4.1
   - task: Audit skill digest
     model: sonnet
     durationSec: 72
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 3.4
+    tokenShare: 3
   - task: Audit skill dispatch-subagents
     model: sonnet
     durationSec: 107
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 4.5
+    tokenShare: 4
   - task: Audit skill frictions-to-fixes
     model: sonnet
-    durationSec: 256
+    durationSec: 1992
     toolCalls: 25
-    modelCalls: 20
-    tokenShare: 6.6
+    modelCalls: 21
+    tokenShare: 8.4
   - task: Audit skill glassbox-curate
     model: sonnet
     durationSec: 82
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 4.4
+    tokenShare: 3.9
   - task: Audit skill glassbox-update
     model: sonnet
     durationSec: 91
     toolCalls: 15
     modelCalls: 12
-    tokenShare: 4.9
+    tokenShare: 4.3
   - task: Audit skill harvest
     model: sonnet
     durationSec: 64
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2.7
   - task: Audit skill inspect-session
     model: sonnet
     durationSec: 61
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 3.5
+    tokenShare: 3.1
   - task: Audit skill log-session
     model: sonnet
     durationSec: 123
     toolCalls: 20
     modelCalls: 18
-    tokenShare: 5.8
+    tokenShare: 5.2
   - task: Audit skill prune-trial
     model: sonnet
     durationSec: 94
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 3.6
+    tokenShare: 3.2
   - task: Audit skill visitor-loop
     model: sonnet
     durationSec: 72
     toolCalls: 13
     modelCalls: 6
-    tokenShare: 3.4
+    tokenShare: 3.1
   - task: Review standards axis
     model: sonnet
     durationSec: 35
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 2.8
+    tokenShare: 2.5
   - task: Review spec axis
     model: sonnet
     durationSec: 32
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 1.7
+    tokenShare: 1.5
 gitBranch: claude/loving-tesla-5qtnz4
 entrypoint: remote_trigger
 cliVersion: 2.1.336
