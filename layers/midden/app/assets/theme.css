@@ -50,8 +50,8 @@
   --midden-earth-2: #cbbb95;
   --midden-ink: #2c2318;
   --midden-muted: #6f5f47;
-  --midden-faint: #6f5f47;
-  /* The old lighter faint tone, for non-text uses (borders, SVG fill) that
+  --midden-faint: var(--midden-muted);
+  /* The old lighter faint tone, for non-text uses (borders) that
      WCAG's text contrast does not cover (#3906). */
   --midden-faint-decor: #a2906f;
   --midden-line: #d9cba9;
@@ -81,7 +81,7 @@
     --midden-earth-2: #2c2417;
     --midden-ink: #ece2ca;
     --midden-muted: #a89877;
-    --midden-faint: #a89877;
+    --midden-faint: var(--midden-muted);
     --midden-faint-decor: #746650;
     --midden-line: #322a1c;
     --midden-rule: #453926;
