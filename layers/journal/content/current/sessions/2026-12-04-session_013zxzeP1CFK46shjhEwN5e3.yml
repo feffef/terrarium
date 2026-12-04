@@ -1,0 +1,164 @@
+schemaVersion: 1
+session: session_013zxzeP1CFK46shjhEwN5e3
+startedAt: 2026-12-04T17:05:57Z
+endedAt: 2026-12-04T17:15:36Z
+kind: autonomous
+goal: Weekly harvest of unfiled ideas and learnings into Seedling issues
+status: completed
+outcome: 30 clusters checked, 5 passed and filed as Seedlings 3907 to 3911, 25 dropped; no retro Seedling
+summary: "Scheduled harvest run, no human prompt; everything agent-initiated within the Skill's remit. Extracted 95 entries (54 ideas, 41 learnings), read the list and the 1562-line digest whole, then checked 30 clusters (stopped on the 30-cluster limit). 25 were dropped, mostly because the idea was already built (Midden cause counts and intro, Blog reply cue, Glass Box usability sentence), already settled by a closed issue, or ruled out by the visitor-loop decisions file. A learnings cluster for the visitor brief was dropped on the Ledger after I first judged it open. Filed 5 Seedlings through gh api with literal body paths: Midden wording (3907), archived Digest headings (3908), Karen post opening (3909), Atlas glossary conventions (3910), visitor context newest ten (3911). Each body passed check-body and check-posted. Retro found nothing outside existing Ledger entries, so no retro Seedling. Changed nothing in the repo."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: layers/atlas/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git log before reading docs/agents/git-conventions.md; the hook reminded me afterwards, no harm.
+    solution: None needed beyond the existing hook.
+    severity: nit
+  - description: First gh api issue posts were blocked because the body path came from a shell variable; reposted with a literal path.
+    solution: Harvest step 4 should say the body path must be literal, not a variable.
+    severity: minor
+  - description: Judged the visitor-brief learnings cluster open, wrote its Seedling evidence, then found the Ledger covered it after reading the source logs' frictions.
+    solution: Read each cluster's source session frictions before the unfiled and unbuilt checks.
+    severity: minor
+durationSec: 579
+models:
+  claude-sonnet-5-5: 136
+toolCounts:
+  Bash: 62
+  Read: 10
+  Skill: 2
+  Write: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/retro/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed seedlings only, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every issue body
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: checked trial territory"
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-3d38yo
+entrypoint: remote_trigger
+cliVersion: 2.1.336
+trigger: harvest
+learnings:
+  - In this clone git rev-parse origin/main resolves, so a past log's note that fetch leaves only FETCH_HEAD does not hold here.
+landedBy: Stop
