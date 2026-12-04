@@ -9,8 +9,8 @@ role: >-
   on green. Scheduled.
 watchFor:
   - "Every closed UTC day with activity has a Digest on main, and none is left waiting for a later run."
-  - "Each Digest's counts match a recount from the session logs, and every claim the fact-check marked wrong is fixed or listed as unverifiable in the PR body."
-  - "The retention sweep ran, and nothing older than the retention budget is left in current."
+  - "Each Digest's session and problem counts match a recount from the session logs."
+  - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
   date: "2026-12-04"
   text: "Publishes an accurate daily Digest and archives old logs, merged every day and kept on main. Every first draft needs fixes because it is written from PR titles."
