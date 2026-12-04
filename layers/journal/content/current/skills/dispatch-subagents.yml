@@ -8,8 +8,8 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-12-03"
-  text: "Dispatched work landed in all 28 runs checked, with nothing stranded. Briefs still sometimes state unchecked facts as true, costing a fix round, and leads occasionally cd into a worktree."
+  date: "2026-12-04"
+  text: "Subagent work lands and is not stranded: no orphaned worktrees, every claimed PR is on main. Runs still relay unchecked values, and resuming isolated builders failed once."
 
 observations:
   - date: "2026-10-25"
@@ -391,3 +391,48 @@ observations:
       checked against source or marked unverified. Next focus: sections 2 and 7
       from raw events; whether builder cwd drift and hand-off confusion stay gone
       over more post-#3839 runs.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check by log fields only (raw event streams not read, so run-level
+      claims are self-reported): 27 of the 28 listed runs (12-01 02:07Z to 12-04
+      00:15Z) and all 24 non-user sessions. One run was missed by the audit's own
+      keyword script. SKILL.md was last changed by f6f817ed3 (#3747, 11-28),
+      before every run. Delivery held: the runs claim 41 distinct PRs (3829 to
+      3894) and every one appears in git log origin/main; git worktree list shows
+      one line and .claude/worktrees does not exist, so nothing is stranded. No
+      revert; the dispatch-subagents commits since 11-20 are only trial commits
+      (10841085b, 96bdcd848, 8787bec98, 07ce03c13, 6d930821d, ded6de117), and the
+      builder-anchoring fixes fe780ff60 and 4851030cd stand. The 24 non-users are
+      ruled out: nine dispatched no agents, and 15 dispatched with the Skill's
+      SKILL.md in docsRead (four first denied by the dispatch-read guard), so
+      there is no missed invocation. Findings. New, moderate, n=1, section 6:
+      session_013zxzeRsfePoV6gfiaYCKze logged that SendMessage could not resume
+      the five workflow builders ("worktree not recorded for the isolated agent")
+      so five fresh agents were dispatched from a saved args file. Section 6 says
+      never re-dispatch; the work landed (all five PRs are on main), the cause is
+      that clear-backlog-build.js agents run isolated and the harness could not
+      resume them, and the Skill has no fallback text. Not escalated: one
+      instance, no damage. Relay of unchecked values, three more sightings:
+      session_013zxzeNYn18EaafJDwrNHe9 (moderate),
+      session_013zxzePYFYFXbny7PXn4DET (moderate) and
+      session_013zxzePkHqJGTKXkuwtNbvr (minor, checker-confirmed cuts missed a
+      test consumer). Section 3's re-read covers brief values but not checker
+      reports; both moderate cases are lead audit-skills runs. Cd into a
+      dispatched worktree appears twice, the same two as the last note, with none
+      new after #3839; builder wrong-checkout stayed gone in three clear-backlog
+      runs. Repeats by keyword count over 27 logs: dispatch-read guard denial of
+      the first call 7; provenance guard 17; head-sha guard 10; git-conventions
+      late 13; merge-pr refusing a new head 4; survey brief "confirm every label"
+      being impossible 3; stale mcp__github__ names in a survey brief 3.
+      Unverified: skillsUsed lists this Skill but docsRead lacks its SKILL.md in
+      13 runs, probably a symlink-read crediting gap (see 6d930821d). Sections 2
+      and 7 stay ungradable from logs, and section 7 was not exercised. Section
+      4's collision cost showed once (two conflict rounds on prune-trials.yml,
+      since fixed by the per-file split). Role and gist were not re-read this
+      pass; earlier notes call them current but omit sections 6 and 7. Grade
+      essential, unchanged. Idea, kept: add one line to section 6: if SendMessage
+      cannot resume an isolated agent, check git -C <worktree> log for its
+      committed work, then dispatch a replacement pinned to that branch tip with a
+      brief naming the commits. Next focus: sections 2 and 7 from raw events,
+      whether resume works for isolated builders after the next clear-backlog run,
+      and the docsRead gap.

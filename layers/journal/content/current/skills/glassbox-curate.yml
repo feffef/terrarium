@@ -16,8 +16,8 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-03"
-  text: "Ships reviewed, merged Glass Box guide improvements and keeps its backlog memory tidy. Its rule that a reworded sentence goes back through the claim check was skipped the first time it applied."
+  date: "2026-12-04"
+  text: "Improves Glass Box pages in timed runs, each merged with checks. A post-review wording edit is sometimes not re-checked, which is the repeated gap behind an open issue."
 observations:
   - date: "2026-11-07"
     note: >-
@@ -338,3 +338,40 @@ observations:
       for retirement: item 1 held in all three runs graded, too few to retire it.
       Next focus: whether the prune-trialled SKILL.md (1436c3cbd) changes how a run
       treats a post-review sentence edit; real 30-minute stamps from a transcript.
+  - date: "2026-12-04"
+    note: >-
+      Watch for. (1) Both PRs reviewed and gate-green: held (#3881 merged
+      09:12:17Z and #3882 at 09:22:05Z; verdict comments carry Reviewed and
+      Own-read shas matching the heads, safety-gate green). (2) Fresh reader, opus
+      writer, sonnet claim checker, re-read, Standards plus Spec: held with a nit,
+      the lead-in reword in 66d34b245 made after review and disclosed as Own-read.
+      (3) Subject files in docsRead: held; the Spec reviewer again named three
+      pages missing from pagesRead, n=4 or more. (4) Stops at the clock: held but
+      unverified (two runs in 36 minutes; the stamps are from startedAt and
+      endedAt, not date -u). (5) Run entries name the item: held weakly. (6)
+      Argument: couldn't tell, none given. (7) glassbox-content.md rule: held with
+      the known gap (about 8 runs). Behaviour check of
+      session_013zxzeQjNnfCJkWS5pB4rbc (12-03), read in full, plus
+      session_013zxzeRxqwdGXYmSEKezZ5X (12-02) and
+      session_013zxzeRQ5htUSNxAUVQBh3u (12-01) minus their ruleUse. Only 12-03 ran
+      on the prune-trialled text (1436c3cbd, then 22ef35e2c restoring "every step"
+      in 7.4). Delivery held: #3881 and #3882 are merged (7f4ea50db, a15f4d295);
+      earlier PRs' merge commits are on main; no revert. Next-focus answers: the
+      trimmed text did not clearly change how a post-review sentence edit is
+      treated; "tighten three sentences" (f17762054) was rechecked by a subagent
+      but the lead-in reword was not, and 7.4's "say so in the run entry" was not
+      met in 2026-12-03T0847.yml (grep found only the original check). That is a
+      milder repeat of #3825 and #3876 (n=5 runs). Open issue #3876 stays open and
+      labelled to wait until 12-07, so no comment was needed. The prune trial
+      (.agents/prune-trials/2026-12-02-glassbox-curate.yml) shows no damage after
+      one run: every friction is a nit or minor and both stops are step 8's named
+      reasons; friction-rates.ts was not run and more runs are needed. Minor:
+      orient cost was not logged this time; merge-pr refuses Own-read after
+      merging main, which is avoidable by merging main before review. No new
+      silent failure and no missed invocation. Role (63 words) and gist are
+      current. Grade stays specialist. Idea, kept: make 7.4 mechanical by printing
+      git diff <reviewed-sha>..HEAD for guide prose and requiring the run entry to
+      quote "re-checked" or "metadata only"; evidence is five runs, three with a
+      post-review wording edit, and #3876. Next focus: the ruleUse sections of all
+      three logs, orient.ts output size, and friction-rates.ts for the trial's
+      steps-skipped share.

@@ -8,23 +8,10 @@ role: >-
   a separate pass fact-checks the prose, and the Skill merges its own gated PR
   on green. Scheduled.
 auditSummary:
-  date: "2026-12-03"
-  text: "Writes, fact-checks and merges a Digest that lands on main with correct figures. It has no step for a red main or an open Digest PR, which stalled one run for hours."
+  date: "2026-12-04"
+  text: "Publishes an accurate daily Digest and archives old logs, merged every day and kept on main. Every first draft needs fixes because it is written from PR titles."
 
 observations:
-  - date: "2026-10-24"
-    note: >-
-      Verified silent failure (audit-skills behaviour check):
-      session_0174aaydYCKDuWSrJkkTD1dM (2026-10-23 digest, PR #2422, 20
-      files/15 insertions, 19 pure renames) skipped `code-review` before its
-      first push although its own log says the diff was beyond the
-      simple-change bar. Self-disclosed as a minor Friction, no damage, one
-      day's lapse (the next run, PR #2470, ran code-review correctly).
-      Matches the recurring `prepush-gate-review-skipped` family
-      (#2311/#2354/#2397, last fixed by #2407) but in a new failure shape —
-      correctly judged non-simple, skipped anyway. The prior thread (#2397)
-      is closed, so this opened as new issue #2472 instead. Grade/role
-      unchanged (routine).
   - date: "2026-10-25"
     note: >-
       Behaviour check, 7 runs, all 7 PRs merged, no revert. Three more
@@ -381,3 +368,46 @@ observations:
       blaming the sweep. Next focus: whether the 12-04 run reads CI and main status
       before drafting; the review-call args on each run; the 12-02 Digest prose
       beyond its footer.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeQvP65LvkFQhj7aneq (12-02),
+      session_013zxzeRi9eu6QbqyeCxNGt3 (12-03) and
+      session_013zxzeT99bTEdaz5d9qav5f (12-04). SKILL.md has not changed since
+      1dac0c88e (11-28), before all three runs, so they were graded on current
+      text. No Watch for section and no non-users. Delivery held, checked with git
+      and gh. The 12-04 run's PR #3894 merged 2026-12-04T00:26:27Z as c10b63acd;
+      its diff is one added Digest (digests/2026-12-03.md) and 13 renames,
+      matching the log's one Digest and 12 session logs, and the gate and label
+      checks on the head were green. The verdict comment carries Reviewed and
+      Own-read shas in the verdict-line shape, and the PR body has the required
+      tally ("25 claims checked, 4 fixed, 1 unverifiable"). The Digest on main has
+      171 words of prose, inside 100 to 250; its footer ("Sessions: 11 (all
+      completed), Problems 53 (3 moderate, 24 minor, 26 nit)") matches digest.ts
+      gather 2026-12-03, both Blog files exist, and eight spot-checked PRs (#3877,
+      #3885 to #3893 subset) were merged on 12-03. Not checked: the Blog exchange
+      timing and the guard-fix timing claim. PR #3875 (12-03) merged 00:28:02Z
+      with 12 files (one Digest, 11 archive moves, matching the log); PR #3849
+      (12-02) merged 13:29:04Z with 15 files. No revert; one Digest add per day.
+      Repeats: the first draft needed a fix in 3 of 3 runs (12-04: four wrong
+      claims caught by fact-check plus a cadence word and a routine PR caught by
+      code-review; the earlier running tally was 9 of 9, so now 12 of 12, taken
+      from earlier notes); git-conventions read late (logged on 12-02 and 12-03,
+      flagged by a hook on 12-04); the dispatch-read guard blocked the first Agent
+      call in 3 of 3 (stated outright on 12-04); the provenance guard blocked a
+      heredoc PR body in 2 of 3. Red main: the 12-02 run waited 47,620 s and
+      merged after an owner comment and a second review of an unchanged diff;
+      issue #3850 is closed and SKILL.md did not change; the other two runs met a
+      green main. New nits (12-04): subscribe_pr_activity was first called without
+      arguments and rejected, and the shell-read report listed subagent commands
+      as if the main shell ran them. Could not tell: whether the 12-04 run read CI
+      status before drafting, and whether verdict-line.ts --review-call arguments
+      were used each run. Role and gist: no new verdict; still current except the
+      archive sweep, which earlier notes accepted as absent from the role. Grade
+      routine, unchanged: all three were scheduled runs. No new silent failure and
+      no missed invocation. Idea, kept: add a pre-save check to step 3 that every
+      cadence word, same-day claim and trim label cites a PR body line; better,
+      have digest.ts gather print each PR's touched files and net added and
+      removed lines, since 12 of 12 first drafts were written from titles. Next
+      focus: whether verdict-line.ts --review-call arguments are used each run,
+      and the 12-04 prose claims not checked (the Blog exchange timing and the
+      guard fix timing).

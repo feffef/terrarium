@@ -8,8 +8,8 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 auditSummary:
-  date: "2026-12-03"
-  text: "Plans, builds, reviews and merges grouped fixes, and the new PR-open step now works: PRs are subscribed and logged before merge. It still leaks briefs with unchecked claims and over-reviews tiny doc diffs."
+  date: "2026-12-04"
+  text: "Plans, builds, reviews and lands batches of PRs and logs before merging. Open-trial overlap and title limits are found late, and workflow builders could not be resumed once."
 
 observations:
   - date: "2026-10-25"
@@ -401,3 +401,46 @@ observations:
       per-path diff command. Next focus: whether a run asks the owner what an
       ambiguous argument means; whether subscribe and the pre-merge log commit hold
       on a third run; the ruleUse and subagent bulk of both logs.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeRsfePoV6gfiaYCKze (12-03, five PRs) and
+      session_013zxzeSgF5PfTZNKKh6o7Pf (12-03, one PR), both read in full; older
+      runs PwjV, SxyE and SUry were covered by earlier notes and only their times
+      were rechecked. SKILL.md changed once in the window (085213efd, #3837, 12-01
+      10:48Z), before both runs, so one text applies. No Watch for section and no
+      non-using sessions. Delivery held. All of #3889 to #3893 are merged
+      (21:35:55Z to 21:39:16Z) and the issues they closed (#3815, #3846, #3795,
+      #3864, #3867) are closed completed. #3886 is merged and touches only
+      guest-build and guest-intake SKILL.md; #3878 is closed not_planned as
+      logged; #3876 is open as logged. Every PR body starts with the right session
+      header and carries a Human-only line and a gate line. No revert in three
+      days. The next-focus items held: the first log commit landed before the
+      first merge in both runs (RsfePo: log 34db918d4 at 21:34:29Z, first merge
+      21:35:55Z, re-logged after each merge; SgF5: #3886 opened 15:39:33Z, logged
+      15:40:22Z, re-logged after the human merge), which makes five post-fix runs
+      that logged before the merge. subscribe_pr_activity was called once per PR.
+      RsfePo asked the owner what an ambiguous argument meant before choosing the
+      set. Findings, none a silent failure. New tension, n=1: PR #3892 edited
+      harvest/SKILL.md although a prune trial covered it, and its body says the
+      owner explicitly included it so ADR-0027's "don't reword" was waived; the
+      rule as quoted has no owner waiver, and whether the trial file records the
+      edit is unverified. SgF5 instead held three edits behind open trials, so
+      handling differed by what the owner said. Agent-merged prose-only PRs
+      (#3891, #3892, #3893) repeat the earlier ADR-0004 prose question, now n=5 or
+      more. Self-logged frictions: explore never flagged trial overlap (SgF5,
+      moderate; RsfePo's main agent did flag it, so possibly partly fixed);
+      workflow builders could not be resumed by SendMessage so five fresh agents
+      were dispatched from a saved args file (RsfePo, moderate, n=1, and section 3
+      already allows the plain Agent fallback); a 30-character title exceeded the
+      28-character Glass Box cap and cost a second owner round; the Skill has no
+      line for owner-chosen Seedlings, relabelled by hand; a 33 KB first diff
+      printed unfiltered; both retros call the review round heavy for diffs of six
+      lines or less. RsfePo said it would attach a screenshot to #3890 and merged
+      without one after the owner waived the sample (minor). Agent and human
+      merges cannot be told apart (merged_by is the owner's login). Role and gist
+      are current. Grade stays specialist as before. Idea, kept: have the explore
+      result run trial-territory.ts and the layer page-check limits on each
+      result's files and put any overlap into optionChecks so grilling asks up
+      front. Next focus: the ADR-0027 trial file's note for #3892, RsfePo's
+      ruleUse and subagent bulk, and whether SendMessage resume fails again for
+      isolated builders.

@@ -8,8 +8,8 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-03"
-  text: "Files verified, well-written bugs that get fixed fast and correctly files nothing when claims fail. Visitors still waste crawl budget on query variants and ignore the context list as a route."
+  date: "2026-12-04"
+  text: "Runs blind visitors and files verified issues that get fixed, dropping weak claims by source. Visitors waste pages on query variants, and the context list is noisy."
 
 observations:
   - date: "2026-10-25"
@@ -382,3 +382,47 @@ observations:
       the git-conventions read. Next focus: whether the 12-05 homepage run still
       wanders; step 4's issue body against issue-tracker.md's filing format;
       whether ideas.ts drops built ideas.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeQATdWheSdokB6rMnV (12-01 atlas),
+      session_013zxzeRvus1zEAfrkw12ymR (12-02 blog) and
+      session_013zxzeSpq1XUaNowBYKM1r8 (12-03 journal); all three logs read in
+      full, issues checked with gh api and git log origin/main. All three started
+      after d34ce517c (12-01 04:15Z). c317b78e8 (#3892, 12-03 21:36Z) landed after
+      all runs and only added the gh api fallback to step 4. No Watch for section.
+      Delivery held. #3887 (12-03) is open, created 16:06:52Z, labelled
+      needs-triage and area:journal, with the header on line one; its body has a
+      table of measured scrollWidth at 390px (443, 701, 517, 470 on four pages),
+      source path, fix and an unverified cause; I did not re-measure. #3888, a
+      Seedling on the page chrome, was filed later. #3863 (12-02) is closed
+      completed (relabelled by retriage). 12-01 filed nothing and each drop has a
+      reason in its log. Durations were 309, 323 and 263 s. No revert. No silent
+      failure and no missed invocation. Findings, all minor. (1) 12-03's friction
+      says context.ts prints about 1,400 archived Digest URLs; running context.ts
+      journal today prints 163 lines, 147 of them archived paths, and the editor
+      retro in the same log says about 70, so the count is wrong by more than ten
+      times (the real issue, archived Digests drowning the list, stands). (2) The
+      friction says visitor-brief.md gives no launchChromium import path; line 23
+      names launchChromium() from scripts/lib/chromium.ts, and only the return
+      shape is missing, yet two visitors guessed. (3) 12-03 hand-wrote a Python
+      brief substituter; step 2 gives no script. (4) The blind visitor spent 9 of
+      16 pages on Skill pages (unverified beyond the retro), matching 12-02's
+      ?tag= crawl waste: breadth-first waste in 4 of the last 5 runs. (5) The UI
+      tester found the one real bug only by opening every details element, which
+      the brief does not say. Step 3 worked: claims were dropped by source and
+      decisions.md in all three runs, including a footer claim and a 404 claim
+      that could not be reproduced. Known repeats: git before git-conventions.md,
+      2 of 3; the ideas list holds already-built ideas, at least 3 of 3; the
+      provenance guard blocked a body file written in the same call as gh api,
+      12-02 and 12-03 (c317b78e8 added the fallback but not "write the body
+      first"); the context pages list is noisy or used as a route; homepage focus
+      prints only "/" (next homepage run 12-05); triage-labels.md was not read
+      before filing on 12-02 and 12-03; list-open-issues.ts has no label filter.
+      Grade routine, unchanged. Idea, kept: one visitor-brief.md block saying to
+      count pages by distinct path, skip query variants, go breadth-first with at
+      most three per page type, open every details before the overflow scan and
+      what launchChromium returns, plus cap archived pages at one line in
+      context.ts. Next focus: whether the 12-05 homepage run still wanders on "/"
+      only, step 4's write the body first with the new fallback, whether the
+      visitors' skip-link and tap-target ideas get harvested, and the 9-of-16
+      Skill-page claim.

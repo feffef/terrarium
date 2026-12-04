@@ -8,8 +8,8 @@ role: >-
   self-merges its gated PR on green (ADR-0003/0004); a factual conflict it
   cannot settle becomes an issue, and a Human-only edit a human-merged PR.
 auditSummary:
-  date: "2026-12-03"
-  text: "Finds and fixes doc errors well, merging small PRs that stay on main. Falls short on coverage: the files it says it covered often were not the ones its reviewers read, and most reviewer proposals are rejected on check."
+  date: "2026-12-04"
+  text: "Finds and fixes doc errors well, merging small PRs that stay on main. Its coverage claim now matches what it read, but reviewers' checks can miss tests that read the text being cut, which the gate then catches."
 
 observations:
   - date: "2026-10-25"
@@ -389,3 +389,44 @@ observations:
       Next focus: Skill and Inventory-entry coverage (12-02 reviewers barely
       touched Skills); whether step 1.4 really used save-handback.ts;
       reviewer-reported Unread lists.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeNzLeQdsKe3HzHxV8r (12-01),
+      session_013zxzePPFJPXnYYrzMk2QFb (12-02) and
+      session_013zxzePkHqJGTKXkuwtNbvr (12-03). All three logs were read in full,
+      with SKILL.md and git after a fetch. The 12-01 run predates the step 1.4
+      rewrite (e6be343f8, #3840); 12-02 and 12-03 ran on it. 54aebd3b2 (#3874)
+      changed one line, the trial path, and matters only to 12-03. Delivery held.
+      #3880 (12-03) merged as 72c6e01fd with three files, matching the log's three
+      applied fixes; the edited claims check out against the research doc
+      (required_approving_review_count 0 at line 234, admin bypass at line 201).
+      #3855 (12-02) touched two files as logged; #3832 (12-01) was verified by the
+      earlier note. No later revert exists apart from the two inside #3880
+      (aeeb0b4c9 and b099f3c06), which the log reports. New finding, silent
+      failure caught by the safety nets, n=1 (12-03): the checkers CONFIRMED two
+      wrong rewrites. A Tenant-list cut in auto-triage SKILL.md broke
+      tests/unit/area-labels.spec.ts (its line 17 reads that list), and a Glass
+      Box reading-progress trim dropped product rules; the gate and code-review
+      caught them. The log says "checkers missed a test consumer in both". Step 3
+      says a fix that loses a rule is WRONG, so the checker brief probably needs
+      to say: grep tests and code for the text being removed. Nothing bad landed,
+      so it is not escalated. The Covered line matched the reads on 12-03 for the
+      first time after about 15 mismatches; 12-01 still names journal pages and
+      "Inventory role/gist for 10 Skills" that no read list shows. The verdict
+      split appears in all three logs (12-03: 1 CONFIRMED, 5 CONFIRMED-BUT, 3
+      WRONG, 1 unsettled; 12-02: 2/0/7 combined; 12-01: 1/6/6), so the earlier
+      note's claim that 12-02 dropped it is wrong: it was combined, not dropped.
+      The WRONG rate is 24 of 44 over the three runs by the audit's arithmetic;
+      the earlier running count was taken from the previous note, not recounted.
+      Unverified: whether step 1.4 used save-handback.ts (Bash is not logged, and
+      the Write counts fit either reading), and the reviewers' own unread lists.
+      Role and gist are current; the role now says a Human-only edit goes in a
+      human-merged PR, which resolves the old nit. The grade stays routine: all
+      three were scheduled runs (entrypoint remote_trigger, trigger audit-docs).
+      Known repeats: the provenance guard blocked a body written in the same call
+      as gh api (12-01, 12-02, 12-03 twice); a foreground sleep was blocked
+      (12-02); ADR reads were word-counted rather than read (12-01). Idea, kept:
+      before CONFIRMED on any cut, grep tests/ and scripts/ for the removed text
+      and list every hit. It moves a check the gate already makes to the front and
+      replaces nothing. Next focus: whether step 1.4 really ran save-handback.ts,
+      Inventory-entry coverage, and the reviewers' own unread lists.

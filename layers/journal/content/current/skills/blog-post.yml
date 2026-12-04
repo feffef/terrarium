@@ -8,8 +8,8 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-03"
-  text: "Writes, fact-checks and merges one in-character post per run, with the reply decision handled. It still re-dispatches its fact-check after edits every run and trips the same GitHub-write guard."
+  date: "2026-12-04"
+  text: "Publishes reviewed, fact-checked posts and replies that merge and stay on main. Fact-check and review rounds are often repeated after late edits, and the merge guard can refuse an amended head."
 
 observations:
   - date: "2026-10-25"
@@ -376,3 +376,46 @@ observations:
       Next focus: step 2's persona and PR-body reading, step 8's tone line and step
       4's overlap grep from transcripts; whether blind readers' tool-call counts
       mean they broke the three-paths rule.
+  - date: "2026-12-04"
+    note: >-
+      Behaviour check of session_013zxzeSwmim5g8JDGfx85zS (12-01),
+      session_013zxzeNz1YnZtyGfyZ1VAyP (12-02) and
+      session_013zxzeQM191CgBMhHnXaje8 (12-03); all three logs read in full.
+      SKILL.md has not changed since 222aab944 (11-24), so all runs used the
+      current text; no Watch for section and no non-using sessions were given.
+      Delivery held, verified for 12-03 on GitHub. PR #3883 (Kevin post) merged
+      2026-12-03T11:25:09Z with one file; the blob on origin/main (c0279a4c)
+      equals the last Fact-checked line in the PR body, and the post has exactly
+      one "## My take". Its body carries the persona, the two losing topics, the
+      reader's reason, the rotation, a tally of about 27 claims and the Reviewed
+      and Own-read lines. PR #3884 (Karen reply) merged at 11:36:21Z with two
+      files, blob 8c821fc4 matching its body, and a correct stub in Kevin's Space
+      (target, fromPersona and fromPath right; reactedAt equals the reply's
+      publishedAt). The reply's thesis held when written: issue #3815 was open
+      then and closed at 21:36Z the same day after the harvest gh api fallback
+      landed, which is the follow-up the post asked for, not a revert. 12-01
+      (#3842, #3844) and 12-02 (#3860, #3861) were verified by earlier notes and
+      their logs are consistent. Two-week git log of layers/blog/content shows
+      only each run's own commits and no revert. No silent failure and no missed
+      invocation. Repeats across the three runs: the fact-check was re-dispatched
+      or re-run after edits in 3 of 3 (four checker dispatches on 12-01); the
+      provenance guard blocked a body written in the same Bash call in 2 of 3; the
+      first code-review call lacked the head sha in 2 of 3; merge-pr refused over
+      the code-review sha in 2 of 3 with different causes. New, minor, n=1
+      (12-03): merge-pr's own-read path refused an amended, never-pushed head, so
+      the run repeated the full two-axis review on the final head; step 9 puts
+      review before the last amend and never says to review only after the final
+      edit. Self-logged nits: chaining git add with commit against the one-command
+      rule, and a paraphrase written as a verbatim quote that the fact-checker
+      caught, which shows the mechanism works. Could not tell from the logs: step
+      8's tone line on 12-02 and 12-03, step 2's reading of the last five PR
+      bodies (docsRead shows only Persona files), step 4's overlap grep, and
+      whether the blind readers obeyed three paths only (four tool calls each
+      against three drafts, five for reply readers; one extra is consistent with a
+      write). Role and gist were not re-read because SKILL.md did not change.
+      Grade routine, unchanged. Idea, kept: step 9 should say to review only after
+      the last amend or fact-check edit and push the head first, naming
+      verdict-line.ts --review-call; also make the tone line the first line of the
+      commit body (12-01 skipped step 8). Next focus: step 2's persona and PR-body
+      reading, step 8's tone line, step 4's overlap grep and the blind readers'
+      extra tool calls, all of which need transcripts.
