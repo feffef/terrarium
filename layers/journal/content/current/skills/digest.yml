@@ -7,6 +7,10 @@ role: >-
   short catch-up from git history and session logs. A helper gathers the facts,
   a separate pass fact-checks the prose, and the Skill merges its own gated PR
   on green. Scheduled.
+watchFor:
+  - "Every closed UTC day with activity has a Digest on main."
+  - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
+  - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
   date: "2026-12-04"
   text: "Publishes an accurate daily Digest and archives old logs, merged every day and kept on main. Every first draft needs fixes because it is written from PR titles."
