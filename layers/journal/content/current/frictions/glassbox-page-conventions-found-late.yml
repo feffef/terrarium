@@ -10,6 +10,10 @@ related:
 notes: |-
   2026-11-15 design: prose line dropped: rules already landed after the sessions (owner-decisions.md lowercase rule 8feb4cafe, writing-pages.md bare-link rule d87ec97c2, page check 952af880e, payload trim f318904ec); extra prose would duplicate a checked rule
   2026-12-04 design: explore optionChecks running the page-check limits dropped (title cap seen once, Tenant text in a generic brief); come back on a second title-cap occurrence. The pinned-page occurrences go to the clear-backlog-build rules() line.
+fixes:
+  - pr: 3897
+    date: "2026-12-04"
+    summary: "builder rules() forbid editing pinned Glass Box pages"
 occurrences:
   - session: session_013zxzeQtxW3Ee58XJAgSyVi
     date: "2026-11-23"
