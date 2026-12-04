@@ -7,6 +7,10 @@ role: >-
   to their goal and leaves the cut as a trial; later frictions decide whether
   the prose was load-bearing. Merges like any agent's PR, except a trial
   changing an ADR or its summary rule needs a Trusted user and a human merge.
+watchFor:
+  - "No open trial is left unjudged once its window has passed, and each verdict rests on the Frictions and rates read in that run."
+  - "Every prune keeps each rule the cut text held, and was probed on the pinned post-prune commit or its trial entry says proven: false."
+  - "Each Friction Ledger entry a trial names is on-trial and points at a trial file that exists."
 auditSummary:
   date: "2026-12-04"
   text: "Cuts text to its goal and lands trial files with probes and reviews that catch lost content. The word-count deltas it records are stale in three runs in a row, and four ledger entries cite a deleted path."

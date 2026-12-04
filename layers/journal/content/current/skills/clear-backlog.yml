@@ -7,6 +7,10 @@ role: >-
   through two saved workflows as one pass over the issues its sweep picks
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
+watchFor:
+  - "Every issue the run took on ends it as a merged PR, a closed issue or an open question for the owner, and the report names each with its true state on GitHub."
+  - "Nothing was built that the owner reserved, parked or left unanswered, and each PR does what the owner picked."
+  - "Every PR the run merged is one ADR-0004 lets an agent merge; each other PR waits for the owner with the reason in its body."
 auditSummary:
   date: "2026-12-04"
   text: "Plans, builds, reviews and lands batches of PRs and logs before merging. Open-trial overlap and title limits are found late, and workflow builders could not be resumed once."

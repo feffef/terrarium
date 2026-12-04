@@ -7,6 +7,10 @@ role: >-
   doc and Skill against the code. It fact-checks each finding, fixes it, and
   self-merges its gated PR on green (ADR-0003/0004); a factual conflict it
   cannot settle becomes an issue, and a Human-only edit a human-merged PR.
+watchFor:
+  - "The Covered line names only what the reviewers read, and the Covered lines of consecutive runs together reach every live doc and Skill."
+  - "Every fix the run merged was true when it merged, keeps every rule the old text held, and is not reverted later for being wrong."
+  - "Every change to a Human-only path or an ADR went into the escalation PR, never into the sweep PR the run merged."
 auditSummary:
   date: "2026-12-04"
   text: "Finds and fixes doc errors well, merging small PRs that stay on main. Its coverage claim now matches what it read, but reviewers' checks can miss tests that read the text being cut, which the gate then catches."
