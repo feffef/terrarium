@@ -119,3 +119,8 @@ occurrences:
     severity: nit
     description: "Called ScheduleWakeup outside a /loop session; the loop-only guard denied it."
     solution: "Waiting on subagents needs no wakeup; end the turn."
+  - session: session_013zxzeQjNnfCJkWS5pB4rbc
+    date: "2026-12-03"
+    severity: nit
+    description: "A foreground sleep to wait for subagents was blocked, and subscribe_pr_activity was first called with a wrong repo name."
+    solution: "Wait by ending the turn; copy owner and repo from the PR URL."

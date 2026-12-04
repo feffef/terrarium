@@ -131,3 +131,13 @@ occurrences:
     severity: minor
     description: "Dispatched all 15 agents before reading dispatch-subagents; the dispatch-read guard blocked every call, so I read it and re-sent each call unchanged."
     solution: "Read dispatch-subagents at the start of step 1, where the Skill first says to dispatch; add that pointer to audit-skills step 1."
+  - session: session_013zxzeT99bTEdaz5d9qav5f
+    date: "2026-12-04"
+    severity: nit
+    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I retried it after reading."
+    solution: "Read the Skill when the digest Skill says to spawn a subagent, not at the block."
+  - session: session_013zxzeSmY5WhsyHodcLffzf
+    date: "2026-12-04"
+    severity: minor
+    description: "Dispatched all 16 subagents before reading dispatch-subagents; the dispatch-read guard blocked every call and I re-sent them (same as 11-20)."
+    solution: "audit-skills step 1 and 2 should name dispatch-subagents as a read before dispatching."

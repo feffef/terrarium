@@ -1,0 +1,16 @@
+name: subscribe-pr-call-malformed
+surface: safe
+summary: A subscribe_pr_activity call went out with a wrong repo name or no arguments and was rejected before a retry.
+cause: "The deferred tool is called from memory without owner, repo and number. Signals: 'subscribe_pr_activity', 'lacked its arguments', 'wrong repo name'."
+status: open
+occurrences:
+  - session: session_013zxzeQjNnfCJkWS5pB4rbc
+    date: "2026-12-03"
+    severity: nit
+    description: "A foreground sleep to wait for subagents was blocked, and subscribe_pr_activity was first called with a wrong repo name."
+    solution: "Wait by ending the turn; copy owner and repo from the PR URL."
+  - session: session_013zxzeT99bTEdaz5d9qav5f
+    date: "2026-12-04"
+    severity: nit
+    description: "The first subscribe_pr_activity call lacked its arguments and was rejected before I retried with owner, repo and number."
+    solution: "Load the tool schema before the first call."

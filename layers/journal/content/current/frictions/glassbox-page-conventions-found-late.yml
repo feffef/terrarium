@@ -29,3 +29,8 @@ occurrences:
     severity: minor
     description: "The hook builder edited the Glass Box stop-hooks page; its excerpt is pinned to a revision, so glassbox-pages.spec failed and the page edit was reverted."
     solution: "The builder brief for a hook edit should say Glass Box pages pin hook excerpts and are repinned by glassbox-update, not edited."
+  - session: session_013zxzeRsfePoV6gfiaYCKze
+    date: "2026-12-03"
+    severity: minor
+    description: "The owner's lesson-title pick was 30 characters but the Glass Box page check caps titles at 28, so a second owner round was needed."
+    solution: "Have explore's optionChecks run the layer's page-checks limits before a title question is offered."

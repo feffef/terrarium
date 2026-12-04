@@ -104,3 +104,8 @@ occurrences:
     severity: minor
     description: "Survey brief names mcp__github__ tools and a ToolSearch that no longer exist; the survey agent had to fall back to gh api on my note."
     solution: "Rewrite survey-brief.md line 10 to say gh api REST and the scripts/github helpers."
+  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
+    date: "2026-12-03"
+    severity: minor
+    description: "Survey brief still names ToolSearch and mcp__github__* tools that are retired, so the survey agent fell back to gh api; same for the design agent's tool list."
+    solution: "Rewrite the Skill's briefs to say gh api REST on feffef/terrarium (ledger entry frictions-to-fixes-briefs-mismatch)."

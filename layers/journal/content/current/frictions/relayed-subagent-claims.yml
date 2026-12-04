@@ -83,3 +83,8 @@ occurrences:
     severity: moderate
     description: "Relayed most subagent counts and some findings as checked without recounting, including calling the 12-01 digest figure 7 fixes verified wrong; the Spec reviewer and a PR body check showed it defensible."
     solution: "Step 2 asks to check each finding against its cited source; a one-line source check per kept finding, written into the note, would have caught it before the first commit."
+  - session: session_013zxzeSmY5WhsyHodcLffzf
+    date: "2026-12-04"
+    severity: moderate
+    description: "Wrote most Inventory notes from subagent reports without recounting their counts, ids or tallies myself; only word counts, issue states and the #3729 evidence were checked directly."
+    solution: "Have a script recount word counts, PR states and ids per note, or limit notes to claims the audit itself verified."

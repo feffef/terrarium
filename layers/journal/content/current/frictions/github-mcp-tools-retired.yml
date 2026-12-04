@@ -1,14 +1,15 @@
 name: github-mcp-tools-retired
 surface: safe
 summary: "Sessions found the GitHub MCP tools gone while Skills and docs still named them, and spent turns asking the owner, searching or fanning out before they switched to gh api. see: gh-api-body-path-refused-by-provenance-guard (the guard refusal that follows once gh api is used); subagent-fanout-before-probe (a fan-out over transcripts, not over a missing tool)."
-cause: "The built-in GitHub MCP server was retired for the organization (the harness's server instructions say to use gh api), but Skill steps (harvest step 4 'post through MCP issue_write'), github-integration.md's default column and older session prompts still name mcp__github__ tools, so a session finds them absent mid-run or at start and loses turns before using gh api. Signals: 'GitHub MCP tools were retired', 'no MCP create_pull_request tool', 'could not load the GitHub MCP tools', 'stopped and asked the owner', a long research run on what the tool list already showed. PR #3818 (2026-11-30) made github-integration.md say to check the tool list first and use gh api when the tools are absent; the Skills still name MCP tools. A session started after 2026-11-30T23:46Z is a new occurrence. PR #3872 (2026-12-02T21:01Z) reworded the guard's deny message and the ADR-0017 rule to allow gh api when the tools are absent; a session started after that and still told to use MCP by the guard is a new occurrence."
-status: tracked
-ref: "issue #3815 (open): PR #3872 fixed the guard message, ADR-0017 rule and ADR; the Skills' MCP wording (harvest, guest-intake, guest-build) is left alone by the owner's pick"
+cause: "The built-in GitHub MCP server was retired for the organization (the harness's server instructions say to use gh api), but Skill steps (harvest step 4 'post through MCP issue_write'), github-integration.md's default column and older session prompts still name mcp__github__ tools, so a session finds them absent mid-run or at start and loses turns before using gh api. Signals: 'GitHub MCP tools were retired', 'no MCP create_pull_request tool', 'could not load the GitHub MCP tools', 'stopped and asked the owner', a long research run on what the tool list already showed. PR #3818 (2026-11-30) made github-integration.md say to check the tool list first and use gh api when the tools are absent; the Skills still named MCP tools. A session started after 2026-11-30T23:46Z is a new occurrence. PR #3872 (2026-12-02T21:01Z) reworded the guard's deny message and the ADR-0017 rule to allow gh api when the tools are absent; a session started after that and still told to use MCP by the guard is a new occurrence. PRs #3886 and #3892 (2026-12-03T21:08Z and 21:36Z) made guest-intake, guest-build, harvest and visitor-loop say to use gh api without the GitHub tools; a session started after 21:36Z that still meets an MCP-only instruction is a new occurrence."
+status: open
 related:
   - entry: gh-api-body-path-refused-by-provenance-guard
     rule: The call reached the guard because gh api was used, and the guard refused its body; here the cost is the missing MCP tools themselves.
   - entry: subagent-fanout-before-probe
     rule: A fan-out of agents over transcripts before one was probed; here the fan-out researched an answer the tool list already held.
+notes: |-
+  2026-12-04 survey: issue #3815 closed completed 2026-12-03T21:36:14Z by PR #3892 (merged 2026-12-03T21:36:12Z, recorded in fixes with #3886); status reset from tracked.
 fixes:
   - pr: 3818
     date: "2026-11-30"
@@ -16,6 +17,12 @@ fixes:
   - pr: 3872
     date: "2026-12-02"
     summary: "Provenance guard message, the ADR-0017 rule and ADR text say use the GitHub tools if present, else gh api, and point to github-integration.md for the recipe (USE_MCP renamed WRITE_PATH)."
+  - pr: 3886
+    date: "2026-12-03"
+    summary: "guest-intake and guest-build name gh api as the fallback for issue_write when the GitHub tools are absent (recipe in github-integration.md)."
+  - pr: 3892
+    date: "2026-12-03"
+    summary: "harvest and visitor-loop Skills say to use gh api without the GitHub tools; closes #3815."
 occurrences:
   - session: session_013zxzeQiHZqbKT2G45BUAda
     date: "2026-11-30"

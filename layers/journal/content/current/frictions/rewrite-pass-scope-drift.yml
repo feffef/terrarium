@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "First trial entry claimed every command, label and rule was kept; the Standards reviewer showed several rules were lost, so I restored them and re-reviewed."
     solution: "Diff the old and new brief's rules before writing the trial entry's keep claim."
+  - session: session_013zxzePkHqJGTKXkuwtNbvr
+    date: "2026-12-03"
+    severity: minor
+    description: "Checker confirmed the Glass Box trim that dropped hover and whole-width link rules; code-review caught it after the gate was already running, forcing a stopped and rerun gate."
+    solution: "Have the checker list every UI rule in an entry as verdict evidence, and run review before the gate."

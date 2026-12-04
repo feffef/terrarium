@@ -124,3 +124,8 @@ occurrences:
     severity: nit
     description: "Typed another session's id in my first commit trailer; the commit hook silently corrected it, so I had to check the trailer landed."
     solution: "Copy the id from the system-prompt trailer, not from gather output."
+  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
+    date: "2026-12-03"
+    severity: nit
+    description: "An explore agent's first issue comment was blocked by the provenance guard because it mistyped the session id."
+    solution: "Pass the ADR-0017 header to workflow agents as a ready-made literal line, not an id to retype."

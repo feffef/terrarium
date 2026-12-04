@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "merge-pr.ts refused PR 3838: its final head (a one-nit trim commit) was never shown to a reviewer, since the builder reported recheck none. Needed a SendMessage review."
     solution: "The builder rules could require a reviewer re-check whenever any commit follows the reviewed sha, even a one-word fix."
+  - session: session_013zxzeQM191CgBMhHnXaje8
+    date: "2026-12-03"
+    severity: minor
+    description: "merge-pr refused my own-read verdict because the code-review sha was an amended, never-pushed commit it could not diff; I reran the whole two-axis review on the final head."
+    solution: "Amend before the review, or push the reviewed head first; the blog-post Skill's step 9 could say to review only after the last amend."

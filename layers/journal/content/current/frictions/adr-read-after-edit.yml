@@ -152,3 +152,8 @@ occurrences:
     severity: minor
     description: "Retro, builder: PostToolUse read-in-full notices for ADR-0005/0015/0021/0029 fired after nearly every path-repoint edit; gh issue view 3868 failed 403 so the issue comment was never read."
     solution: "Brief should give gh api repos/OWNER/REPO/issues/N/comments; hooks could skip pure path-string edits (unverified)."
+  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
+    date: "2026-12-03"
+    severity: nit
+    description: "Hooks after small edits demanded full ADR reads and the builder's brief told it to read implement and tdd; for a 5-line content edit it skipped them, so the nudges cost attention only (builder retro)."
+    solution: "Have clear-backlog-build's brief omit the implement and tdd reads for a small content-only branch."

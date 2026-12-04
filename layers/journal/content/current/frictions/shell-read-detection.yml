@@ -34,3 +34,8 @@ occurrences:
     severity: minor
     description: "Filed issues after only grepping issue-tracker.md and triage-labels.md in a shell call, not reading issue-tracker.md whole as CLAUDE.md requires; the detector did not count it."
     solution: "Read issue-tracker.md whole before the first issue_write; the harvest Skill step 4 could name it as the first call."
+  - session: session_013zxzeT99bTEdaz5d9qav5f
+    date: "2026-12-04"
+    severity: nit
+    description: "The shell-read report listed four subagent commands that never ran in my shell; no real read was missed."
+    solution: "Exclude subagent commands from the report."

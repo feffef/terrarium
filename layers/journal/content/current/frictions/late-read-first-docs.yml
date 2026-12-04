@@ -530,3 +530,18 @@ occurrences:
     severity: nit
     description: "Ran git log and git show to draw conclusions, then gh api search, before reading git-conventions.md and github-integration.md; hooks reminded me after the fact."
     solution: "audit-skills step 4 could name both docs before its first search; a known repeat across Skills."
+  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
+    date: "2026-12-03"
+    severity: nit
+    description: "Ran git add, commit and push without first reading docs/agents/git-conventions.md, which CLAUDE.md requires before git commands beyond read-only ones."
+    solution: "The Skill could name the git-conventions read in its §5 step 4, where the first write happens."
+  - session: session_013zxzeRsfePoV6gfiaYCKze
+    date: "2026-12-03"
+    severity: nit
+    description: "Ran git log on a worktree before reading git-conventions.md; a hook reminded me after the first call."
+    solution: "No change; the hook caught it and the doc changed nothing I had done."
+  - session: session_013zxzeSmY5WhsyHodcLffzf
+    date: "2026-12-04"
+    severity: nit
+    description: "Ran git checkout on a yml file before reading git-conventions.md; its one-command rule did not apply, but the read came after the first state-changing git command."
+    solution: "Read the git doc at session start for scheduled runs, or let the Skill name it."

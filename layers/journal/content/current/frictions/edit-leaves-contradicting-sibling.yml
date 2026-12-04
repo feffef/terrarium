@@ -69,3 +69,8 @@ occurrences:
     severity: minor
     description: "A page cut left another guide page citing it for the cut fact; found only by the Spec reviewer, because no step greps inbound citations before the review."
     solution: "Step 6.4 of glassbox-curate should name a grep of the guide for the page's slug and title before the review, for every cut fact."
+  - session: session_013zxzePkHqJGTKXkuwtNbvr
+    date: "2026-12-03"
+    severity: minor
+    description: "Checker confirmed the auto-triage Tenant-list cut without finding tests/unit/area-labels.spec.ts, so the gate failed and a gate run was wasted."
+    solution: "Tell checkers to grep tests for any text a finding removes before verdict; audit-docs section 3 step 2."
