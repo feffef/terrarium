@@ -98,7 +98,7 @@ useSeoMeta({ title: `${name} · journal/${space}` })
       <ul class="rows">
         <li v-for="(o, i) in observations" :key="i">
           <span class="row-date">{{ o.date }}</span>
-          <JournalRoleText :text="o.note" />
+          <span><JournalRoleText :text="o.note" /></span>
         </li>
       </ul>
       <button v-if="!showAllObservations && allObservations.length > CAP" type="button" class="show-all" @click="showAllObservations = true">
