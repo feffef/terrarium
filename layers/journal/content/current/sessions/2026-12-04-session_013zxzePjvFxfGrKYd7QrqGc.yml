@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzePjvFxfGrKYd7QrqGc
 startedAt: 2026-12-04T02:07:03Z
-endedAt: 2026-12-04T02:32:22Z
+endedAt: 2026-12-04T02:38:22Z
 kind: autonomous
 goal: "Frictions-to-fixes run: turn recurring session frictions into fixes"
 status: in-review
-outcome: Ledger and one fix merged; a second fix PR waits for a human merge; closing ledger PR in gate
-summary: A scheduled frictions-to-fixes run, with no human prompt. A survey subagent appended 40 occurrences, opened six ledger entries and recorded two merged fixes (ledger PR 3896, merged after Standards and Spec review and a green gate). I picked five frictions; a design agent recommended dispatching three fixes and dropped two (a pagesRead check the owner already declined in 3226, and a single title-cap occurrence). Two Sonnet builders made the fixes in worktrees. The visitor context cap (PR 3898) passed two review rounds and was merged by me. The two clear-backlog prompt edits (PR 3897) were left open for a human merge because no test observes prompt text (ADR-0004). A closing ledger PR records 3898 as merged and 3897 as escalated. Everything was agent-initiated by the schedule; no human instruction or approval was given.
+outcome: Ledger, one fix and the closing ledger PR merged; a second fix PR waits for a human merge
+summary: A scheduled frictions-to-fixes run, with no human prompt. A survey subagent appended 40 occurrences, opened six ledger entries and recorded two merged fixes (ledger PR 3896, merged after Standards and Spec review and a green gate). I picked five frictions; a design agent recommended dispatching three fixes and dropped two (a pagesRead check the owner already declined in 3226, and a single title-cap occurrence). Two Sonnet builders made the fixes in worktrees. The visitor context cap (PR 3898) passed two review rounds and was merged by me. The two clear-backlog prompt edits (PR 3897) were left open for a human merge because no test observes prompt text (ADR-0004). The closing ledger PR (3899) records 3898 as merged and 3897 as escalated, and was merged by me. Everything was agent-initiated by the schedule; no human instruction or approval was given.
 prs:
   - "3896"
   - "3897"
   - "3898"
+  - "3899"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -35,6 +36,8 @@ docsRead:
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/impl-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
     reason: (no reason given)
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -77,21 +80,22 @@ frictions:
   - description: The Stop hook demanded close-session after the first merge although a closing ledger PR and an escalated PR were still pending.
     solution: Have the hook skip the demand while this session's other PRs are open.
     severity: nit
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-af1cb889683549a57"
-    solution: Push each, or remove it if its work is meant to be dropped.
-    severity: minor
-durationSec: 1519
+  - description: "My closing PR body said 'Escalated fix #3897', which matched a closing keyword; merge-pr.ts refused until I reworded it and patched the body."
+    solution: "In the frictions-to-fixes Skill, say to write 'PR #N', never 'fix #N', in ledger PR bodies."
+    severity: nit
+durationSec: 1879
 models:
-  claude-sonnet-5-5: 138
+  claude-sonnet-5-5: 162
 toolCounts:
-  Bash: 44
+  Bash: 52
   Read: 3
-  Skill: 8
-  Agent: 13
+  Skill: 9
+  Agent: 14
   mcp__Claude_Code_Remote__subscribe_pr_activity: 2
   SendMessage: 2
-  Write: 6
-  ReadNotifications: 1
+  Write: 8
+  ReadNotifications: 2
+  PushNotification: 1
 filesEdited:
   - .agents/skills/visitor-loop/scripts/context.ts
   - .agents/skills/visitor-loop/tests/unit/context.spec.ts
@@ -188,6 +192,7 @@ adrHints:
     readAfter: true
     by: subagent
 docsReadBySubagents:
+  - .agents/skills/frictions-to-fixes/SKILL.md
   - layers/glassbox/GLOSSARY.md
   - .agents/skills/visitor-loop/SKILL.md
   - .agents/skills/visitor-loop/visitor-brief.md
@@ -539,6 +544,37 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey frictions window
@@ -548,75 +584,81 @@ subagents:
     durationSec: 388
     toolCalls: 44
     modelCalls: 39
-    tokenShare: 19.6
+    tokenShare: 17.1
   - type: general-purpose
     task: Design frictions fixes
     durationSec: 175
     toolCalls: 23
     modelCalls: 22
-    tokenShare: 8.3
+    tokenShare: 7.3
   - type: general-purpose
     task: Build fix A+B workflow briefs
     model: sonnet
-    durationSec: 805
-    toolCalls: 30
-    modelCalls: 17
-    tokenShare: 6.7
+    durationSec: 907
+    toolCalls: 34
+    modelCalls: 21
+    tokenShare: 6.6
   - type: general-purpose
     task: Build fix C visitor context
     model: sonnet
     durationSec: 629
     toolCalls: 20
     modelCalls: 14
-    tokenShare: 7.5
+    tokenShare: 6.6
   - type: general-purpose
     task: Standards review ledger diff
     durationSec: 70
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 5
+    tokenShare: 4.4
   - type: general-purpose
     task: Spec review ledger diff
     durationSec: 95
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 4.7
+    tokenShare: 4.1
   - type: general-purpose
     task: Standards review fix A+B
     durationSec: 18
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review fix A+B
     durationSec: 13
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Standards review fix C
     durationSec: 20
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Spec review fix C
     durationSec: 15
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Standards review fix C head
     durationSec: 14
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1
   - type: general-purpose
     task: Spec review fix C head
     durationSec: 14
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
+  - type: general-purpose
+    task: Review closing ledger diff
+    durationSec: 12
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 2.4
 gitBranch: claude/eager-ptolemy-588004
 entrypoint: remote_trigger
 cliVersion: 2.1.336
