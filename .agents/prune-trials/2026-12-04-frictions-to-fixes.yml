@@ -1,13 +1,11 @@
 problem: >
-  `.agents/skills/frictions-to-fixes/SKILL.md` plainly rewritten (1349 -> 1292
+  `.agents/skills/frictions-to-fixes/SKILL.md` plainly rewritten (1349 -> 1306
   words by `wc -w`; numbering and every section kept, since guest-build and
   design docs cite §6-§7): restated rules merged, the "next survey corrects the
-  date" aside and the section-1 "must have" repeat cut. Chosen after a search
-  subagent this run read the ledger, the "Regression in:title" tracker results
-  (pages 1-3) and docs/agents, the Skills and CLAUDE.md prose: the
-  frictions-to-fixes Skill had the most prose mass with failure on record
-  (ledger `frictions-to-fixes-skill-gaps`, closed regression issues #2333,
-  #2436, #2545, #2724, #2725 as the subagent reported; counts unverified here).
+  date" aside, the §5 PR-number forward pointer and
+  the section-1 repeat cut. Chosen after a search subagent this run read the ledger, the "Regression in:title" tracker results
+  and the instruction corpus; it ranked this Skill first by prose mass with
+  failure on record (ledger `frictions-to-fixes-skill-gaps`; no counts cited).
   The three briefs were left as they are. `trial-territory.ts` run this run:
   no overlap.
 territory:

@@ -52,7 +52,7 @@ Each candidate is one of:
 
 Take the survey's ranking and grouping (adjust a grouping, don't re-rank). Pick
 from never-fixed candidates and idle open-already ones you take on, up to 10 or
-the Skill argument's lower count, preferring `major` or `blocker` occurrences.
+the Skill argument's lower count, preferring entries with a `major` or `blocker` occurrence.
 Skip a lone low-severity one-off and anything an ADR defers. Each pick names its
 ledger entry (or window friction), its sessions and one line on why it earns a fix.
 
@@ -128,7 +128,7 @@ just pushed (ADR-0003). For each branch handed back:
    exception (the *Scope* list in `docs/adr/0004-objective-safety-gate.md`). To
    escalate, after the ledger PR merges have the agent merge `origin/main` and
    commit the PR's own `fixes` ledger entry (dated today, via `ledger-set.ts`),
-   leave the PR open and say exactly why in a comment.
+   leave the PR open and say exactly why in a comment. The entry lets the ledger update when a human merges it.
 
 ## 8. Close the ledger and log
 
