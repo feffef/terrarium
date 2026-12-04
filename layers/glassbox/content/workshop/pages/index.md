@@ -28,9 +28,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None of these is false. Each can be fixed by rewriting the page.
 
-- **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative.
 - **Installed skills.** *Wayfinder*: "HITL", "frontier" and "fog" are defined as a list after a short example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
-- **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late.
 - **Web standards.** *SVG*: add a Why for the Tinkerfund byte budget (4096 for a figure, 1024 for an icon), from the owner's reason in `owner-decisions.md`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
 
 ### Waiting for owner decision
