@@ -8,8 +8,8 @@ role: >-
   up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 watchFor:
-  - "The final report has one line per issue, and each line's outcome matches the issue's and its PR's state on GitHub."
-  - "Each PR does what the owner picked, and no issue the owner reserved or parked was built."
+  - "The final report has one line per issue, matching the issue's and its PR's state on GitHub."
+  - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
   date: "2026-12-04"

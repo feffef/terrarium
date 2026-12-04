@@ -8,9 +8,9 @@ role: >-
   self-merges its gated PR on green (ADR-0003/0004); a factual conflict it
   cannot settle becomes an issue, and a Human-only edit a human-merged PR.
 watchFor:
-  - "The Covered line lists only files the reviewers read."
+  - "The Covered line lists only areas the reviewers read in full."
   - "No merged fix dropped a rule, condition or exception the old text held."
-  - "Every ADR edit and every Human-only change went into the escalation PR, not the sweep PR the run merged."
+  - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
   date: "2026-12-04"
   text: "Finds and fixes doc errors well, merging small PRs that stay on main. Its coverage claim now matches what it read, but reviewers' checks can miss tests that read the text being cut, which the gate then catches."
