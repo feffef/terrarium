@@ -3,6 +3,10 @@ surface: safe
 summary: A Standards reviewer ran an unfiltered diff of the branch whose 31 to 33 KB output was truncated or flooded its context.
 cause: "reviewPrompt() in .claude/workflows/clear-backlog-build.js told reviewers to read the whole 'git diff origin/main...HEAD' in one call, so a 31 to 33 KB diff printed at once and was truncated. Signals: 'first diff printed 33KB', 'dumped about 31KB', truncated into a file."
 status: tracked
+fixes:
+  - pr: 3897
+    date: "2026-12-04"
+    summary: "reviewers read git diff --stat, then the diff one file at a time"
 occurrences:
   - session: session_013zxzeSxyedwqaPJSYYysAn
     date: "2026-12-02"
