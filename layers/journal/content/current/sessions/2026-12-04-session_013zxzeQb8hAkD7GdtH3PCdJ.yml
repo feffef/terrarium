@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQb8hAkD7GdtH3PCdJ
 startedAt: 2026-12-04T13:08:52Z
-endedAt: 2026-12-04T13:17:26Z
+endedAt: 2026-12-04T13:22:04Z
 kind: autonomous
 goal: Scheduled prune-trial run on the Platform's agent instructions
-status: in-review
-outcome: pr-workflow trial judged (holds); frictions-to-fixes Skill plainly rewritten as a new trial; PR 3905 open
-summary: "Scheduled run, no human prompt; all work agent-initiated under the prune-trial Skill. Judged the pr-workflow trial: prepush-gate-review-skipped share 6/142 before the landing, 1/27 after, no major or blocker Friction, so the cut holds; deleted its file and reset the ledger entry to open. A search subagent ranked the frictions-to-fixes Skill first by prose mass with failure on record; I plainly rewrote its SKILL.md (1349 to 1306 words, numbering kept), opened a trial, and a Sonnet probe pinned to the post-prune SHA answered six situations correctly. code-review found two small issues (a dropped rationale, unverified counts in the trial entry); both fixed. gate:scoped passed. PR 3905 opened and subscribed; merge waits on CI."
+status: completed
+outcome: pr-workflow trial judged (holds); frictions-to-fixes Skill plainly rewritten as a new trial; PR 3905 merged
+summary: "Scheduled run, no human prompt; all work agent-initiated under the prune-trial Skill. Judged the pr-workflow trial: prepush-gate-review-skipped share 6/142 before the landing, 1/27 after, no major or blocker Friction, so the cut holds; deleted its file and reset the ledger entry to open. A search subagent ranked the frictions-to-fixes Skill first by prose mass with failure on record; I plainly rewrote its SKILL.md (1349 to 1306 words, numbering kept), opened a trial, and a Sonnet probe pinned to the post-prune SHA answered six situations correctly. code-review found two small issues (a dropped rationale, unverified counts in the trial entry); both fixed. gate:scoped passed. PR 3905 merged after green CI, with a verdict comment (Reviewed on the first head, Own-read on the small follow-up)."
 prs:
   - "3905"
 docsRead:
@@ -45,15 +45,21 @@ frictions:
   - description: Copied issue numbers from a subagent report into the trial entry marked unverified; code-review flagged it against prune-trial section 2, and I removed them.
     solution: Leave out any figure not read this run.
     severity: nit
-durationSec: 513
+  - description: Verdict comment body was written in the same Bash call as gh api; the provenance guard refused it, costing one retry with a separate Write.
+    solution: pr-workflow recipe step 4 could name the write-then-post split.
+    severity: nit
+durationSec: 791
 models:
-  claude-sonnet-5-5: 90
+  claude-sonnet-5-5: 115
 toolCounts:
-  Bash: 40
+  Bash: 49
   Read: 2
-  Skill: 4
+  Skill: 5
   Agent: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  Write: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-04-frictions-to-fixes.yml
   - .agents/skills/frictions-to-fixes/SKILL.md
@@ -195,28 +201,28 @@ subagents:
     durationSec: 51
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 11.1
+    tokenShare: 9.1
   - type: general-purpose
     task: Sonnet probe of pruned Skill
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3
+    tokenShare: 2.5
   - type: general-purpose
     task: "Code review: Standards axis"
     model: sonnet
     durationSec: 34
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 10
+    tokenShare: 8.2
   - type: general-purpose
     task: "Code review: Spec axis"
     model: sonnet
     durationSec: 19
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 4.7
+    tokenShare: 3.8
 gitBranch: claude/practical-rubin-2xl8tt
 entrypoint: remote_trigger
 cliVersion: 2.1.336
