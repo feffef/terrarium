@@ -1,0 +1,26 @@
+problem: >
+  `.agents/skills/frictions-to-fixes/SKILL.md` plainly rewritten (1349 -> 1306
+  words by `wc -w`; numbering and every section kept, since guest-build and
+  design docs cite §6-§7): restated rules merged, the "next survey corrects the
+  date" aside, the §5 PR-number forward pointer and
+  the section-1 repeat cut. Chosen after a search subagent this run read the ledger, the "Regression in:title" tracker results
+  and the instruction corpus; it ranked this Skill first by prose mass with
+  failure on record (ledger `frictions-to-fixes-skill-gaps`; no counts cited).
+  The three briefs were left as they are. `trial-territory.ts` run this run:
+  no overlap.
+territory:
+  paths:
+    - ".agents/skills/frictions-to-fixes/SKILL.md"
+  keywords:
+    - frictions-to-fixes
+    - regression issue
+    - ledger PR
+opened: 2026-12-04
+proven: true
+check: >
+  Damage is a major or blocker Friction where a frictions-to-fixes run picked a
+  regression, skipped the survey's six-part check, filed more than three
+  undispatched-fix issues, dispatched a Human-only or guard fix, or left a
+  fix PR unmerged-and-unescalated, in a way the cut text would have stopped.
+  Compare the share of `frictions-to-fixes-skill-gaps` with `friction-rates.ts`.
+  NOT damage: a run following the Skill and meeting a gap the cut did not touch.
