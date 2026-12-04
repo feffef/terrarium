@@ -62,7 +62,7 @@ function routeUrl(tenant: string, firstSpace: string, file: string): string | nu
   return ['/t', tenant, ...(space ? [space] : []), ...rest].join('/')
 }
 
-/** The pages-section lines for `focus`: URLs, then `note:` lines. */
+/** The pages-section lines for `focus`: URLs, `…(+N more pages)` count lines, then `note:` lines. */
 export function contextPages(focus: string, files: FocusFiles): string[] {
   if (focus === 'homepage') return ['/']
   const spaces = Object.keys(files.spaces).filter((s) => !EXCLUDED_SPACES[focus]?.includes(s))
@@ -72,13 +72,15 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
     for (const file of [...files.spaces[space]!].sort()) urls.add(pageUrl(focus, space, file))
   }
   // Long folders (a Digest archive) bury the links a visit follows; `urls` stays whole for the de-dup below.
-  const shown = new Map<string, number>()
-  const lines = [...urls].filter((u) => {
+  const counts = new Map<string, number>()
+  const lines: string[] = []
+  for (const u of urls) {
     const parent = u.slice(0, u.lastIndexOf('/'))
-    shown.set(parent, (shown.get(parent) ?? 0) + 1)
-    return shown.get(parent)! <= PAGES_PER_FOLDER
-  })
-  for (const [parent, n] of shown) {
+    const n = (counts.get(parent) ?? 0) + 1
+    counts.set(parent, n)
+    if (n <= PAGES_PER_FOLDER) lines.push(u)
+  }
+  for (const [parent, n] of counts) {
     if (n > PAGES_PER_FOLDER) lines.push(`${parent}/… (+${n - PAGES_PER_FOLDER} more pages)`)
   }
   // `[space]` routes print under the first Space in the routing map (the shop, not the gallery).
