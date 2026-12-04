@@ -1,7 +1,7 @@
 name: reviewer-first-diff-overflow
 surface: safe
 summary: A Standards reviewer ran an unfiltered diff of the branch whose 31 to 33 KB output was truncated or flooded its context.
-cause: "Observed: a Standards reviewer's first unfiltered diff printed 31 to 33 KB (Retro, two sessions); whether the review brief names a stat-first or per-file read is unverified. Signals: 'first diff printed 33KB', 'dumped about 31KB', truncated into a file."
+cause: "reviewPrompt() in .claude/workflows/clear-backlog-build.js told reviewers to read the whole 'git diff origin/main...HEAD' in one call, so a 31 to 33 KB diff printed at once and was truncated. Signals: 'first diff printed 33KB', 'dumped about 31KB', truncated into a file."
 status: tracked
 occurrences:
   - session: session_013zxzeSxyedwqaPJSYYysAn
