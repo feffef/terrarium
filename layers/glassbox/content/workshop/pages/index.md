@@ -28,7 +28,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None of these is false. Each can be fixed by rewriting the page.
 
-- **Web standards.** *SVG*: add a Why for the Tinkerfund byte budget (4096 for a figure, 1024 for an icon), from the owner's reason in `owner-decisions.md`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
+- **Web standards.** *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
 
 ### Waiting for owner decision
 

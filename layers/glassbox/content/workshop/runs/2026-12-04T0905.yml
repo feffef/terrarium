@@ -1,0 +1,16 @@
+session: session_013zxzeNoDQqhuQJVTCKnSh8
+mode: autonomous
+focus: "Web standards wording item, SVG half: add a Why for Tinkerfund's SVG byte budgets (4096 for a figure, 1024 for an icon) from the owner's reason in owner-decisions.md (figures and icons stay simple illustrations, so Markdown isn't stuffed with overcomplicated SVG). The owner's direction, gaps and too-long items name nothing; my PRs 3902 touches Engineering skills and the memory page only."
+writer: yes
+changes:
+  - "web-standards/20.svg | A new last Why bullet, 'Tinkerfund keeps its illustrations simple by capping their size': Tinkerfund's schema gives each figure, portrait and icon a byte budget, counted in UTF-8 bytes, and refuses markup over it, for the owner's reason that figures and icons stay simple illustrations so Markdown isn't stuffed with overcomplicated SVG. No alternative and no cost clause: no source states either (no ADR records the budget; the story that set it was not read). The numbers stay in In Terrarium only. teaches names the svg(maxBytes) budget. The claim check found every sentence true. The writer's opening sentence ('nothing else limits how large an inline drawing grows') was its own inference and was cut. publishedAt moved because the bullet adds a reason the page did not teach; revision kept (every cited source is unchanged between the pin and main). The fresh re-read found the bullet's problem thin, 'as the owner gave it' odd in a textbook (reworded) and asked why 4096 and 1024, what an author does at the cap and why only Tinkerfund; none of these has a source and they are left. The Standards review found the lead-in an action rather than the reason and the 'The reason:' label outside the contract; the lead-in now states the claim and the reason is folded into the sentence, reworded from the review's suggestion and checked against owner-decisions.md by hand, not by a second claim checker. The Spec review named Content validation as missing from pagesRead; it was searched for byte, svg, budget and illustration and holds only a Where next link to SVG, so it is not listed as read in full | the memory page's Web standards item: the byte budget had no Why"
+  - "workshop/pages/index | The SVG clause deleted from the Web standards wording item; the CSS custom properties clause stays | solved"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/35.web-storage
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
