@@ -29,7 +29,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 None of these is false. Each can be fixed by rewriting the page.
 
 - **Terrarium practice.** *Skill inventory*: the Why bullets give a reason but rarely a cost or an alternative.
-- **Installed skills.** *Wayfinder*: "HITL", "frontier" and "fog" are defined as a list after a short example. *Engineering skills*: `implement`, which no agent can start, is followed by the build agent without a page saying why that is allowed.
 - **Nuxt Content.** *Content collections* and *queryCollection* still pack several terms into one sentence beside the manifest, the kind and the search query. *Multi-tenant isolation*: `useSpace`, `pagesKey` and `path` come before their gloss, and the catalog's one-table-at-a-time reads are explained late.
 - **Web standards.** *SVG*: add a Why for the Tinkerfund byte budget (4096 for a figure, 1024 for an icon), from the owner's reason in `owner-decisions.md`. *CSS custom properties*: the Journal's dark-mode override is described but not shown, and `<style scoped>` and `v-bind()` come before any token is used.
 
@@ -58,6 +57,7 @@ Decisions agents made (run, review, claim check). Not rules: the owner or a late
 - **Guide titles.** Every title has been weighed against 2 to 4 alternatives; owner rulings are in owner-decisions.md. Closest rivals that lost: *Required status checks* for *Merge gate*, *Claude Code workflows* for *Workflow scripts*.
 - **Minimum target size sits in the guide, not drafts.** Four tenants size small links to 24px and test it, so the topic is central.
 - **Web Storage sits in the guide, not drafts.** Glass Box, the Journal and Tinkerfund all keep browser state in it, so the topic is central (a new Lesson goes to drafts only when it is not central).
+- **Wayfinder defines its terms in the list after its example.** HITL, AFK, frontier and fog each have a plain gloss in that list, and a fresh reader can follow the example first; a rewrite would only reorder it (curate run, Wayfinder read).
 - **Folding *Planning skills* into *Installed skills*.** *Planning skills* holds facts about Terrarium's own choices that would lose their page.
 - **A Git & GitHub page may keep a one-clause pointer to a fact a sibling owns.** A page that must stand alone says in a clause how a linked worktree is told (*Git worktrees*, owned by *Session logs*), what a cloud session is, what the guest pipeline is and what a PreToolUse hook is; the sibling keeps the full account (overlap check).
 - **A fresh reader's complaint about a long bracket or a lost link is often the rendering.** `plain.ts` puts each term's definition inside the sentence and strips link syntax from code, so such findings are checked against the page before they are acted on.
