@@ -10,7 +10,7 @@ role: >-
   inspect a sibling's history, rare otherwise.
 auditSummary:
   date: "2026-12-04"
-  text: "Used rarely and only on request, so little recent evidence. When it ran, it answered from logs first. Its heavy-read path has not been exercised in weeks."
+  text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
   - date: "2026-10-25"
     note: >-
