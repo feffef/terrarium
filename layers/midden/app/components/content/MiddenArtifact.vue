@@ -128,7 +128,7 @@ const stampStyle = computed(() => {
   background: var(--midden-paper-2);
 }
 .midden-find--lost {
-  border-left-color: var(--midden-faint);
+  border-left-color: var(--midden-faint-decor);
   background: transparent;
   padding-left: 1.3rem;
   border-left-style: dashed;
@@ -176,7 +176,7 @@ const stampStyle = computed(() => {
 }
 .midden-find__stamp--lost {
   color: var(--midden-faint);
-  border-color: var(--midden-faint);
+  border-color: var(--midden-faint-decor);
   opacity: 0.7;
 }
 
