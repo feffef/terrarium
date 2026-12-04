@@ -1,0 +1,271 @@
+schemaVersion: 1
+session: session_013zxzeQEMnz2rzGxLcKQmnQ
+startedAt: 2026-12-04T21:51:11Z
+endedAt: 2026-12-04T23:26:06Z
+kind: interactive
+goal: Review how the audit-skills watchFor change worked out and add watchFor lists to four more Skills
+status: in-review
+outcome: Pilot reviewed and PR 3914 opened with watchFor lists for four Skills; waits for the owner's merge
+summary: "The owner asked whether an issue existed on how the audit-skills watchFor change worked out. I first pointed at 3729 (harvest stop reason), which the owner correctly said is not about audit-skills; the real follow-up is 3423 (closed 11-24). At the owner's request an Explore agent re-verified its claims and judged each watchFor-raised issue against logs: most were justified, two triage claims needed correcting, and the harvest stop-rule fix (3841) now causes cluster padding. Human-instructed: all of that, the choice to look for more candidate Skills, and \"apply these in one PR\". Agent-initiated: the shortlist and the wording of the items. The owner twice steered the design (dispatch-subagents overlaps clear-backlog; items must be high-level outcomes a run could silently miss, not things Frictions already catch), so the items were rewritten from builder-level checks to outcome checks for clear-backlog, audit-docs, digest and prune-trial (3 items each). Three code-review rounds trimmed them to one claim each; no hard violation remained. PR 3914 is open and, because no test observes how the audit grades these lists, waits for a human merge. A draft comment for issue 3729 is saved in the scratchpad and not posted."
+prs:
+  - "3914"
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/content/archived/sessions/2026-11-17-session_013zxzeSpYABZ15tUzNbPJN9.yml
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-docs/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/close-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: briefed the read-only Explore agents
+  - name: code-review
+    reason: three review rounds on the watchFor diff before opening the PR
+  - name: close-session
+    reason: PR-open closure
+  - name: log-session
+    reason: writes this log
+  - name: autocompact
+    reason: (invoked as a slash command)
+frictions:
+  - description: Answered the first question by presenting the harvest stop-reason issue as the watchFor follow-up without checking its subject against the question; the owner had to ask whether it was about audit-skills.
+    solution: Check what an issue is about against the question before presenting it; search again when it concerns another Skill.
+    severity: minor
+  - description: First watchFor proposal was builder-level checks, with dispatch-subagents items overlapping clear-backlog; the owner corrected it twice and the items were rebuilt around silent outcome misses.
+    solution: Read each candidate's full SKILL.md and ADR-0015's rationale (Frictions miss quiet failures) before proposing items, and ask the owner for the criterion first.
+    severity: moderate
+  - description: Ran git fetch before reading git-conventions.md; CLAUDE.md's read-only list does not name fetch, so a hook reminded me after the call. The doc showed the call was right.
+    solution: Name git fetch among the commands exempt from the read-first rule in CLAUDE.md, or say fetch needs the doc.
+    severity: nit
+  - description: Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it.
+    solution: Take the id from get_session or the Claude-Session trailer, never retype it.
+    severity: minor
+  - description: Ran three code-review rounds (six subagents) on a 12-line YAML change; rounds two and three returned mostly judgement calls while the PR waits for a human merge anyway.
+    solution: Cap review at one round for a human-merge Inventory change and list the open judgement calls in the PR for the owner.
+    severity: minor
+durationSec: 5695
+models:
+  claude-sonnet-5-5: 148
+toolCounts:
+  Read: 14
+  Grep: 1
+  Bash: 41
+  Skill: 4
+  Agent: 7
+  Write: 6
+  mcp__claude-code-remote__get_session: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/skills/audit-docs.yml
+  - layers/journal/content/current/skills/clear-backlog.yml
+  - layers/journal/content/current/skills/digest.yml
+  - layers/journal/content/current/skills/prune-trial.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0015.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/archived/sessions/2026-11-17-session_013zxzeSpYABZ15tUzNbPJN9.yml
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate and code-review; PR waits for human
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR and subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header and trailer; caught a wrong id
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: read the Journal glossary first"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: no Human-only path touched"
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: steered
+        why: watchFor is owner's; schema bars ids
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - path: layers/journal/GLOSSARY.md
+      - path: .agents/skills/audit-skills/SKILL.md
+  - by: Explore
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: Explore
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+subagents:
+  - type: Explore
+    task: Audit watchFor pilot outcomes
+    durationSec: 355
+    toolCalls: 43
+    modelCalls: 43
+    tokenShare: 24.1
+  - type: Explore
+    task: Standards review of watchFor diff
+    durationSec: 28
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 3.2
+  - type: Explore
+    task: Spec review of watchFor diff
+    durationSec: 35
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 2.6
+  - type: Explore
+    task: Standards review of final watchFor diff
+    durationSec: 27
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.9
+  - type: Explore
+    task: Spec review of final watchFor diff
+    durationSec: 27
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 2.7
+  - type: Explore
+    task: Standards review of final head
+    durationSec: 21
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.9
+  - type: Explore
+    task: Spec review of final head
+    durationSec: 28
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 2.1
+gitBranch: ccr-1fe5a42a-asvxm4
+entrypoint: remote_mobile
+cliVersion: 2.1.337
+ideas:
+  - Reword harvest watchFor item 1, which still names 'an explicit budget' although step 2 allows no budget stop, and add a 'list exhausted' stop form to harvest step 2 and check-clusters so runs stop padding clusters to reach 30 (two of two runs on the 3841 text padded).
+  - Add a fourth clear-backlog watchFor item that no issue is closed as obsolete or superseded without the owner's yes, which the Skill requires in section 2 and no current item covers.
+landedBy: Stop
