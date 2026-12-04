@@ -1,14 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeNoDQqhuQJVTCKnSh8
 startedAt: 2026-12-04T08:45:33Z
-endedAt: 2026-12-04T09:02:21Z
+endedAt: 2026-12-04T09:22:47Z
 kind: autonomous
 goal: "Scheduled curate of the Glass Box guide: clear its memory-page backlog"
-status: in-review
-outcome: One curate PR merged (Skill inventory Why bullets); a second (Engineering skills wording) is in review
-summary: Scheduled glassbox-curate Loop run, no human prompt. Run one took the first wording item (Skill inventory's Why bullets lacked alternatives and costs), rewrote them with a writer subagent, claim-checked and fresh-read them, reviewed with code-review, and merged PR 3901 after green CI; it also cleared a stale Nuxt Content item. Run two took the Engineering skills item (why the build agent may follow implement, and who confirms tdd's seams), found the Wayfinder half no longer stood, fixed claim-check overstatements, merged main and started its review. All of it was agent-initiated under the Skill's own steps; nothing was human-instructed in-session.
+status: completed
+outcome: "Three curate PRs merged: Skill inventory, Engineering skills and SVG Why bullets"
+summary: "Scheduled glassbox-curate Loop run, no human prompt; every step was agent-initiated under the Skill's own steps, nothing human-instructed. Run one rewrote Skill inventory's Why bullets (alternatives and costs where a source states them) and cleared a stale Nuxt Content item; PR 3901 merged. Run two explained why the build agent may follow implement and who confirms tdd's seams on Engineering skills, and dropped the Wayfinder half of its item as no longer standing; PR 3902 merged. Run three added a Why bullet for Tinkerfund's SVG byte budget; PR 3903 merged after a second code-review on its merged head, because merge-pr refused an own-read once a main merge added a file. Claim checks found overstatements each run that were reworded; cost clauses were left out where no source states one. Stopped at the 30-minute mark with items left: CSS custom properties wording, and three claims to check."
 prs:
   - "3901"
+  - "3902"
+  - "3903"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -35,6 +37,12 @@ docsRead:
   - path: layers/glassbox/content/guide/pages/skill-pack/10.installed-skills.md
     reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/agents/20.workflow-scripts.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-3.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/web-standards/20.svg.md
+    reason: (read before editing)
+  - path: layers/tinkerfund/schemas.ts
     reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/skill-pack/30.engineering-skills.md
     reason: (read before editing)
@@ -80,23 +88,25 @@ frictions:
   - description: The Stop hook demanded committing uncommitted files while a claim checker was still diffing them; committing would have emptied its git diff, so I had to hold the commit.
     solution: Briefs for diff-reading checkers could name a committed sha range instead of working-tree diff.
     severity: nit
-durationSec: 1008
+durationSec: 2234
 models:
-  claude-sonnet-5-5: 186
+  claude-sonnet-5-5: 300
 toolCounts:
-  Read: 17
-  Skill: 6
-  Bash: 59
+  Read: 20
+  Skill: 10
+  Bash: 102
   Write: 2
-  Agent: 13
-  ReadNotifications: 3
+  Agent: 20
+  ReadNotifications: 6
   Edit: 9
-  mcp__claude-code-remote__subscribe_pr_activity: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 3
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-04T0846.yml
   - layers/glassbox/content/guide/pages/self-improvement/50.skill-inventory.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/web-standards/20.svg.md
   - layers/glassbox/content/guide/pages/skill-pack/30.engineering-skills.md
+  - layers/glassbox/content/workshop/runs/2026-12-04T0905.yml
   - layers/glassbox/content/workshop/runs/2026-12-04T0858.yml
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -148,6 +158,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/adr-0022.md
         via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -188,6 +200,8 @@ ruleUse:
       - path: .agents/skills/glassbox-lesson/owner-decisions.md
       - path: docs/agents/pr-workflow.md
       - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -485,6 +499,23 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/skill-pack/30.engineering-skills.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
     reported: []
   - by: general-purpose
     subagent: 12
@@ -499,81 +530,307 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/web-standards/20.svg.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/web-standards/20.svg.md
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 16
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/data-shapes.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/schemas.ts
+    reported: []
 subagents:
   - task: Fresh-reader review of Skill inventory
     model: sonnet
     durationSec: 20
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 0.9
   - task: Write Skill inventory Why bullets
     model: opus
     durationSec: 131
     toolCalls: 27
     modelCalls: 14
-    tokenShare: 5.5
+    tokenShare: 2.9
   - task: Claim-check Skill inventory edits
     model: sonnet
     durationSec: 29
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.5
+    tokenShare: 0.8
   - task: Fresh re-read of Skill inventory
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.5
   - task: Standards review of Glass Box change
     model: sonnet
     durationSec: 21
     toolCalls: 7
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 0.9
   - task: Spec review of Glass Box change
     model: sonnet
     durationSec: 18
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 1.8
+    tokenShare: 0.9
   - task: Fresh-reader review of Engineering skills
     model: sonnet
     durationSec: 17
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.8
+    tokenShare: 0.4
   - task: Write Engineering skills implement clarification
     model: opus
     durationSec: 80
     toolCalls: 21
     modelCalls: 12
-    tokenShare: 4
+    tokenShare: 2.1
   - task: Claim-check Engineering skills edits
     model: sonnet
     durationSec: 31
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 2
+    tokenShare: 1.1
   - task: Standards review of run two
     model: sonnet
     durationSec: 23
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 0.8
   - task: Spec review of run two
     model: sonnet
     durationSec: 15
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 0.6
   - task: Standards review of follow-up
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 20
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 0.8
   - task: Spec review of follow-up
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 15
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.6
+  - task: Write SVG byte-budget Why bullet
+    model: opus
+    durationSec: 49
+    toolCalls: 15
+    modelCalls: 9
+    tokenShare: 1.9
+  - task: Claim-check SVG bullet
+    model: sonnet
+    durationSec: 21
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 0.6
+  - task: Fresh re-read of SVG page
+    model: sonnet
+    durationSec: 10
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.5
+  - task: Standards review of run three
+    model: sonnet
+    durationSec: 20
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 0.9
+  - task: Spec review of run three
+    model: sonnet
+    durationSec: 16
+    toolCalls: 9
+    modelCalls: 4
+    tokenShare: 0.7
+  - task: Standards review of PR 3903 head
+    model: sonnet
+    durationSec: 10
+    toolCalls: 7
+    modelCalls: 3
+    tokenShare: 1.1
+  - task: Spec review of PR 3903 head
+    model: sonnet
+    durationSec: 10
+    toolCalls: 5
+    modelCalls: 3
+    tokenShare: 1
 gitBranch: claude/compassionate-bardeen-fqbgwy
 entrypoint: remote_trigger
 cliVersion: 2.1.336
