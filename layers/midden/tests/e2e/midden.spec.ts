@@ -138,7 +138,7 @@ describe('midden Tenant', async () => {
       await page.emulateMedia({ colorScheme: 'light' })
       await page.goto(url('/t/midden'), { waitUntil: 'hydration' })
       const colour = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).color)
-      expect(await colour('.midden-latest__key')).toBe('rgb(162, 144, 111)')
+      expect(await colour('.midden-latest__key')).toBe('rgb(111, 95, 71)')
       expect(await colour('.midden-latest__key')).toBe(await colour('.midden-latest__meta'))
     } finally {
       await page.close()

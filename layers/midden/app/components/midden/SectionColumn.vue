@@ -315,7 +315,7 @@ const legend = computed(() => [...bands.value].reverse())
 .f-wash { fill: var(--midden-slate-wash); }
 .f-accent { fill: var(--midden-accent); }
 .f-paper2 { fill: var(--midden-paper-2); }
-.f-faint { fill: var(--midden-faint); }
+.f-faint { fill: var(--midden-faint-decor); }
 .f-muted { fill: var(--midden-muted); }
 .f-slate2 { fill: var(--midden-slate-2); }
 .s-slate2 { stroke: var(--midden-slate-2); }
