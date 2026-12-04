@@ -19,6 +19,8 @@ const ROUTE_SPACE: Record<string, Record<string, string>> = { tinkerfund: { gall
 // `account/index.vue`, a real page with a dynamic child.
 const LISTING_ONLY: Record<string, string[]> = { tinkerfund: ['inventors'], journal: ['skills'] }
 
+const PAGES_PER_FOLDER = 10
+
 const NOTES: Record<string, string[]> = {
   glassbox: ['/t/glassbox redirects to /t/glassbox/guide'],
   tinkerfund: [
@@ -69,7 +71,16 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
     urls.add(`/t/${focus}/${space}`)
     for (const file of [...files.spaces[space]!].sort()) urls.add(pageUrl(focus, space, file))
   }
-  const lines = [...urls]
+  // Long folders (a Digest archive) bury the links a visit follows; `urls` stays whole for the de-dup below.
+  const shown = new Map<string, number>()
+  const lines = [...urls].filter((u) => {
+    const parent = u.slice(0, u.lastIndexOf('/'))
+    shown.set(parent, (shown.get(parent) ?? 0) + 1)
+    return shown.get(parent)! <= PAGES_PER_FOLDER
+  })
+  for (const [parent, n] of shown) {
+    if (n > PAGES_PER_FOLDER) lines.push(`${parent}/… (+${n - PAGES_PER_FOLDER} more pages)`)
+  }
   // `[space]` routes print under the first Space in the routing map (the shop, not the gallery).
   for (const file of [...files.routes].sort()) {
     const url = spaces[0] ? routeUrl(focus, spaces[0], file) : null

@@ -96,4 +96,11 @@ describe('contextPages()', () => {
     expect(lines).toContain('/t/tinkerfund/prod/account')
     expect(lines).toContain('/t/tinkerfund/prod/account/pledges/<ref>')
   })
+
+  it('collapses a folder past 10 pages into one count line', () => {
+    const files = Array.from({ length: 12 }, (_, i) => `digests/d${String(i).padStart(2, '0')}.md`)
+    const lines = contextPages('journal', { spaces: { archived: files }, routes: [] })
+    expect(lines.filter((l) => l.startsWith('/t/journal/archived/digests/d'))).toHaveLength(10)
+    expect(lines).toContain('/t/journal/archived/digests/… (+2 more pages)')
+  })
 })
