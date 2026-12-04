@@ -13,26 +13,6 @@ related:
 notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
 occurrences:
-  - session: session_013zxzeSbxN1yAYBzyNbUST6
-    date: "2026-11-19"
-    severity: minor
-    description: "Every follow-up after code-review (7 prose files) needed a second two-agent code-review because merge-pr.ts counts it as non-simple."
-    solution: "None needed; the cost is the intended safety net, but a glassbox-update note could say to fold review fixes in before the first review."
-  - session: session_013zxzePBiGUC5ThCkjDhzN7
-    date: "2026-11-19"
-    severity: minor
-    description: "A 25-line prose change to a Skill took two full code-review rounds (four subagents), because the simple-change bar is 10 lines and a fix commit over it needs a fresh review."
-    solution: "Draft the whole change from the writing-for-agents rules first, so round one finds less."
-  - session: session_013zxzePUNdDXiqJrj8m6Bjs
-    date: "2026-11-19"
-    severity: minor
-    description: "A one-blank-line Skill doc edit got the full build recipe (tdd, three ADR reads forced by hooks after the edit) and a review spawn that only re-confirmed the builder's claims."
-    solution: "Add a fast path to rules() and the small flag: a doc-only change of 5 lines or fewer skips tdd and the review round."
-  - session: session_013zxzeSbz6S2A8goaq25ibN
-    date: "2026-11-19"
-    severity: minor
-    description: "Retro: a further fresh round started when the previous round's missing-test was already fixed and re-checked clean; #3481's round 3 found one nit (Standards-r3) and nothing on the Spec axis."
-    solution: "clear-backlog SKILL.md section 3 step 4: count only a missing-test still open after the round's re-checks. #3483's round 3, started by open defects, caught 2 defects and a spec-mismatch, so keep the defect trigger."
   - session: session_013zxzeTEVK6AmvvjoF7wNV8
     date: "2026-11-20"
     severity: minor

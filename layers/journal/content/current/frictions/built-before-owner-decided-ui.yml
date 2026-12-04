@@ -28,11 +28,6 @@ fixes:
     date: "2026-11-14"
     summary: "ui-verification.md: for owner-facing UI, review, gate and PR wait until the owner confirms the screenshot, including a change asked for directly."
 occurrences:
-  - session: session_013zxzePUNdDXiqJrj8m6Bjs
-    date: "2026-11-19"
-    severity: nit
-    description: "Built a sample of the shared hover change that the owner then dropped (answer 10a), so the focus/tap sample and its clipped-label finding were discarded work."
-    solution: "Ask the strip-behaviour question with the cost (shared component, label clips at 390px) before building the sample."
   - session: session_013zxzeSBTTxHztyPoJeEwAj
     date: "2026-11-24"
     severity: minor

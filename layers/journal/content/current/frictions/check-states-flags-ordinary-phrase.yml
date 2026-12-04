@@ -1,0 +1,16 @@
+name: check-states-flags-ordinary-phrase
+surface: safe
+summary: The audit-skills check-states script flagged an ordinary phrase (an issue number near the word open or merged, a ledger entry name, 'open prune trial') as a wrong PR state, so notes were reworded and files regenerated.
+cause: ".agents/skills/audit-skills/scripts/check-states.ts treats any STATE_WORD (open, merged, closed ...) within 40 characters of a #N as that number's state claim, so ordinary phrases near a number trip it. Signals: 'check-states flagged', 'open prune trial', 'wrong PR states', each phrase reworded."
+status: open
+occurrences:
+  - session: session_013zxzeNYn18EaafJDwrNHe9
+    date: "2026-12-03"
+    severity: nit
+    description: "check-states flagged four of my phrases because an issue number sat near the word open or merged; I reworded each."
+    solution: "Expected tool behaviour; the SKILL.md already says to reword a flag that misreads prose."
+  - session: session_013zxzeSmY5WhsyHodcLffzf
+    date: "2026-12-04"
+    severity: nit
+    description: "check-states flagged two ordinary phrases (open prune trial, a ledger entry name) as wrong PR states; I reworded the notes and regenerated two files."
+    solution: "check-states could skip a state word that is not adjacent to the number."

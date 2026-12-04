@@ -14,11 +14,6 @@ notes: |-
   2026-11-13 design: run-entry writer script or Skill line dropped: only 2 of the 4 new occurrences hit run-entry YAML (both nits, caught in-run), the wrapping is the session's own and no script owns the entry.
   2026-11-14 design: no change: a guard or prose line dropped: every slip was caught by an assertion, diff or git, a guard is Human-only and would flag legitimate migration scripts. Cause text cites a CLAUDE.md Read-tool rule that is not in CLAUDE.md.
 occurrences:
-  - session: session_013zxzePBiGUC5ThCkjDhzN7
-    date: "2026-11-19"
-    severity: nit
-    description: "Edited with a python replace script; the first pass left a garbled step 9 sentence that I caught on my own read and fixed in a second script."
-    solution: "Use the Edit tool for multi-hunk prose changes and re-read each replaced paragraph."
   - session: session_013zxzeSMNGy8G5ktwppozy2
     date: "2026-11-24"
     severity: nit

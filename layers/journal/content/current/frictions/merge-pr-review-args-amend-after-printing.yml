@@ -13,11 +13,6 @@ related:
 notes: |-
   2026-11-28 design: none dropped: pr-workflow.md already gives the follow-up form (all three sessions opened it) and sits in an open prune trial's territory; a verdict-line flag only saves typing a sha; revisit on a fourth occurrence
 occurrences:
-  - session: session_013zxzeQ5mMr3n1PjgqM4sUa
-    date: "2026-11-19"
-    severity: minor
-    description: "I amended Karen's post after the code-review call was printed, so the printed sha no longer existed and I had to re-run code-review on the final head, then again after a rename."
-    solution: "Finish every edit, including wording and slug, before printing the review call; a rename makes Own-read ineligible."
   - session: session_013zxzeRCqnsnapQCvq1q748
     date: "2026-11-26"
     severity: nit
@@ -33,3 +28,8 @@ occurrences:
     severity: minor
     description: "merge-pr.ts refused PR 3838: its final head (a one-nit trim commit) was never shown to a reviewer, since the builder reported recheck none. Needed a SendMessage review."
     solution: "The builder rules could require a reviewer re-check whenever any commit follows the reviewed sha, even a one-word fix."
+  - session: session_013zxzeQM191CgBMhHnXaje8
+    date: "2026-12-03"
+    severity: minor
+    description: "merge-pr refused my own-read verdict because the code-review sha was an amended, never-pushed commit it could not diff; I reran the whole two-axis review on the final head."
+    solution: "Amend before the review, or push the reviewed head first; the blog-post Skill's step 9 could say to review only after the last amend."

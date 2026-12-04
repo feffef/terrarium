@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzePPb9GTvLBJgGBgspQ
-    date: "2026-11-19"
-    severity: minor
-    description: "Checkers found 17 of 26 reviewer findings WRONG, so most reviewer tokens bought nothing."
-    solution: "Tell reviewers to quote the whole rule list of a rewrite and to skip ADR-vs-code tensions that need an owner decision."
   - session: session_013zxzePk8A62uhWQwXox3e6
     date: "2026-11-20"
     severity: minor

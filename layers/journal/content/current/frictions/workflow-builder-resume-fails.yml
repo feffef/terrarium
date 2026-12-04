@@ -1,0 +1,11 @@
+name: workflow-builder-resume-fails
+surface: outside
+summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
+cause: "Observed: SendMessage could not resume five workflow builders ('worktree not recorded for the isolated agent'); mechanism is the harness's and not read by this survey. Signals: 'SendMessage could not resume', five fresh builders dispatched from a saved args file."
+status: open
+occurrences:
+  - session: session_013zxzeRsfePoV6gfiaYCKze
+    date: "2026-12-03"
+    severity: moderate
+    description: "SendMessage could not resume the five workflow builders (worktree not recorded for the isolated agent), so five fresh agents were dispatched from a saved args file."
+    solution: "Have the build workflow record each agent's worktree so it can be resumed, or put the args file step in the Skill's fallback text."

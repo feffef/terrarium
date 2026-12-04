@@ -1,0 +1,19 @@
+name: visitor-context-file-noise
+surface: safe
+summary: "The Journal visitor loop's context file listed far more pages than the visitors needed (a 245-line blog pages list, 146 archived Digest URLs in the journal focus), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.)"
+cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts lists every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253). Prose in visitor-brief.md did not stop the sampling. Signals: 'context file', 'context.ts', 'Digest URL', visitors sampling URLs."
+status: tracked
+related:
+  - entry: visitor-loop-brief-gaps
+    rule: The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.
+occurrences:
+  - session: session_013zxzeRvus1zEAfrkw12ymR
+    date: "2026-12-02"
+    severity: minor
+    description: "The context file's ideas list holds ideas already built (persona latest strip, persona 404), and its 245-line pages list led two informed visitors to sample URLs instead of following links."
+    solution: "In .agents/skills/visitor-loop/scripts/ideas.ts mark built ideas, and in visitor-brief.md say the pages list is for checking, not for the route."
+  - session: session_013zxzeSpq1XUaNowBYKM1r8
+    date: "2026-12-03"
+    severity: minor
+    description: "context.ts prints every archived Digest URL (~1,400), so the editor's context file was mostly noise for a visit starting at /current."
+    solution: "Cap or group archived pages in .agents/skills/visitor-loop/scripts/context.ts output."

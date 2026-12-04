@@ -40,11 +40,6 @@ fixes:
     date: "2026-11-28"
     summary: "harvest step 3 reads the digest in pages of about 200 lines."
 occurrences:
-  - session: session_013zxzeNr2qY7wyodkaD7vXX
-    date: "2026-11-19"
-    severity: moderate
-    description: "Each harvest evidence call took about 33 s and printed hundreds of loosely matched lines; ten calls wrote 5,215 lines, so I checked only three clusters and filed too few."
-    solution: "Cache the tracker listing per run and accept several keyword groups per call (retro Seedling #3502)."
   - session: session_013zxzeRcU6k3FNodWxgCMJg
     date: "2026-11-20"
     severity: moderate
@@ -80,3 +75,8 @@ occurrences:
     severity: minor
     description: "The digest was 1545 lines read in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little."
     solution: "Held by the harvest-list-read-cost Ledger entry."
+  - session: session_013zxzeTApoFRwkhLAXexCgp
+    date: "2026-12-03"
+    severity: minor
+    description: "Reading the 1556-line digest and 134-line list took about ten Read calls, most of it old closed issues irrelevant to the clusters."
+    solution: "Print only issues and Ledger lines nearest each cluster, or sort the tracker by date."

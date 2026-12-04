@@ -17,11 +17,6 @@ fixes:
     date: "2026-11-16"
     summary: "Each behaviour-check subagent reads the last 3 days of runs in full plus earlier observations to a budget, and reports a known repeat in one line; which Skills are checked is unchanged."
 occurrences:
-  - session: session_013zxzeRsaSP4XhVGZDUk153
-    date: "2026-11-19"
-    severity: minor
-    description: "The 15 behaviour subagents each read a 9 to 50 KB data file and logs; the run spent about 1.7M subagent tokens, the same cost earlier runs recorded."
-    solution: "Skip a Skill's agent when its runs, changes and observations repeat the last check (see idea)."
   - session: session_013zxzeSk9yTcNdyR7eowQqV
     date: "2026-11-24"
     severity: moderate

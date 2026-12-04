@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "The dispatch-read guard denied my first survey dispatch because the brief text still held the placeholder name; I had to reword the instruction."
     solution: "Briefs that merely name a placeholder should not trip the guard, or the Skill should say to paste values rather than name placeholders."
+  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
+    date: "2026-12-03"
+    severity: nit
+    description: "The dispatch-read guard blocked the first survey Agent call because its brief held the literal placeholder name; one retry."
+    solution: "Skill could say fill or reword {SCRATCH_DIR} when the brief is hand-written rather than pasted."
