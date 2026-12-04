@@ -458,6 +458,15 @@ describe('journal Tenant', async () => {
     })
   })
 
+  it('keeps a Skill page inside the viewport at 390px with Audit observations open', async () => {
+    await withRendered('/t/journal/current/skills/audit-docs', async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.locator('details.observations > summary').click()
+      expect(await page.locator('.observations code').count()).toBeGreaterThan(0)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    })
+  })
+
   it('shows each Friction Ledger occurrence with its goal, friction and proposed solution', async () => {
     await withRendered('/t/journal/current/frictions?days=90', async (page) => {
       const cluster = page.locator('.ledger > li').first()
