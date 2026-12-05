@@ -1,12 +1,12 @@
 # Tests
 
-Where each test lives, and the non-obvious e2e rules. Every spec reuses one build, because a spec that builds its own copy multiplies the gate's slowest step.
+Where each test lives, and the non-obvious e2e rules.
 
 ## A test is homed with the code it exercises
 
 - **Platform tests** — exercise `shared/`, `scripts/`, `modules/`, routing, the
   isolation invariant, or the cross-Tenant smoke — live here under `tests/`:
-  - `tests/unit/` — L0/L3 fast tests. (L1, content validation, is the separate `pnpm validate:content`;
+  - `tests/unit/` — L0/L3 fast tests (ADR-0004's gate layers). (L1, content validation, is the separate `pnpm validate:content`;
 `validate-content-schema.spec.ts` only unit-tests the validator on synthetic fixtures.)
   - `tests/e2e/` — the L2 smoke render (see below).
   - `tests/support/` — shared test helpers (not specs; never collected alone).
@@ -24,7 +24,8 @@ Adding a Tenant that needs tests adds that folder; nothing here changes.
 
 ## The e2e gate is ONE build, reused by every spec
 
-The build is the gate's `pnpm build`. The `e2e` vitest project's `globalSetup`
+The build is the gate's `pnpm build` (a spec that builds its own copy would
+multiply the gate's slowest step). The `e2e` vitest project's `globalSetup`
 (`tests/support/e2e-global-setup.ts`) reuses its `.output` and builds only when
 that is stale: `.output/server/index.mjs` must be at least as new as every
 tracked and untracked-not-ignored file and its directories (a deletion moves

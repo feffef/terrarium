@@ -34,8 +34,10 @@ A daily catch-up on Platform activity across all Tenants, condensed from git his
   `index.vue` (digests, stats, session feed), `skills/` (Skill Inventory, and a
   page per Skill in `current`),
   `ideas.vue` (ideas and learnings) and `frictions.vue` (the Friction Ledger),
-  none a Markdown render of any single file, and `routines.vue` (Routine run
-  costs), which renders `content/current/pages/routines.md` beside its charts.
+  none a Markdown render of any single file; `routines.vue` (Routine run
+  costs), which renders `content/current/pages/routines.md` beside its charts;
+  and `[...slug].vue`, which renders every other `pages` Document (`history`,
+  digest permalinks).
 - **`layers/journal/app/components/content/`** — the `::routine-chart` and
   `::routine-weekly-table` blocks that `content/current/pages/routines.md` uses;
   edit that file's prose without touching the page component.
