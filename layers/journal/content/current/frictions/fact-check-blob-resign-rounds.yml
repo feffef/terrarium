@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
 occurrences:
-  - session: session_013zxzeTEVK6AmvvjoF7wNV8
-    date: "2026-11-20"
-    severity: nit
-    description: "Step 12 (a reply post) repeated the whole pipeline, so two PRs took about a dozen reviewer and checker rounds, each re-run when a sentence changed."
-    solution: "Let a reply skip the second full code-review when only prose changed after the first, as Own-read already allows for the fix."
   - session: session_013zxzeQsBr9EFDJoRDQQzh5
     date: "2026-11-22"
     severity: minor

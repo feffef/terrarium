@@ -42,3 +42,8 @@ occurrences:
     severity: minor
     description: "I opened two PRs and ended turns without invoking close-session; the Stop hook only flagged it after the merge, so no in-review log existed."
     solution: "CLAUDE.md already says to invoke it before the turn that opens a PR ends; do it right after the PR is created, in the same turn."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: nit
+    description: "The Stop hook demanded close-session after the first merge although a closing ledger PR and an escalated PR were still pending."
+    solution: "Have the hook skip the demand while this session's other PRs are open."

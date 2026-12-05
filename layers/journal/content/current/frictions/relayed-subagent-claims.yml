@@ -78,3 +78,8 @@ occurrences:
     severity: moderate
     description: "Wrote most Inventory notes from subagent reports without recounting their counts, ids or tallies myself; only word counts, issue states and the #3729 evidence were checked directly."
     solution: "Have a script recount word counts, PR states and ids per note, or limit notes to claims the audit itself verified."
+  - session: session_013zxzeQb8hAkD7GdtH3PCdJ
+    date: "2026-12-04"
+    severity: nit
+    description: "Copied issue numbers from a subagent report into the trial entry marked unverified; code-review flagged it against prune-trial section 2, and I removed them."
+    solution: "Leave out any figure not read this run."

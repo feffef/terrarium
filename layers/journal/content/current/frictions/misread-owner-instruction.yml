@@ -4,7 +4,8 @@ summary: >-
 cause: >-
   An ambiguous owner instruction or reference (a session type, "link the concepts", the period's focus) is resolved by the agent's first guess, not one clarifying question; the owner then reframes or corrects it, sometimes twice. An irreversible step taken on a bare "Yes" that answered two questions at once counts too. Signals: "meant", "had to reframe", "two more owner prompts", "detour until corrected", a merge on an answer to a combined question.
 surface: safe
-status: open
+status: tracked
+ref: "issue #3919"
 notes: |-
   2026-10-20 design: a pr-workflow.md step-4 sentence (do not merge while a question you asked the owner about this PR is unanswered) dropped: one occurrence of that boundary; revisit on a fourth.
   2026-10-23 design: the pr-workflow.md step-4 sentence dropped again: 01DtK8w6 (moved here by the re-cluster, dated 2026-10-12) is a bare Yes to two combined questions, a different boundary (ask a merge as its own question), and no occurrence is new; pr-workflow.md is in the open Prune Trial (PR #2412), revisit when it is judged.
@@ -16,11 +17,6 @@ fixes:
     date: "2026-11-16"
     summary: "CLAUDE.md 'Ask before building': an unanswered, option-less or deferred reply is not a yes; ask again or hold the step."
 occurrences:
-  - session: session_013zxzeSSEyKMAcAZESc5L4b
-    date: "2026-11-20"
-    severity: minor
-    description: "I treated a context compaction as not a stop; the owner pointed out it means the window is full, so the first stop rule was wrong."
-    solution: "Check what a harness event means for the limit being set before writing a rule around it."
   - session: session_013zxzeT6Ss7hjULbaTx2PS2
     date: "2026-11-23"
     severity: minor
@@ -46,3 +42,8 @@ occurrences:
     severity: minor
     description: "I told the builder to keep a removed Instruction-mode exit as a judgement call, reading owner pick 4c too broadly; the round-2 Spec reviewer caught it and I reversed it, costing one extra fix round."
     solution: "When checking an owner-call against picks, apply a pick only to the text it names (4c named step 8, not Instruction mode)."
+  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
+    date: "2026-12-04"
+    severity: moderate
+    description: "First watchFor proposal was builder-level checks, with dispatch-subagents items overlapping clear-backlog; the owner corrected it twice and the items were rebuilt around silent outcome misses."
+    solution: "Read each candidate's full SKILL.md and ADR-0015's rationale (Frictions miss quiet failures) before proposing items, and ask the owner for the criterion first."

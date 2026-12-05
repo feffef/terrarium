@@ -166,3 +166,38 @@ occurrences:
     severity: nit
     description: "Wrote the PR body file in the same Bash call as the gh call; the provenance guard blocked it and I rewrote the file in a separate call."
     solution: "The Skill's PR step could say to write bodies in an earlier call."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: nit
+    description: "I wrote a PR body file with a heredoc in the same Bash call as the gh api POST; the provenance guard blocked it and I redid it as two calls."
+    solution: "Write bodies with the Write tool before the gh call; github-integration.md already says so."
+  - session: session_013zxzeTFByLza6KGfM7mURe
+    date: "2026-12-04"
+    severity: nit
+    description: "A heredoc body file plus the gh api call in one command was blocked by the provenance guard, and nothing ran, so the body file never existed."
+    solution: "The guard's message could say the file must be written in an earlier call, as github-integration.md does."
+  - session: session_013zxzeT8YseHNsCadQedk2G
+    date: "2026-12-04"
+    severity: minor
+    description: "My first gh api PR call was blocked by the provenance guard because I wrote the body file in the same command; the file never existed, costing one retry."
+    solution: "In .agents/skills/blog-post/SKILL.md step 11 or docs/agents/github-integration.md: write the body with the Write tool first, then call gh api alone."
+  - session: session_013zxzeQb8hAkD7GdtH3PCdJ
+    date: "2026-12-04"
+    severity: nit
+    description: "First gh api PR create was blocked by the ADR-0017 guard because the body path used a shell variable; retried with a literal path."
+    solution: "Use literal absolute paths for -F body=@ from the start."
+  - session: session_013zxzePNrzLvZfnqNZBTpcr
+    date: "2026-12-04"
+    severity: minor
+    description: "A single Bash call that wrote the issue body with a heredoc and ran gh api was blocked by the provenance guard; the body file was never written, so a retry failed too."
+    solution: "Say in .agents/skills/visitor-loop/SKILL.md step 4: write the body with the Write tool first, then post with -F body=@literal-path in a separate call."
+  - session: session_013zxzeP1CFK46shjhEwN5e3
+    date: "2026-12-04"
+    severity: minor
+    description: "First gh api issue posts were blocked because the body path came from a shell variable; reposted with a literal path."
+    solution: "Harvest step 4 should say the body path must be literal, not a variable."
+  - session: session_013zxzeQLGjsjapWXazd7Ci3
+    date: "2026-12-04"
+    severity: nit
+    description: "Passing the PR body path through a shell variable was blocked by the ADR-0017 guard; I retried with the literal path."
+    solution: "Say in the clear-backlog Skill's section 4 that PR bodies use a literal absolute path."
