@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQMbMxiQqL7Dd64Mqr
 startedAt: 2026-12-05T11:07:38Z
-endedAt: 2026-12-05T11:22:56Z
+endedAt: 2026-12-05T11:28:51Z
 kind: autonomous
 goal: "Scheduled blog-post run: one David post from recent repo activity"
 status: in-review
-outcome: David post on the Friction Ledger click bug merged as PR 3924; a Karen reply post is being prepared
-summary: "Scheduled run of the blog-post Skill (agent-initiated; no human prompt). Rotation left only david eligible, so all three candidates were david: the Friction Ledger e2e click bug that turned main red three times on 2026-12-05 (#3918, #3921), the Midden faint-text contrast fix (#3913), and the watchFor checklists (#3914). A blind Sonnet read picked the click-bug post; I revised it for the gaps it named, then a Sonnet checker fact-checked it (about 35 claims, none wrong) and two code-review reviewers read it, which led to a retitle, a new opening, linking #3918 and moving the Take's facts up. The checker was re-run twice because I edited after its blob. Gate passed on 80c3700 (233 e2e tests). PR 3924 merged on green CI. Step 12: a fresh reader chose a Karen reply (the same spec file has warned about this click trap since issue 768 in July) over Kevin and Eyra sketches; its post, Pingback and fact-check are in progress on a second branch."
+outcome: David post merged as PR 3924; Karen reply post open as PR 3925 with a green local gate
+summary: "Scheduled run of the blog-post Skill (agent-initiated; no human prompt). Rotation left only david eligible, so all three candidates were david: the Friction Ledger e2e click bug that turned main red three times on 2026-12-05 (#3918, #3921), the Midden faint-text contrast fix (#3913), and the watchFor checklists (#3914). A blind Sonnet read picked the click-bug post; I revised it for the gaps it named, then a Sonnet checker fact-checked it (about 35 claims, none wrong) and two code-review reviewers read it, which led to a retitle, a new opening, linking #3918 and moving the Take's facts up. The checker was re-run twice because I edited after its blob. Gate passed on 80c3700 (233 e2e tests). PR 3924 merged on green CI. Step 12: a fresh reader chose a Karen reply (the same spec file has warned about this click trap since issue 768 in July) over Kevin and Eyra sketches; its post and Pingback were fact-checked (about 25 claims, none wrong; two edits for an unsupported gloss and a line range), reviewed by code-review and gated, and opened as PR 3925, which waits on CI and the merge."
 prs:
   - "3924"
+  - "3925"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -22,6 +23,8 @@ docsRead:
     reason: (no reason given)
   - path: layers/blog/content/david/pages/2026-12-05-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.md
     reason: (read before editing)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
   - path: layers/blog/content/karen/pages/2026-12-05-the-click-trap-was-already-in-the-file-with-a-comment.md
     reason: (read before editing)
   - path: .agents/skills/blog-post/personas/david.md
@@ -30,7 +33,7 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/blog-post/personas/karen.md
     reason: (no reason given)
-  - path: .agents/skills/blog-post/SKILL.md
+  - path: GLOSSARY.md
     reason: (no reason given)
 skillsUsed:
   - name: code-review
@@ -54,20 +57,23 @@ frictions:
   - description: Used tail -r (BSD) in a Bash loop on Linux, got empty output and had to rerun with tac.
     solution: Use tac on Linux.
     severity: nit
-durationSec: 918
+  - description: Wrote the PR body file and ran gh api in one Bash command; the provenance guard blocked it and I had to split the calls.
+    solution: Write the body file in its own earlier call, as github-integration.md says.
+    severity: nit
+durationSec: 1273
 models:
-  claude-sonnet-5-5: 161
+  claude-sonnet-5-5: 196
 toolCounts:
-  Bash: 62
+  Bash: 74
   Read: 5
-  Agent: 10
-  Skill: 6
-  SendMessage: 2
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
-  ReadNotifications: 2
+  Agent: 12
+  Skill: 8
+  SendMessage: 4
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  ReadNotifications: 3
 filesEdited:
-  - layers/blog/content/david/pingbacks/2026-12-05-karen-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.yml
   - layers/blog/content/karen/pages/2026-12-05-the-click-trap-was-already-in-the-file-with-a-comment.md
+  - layers/blog/content/david/pingbacks/2026-12-05-karen-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.yml
   - layers/blog/content/david/pages/2026-12-05-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.md
   - layers/blog/content/david/pages/2026-12-05-main-went-red-three-times-and-the-click-landed-on-a-link.md
 rulesGlobal:
@@ -84,6 +90,7 @@ adrHints:
     by: main
 docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
+  - GLOSSARY.md
 ruleUse:
   - by: main
     answered: true
@@ -290,6 +297,14 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: native
         trigger: layers/blog/content/karen/pages/2026-12-05-the-click-trap-was-already-in-the-file-with-a-comment.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
     reported: []
   - by: general-purpose
     subagent: 9
@@ -310,6 +325,43 @@ ruleUse:
         via: native
         trigger: layers/blog/content/david/pages/2026-12-05-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.md
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
@@ -319,55 +371,67 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 2.6
   - task: Fact-check blog post claims
     model: sonnet
     durationSec: 182
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 4.5
+    tokenShare: 3.4
   - task: Standards review of blog post
     model: sonnet
     durationSec: 18
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 4.2
+    tokenShare: 3.2
   - task: Spec review of blog post
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.9
+    tokenShare: 3.7
   - task: Standards review of final post
     model: sonnet
     durationSec: 26
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.3
+    tokenShare: 1.7
   - task: Spec review of final post
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 1.9
   - task: Fresh reader for reply decision
     model: sonnet
     durationSec: 14
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.6
+    tokenShare: 2.7
   - task: Fact-check Karen reply post
     model: sonnet
-    durationSec: 16
-    toolCalls: 5
-    modelCalls: 3
-    tokenShare: 3.7
+    durationSec: 151
+    toolCalls: 14
+    modelCalls: 12
+    tokenShare: 5.6
   - task: Second reader on final reply
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 2.6
+  - task: Standards review of reply post
+    model: sonnet
+    durationSec: 19
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.6
+  - task: Spec review of reply post
+    model: sonnet
+    durationSec: 32
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 2.1
 gitBranch: claude/zen-heisenberg-g3w4ig
 entrypoint: remote_trigger
 cliVersion: 2.1.337
