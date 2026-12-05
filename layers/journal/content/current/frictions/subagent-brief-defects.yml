@@ -16,8 +16,6 @@ related:
     rule: The visitor brief left out details its visitors needed.
   - entry: reviewer-return-channel-mixed
     rule: The brief named two different return channels for the same agent.
-  - entry: tdd-seam-confirmation-for-builders
-    rule: The tdd Skill asks the builder for a user-confirmed seam it cannot ask for.
 fixes:
   - pr: 2150
     date: "2026-10-16"
@@ -49,11 +47,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzeTKSiBSmkCLfn4BYL6
-    date: "2026-11-20"
-    severity: minor
-    description: "Retro (6 of 7 builders): the build brief told them to run e2e in the background and prescribed a gate line with cd and semicolons, but the subagent guards refuse both; each refusal cost a retry and one silently dropped a decisions.md write."
-    solution: "In rules() of .claude/workflows/clear-backlog-build.js say gate and e2e run in the foreground with timeout 600000, one command per Bash call, and name the gate line as the exception."
   - session: session_013zxzePp9GLW2F1VvQUhWEy
     date: "2026-11-21"
     severity: nit
@@ -154,3 +147,8 @@ occurrences:
     severity: moderate
     description: "My build brief said repoint every consumer excluding only journal and blog; the builder repointed three pinned Glass Box pages, a reviewer flagged them, and the builder reverted them."
     solution: "Brief template in clear-backlog-build.js rules() should say pinned-revision Tenant pages are left to glassbox-update, and name the gh api issue-read command."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: minor
+    description: "The Skill says a brief goes to its agent verbatim with its placeholders filled, but I passed the repo path; the dispatch-read guard blocked it for the unfilled placeholder."
+    solution: "In frictions-to-fixes SKILL.md, say to write a filled copy (sed) into the scratchpad and point the agent at it."

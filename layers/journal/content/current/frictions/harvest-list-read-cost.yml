@@ -40,11 +40,6 @@ fixes:
     date: "2026-11-28"
     summary: "harvest step 3 reads the digest in pages of about 200 lines."
 occurrences:
-  - session: session_013zxzeRcU6k3FNodWxgCMJg
-    date: "2026-11-20"
-    severity: moderate
-    description: "harvest evidence printed 3,625 lines for nine groups: each group's tracker block was about 260 issues because broad keywords match nearly every issue. I abandoned reading it whole and used targeted greps."
-    solution: "Rank hits by distinct keywords matched and cap the list (filed as #3529)."
   - session: session_013zxzeQJrAMvGnEhyNo1NNY
     date: "2026-11-22"
     severity: minor

@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-12"
     summary: "read-first-hint.ts no longer fires the git-conventions hint for git rev-parse or a list-only git branch."
 occurrences:
-  - session: session_013zxzeTKSiBSmkCLfn4BYL6
-    date: "2026-11-20"
-    severity: minor
-    description: "Retro (9 of 12 reviewers): the SubagentStart rule-use echo ritual cost two extra Bash calls per read-only reviewer with every listed rule unrelated, and builders got the same ADR read reminder after every edit."
-    solution: "Skip the rule-use ask for read-only review subagents in scripts/hooks, and send a path-scoped ADR reminder once per session, not per edit."
   - session: session_013zxzePVqgGH7hbNFvSCqQR
     date: "2026-11-21"
     severity: nit

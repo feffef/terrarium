@@ -6,11 +6,6 @@ status: open
 notes: |-
   2026-12-03 design: dropped: clear-backlog-build.js:109 and dispatch-subagents SKILL.md:41 already say pnpm install, and gate.ts ensureFreshDeps installs when node_modules is stale; a self-corrected nit
 occurrences:
-  - session: session_013zxzeTKSiBSmkCLfn4BYL6
-    date: "2026-11-20"
-    severity: nit
-    description: "Retro (builders): the first gate failed because pnpm install never ran in a fresh worktree, and a wrap-check awk filter also matched diff hunk headers, giving false positives."
-    solution: "Say in rules() to run pnpm install first when node_modules is missing, and exclude lines starting with @@ in the awk wrap check."
   - session: session_013zxzePVqgGH7hbNFvSCqQR
     date: "2026-11-21"
     severity: minor
