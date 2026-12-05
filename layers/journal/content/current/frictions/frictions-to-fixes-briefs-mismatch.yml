@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeQEGaun1DYXBUuVEmu
-    date: "2026-11-20"
-    severity: minor
-    description: "The survey subagent had no create-entry recipe in its brief and misused a flag on its first try, so it needed a detour through print-ledger-occurrence."
-    solution: "Add one create-entry example line to survey-brief §2."
   - session: session_013zxzeQQP2yCoP7hw7GD1Gx
     date: "2026-11-22"
     severity: minor
@@ -104,3 +99,8 @@ occurrences:
     severity: minor
     description: "Survey brief still names ToolSearch and mcp__github__* tools that are retired, so the survey agent fell back to gh api; same for the design agent's tool list."
     solution: "Rewrite the Skill's briefs to say gh api REST on feffef/terrarium (ledger entry frictions-to-fixes-briefs-mismatch)."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: minor
+    description: "Survey brief still tells the agent to load mcp__github__ tools via ToolSearch (retired), and asks to confirm every never-fixed or regression label, though candidates.txt held 124 rows; the survey agent reported both."
+    solution: "Drop the ToolSearch line, and limit confirmation in survey-brief.md step 3 to the ranked candidates."

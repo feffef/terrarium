@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzePk8A62uhWQwXox3e6
-    date: "2026-11-20"
-    severity: minor
-    description: "One reviewer's findings on dated research snapshots were WRONG as drift, and its cut-to-pointer rewrites dropped a live caveat; checkers contradicted each other on three."
-    solution: "Tell reviewers that a doc with a stated review date is a snapshot, not drift."
   - session: session_013zxzeSUNxM2snCnM3Wwi6o
     date: "2026-11-26"
     severity: minor

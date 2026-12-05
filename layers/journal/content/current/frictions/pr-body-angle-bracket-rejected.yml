@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-11-17 design: add a PR-body line. dropped: github-integration.md already says to fence them, a guard denies it, and it costs one retry.
 occurrences:
-  - session: session_013zxzeRcU6k3FNodWxgCMJg
-    date: "2026-11-20"
-    severity: nit
-    description: "Posted the first Seedling pass without a body check for angle brackets until check-body rejected a bare date placeholder; repaired before posting."
-    solution: "None needed; check-body worked as designed."
   - session: session_013zxzePWGjCPCYSLJmPMmmJ
     date: "2026-11-28"
     severity: nit

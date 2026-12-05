@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "merge-pr refused my own-read verdict because the code-review sha was an amended, never-pushed commit it could not diff; I reran the whole two-axis review on the final head."
     solution: "Amend before the review, or push the reviewed head first; the blog-post Skill's step 9 could say to review only after the last amend."
+  - session: session_013zxzeSok2tYyeaZHHFyqnm
+    date: "2026-12-05"
+    severity: minor
+    description: "I posted a verdict naming the post-fix head; merge-pr.ts refused because code-review ran on the earlier commit, so I had to post a second verdict with Reviewed and Own-read lines."
+    solution: "State in digest SKILL step 6 that a follow-up commit after review needs the Reviewed plus Own-read verdict form."
