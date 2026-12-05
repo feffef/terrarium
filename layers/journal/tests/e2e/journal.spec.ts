@@ -193,6 +193,10 @@ function parkItemAt(page: Page, id: string, top: number): Promise<void> {
   }, [id, top] as const)
 }
 
+// Click the count badge, never the summary's centre: that point can fall on a fix-PR link, whose click
+// leaves the page, and where it falls depends on the live clusters and the font (issue #3918).
+const openCluster = (cluster: Locator) => cluster.locator('summary .count').click()
+
 describe('journal Tenant', async () => {
   await setupL2()
 
@@ -404,7 +408,7 @@ describe('journal Tenant', async () => {
       expect(await prs.count(), 'the fixture has a cluster with a merged PR').toBeGreaterThan(0)
       expect(await height('.pill.status a')).toBeGreaterThanOrEqual(24)
       const cluster = page.locator('.ledger > li').filter({ has: prs }).first()
-      await cluster.locator('summary').click()
+      await openCluster(cluster)
       expect((await cluster.locator('.sol a').first().boundingBox())!.height).toBeGreaterThanOrEqual(24)
     })
   })
@@ -470,7 +474,7 @@ describe('journal Tenant', async () => {
   it('shows each Friction Ledger occurrence with its goal, friction and proposed solution', async () => {
     await withRendered('/t/journal/current/frictions?days=90', async (page) => {
       const cluster = page.locator('.ledger > li').first()
-      await cluster.locator('summary').click()
+      await openCluster(cluster)
       const row = cluster.locator('.occ li').first()
       await row.waitFor({ state: 'visible' })
       expect(await row.locator('.occ-goal').textContent()).toMatch(/^Goal: \S/)
