@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQvp7tSpnAEgxZtun5
 startedAt: 2026-12-05T08:45:40Z
-endedAt: 2026-12-05T09:03:42Z
+endedAt: 2026-12-05T09:10:39Z
 kind: autonomous
 goal: Scheduled curate loop on the Glass Box guide
-status: in-review
-outcome: One curate PR merged, a second ready to open once its gate finishes
-summary: "Scheduled glassbox-curate loop, started by a schedule with no argument, so every choice was agent-initiated within the Skill's remit; no human prompt. Run 1 took the CSS custom properties wording item: showed the Journal's dark-mode override as an excerpt, moved Vue scoped styles and style bindings after the first token, cut v-bind (unused in Terrarium), dropped an unsourced cost clause; reviewed, gated and merged as PR 3922. Run 2 corrected the Outside contributions claim that only a session header makes guest-intake skip a comment (code also accepts the older footer and Claude Code's footer); reviewed, gate running on its branch, PR still to open. Left on the memory page: the pnpm claim (network blocked) and the Session transcripts claim."
+status: completed
+outcome: Two curate PRs merged; two claims to check remain on the memory page
+summary: "Scheduled glassbox-curate loop, started by a schedule with no argument, so every choice was agent-initiated within the Skill's remit; no human prompt. Run 1 (PR 3922, merged) showed the Journal's dark-mode override on the CSS custom properties page, moved Vue scoped styles and style bindings after the first token, cut the unused v-bind idea and dropped an unsourced cost clause. Run 2 (PR 3923, merged) corrected the Outside contributions claim that only a session header makes guest-intake skip a comment; the code also accepts the older footer and Claude Code's footer. Each run had a fresh-reader pass, a writer, a claim check, code-review and gate:scoped. Stopped at the 30-minute limit. Left on the memory page: the pnpm claim (pnpm.io was blocked) and the Session transcripts claim, both untouched."
 prs:
   - "3922"
+  - "3923"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -44,9 +45,9 @@ docsRead:
     reason: (read before editing)
   - path: docs/agents/tenant-layers.md
     reason: (no reason given)
-  - path: .agents/skills/guest-intake/SKILL.md
-    reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/guest-intake/SKILL.md
     reason: (no reason given)
 skillsUsed:
   - name: code-review
@@ -67,16 +68,19 @@ frictions:
   - description: I put unescaped double quotes inside a double-quoted YAML run entry; validate:content and two glassbox e2e specs failed until I fixed it.
     solution: Run validate:content right after editing a run entry, before the wider test run.
     severity: minor
-durationSec: 1082
+  - description: Merging main into the PR branch added other sessions' files, so merge-pr.ts refused my own-read verdict and I had to run a full code-review again.
+    solution: Merge main before the code-review call, or plan on a full re-review after a merge that brings in files.
+    severity: minor
+durationSec: 1500
 models:
-  claude-sonnet-5-5: 151
+  claude-sonnet-5-5: 189
 toolCounts:
-  Bash: 47
+  Bash: 61
   Read: 21
-  Agent: 11
-  Skill: 4
-  mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 1
+  Agent: 13
+  Skill: 6
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 4
 filesEdited:
   - layers/glassbox/content/guide/pages/web-standards/10.css-custom-properties.md
   - layers/glassbox/content/guide/pages/terrarium-practice/90.outside-contributions.md
@@ -89,8 +93,8 @@ rulesGlobal:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
-  - .agents/skills/guest-intake/SKILL.md
   - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/skills/guest-intake/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -436,6 +440,72 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Fresh reader: CSS custom properties"
@@ -443,77 +513,91 @@ subagents:
     durationSec: 15
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.5
   - type: general-purpose
     task: "Writer: CSS custom properties edit"
     model: opus
     durationSec: 118
     toolCalls: 15
     modelCalls: 10
-    tokenShare: 4.6
+    tokenShare: 3.5
   - type: general-purpose
     task: "Claim check: CSS properties edits"
     model: sonnet
     durationSec: 26
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 2.7
+    tokenShare: 2
   - type: general-purpose
     task: "Fresh re-read: CSS custom properties"
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.8
+    tokenShare: 1.3
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 30
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 32
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 2.3
+    tokenShare: 1.7
   - type: general-purpose
     task: "Writer: Outside contributions marker fix"
     model: opus
     durationSec: 55
     toolCalls: 14
     modelCalls: 7
-    tokenShare: 3.6
+    tokenShare: 2.8
   - type: general-purpose
     task: "Claim check: Outside contributions"
     model: sonnet
     durationSec: 17
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2
   - type: general-purpose
     task: "Fresh reader: Outside contributions"
     model: sonnet
     durationSec: 9
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.5
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 23
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 18
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.3
+  - type: general-purpose
+    task: Standards review
+    model: sonnet
+    durationSec: 14
+    toolCalls: 6
+    modelCalls: 3
+    tokenShare: 2
+  - type: general-purpose
+    task: Spec review
+    model: sonnet
+    durationSec: 15
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.9
 gitBranch: claude/compassionate-bardeen-voso40
 entrypoint: remote_trigger
 cliVersion: 2.1.337
