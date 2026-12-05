@@ -1,0 +1,121 @@
+schemaVersion: 1
+session: session_013zxzeR5S3uFNuqoRxGN63n
+startedAt: 2026-12-05T08:01:03Z
+endedAt: 2026-12-05T08:12:43Z
+kind: interactive
+goal: Find why main's CI gate failed and what to do about it
+status: blocked
+outcome: Root cause of the red gate found and reproduced; no fix made, waiting on the owner to choose one
+summary: "The owner asked me to look at the failing gate on main and fix it. The gate was already green on main (the two newest runs passed); three earlier session-log commits on 2026-12-05 had failed the same Journal e2e test (journal.spec.ts:471, Friction Ledger occurrence). My first turn tried a local run on current and on the failing commit's data, a CPU-load loop and a click-every-cluster probe, none reproduced it, so I reported that and asked how to proceed. The owner then asked me to reconstruct why it failed, what fixed it and how to avoid it (a direct ask). I found the Friction Ledger entry and issue 3918, which say the cause was unverified, then reproduced it by overlaying the failing commit's journal content and swapping the page font. The test clicks the centre of the first cluster's summary, which also holds PR links; when a link sits there the browser navigates to GitHub and the row never appears. Whether the first cluster carries such links, and where the centre falls, depends on live ledger data and on CI's fonts. PR 3920 (a data prune) changed the first cluster and so hid the bug; it is not fixed. No code changed and no PR opened. Open: owner picks the fix (click a fixed offset or the cluster name, or pick a cluster without links), then a PR."
+prs: []
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Spent several rebuilds and probes guessing causes before reading the Friction Ledger and issue 3918, which already described this failure and its open question.
+    solution: When a gate is red on a named test, grep the ledger and open issues for that test name first, before reproducing.
+    severity: moderate
+  - description: A local green run on the failing commit's data suggested no cause; the gap was the CI font, not data, and only a font swap showed it.
+    solution: For an e2e flake that passes locally, vary the environment (fonts, viewport) before blaming data or timing.
+    severity: minor
+durationSec: 701
+models:
+  claude-sonnet-5-5: 93
+toolCounts:
+  Read: 2
+  Bash: 34
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/app/utils/ledger.ts
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/frictions.vue
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/app/utils/ledger.ts
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/frictions.vue
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/journal/app/utils/ledger.ts
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/frictions.vue
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: ran close-session for the log
+      - path: .claude/rules/adr-0003.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0026.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/git-conventions.md
+      - path: layers/journal/GLOSSARY.md
+gitBranch: claude/trusting-knuth-do5gyu
+entrypoint: remote
+cliVersion: 2.1.337
+learnings:
+  - "The Friction Ledger e2e click on a summary's centre is layout-dependent: summary holds PR links, so a different font or cluster order can send the click to GitHub."
+ideas:
+  - Add an e2e lint or helper that clicks a details summary at a fixed offset, so a test cannot hit a link inside it; the Journal ledger tests are the first user.
+landedBy: Stop
