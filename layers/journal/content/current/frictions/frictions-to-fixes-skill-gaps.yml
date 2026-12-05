@@ -31,11 +31,6 @@ fixes:
     date: "2026-11-08"
     summary: "SKILL.md §2 files regression issues only for still-recurring entries at moderate or worse (top three of those); the ledger PR gets the simple-change review."
 occurrences:
-  - session: session_013zxzeQEGaun1DYXBUuVEmu
-    date: "2026-11-20"
-    severity: minor
-    description: "The Skill's ledger PR must pass the simple-change test, which a 68-file ledger diff cannot, so each of the two ledger PRs needed full two-reviewer code-review rounds on data-only diffs."
-    solution: "Let a ledger-only PR made through the ledger scripts take own-read, in the Skill and in merge-pr's check."
   - session: session_013zxzeQQP2yCoP7hw7GD1Gx
     date: "2026-11-22"
     severity: minor

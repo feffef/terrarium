@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeQEGaun1DYXBUuVEmu
-    date: "2026-11-20"
-    severity: minor
-    description: "The survey subagent had no create-entry recipe in its brief and misused a flag on its first try, so it needed a detour through print-ledger-occurrence."
-    solution: "Add one create-entry example line to survey-brief §2."
   - session: session_013zxzeQQP2yCoP7hw7GD1Gx
     date: "2026-11-22"
     severity: minor

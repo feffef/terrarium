@@ -2,7 +2,8 @@ name: ledger-severe-count-breaks-journal-e2e
 surface: safe
 summary: "A journal e2e test that reads live Friction Ledger content went red when the content changed (an archive sweep, or the passing days), so a PR's gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
 cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850). Fix #3853 made the two section tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. It left the 'shows each Friction Ledger occurrence' test (journal.spec.ts:471) reading the first live cluster's first occurrence row; on 2026-12-05 a Digest PR's CI gate failed twice there (rows never appeared) while the whole Journal spec passed locally and on main; the survey did not read why the row is missing in CI. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', 'occurrence rows never appeared', a Digest or ledger-pruning PR that cannot self-merge; a session started after 2026-12-02T21:02Z that hits one is a new occurrence."
-status: open
+status: tracked
+ref: "issue #3918"
 related:
   - entry: rule-path-narrowing-breaks-pinned-test
     rule: That entry is a scoped gate passing and main going red after a rule-paths change; here the live content count fell under a test's threshold.

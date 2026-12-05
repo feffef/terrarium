@@ -20,41 +20,6 @@ fixes:
     date: "2026-10-15"
     summary: "Hint now says a late read that clears the call is not a Friction."
 occurrences:
-  - session: session_013zxzePp6Xf4HuGyQNDdBpB
-    date: "2026-11-20"
-    severity: nit
-    description: "Ran git fetch and git mv before reading git-conventions.md in full, and wrote the Digest before the Journal glossary loaded; CLAUDE.md and the glossary rule require reading first."
-    solution: "Read git-conventions.md and the Journal GLOSSARY.md as the first step of the digest Skill."
-  - session: session_013zxzeQAV89N7K2uJN1FbsR
-    date: "2026-11-20"
-    severity: nit
-    description: "Ran git fetch and a gh api search before reading git-conventions.md and github-integration.md; the hooks flagged both afterwards."
-    solution: "Read both docs at the start of a scheduled run that files issues and opens a PR."
-  - session: session_013zxzeTGi1AXFf7KEwZhLhH
-    date: "2026-11-20"
-    severity: nit
-    description: "Ran the trial-window script, which fetches from git, before reading git-conventions.md; I read it in the same parallel batch rather than first."
-    solution: "Read the CLAUDE.md-named doc in a separate earlier call before any script that runs git."
-  - session: session_013zxzeSsM57HSqjsQnKmeyY
-    date: "2026-11-20"
-    severity: nit
-    description: "Filed issue #3522 before reading docs/agents/triage-labels.md; only a grep of it ran afterwards (not counted as a read). The labels used (needs-triage, area:midden) were right."
-    solution: "visitor-loop SKILL.md step 4 should name triage-labels.md next to issue-tracker.md as a read-before-filing."
-  - session: session_013zxzeRcU6k3FNodWxgCMJg
-    date: "2026-11-20"
-    severity: nit
-    description: "Ran git log before reading docs/agents/git-conventions.md, which CLAUDE.md requires first; the PostToolUse hook flagged it and I read it afterwards. The log only showed a commit hash."
-    solution: "Allow a single read-only git log -1 before the doc, or make the hint a PreToolUse block."
-  - session: session_013zxzeTKSiBSmkCLfn4BYL6
-    date: "2026-11-20"
-    severity: nit
-    description: "I labelled seven issues ready-for-agent before reading issue-tracker.md and triage-labels.md; a hook reminded me. The labels were right."
-    solution: "Read the two docs when the owner's answers arrive, since relabelling is the next step of the Skill."
-  - session: session_013zxzePzEySsawKSfNrCBtk
-    date: "2026-11-20"
-    severity: nit
-    description: "Ran git fetch and git log before reading git-conventions.md; the hook flagged it afterwards. The fetch was right anyway."
-    solution: "Pre-read hint at the first git call of a kind CLAUDE.md binds, as read-first-hint does for other docs."
   - session: session_013zxzeSTzsjoZsvRrpTME5a
     date: "2026-11-21"
     severity: nit

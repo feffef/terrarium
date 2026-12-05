@@ -36,21 +36,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeQAV89N7K2uJN1FbsR
-    date: "2026-11-20"
-    severity: minor
-    description: "Edited layers/journal Inventory files without reading layers/journal/GLOSSARY.md; validate-content then rejected one note that stated a Routine's schedule (the word daily)."
-    solution: "Read the Tenant glossary before the first edit under a layer; the cadence rule lives there."
-  - session: session_013zxzePk8A62uhWQwXox3e6
-    date: "2026-11-20"
-    severity: nit
-    description: "tenant-glossary guard blocked the journal Skill Inventory edit until I read layers/journal/GLOSSARY.md, costing one retry."
-    solution: "Read the Tenant glossary when the audit scope includes layers/journal files."
-  - session: session_013zxzeTKSiBSmkCLfn4BYL6
-    date: "2026-11-20"
-    severity: nit
-    description: "I edited Midden and Journal layer files for samples without reading the Tenant glossaries the rule asks for first."
-    solution: "Read the glossary when the first sample edit touches a layer, or run prototypes through a subagent that reads it."
   - session: session_013zxzeRKMTCrTfnEGHcTwAZ
     date: "2026-11-21"
     severity: nit

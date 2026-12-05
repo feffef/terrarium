@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-08"
     summary: "glassbox-update SKILL.md steps 2 and 4 now say --write leaves an edited-range page wholly untouched and the agent re-lines each edited range by hand; no script change."
 occurrences:
-  - session: session_013zxzeRhr3pqcz2wZXYQPXK
-    date: "2026-11-20"
-    severity: minor
-    description: "glassbox-update step 2 leaves a page with an edited range untouched; I forgot step 4's hand pin until both reviewers flagged it."
-    solution: "Have the script's report list edited-range pages under an explicit to-pin-by-hand line in its summary."
   - session: session_013zxzeRSBie5H3UHjwcfbwR
     date: "2026-11-29"
     severity: nit
