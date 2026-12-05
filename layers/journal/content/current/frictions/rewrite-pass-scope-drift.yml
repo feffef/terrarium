@@ -12,11 +12,6 @@ notes: |-
   2026-10-23 design: a rewrite-discipline line dropped: the two newer sessions were caught by code-review before merge, no session shipped the drift, and the candidate homes sit in open Prune Trial territory.
   2026-11-17: simplify-cut-drops-needed-instruction joined here: a trim that cuts a needed line is the same slip as a rewrite that drops a rule.
 occurrences:
-  - session: session_013zxzeQyUcqMctvqKtP4sHL
-    date: "2026-11-20"
-    severity: minor
-    description: "My first reflow of Adding a site stop 8 moved a claim about what the smoke test never visits; only code-review caught it."
-    solution: "The Skill could say a reflow of a fact sentence is a Fix needing a writer or claim check, not a Removal."
   - session: session_013zxzePJuqzjJyKT2zEFnME
     date: "2026-11-23"
     severity: minor

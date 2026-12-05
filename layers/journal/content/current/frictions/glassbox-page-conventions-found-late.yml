@@ -2,8 +2,7 @@ name: glassbox-page-conventions-found-late
 surface: safe
 summary: Glass Box curate runs wrote guide pages against conventions (body-text case, Where next rows, no descriptions) that no Skill step states, and a test, a reviewer or the owner found it afterwards.
 cause: "Glass Box page conventions (lowercase body terms, Where next rows as bare links with exact titles, no per-row descriptions per ADR-0028) live in the glossary, page tests and an ADR, not in the glassbox-curate Skill's steps, so a writer applies its own habit and learns the rule from a failing page test, a reviewer or the owner. Signals: 'the owner had to tell me', 'learn from a failing page test', 'against ADR-0028', 'Where next'."
-status: tracked
-ref: "PR #3897 (waits for a human merge)"
+status: open
 related:
   - entry: glassbox-page-check-edit-loops
     rule: A known page check (65-word cap, link text) failed after an edit or rename.
@@ -40,3 +39,8 @@ occurrences:
     severity: minor
     description: "The owner's lesson-title pick was 30 characters but the Glass Box page check caps titles at 28, so a second owner round was needed."
     solution: "Have explore's optionChecks run the layer's page-checks limits before a title question is offered."
+  - session: session_013zxzeQjNnfCJkWS5pB4rbc
+    date: "2026-12-03"
+    severity: nit
+    description: "Run 2 first kept publishedAt although its new Why bullet taught a new reason; the Standards review caught it and I moved publishedAt and teaches before the PR."
+    solution: "Judge the Pin rule against what the edit teaches before commit, not only against the revision."

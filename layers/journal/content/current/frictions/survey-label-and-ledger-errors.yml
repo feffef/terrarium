@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "The survey agent's commit message miscounted its appends (68 and 44 against 65 and 39 plus 3 new entries), and the Standards reviewer wrongly reported an unchanged status; I verified both against the diff."
     solution: "Have the survey cite counts from git diff, not from its own tally."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: minor
+    description: "The ledger entry visitor-context-file-noise carried a ~1,400 Digest URL count that the design agent could not reproduce (146 in the journal focus); the survey wrote it from the Friction text as fact."
+    solution: "Survey brief: mark any count taken from Friction text as unverified until a command reproduces it."

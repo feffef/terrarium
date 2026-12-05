@@ -17,11 +17,6 @@ fixes:
     date: "2026-11-13"
     summary: "midden-survey lists closed-unmerged PRs with a script that pages completely, replacing the search call and hand paging."
 occurrences:
-  - session: session_013zxzePzEySsawKSfNrCBtk
-    date: "2026-11-20"
-    severity: minor
-    description: "The first #3340 review counted the unrated gap for main only; the subagent gap (30%) surfaced later, so I posted a correction comment."
-    solution: "Compute unrated loads for both agent groups before posting a review that rests on shares."
   - session: session_013zxzeQcWYfBxqngG8mJ56N
     date: "2026-11-23"
     severity: minor
