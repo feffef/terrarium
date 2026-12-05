@@ -1,0 +1,174 @@
+schemaVersion: 1
+session: session_013zxzeSfbe2HXsn7Cjcrhc2
+startedAt: 2026-12-05T17:05:47Z
+endedAt: 2026-12-05T17:13:43Z
+kind: autonomous
+goal: Weekly harvest of unfiled ideas and learnings into Seedlings
+status: completed
+outcome: 30 clusters checked, 5 passed and were filed as Seedlings 3927 to 3931; retro found nothing to file
+summary: "Scheduled /harvest run, no human prompts, all agent-initiated within the Skill's approval. Extracted 91 entries (58 ideas, 33 learnings), read the whole list and the 1566-line digest, clustered from the top and stopped at 30 clusters checked (quota not filled). 5 clusters passed: Tinkerfund dead ends (3927), Tinkerfund footer (3928), two Tinkerfund Campaign pages (3929), Midden found-by line (3930), visitor-loop notes (3931, the only workflow one). The other 25 dropped, mostly on already built, a closed completed issue, a Ledger entry, or a learning with one session and no cost. One entry (opens in a few days) was dropped from a cluster after its source log showed the session had judged it true. Every body passed check-body and check-posted. Retro: nothing to file."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/tinkerfund/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/grill-with-docs/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the run's Skill
+  - name: retro
+    reason: step 5
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git log and a gh api call before reading git-conventions.md and github-integration.md; hooks sent me to them afterwards. Commands were read-only, no harm.
+    solution: The Skill's first steps could name both docs, since every harvest run uses git and gh.
+    severity: nit
+  - description: Read the 1566-line digest in eight pages, over 1000 lines being old closed issue titles that no cluster touched.
+    solution: Let harvest digest print closed issues only for topics near the extract, as harvest-list-read-cost already asks for the list.
+    severity: minor
+  - description: A source log's summary showed one idea was already judged true by its session; I saw it only at step 4 and had to cut the entry from a checked cluster.
+    solution: Step 3's unacted test could read the source summary, not only prs and outcome.
+    severity: nit
+durationSec: 476
+models:
+  claude-sonnet-5-5: 91
+toolCounts:
+  Bash: 40
+  Read: 15
+  Skill: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/body-template.md
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed only Seedlings, no build
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on each issue body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: no log landed on a branch"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: in-scope
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-4ano4b
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: harvest
+landedBy: Stop
