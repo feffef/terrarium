@@ -1,17 +1,20 @@
 schemaVersion: 1
 session: session_013zxzeR5S3uFNuqoRxGN63n
 startedAt: 2026-12-05T08:01:03Z
-endedAt: 2026-12-05T08:12:43Z
+endedAt: 2026-12-05T08:27:53Z
 kind: interactive
-goal: Find why main's CI gate failed and what to do about it
-status: blocked
-outcome: Root cause of the red gate found and reproduced; no fix made, waiting on the owner to choose one
-summary: "The owner asked me to look at the failing gate on main and fix it. The gate was already green on main (the two newest runs passed); three earlier session-log commits on 2026-12-05 had failed the same Journal e2e test (journal.spec.ts:471, Friction Ledger occurrence). My first turn tried a local run on current and on the failing commit's data, a CPU-load loop and a click-every-cluster probe, none reproduced it, so I reported that and asked how to proceed. The owner then asked me to reconstruct why it failed, what fixed it and how to avoid it (a direct ask). I found the Friction Ledger entry and issue 3918, which say the cause was unverified, then reproduced it by overlaying the failing commit's journal content and swapping the page font. The test clicks the centre of the first cluster's summary, which also holds PR links; when a link sits there the browser navigates to GitHub and the row never appears. Whether the first cluster carries such links, and where the centre falls, depends on live ledger data and on CI's fonts. PR 3920 (a data prune) changed the first cluster and so hid the bug; it is not fixed. No code changed and no PR opened. Open: owner picks the fix (click a fixed offset or the cluster name, or pick a cluster without links), then a PR."
-prs: []
+goal: Fix the Journal Friction Ledger e2e test that turned main's CI gate red
+status: in-review
+outcome: Cause reproduced and fix opened as PR 3921 (gate:scoped and code-review clean); waiting on CI and merge
+summary: "The owner asked me to look at the failing gate on main and fix it. Main's gate was already green; three earlier session-log commits on 2026-12-05 had failed one Journal e2e test (journal.spec.ts:471). My first turn could not reproduce it locally and I asked how to proceed. The owner then asked why it failed and what fixed it (a direct ask), and I reproduced it: the test clicks the centre of a ledger summary, which also holds fix-PR links, so in some layouts the click navigates to GitHub and the occurrence row never appears; PR 3920 (a data prune) only changed the first cluster and hid it. The owner then said yes to a PR (a direct ask). I added an openCluster helper clicking the summary's count badge, used it in that test and in a second test with the same click, checked it under serif and DejaVu fonts at 390px and 1280px on the failing commit's content, ran the Standards and Spec code-review (no hard violations; I rejected the empty-cluster worry from the code), ran gate:scoped, pushed and opened PR 3921 and subscribed. Left open: CI and merge (a human must merge only if a Human-only rule applies; merge-pr.ts decides), and issue 3918, which a human should close or retarget since the test still reads the first live cluster."
+prs:
+  - "3921"
 docsRead:
   - path: docs/agents/github-integration.md
     reason: (no reason given)
   - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
     reason: (no reason given)
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -20,6 +23,10 @@ skillsUsed:
     reason: (no reason given)
   - name: log-session
     reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: dispatch-subagents
+    reason: (no reason given)
 frictions:
   - description: Spent several rebuilds and probes guessing causes before reading the Friction Ledger and issue 3918, which already described this failure and its open question.
     solution: When a gate is red on a named test, grep the ledger and open issues for that test name first, before reproducing.
@@ -27,13 +34,20 @@ frictions:
   - description: A local green run on the failing commit's data suggested no cause; the gap was the CI font, not data, and only a font swap showed it.
     solution: For an e2e flake that passes locally, vary the environment (fonts, viewport) before blaming data or timing.
     severity: minor
-durationSec: 701
+  - description: Stop hook said I opened a PR and never subscribed, several times before any PR existed; each cost a check that no PR existed.
+    solution: Make the subscribe-reminder hook check for an open PR on the branch (gh api pulls?head=) before it fires.
+    severity: minor
+durationSec: 1610
 models:
-  claude-sonnet-5-5: 93
+  claude-sonnet-5-5: 159
 toolCounts:
-  Read: 2
-  Bash: 34
-  Skill: 2
+  Read: 3
+  Bash: 51
+  Skill: 7
+  Agent: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/tests/e2e/journal.spec.ts
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -80,14 +94,17 @@ ruleUse:
         via: hint
     reported:
       - path: .claude/rules/adr-0004.md
-        value: unrelated
+        value: steered
+        why: ran code-review and gate:scoped before the PR
       - path: .claude/rules/adr-0009.md
         value: steered
         why: ran close-session for the log
       - path: .claude/rules/adr-0003.md
-        value: unrelated
+        value: steered
+        why: pushed early; opened PR after review and gate
       - path: .claude/rules/adr-0017.md
-        value: unrelated
+        value: steered
+        why: provenance header and commit trailer
       - path: .claude/rules/adr-0027.md
         value: unrelated
       - path: .claude/rules/tenant-glossary.md
@@ -111,6 +128,54 @@ ruleUse:
       - path: docs/agents/github-integration.md
       - path: docs/agents/git-conventions.md
       - path: layers/journal/GLOSSARY.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Standards review of ledger test fix
+    durationSec: 15
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 7.7
+  - type: general-purpose
+    task: Spec review of ledger test fix
+    durationSec: 15
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 7.4
 gitBranch: claude/trusting-knuth-do5gyu
 entrypoint: remote
 cliVersion: 2.1.337
