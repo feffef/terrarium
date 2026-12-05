@@ -71,3 +71,8 @@ occurrences:
     severity: minor
     description: "Retro, Standards reviewer: two hand-off shapes (StructuredOutput, then file plus one-line reply) and a late SubagentHandback channel left it inferring which reply counted; triage.md is one long line per item."
     solution: "State the single reply channel once in reviewPrompt() in .claude/workflows/clear-backlog-build.js; make triage.md one row per finding."
+  - session: session_013zxzeQLGjsjapWXazd7Ci3
+    date: "2026-12-04"
+    severity: minor
+    description: "Retro (both reviewers): the first turn forces a structured result but the resume asks for a JSON file plus one line, so two hand-off channels had to be reconciled each time."
+    solution: "Name the result channel at the top of reviewPrompt() in .claude/workflows/clear-backlog-build.js for both turns."

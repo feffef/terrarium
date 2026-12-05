@@ -15,3 +15,8 @@ occurrences:
     severity: nit
     description: "PR 3754 said 'Closes #3728 and #3714'; GitHub closed only the first, so #3714 stayed open after the merge until I closed it by hand."
     solution: "Give each issue its own keyword in a PR body, 'Closes #a, closes #b', or check each closed issue after a merge, as pr-workflow.md says."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: nit
+    description: "My closing PR body said 'Escalated fix #3897', which matched a closing keyword; merge-pr.ts refused until I reworded it and patched the body."
+    solution: "In the frictions-to-fixes Skill, say to write 'PR #N', never 'fix #N', in ledger PR bodies."

@@ -99,3 +99,8 @@ occurrences:
     severity: nit
     description: "An explore agent's first issue comment was blocked by the provenance guard because it mistyped the session id."
     solution: "Pass the ADR-0017 header to workflow agents as a ready-made literal line, not an id to retype."
+  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
+    date: "2026-12-04"
+    severity: minor
+    description: "Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it."
+    solution: "Take the id from get_session or the Claude-Session trailer, never retype it."

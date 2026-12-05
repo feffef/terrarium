@@ -104,3 +104,8 @@ occurrences:
     severity: minor
     description: "Survey brief still names ToolSearch and mcp__github__* tools that are retired, so the survey agent fell back to gh api; same for the design agent's tool list."
     solution: "Rewrite the Skill's briefs to say gh api REST on feffef/terrarium (ledger entry frictions-to-fixes-briefs-mismatch)."
+  - session: session_013zxzePjvFxfGrKYd7QrqGc
+    date: "2026-12-04"
+    severity: minor
+    description: "Survey brief still tells the agent to load mcp__github__ tools via ToolSearch (retired), and asks to confirm every never-fixed or regression label, though candidates.txt held 124 rows; the survey agent reported both."
+    solution: "Drop the ToolSearch line, and limit confirmation in survey-brief.md step 3 to the ranked candidates."

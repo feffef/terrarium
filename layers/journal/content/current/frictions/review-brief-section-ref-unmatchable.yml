@@ -68,3 +68,8 @@ occurrences:
     severity: nit
     description: "Retro, Both reviewer: the brief points at code-review section 3, mostly a parent-skill procedure; only the smell list (lines 34-60) was usable. Round 1 re-found only a one-word nit."
     solution: "Point the reviewer brief straight to the smell list in .agents/skills/code-review/SKILL.md."
+  - session: session_013zxzeQLGjsjapWXazd7Ci3
+    date: "2026-12-04"
+    severity: nit
+    description: "Retro (Standards reviewer): the brief points at section 3 of the code-review SKILL, which lists no CLAUDE.md standards, so the reviewer applied standards from memory of the always-loaded file."
+    solution: "Have reviewPrompt() name CLAUDE.md and the matching .claude/rules files instead."

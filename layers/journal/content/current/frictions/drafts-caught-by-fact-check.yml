@@ -174,3 +174,8 @@ occurrences:
     severity: minor
     description: "Drafted the Digest with a weekly cadence word, an inexact same-day claim and a mislabelled PR; the fact-check caught four wrong claims."
     solution: "The Skill already warns on cadence words; a pre-save pass over footers and Also shipped labels would catch the rest."
+  - session: session_013zxzeNoDQqhuQJVTCKnSh8
+    date: "2026-12-04"
+    severity: minor
+    description: "The writer subagent twice wrote absolutes the sources did not state (never starts, no person takes part, a cost claim with no source); the claim checker caught them, costing a rewrite round each."
+    solution: "Add to the writer brief in glassbox-curate step 5: no absolutes, and quote only what the source says about what a flag or tool does."

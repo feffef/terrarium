@@ -83,3 +83,8 @@ occurrences:
     severity: nit
     description: "Retro, Both reviewer: the two-axis round found only two wording nits on a 2-line docs diff; reading the code-review smell list was overkill."
     solution: "reviewPrompt() in clear-backlog-build.js: single combined reviewer for diffs of about 5 lines in one docs file."
+  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
+    date: "2026-12-04"
+    severity: minor
+    description: "Ran three code-review rounds (six subagents) on a 12-line YAML change; rounds two and three returned mostly judgement calls while the PR waits for a human merge anyway."
+    solution: "Cap review at one round for a human-merge Inventory change and list the open judgement calls in the PR for the owner."

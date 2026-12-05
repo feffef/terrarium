@@ -109,3 +109,8 @@ occurrences:
     severity: nit
     description: "A foreground sleep to wait for subagents was blocked, and subscribe_pr_activity was first called with a wrong repo name."
     solution: "Wait by ending the turn; copy owner and repo from the PR URL."
+  - session: session_013zxzeSok2tYyeaZHHFyqnm
+    date: "2026-12-05"
+    severity: nit
+    description: "A chained sleep-then-gh poll was blocked by the harness; merge-pr.ts already waits, so that was wasted."
+    solution: "The recipe should say merge-pr.ts polls, so no manual wait is needed."

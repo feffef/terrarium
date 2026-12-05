@@ -81,3 +81,8 @@ occurrences:
     severity: minor
     description: "Edited two pages while pnpm gate:scoped was running after review findings, so the gate aborted and had to be rerun, costing several minutes."
     solution: "Wait for the gate notification before applying review fixes, then run the gate once on the final head."
+  - session: session_013zxzeNoDQqhuQJVTCKnSh8
+    date: "2026-12-04"
+    severity: nit
+    description: "I ran gate:scoped before the code-review call on run one, so review fixes landed after the gated head; pr-workflow order is review first, then the gate on the final head."
+    solution: "Follow pr-workflow step order: run the review call, fix, then gate:scoped once on the final head."

@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "I told the builder to keep a removed Instruction-mode exit as a judgement call, reading owner pick 4c too broadly; the round-2 Spec reviewer caught it and I reversed it, costing one extra fix round."
     solution: "When checking an owner-call against picks, apply a pick only to the text it names (4c named step 8, not Instruction mode)."
+  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
+    date: "2026-12-04"
+    severity: moderate
+    description: "First watchFor proposal was builder-level checks, with dispatch-subagents items overlapping clear-backlog; the owner corrected it twice and the items were rebuilt around silent outcome misses."
+    solution: "Read each candidate's full SKILL.md and ADR-0015's rationale (Frictions miss quiet failures) before proposing items, and ask the owner for the criterion first."

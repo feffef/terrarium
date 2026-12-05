@@ -1,13 +1,15 @@
 name: ledger-severe-count-breaks-journal-e2e
 surface: safe
-summary: "A journal e2e test that counts live Friction Ledger clusters went red when the content changed (an archive sweep, or the passing days), so a PR's scoped gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
-cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850: main's head gate failed before the sweep PR). Fix #3853 made both tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', a Digest or ledger-pruning PR that cannot self-merge. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff, covering the digest side (#3850); a red-main run started after 2026-12-02T21:02Z is a new occurrence."
+summary: "A journal e2e test that reads live Friction Ledger content went red when the content changed (an archive sweep, or the passing days), so a PR's gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
+cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850). Fix #3853 made the two section tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. It left the 'shows each Friction Ledger occurrence' test (journal.spec.ts:471) reading the first live cluster's first occurrence row; on 2026-12-05 a Digest PR's CI gate failed twice there (rows never appeared) while the whole Journal spec passed locally and on main; the survey did not read why the row is missing in CI. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', 'occurrence rows never appeared', a Digest or ledger-pruning PR that cannot self-merge; a session started after 2026-12-02T21:02Z that hits one is a new occurrence."
 status: open
 related:
   - entry: rule-path-narrowing-breaks-pinned-test
     rule: That entry is a scoped gate passing and main going red after a rule-paths change; here the live content count fell under a test's threshold.
   - entry: edit-leaves-contradicting-sibling
     rule: That entry is an edit leaving another statement contradicting it, caught by review or the gate; here the cause is a test pinned to live content counts.
+notes: |-
+  2026-12-05 survey: SokY (major) appended: a different test (journal.spec.ts:471) depends on live ledger content after #3853, so this is the same cause at higher cost (a PR left unmerged); its claim that gate:scoped skips the Journal e2e is unverified and unlikely (vitest filter 'tests/e2e' is a substring match on layers/journal/tests/e2e paths).
 fixes:
   - pr: 3853
     date: "2026-12-02"
@@ -29,3 +31,8 @@ occurrences:
     severity: moderate
     description: "main's own gate was already red (journal.spec.ts Friction Ledger tests), so the scoped gate failed on a reason outside the diff and the PR could not self-merge."
     solution: "Fix main's red e2e (issue 3850 covers the digest side); the Skill's step 6 could say to check main's gate before the review round."
+  - session: session_013zxzeSok2tYyeaZHHFyqnm
+    date: "2026-12-05"
+    severity: major
+    description: "CI gate failed twice on a Journal e2e test that passes locally and on main; could not reproduce, so the Digest PR stays unmerged."
+    solution: "Investigate whether the archive moves or the date rollover break the Friction Ledger e2e in CI; make that test independent of live data."

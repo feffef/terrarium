@@ -82,3 +82,13 @@ occurrences:
     severity: nit
     description: "The Stop hook asked to commit uncommitted changes while a writer subagent was still editing, which would have committed half-done work."
     solution: "Make the hook skip when a subagent is running in the checkout."
+  - session: session_013zxzeTFByLza6KGfM7mURe
+    date: "2026-12-04"
+    severity: nit
+    description: "The Stop hook asked to commit uncommitted changes several times while subagents were still editing the pages."
+    solution: "Let the Stop hook skip a session that has running subagents."
+  - session: session_013zxzeNoDQqhuQJVTCKnSh8
+    date: "2026-12-04"
+    severity: nit
+    description: "The Stop hook demanded committing uncommitted files while a claim checker was still diffing them; committing would have emptied its git diff, so I had to hold the commit."
+    solution: "Briefs for diff-reading checkers could name a committed sha range instead of working-tree diff."

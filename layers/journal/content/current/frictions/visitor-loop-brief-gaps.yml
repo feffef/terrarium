@@ -95,3 +95,8 @@ occurrences:
     severity: minor
     description: "visitor-brief.md gives no launchChromium import path or return shape; two visitors guessed (m.browser ?? m, absolute path)."
     solution: "Add the import line and return shape to .agents/skills/visitor-loop/visitor-brief.md."
+  - session: session_013zxzePNrzLvZfnqNZBTpcr
+    date: "2026-12-04"
+    severity: minor
+    description: "context.ts prints '/t/midden/trench/… (+6 more pages)'; two visitors could not tell which pages exist and crawled blind to coverage."
+    solution: "Print the full page list in .agents/skills/visitor-loop/scripts/context.ts, or cap lines higher."
