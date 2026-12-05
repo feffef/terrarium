@@ -1,0 +1,183 @@
+schemaVersion: 1
+session: session_013zxzeRsSkRVNJt7ZH2g4Mf
+startedAt: 2026-12-05T16:02:42Z
+endedAt: 2026-12-05T16:08:41Z
+kind: autonomous
+goal: "Visitor-loop run on Tinkerfund: three visitors tour the built site"
+status: completed
+outcome: No confirmed bugs, so no issues filed; 11 ideas and 1 learning logged
+summary: 'Scheduled visitor-loop run (no human prompts). Focus row 4 = tinkerfund (date arithmetic from 2026-09-29). Built origin/main, served the production preview, wrote a context file, dispatched blind, content-editor and UI-tester sonnet visitors in one message, then ran the retro by agent id. Yield: blind 7 findings and 3 ideas (all dropped or low value); editor 8 findings and 3 ideas; UI tester 9 findings and 3 ideas. I checked every candidate bug against source and rendered page and none stood: reward Add to cart buttons are named by a fieldset legend (RewardCard.vue:37), Notify me already has aria-pressed (Action.vue:17), the Added to your Cart and Something went wrong headings sit in closed dialogs, the narrow Ending soon row is deliberate (.soon fit-content, Home.vue:160), and "opens in a few days" fits the 3-5 day launches. No open area:tinkerfund issues existed, so none were amended or filed. Dropped for decisions.md or already built: Surprise me button, inventors bios, fail-page section. Filter misses: context.md listed ideas already built (inventors bios, fail section), which wasted editor effort. Retros: blind NOTHING (own crawl cap missed campaigns); editor wants the ideas list to drop shipped items; UI tester wants a launchChromium skeleton in docs/agents/verifying-ui-changes.md.'
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: The ideas.ts list for the context file includes ideas the content already satisfies, so the editor re-checked pages to find which were stale.
+    solution: Have .agents/skills/visitor-loop/scripts/ideas.ts or the Skill's context step mark ideas shipped before handing them to informed visitors.
+    severity: minor
+  - description: context.ts prints campaign pages as '(+19 more pages)', so visitors scraped links to find them; the blind crawl capped at 18 pages never reached a campaign.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md tell visitors to include one page of each kind in a crawl, or list representative campaign URLs in context.ts.
+    severity: minor
+  - description: Brief names launchChromium() but not its return shape, so the UI tester grepped chromium.ts to learn it returns a browser.
+    solution: Add a six-line skeleton to docs/agents/verifying-ui-changes.md, or one line in visitor-brief.md.
+    severity: nit
+  - description: I ran git and GitHub-adjacent scripts before reading docs/agents/git-conventions.md, as a hook reminded afterwards; the commands (checkout --detach, fetch) were harmless.
+    solution: Skill step 1 could name git-conventions.md for the fresh-checkout step.
+    severity: nit
+durationSec: 359
+models:
+  claude-sonnet-5-5: 54
+toolCounts:
+  Bash: 19
+  Skill: 3
+  Agent: 3
+  Read: 1
+  ToolSearch: 1
+  SendMessage: 3
+filesEdited:
+  - .throwaway/visitor-editor/walk.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed no bug; no branch or PR
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 186
+    toolCalls: 12
+    modelCalls: 10
+    tokenShare: 14.6
+  - task: Content editor visitor
+    model: sonnet
+    durationSec: 181
+    toolCalls: 12
+    modelCalls: 12
+    tokenShare: 17.7
+  - task: UI tester visitor
+    model: sonnet
+    durationSec: 189
+    toolCalls: 14
+    modelCalls: 10
+    tokenShare: 14.6
+gitBranch: claude/lucid-heisenberg-aid0gf
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: visitor-loop
+learnings:
+  - Tinkerfund's home Ending soon row is deliberately narrower than the hero (.soon width fit-content in Home.vue:160); visitors keep reporting it as a layout fault.
+  - Tinkerfund reward Add to cart buttons are named by the card's fieldset legend (Choose <title>), and the Added to your Cart dialog headings sit in closed dialogs, so screen-reader findings about both are false.
+ideas:
+  - "[content editor] /t/tinkerfund/prod/campaigns/emotional-support-rock: the Launching soon section hardcodes 'The Campaign opens in a few days.' (emotional-support-rock.md:207) beside a header saying 'Launches in 5 days'; say 'Opens soon. Follow it to be told when it does.' so it stays true as the clock moves."
+  - "[content editor] /t/tinkerfund/prod/how-it-works: the five Unfunded Campaigns are plain text and nothing explains Notify me on Upcoming Campaigns; link the five names and add one line on Notify me, so readers can reach the post-mortems."
+  - "[content editor] /t/tinkerfund/prod/campaigns/pocket-sundial-with-snooze: unlocked stretch goals (twelve-minute snooze, Moonlight edition) contradict the specs (Snooze 9 minutes) and the story; add them to the specs or tag them as delivered extras so the page agrees with itself."
+  - "[blind + content editor + UI tester] /t/tinkerfund/prod/cart and /search: an empty cart offers only Discover Campaigns and a search miss for zzzzqq shows nothing; add a few suggested Campaigns, Deals or Categories so a dead end leads somewhere."
+  - "[content editor] /t/tinkerfund/prod/deals: the Keyboard Week entry says only 'Applies to every Campaign' with no card; name two or three example Campaigns or link /category/desk so the deal feels real."
+  - "[content editor] /t/tinkerfund/prod/discover: a 29-card list with no editorial voice; add an Editor's picks strip of three Campaigns with a one-line reason each (most honest post-mortem, funniest release notes) so first-timers open the best-written pages."
+  - "[blind] /t/tinkerfund/prod footer and how-it-works: the only hint of what lies behind the demo is 'A demo shop on the Terrarium.'; add one line such as 'A fictional shop written by AI agents' linking the Journal so a cold visitor learns what this is."
+  - "[UI tester] /t/tinkerfund/prod/how-it-works and /account: list links measure 17px and 20px high and card links 22-23px at 390px, beyond the logged footer and breadcrumb item; add padding so touch targets reach 24px."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/canned-silence: Rewards starts about two thirds down an 8400px page at 390px; add a Jump to Rewards link or sticky tabs so mobile visitors reach buying quickly."
+  - "[UI tester] /t/tinkerfund/prod/checkout/done: a direct visit shows No Pledge to show with only Back to the shop; add a See your Pledges link so the empty receipt leads to the account."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/snowflake-comparison-kit: the hero and sticky Notify me buttons each show 'We will tell you when it launches.' at once; hide the sticky bar's caption to avoid the double message."
+landedBy: Stop
