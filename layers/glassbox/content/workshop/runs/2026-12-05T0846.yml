@@ -1,0 +1,17 @@
+session: session_013zxzeQvp7tSpnAEgxZtun5
+mode: autonomous
+focus: "Web standards wording item, CSS custom properties half: the Journal's dark-mode override is described but not shown, and <style scoped> and v-bind() come before any token is used. The owner's direction, gaps and too-long items name nothing; no open PR touches Glass Box."
+writer: yes
+changes:
+  - "web-standards/10.css-custom-properties | The Journal's dark-mode block is now an excerpt (theme.css lines '69-71,74,78,92-93', gaps marked). The scoped-style paragraph moved from The concept to In Terrarium after the StatTile excerpt, and the style-binding and calc() sentence moved into the ProgressBar paragraph. The v-bind() paragraph is cut: Terrarium uses it nowhere. The third Why bullet lost its 'The cost:' sentence, since no source states that cost. teaches updated. The claim check found every sentence true; 'inheritance is untouched' rests on docs/agents/tenant-layers.md, not on the Vue docs. publishedAt moved because the page now shows dark-mode teaching it only described; revision kept (cited sources unchanged between the pin and main). Fresh-reader wishes (trim the StatTile excerpt, a minimal ProgressBar example first, why .tf-tokens exists, define light-dark(), cost and alternative in the first two Why bullets, a when-not-to-use bullet) are not false and are left. The Standards review found the soft decision narrating the edit; trimmed to the current fact. The Spec review named Vue components as missing from pagesRead; it was read in full, teaches scoped in one clause and links this page for --n and --i, so nothing contradicts, and it is added. The v-bind() absence was checked with git grep at the pin (no .vue file uses it) | the memory page's wording item: dark mode described not shown, Vue ideas before any token"
+  - "workshop/pages/index | The Web standards wording item deleted with its now-empty heading; a soft decision added that v-bind() stays out of the page | solved"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/35.web-storage
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - nuxt-vue/50.vue-components
