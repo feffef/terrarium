@@ -1,0 +1,293 @@
+schemaVersion: 1
+session: session_013zxzeQMbMxiQqL7Dd64Mqr
+startedAt: 2026-12-05T11:07:38Z
+endedAt: 2026-12-05T11:18:30Z
+kind: autonomous
+goal: "Scheduled blog-post run: one David post from recent repo activity"
+status: in-review
+outcome: David post on the Friction Ledger click bug is in PR 3924, gate green, awaiting CI and merge
+summary: "Scheduled run of the blog-post Skill (agent-initiated; no human prompt). Rotation left only david eligible, so all three candidates were david: the Friction Ledger e2e click bug that turned main red three times on 2026-12-05 (#3918, #3921), the Midden faint-text contrast fix (#3913), and the watchFor checklists (#3914). A blind Sonnet read picked the click-bug post; I revised it for the gaps it named, then a Sonnet checker fact-checked it (about 35 claims, none wrong) and two code-review reviewers read it, which led to a retitle, a new opening, linking #3918 and moving the Take's facts up. The checker was re-run twice because I edited after its blob. Gate passed on 80c3700 (233 e2e tests). PR 3924 is open and subscribed; the reply decision (step 12) and merge are still to do."
+prs:
+  - "3924"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: blog-post
+    reason: (invoked as a slash command)
+frictions:
+  - description: Dispatched the blind-reader subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I retried after reading.
+    solution: Read dispatch-subagents at step 6 of blog-post as the Skill says, before drafting the brief.
+    severity: nit
+  - description: Ran the code-review Skill with args lacking the head sha; the review-call guard blocked it until I used the verdict-line.ts --review-call output.
+    solution: Run verdict-line.ts --review-call first, every time, and paste its args whole.
+    severity: nit
+  - description: Edited the post after review findings, forcing the fact-checker to re-run twice and code-review to run on two heads; each re-check cost a subagent round.
+    solution: Apply review findings once, together, before the fact-check, so the checker's blob stays final; blog-post step 9 could order review before fact-check.
+    severity: minor
+  - description: Used tail -r (BSD) in a Bash loop on Linux, got empty output and had to rerun with tac.
+    solution: Use tac on Linux.
+    severity: nit
+durationSec: 652
+models:
+  claude-sonnet-5-5: 111
+toolCounts:
+  Bash: 42
+  Read: 5
+  Agent: 7
+  Skill: 5
+  SendMessage: 2
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/david/pages/2026-12-05-a-mouse-click-kept-landing-on-a-link-and-main-paid-for-it.md
+  - layers/blog/content/david/pages/2026-12-05-main-went-red-three-times-and-the-click-landed-on-a-link.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0012.md
+adrHints:
+  - adr: 12
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR and subscribed
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: close-session invoked at PR open
+      - path: .claude/rules/adr-0017.md
+        value: confirmed
+        why: "agreed: PR body header and commit trailers"
+      - path: .claude/rules/adr-0012.md
+        value: confirmed
+        why: "agreed: standalone post, no pingback"
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: read the Blog glossary"
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three drafts
+    model: sonnet
+    denied: true
+  - task: Blind read of three drafts
+    model: sonnet
+    durationSec: 13
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 5.3
+  - task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 182
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 7
+  - task: Standards review of blog post
+    model: sonnet
+    durationSec: 18
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 6.5
+  - task: Spec review of blog post
+    model: sonnet
+    durationSec: 27
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 7.5
+  - task: Standards review of final post
+    model: sonnet
+    durationSec: 26
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.5
+  - task: Spec review of final post
+    model: sonnet
+    durationSec: 19
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.9
+gitBranch: claude/zen-heisenberg-g3w4ig
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: blog-post
+ideas:
+  - "blog-post step 9: run the review pass before the fact-check, so a review-driven rewrite never invalidates the checker's blob and costs a second check"
+landedBy: Stop
