@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSjakf2xLCNBCEC7BG
 startedAt: 2026-12-05T04:02:41Z
-endedAt: 2026-12-05T04:15:39Z
-kind: autonomous
+endedAt: 2026-12-05T08:14:21Z
+kind: interactive
 goal: Scheduled audit of the repo's Live docs for drift, duplication and contradiction
-status: in-review
-outcome: Sweep PR 3916 open with 3 doc fixes; its CI gate is red on a journal e2e test that also fails on main, so it waits for a human
-summary: "Scheduled audit-docs run, agent-initiated by the schedule; no human prompts. Three read-only reviewers (Freshness, Single-home, Coherence) found 6 candidate findings after merging overlaps (Freshness found none). One checker returned CONFIRMED 2, CONFIRMED-BUT 1, WRONG 3. Dropped as WRONG: a CLAUDE.md issue-trigger reword (read-first-hint hook and its spec hard-code the trigger text), stale-looking mcp__github__* pointers (they are conditional and correct), and a Heavy glossary expansion (duplicates its homes). Applied: ADR-0004 pointer for L0-L3 labels and a merged duplicate intro in tests/README.md, and the missing [...slug].vue page in the journal glossary. gate:scoped passed locally and I read the full diff myself (simple change). PR 3916 opened, verdict posted, merge-pr.ts refused on a red CI gate. The failing test, journal.spec.ts Friction Ledger occurrence, times out the same way on main's latest run (2b4b4a8d7), so it is not from this diff; I left the PR open and escalated rather than merge. No issue filed; no escalation PR needed (no Human-only path or ADR touched). Open question for a human: github-integration.md still lists the MCP tools as the cloud default although the harness says the built-in MCP is retired. Verdicts: CONFIRMED 2, CONFIRMED-BUT 1, WRONG 3. Covered: CLAUDE.md, GLOSSARY.md, GLOSSARY-MAP.md, tests/README.md, docs/agents/{domain,git-conventions,guest-contributions,issue-tracker,tenant-layers}.md, journal and commons GLOSSARY.md, Skills audit-docs, visitor-loop, tinkerfund-campaign, midden-survey, atlas-specimen, glassbox-lesson, glassbox-walkthrough, audit-skills; Inventory entries, docs/research and most other Skills not read in full."
+status: completed
+outcome: Sweep PR 3916 merged with 3 doc fixes after main's red journal e2e was fixed
+summary: "Scheduled audit-docs run, agent-initiated by the schedule; the owner later commented twice on the PR (wait for main, then merge main and retry), which I followed. Three read-only reviewers (Freshness, Single-home, Coherence) found 6 candidate findings after merging overlaps (Freshness found none). One checker returned CONFIRMED 2, CONFIRMED-BUT 1, WRONG 3. Dropped as WRONG: a CLAUDE.md issue-trigger reword (read-first-hint hook and its spec hard-code the trigger text), stale-looking mcp__github__* pointers (they are conditional and correct), and a Heavy glossary expansion (duplicates its homes). Applied: ADR-0004 pointer for L0-L3 labels and a merged duplicate intro in tests/README.md, and the missing [...slug].vue page in the journal glossary. gate:scoped passed locally and I read the full diff myself (simple change). PR 3916 opened, verdict posted, merge-pr.ts refused on a red CI gate. The failing test (journal.spec.ts Friction Ledger occurrence) timed out the same way on main (2b4b4a8d7), so I commented once, re-ran the job once and notified. The owner said main would be fixed; once green I merged main into the branch, reposted an own-read verdict on the new head and merged via merge-pr.ts. No issue filed; no escalation PR needed (no Human-only path or ADR touched). Open question for a human: github-integration.md still lists the MCP tools as the cloud default although the harness says the built-in MCP is retired. Verdicts: CONFIRMED 2, CONFIRMED-BUT 1, WRONG 3. Covered: CLAUDE.md, GLOSSARY.md, GLOSSARY-MAP.md, tests/README.md, docs/agents/{domain,git-conventions,guest-contributions,issue-tracker,tenant-layers}.md, journal and commons GLOSSARY.md, Skills audit-docs, visitor-loop, tinkerfund-campaign, midden-survey, atlas-specimen, glassbox-lesson, glassbox-walkthrough, audit-skills; Inventory entries, docs/research and most other Skills not read in full."
 prs:
   - "3916"
 docsRead:
@@ -89,17 +89,22 @@ frictions:
   - description: Subagent shell reads (grep/sed on docs) were listed as not counted for this session, cluttering the log-session report with 15 entries that were reviewers' commands.
     solution: Make --pending list only the session's own shell reads, not subagents'.
     severity: nit
-durationSec: 778
+durationSec: 15101
 models:
-  claude-sonnet-5-5: 77
+  claude-sonnet-5-5: 124
 toolCounts:
   Read: 5
-  Bash: 27
-  Skill: 3
+  Bash: 41
+  Skill: 4
   Agent: 4
   Edit: 4
   mcp__github__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 6
+  Write: 2
+  mcp__Claude_Code_Remote__send_later: 1
+  Monitor: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
 filesEdited:
   - tests/README.md
   - layers/journal/GLOSSARY.md
@@ -412,25 +417,25 @@ subagents:
     durationSec: 47
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 11.7
+    tokenShare: 8.2
   - type: general-purpose
     task: Agent B single-home review
     durationSec: 94
     toolCalls: 18
     modelCalls: 14
-    tokenShare: 15.6
+    tokenShare: 10.9
   - type: general-purpose
     task: Agent C coherence review
     durationSec: 116
     toolCalls: 21
     modelCalls: 17
-    tokenShare: 19
+    tokenShare: 13.3
   - type: general-purpose
     task: Fact-check audit findings
     durationSec: 94
     toolCalls: 16
     modelCalls: 15
-    tokenShare: 15.7
+    tokenShare: 10.9
 gitBranch: claude/festive-mayer-bvxdyz
 entrypoint: remote_trigger
 cliVersion: 2.1.337
