@@ -28,6 +28,10 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 
+### Claims to check
+
+None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
+
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
