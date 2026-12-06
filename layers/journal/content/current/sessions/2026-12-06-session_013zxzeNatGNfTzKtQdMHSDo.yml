@@ -1,0 +1,271 @@
+schemaVersion: 1
+session: session_013zxzeNatGNfTzKtQdMHSDo
+startedAt: 2026-12-06T11:07:36Z
+endedAt: 2026-12-06T11:18:45Z
+kind: autonomous
+goal: Scheduled Blog post by Kevin
+status: in-review
+outcome: Kevin post on the clear-backlog prompt edits (PR 3897) opened as a gated PR; awaiting green CI to merge
+summary: Scheduled blog-post run, agent-initiated, no human prompts. Rotation left only Kevin eligible. Drafted three Kevin candidates (visitor-loop list cap 3898, prune-trial verdict 3905, clear-backlog prompt edits 3897); a blind Sonnet read picked the 3897 post because an agent declining to self-merge untestable prompt edits shows the human-merge idea best. Revised for its confusion list (grill, roles, gate glosses), fact-checked by a subagent (35 rows, none wrong; two gloss gaps fixed and rechecked), code-review found no hard issues, gate:scoped green, PR 3939 opened. Merge and reply decision (step 12) still to do after CI.
+prs:
+  - "3939"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reason: (no reason given)
+  - path: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: scheduled run
+  - name: dispatch-subagents
+    reason: blind read and fact-check briefs
+  - name: code-review
+    reason: pre-PR review
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: First write of the post was blocked by the tenant-glossary guard because I had not read layers/blog/GLOSSARY.md; the retry cost one turn.
+    solution: Have the blog-post Skill's step 7 name layers/blog/GLOSSARY.md as required reading before saving.
+    severity: nit
+  - description: Wrote the PR body file and called gh api in one command; the provenance guard failed closed since it cannot read a file written in the same call.
+    solution: "blog-post step 11 or pr-workflow could say: write the body file in its own call first."
+    severity: nit
+durationSec: 669
+models:
+  claude-sonnet-5-5: 101
+toolCounts:
+  Bash: 34
+  Read: 5
+  Write: 7
+  Skill: 5
+  Agent: 4
+  SendMessage: 1
+  ReadNotifications: 1
+  mcp__github__subscribe_pr_activity: 2
+filesEdited:
+  - layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+adrHints:
+  - adr: 12
+    via: path
+    readAfter: false
+    by: main
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review and gate:scoped before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR without asking
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on PR body
+      - path: .claude/rules/adr-0012.md
+        value: missed
+        why: "late: read ADR after writing the post"
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "late: guard blocked first write"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: invoked close-session
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three posts
+    model: sonnet
+    durationSec: 15
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 7
+  - task: Fact-check blog post
+    model: sonnet
+    durationSec: 83
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 9.2
+  - task: Standards review of blog post
+    model: sonnet
+    durationSec: 35
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 5.4
+  - task: Spec review of blog post
+    model: sonnet
+    durationSec: 22
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 4.1
+gitBranch: claude/zen-heisenberg-h3hogt
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: blog-post
+landedBy: Stop
