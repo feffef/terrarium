@@ -1,0 +1,261 @@
+schemaVersion: 1
+session: session_013zxzeSnHizkwLBirjYnGjb
+startedAt: 2026-12-06T02:07:01Z
+endedAt: 2026-12-06T02:22:52Z
+kind: autonomous
+goal: "Scheduled run: turn recurring session Frictions into fixes"
+status: completed
+outcome: Ledger PR merged; no fix picked, no issue filed
+summary: "Scheduled frictions-to-fixes run, agent-initiated by the schedule. One survey subagent appended 37 occurrences to 19 ledger entries, recorded fix #3921 on the severe-count e2e entry and committed the ledger. Screening found no pick: every never-fixed candidate was a lone low-severity one-off or had an earlier deferred design; regressions are never picked, and none qualified for a regression issue (the moderate-or-above recurring entries are tracked or on trial). So no design or build step ran and no closing ledger PR was needed. I reviewed the 20-file ledger-only diff with code-review (two subagents, no hard findings), ran gate:scoped (green), opened PR 3934 and merged it with merge-pr.ts."
+prs:
+  - "3934"
+docsRead:
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: .claude/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+skillsUsed:
+  - name: frictions-to-fixes
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: before writing the survey brief
+  - name: code-review
+    reason: reviewed the ledger diff
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: survey-brief.md still tells the agent to load retired mcp__github__ tools via ToolSearch; the survey agent had to improvise with gh api.
+    solution: "Edit survey-brief.md lines 9-11 to say gh api REST and scripts/github/ (single home: github-integration.md)."
+    severity: minor
+  - description: Survey agent ran prune-friction-ledger.ts --help; the script has no --help and pruned 8 entries and ~45 files by default; it restored them with git checkout.
+    solution: Make prune-friction-ledger.ts reject unknown flags and treat --help as usage, or have the brief name its default prune.
+    severity: moderate
+  - description: First Agent dispatch was blocked by the dispatch-read guard because the survey brief held a literal SCRATCH_DIR placeholder; I re-sent with a prose substitution.
+    solution: Have SKILL.md say to substitute the scratch path before sending, or the guard exempt a quoted placeholder name.
+    severity: nit
+  - description: First code-review Skill call was blocked for missing head sha in args; I had run verdict-line --review-call but not pasted its output.
+    solution: Run verdict-line.ts --review-call before the first code-review call, as pr-workflow step 3 says.
+    severity: nit
+  - description: A ledger-only 20-file append PR fails the simple-change test, so it needed two review subagents (about 160k tokens) for generated data.
+    solution: Let the simple-change test exempt script-generated ledger-only diffs, or point §5 at a cheaper review.
+    severity: minor
+  - description: Survey brief step 1 (--unledgered keeps a session's other Frictions) and append (needs full session ids, aborts on held ones) leave out where full ids come from.
+    solution: Name frictions.json as the source of full session ids and recommend --skip-held in survey-brief.md section 2 step 1.
+    severity: nit
+durationSec: 951
+models:
+  claude-sonnet-5-5: 58
+toolCounts:
+  Read: 2
+  Bash: 19
+  Skill: 5
+  Agent: 4
+  ReadNotifications: 1
+  Write: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/frictions/adr-read-after-edit.yml
+  - layers/journal/content/current/frictions/blocked-waiting.yml
+  - layers/journal/content/current/frictions/chained-git-step-fails-silently.yml
+  - layers/journal/content/current/frictions/dispatch-read-guard-deny.yml
+  - layers/journal/content/current/frictions/double-background.yml
+  - layers/journal/content/current/frictions/drafts-caught-by-fact-check.yml
+  - layers/journal/content/current/frictions/fact-check-blob-resign-rounds.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-skill-gaps.yml
+  - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
+  - layers/journal/content/current/frictions/harvest-list-read-cost.yml
+  - layers/journal/content/current/frictions/late-read-first-docs.yml
+  - layers/journal/content/current/frictions/ledger-severe-count-breaks-journal-e2e.yml
+  - layers/journal/content/current/frictions/ledger-yaml-hand-edit-errors.yml
+  - layers/journal/content/current/frictions/main-moved-while-pr-open.yml
+  - layers/journal/content/current/frictions/relayed-subagent-claims.yml
+  - layers/journal/content/current/frictions/review-call-sha-guard-denial.yml
+  - layers/journal/content/current/frictions/stop-hook-nag.yml
+  - layers/journal/content/current/frictions/visitor-context-file-noise.yml
+  - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR myself after review
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session, none on branch
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on PR and comment
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: trial territory not touched"
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/frictions-to-fixes/survey-brief.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Survey frictions ledger
+    denied: true
+  - type: general-purpose
+    task: Survey frictions ledger
+    durationSec: 400
+    toolCalls: 40
+    modelCalls: 35
+    tokenShare: 50.5
+  - type: general-purpose
+    task: "Review ledger diff: standards"
+    durationSec: 32
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 5
+  - type: general-purpose
+    task: "Review ledger diff: spec"
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 4.3
+gitBranch: claude/eager-ptolemy-3t3jyv
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: frictions-to-fixes
+landedBy: Stop
