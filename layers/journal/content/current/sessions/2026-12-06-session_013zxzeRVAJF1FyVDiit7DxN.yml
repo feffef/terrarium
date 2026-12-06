@@ -1,0 +1,169 @@
+schemaVersion: 1
+session: session_013zxzeRVAJF1FyVDiit7DxN
+startedAt: 2026-12-06T17:05:43Z
+endedAt: 2026-12-06T17:14:52Z
+kind: autonomous
+goal: Weekly harvest of unfiled ideas and learnings into Seedling issues
+status: completed
+outcome: "Filed 10 Seedlings (#3943 to #3952) and one retro Seedling (#3953); 20 of 30 clusters dropped"
+summary: "Scheduled harvest run, agent-initiated, no human prompts. Extracted 78 entries (54 ideas, 24 learnings) from the last 7 days, read the whole list and the 1573-line digest, and checked 30 clusters; the stop was 30 clusters. Ten passed: Glass Box prose fixes with a deploy lesson, Glass Box wayfinding, Midden orientation and counts, Atlas freshness and text, Blog list views, Journal wording and windows, a Friction Ledger fix-holding count, Tinkerfund mobile reach, and two learnings (padding-block tap area; FETCH_HEAD after a fetch). Twenty were dropped: most by an existing Ledger entry or closed issue (gh api body, MCP retired, fact-check blob rounds, review cost), some by an owner ruling (homepage pick-your-path, Atlas random), some for the simplifying test, and one entry (Glass Box wayfinder gloss) was false against the page. One idea (hub read-in-order hint) was removed from a cluster because the Glass Box glossary says there is no reading order. All ten bodies passed check-body and check-posted; the retro Seedling (#3953) proposes showing each Seedling's idea line in the digest. Several verifications were thin: visitor-measured figures are marked as assumptions in the bodies."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: scheduled run of the Skill
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Typed this session's id from memory into ten Seedling bodies; the provenance guard blocked the first five posts and the bodies were redone with the resolved id.
+    solution: body-template.md could say to copy the id from the guard's message or the attribution reminder, and check-body could reject an id that is not this session's.
+    severity: minor
+  - description: Ran list-merges-since.ts without --merges-only over a 7-day window; it printed 3958 lines and a Read of it cost about 76k tokens that the checks did not need.
+    solution: harvest SKILL.md step 3 should name --merges-only (the script header already says the full list overflows).
+    severity: moderate
+  - description: Ran git log and gh api issue reads before reading git-conventions.md and github-integration.md; the hooks reminded me afterwards. I read git-conventions.md only after, and never read github-integration.md whole.
+    solution: Read both docs at step 1 of a harvest run; the read-first hints fire only after the first call.
+    severity: minor
+  - description: Step 3 asks for 30 clusters even when the list is thin, so ten clusters were filler drops (one-entry or merged learnings) written to reach the stop form.
+    solution: "Add a 'list exhausted' stop to harvest step 2 and check-clusters, as #3729 and the Ledger entry harvest-first-pass-shallow already say."
+    severity: minor
+  - description: To judge entries marked 'same session in issues' I fetched 18 issue bodies by a hand loop with gh api and awk, though the helper already holds every body in the extract's issues file.
+    solution: "Filed as Seedling #3953: digest prints each Seedling's idea line."
+    severity: minor
+  - description: Read the digest in 8 pages (1573 lines, mostly 1259 issue titles); the owner rulings and ledger were a small share of it.
+    solution: Print only issues on the clusters' topics, or group closed issues; Ledger entry harvest-list-read-cost covers it.
+    severity: minor
+durationSec: 549
+models:
+  claude-sonnet-5-5: 108
+toolCounts:
+  Bash: 49
+  Read: 14
+  Write: 1
+  Skill: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/retro/SKILL.md
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed Seedlings only, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: guard caught a mistyped session id
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session only"
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/mermaid-lanes.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/issue-tracker.md
+gitBranch: claude/eager-cerf-eeyp89
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: harvest
+learnings:
+  - harvest check-body does not check that the header's session id is this session's; only the provenance guard at post time catches a mistyped one
+landedBy: Stop
