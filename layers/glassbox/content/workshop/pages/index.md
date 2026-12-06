@@ -32,7 +32,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 Each may be true; a later run should read the tool's source or run it.
 
-- *pnpm and the lockfile*: the lead-in says pnpm.io's unversioned pages describe a newer major. The 12.x, 11.x and 10.x docs exist (`pnpm/pnpm.io` `versions.json`), but pnpm.io was blocked, so which major the unversioned pages show is unchecked.
 - *Session transcripts* (`hooks/40.session-transcripts`): the record types and fields, the 2 KB preview, and a subagent's `transcript_path` inside tool hooks.
 
 ### Soft decisions
