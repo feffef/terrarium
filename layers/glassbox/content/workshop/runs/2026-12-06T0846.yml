@@ -1,0 +1,9 @@
+session: session_013zxzePWDjxUyev5CuJy5U5
+mode: autonomous
+focus: "Claims to check, pnpm and the lockfile: the lead-in says pnpm.io's unversioned pages describe a newer major than the pinned 10. The owner's direction, gaps, too-long items and weak spots name nothing; no open PR touches Glass Box; this claim is first among the remaining items."
+writer: "no: no guide text changed"
+changes:
+  - "workshop/pages/index | The pnpm and the lockfile claim to check deleted. pnpm.io/settings, fetched, declares docs version 12.x (its docsearch:version meta tag), and the pinned pnpm is 10.33.0, so the unversioned pages do describe a newer major. The page's lead-in is true and stays as it is. The docs repo's versions.json lists 12.x, 11.x and 10.x. The 10.x pages, and a later fetch of the settings page by this run and by the Spec reviewer, returned a Vercel security checkpoint (403), so the 12.x reading rests on one fetch and the page's 10.x links were not re-fetched. The Spec review could not repeat the fetch, and the Standards review called the free-text writer value non-canonical; it is kept because no guide text changed and only the rename-only lane may skip the writer, so the entry says why | solved: the claim holds"
+pagesRead:
+  - deploy/10.continuous-deployment
+  - deploy/20.pnpm-lockfile
