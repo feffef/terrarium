@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeTL7PtWFFSNHNiXJvM
 startedAt: 2026-12-06T00:15:36Z
-endedAt: 2026-12-06T00:23:06Z
+endedAt: 2026-12-06T00:27:00Z
 kind: autonomous
 goal: Write the 2026-12-05 Journal Digest and archive old content
-status: in-review
-outcome: PR 3932 open with the 2026-12-05 Digest and 18 archive moves; gate and reviews green, awaiting CI to merge
-summary: "Scheduled run, no human instruction. digest.ts listed one missing day (2026-12-05). I gathered its material, wrote the Digest, ran the archive sweep (1 Digest and 17 session logs moved), and had a Sonnet subagent fact-check it: one claim was wrong (the order in which two held-up PRs merged relative to the click fix) and I fixed it. Standards and Spec code-review subagents found nothing; gate:scoped passed on the head. Opened PR 3932 and subscribed; merge follows once CI is green."
+status: completed
+outcome: PR 3932 merged with the 2026-12-05 Digest and 18 archive moves
+summary: "Scheduled run, no human instruction. digest.ts listed one missing day (2026-12-05). I gathered its material, wrote the Digest, ran the archive sweep (1 Digest and 17 session logs moved), and had a Sonnet subagent fact-check it: one claim was wrong (the order in which two held-up PRs merged relative to the click fix) and I fixed it. Standards and Spec code-review subagents found nothing; gate:scoped passed on the head. Opened PR 3932, subscribed, and merged it with merge-pr.ts once CI was green."
 prs:
   - "3932"
 docsRead:
@@ -45,17 +45,18 @@ frictions:
   - description: The fact-check subagent flagged 'held-up PRs then merged' as wrong; I had inferred merge order from session outcomes instead of reading merge times.
     solution: Digest step 3 could say to take ordering claims from merge timestamps in gather output.
     severity: minor
-durationSec: 450
+durationSec: 684
 models:
-  claude-sonnet-5-5: 48
+  claude-sonnet-5-5: 61
 toolCounts:
-  Bash: 15
+  Bash: 20
   Read: 6
-  Write: 3
-  Skill: 4
+  Write: 4
+  Skill: 5
   Agent: 3
   Edit: 1
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-05.md
   - layers/journal/content/archived/pages/digests/2026-11-28.md
@@ -236,21 +237,21 @@ subagents:
     durationSec: 54
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 15.6
+    tokenShare: 12.9
   - type: general-purpose
     task: Standards review of Digest PR
     model: sonnet
     durationSec: 32
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 9.2
+    tokenShare: 7.6
   - type: general-purpose
     task: Spec review of Digest PR
     model: sonnet
     durationSec: 45
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 8.5
+    tokenShare: 7
 gitBranch: claude/compassionate-lovelace-c2n1db
 entrypoint: remote_trigger
 cliVersion: 2.1.337
