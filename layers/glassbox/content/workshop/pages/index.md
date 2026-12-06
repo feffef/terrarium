@@ -30,9 +30,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Claims to check
 
-Each may be true; a later run should read the tool's source or run it.
-
-- *Session transcripts* (`hooks/40.session-transcripts`): the record types and fields, the 2 KB preview, and a subagent's `transcript_path` inside tool hooks.
+None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
 ### Soft decisions
 
