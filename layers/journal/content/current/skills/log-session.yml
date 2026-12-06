@@ -9,34 +9,10 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-04"
-  text: "Every session in the window has a completed, accurate log on main with rated rules. The condensed text shows no damage after five runs, and an open trial blocks one wanted improvement."
+  date: "2026-12-06"
+  text: "Gets a complete, accurate log onto main for every run, with archive counts and PR numbers matching git. One visitor-loop session skipped close-session without a trace in its friction list, which the friction-rate trial cannot see."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 logs landed, 11 PRs merged. Unverified (from logs,
-      no transcript): ruleVerdicts gaps in session_01BjA9rHbNdMX5KiK49Cee99
-      (13 rules), session_015bAGZEdCYZMYbsoFckSH59 (adr-0010) and
-      session_015XP8ctSXnTaR7KEnyPpUP1 (adr-0004-human-merge);
-      session_01FzJhmX3omaAFqoXjXWkcyK has kind autonomous though a slash
-      command started it. The wrong-cause Frictions in
-      session_01BjA9rHbNdMX5KiK49Cee99 are on #2499. Grade/role unchanged
-      (essential).
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all logs landed. Verified minor: the stitch
-      drops only an exact "(not read)" reason (NOT_READ_REASON in
-      transcript-trace.ts), so session_01URZoDXk9zQsY2HDhUruLd4 and
-      session_01FDWjoePShpq7fov1iKn4GB, which appended an explanation, kept
-      the docs as read, not useful. Two instances; watch for more. Grade/role
-      unchanged (essential).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 10 runs, all logs on main, no failure. Minor,
-      unverified as a Skill gap: session_01GKJysgAiGN7bmdFJcKvFoC has no
-      ruleVerdicts entry for adr-0030 (loaded by itself) across three log
-      commits. Grade/role unchanged.
   - date: "2026-10-27"
     note: >-
       Behaviour check, 10 runs, all logs landed, no revert. Unverified,
@@ -447,3 +423,5 @@ observations:
       on one Routine. Next focus: the friction texts of the 29 pre-prune runs
       outside the moderate ones, a rise test on close-session-bypassed-by-hand-log
       once a survey lands, and --author refusals and warnings against transcripts.
+  - date: "2026-12-06"
+    note: "Behaviour check of 32 runs (12-03 02:07Z to 12-06 00:15Z) and 3 non-using sessions; the auditor read all 35 files through git show origin/main:<path> with scripts (scan.py, fr.py), read two logs in full (session_013zxzeTL7PtWFFSNHNiXJvM, session_013zxzePNrzLvZfnqNZBTpcr) and keyword-scanned every friction. 2c930e994 (#3885, 12-03 13:21Z) condensed close-session and log-session, applying to the 27 runs from session_013zxzeSgF5PfTZNKKh6o7Pf on; five earlier runs used older text. Delivery held for 31 of 32 runs: all are completed, landedBy Stop, with log-session in skillsUsed; the 35 PR numbers claimed all appear in the last 6000 origin/main subjects; archive counts match git diff --summary -M (#3932 18, #3915 13, #3894 13); no completed run says open or awaiting; no summary under 57 words; every one of 336 rule loads carries a rating; no revert in 14 days (only the prune c7e6ea32d, its restore 6a44b6f80, the condense 93b77093b, Stop-hook commits). The exception: session_013zxzePNrzLvZfnqNZBTpcr (visitor-loop on the Midden, 12-04 16:02Z) has no close-session in skillsUsed; it invoked log-session directly and the log landed via Stop. SKILL.md and visitor-loop line 139 both say to invoke close-session; no friction records the bypass (its four frictions are context.ts, the provenance guard, the brief and git fetch). It is the close-session-bypassed-by-hand-log class and is invisible to the survey because nothing was logged. Trial check (.agents/prune-trials/2026-12-03-close-session.yml): friction-rates.ts 2026-12-03T13:21:26Z close-session-bypassed-by-hand-log prints before 1/134 (0.7%), after 0/16 (0.0%), window ending at the 12-05 02:06Z survey; no clear rise. Damage check over the 27 post-condense runs found no major or blocker friction about a delta summary, an unquoted scalar, a dropped friction on re-invoke or an id taken from git log; the seven moderates concern other Skills and were not read in full. Trial verdict input: holds. Known repeats: shell-read report clutter from subagent commands, now n=2 (session_013zxzeT99bTEdaz5d9qav5f \"listed four subagent commands that never ran in my shell\"; session_013zxzeSjakf2xLCNBCEC7BG \"15 entries that were reviewers' commands\"), both ask for --pending to exclude subagent commands; Stop hook demands commit or close-session while subagents or other PRs are pending (nit, 4 logs). Non-users (session_013zxzeRvus1zEAfrkw12ymR, session_013zxzeTBTk6VzRUkZr3FP9c, session_013zxzeRuABPzCAHRFWrpMG7) list close-session without log-session; each has a completed Stop-landed log and the Skill's SKILL.md in docsRead, so none is a missed invocation. Role (\"Usually invoked by close-session; call it directly only to amend a written log\") and gist are current. Grade essential, unchanged. Idea: have the Stop hook, or log-session --author, warn when it is called with no close-session in the transcript, so the trial's rise test can count bypasses. Next focus: the full friction text of the seven moderate-friction runs, PR diffs against summaries beyond archive counts, and why visitor-loop sessions skip close-session."

@@ -12,24 +12,10 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-04"
-  text: "Publishes an accurate daily Digest and archives old logs, merged every day and kept on main. Every first draft needs fixes because it is written from PR titles."
+  date: "2026-12-06"
+  text: "Publishes one verified Digest per finished day, with footer counts that match a recount. Its first draft is wrong somewhere almost every time, and a red main gate once held a Digest PR for about eight hours."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 7 runs, all 7 PRs merged, no revert. Three more
-      first-push code-review skips on retention sweeps:
-      session_01XueFVQyVySVEKHxSHTFeTh, session_011G3PKUqDog2WRSuqypmuJX,
-      session_01Dz5nEANXqTtZzTki1C5ArD (all verified in logs); added to #2472,
-      parked on the pr-workflow trial. Grade/role unchanged (routine).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 7 runs, all Digests on main, no revert. Repeat:
-      first-push code-review replaced by a self-read on a sweep diff; new
-      instance session_014yTcrjFw1Qa6ABqQoGpzYq (PR #2552), added to #2472
-      with the earlier ones. Unchecked: PR bodies (GraphQL 403).
-      Grade/role unchanged (routine).
   - date: "2026-10-28"
     note: >-
       Behaviour check, 7 runs, all PRs merged. Verified:
@@ -415,3 +401,5 @@ observations:
       focus: whether verdict-line.ts --review-call arguments are used each run,
       and the 12-04 prose claims not checked (the Blog exchange timing and the
       guard fix timing).
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeT99bTEdaz5d9qav5f (12-04, PR #3894), session_013zxzeSok2tYyeaZHHFyqnm (12-05, PR #3915) and session_013zxzeTL7PtWFFSNHNiXJvM (12-06, PR #3932), all scheduled; SKILL.md has no changes in the window. Watch for 1, a Digest on main for every closed UTC day with activity: held; git ls-tree lists 11-29 to 12-05 and digest.ts list is empty (12-06 is not closed). #3932 merged 00:26:49Z, #3894 00:26:27Z, #3915 12-05 08:05Z, about eight hours late. Watch for 2, counts match a recount: held; digest.ts gather gave 12-03 11 sessions with 24 minor, 26 nit and 3 moderate; 12-04 12 sessions with 34 nit, 22 minor, 4 moderate; 12-05 10 sessions with 19 nit, 15 minor, 4 moderate, 1 major; each footer (53, 60, 39 problems) matches exactly. Watch for 3, nothing past the retention budget left in current: held at run time (seven dates 11-29 to 12-05); a session file named 2026-11-28-... is correctly kept because the sweep dates by endedAt. Delivery: #3932 has 19 files (one Digest plus 18 moves), a gate success and a verdict \"Reviewed: 9e7b96e4\", with a body tally of 23 claims checked, 1 fixed; #3915 has 14 files, gate success on the final head and a tally of 25 rows, 3 fixed, 1 unverifiable. 12-05 spot checks held: #3921 merged 08:30Z after #3915 and #3916, the order claim the fact-check fixed; #3918 open; #3922 and #3923 merged. No revert in 14 days. New finding, partial silent failure (third instance): #3915 waited about 8 hours (28,226 s) because main's gate was red from a Friction Ledger e2e flake (#3918 open); it ended only when the owner commented (\"gate is red on main, fix that first then merge\"), and a second review pass was then needed because merge-pr wanted the new head reviewed. #3850 (red-main case) is closed but step 6 has no red-main case; this repeats 11-27 and 12-02 (3 of the last 8 runs). The cause sits in a live-content e2e, not the Skill. Repeats: git-conventions read after the first git command (3 of 3); first draft needed a fix (3 of 3: four wrong claims on 12-04, three fixed plus one loosened on 12-05, the merge order of two PRs on 12-06; running tally 15 of 15); dispatch guard blocked the first Agent call (1 of 3); provenance guard blocked a heredoc body (1 of 3). Minor: 12-05 ran only the Standards axis of code-review (\"Spec axis folded into digest rules\") though step 6 says run the Skill; Stop hook committed before the fact-check finished (12-06); a chained sleep-and-poll was blocked (12-05). Glossary-first held 3 of 3. Role and gist not re-read (no changes). Grade routine, unchanged. Idea: take every ordering or timing claim from PR merge timestamps, and have digest.ts gather print each PR's mergedAt, touched files and net lines; 15 of 15 first drafts were written from titles or session outcomes. Next focus: whether gather could carry per-PR mergedAt and files, whether the next run checks main's gate before drafting, and the 12-04 prose claims beyond the footer."

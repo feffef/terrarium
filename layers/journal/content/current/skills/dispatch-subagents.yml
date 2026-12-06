@@ -8,28 +8,10 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-12-04"
-  text: "Subagent work lands and is not stranded: no orphaned worktrees, every claimed PR is on main. Runs still relay unchecked values, and resuming isolated builders failed once."
+  date: "2026-12-06"
+  text: "Subagent work lands, with no stranded worktrees and no reverted PRs. The brief rules do not cover a builder that cannot be resumed, and many logs do not show that the Skill was read before the first dispatch."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged. Unverified (from logs):
-      session_01PYyNMqrrDLZdXEej11LMzs ran two parallel cd-prefixed pushes
-      that raced, putting the #2475 commit on fix/2476-sidefinding-sources;
-      the stray branch is harmless. session_015bAGZEdCYZMYbsoFckSH59 had a
-      same-file collision on Where-next lists (step 4 miss, reconciled).
-      session_01BjA9rHbNdMX5KiK49Cee99 fabricated hand-backs and clobbered
-      .nuxt with overlapping background gates (#2499, #2426). Grade/role
-      unchanged (essential).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 10 runs, no stranded worktree, no reverts.
-      Unverified: no log of session_017vrdmQQwC4obwbJS9G5Dyg or
-      session_019jfJv6yLmcLUAJiTTomyeu mentions pnpm check:worktrees (step
-      5) after worktree builds. Late reads in session_01VfbgTTxASAKYdiziaLGuXM,
-      session_01BZNS3KuWTBxqAHxTfx3uzp and session_01GKJysgAiGN7bmdFJcKvFoC are what PR #2543's guard targets; its effect is not yet observed.
-      Grade/role unchanged.
   - date: "2026-10-27"
     note: >-
       Behaviour check, 10 runs, no stranding, no revert. Repeated,
@@ -436,3 +418,5 @@ observations:
       brief naming the commits. Next focus: sections 2 and 7 from raw events,
       whether resume works for isolated builders after the next clear-backlog run,
       and the docsRead gap.
+  - date: "2026-12-06"
+    note: "Behaviour check of 25 runs, 12-03 02:07Z to 12-06 00:15Z (17 newer than the last note's window), plus 21 non-using sessions. The auditor worked from log fields only, not event streams, so run-level claims are self-reported. SKILL.md last changed 96bdcd848 (11-28), before every run; no Watch for section. Delivery held: the runs claim 32 distinct PRs (3879 to 3932) and each appears as #N in git log origin/main subjects; git worktree list prints only the main checkout and .claude/worktrees does not exist, so nothing is stranded; no revert (only the Skill's own trial commits 10841085b, 8787bec98, 6d930821d, 07ce03c13, ded6de117). Non-users: all 21 ruled out (8 dispatched no agents; 13 dispatched and list the Skill's SKILL.md in docsRead; read-before-dispatch order not verified). Known repeats: SendMessage could not resume isolated builders, now 2 (session_013zxzeRsfePoV6gfiaYCKze 12-03 \"worktree not recorded for the isolated agent\", five fresh agents dispatched; session_013zxzeQLGjsjapWXazd7Ci3 12-04 \"worktree not recorded, fence error\", moderate): both clear-backlog-build.js builders, section 6 says never re-dispatch and has no fallback, yet the work landed (PRs 3889 to 3893 and 3912 to 3913). The dispatch-read guard denied the first call in 5 runs (session_013zxzeSmY5WhsyHodcLffzf: all 16 subagent calls blocked and re-sent); provenance guard blocking a same-call body file 11; head-sha guard on the code-review call 6; git-conventions or github-integration read late 11; merge-pr refusing a new head 4; survey brief problems in frictions-to-fixes (stale mcp__github__ names in 3 runs, \"confirm every label\" impossible in 2). Relay of unchecked values keeps recurring, each caught downstream at the cost of a round: moderate in session_013zxzeSmY5WhsyHodcLffzf (lead audit-skills run); the Digest merge order inferred (session_013zxzeTL7PtWFFSNHNiXJvM); four wrong claims (session_013zxzeT99bTEdaz5d9qav5f); checker-confirmed cuts that missed a test consumer (session_013zxzePkHqJGTKXkuwtNbvr). Section 3's re-read covers brief values, not checker or writer reports. Docs-read credit gap, cause unverified: all 25 logs list dispatch-subagents in skillsUsed but 19 lack its SKILL.md in docsRead (13 of 27 last time); 6 of 25 show it, so reads through the .claude/skills symlink or a Skill-tool load may not be recorded, which would also mean the guard's check and the log field disagree. Minor n=1: two ledger-only PRs of 52 to 60 generated files failed the simple-change test and needed two review agents (about 170k to 200k tokens), a pr-workflow cost. Sections 2 and 7 are not gradable from logs; section 7 was not exercised. Role and gist not re-read. Grade essential, unchanged. Idea: add to section 6: if SendMessage cannot resume an isolated builder, take its committed work from git -C <worktree> log, then dispatch one replacement pinned to that branch tip with a brief naming those commits; two runs improvised this. Next focus: sections 2 and 7 from raw events, why docsRead misses the SKILL.md in 19 of 25 runs, and whether isolated-builder resume works after the next clear-backlog run."

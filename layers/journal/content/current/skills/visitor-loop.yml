@@ -8,25 +8,10 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-04"
-  text: "Runs blind visitors and files verified issues that get fixed, dropping weak claims by source. Visitors waste pages on query variants, and the context list is noisy."
+  date: "2026-12-06"
+  text: "Files verified, well-written bugs and drops claims that fail its own tests, and the two issues it filed were closed as fixed. A new page cap hides which pages exist, and a missing import fact bites every run's browser script."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 7 runs, all 13 PRs merged, no revert. Verified silent
-      failure, minor: session_018DaeF1okx3CjHh1GwVpwPf (10-19) and
-      session_01CQhPd23d8eRP33TzyDha76 (10-21) left the RSS/Atom feed in
-      ideas as out of remit and opened no issue; #2415 came only on 10-22
-      and the owner closed it. Step 7 does not say an out-of-remit idea
-      needs an issue. No issue: low impact. Grade/role unchanged (routine).
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 7 runs, all 13 PRs merged, no revert.
-      session_01Wd2WvrPmFRYHAZmf7DYnrG left two out-of-remit items in ideas
-      and filed no issue. Step 7 says unbuilt ideas go to ideas, so the text
-      allows it; not escalated, but it repeats the earlier 10-25 note on the same
-      wording gap. Grade/role unchanged (routine).
   - date: "2026-10-27"
     note: >-
       Behaviour check, 7 runs, no revert. Minor repeats:
@@ -426,3 +411,5 @@ observations:
       only, step 4's write the body first with the new fallback, whether the
       visitors' skip-link and tap-target ideas get harvested, and the 9-of-16
       Skill-page claim.
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeSpq1XUaNowBYKM1r8 (12-03, journal), session_013zxzePNrzLvZfnqNZBTpcr (12-04, midden) and session_013zxzeRsSkRVNJt7ZH2g4Mf (12-05, tinkerfund); all three logs read in full; no missed invocation, no silent failure. SKILL.md last changed in c317b78e8 (12-03 21:36Z, the gh api fallback in step 4), so 12-03 ran before it. context.ts changed in 64ecd0467 and 3c98fc2c7 (12-04 02:21 to 02:28Z, merged as 3bd8f76f1, #3898 \"cap pages per folder\"), so 12-03 ran uncapped and the others capped. Focus rows follow step 2's formula (journal row 2, midden row 3, tinkerfund row 4). Delivery: #3887 and #3906 (gh api) each carry the session header on line one and were both closed as completed on 12-04 at 22:06Z; #3887 is labelled ready-for-agent and area:journal, #3906 bug, ready-for-agent and area:midden; neither still carries needs-triage (known retriage drift). #3906's body names the URL, the colours (rgb(162,144,111) on rgb(236,226,202), about 2.4:1), theme.css:53, the measuring method, a fix, the pinning test (midden.spec.ts:141) and a \"Dropped as not a bug\" section (not re-measured). 12-05 filed nothing and gives a source for each drop (RewardCard.vue:37, Action.vue:17, Home.vue:160; not re-checked); its claim that no area:tinkerfund issues were open is unverified. The closing PRs for #3887 and #3906 were not checked. Step 3 held: dropped claims include inline-link tap targets (WCAG 2.5.8 exemption), the footer (decisions.md), a 404 link claim and the 12-05 candidates. No revert. Role about 58 words by the auditor's count, mentions no ids, current. Known observations: git or fetch before git-conventions.md (2 of 3); built ideas listed as open (12-05, cumulative about 4); provenance guard blocked a body file written in the same call (12-04 and 12-03; c317b78e8 did not add \"write the body first\" and 12-04 ran after it); launchChromium import or return shape missing in 3 of 3 runs; breadth-first and query-variant crawl waste (12-04's ?cause= counted as pages; 12-03's 9 of 16 pages were Skill pages, unverified); triage-labels.md not read before filing (2 of 2 filing runs); homepage focus prints only \"/\" (confirmed by running context.ts homepage; the next homepage run is 12-07, not 12-05 as the earlier note said). New finding: the #3898 cap trades one problem for another: 12-03's uncapped journal context printed 163 lines (now 28) but 12-04 reports \"/t/midden/trench/… (+6 more pages)\" and 12-05 \"(+19 more pages)\", both runs say visitors cannot tell which pages exist, and the 12-05 blind crawl capped at 18 pages and never reached a campaign (minor). Unverified: the 12-05 \"[content editor] link the five Unfunded Campaigns\" idea rests on an editor claim. Grade unchanged. Idea: have context.ts print one representative URL per page type plus counts instead of \"(+N more pages)\", and add to visitor-brief.md \"strip query strings when counting; at most 3 pages per type; launchChromium returns the browser, import it from scripts/lib/chromium.ts\". Next focus: whether the 12-07 homepage run wanders on \"/\" only, whether (+N more pages) gets replaced, whether step 4 gains \"write the body first\", the closing PRs for #3887 and #3906, and the area:tinkerfund claim."

@@ -11,33 +11,10 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-04"
-  text: "Surveys the Friction Ledger and files tracked fixes that land. Its top-three rule holds, but its survey brief still points at retired tool names and asks for impossible confirmations."
+  date: "2026-12-06"
+  text: "Files regression issues for the qualifying entries and ends every designed cluster fixed, filed or noted, with merged PRs to show. Its rule for skipping never-fixed entries is vague, so a moderate entry was skipped by judgement on 12-05."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged, three regression issues
-      filed per run. Verified: #2378 (10-21, owner pick on #2341) restored
-      the CLAUDE.md Verify-before-you-state bullet that #2336 had tightened;
-      the 10-20 run predicted it. Prose fixes for recurring frictions keep
-      not holding (#2425, #2476). Not a delivery failure. Grade/role
-      unchanged.
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 3 newest runs read, PRs #2525, #2507, #2478 merged and
-      live. Repeated: closing log hand-authored before invoking close-session
-      (session_017vrdmQQwC4obwbJS9G5Dyg, session_019jfJv6yLmcLUAJiTTomyeu),
-      tracked in #2521. Unverified: ledger-set.ts has no flag for drop notes
-      or clearing ref, so all 3 runs hand-edited. Grade/role unchanged
-      (routine).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 3 newest runs, PRs merged, no revert. Verified:
-      step 5 asks for drop notes but ledger-set.ts has no flag, so
-      session_01S9UeKa9mCWdPVBjAezCSaL, session_017vrdmQQwC4obwbJS9G5Dyg
-      and session_019jfJv6yLmcLUAJiTTomyeu hand-edited the YAML. Filed as
-      #2554. Grade/role unchanged (routine).
   - date: "2026-10-27"
     note: >-
       Behaviour check, 10 runs, PRs merged, no revert. Unverified:
@@ -438,3 +415,5 @@ observations:
       dropped design with no newer evidence is skipped. Next focus: whether the
       survey ever shows the design-dropped notes to the picker and why only two of
       ten picks were taken on 12-03.
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeS1PyY9Ju1nDwDDYVi (12-03), session_013zxzePjvFxfGrKYd7QrqGc (12-04) and session_013zxzeTJZswKa968XcX3N9L (12-05). 12-03 and 12-04 ran the old SKILL.md; the prune trial (af5eda5a8, 5f63830b8, 12-04) rewrote it to 1306 words (matches the trial file), so 12-05 is the first run on it. Watch for 1, top-three rule: the regression-issue half held on all three runs (the auditor rebuilt summarizeLedger on the survey-commit trees: 12-04 filed none, right, since the only moderate-or-above unaccepted entry was tracked; 12-05's qualifying set is exactly #3918 and #3919, both open and needs-triage with the earlier fix and new friction quoted). The skip-reason half failed, mildly and arguably, on 12-05: no never-fixed entry was picked and the summary says every remaining candidate was a regression, a dropped design, on a trial or harness-caused, while section 3 licenses only a lone low-severity one-off and anything an ADR defers; summarizeLedger shows 43 no-fix entries. workflow-builder-resume-fails has two moderate occurrences in the window (session_013zxzeRsfePoV6gfiaYCKze, session_013zxzeQLGjsjapWXazd7Ci3), a concrete solution, no dropped-design note and no trial, so it was neither designed nor skipped for a stated reason (its surface is \"outside\", which may be what \"harness-caused\" meant). Watch for 2, designed clusters end fixed, filed or noted: held on 12-04 (five picks: #3898 merged 3bd8f76f1; #3897 (held for the owner under ADR-0004's exception, merged by the owner at 06:20Z as 5efdcca77), recorded in ledger PR #3899; two dropped picks carry 12-04 design notes) and 12-03 (#3878); not exercisable on 12-05 (no design agent ran), so it has held in every exercisable run and the owner may retire it. Delivery: 12-05 PR #3920 merged 07:54Z (c5ecdc86c, 60 files) with survey commit 586028824 (41 Frictions) and f42780696; #3896 to #3899 merged on 12-04; no revert. Prune trial: no damage on 12-05 per the trial's check, but one run is thin evidence. Repeats: survey-brief lines still use retired mcp__github__ tools (3 of 3); \"confirm every label\" impossible with 124 to 129 candidates (2); dispatch guard denied the first survey brief (3 of 3, twice on 12-05 because the unfilled-placeholder guard also hit, and the brief-verbatim line conflicts with that guard); a ledger-only PR paid two-agent code-review (3 of 3, about 170k to 200k tokens); provenance guard blocked a heredoc or variable body path (3 of 3); late reads of git-conventions, github-integration or triage-labels (2). New n=1: the \"fix #3897\" wording hit merge-pr's closing-keyword refusal. Wall time: 1,112 s, 15,228 s and 20,894 s, mostly a worker restart plus waiting. Role and gist current. Grade routine, unchanged. Idea: rewrite survey-brief lines 9 to 10 to use gh api REST, and in section 3 say to skip an entry whose latest note is a dropped design with no newer evidence, an open trial or an outside-surface cause, otherwise pick moderate-or-above with a concrete solution. Next focus: whether the survey's parts (b) and (e) were shown to the picker on 12-05, and the 12-03 log and survey-brief steps, which were only skimmed."

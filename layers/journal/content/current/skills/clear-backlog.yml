@@ -12,26 +12,10 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-04"
-  text: "Plans, builds, reviews and lands batches of PRs and logs before merging. Open-trial overlap and title limits are found late, and workflow builders could not be resumed once."
+  date: "2026-12-06"
+  text: "Clears the backlog by the owner's picks, with merged PRs and closed issues matching its reports. Builders often cannot be resumed, so it dispatches replacements, and an owner-waived edit inside an open prune trial is never noted in the trial."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all 42 PRs merged. Unverified, from logs
-      only: session_012f7o6FcYxq1MWxvsdgKS6m hand-edited wording after
-      review and re-ran only gate:scoped (the Skill sends failed branches with
-      openFindings that way; session_013QKXoGLaEHEJanyw5TrPqj did the same on
-      #2515); session_01PYyNMqrrDLZdXEej11LMzs sent follow-up grilling
-      questions mixed with tool calls. Grade/role unchanged (specialist).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 10 runs, 43 PRs merged, no revert. Unverified:
-      session_01PdrNTJLJJMKBGGZfsAhL6w pushed a hand edit on a branch marked
-      ready-to-push without re-running gate:scoped (the Skill says nothing
-      about re-gating after an own edit); step 4's 'push from its
-      worktree' conflicts with the harness (session_013QKXoGLaEHEJanyw5TrPqj).
-      Grade/role unchanged.
   - date: "2026-10-27"
     note: >-
       Behaviour check, 10 runs, no revert. Verified,
@@ -448,3 +432,5 @@ observations:
       front. Next focus: the ADR-0027 trial file's note for #3892, RsfePo's
       ruleUse and subagent bulk, and whether SendMessage resume fails again for
       isolated builders.
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeQLGjsjapWXazd7Ci3 (12-04), session_013zxzeRsfePoV6gfiaYCKze (12-03) and session_013zxzeSgF5PfTZNKKh6o7Pf (12-03). I read QLjs's log in full and the others up to ruleUse. SKILL.md last changed in 71e24c69c (merged 085213efd, 12-01), so one text applies; the workflow script clear-backlog-build.js changed in f9d757b7b (#3897, 12-04 02:18Z), after the two 12-03 runs and before QLjs. Watch for 1, report line per issue matching GitHub: couldn't tell (the reports are not in the logs); the summaries match GitHub: QLjs #3912 and #3913 merged 22:06Z, #3887 and #3906 closed completed, #3729 open ready-for-human as logged; RsfePo #3889 to #3893 merged, #3815, #3846, #3795, #3864, #3867 closed; SgF5 #3886 merged, #3878 closed not_planned, #3876 open with \"[Wait until 2026-12-07]\". Watch for 2, each PR follows the owner's pick: held as far as logs and PR bodies show (#3912 cites Q4a; #3913 cites Q1b, Q2a, Q3b, Q6a; the .f-faint deviation is disclosed). Watch for 3, no merge of a Public-issue PR or one with a round-3 finding: held (all issue authors are feffef, OWNER; PR bodies list only round-1 findings). Delivery: both QLjs PR bodies carry the session header, a Human-only line and a gate line; logging preceded the first merge (ce0c7eea4 22:03Z before 22:06Z) and a re-log followed (36f4ce9b5). No revert (only follow-ups #3897, #3914). New findings: prune-trial handling is inconsistent (n=2): RsfePo's #3892 edited harvest/SKILL.md although .agents/prune-trials/2026-12-01-harvest.yml is open, with the owner's explicit inclusion in the PR body, while SgF5 held its harvest edit; the trial file does not mention #3892 (grep for 3892, 3815, gh api finds nothing), so its verdict will not see the change. Builders could not be resumed by SendMessage in QLjs and RsfePo (n=2, \"worktree not recorded, fence error\", moderate); the plain-Agent fallback in section 3 was used, costing replacement builders a transcript read. One-off frictions (n=1 each): the ADR-0017 guard blocked a PR body path in a shell variable; no CSS-injection option in scripts/ui/screenshot.ts; eval-in-page has no dark-scheme flag. Known repeats: read-first docs late (n=7 or more), low-yield review on small diffs, agent merges of prose-only PRs raising the ADR-0004 question. Role and gist current (role under 50 words, no ids). Grade unchanged. Idea: have the explore result run trial-territory.ts on each result's files and put any overlap into optionChecks so grilling asks it up front, and the owner can decide to note an in-trial edit in the trial file. Next focus: whether the trial file ever gets a note for an owner-waived edit like #3892, the subagent token bulk, and whether SendMessage resume of workflow builders fails every run (at least three consecutive)."
