@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNkwVc6CnwNsaL6aj7
 startedAt: 2026-12-06T00:45:45Z
-endedAt: 2026-12-06T01:02:35Z
+endedAt: 2026-12-06T01:06:07Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills
-status: in-review
-outcome: Inventory notes for 14 Skills and 19 Routine run costs are in an open PR; one verified escalation comment filed
-summary: "Scheduled audit-skills run, started by the schedule with no human prompt; everything below was agent-initiated within the Skill's remit. Gathered the 7-day scorecard (86 sessions), had one Sonnet subagent fetch usage for 19 unlisted routine runs, and dispatched 14 read-only Sonnet subagents, one per Skill with behaviour checks. All 15 reports came back with no new silent failure or missed invocation judged significant; the main verified finding was that glassbox-curate skipped the claim recheck after review a second and third time (run entries 0846 and 0905 of 12-04), which meets the owner's stated trigger on #3876, so I read both run entries, checked the wording with check-states and commented on #3876 (issuecomment-7448690670). Other findings stay observations: harvest and close-session visitor-loop bypass (session_013zxzePNrzLvZfnqNZBTpcr invoked log-session without close-session), a possible 25-minute early stop for glassbox-curate on 12-05 (unverified clock), stale prune-trial word deltas and eight ledger refs to the deleted .agents/prune-trials.yml, and a SendMessage-resume gap for isolated builders. Step 3 closure signals: orphanScan scanned (121 merged PRs, 64 issues, 184 with a session), zero orphans, empty suppression log, no human-prompted or manually rescued closures. No grade changed (no run had two windowed sessions of evidence for a change); no coverage gaps (52 Skills on disk, 52 inventoried). Wrote 14 observation notes and auditSummary lines, appended routine run costs, and opened PR #3933 after Standards and Spec review (no findings) and a passing gate:scoped on the second try. I did not recount most subagent counts myself; I relied on check-states and spot-verified only the #3876 evidence."
+status: completed
+outcome: Inventory notes for 14 Skills and 19 Routine run costs merged in PR 3933; one verified escalation comment filed
+summary: "Scheduled audit-skills run, started by the schedule with no human prompt; everything below was agent-initiated within the Skill's remit. Gathered the 7-day scorecard (86 sessions), had one Sonnet subagent fetch usage for 19 unlisted routine runs, and dispatched 14 read-only Sonnet subagents, one per Skill with behaviour checks. All 15 reports came back with no new silent failure or missed invocation judged significant; the main verified finding was that glassbox-curate skipped the claim recheck after review a second and third time (run entries 0846 and 0905 of 12-04), which meets the owner's stated trigger on #3876, so I read both run entries, checked the wording with check-states and commented on #3876 (issuecomment-7448690670). Other findings stay observations: harvest and close-session visitor-loop bypass (session_013zxzePNrzLvZfnqNZBTpcr invoked log-session without close-session), a possible 25-minute early stop for glassbox-curate on 12-05 (unverified clock), stale prune-trial word deltas and eight ledger refs to the deleted .agents/prune-trials.yml, and a SendMessage-resume gap for isolated builders. Step 3 closure signals: orphanScan scanned (121 merged PRs, 64 issues, 184 with a session), zero orphans, empty suppression log, no human-prompted or manually rescued closures. No grade changed (no run had two windowed sessions of evidence for a change); no coverage gaps (52 Skills on disk, 52 inventoried). Wrote 14 observation notes and auditSummary lines, appended routine run costs, opened PR #3933 after Standards and Spec review (no findings) and a passing gate:scoped on the second try, and merged it with merge-pr.ts once CI was green. I did not recount most subagent counts myself; I relied on check-states and spot-verified only the #3876 evidence."
 prs:
   - "3933"
 docsRead:
@@ -91,16 +91,18 @@ frictions:
   - description: gh api issue comment blocked once by the provenance guard because I passed the body file path through a shell variable instead of a literal absolute path.
     solution: github-integration.md could say the -F body=@ path must be a literal, as the visitor-loop notes already observe.
     severity: nit
-durationSec: 1010
+durationSec: 1222
 models:
-  claude-sonnet-5-5: 161
+  claude-sonnet-5-5: 170
 toolCounts:
-  Bash: 49
+  Bash: 51
   Read: 7
   Agent: 32
   mcp__Claude_Code_Remote__get_session: 1
   Skill: 3
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/skills/audit-docs.yml
   - layers/journal/content/current/routines/audit-docs.yml
@@ -670,103 +672,103 @@ subagents:
     durationSec: 30
     toolCalls: 23
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 2.4
   - task: Audit close-session
     model: sonnet
     durationSec: 134
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 4.3
+    tokenShare: 4.1
   - task: Audit log-session
     model: sonnet
     durationSec: 108
     toolCalls: 15
     modelCalls: 13
-    tokenShare: 4.5
+    tokenShare: 4.3
   - task: Audit dispatch-subagents
     model: sonnet
     durationSec: 100
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 3.8
+    tokenShare: 3.6
   - task: Audit clear-backlog
     model: sonnet
     durationSec: 92
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 4.1
+    tokenShare: 4
   - task: Audit audit-docs
     model: sonnet
     durationSec: 87
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 4.2
+    tokenShare: 4
   - task: Audit audit-skills
     model: sonnet
     durationSec: 60
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 3.2
+    tokenShare: 3.1
   - task: Audit blog-post
     model: sonnet
     durationSec: 92
     toolCalls: 15
     modelCalls: 10
-    tokenShare: 4
+    tokenShare: 3.9
   - task: Audit digest
     model: sonnet
     durationSec: 106
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 3.8
+    tokenShare: 3.6
   - task: Audit frictions-to-fixes
     model: sonnet
     durationSec: 123
     toolCalls: 18
     modelCalls: 13
-    tokenShare: 4.9
+    tokenShare: 4.7
   - task: Audit glassbox-curate
     model: sonnet
     durationSec: 115
     toolCalls: 16
     modelCalls: 12
-    tokenShare: 4.9
+    tokenShare: 4.7
   - task: Audit glassbox-update
     model: sonnet
     durationSec: 64
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 3.6
+    tokenShare: 3.5
   - task: Audit harvest
     model: sonnet
     durationSec: 96
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 3.7
+    tokenShare: 3.6
   - task: Audit prune-trial
     model: sonnet
     durationSec: 103
     toolCalls: 14
     modelCalls: 8
-    tokenShare: 3.5
+    tokenShare: 3.4
   - task: Audit visitor-loop
     model: sonnet
     durationSec: 72
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 3.3
+    tokenShare: 3.2
   - task: Review standards axis
     model: sonnet
     durationSec: 40
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2.7
+    tokenShare: 2.6
   - task: Review spec axis
     model: sonnet
     durationSec: 38
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2.5
+    tokenShare: 2.4
 gitBranch: claude/loving-tesla-gbs1lx
 entrypoint: remote_trigger
 cliVersion: 2.1.337
