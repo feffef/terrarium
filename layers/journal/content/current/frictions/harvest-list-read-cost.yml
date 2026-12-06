@@ -75,3 +75,8 @@ occurrences:
     severity: minor
     description: "Reading the 1556-line digest and 134-line list took about ten Read calls, most of it old closed issues irrelevant to the clusters."
     solution: "Print only issues and Ledger lines nearest each cluster, or sort the tracker by date."
+  - session: session_013zxzeSfbe2HXsn7Cjcrhc2
+    date: "2026-12-05"
+    severity: minor
+    description: "Read the 1566-line digest in eight pages, over 1000 lines being old closed issue titles that no cluster touched."
+    solution: "Let harvest digest print closed issues only for topics near the extract, as harvest-list-read-cost already asks for the list."

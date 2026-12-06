@@ -131,3 +131,18 @@ occurrences:
     severity: minor
     description: "Dispatched all 16 subagents before reading dispatch-subagents; the dispatch-read guard blocked every call and I re-sent them (same as 11-20)."
     solution: "audit-skills step 1 and 2 should name dispatch-subagents as a read before dispatching."
+  - session: session_013zxzeTJZswKa968XcX3N9L
+    date: "2026-12-05"
+    severity: minor
+    description: "First survey dispatch blocked by the dispatch-read guard because I had not read dispatch-subagents; the retry then hit the unfilled-placeholder guard because my brief named the placeholder."
+    solution: "Read dispatch-subagents before the first Agent call; give the path where a brief names a placeholder, without the placeholder text."
+  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
+    date: "2026-12-05"
+    severity: nit
+    description: "Dispatched the blind-reader subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I retried after reading."
+    solution: "Read dispatch-subagents at step 6 of blog-post as the Skill says, before drafting the brief."
+  - session: session_013zxzeNkwVc6CnwNsaL6aj7
+    date: "2026-12-06"
+    severity: minor
+    description: "Dispatched 15 subagents before reading dispatch-subagents; the guard blocked every first call and all 15 were re-sent after the read, plus a second wave with scratchpad folders."
+    solution: "audit-skills step 2 and step 1 should name dispatch-subagents as a read-first doc (third sighting in the Skill's own notes)."

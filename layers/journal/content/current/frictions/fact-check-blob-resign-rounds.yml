@@ -19,3 +19,8 @@ occurrences:
     severity: minor
     description: "The checker had to be re-dispatched four times because each small fix changed the blob hash the Skill requires to match the Fact-checked line."
     solution: "Batch all fixes (fact-check, review nits) before re-dispatching the checker once; I edited after the code-review nits instead of before."
+  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
+    date: "2026-12-05"
+    severity: minor
+    description: "Edited the post after review findings, forcing the fact-checker to re-run twice and code-review to run on two heads; each re-check cost a subagent round."
+    solution: "Apply review findings once, together, before the fact-check, so the checker's blob stays final; blog-post step 9 could order review before fact-check."

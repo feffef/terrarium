@@ -83,3 +83,8 @@ occurrences:
     severity: nit
     description: "Copied issue numbers from a subagent report into the trial entry marked unverified; code-review flagged it against prune-trial section 2, and I removed them."
     solution: "Leave out any figure not read this run."
+  - session: session_013zxzeNkwVc6CnwNsaL6aj7
+    date: "2026-12-06"
+    severity: moderate
+    description: "Wrote most of the 14 observation notes from subagent reports and only spot-verified the #3876 evidence; check-states then flagged four wrongly worded issue states and I hand-fixed notes and one that ran 504 words."
+    solution: "Extend prune-observations.ts or a check script to flag over-length notes and roles over 50 words so hand counting is unnecessary, as the Skill's earlier notes already suggest."

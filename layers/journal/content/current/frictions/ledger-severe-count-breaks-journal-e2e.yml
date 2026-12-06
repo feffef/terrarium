@@ -1,7 +1,7 @@
 name: ledger-severe-count-breaks-journal-e2e
 surface: safe
-summary: "A journal e2e test that reads live Friction Ledger content went red when the content changed (an archive sweep, or the passing days), so a PR's gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
-cause: "layers/journal/tests/e2e/journal.spec.ts asserted more than 10 severe clusters on the Friction Ledger page (?days=90) from live content, so the archive sweep, pruning or the passing days pushed the count under 10 and the e2e failed at gate time, on the PR or on main itself (issue #3850). Fix #3853 made the two section tests check each section up to its cap and no-op the expand checks when no section has more than 10 clusters. It left the 'shows each Friction Ledger occurrence' test (journal.spec.ts:471) reading the first live cluster's first occurrence row; on 2026-12-05 a Digest PR's CI gate failed twice there (rows never appeared) while the whole Journal spec passed locally and on main; the survey did not read why the row is missing in CI. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', 'occurrence rows never appeared', a Digest or ledger-pruning PR that cannot self-merge; a session started after 2026-12-02T21:02Z that hits one is a new occurrence."
+summary: "A journal e2e test that depends on live content (Friction Ledger clusters, or Skill audit notes) went red when the content changed or the page laid out differently, so a PR's gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
+cause: "Journal e2e tests in layers/journal/tests/e2e/journal.spec.ts read live content, so a content change (archive sweep, pruning, the passing days) or a font and width change fails the gate outside the PR's diff, on the PR or on main itself (issue #3850). Fix #3853 made the two section tests check each section up to its cap. The 'shows each Friction Ledger occurrence' test (journal.spec.ts:471) still read the first live cluster and clicked the centre of its summary; when a fix-PR link sat under the click the browser left for GitHub and the occurrence row never appeared (failed on main and a Digest PR on 2026-12-05). PR #3921 (2026-12-05T08:30Z) opens clusters by clicking the count badge, in that test and in the 24px tap-target test; it left the test reading the first live cluster, which issue #3918 still tracks. On 2026-12-06 a different test, one needing a code span in audit-docs observations, failed because pruning removed the only old notes with one: the same live-content dependence. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', 'occurrence rows never appeared', a Digest, audit or ledger-pruning PR that cannot self-merge; a session started after 2026-12-05T08:30Z that hits one is a new occurrence."
 status: tracked
 ref: "issue #3918"
 related:
@@ -11,6 +11,7 @@ related:
     rule: That entry is an edit leaving another statement contradicting it, caught by review or the gate; here the cause is a test pinned to live content counts.
 notes: |-
   2026-12-05 survey: SokY (major) appended: a different test (journal.spec.ts:471) depends on live ledger content after #3853, so this is the same cause at higher cost (a PR left unmerged); its claim that gate:scoped skips the Journal e2e is unverified and unlikely (vitest filter 'tests/e2e' is a substring match on layers/journal/tests/e2e paths).
+  2026-12-06 survey: PR #3921 merged 2026-12-05T08:30:07Z (recorded in fixes); it fixed the click target, not the live-cluster read, so issue #3918 (open) stays the ref. NkwV (2026-12-06, moderate) appended: a different test (audit-docs code span) depends on live content, the same class. Sok2 (2026-12-05) claim that gate:scoped skips the Journal e2e stays unverified.
 fixes:
   - pr: 3853
     date: "2026-12-02"
@@ -21,6 +22,9 @@ fixes:
   - pr: 3873
     date: "2026-12-02"
     summary: "Widens that step to any session: read origin/main's check runs before blaming its diff when the gate is red on an unrelated test."
+  - pr: 3921
+    date: "2026-12-05"
+    summary: "Journal e2e opens Friction Ledger clusters by clicking the count badge instead of the summary centre, which could land on a fix-PR link, in the occurrence-row test and the 24px tap-target test."
 occurrences:
   - session: session_013zxzeQvP65LvkFQhj7aneq
     date: "2026-12-02"
@@ -37,3 +41,23 @@ occurrences:
     severity: major
     description: "CI gate failed twice on a Journal e2e test that passes locally and on main; could not reproduce, so the Digest PR stays unmerged."
     solution: "Investigate whether the archive moves or the date rollover break the Friction Ledger e2e in CI; make that test independent of live data."
+  - session: session_013zxzeSjakf2xLCNBCEC7BG
+    date: "2026-12-05"
+    severity: moderate
+    description: "main's own CI gate was red on a flaky-looking journal e2e (Friction Ledger occurrence timeout), so a docs-only sweep PR could not merge and needed human escalation."
+    solution: "Fix or quarantine-by-cause the journal.spec.ts Friction Ledger wait; a docs-only run cannot self-heal a red main."
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    date: "2026-12-05"
+    severity: moderate
+    description: "Gate failed in CI on a Journal e2e that was already red on main, blocking the scheduled PR's merge though the diff only changes pins."
+    solution: "Fix issue 3918's flaky live-ledger e2e on main; a scheduled run cannot touch Journal code."
+  - session: session_013zxzeR5S3uFNuqoRxGN63n
+    date: "2026-12-05"
+    severity: moderate
+    description: "Spent several rebuilds and probes guessing causes before reading the Friction Ledger and issue 3918, which already described this failure and its open question."
+    solution: "When a gate is red on a named test, grep the ledger and open issues for that test name first, before reproducing."
+  - session: session_013zxzeNkwVc6CnwNsaL6aj7
+    date: "2026-12-06"
+    severity: moderate
+    description: "First gate:scoped failed on a Journal e2e that needs a code span in audit-docs observations; pruning removed the only old notes with backticks, so the test depends on live content. Fixed by adding backticks, gate rerun cost about 6 minutes."
+    solution: "Make that e2e seed its own fixture (same class as #3918), or have prune-observations warn when it removes the last code span from an entry the e2e reads."

@@ -95,3 +95,8 @@ occurrences:
     severity: minor
     description: "context.ts prints '/t/midden/trench/… (+6 more pages)'; two visitors could not tell which pages exist and crawled blind to coverage."
     solution: "Print the full page list in .agents/skills/visitor-loop/scripts/context.ts, or cap lines higher."
+  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
+    date: "2026-12-05"
+    severity: nit
+    description: "Brief names launchChromium() but not its return shape, so the UI tester grepped chromium.ts to learn it returns a browser."
+    solution: "Add a six-line skeleton to docs/agents/verifying-ui-changes.md, or one line in visitor-brief.md."

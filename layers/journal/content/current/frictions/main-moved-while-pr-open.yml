@@ -37,3 +37,13 @@ occurrences:
     severity: minor
     description: "merge-pr refused an Own-read verdict because merging main added a 337-line session log to the diff since the reviewed sha, costing a second code-review round."
     solution: "Have merge-pr.ts count only the PR's own files against the reviewed sha, or document merging main before the review."
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    date: "2026-12-05"
+    severity: minor
+    description: "Merging main into the PR branch at the owner's ask changed the head, so merge-pr.ts refused the old verdict and the review and verdict had to be redone."
+    solution: "Accepted cost; a merge-from-main commit that leaves the PR diff unchanged could reuse the earlier review."
+  - session: session_013zxzeQvp7tSpnAEgxZtun5
+    date: "2026-12-05"
+    severity: minor
+    description: "Merging main into the PR branch added other sessions' files, so merge-pr.ts refused my own-read verdict and I had to run a full code-review again."
+    solution: "Merge main before the code-review call, or plan on a full re-review after a merge that brings in files."
