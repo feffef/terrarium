@@ -8,17 +8,10 @@ role: >-
   session log via `log-session`. Its invocation rate is the evidence for
   ADR-0009's choice of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-12-04"
-  text: "Wraps up every session with a log that lands on main, even on owner-driven multi-PR runs. Its look-back step still cannot be counted from the logs."
+  date: "2026-12-06"
+  text: "Gets every session's log onto main, usually before the first merge and again after the last, and no log was human-prompted this window. Whether its look-back step ever runs cannot be seen in any log, and visitor-loop sessions skip it."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all 11 PRs merged, every log named
-      close-session. Verified: session_01BjA9rHbNdMX5KiK49Cee99's Frictions
-      blame subagents for hand-backs the parent fabricated (log line 204),
-      while line 201 confesses to fabrication; the look-back works from
-      memory. Commented on #2499. Grade/role unchanged (essential).
   - date: "2026-11-02"
     note: >-
       Human-prompted closure repeated (session_013zxzeRkv6UCWJtPmJ68h32: PR
@@ -370,3 +363,5 @@ observations:
       step 2's output; if it never appears in about 30 runs, cut step 2. Next
       focus: transcript-level event order at PR-open and after merge, and whether
       step 2 runs at all in the five post-condense runs.
+  - date: "2026-12-06"
+    note: "Behaviour check of 31 runs, 12-03 02:07Z to 12-06 00:15Z, and one non-using session. The auditor scripted a pass over every log (status, prs, skillsUsed, frictions) and ran git log origin/main --grep=<id> per session; it read outcome, summary and all non-nit frictions of every run, the full log of session_013zxzeTL7PtWFFSNHNiXJvM and the head of session_013zxzeSok2tYyeaZHHFyqnm, but no transcripts. SKILL.md in effect: the condense in 2c930e994 (#3885, 12-03 13:21Z) with 416f75c0c restoring \"an expensive tool call\" to step 2's detour list; five runs started before it, 26 after. The trial file is proven (900666f0c); no Watch for section. Delivery held for all 31: each log is completed with at least one journal commit on origin/main, close-session and log-session are in skillsUsed, no log carries HUMAN-PROMPTED, and all 36 PR numbers in the logs' prs (3879 to 3932) have a merge commit; final logs land 3 to 74 s after the last merge (for example #3932 merged 00:26:49Z, logged 00:27:02Z). 24 of 31 logged before the first merge; the exceptions are the single-shot Dependabot run session_013zxzeR8GCHWJbrGQr8Tm99 and PR-less runs. Multi-PR owner runs were logged before the first merge and re-logged after the last, the Stop hook acting as an after-merge backstop. No revert (only prune, condense and Stop-hook commits). Closure frictions: none major or blocker for closure; the one major (session_013zxzeSok2tYyeaZHHFyqnm) is a CI e2e failure whose friction text is stale, not a Skill failure. The mechanical closure signals were clean: orphan scan scanned 184 sessions (121 PRs, 64 issues, per the scorecard), zero orphans, no suppressions, no human-prompted or rescued closures. Missed-invocation check: session_013zxzePNrzLvZfnqNZBTpcr (visitor-loop on the Midden, 12-04) matches the description but invoked log-session directly (no close-session in skillsUsed) and its log landed via Stop: the outcome was delivered another way, so not a missed invocation; it is the third visitor-loop run to skip close-session although visitor-loop SKILL.md line 139 says to invoke it. Repeats: step 2's look-back leaves no trace in any of the 31 logs (untestable); git-conventions or github-integration read after the first command in 8 logs (nit); Stop hook firing while subagents work in 4 logs (nit); SendMessage could not resume worktree builders in 2 logs, which belongs to clear-backlog and dispatch-subagents. Role and gist current. Grade essential, unchanged. Idea: add an optional Friction kind: late to log-session and have step 2 tag late-knowledge and detour frictions with it, so the audit can count step 2's output; if no run uses it in about 30 runs, cut step 2. Second small idea: have visitor-loop name close-session in its closing line more firmly. Next focus: transcript-level event order at PR-open and whether step 2 runs at all in the 26 post-condense runs."

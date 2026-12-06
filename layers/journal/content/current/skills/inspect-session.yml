@@ -12,31 +12,6 @@ auditSummary:
   date: "2026-12-04"
   text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all claims held, no failure. Unverified
-      drift: SKILL.md says outline.ts prints only its path, but it prints
-      OUTLINE and COVERAGE lines (session_01Ru6jnZ4cFTdf41ZWLonsTv's nit,
-      where tail -1 gave the wrong value). Open pain: partial reads hit the
-      page limit before the session start. Grade/role unchanged
-      (specialist).
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 10 runs, all claims held. The outline.ts drift
-      (SKILL.md line 215 vs the script printing OUTLINE and COVERAGE lines) is
-      verified and repeated, so filed as #2528
-      (session_01Ru6jnZ4cFTdf41ZWLonsTv). Partial reads still hit the page
-      limit before the session start (session_01PWZU3TqUdSp6uD1KaoQXit,
-      session_019nDDDS9GsXdTKWK44j18fT). Grade/role unchanged (specialist).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 10 runs, no failure, no missed invocation.
-      Unverified: partial reads hit the page limit before the session
-      start in session_01PWZU3TqUdSp6uD1KaoQXit,
-      session_019nDDDS9GsXdTKWK44j18fT and
-      session_01VW5yg4NTMt1JBnXCcrhjw9; the brief template's selector line
-      is ambiguous for `tool <name> <regex>`
-      (session_01VfbgTTxASAKYdiziaLGuXM). Grade/role unchanged.
   - date: "2026-10-27"
     note: >-
       Behaviour check, 10 runs delivered; 10 non-users ruled out. Open,

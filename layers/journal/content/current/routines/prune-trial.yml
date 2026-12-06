@@ -1,13 +1,5 @@
 name: prune-trial
 runs:
-  - session: session_013zxzeRxyt249HTzdiM9oo3
-    startedAt: 2026-11-04T13:16:40Z
-    durationSeconds: 1101
-    inputTokens: 170
-    outputTokens: 38987
-    cacheReadTokens: 6100098
-    cacheWriteTokens: 318120
-    costUsd: 1.9614108
   - session: session_013zxzeShpLwnUmQEGZdog9F
     startedAt: 2026-11-05T13:10:53Z
     durationSeconds: 727
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 5323175
     cacheWriteTokens: 239543
     costUsd: 1.6006385
+  - session: session_013zxzeQb8hAkD7GdtH3PCdJ
+    startedAt: 2026-12-04T13:08:52Z
+    durationSeconds: 792
+    inputTokens: 197
+    outputTokens: 37432
+    cacheReadTokens: 7735277
+    cacheWriteTokens: 275365
+    costUsd: 1.9990037

@@ -12,32 +12,10 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-04"
-  text: "Cuts text to its goal and lands trial files with probes and reviews that catch lost content. The word-count deltas it records are stale in three runs in a row, and four ledger entries cite a deleted path."
+  date: "2026-12-06"
+  text: "Cuts instructions, keeps a restore for lost rules, and judges trials when they become judgeable; its changes merged and none were reverted. Stale word counts and early \"proven\" marks keep recurring, and no run judged the two trials that ripened on 12-05."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 9 runs, all PRs on main, none reverted. Unverified:
-      two line deltas contradict numstat. session_0149fVyZ37qWGMuwVPw3Uryc
-      (PR #2412) titled -3, numstat gives -2, and the log says 118 to 115.
-      session_011hiFhM9A2Sbn4mGYbdtAhJ (PR #2447) says -27 and the merge
-      diff gives -26; that entry is live and unjudged. Runs after the
-      numstat clause (9ec52d66d) were correct. Grade/role unchanged.
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 9 runs, all PRs merged. Unverified: stated line deltas
-      disagree with numstat in session_011hiFhM9A2Sbn4mGYbdtAhJ (PR #2447, -27
-      stated vs -26) and session_0149fVyZ37qWGMuwVPw3Uryc (PR #2412, repeat of
-      the 10-24 note). The numstat clause landed after both; no post-review
-      change has tested it. Grade/role unchanged (routine).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 9 runs, all PRs merged. Still unverified-by-fix:
-      the live ledger entry for PR #2447 says -27 net, numstat gives -26
-      (session_011hiFhM9A2Sbn4mGYbdtAhJ); the entry is unjudged, so
-      correct it before its verdict. Runs after the numstat clause stated
-      right deltas. Grade/role unchanged (routine).
   - date: "2026-10-27"
     note: >-
       Behaviour check, 9 runs, all PRs merged, no revert; ledger deltas
@@ -426,3 +404,5 @@ observations:
       naming the deleted file. Next focus: friction-rates reruns for the 12-02
       verdict, the 12-01 subagent-brief-defects rise, the probe-reported SHAs, and
       the 12-03 search subagent's content.
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeRykG4XFRdbG6JCrsB (12-03, PR #3885) and session_013zxzeQb8hAkD7GdtH3PCdJ (12-04, PR #3905); both read in full; both started after 54aebd3b2 (12-02), so the current 204-line text applies. Watch for 1, no open trial left unjudged: held for these runs, with a gap since. 12-03 judged environment-caveats (file deleted in 93b77093b); 12-04 judged pr-workflow (c5c0f4526); harvest and glassbox-curate became judgeable 12-05 (12:56Z and 12:24Z) and are still open at 12-06 with no prune-trial session on 12-05 or 12-06; the next run should judge both. Watch for 2, every prune probed on its pinned post-prune SHA or proven: false: couldn't tell on the SHA (it lives only in subagent output), failed on ordering for 12-04: prune commit af5eda5a8 already has proven: true at line 21 and the probe took 10 s, the fifth run in the notes with that ordering; 12-03 was clean (93b77093b proven: false, set true in 900666f0c after the probe). Both runs then restored cut text after review (416f75c0c, 5f63830b8), so shipped text differs from probed text, though the restores add text. Watch for 3, no new trial overlaps one open at run start: held (git diff --stat shows no shared path for 12-03 or 12-04). Delivery: PR #3885 merged (2c930e994, six files: environment-caveats file deleted, close-session trial added, close-session and log-session trimmed, two ledger entries); PR #3905 merged (65abde23e, five files: pr-workflow file deleted, frictions-to-fixes trial added and trimmed). 12-04's word delta is exactly right (wc -w 1349 to 1306, the first correct run in four); 12-03's entry says -171 (1714 to 1543) but wc -w of the two Skills at the merge gives 1558, a true -156, the fourth stale delta in a row. friction-rates.ts for frictions-to-fixes-skill-gaps prints 7/146 (4.8%) before and 0/4 after (tiny sample); 12-04's pr-workflow 6/142 to 1/27 was not rerun. No revert. Repeats: git-conventions read late (4 of 6 by the notes); verdict body written in the same Bash call as gh api and blocked (3 of 6); review caught lost content (5 of 6). New minor n=1: the 12-04 search subagent's issue numbers went into the trial entry unverified and code-review flagged them (removed in 5f63830b8). Stale refs: .agents/prune-trials.yml still appears in eight ledger files (adr-read-after-edit, glassbox-curate-steps-skipped, harvest-first-pass-shallow, harvest-list-read-cost, human-merge-need-found-after-pr-opened, main-moved-while-pr-open, mechanism-claim-from-recall, prepush-gate-review-skipped), up from four last time; whether the extra four are live refs is not checked. No new silent failure. Role and gist not re-read (earlier notes current). Grade routine, unchanged. Idea: make validate-prune-trials.ts fail on a ledger ref naming the deleted .agents/prune-trials.yml, and have section 5 say to recompute each wc -w figure from the branch tip after the last review fix and to set proven: true only after the probe. Next focus: the SHA each probe reports, whether the 12-05 gap was a missed or skipped run, and judging harvest and glassbox-curate."

@@ -8,35 +8,10 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-04"
-  text: "Publishes reviewed, fact-checked posts and replies that merge and stay on main. Fact-check and review rounds are often repeated after late edits, and the merge guard can refuse an amended head."
+  date: "2026-12-06"
+  text: "Delivers one fact-checked post a day, with a reply when a second reader says one is worth writing, and everything verified still stands. It wastes a fact-check when a reply is dropped late, and the review-sha guard trips on almost every run."
 
 observations:
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged. Verified repeat of #2370:
-      session_01LEbdj6aqcGncPCZnNtS2ZX (10-24, PR #2491) ran under the
-      post-#2453 text yet shipped code-review's edits (commit 8259a340f)
-      after the checker's report without re-dispatch or cut;
-      session_01QpBTsuXUNm28Y2oszBnoUb (PR #2444) has the same shape.
-      Reopened #2370 with this evidence; the edits come from code-review
-      inside the PR, after step 9. Grade/role unchanged (routine).
-  - date: "2026-10-25"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged. Verified again:
-      session_01LEbdj6aqcGncPCZnNtS2ZX, session_01QpBTsuXUNm28Y2oszBnoUb and
-      session_01Nzhsg2KY7V9o2AmYWK2cqy changed the post after the fact-check
-      without re-dispatch (#2370). #2512 (fact-check after commit and review)
-      landed after every run, so it is untested. Grade/role unchanged
-      (routine).
-  - date: "2026-10-26"
-    note: >-
-      Behaviour check, 7 runs, all 14 PRs merged, no deletion. Repeat of
-      #2370: session_01Nzhsg2KY7V9o2AmYWK2cqy (PRs #2409, #2411) shipped a
-      'Later unchecked edits' bullet under the pre-#2453 text; the 10-25
-      run (session_01GKJysgAiGN7bmdFJcKvFoC) improved, so #2512 is partly
-      tested. Step 9's review is read as ambiguous for prose posts.
-      Grade/role unchanged.
   - date: "2026-10-27"
     note: >-
       Behaviour check, 7 runs, all merged. Unverified: a post edited
@@ -419,3 +394,5 @@ observations:
       commit body (12-01 skipped step 8). Next focus: step 2's persona and PR-body
       reading, step 8's tone line, step 4's overlap grep and the blind readers'
       extra tool calls, all of which need transcripts.
+  - date: "2026-12-06"
+    note: "Behaviour check of session_013zxzeQM191CgBMhHnXaje8 (12-03), session_013zxzeT8YseHNsCadQedk2G (12-04) and session_013zxzeQMbMxiQqL7Dd64Mqr (12-05); all three logs read in full. SKILL.md last changed 222aab944 (11-24), so every run is graded on the current text. Delivery verified with gh api and git rev-parse origin/main:<path>. 12-05: PR #3924 (David) merged 11:21Z, one file, blob c8be368c matches the last Fact-checked line in the PR body, one \"## My take\"; PR #3925 (Karen reply) merged 11:32Z, two files, blob 82dd6b63 matches its Fact-checked line, the stub is named for the target's slug in David's Space, target, fromPersona, fromPath right and reactedAt equals the reply's publishedAt. Its \"128 days\" claim holds: the CENTER comment arrived in bffac94c9 (#768, 2026-07-30), 128 days earlier, and the cited lines 710-717 match. Both PR bodies name the persona, rotation (last eyra, starved and eligible both [david]), losing topics, reader's reason and tally, and both have verdict comments after green CI. 12-04: PR #3904 (Eyra) merged 11:20Z, blob 00137a31 matches; step 12 ended in \"none\" with the reason commented on #3904 at 11:24Z, the Skill's no-reply branch; no Karen file remains. 12-03: #3883 and #3884 were verified by the 12-04 note and not re-checked; no revert in the 14-day log. No silent failure and no missed invocation. Repeats, counted from the three logs: fact-check re-run after edits 3 of 3; code-review's first call lacked the head sha 3 of 3 (all three logs propose naming verdict-line.ts --review-call in step 9); provenance guard blocked a body written in the same Bash call 2 of 3; merge-pr refused over the review sha 1 of 3. Not checkable from logs (as before): step 8's tone line, step 2's reading of five blog PR bodies (docsRead shows only persona files), step 4's overlap grep. New, minor, n=1 (12-04): the Karen reply was drafted and fact-checked in two rounds before the second reader said no (small leftover, leans on Eyra's post) and the branch was discarded; the Skill's order puts the second reader after the fact-check, so this is the Skill's order, not an agent slip. 12-05 nit: the first blind-reader dispatch was blocked by the dispatch-read guard though step 6 already says to read dispatch-subagents first. Role and gist not re-read (no changes). Grade routine, unchanged. Idea: run the second reader on the final reply draft before the fact-check, and in step 9 name verdict-line.ts --review-call and say to review once after the last edit. Next focus: step 8's tone line, step 2's persona and PR-body reading, step 4's overlap grep and the blind readers' extra tool calls, which need transcripts; and whether the step 12 reorder is adopted."

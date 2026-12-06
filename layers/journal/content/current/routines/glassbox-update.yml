@@ -1,21 +1,5 @@
 name: glassbox-update
 runs:
-  - session: session_013zxzeQBuD3C4A1V2DpoHYu
-    startedAt: 2026-11-02T07:34:28Z
-    durationSeconds: 774
-    inputTokens: 111
-    outputTokens: 13784
-    cacheReadTokens: 5226851
-    cacheWriteTokens: 109955
-    costUsd: 1.1005671
-  - session: session_013zxzePhrV1oZiDPfSuW2Hm
-    startedAt: 2026-11-03T07:33:22Z
-    durationSeconds: 581
-    inputTokens: 97
-    outputTokens: 14454
-    cacheReadTokens: 4544146
-    cacheWriteTokens: 103338
-    costUsd: 1.0125006
   - session: session_013zxzeNsjXNYsepq7RSwxjV
     startedAt: 2026-11-04T07:34:07Z
     durationSeconds: 858
@@ -240,3 +224,19 @@ runs:
     cacheReadTokens: 21443971
     cacheWriteTokens: 768165
     costUsd: 5.37274
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    startedAt: 2026-12-05T07:32:39Z
+    durationSeconds: 2128
+    inputTokens: 72135
+    outputTokens: 60602
+    cacheReadTokens: 16995660
+    cacheWriteTokens: 441455
+    costUsd: 3.6111885
+  - session: session_013zxzeTFByLza6KGfM7mURe
+    startedAt: 2026-12-04T07:32:41Z
+    durationSeconds: 794
+    inputTokens: 31659
+    outputTokens: 95355
+    cacheReadTokens: 17032534
+    cacheWriteTokens: 763847
+    costUsd: 4.6902094
