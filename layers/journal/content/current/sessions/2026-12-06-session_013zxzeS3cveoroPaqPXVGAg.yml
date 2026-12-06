@@ -1,0 +1,193 @@
+schemaVersion: 1
+session: session_013zxzeS3cveoroPaqPXVGAg
+startedAt: 2026-12-06T16:02:47Z
+endedAt: 2026-12-06T16:08:16Z
+kind: autonomous
+goal: Visitor-loop pass over the Glass Box guide
+status: completed
+outcome: "Three visitors reported; two confirmed bugs filed as #3941 and #3942; ideas and a learning logged"
+summary: "Scheduled visitor-loop run, agent-initiated by the schedule (no human prompt). Focus row 5, glassbox (entry /t/glassbox/guide, drafts left alone). Built and served the production preview, wrote the context file, and dispatched a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet). Yield: blind 8 findings and 3 ideas, 0 bugs after checking (mostly already logged or taste); content editor 8 findings and 3 ideas, 1 bug (garbled matcher sentence on blocking-hooks, filed #3941); UI tester 7 findings and 0 new ideas, 1 bug (overflowing Try it code blocks have no tabindex, so keyboard users cannot scroll them, filed #3942). Dropped: the Elsewhere footer omitting Marquee and Commons (logged 2026-11-29), 390px tap targets (logged, #3798), the Reading paths and Start here strips (logged), the A guard says no walkthrough (#3796), the breadcrumb logo square (by design, hover title says so), the hidden error-boundary block (not visible). The logged idea about Previous and Next lesson links is stale: they exist. Filter misses: the context file passed that stale idea through, which cost the UI tester one check; the 404 wording and the stop-hooks orphan sentence I rated as ideas, not bugs. Retros: blind visitor NOTHING; UI tester said the clipped-content scan in the brief floods results with Shiki token spans inside scrollable pre blocks and cost two extra scripts, and proposes a brief edit; the content editor's retro reply re-sent its earlier report, so it gave no retro. Changed nothing in the repo; the preview was stopped."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git log and diff style commands before reading docs/agents/git-conventions.md; a hook reminded me afterwards. No wrong conclusion came of it.
+    solution: No change needed; the hook reminder works. The doc showed my calls were right.
+    severity: nit
+  - description: The brief's clipped-content scan flags every Shiki span inside a scrollable pre; the UI tester spent two extra scripts separating real faults from noise.
+    solution: "In .agents/skills/visitor-loop/visitor-brief.md clipped-content bullet, add: skip descendants of an element that scrolls on its own, and report pre scrollWidth over clientWidth with tabindex instead."
+    severity: minor
+  - description: The ideas list put into the context file held a stale idea (Previous and Next lesson links, marked not checked) that already exists; the UI tester had to verify it.
+    solution: In .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 2, have the run check one-line existence claims before passing ideas to informed lenses, or mark stale ideas.
+    severity: nit
+  - description: The content editor's retro reply was its earlier full report re-delivered, so one visitor gave no retro; I also tried a foreground sleep that the harness blocked.
+    solution: In .agents/skills/visitor-loop/SKILL.md step 5, say to wait for the retro by ending the turn, and to treat a re-sent report as no answer.
+    severity: nit
+durationSec: 330
+models:
+  claude-sonnet-5-5: 59
+toolCounts:
+  Bash: 22
+  Skill: 3
+  Agent: 3
+  Write: 3
+  SendMessage: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on both issues
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR on a scheduled run"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 174
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 12.9
+  - task: Informed content editor
+    model: sonnet
+    durationSec: 175
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 15.6
+  - task: Informed UI tester
+    model: sonnet
+    durationSec: 163
+    toolCalls: 12
+    modelCalls: 9
+    tokenShare: 14.6
+gitBranch: claude/lucid-heisenberg-1l1hac
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: visitor-loop
+learnings:
+  - Glass Box lesson Try it code blocks (.gb-try pre) overflow at 390px with no tabindex, unlike Excerpt.vue:51; a page.evaluate on pre scrollWidth, clientWidth and tabindex shows it faster than a per-element clip scan, which only flags Shiki spans.
+ideas:
+  - "[content editor] /t/glassbox/guide/hooks/stop-hooks: the Concept ends with the orphan sentence Each block sends the agent back for another round of work, after advice to use PreToolUse or CLAUDE.md instead. Delete it or move it beside the can refuse the stop sentence, so the paragraph ends on the advice."
+  - "[content editor] /t/glassbox/guide/self-improvement/session-logs: the In Terrarium ruleUse sentence lists via values and steered, confirmed and unrelated values in one run before a reader has the picture of the log. Cut it to one sentence on how each rule reached the agent and whether it changed what the agent did, and link where logs can be read."
+  - "[content editor] /t/glassbox/guide/walkthroughs/a-change-meets-the-gate: the intro says most of its checks have something of their own to look at and step 1 uses code-review skill and floor before step 3 and step 6 define floor and heavy tier. Open with a concrete one-line change and gloss each term at first use, so a newcomer is not lost in step 1."
+  - "[content editor] /t/glassbox/guide/skill-pack/wayfinder: ask-matt and to-spec appear as installed skills with no gloss. Add one clause each saying what the skill does and move ask-matt's file path to In Terrarium, so the concept is not buried in names."
+  - "[content editor] /t/glassbox/guide: the Who's involved bullet GitHub and the server says only One server builds the website from it and has no lesson chip, unlike its siblings. Link Continuous deployment there, so readers can follow the claim."
+  - "[content editor] /t/glassbox/guide/hooks: the Hooks subject contains a lesson named Claude Code hooks, so the prev and next chips read Hooks twice. Rename the lesson Hooks overview, as with the logged Installed skills duplicate."
+  - "[UI tester] /t/glassbox/guide/does-not-exist: the 404 says No page answers to /does-not-exist in Glass Box, dropping the guide segment of the requested URL. Print the full requested path (layers/glassbox/app/pages/t/glassbox/[space]/[...slug].vue:122) so a mistyped link can be traced."
+  - "[blind, UI tester] /t/glassbox/guide/walkthroughs/*: the On this page bar shows bare step numbers 1 to 9 with no names until you scroll. Give each number a title or step name so a reader can jump to the step they want."
+  - "[blind] Subject hub pages such as /t/glassbox/guide/claude-code: each is one line per lesson, 500 to 1000 characters, so the click lands nearly empty. Add a read-in-this-order hint and a Terrarium example link per lesson card, so the hub is worth opening."
+  - "[content editor] /t/glassbox/guide/deploy: only two lessons, the thinnest subject. Add a lesson on how a bad deploy is noticed and rolled back (verify against the workflow files first), since visitors want to know what happens when it breaks."
+  - "[UI tester] Glass Box 404 and lesson footers at 390px: the Elsewhere list wraps leaving a dangling dot separator at the end of line 1. Use a CSS-only separator so a wrap does not leave one."
+landedBy: Stop
