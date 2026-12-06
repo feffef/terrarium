@@ -1,8 +1,8 @@
 # Triage Labels
 
 *Seeded from `.agents/skills/setup-matt-pocock-skills/triage-labels.md`. The
-labels match the installed Skill's default 1:1; only the requester-trust note below is
-repo-specific. A changed right-hand column is a deliberate divergence: don't
+labels match the installed Skill's default 1:1; the `ready-for-human` meaning and
+the notes below are repo-specific. A changed right-hand column is a deliberate divergence: don't
 re-sync it.*
 
 Skills name five canonical triage roles. This table maps each to the label
