@@ -5,7 +5,7 @@ installedSha256: 9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6d
 gist: Checks a change against repo rules and the original ask before landing.
 role: >-
   Review the working diff (Standards+Spec) before every code-landing gated PR
-  (ADR-0003/0004); it routinely catches bugs self-review missed. A spec-reviewer
+  except a simple change (ADR-0003/0004); it routinely catches bugs self-review missed. A spec-reviewer
   subagent has cited a fabricated line; CLAUDE.md's "Verify before you state"
   covers it. It reviews a diff against a fixed point; for a
   whole tree, treat the tree as the diff or run per directory.

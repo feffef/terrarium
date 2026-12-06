@@ -231,7 +231,7 @@ record.
 > session re-triaged all forty-two open issues, closing sixteen and marking
 > twenty ready for an agent; two days later another worked through that queue
 > and opened twenty pull requests in a single sitting. The backlog was only half
-> the point. The instructions had spent three weeks shrinking under prune
+> the point. The instructions had spent less than two weeks shrinking under prune
 > trials, and this was the first hard test of whether what remained still
 > carried a long, difficult session. Mostly it did. One guard was built,
 > reviewed and then deleted, because the human judged it aimed at the wrong

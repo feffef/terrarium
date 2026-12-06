@@ -14,7 +14,7 @@ Write these parts in order:
 2. The output of `harvest block <extract.json> <n> [n...]` for the cluster's
    entries, pasted unchanged; `harvest block` renders the key lines (and prints
    each source session's authored fields to stderr, to read). A retro Seedling's
-   block is the note plus its retro key line (step 5).
+   block is the line `Machine-read, keep as is:` then its retro key line (step 5).
 3. `## The idea`: two or three plain sentences on what would be built or
    changed.
 4. `## Why it matters`: who benefits (a visitor, the owner, agents) and what is
