@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Chained git add, diff, checkout and rm in one Bash call before reading git-conventions.md, against its own one-state-changing-command-per-call rule."
     solution: "Read git-conventions.md before the first git write; the late hint arrived after the chain ran. Outcome was fine."
+  - session: session_013zxzeQM191CgBMhHnXaje8
+    date: "2026-12-03"
+    severity: nit
+    description: "Chained git add with commit and git mv with a script in single Bash calls, against the one-state-changing-git-command-per-call rule; nothing went wrong."
+    solution: "One git command per call, checking git log between; the rule was read first but not applied while moving fast."

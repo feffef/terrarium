@@ -71,3 +71,8 @@ occurrences:
     severity: moderate
     description: "A ledger-only PR of 52 data files fails the simple-change test, so code-review (two agents, about 200k tokens) was required for script-made YAML edits."
     solution: "In pr-workflow.md, let a PR touching only frictions/*.yml via ledger-set.ts take the own-read plus the ledger content spec instead."
+  - session: session_013zxzeTJZswKa968XcX3N9L
+    date: "2026-12-05"
+    severity: minor
+    description: "A 60-file ledger-only PR fails the simple-change test, so it cost two review subagents (about 170k tokens) though the diff is generated and spec-checked by the survey."
+    solution: "Let pr-workflow.md treat a ledger-only PR that the ledger-set and prune scripts produced and that the content spec passes as a simple change."

@@ -117,3 +117,8 @@ occurrences:
     severity: nit
     description: "Hooks after small edits demanded full ADR reads and the builder's brief told it to read implement and tdd; for a 5-line content edit it skipped them, so the nudges cost attention only (builder retro)."
     solution: "Have clear-backlog-build's brief omit the implement and tdd reads for a small content-only branch."
+  - session: session_013zxzeSjakf2xLCNBCEC7BG
+    date: "2026-12-05"
+    severity: nit
+    description: "Edited tests/README.md and journal GLOSSARY.md before the ADR-0004 and ADR-0008 reads their hooks demanded; both loaded only after the edit."
+    solution: "Load adr-0004 when reading tests/README.md, or accept the late read; the ADRs showed the edits were right."

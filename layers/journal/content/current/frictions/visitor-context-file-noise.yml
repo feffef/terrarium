@@ -1,11 +1,13 @@
 name: visitor-context-file-noise
 surface: safe
 summary: "The Journal visitor loop's context file listed far more pages than the visitors needed (a 245-line blog pages list, 146 archived Digest URLs in the journal focus), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.)"
-cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts lists every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253). Prose in visitor-brief.md did not stop the sampling. Signals: 'context file', 'context.ts', 'Digest URL', visitors sampling URLs."
+cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts listed every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253), and the ideas list in the same file includes ideas the content already satisfies, so editors re-checked pages to find the stale ones. Prose in visitor-brief.md did not stop the sampling. PR #3898 (2026-12-04) keeps the first 10 pages per folder with a count line; it did not change the ideas list. Signals: 'context file', 'context.ts', 'ideas.ts', 'Digest URL', visitors sampling URLs, ideas the content already satisfies."
 status: open
 related:
   - entry: visitor-loop-brief-gaps
     rule: The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.
+notes: |-
+  2026-12-06 survey: RsSk (2026-12-05, after #3898) reports the ideas list still holds ideas the content already satisfies (appended); it also reports the cap's '(+19 more pages)' line hides campaign pages, so a blind crawl capped at 18 pages never reached one: a different harm (too little, not too much), once, not appended.
 fixes:
   - pr: 3898
     date: "2026-12-04"
@@ -21,3 +23,8 @@ occurrences:
     severity: minor
     description: "context.ts prints every archived Digest URL (~1,400), so the editor's context file was mostly noise for a visit starting at /current."
     solution: "Cap or group archived pages in .agents/skills/visitor-loop/scripts/context.ts output."
+  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
+    date: "2026-12-05"
+    severity: minor
+    description: "The ideas.ts list for the context file includes ideas the content already satisfies, so the editor re-checked pages to find which were stale."
+    solution: "Have .agents/skills/visitor-loop/scripts/ideas.ts or the Skill's context step mark ideas shipped before handing them to informed visitors."

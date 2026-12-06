@@ -201,3 +201,23 @@ occurrences:
     severity: nit
     description: "Passing the PR body path through a shell variable was blocked by the ADR-0017 guard; I retried with the literal path."
     solution: "Say in the clear-backlog Skill's section 4 that PR bodies use a literal absolute path."
+  - session: session_013zxzeTJZswKa968XcX3N9L
+    date: "2026-12-05"
+    severity: nit
+    description: "The gh api issue-body call was blocked by the provenance guard because the body path came from a shell variable; retried with a literal absolute path."
+    solution: "Always pass a literal absolute path to -F body=@ (github-integration.md says so)."
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    date: "2026-12-05"
+    severity: nit
+    description: "The provenance guard blocked a gh api call whose body file was written in the same Bash command, costing two retries."
+    solution: "Write the body with the Write tool first; the guard doc already says so but I wrote it in a heredoc."
+  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
+    date: "2026-12-05"
+    severity: nit
+    description: "Wrote the PR body file and ran gh api in one Bash command; the provenance guard blocked it and I had to split the calls."
+    solution: "Write the body file in its own earlier call, as github-integration.md says."
+  - session: session_013zxzeNkwVc6CnwNsaL6aj7
+    date: "2026-12-06"
+    severity: nit
+    description: "gh api issue comment blocked once by the provenance guard because I passed the body file path through a shell variable instead of a literal absolute path."
+    solution: "github-integration.md could say the -F body=@ path must be a literal, as the visitor-loop notes already observe."

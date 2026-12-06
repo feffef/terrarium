@@ -114,3 +114,13 @@ occurrences:
     severity: nit
     description: "A chained sleep-then-gh poll was blocked by the harness; merge-pr.ts already waits, so that was wasted."
     solution: "The recipe should say merge-pr.ts polls, so no manual wait is needed."
+  - session: session_013zxzeTJZswKa968XcX3N9L
+    date: "2026-12-05"
+    severity: nit
+    description: "I filed needs-triage issues after only grepping triage-labels.md, not reading it, and started a sleep-based CI wait that a guard blocked."
+    solution: "Read the labels doc whole before filing; use merge-pr.ts or a monitor to wait."
+  - session: session_013zxzeQvp7tSpnAEgxZtun5
+    date: "2026-12-05"
+    severity: nit
+    description: "A foreground sleep followed by tail was blocked; I had to end the turn and wait for the completion notification instead."
+    solution: "Use run_in_background for the gate and wait for its notification."

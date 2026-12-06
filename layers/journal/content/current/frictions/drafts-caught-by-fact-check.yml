@@ -154,3 +154,8 @@ occurrences:
     severity: minor
     description: "The writer subagent twice wrote absolutes the sources did not state (never starts, no person takes part, a cost claim with no source); the claim checker caught them, costing a rewrite round each."
     solution: "Add to the writer brief in glassbox-curate step 5: no absolutes, and quote only what the source says about what a flag or tool does."
+  - session: session_013zxzeTL7PtWFFSNHNiXJvM
+    date: "2026-12-06"
+    severity: minor
+    description: "The fact-check subagent flagged 'held-up PRs then merged' as wrong; I had inferred merge order from session outcomes instead of reading merge times."
+    solution: "Digest step 3 could say to take ordering claims from merge timestamps in gather output."

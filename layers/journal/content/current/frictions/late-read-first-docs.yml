@@ -505,3 +505,33 @@ occurrences:
     severity: nit
     description: "Ran git log, git show and git status commands to draw conclusions before reading git-conventions.md, which CLAUDE.md requires first; the hook reminded me and the doc showed no harm."
     solution: "List git log/show in the hook's read-only set, or load the doc at session start for scheduled runs."
+  - session: session_013zxzeTJZswKa968XcX3N9L
+    date: "2026-12-05"
+    severity: nit
+    description: "I filed needs-triage issues after only grepping triage-labels.md, not reading it, and started a sleep-based CI wait that a guard blocked."
+    solution: "Read the labels doc whole before filing; use merge-pr.ts or a monitor to wait."
+  - session: session_013zxzeR8GCHWJbrGQr8Tm99
+    date: "2026-12-05"
+    severity: minor
+    description: "Read github-integration.md only after my first gh call, when the hook flagged it; the call was read-only and correct."
+    solution: "Read the doc before the first GitHub call, as CLAUDE.md says."
+  - session: session_013zxzeSfbe2HXsn7Cjcrhc2
+    date: "2026-12-05"
+    severity: nit
+    description: "Ran git log and a gh api call before reading git-conventions.md and github-integration.md; hooks sent me to them afterwards. Commands were read-only, no harm."
+    solution: "The Skill's first steps could name both docs, since every harvest run uses git and gh."
+  - session: session_013zxzeTL7PtWFFSNHNiXJvM
+    date: "2026-12-06"
+    severity: nit
+    description: "Ran git status, log and gh api before reading git-conventions.md and github-integration.md; the hook pointed to them afterwards. Commands were read-only."
+    solution: "Read both docs at start of a digest run; the Skill could name them."
+  - session: session_013zxzeNkwVc6CnwNsaL6aj7
+    date: "2026-12-06"
+    severity: nit
+    description: "Ran git fetch before reading git-conventions.md; the post-tool hook then reminded me, so the read came after the first non-read-only git command."
+    solution: "audit-skills could name git-conventions.md in step 6, or the Skill's early scripts avoid git before the read."
+  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
+    date: "2026-12-05"
+    severity: nit
+    description: "I ran git and GitHub-adjacent scripts before reading docs/agents/git-conventions.md, as a hook reminded afterwards; the commands (checkout --detach, fetch) were harmless."
+    solution: "Skill step 1 could name git-conventions.md for the fresh-checkout step."

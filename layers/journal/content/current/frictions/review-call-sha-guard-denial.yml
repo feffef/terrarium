@@ -173,3 +173,13 @@ occurrences:
     severity: nit
     description: "code-review args from the Skill example lacked the head sha, so the sha guard blocked the first call; I had to run verdict-line.ts --review-call first."
     solution: "In .agents/skills/blog-post/SKILL.md step 9, name verdict-line.ts --review-call as the source of the code-review args."
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    date: "2026-12-05"
+    severity: nit
+    description: "code-review was first called without the head sha and the guard blocked it, costing a call."
+    solution: "Run verdict-line.ts --review-call and paste its args whole, as pr-workflow says."
+  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
+    date: "2026-12-05"
+    severity: nit
+    description: "Ran the code-review Skill with args lacking the head sha; the review-call guard blocked it until I used the verdict-line.ts --review-call output."
+    solution: "Run verdict-line.ts --review-call first, every time, and paste its args whole."

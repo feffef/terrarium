@@ -82,3 +82,8 @@ occurrences:
     severity: nit
     description: "The Stop hook demanded committing uncommitted files while a claim checker was still diffing them; committing would have emptied its git diff, so I had to hold the commit."
     solution: "Briefs for diff-reading checkers could name a committed sha range instead of working-tree diff."
+  - session: session_013zxzeTL7PtWFFSNHNiXJvM
+    date: "2026-12-06"
+    severity: nit
+    description: "Stop hook asked to commit and push while the fact-check subagent was still running, so I committed the Digest before the check finished and needed a second commit for the fix."
+    solution: "Have the Stop hook skip when a subagent is running, or commit after the fact-check."

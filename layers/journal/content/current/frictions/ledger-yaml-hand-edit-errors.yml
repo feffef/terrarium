@@ -56,3 +56,13 @@ occurrences:
     severity: minor
     description: "Rewrote 14 Inventory files through the yaml library, which reflowed every untouched line into a 7,600-line diff; I reverted and redid the edit as text appends."
     solution: "A small script in audit-skills that appends a note and replaces auditSummary and role by text would avoid the library reflow."
+  - session: session_013zxzeT8YseHNsCadQedk2G
+    date: "2026-12-04"
+    severity: nit
+    description: "A YAML front-matter description holding an unquoted PR number failed validate:content once; caught before commit."
+    solution: "No change; validate:content caught it in seconds."
+  - session: session_013zxzeQvp7tSpnAEgxZtun5
+    date: "2026-12-05"
+    severity: minor
+    description: "I put unescaped double quotes inside a double-quoted YAML run entry; validate:content and two glassbox e2e specs failed until I fixed it."
+    solution: "Run validate:content right after editing a run entry, before the wider test run."
