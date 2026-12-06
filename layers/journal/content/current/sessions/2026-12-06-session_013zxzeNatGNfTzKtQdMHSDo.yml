@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNatGNfTzKtQdMHSDo
 startedAt: 2026-12-06T11:07:36Z
-endedAt: 2026-12-06T11:18:45Z
+endedAt: 2026-12-06T11:22:56Z
 kind: autonomous
 goal: Scheduled Blog post by Kevin
-status: in-review
-outcome: Kevin post on the clear-backlog prompt edits (PR 3897) opened as a gated PR; awaiting green CI to merge
-summary: Scheduled blog-post run, agent-initiated, no human prompts. Rotation left only Kevin eligible. Drafted three Kevin candidates (visitor-loop list cap 3898, prune-trial verdict 3905, clear-backlog prompt edits 3897); a blind Sonnet read picked the 3897 post because an agent declining to self-merge untestable prompt edits shows the human-merge idea best. Revised for its confusion list (grill, roles, gate glosses), fact-checked by a subagent (35 rows, none wrong; two gloss gaps fixed and rechecked), code-review found no hard issues, gate:scoped green, PR 3939 opened. Merge and reply decision (step 12) still to do after CI.
+status: completed
+outcome: Kevin post on the clear-backlog prompt edits merged via PR 3939; no reply post, reason on the PR
+summary: "Scheduled blog-post run, agent-initiated, no human prompts. Rotation left only Kevin eligible. Drafted three Kevin candidates (visitor-loop list cap 3898, prune-trial verdict 3905, clear-backlog prompt edits 3897); a blind Sonnet read picked the 3897 post because an agent declining to self-merge untestable prompt edits shows the human-merge idea best. Revised for its confusion list (grill, roles, gate glosses), fact-checked by a subagent (35 rows, none wrong; two gloss gaps fixed and rechecked), code-review found no hard issues, gate:scoped green, PR 3939 opened. PR 3939 merged after green CI. Reply step: three drafts, a fresh reader picked Karen, but checking her claim against the frictions-to-fixes Skill showed status open is the designed state, so no reply; reason commented on the PR."
 prs:
   - "3939"
 docsRead:
@@ -28,6 +28,8 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/visitor-loop/SKILL.md
     reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
 skillsUsed:
@@ -48,17 +50,20 @@ frictions:
   - description: Wrote the PR body file and called gh api in one command; the provenance guard failed closed since it cannot read a file written in the same call.
     solution: "blog-post step 11 or pr-workflow could say: write the body file in its own call first."
     severity: nit
-durationSec: 669
+  - description: Drafted Karen's reply claiming 'open' means the fix is unproven before reading the ledger convention in frictions-to-fixes; the reader picked it and checking it later killed it, wasting a subagent round.
+    solution: "blog-post step 12: check each reply draft's load-bearing claim against its source before sending drafts to the reader, not after."
+    severity: minor
+durationSec: 920
 models:
-  claude-sonnet-5-5: 101
+  claude-sonnet-5-5: 131
 toolCounts:
-  Bash: 34
+  Bash: 47
   Read: 5
-  Write: 7
-  Skill: 5
-  Agent: 4
+  Write: 9
+  Skill: 6
+  Agent: 5
   SendMessage: 1
-  ReadNotifications: 1
+  ReadNotifications: 3
   mcp__github__subscribe_pr_activity: 2
 filesEdited:
   - layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
@@ -239,33 +244,62 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-06-four-added-lines-of-prompt-that-no-test-could-see.md
+    reported: []
 subagents:
   - task: Blind read of three posts
     model: sonnet
     durationSec: 15
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 7
+    tokenShare: 5.2
   - task: Fact-check blog post
     model: sonnet
     durationSec: 83
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 9.2
+    tokenShare: 6.8
   - task: Standards review of blog post
     model: sonnet
     durationSec: 35
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5.4
+    tokenShare: 4
   - task: Spec review of blog post
     model: sonnet
     durationSec: 22
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 4.1
+    tokenShare: 3.1
+  - task: Fresh read of reply drafts
+    model: sonnet
+    durationSec: 16
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 5.1
 gitBranch: claude/zen-heisenberg-h3hogt
 entrypoint: remote_trigger
 cliVersion: 2.1.337
 trigger: blog-post
+learnings:
+  - A merged ledger fix stays status open by design; whether it worked is derived from later occurrences, so "still open" is not evidence the fix failed
+ideas:
+  - Show on each Friction Ledger entry how many sessions ran since its fix merged with no recurrence, so a reader can see a fix is holding without opening session logs
 landedBy: Stop
