@@ -1,0 +1,24 @@
+problem: >
+  pr-workflow.md's simple-change definition restated checks `merge-pr.ts`
+  already enforces (`simpleChangeRefusal`: 2 files, 10 lines, no add/rename, no
+  code paths); sessions still skipped review or misjudged what is simple.
+  Cut the "merge-pr.ts checks the first three" scaffolding to one sentence and
+  merged the criteria into one paragraph (-4 lines net, `git diff --numstat`).
+  Chosen after a search subagent this run read the open and closed tracker
+  (#3407, #3483, #3395, #3233) and the corpus; ranked first as a failed rule
+  with a wired check. `.claude/rules/adr-0004.md` (ADR summary) untouched.
+territory:
+  paths:
+    - docs/agents/pr-workflow.md
+  keywords:
+    - simple change
+    - own read
+    - Own-read
+opened: 2026-12-07
+proven: true
+check: >
+  Damage is a major or blocker Friction where a session gave a non-simple diff
+  its own read or skipped code-review because the shortened paragraph misled
+  it, not because merge-pr.ts refused or the session ignored the paragraph.
+  Compare the `prepush-gate-review-skipped` share with `friction-rates.ts`.
+  NOT damage: a session using the simple-change test correctly.
