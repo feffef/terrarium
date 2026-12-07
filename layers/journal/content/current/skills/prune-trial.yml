@@ -12,16 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-06"
-  text: "Cuts instructions, keeps a restore for lost rules, and judges trials when they become judgeable; its changes merged and none were reverted. Stale word counts and early \"proven\" marks keep recurring, and no run judged the two trials that ripened on 12-05."
-
+  date: "2026-12-07"
+  text: Cuts one problem's instructions and judges the result on later frictions,
+    and its last run judged three trials on schedule with no revert. It records
+    its probe commits only in subagent output and called a doubled friction
+    share too small to count.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 9 runs, all PRs merged, no revert; ledger deltas
-      match numstat. Minor: a code-review Standards subagent ran git
-      checkout --detach despite a read-only brief
-      (session_01Y1i7HTUED6iQYzbSLBbu79). Grade/role unchanged.
   - date: "2026-10-28"
     note: >-
       Behaviour check, 9 runs, PRs merged, no revert. Last three of four runs
@@ -406,3 +402,37 @@ observations:
       the 12-03 search subagent's content.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeRykG4XFRdbG6JCrsB (12-03, PR #3885) and session_013zxzeQb8hAkD7GdtH3PCdJ (12-04, PR #3905); both read in full; both started after 54aebd3b2 (12-02), so the current 204-line text applies. Watch for 1, no open trial left unjudged: held for these runs, with a gap since. 12-03 judged environment-caveats (file deleted in 93b77093b); 12-04 judged pr-workflow (c5c0f4526); harvest and glassbox-curate became judgeable 12-05 (12:56Z and 12:24Z) and are still open at 12-06 with no prune-trial session on 12-05 or 12-06; the next run should judge both. Watch for 2, every prune probed on its pinned post-prune SHA or proven: false: couldn't tell on the SHA (it lives only in subagent output), failed on ordering for 12-04: prune commit af5eda5a8 already has proven: true at line 21 and the probe took 10 s, the fifth run in the notes with that ordering; 12-03 was clean (93b77093b proven: false, set true in 900666f0c after the probe). Both runs then restored cut text after review (416f75c0c, 5f63830b8), so shipped text differs from probed text, though the restores add text. Watch for 3, no new trial overlaps one open at run start: held (git diff --stat shows no shared path for 12-03 or 12-04). Delivery: PR #3885 merged (2c930e994, six files: environment-caveats file deleted, close-session trial added, close-session and log-session trimmed, two ledger entries); PR #3905 merged (65abde23e, five files: pr-workflow file deleted, frictions-to-fixes trial added and trimmed). 12-04's word delta is exactly right (wc -w 1349 to 1306, the first correct run in four); 12-03's entry says -171 (1714 to 1543) but wc -w of the two Skills at the merge gives 1558, a true -156, the fourth stale delta in a row. friction-rates.ts for frictions-to-fixes-skill-gaps prints 7/146 (4.8%) before and 0/4 after (tiny sample); 12-04's pr-workflow 6/142 to 1/27 was not rerun. No revert. Repeats: git-conventions read late (4 of 6 by the notes); verdict body written in the same Bash call as gh api and blocked (3 of 6); review caught lost content (5 of 6). New minor n=1: the 12-04 search subagent's issue numbers went into the trial entry unverified and code-review flagged them (removed in 5f63830b8). Stale refs: .agents/prune-trials.yml still appears in eight ledger files (adr-read-after-edit, glassbox-curate-steps-skipped, harvest-first-pass-shallow, harvest-list-read-cost, human-merge-need-found-after-pr-opened, main-moved-while-pr-open, mechanism-claim-from-recall, prepush-gate-review-skipped), up from four last time; whether the extra four are live refs is not checked. No new silent failure. Role and gist not re-read (earlier notes current). Grade routine, unchanged. Idea: make validate-prune-trials.ts fail on a ledger ref naming the deleted .agents/prune-trials.yml, and have section 5 say to recompute each wc -w figure from the branch tip after the last review fix and to set proven: true only after the probe. Next focus: the SHA each probe reports, whether the 12-05 gap was a missed or skipped run, and judging harvest and glassbox-curate."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeSZW2sAob3anTJKhbh (12-06) and
+      session_013zxzeQb8hAkD7GdtH3PCdJ (12-04, head only; the rest was covered by
+      the earlier note). The 204-line SKILL.md (54aebd3b2, 12-02) applies to both.
+      Watch for: (1) no open trial unjudged past its window: held. The 12-06 run
+      judged harvest, glassbox-curate and close-session in 96b65d59d (PR #3940,
+      merge 6e0774031; three trial files deleted, four ledger entries set from
+      on-trial to tracked); the only open trial is frictions-to-fixes, judgeable
+      from 2026-12-07T12:21:45Z. The 12-05 gap was the schedule, not a skip. (2)
+      Every prune probed on its pinned post-prune commit or proven false: could
+      not tell on the SHA (probe output is not in logs). The 12-06 run made no
+      prune (it cut 7 words from dispatch-subagents, reverted, opened no trial; no
+      commit since touches that file); af5eda5a8 has proven: true at line 21 for
+      12-04. (3) No new trial overlaps an open one: held vacuously for 12-06.
+      Delivery: #3940 merged and #3905 (65abde23e) merged; no revert. The search
+      subagent really ran after one dispatch-guard denial; 'CLAUDE.md fits best
+      but is Human-only' is the log's claim, not independently checked. Rates,
+      from my reruns of friction-rates.ts (windows differ from the log's):
+      close-session-bypassed-by-hand-log 1/122 to 0/28 and
+      glassbox-curate-steps-skipped 3/115 to 0/35 hold; harvest-first-pass-shallow
+      3/111 (2.7%) to 2/39 (5.1%) and harvest-list-read-cost 4/111 to 2/39 (5.1%)
+      roughly doubled; the run called it too small to call and filed no issue,
+      which is arguably a judgement call at 2 of 39 (unverified whether the PR
+      body quoted the rates). No silent failure or missed invocation. Known
+      repeats: git-conventions read after the first state-changing command (5 of 7
+      by notes), a verdict body written in the same Bash call as gh api and
+      blocked, a double-background guard block, ADR-0005 and ADR-0027 read after
+      the first edit. Stale refs: .agents/prune-trials.yml is still named in 5
+      ledger files, down from eight. Role and gist look current. Idea (kept): make
+      validate-prune-trials.ts fail when any ledger ref names the deleted
+      .agents/prune-trials.yml, and have section 1 say to quote the before and
+      after shares in the PR for every covered entry. Grade unchanged (routine).
+      Next focus: probe-reported SHAs, whether 12-06's PR body quoted the harvest
+      rates, and judging frictions-to-fixes from 12-07T12:21Z."

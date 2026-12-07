@@ -8,19 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-06"
-  text: "Keeps Glass Box pages pinned to the code, merging a re-pin plus date moves and fixing stale prose it finds. Its scout runs shallow, the by-concept reading step cannot be confirmed, and both runs hit the same guard blocks."
-
+  date: "2026-12-07"
+  text: Advances the Glass Box textbook's pins to the latest commits and checks
+    flagged pages, and the last run's pins, dates and 71-commit range all
+    matched. The scout's range and the by-concept page read are never recorded,
+    so they cannot be checked.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged, no revert. Verified:
-      first-push code-review skipped on 20+ file pin-restamp diffs in
-      session_01L7SpnHp3yQbMQsNVCnB6zR, session_01URZoDXk9zQsY2HDhUruLd4
-      and session_01A7PwrNRBtY9LTX6HrttXWW; added to #2472. Step 5
-      screenshot skips (a third, session_01R6bzvTEBJCmagf7BbWfBqG) were
-      probably fixed by the 10-26 threshold edit; the 10-26 run shot two
-      pages. Grade/role unchanged (specialist).
   - date: "2026-10-28"
     note: >-
       Behaviour check, 8 runs delivered, no revert. Repeat of #2472: 6 of 8
@@ -440,3 +433,33 @@ observations:
       from its transcript, and a per-page by-concept sample.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeTFByLza6KGfM7mURe (12-04, PR #3900) and session_013zxzeQhdsWeoE6Sds2rzZE (12-05, PR #3917); both logs read in full, both scheduled. SKILL.md is unchanged since 6bc87aae4 (11-25) (git diff to origin/main is empty); the only listed change, f0f72ad6, touches glassbox-curate's orient.ts. Delivery held. 12-04: #3900 merged 07:45Z as 06728ec9e (86 files, +195/-196); update.yml moved exactly five checked dates; prose fixes match the log's stale prune-trials ledger claim (three pages now say .agents/prune-trials/, one file per trial, and that directory exists); three clear-backlog excerpts and one close-session excerpt were re-lined; the \"writing through MCP only\" fix was not found in the first 40 changed lines (unverified); one Scout (17 s), four re-checkers and two reviewers match toolCounts. 12-05: #3917 merged 08:07Z as a74a64c62 (86 files, +175/-175), prose-line diff empty so pins and dates only as logged, five dates moved (rotation pages verification/30 to 70); Scout 25 s, a 5-page claim check and an 8-page scoped check match the logs; issue #3918 (journal e2e regression on live ledger content) is open and matches the log's red-main claim. Nothing reverts either PR; later guide edits (679d4e6de, 442fcf94e, 2e5ad8680) are forward changes. Not verified: the 8 flagged pages' diffs against the claim reader's \"no false claim\" verdict, and whether the verdict comments landed. No missed invocation or silent failure. Role/gist current (gist \"Keeps every Glass Box guide page pinned to what the code does\"). Minor, n=1: both runs logged \"skill says script pins every page\" while step 2 says an edited-range page is left wholly untouched; 12-05 also notes flagged pages with no edited range were not pinned, a different mismatch not verified against glassbox-update.ts. The 12-05 merge cost a redo: after the owner's \"merge main and try again\" the head changed and merge-pr refused the old verdict (CI red was a main regression, not the Skill). Repeats: code-review call without head sha blocked (both runs, now about 8); Scout range and orient.ts --index output unrecorded in both (about 19) with shallow Scouts (12-04 summary says \"read 198 commits\"); step 3's by-concept read unconfirmed (about 18; the 12-04 summary credits four readers, 29 flagged, three rotation pages, with no per-page evidence); provenance guard blocked a heredoc plus gh api in one call (both, n=3 with 12-02); Stop hook forced WIP commits while subagents ran (12-04, about n=4). Unverified: whether \"no long lessons\" held (page-checks.ts --long output not in logs); whether dispatch-subagents was read before the first Agent call (it is in skillsUsed for both). Grade routine, unchanged. Idea, with a third supporting run: put \"read dispatch-subagents first; dispatched readers notify on completion, never wait or schedule a wakeup\" at the head of step 3, and in step 2 say flagged pages stay on their old pin until step 4. Next focus: step 3's by-concept sample (diff one prose-flagged page against a claim), the Scout's real range from its transcript, and the 12-04 \"MCP only\" fix."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeNttjVmCuv1NnYem9Z (12-06, new),
+      session_013zxzeQhdsWeoE6Sds2rzZE (12-05, PR #3917) and
+      session_013zxzeTFByLza6KGfM7mURe (12-04, PR #3900); the last two were
+      re-confirmed only. SKILL.md unchanged since 6bc87aae4 (11-25). No Watch for
+      items. Delivery held. #3936 merged 2026-12-06T07:48:04Z (merge cfec3b194, 86
+      files, +175/-175, 'glassbox-update: 2026-12-06'); pin commits 146bd1c24 and
+      74fb2bed9 are on main; git rev-list --count 13f8289c3..d55aa9760 returns 71,
+      matching the log's 71-commit range. The guide diff with revision,
+      revisionDate and lines excluded is empty, matching 'no page prose changed';
+      update.yml moved exactly five checked dates (11-17 to 12-06), equal to the
+      log. The subagent table matches toolCounts (Agent 7 = scout, 4 claim
+      readers, 2 reviewers). Nothing since touched the guide, so no revert. #3917
+      (a74a64c62) and #3900 (06728ec9e) stand on main. Not verified: the readers'
+      'no false claim' verdicts, the scout's range (unrecorded), and whether a
+      verdict comment landed. Known repeats: ScheduleWakeup refused by the
+      loop-only guard (12-06, and 12-01 and 12-02 earlier, n=3 in total), scout
+      range and orient.ts --index output unrecorded (about 20), step 3's
+      by-concept read unconfirmed (about 19), docsReadBySubagents lists 13 mostly
+      unrelated files on 12-06 (checker wandering, no false claim). The 'script
+      pins every page' mismatch with step 2 and the provenance heredoc block
+      appeared on 12-04 and 12-05 only; Stop-hook WIP commits 12-04 only.
+      Unverified: the 12-04 'MCP only' fix, whose changed line the audit could not
+      locate. Role and gist current. Idea (kept): at the head of step 3 say 'read
+      dispatch-subagents first; dispatched readers notify on completion, so never
+      wait or schedule a wakeup', and in step 2 say flagged pages stay on their
+      old pin until step 4. Grade unchanged (routine); no grade, role or gist change was warranted by this window. Next focus: step 3's
+      per-page by-concept read and the scout's real range and depth from a
+      transcript, and the claim readers' verdicts on the eight flagged pages of
+      12-05."
