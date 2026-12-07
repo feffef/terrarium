@@ -1,14 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeP1zreWGV4bMv1JRe9
 startedAt: 2026-12-07T02:06:58Z
-endedAt: 2026-12-07T02:28:04Z
+endedAt: 2026-12-07T02:35:26Z
 kind: autonomous
 goal: Weekly run turning logged Frictions into fixes
 status: in-review
-outcome: Ledger updated, one fix merged, three issues filed, closing ledger PR still to land
-summary: "Scheduled frictions-to-fixes run (agent-initiated, no human prompt). A survey subagent updated the Friction Ledger (two new entries, about 28 appends, ledger commit 6d120954d). A design subagent designed four picks: one doc fix was built by a Sonnet worktree agent and merged as #3960 after two code-review rounds (the first found a clumsy Unacted sentence that restated another bullet); two fixes touch Human-only files and were filed as #3958 and #3959; one pick (merge-pr own-read pre-check) was dropped with a note. A regression issue #3957 was filed for the journal e2e live-content class. github-mcp-tools-retired regressed on survey-brief.md (still names retired tools) but its since-fix severity was minor, so it got no issue and no pick. The decisions ledger PR is open work on this branch; a review found three dangling see: references to pruned entries, repointed in a follow-up commit."
+outcome: "Fix #3960 and decisions ledger #3961 merged; closing ledger PR #3962 open"
+summary: "Scheduled frictions-to-fixes run (agent-initiated, no human prompt). A survey subagent updated the Friction Ledger (two new entries, about 28 appends). A design subagent designed four picks: one doc fix (harvest Unacted test reads the source logs first) was built by a Sonnet worktree agent and merged as #3960 after two code-review rounds; two fixes touch Human-only files and were filed as #3958 (guard message) and #3959 (review bar for data-only follow-ups); one pick (merge-pr own-read pre-check) was dropped with a note. A regression issue #3957 was filed for the journal e2e live-content class. github-mcp-tools-retired regressed on survey-brief.md (still names retired tools) but its since-fix severity was minor, so it got no issue and no pick. The decisions ledger PR #3961 merged after a review caught three see: references to pruned entries, repointed in a follow-up commit. Closing ledger PR #3962 records #3960 in the ledger and waits for CI."
 prs:
   - "3960"
+  - "3961"
+  - "3962"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -75,19 +77,20 @@ frictions:
   - description: Stop hook demanded close-session and subscribe mid-run before the work was done, forcing an interim log.
     solution: Hook could skip while a scheduled run still has open PRs.
     severity: nit
-durationSec: 1266
+durationSec: 1708
 models:
-  claude-sonnet-5-5: 165
+  claude-sonnet-5-5: 187
 toolCounts:
   Read: 9
-  Bash: 48
+  Bash: 57
   Skill: 9
   Agent: 12
   SendMessage: 2
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  ReadNotifications: 5
 filesEdited:
   - .agents/skills/harvest/SKILL.md
+  - layers/journal/content/current/frictions/harvest-open-verdict-before-source-read.yml
   - layers/journal/content/current/frictions/followup-review-overcost.yml
   - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
   - layers/journal/content/current/frictions/github-mcp-tools-retired.yml
@@ -133,7 +136,6 @@ filesEdited:
   - layers/journal/content/current/frictions/harness-proxy-blocks.yml
   - layers/journal/content/current/frictions/harvest-evidence-arg-shape.yml
   - layers/journal/content/current/frictions/harvest-list-read-cost.yml
-  - layers/journal/content/current/frictions/harvest-open-verdict-before-source-read.yml
   - layers/journal/content/current/frictions/irrelevant-rules-loaded.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
   - layers/journal/content/current/frictions/mechanism-claim-from-recall.yml
@@ -534,38 +536,38 @@ subagents:
     durationSec: 486
     toolCalls: 52
     modelCalls: 48
-    tokenShare: 26.4
+    tokenShare: 24.1
   - type: general-purpose
     task: Design fixes for picks
     durationSec: 133
     toolCalls: 19
     modelCalls: 16
-    tokenShare: 6
+    tokenShare: 5.4
   - type: general-purpose
     task: Build harvest doc fix
     model: sonnet
     durationSec: 238
     toolCalls: 31
     modelCalls: 22
-    tokenShare: 5.6
+    tokenShare: 5.1
   - type: general-purpose
     task: Standards review of harvest edit
     durationSec: 14
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: Spec review of harvest edit
     durationSec: 9
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review, follow-up commit
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Spec review, follow-up commit
     durationSec: 6
@@ -577,25 +579,25 @@ subagents:
     durationSec: 28
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of ledger commits
     durationSec: 39
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: general-purpose
     task: Review final harvest head
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Review ledger follow-up commit
     durationSec: 22
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.7
+    tokenShare: 1.6
 gitBranch: claude/eager-ptolemy-2gkfc4
 entrypoint: remote_trigger
 cliVersion: 2.1.337
