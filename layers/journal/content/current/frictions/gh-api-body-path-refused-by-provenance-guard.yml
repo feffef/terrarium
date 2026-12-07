@@ -9,6 +9,7 @@ related:
     rule: The MCP tools were absent and the session lost turns finding that out; here gh api was in use and the guard refused the body path.
 notes: |-
   2026-12-04 survey: issue #3815 closed completed 2026-12-03 by PR #3892; it fixed the Skills' MCP wording, not the same-command body-file slip, so no fix is recorded here (four occurrences since #3872 are the body written in the same Bash call); status reset from tracked.
+  2026-12-07 design: make the guard's unreadable-file message say the file must exist already (scripts/hooks/github-provenance-guard.ts, a guard, so Human-only); filed as #3958.
 fixes:
   - pr: 3818
     date: "2026-11-30"

@@ -13,6 +13,7 @@ related:
     rule: That entry is a normal first review round on several clear-backlog branches finding little; here the change was a tiny push or small follow-up.
 notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
+  2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
 occurrences:
   - session: session_013zxzeQemDnZfmHdeYUmhur
     date: "2026-11-23"
