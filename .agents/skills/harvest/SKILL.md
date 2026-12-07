@@ -63,16 +63,16 @@ none, both.
      simpler, and retires as much as it adds: a new flag, file, check or concept
      names the one it replaces. A learning passes when its home doc lacks the
      fact and two sessions raised it or it cost one a wrong turn.
-   - **Unacted.** Its source log's `prs` and outcome do not show the session
-     already did it.
+   - **Unacted.** Run `harvest block <extract.json> <n> [n...]` for its entries
+     and read its stderr: the source sessions' summaries and frictions, with
+     their `prs` and outcome, do not show the session did it or the Ledger
+     name it.
 4. **File one Seedling per passing cluster,** at most 10 in total and, when
    harvesting both kinds, 5 per kind (the other kind fills what one leaves
    unused). At most 3 are workflow clusters. A cluster that mixes kinds counts
    toward the kind of most of its entries, ties to idea. Learnings for one doc
    share one Seedling. Read `docs/agents/issue-tracker.md` and
    `triage-labels.md` first, once. For each:
-   - Read what `harvest block <extract.json> <n> [n...]` prints to stderr for
-     its entries: the entry alone lacks the story.
    - Write the body to a scratchpad file as [`body-template.md`](body-template.md)
      says (read it first). If the Seedling changes what visitors or the owner
      see, list the three questions of `clear-backlog` §2 as its open questions.
