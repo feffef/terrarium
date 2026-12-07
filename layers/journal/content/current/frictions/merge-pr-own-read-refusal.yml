@@ -10,6 +10,7 @@ related:
     rule: That entry is a head that changed after the review call was printed; here the verdict's Own-read line was refused.
 notes: |-
   2026-11-20 design (moved from merge-pr-review-args-refusal at the split): verdict-line --own-read pre-check dropped: the refusal already names the next command; the tweak covered one of three occurrences; pr-workflow prose is in an open trial
+  2026-12-07 design: verdict-line.ts --own-read pre-check via simpleChangeRefusal; dropped: four occurrences in about 3 weeks, each costs one extra comment, the refusal already names the next step, and it covers one of the four cases
 occurrences:
   - session: session_013zxzeS6gys4MPSEMWnZd1m
     date: "2026-11-23"
@@ -26,3 +27,8 @@ occurrences:
     severity: minor
     description: "Merging main into the branch to sync after the fix added two session-log files to the diff since the reviewed sha, so merge-pr refused the own-read verdict and a second full code-review was needed."
     solution: "merge-pr could ignore files the base merge brought in, or the doc could say to merge main before the first review."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: minor
+    description: "Posted an Own-read verdict on a 25-file Inventory diff; merge-pr refused because own-read covers only a simple diff of at most 2 files, costing a code-review round."
+    solution: "pr-workflow step 4 should state the simple-diff size bound next to --own-read, or verdict-line --own-read should refuse a large diff before posting."

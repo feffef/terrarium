@@ -3,9 +3,6 @@ surface: safe
 summary: glassbox-update left pages with an edited range stale (old revision or Excerpt lines) without saying so in its report.
 cause: "glassbox-update.ts --write skips both the pin and the line shift on a page with an edited range, and its report did not list those pages, so Excerpt lines and old revisions were found by hand or by a helper agent. PR #2971 (2026-11-08) documents the skip in the Skill; the script is unchanged. Signals: 'left Excerpt lines stale', 'hooks/01 still carried the old revision', 'did not say which pages it could not pin'."
 status: open
-related:
-  - entry: glassbox-update-overflags-pages
-    rule: The script flagged more pages than needed, or reviewers swept pages needing no edit.
 fixes:
   - pr: 2971
     date: "2026-11-08"
@@ -21,3 +18,8 @@ occurrences:
     severity: nit
     description: "The skill says a script pins every page, but pages with an edited range were left unpinned, so two subagents had to pin them by hand."
     solution: "State in glassbox-update that edited-range pages stay unpinned and the re-check step pins them."
+  - session: session_013zxzeQhdsWeoE6Sds2rzZE
+    date: "2026-12-05"
+    severity: nit
+    description: "glassbox-update step 2 pins every page except flagged ones, but the Skill text says it pins all; I had to pin the eight flagged pages by hand."
+    solution: "Say in glassbox-update step 2 that flagged pages stay on their old pin until step 4."

@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-12"
     summary: "read-first-hint.ts no longer fires the git-conventions hint for git rev-parse or a list-only git branch."
 occurrences:
-  - session: session_013zxzePVqgGH7hbNFvSCqQR
-    date: "2026-11-21"
-    severity: nit
-    description: "Retro: reviewPrompt() says cd ${wt} && ... while rules() forbids cd and chains, and it lists no allowed read-only git commands, so git-conventions hooks fired on reviewers."
-    solution: "reviewPrompt() in clear-backlog-build.js:119: use git -C and name the allowed commands (rev-parse, diff, log, show)."
   - session: session_013zxzeRZHMEnUJhXdAbEh4G
     date: "2026-11-23"
     severity: nit

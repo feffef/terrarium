@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzePwfhRzFTnSPtXLumX
-    date: "2026-11-21"
-    severity: minor
-    description: "Reviewers B and C each read only a handful of files before reporting, leaving all Skill bodies and most ADRs unread; both reports called themselves shallow."
-    solution: "Skill brief could name a minimum file count or split lenses by file area across more agents."
   - session: session_013zxzePiPyk1zG2CKhVGEzg
     date: "2026-11-27"
     severity: minor
@@ -33,3 +28,8 @@ occurrences:
     severity: minor
     description: "Reviewers B and C read only a few files each; Skills and most docs went uncovered in a 3-agent run."
     solution: "Brief each reviewer with an explicit file list so coverage is spread, not self-chosen."
+  - session: session_013zxzeSrUF17nKdKuTzrifi
+    date: "2026-12-06"
+    severity: nit
+    description: "Reviewer B proposed three duplication fixes that the checker found would lose rules (two-call and issue_write mapping); reviewer A read almost nothing in full, so coverage was thin."
+    solution: "Tell Single-home reviewers that a replacement must keep every condition, and have Freshness read the 48-hour changed files in full instead of only grepping."

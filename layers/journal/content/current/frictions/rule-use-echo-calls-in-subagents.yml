@@ -14,21 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzePVqgGH7hbNFvSCqQR
-    date: "2026-11-21"
-    severity: nit
-    description: "Retro: the SubagentStart rule-use echo costs read-only reviewers 2-3 Bash calls for always-loaded rules (adr-0003/0004/0009/0017) that never govern them."
-    solution: "Let the rule-use hook pre-mark always-loaded PR/merge/log rules unrelated for read-only reviewer agents."
-  - session: session_013zxzeT3ZUhBeG84jQUD1Hw
-    date: "2026-11-21"
-    severity: minor
-    description: "All twelve reviewers report the SubagentStart and PostToolUse hooks demanding two echo rule-use rounds on read-only reviews where all four loaded ADR rules were unrelated, so the calls carried no signal."
-    solution: "Skip the rule-use echo for read-only reviewers in the SubagentStart hook under scripts/hooks/."
-  - session: session_013zxzeSqAbnHFPu1QTXgBfS
-    date: "2026-11-22"
-    severity: nit
-    description: "Retro (reviewers): the rule-use hook asked read-only review subagents for a second echo rule-use call listing rules unrelated to their review; pure overhead."
-    solution: "Skip or shorten the rule-use prompt for read-only review subagents in the SubagentStart hook under scripts/hooks/ (not located)."
   - session: session_013zxzeQemDnZfmHdeYUmhur
     date: "2026-11-23"
     severity: minor

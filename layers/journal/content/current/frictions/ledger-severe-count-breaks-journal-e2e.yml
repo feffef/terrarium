@@ -3,7 +3,7 @@ surface: safe
 summary: "A journal e2e test that depends on live content (Friction Ledger clusters, or Skill audit notes) went red when the content changed or the page laid out differently, so a PR's gate failed outside its diff and could not self-merge; see: rule-path-narrowing-breaks-pinned-test (a rule-paths change, not content), edit-leaves-contradicting-sibling (a sibling statement, caught in review)."
 cause: "Journal e2e tests in layers/journal/tests/e2e/journal.spec.ts read live content, so a content change (archive sweep, pruning, the passing days) or a font and width change fails the gate outside the PR's diff, on the PR or on main itself (issue #3850). Fix #3853 made the two section tests check each section up to its cap. The 'shows each Friction Ledger occurrence' test (journal.spec.ts:471) still read the first live cluster and clicked the centre of its summary; when a fix-PR link sat under the click the browser left for GitHub and the occurrence row never appeared (failed on main and a Digest PR on 2026-12-05). PR #3921 (2026-12-05T08:30Z) opens clusters by clicking the count badge, in that test and in the 24px tap-target test; it left the test reading the first live cluster, which issue #3918 still tracks. On 2026-12-06 a different test, one needing a code span in audit-docs observations, failed because pruning removed the only old notes with one: the same live-content dependence. PRs #3871 and #3873 (2026-12-02) tell a session to check main's gate before blaming its own diff. Signals: 'severe clusters', 'journal.spec.ts', 'main's own gate was already red', 'Friction Ledger tests', 'occurrence rows never appeared', a Digest, audit or ledger-pruning PR that cannot self-merge; a session started after 2026-12-05T08:30Z that hits one is a new occurrence."
 status: tracked
-ref: "issue #3918"
+ref: "#3957"
 related:
   - entry: rule-path-narrowing-breaks-pinned-test
     rule: That entry is a scoped gate passing and main going red after a rule-paths change; here the live content count fell under a test's threshold.
@@ -12,6 +12,8 @@ related:
 notes: |-
   2026-12-05 survey: SokY (major) appended: a different test (journal.spec.ts:471) depends on live ledger content after #3853, so this is the same cause at higher cost (a PR left unmerged); its claim that gate:scoped skips the Journal e2e is unverified and unlikely (vitest filter 'tests/e2e' is a substring match on layers/journal/tests/e2e paths).
   2026-12-06 survey: PR #3921 merged 2026-12-05T08:30:07Z (recorded in fixes); it fixed the click target, not the live-cluster read, so issue #3918 (open) stays the ref. NkwV (2026-12-06, moderate) appended: a different test (audit-docs code span) depends on live content, the same class. Sok2 (2026-12-05) claim that gate:scoped skips the Journal e2e stays unverified.
+  2026-12-07 survey: issue #3918 closed completed 2026-12-06T07:37:12Z as already done by PR #3921 (recorded in fixes); status reset from tracked. The Sok2 (2026-12-05) friction that gate:scoped skips the Journal e2e is false: package.json test:e2e is 'vitest run tests/e2e', a path filter that also selects layers/*/tests/e2e (vitest list --filesOnly lists layers/journal/tests/e2e/journal.spec.ts).
+  2026-12-07 run: regression issue #3957 filed; status tracked.
 fixes:
   - pr: 3853
     date: "2026-12-02"

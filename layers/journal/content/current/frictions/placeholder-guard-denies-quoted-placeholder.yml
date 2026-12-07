@@ -16,16 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "The dispatch-read guard's deny message now says to reword the text if it only names the placeholder; the regex is unchanged."
 occurrences:
-  - session: session_013zxzeQLrTRb5hCDjSRuQHb
-    date: "2026-11-21"
-    severity: nit
-    description: "First survey dispatch was blocked by the dispatch-read guard because my brief named the scratch placeholder in prose, costing one retry."
-    solution: "The Skill's brief says to fill placeholders; reword the dispatch instruction to name the directory rather than the placeholder."
-  - session: session_013zxzeQQP2yCoP7hw7GD1Gx
-    date: "2026-11-22"
-    severity: nit
-    description: "Subagent brief hit the dispatch-read guard because it named the scratch placeholder literally; reworded and retried."
-    solution: "Fill the placeholder into a copy of the brief file, as done after the first denial."
   - session: session_013zxzeR67EGdvDDNgGomDr6
     date: "2026-11-25"
     severity: nit
@@ -66,3 +56,8 @@ occurrences:
     severity: nit
     description: "The dispatch-read guard blocked the first survey Agent call because its brief held the literal placeholder name; one retry."
     solution: "Skill could say fill or reword {SCRATCH_DIR} when the brief is hand-written rather than pasted."
+  - session: session_013zxzeSnHizkwLBirjYnGjb
+    date: "2026-12-06"
+    severity: nit
+    description: "First Agent dispatch was blocked by the dispatch-read guard because the survey brief held a literal SCRATCH_DIR placeholder; I re-sent with a prose substitution."
+    solution: "Have SKILL.md say to substitute the scratch path before sending, or the guard exempt a quoted placeholder name."

@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-25"
     summary: "parseEvidenceArgs splits a quoted argument on whitespace, so a quoted phrase matches as separate words instead of nothing"
 occurrences:
-  - session: session_013zxzeQJrAMvGnEhyNo1NNY
-    date: "2026-11-22"
-    severity: minor
-    description: "Passed harvest evidence quoted multi-word groups, so the first call matched nothing; I misread the argument format and the usage error text does not show it."
-    solution: "Print a one-line usage example for evidence when every group matches nothing."
   - session: session_013zxzeTByFmhGSRvkLKBFUY
     date: "2026-11-24"
     severity: nit

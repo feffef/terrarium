@@ -66,3 +66,8 @@ occurrences:
     severity: minor
     description: "I put unescaped double quotes inside a double-quoted YAML run entry; validate:content and two glassbox e2e specs failed until I fixed it."
     solution: "Run validate:content right after editing a run entry, before the wider test run."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: minor
+    description: "First attempt to append Inventory notes used the yaml library, which reformatted every file (8934-line diff); I reverted and redid it as a targeted text edit."
+    solution: "Give audit-skills a script that appends a note and auditSummary textually, so the Skill need not hand-roll one each run."

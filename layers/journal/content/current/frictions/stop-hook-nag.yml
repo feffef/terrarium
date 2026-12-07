@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-04"
     summary: "ADR-0003/0004 and pr-workflow.md: agents may push early and often, the PR opens only after review and the gate; git-conventions says to push when the Stop hook asks."
 occurrences:
-  - session: session_013zxzeRKMTCrTfnEGHcTwAZ
-    date: "2026-11-21"
-    severity: nit
-    description: "The Stop hook demanded a push and a commit while the reviewers ran; I pushed early, then pushed two follow-ups."
-    solution: "None needed; a push opens nothing."
   - session: session_013zxzePAekyp1bgbnenrGfK
     date: "2026-11-23"
     severity: nit
@@ -87,3 +82,8 @@ occurrences:
     severity: nit
     description: "Stop hook asked to commit and push while the fact-check subagent was still running, so I committed the Digest before the check finished and needed a second commit for the fix."
     solution: "Have the Stop hook skip when a subagent is running, or commit after the fact-check."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: minor
+    description: "Stop hook asked to commit and push before the fact-check and review finished, forcing an amend and a follow-up commit."
+    solution: "Digest Skill could say commit locally early and push after review."

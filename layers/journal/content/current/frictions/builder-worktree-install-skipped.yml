@@ -6,11 +6,6 @@ status: open
 notes: |-
   2026-12-03 design: dropped: clear-backlog-build.js:109 and dispatch-subagents SKILL.md:41 already say pnpm install, and gate.ts ensureFreshDeps installs when node_modules is stale; a self-corrected nit
 occurrences:
-  - session: session_013zxzePVqgGH7hbNFvSCqQR
-    date: "2026-11-21"
-    severity: minor
-    description: "Retro: the #3541 builder skipped step 1's pnpm install, so its first gate failed on missing node_modules; gate.log is written with > so the failed run's evidence was lost."
-    solution: "rules() gate command: write each run to gate-<n>.log and run pnpm install --frozen-lockfile in the same command."
   - session: session_013zxzePwjv3XdSkJk234ciJ
     date: "2026-12-02"
     severity: nit

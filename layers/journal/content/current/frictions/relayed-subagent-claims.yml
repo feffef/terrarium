@@ -33,16 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeRKMTCrTfnEGHcTwAZ
-    date: "2026-11-21"
-    severity: minor
-    description: "Wrote the blog-post note's claim that its role omits the Take from a subagent's report without checking the file; the Spec reviewer caught it."
-    solution: "Check each claim a note takes from a subagent report against its source line before writing it."
-  - session: session_013zxzeSjAhKC67o9cGa94Tm
-    date: "2026-11-22"
-    severity: minor
-    description: "Put counts, ids and attributions from 15 subagent reports into the notes after checking only a few (prune-trial entry status, issue states); the rest carry an unverified tag."
-    solution: "Have the brief ask each agent to list its three claims most worth re-checking, so the parent verifies those."
   - session: session_013zxzeSk9yTcNdyR7eowQqV
     date: "2026-11-24"
     severity: minor
@@ -88,3 +78,8 @@ occurrences:
     severity: moderate
     description: "Wrote most of the 14 observation notes from subagent reports and only spot-verified the #3876 evidence; check-states then flagged four wrongly worded issue states and I hand-fixed notes and one that ran 504 words."
     solution: "Extend prune-observations.ts or a check script to flag over-length notes and roles over 50 words so hand counting is unnecessary, as the Skill's earlier notes already suggest."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: minor
+    description: "Relayed most subagent counts and verdicts into notes without recounting; I spot-checked only the PR 3934 commit list, issue states and word counts."
+    solution: "Known repeat; a script that recomputes the cited counts would replace the manual trust."

@@ -1,0 +1,19 @@
+name: harvest-open-verdict-before-source-read
+surface: safe
+summary: "A harvest run wrote a cluster's open verdict and evidence before reading its source sessions' own logs, then found the session had already judged or covered the idea. see: harvest-first-pass-shallow (a skipped step or an early stop, not a late source read)."
+cause: "harvest step 3 judges every cluster (Unacted, Beyond the Ledger) from the list and digest, while the source sessions' authored fields are read only in step 4 through 'harvest block' (PR #3565), after the verdict and its evidence are written; a source log's summary or frictions that already settle the idea then force a cut or a rewrite of a checked cluster. Signals: 'found the Ledger covered it after reading the source logs', 'saw it only at step 4', 'had to cut the entry from a checked cluster'."
+status: tracked
+related:
+  - entry: harvest-first-pass-shallow
+    rule: A first pass that stopped early, padded with filler or skipped a step; here the pass was complete but the source read came after the verdict.
+occurrences:
+  - session: session_013zxzeP1CFK46shjhEwN5e3
+    date: "2026-12-04"
+    severity: minor
+    description: "Judged the visitor-brief learnings cluster open, wrote its Seedling evidence, then found the Ledger covered it after reading the source logs' frictions."
+    solution: "Read each cluster's source session frictions before the unfiled and unbuilt checks."
+  - session: session_013zxzeSfbe2HXsn7Cjcrhc2
+    date: "2026-12-05"
+    severity: nit
+    description: "A source log's summary showed one idea was already judged true by its session; I saw it only at step 4 and had to cut the entry from a checked cluster."
+    solution: "Step 3's unacted test could read the source summary, not only prs and outcome."

@@ -1,13 +1,11 @@
 name: subagent-background-guard-refuses-wait
 surface: safe
-summary: "A subagent's background build or its wait on a long gate was refused by the subagent background guard, and the brief gave no foreground alternative, costing a retry or a foreground poll loop. see: blocked-waiting (the main session's waits); foreground-gate (a long call run in the foreground)."
+summary: "A subagent's background build or its wait on a long gate was refused by the subagent background guard, and the brief gave no foreground alternative, costing a retry or a foreground poll loop. see: blocked-waiting (the main session's waits)."
 cause: "scripts/hooks/subagent-background-guard.ts denies run_in_background Bash and Monitor in subagent context (issues #694, #964: a notification cannot resume a subagent), while a gate can outlast the 600s foreground limit; briefs say only to run checks in the foreground, so a builder retries or polls in a loop. Signals: 'refused by the subagent guard', 'guard then blocked Monitor', 'gate:scoped outlasted the 600s foreground limit', 'polled in a foreground loop'."
 status: open
 related:
   - entry: blocked-waiting
     rule: The main session waits for a check by sleeping or scheduling; here a subagent is refused backgrounding.
-  - entry: foreground-gate
-    rule: A long command run in the foreground in the main session; here the guard refused the background route.
 occurrences:
   - session: session_013zxzeS4TXVZHAe2sotVqf4
     date: "2026-11-29"

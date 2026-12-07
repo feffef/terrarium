@@ -29,21 +29,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeSTzsjoZsvRrpTME5a
-    date: "2026-11-21"
-    severity: minor
-    description: "First draft's Midden sentence misdescribed a home-page strip as a per-report find; only the fact-check subagent caught it."
-    solution: "Read the diff for each PR named in the prose, not just its title."
-  - session: session_013zxzePauHRypSebfV6q562
-    date: "2026-11-21"
-    severity: minor
-    description: "Drafted the claim that the issue counted 11 sessions breaking the glossary rule from the issue's prose alone; only six did. The fact-check caught it, costing two extra check rounds."
-    solution: "Read the ledger occurrences, not the summary sentence, before writing a count into a draft."
-  - session: session_013zxzeSd7Ki1925oLx6Voj4
-    date: "2026-11-22"
-    severity: minor
-    description: "Draft said a visitor review's bugs were one-fixed and a table's links all padded; fact-check found both wrong, from reading PR titles rather than diffs."
-    solution: "Read each PR's touched files before writing a claim."
   - session: session_013zxzePAekyp1bgbnenrGfK
     date: "2026-11-23"
     severity: minor
@@ -159,3 +144,13 @@ occurrences:
     severity: minor
     description: "The fact-check subagent flagged 'held-up PRs then merged' as wrong; I had inferred merge order from session outcomes instead of reading merge times."
     solution: "Digest step 3 could say to take ordering claims from merge timestamps in gather output."
+  - session: session_013zxzeNatGNfTzKtQdMHSDo
+    date: "2026-12-06"
+    severity: minor
+    description: "Drafted Karen's reply claiming 'open' means the fix is unproven before reading the ledger convention in frictions-to-fixes; the reader picked it and checking it later killed it, wasting a subagent round."
+    solution: "blog-post step 12: check each reply draft's load-bearing claim against its source before sending drafts to the reader, not after."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: nit
+    description: "Wrote 'weekly experiment' in the draft with no source for the cadence word; caught by my own re-read before the fact-check."
+    solution: "Digest Skill already says cadence words need a source."

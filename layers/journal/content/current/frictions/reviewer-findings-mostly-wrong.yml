@@ -35,3 +35,8 @@ occurrences:
     severity: nit
     description: "The Spec reviewer wrongly reported that no role line changed, though close-session's role did; I caught it by reading the diff myself."
     solution: "Tell reviewers to use git diff -U0 without a keyword filter on folded YAML fields."
+  - session: session_013zxzeSrUF17nKdKuTzrifi
+    date: "2026-12-06"
+    severity: nit
+    description: "Reviewer B proposed three duplication fixes that the checker found would lose rules (two-call and issue_write mapping); reviewer A read almost nothing in full, so coverage was thin."
+    solution: "Tell Single-home reviewers that a replacement must keep every condition, and have Freshness read the 48-hour changed files in full instead of only grepping."

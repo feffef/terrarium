@@ -5,13 +5,6 @@ cause: "audit-skills dispatches one subagent per Skill (15-17 per run, about 1.7
 status: accepted
 acceptedSeverity: moderate
 ref: "Issue #3637: the owner accepts the cost (2026-11-24); built as the Next focus line."
-related:
-  - entry: clear-backlog-retro-fanout-cost
-    rule: The same cost shape from a clear-backlog retro, not an audit-skills run.
-  - entry: subagent-fanout-before-probe
-    rule: Many agents were dispatched over transcripts before one was probed.
-  - entry: blog-post-behaviour-fanout-cost
-    rule: The same audit-skills fan-out cost, plus a skipped role/gist read.
 fixes:
   - pr: 3377
     date: "2026-11-16"

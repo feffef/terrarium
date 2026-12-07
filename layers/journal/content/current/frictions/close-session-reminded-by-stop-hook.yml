@@ -17,11 +17,6 @@ fixes:
     date: "2026-12-01"
     summary: "pr-subscribe-stop.ts counts a Bash 'gh api' POST to repos/<o>/<r>/pulls as a PR opened (issue #3824)."
 occurrences:
-  - session: session_013zxzeQQP2yCoP7hw7GD1Gx
-    date: "2026-11-22"
-    severity: nit
-    description: "Stop hook demanded close-session after the first merge while the closing ledger PR still waited on its gate, so I had to log mid-flow."
-    solution: "Nothing to change; re-invocation is safe and this log is replaced at the end."
   - session: session_013zxzeTKxE9MSXFCu6Nqhr9
     date: "2026-11-25"
     severity: nit

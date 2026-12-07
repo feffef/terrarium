@@ -1,6 +1,6 @@
 name: harvest-list-read-cost
 summary: A harvest run read its whole list of ideas and learnings, 60,000 to 90,000 tokens over several reads, and then checked only a small part of it.
-cause: "Comes from harvest-first-pass-shallow and PR #3106: the harvest Skill has the run read the whole list (270 to 577 lines) before it stops at a capped number of clusters, and many entries are old ideas for a removed Skill (glassbox-improve). The harm is read cost, not a shallow pass. Since PR #3454 (2026-11-18) step 1 reads the list in pages with a last-entry count check, since PR #3470 a harvest evidence command replaced per-cluster hand searches, since PR #3505 it read a saved issue list, and PR #3532 (2026-11-20) ranked and capped each group's tracker block at 10 hits; the list read was still whole. PR #3707 (2026-11-26) replaced keyword evidence with a harvest digest of about 181 KB read whole; its read cost is unmeasured on a scheduled run. Signals: 'whole read of 577 lines took about 90,000 tokens', 'read the whole 561-line harvest list', 'then checked only 17 clusters', many hand-run searches per cluster, 'each harvest evidence call took about 33 s', '5,215 lines', '3,625 lines for nine groups'. Since PR #3750 (2026-11-28) step 3 names a page of about 200 lines for the digest read. On 2026-12-01 (after #3750) a run still read the 1545-line digest in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little."
+cause: "Comes from harvest-first-pass-shallow and PR #3106: the harvest Skill has the run read the whole list (270 to 577 lines) before it stops at a capped number of clusters, and many entries are old ideas for a removed Skill (glassbox-improve). The harm is read cost, not a shallow pass. Since PR #3454 (2026-11-18) step 1 reads the list in pages with a last-entry count check, since PR #3470 a harvest evidence command replaced per-cluster hand searches, since PR #3505 it read a saved issue list, and PR #3532 (2026-11-20) ranked and capped each group's tracker block at 10 hits; the list read was still whole. PR #3707 (2026-11-26) replaced keyword evidence with a harvest digest of about 181 KB read whole; its read cost is unmeasured on a scheduled run. Signals: 'whole read of 577 lines took about 90,000 tokens', 'read the whole 561-line harvest list', 'then checked only 17 clusters', many hand-run searches per cluster, 'each harvest evidence call took about 33 s', '5,215 lines', '3,625 lines for nine groups'. Since PR #3750 (2026-11-28) step 3 names a page of about 200 lines for the digest read. On 2026-12-01 (after #3750) a run still read the 1545-line digest in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little. On 2026-12-06 (after #3750) a run ran list-merges-since.ts without --merges-only over a 7-day window, printed 3,958 lines and read them for about 76,000 tokens the checks did not need, and read the digest in eight pages (1,573 lines, mostly issue titles); step 3's list-merges-since line names no --merges-only."
 surface: safe
 status: tracked
 related:
@@ -39,11 +39,6 @@ fixes:
     date: "2026-11-28"
     summary: "harvest step 3 reads the digest in pages of about 200 lines."
 occurrences:
-  - session: session_013zxzeQJrAMvGnEhyNo1NNY
-    date: "2026-11-22"
-    severity: minor
-    description: "The evidence output for 15 groups was 43 KB and had to be read via a saved file and targeted greps, costing several extra calls."
-    solution: "Already held by closed #3562; a rulings exclusion for glossary files would cut it."
   - session: session_013zxzePSaj6hZQUzYVaqg4f
     date: "2026-11-25"
     severity: moderate
@@ -79,3 +74,8 @@ occurrences:
     severity: minor
     description: "Read the 1566-line digest in eight pages, over 1000 lines being old closed issue titles that no cluster touched."
     solution: "Let harvest digest print closed issues only for topics near the extract, as harvest-list-read-cost already asks for the list."
+  - session: session_013zxzeRVAJF1FyVDiit7DxN
+    date: "2026-12-06"
+    severity: moderate
+    description: "Ran list-merges-since.ts without --merges-only over a 7-day window; it printed 3958 lines and a Read of it cost about 76k tokens that the checks did not need."
+    solution: "harvest SKILL.md step 3 should name --merges-only (the script header already says the full list overflows)."

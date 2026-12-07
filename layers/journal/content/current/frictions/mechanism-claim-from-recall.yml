@@ -12,8 +12,6 @@ related:
     rule: A helper's or another session's claim was passed on unchecked.
   - entry: diagnosis-from-partial-evidence
     rule: A cause or attribution was settled from one test or a commit list.
-  - entry: cost-claim-unmeasured
-    rule: A claim about what a change costs, measured later and found far higher.
 notes: |-
   2026-11-04 reopened: fix #2626 (2026-10-28) merged after the owner accepted it on 2026-10-25.
 fixes:
@@ -30,11 +28,6 @@ fixes:
     date: "2026-10-28"
     summary: "glassbox-improve's lead proposes only facts and wording found in the source (an absence claim most of all), and its researcher checks an absence claim against every code location."
 occurrences:
-  - session: session_013zxzeRX7scgB88vnRUnnJP
-    date: "2026-11-21"
-    severity: nit
-    description: "Wrote that the gate can block a merge on every other Verification check without reading the sibling lessons; both reviewers flagged it and I removed it."
-    solution: "Check each sibling lesson for the claimed property before writing a claim about all of them."
   - session: session_013zxzeRQQomSvhPo9RWTEkC
     date: "2026-11-23"
     severity: nit

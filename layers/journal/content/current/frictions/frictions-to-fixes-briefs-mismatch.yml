@@ -44,11 +44,6 @@ fixes:
     date: "2026-11-18"
     summary: "survey-brief.md step 5 skips a tracked entry with no ref (a dispatched fix in flight), resolving its contradiction with SKILL.md 5.3."
 occurrences:
-  - session: session_013zxzeQQP2yCoP7hw7GD1Gx
-    date: "2026-11-22"
-    severity: minor
-    description: "Survey brief says --unledgered drops Frictions the ledger carries, but after append with --skip-held sessions still list others; the survey agent found out by rerunning (its own report)."
-    solution: "Say in survey-brief step 1 that the output keeps Frictions whose session already sits in the entry."
   - session: session_013zxzeQtsYHUcYiiVy88LyU
     date: "2026-11-24"
     severity: minor
@@ -109,3 +104,8 @@ occurrences:
     severity: minor
     description: "survey-brief.md still tells the agent to load retired mcp__github__ tools via ToolSearch, and its {SCRATCH_DIR} placeholder collides with the dispatch placeholder guard when the brief is relayed."
     solution: "Cut the ToolSearch line and say the scratch path once, without a placeholder, in survey-brief.md (entry frictions-to-fixes-briefs-mismatch, a regression)."
+  - session: session_013zxzeSnHizkwLBirjYnGjb
+    date: "2026-12-06"
+    severity: nit
+    description: "Survey brief step 1 (--unledgered keeps a session's other Frictions) and append (needs full session ids, aborts on held ones) leave out where full ids come from."
+    solution: "Name frictions.json as the source of full session ids and recommend --skip-held in survey-brief.md section 2 step 1."

@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzeSARDGdXM7Hqe83quy
-    date: "2026-11-21"
-    severity: nit
-    description: "check-clusters rejected my session counts twice because I counted entries, not distinct sessions."
-    solution: "Have the helper print the expected count in its error."
   - session: session_013zxzeQemDnZfmHdeYUmhur
     date: "2026-11-23"
     severity: nit

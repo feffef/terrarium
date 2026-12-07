@@ -9,16 +9,6 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzeQLrTRb5hCDjSRuQHb
-    date: "2026-11-21"
-    severity: nit
-    description: "Typed a session id from memory in the regression issue body; the provenance guard blocked it and I retried with the real id."
-    solution: "Copy the id from the system prompt's trailer template before writing any body."
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: minor
-    description: "Copied the previous run's session id into the new run entry instead of this session's id; fixed by a follow-up commit after the first push."
-    solution: "orient.ts could print this session's id in the run-entry skeleton so it is never copied from the last run."
   - session: session_013zxzePJuqzjJyKT2zEFnME
     date: "2026-11-23"
     severity: nit
@@ -89,3 +79,13 @@ occurrences:
     severity: minor
     description: "Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it."
     solution: "Take the id from get_session or the Claude-Session trailer, never retype it."
+  - session: session_013zxzeRVAJF1FyVDiit7DxN
+    date: "2026-12-06"
+    severity: minor
+    description: "Typed this session's id from memory into ten Seedling bodies; the provenance guard blocked the first five posts and the bodies were redone with the resolved id."
+    solution: "body-template.md could say to copy the id from the guard's message or the attribution reminder, and check-body could reject an id that is not this session's."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: nit
+    description: "Typed my session id by hand into the first issue header and got it wrong; caught by reading get_session before posting."
+    solution: "check-body or the Skill should fill the header from the session, not from typing."

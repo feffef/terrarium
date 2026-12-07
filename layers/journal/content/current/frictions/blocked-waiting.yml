@@ -19,26 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeRKMTCrTfnEGHcTwAZ
-    date: "2026-11-21"
-    severity: nit
-    description: "A chained sleep and a command mixing run_in_background with a text-level ampersand were blocked by guards, costing two retries."
-    solution: "State in the audit-skills Skill to run gates with run_in_background alone and wait for the notification."
-  - session: session_013zxzeSDvoZ2wQAG644Uhz7
-    date: "2026-11-22"
-    severity: nit
-    description: "A foreground sleep to wait for the background writer was blocked by the harness; I had to end the turn and wait for the notification."
-    solution: "The Skill could say to end the turn after dispatching background agents, never to sleep."
-  - session: session_013zxzePNKjPWkVNAkzZbSVC
-    date: "2026-11-22"
-    severity: nit
-    description: "Blocked a foreground sleep to wait for visitors, and the 600s build wait timed out into the background."
-    solution: "visitor-loop SKILL.md step 1 should say to build with run_in_background and a log, then end the turn."
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: nit
-    description: "Called ScheduleWakeup outside a loop session while waiting for a subagent; the loop-only guard blocked it."
-    solution: "The glassbox-curate pause step could say a subagent wait needs no wakeup tool, only ending the turn."
   - session: session_013zxzeSWvk9VQkVz1BtXm6k
     date: "2026-11-24"
     severity: nit
@@ -124,3 +104,13 @@ occurrences:
     severity: nit
     description: "A foreground sleep followed by tail was blocked; I had to end the turn and wait for the completion notification instead."
     solution: "Use run_in_background for the gate and wait for its notification."
+  - session: session_013zxzeNttjVmCuv1NnYem9Z
+    date: "2026-12-06"
+    severity: nit
+    description: "Called ScheduleWakeup to wait for background subagents; a guard blocked it because this is not a /loop session. The glassbox-update skill does not say to simply end the turn and wait for notifications."
+    solution: "State in glassbox-update step 5 that subagent and gate completion notifications wake the session, so no wakeup is needed."
+  - session: session_013zxzeS3cveoroPaqPXVGAg
+    date: "2026-12-06"
+    severity: nit
+    description: "The content editor's retro reply was its earlier full report re-delivered, so one visitor gave no retro; I also tried a foreground sleep that the harness blocked."
+    solution: "In .agents/skills/visitor-loop/SKILL.md step 5, say to wait for the retro by ending the turn, and to treat a re-sent report as no answer."
