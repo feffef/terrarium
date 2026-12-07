@@ -63,7 +63,7 @@ see how correct stories interact (#1421). Don't re-review each story.
    It is advisory: a hit means read that issue, not that there is a conflict.
 3. Wait for green checks (`in_progress` is not failing; `merge-pr.ts` polls for
    you). If the PR cites an ADR or proposal and the base has moved, re-read the
-   cited doc. Over a wait of many hours, schedule
+   cited doc. If the wait will run past about 2h, schedule
    `mcp__Claude_Code_Remote__send_later` check-ins at about 2h, 6h, then every ~12h.
 4. Before merging, post your verdict as a PR comment, even a clean "merging
    as-is": the merge must never be the only trace. End it with the pasted output
@@ -103,11 +103,7 @@ left open; on a human merge, check each with `issue_read`.
 
 Before pushing a follow-up to an existing PR branch, check with
 `pull_request_read` that it isn't already merged, or the push silently recreates
-the branch. A branch restarted after the merge, or a session branch reset onto
-`main` that fast-forwards the remote branch (`git merge-base --is-ancestor`),
-is fine: push plainly, without `--force-with-lease`. To reuse a merged session
-branch, check it out and `git merge --ff-only origin/main` (only when its tip is already in `main`). The Stop hook may
-then flag the merged history as unpushed: see `git-conventions.md`.
+the branch. Pushing a restarted or reused merged branch: `git-conventions.md`.
 
 Reply on a review thread before calling `resolve_review_thread`. Keep the PR's
 title and description in sync with its content: update both in the push that
@@ -116,8 +112,7 @@ changes what the PR does.
 ## Who merges
 
 `frictions-to-fixes`, `guest-build` and `midden-catalogue` narrow ADR-0004's
-rule in their SKILL.md. Dependabot PRs go through `dependabot-sweep`;
-`merge-pr.ts` merges only the Dependabot bump ADR-0004 allows and refuses the rest.
+rule in their SKILL.md. Dependabot PRs go through `dependabot-sweep`.
 
 ## Closing a scheduled run's PR
 

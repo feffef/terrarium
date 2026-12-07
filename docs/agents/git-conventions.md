@@ -100,3 +100,12 @@ holds theirs. `--reset-author` may fail to sign: see the signing-key caveat in
 If the list is empty but the hook still reports unpushed commits, the hook counts
 against your branch on `origin`, not `origin/main`: run `git push origin HEAD`
 (never `main`, never forced). No work of yours goes out and no PR follows.
+
+## After a branch's PR has merged
+
+A branch restarted after the merge, or a session branch reset onto `main` that
+fast-forwards the remote branch (`git merge-base --is-ancestor`), is fine to push
+plainly, without `--force-with-lease`. To reuse a merged session branch, check it
+out and `git merge --ff-only origin/main` (only when its tip is already in
+`main`). The Stop hook may then flag the merged history as unpushed: push as
+above.

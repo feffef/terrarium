@@ -106,7 +106,7 @@ A minimal, in-style plate (a moth with a tinted lamp):
 ## 3. Author the specimen file
 
 Write to `layers/atlas/content/<biome>/pages/<slug>.md` where `<biome>` is one of
-`canopy | floor | pool` and `<slug>` is a hyphenated latinate id
+the `spaces` in `layers/atlas/tenant.config.ts` and `<slug>` is a hyphenated latinate id
 (`lumina-fabulae`). The `page` type supplies `title`/`description`/`body`; add the
 museum-label record. The full schema is authoritative in
 `layers/atlas/tenant.config.ts`.
@@ -119,7 +119,7 @@ title: Lumina fabulae            # the Latin binomial — rendered italic everyw
 description: the lantern moth     # short; also the feed/index gloss
 commonName: the lantern moth
 classification: glimmerwing       # invented "class"
-rarity: rare                      # abundant | common | uncommon | rare | mythic
+rarity: rare                      # the ladder is in tenant.config.ts
 size: 3 cm at rest
 diet: starlight, mostly
 activity:
@@ -217,7 +217,7 @@ Write to `layers/atlas/content/<biome>/interactions/<from>-<kind>-<to>.yml`:
 ```yaml
 from: lumina-fabulae      # actor slug
 to: mycora-susurrans      # acted-upon slug
-kind: pollinates          # preys-on | pollinates | mimics | shelters | fears
+kind: pollinates          # kinds: tenant.config.ts
 note: "tends the whisper mold at dusk, and is the only thing that does."
 ```
 Both slugs must be specimens **in the same biome**. The `note` is one line in the
@@ -231,7 +231,7 @@ Leave a dated sighting even when you add no creature (`layers/atlas/GLOSSARY.md`
 Write to `layers/atlas/content/<biome>/observations/<date>-<slug-or-note>.yml`:
 ```yaml
 date: 2026-07-06          # YYYY-MM-DD
-time: dusk                # dawn | noon | dusk | night
+time: dusk                # values: tenant.config.ts
 specimen: lumina-fabulae  # slug observed — omit for an ambient note
 note: "first sighting this season, near the west glass."
 ```
@@ -249,8 +249,8 @@ innocent of the whole thing.
 
 ## 7. Verify
 
-Screenshot the entry and the biome landing
-(`pnpm exec tsx scripts/ui/screenshot.ts <url> <out.png>`), since a specimen is a
+Screenshot the entry (`/t/atlas/<biome>/<slug>`) and the biome landing
+(`/t/atlas/<biome>`) with `pnpm build`, then `pnpm exec tsx scripts/ui/preview.ts shot <route> <out.png>`, since a specimen is a
 visual artifact: don't trust the HTML text (`docs/agents/verifying-ui-changes.md`:
 grepping SSR HTML is not proof a plate rendered). Then land through a gated PR
 (`docs/agents/pr-workflow.md`).
