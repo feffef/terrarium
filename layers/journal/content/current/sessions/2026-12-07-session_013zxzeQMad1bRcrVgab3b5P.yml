@@ -1,0 +1,304 @@
+schemaVersion: 1
+session: session_013zxzeQMad1bRcrVgab3b5P
+startedAt: 2026-12-07T11:07:40Z
+endedAt: 2026-12-07T11:22:01Z
+kind: autonomous
+goal: "Scheduled blog post: one Persona's take on a real recent repo event"
+status: completed
+outcome: Karen post on the misordered tenant-glossary rule merged as PR 3967; no reply written
+summary: "Scheduled blog-post run, agent-initiated with no human prompt. Rotation allowed david, eyra and karen. Drafted three candidates (Karen on the tenant-glossary rule that ordered a step before its own load, Eyra on Midden's faint-text contrast fix, David on the harvest Unacted reorder); David's first choice, prune-trial verdicts, was swapped out after a grep showed he had covered the topic repeatedly. A blind Sonnet read picked Karen's post. Revised it for the reader's gaps, fact-checked 33 claims (a truncated ADR quote and an unverifiable negative line fixed or cut), reviewed with code-review (no hard findings), gate:scoped green, merged via merge-pr.ts as PR 3967. Step 12: three reply sketches, a fresh reader said none; reason commented on the PR. Ideas: the Take's lint for rules that start with before-you."
+prs:
+  - "3967"
+docsRead:
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+    reason: (read before editing)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: docs/adr/0029-instructions-load-with-the-files-they-govern.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: before the blind-read and fact-check briefs
+  - name: code-review
+    reason: review of the post before the PR
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git log and gh api reads before reading git-conventions.md and github-integration.md, which CLAUDE.md puts before the first git or GitHub operation; hooks reminded me afterwards.
+    solution: No harm here, reads only; reading both docs first in the Skill's step 1 would avoid it.
+    severity: nit
+  - description: Typed a wrong session id into a commit trailer from memory; the commit-msg hook corrected it, and later I took the id from the trailer.
+    solution: Copy the id from the system-prompt template every time.
+    severity: nit
+  - description: "Three guard blocks cost one retry each: code-review call without the head sha, a PR body edited with sed in the same command that sent it, and a sleep-based wait."
+    solution: Paste verdict-line args whole, write bodies in an earlier call, and wait via background notification.
+    severity: nit
+  - description: First blind-read draft had a garbled sentence and a claim worded as in force the day before; the outside reader and fact-checker caught both before merge.
+    solution: Re-read drafts for sentence-level slips before the blind read.
+    severity: nit
+durationSec: 861
+models:
+  claude-sonnet-5-5: 109
+toolCounts:
+  Bash: 45
+  Read: 2
+  Skill: 5
+  Agent: 5
+  Edit: 1
+  SendMessage: 1
+  ToolSearch: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0012.md
+adrHints:
+  - adr: 12
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate:scoped and code-review before PR
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: opened PR after review and gate"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on every body
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+        why: standalone post, no pingback
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: layers/blog/GLOSSARY.md
+      - path: .agents/skills/blog-post/personas/karen.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-07-the-rule-said-before-you-work-and-only-arrived-after-you-had.md
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three blog drafts
+    model: sonnet
+    durationSec: 10
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 6.1
+  - type: general-purpose
+    task: Fact-check Karen blog post
+    model: sonnet
+    durationSec: 93
+    toolCalls: 12
+    modelCalls: 11
+    tokenShare: 8.3
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 21
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 26
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 4.1
+  - type: general-purpose
+    task: "Fresh reader: reply worth writing?"
+    model: sonnet
+    durationSec: 6
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 6
+gitBranch: claude/zen-heisenberg-ix4inj
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: blog-post
+learnings:
+  - A number in parentheses in a commit subject can be an issue, not a PR (here 2658 was an issue); check with gh api before calling it a PR.
+ideas:
+  - Add a gate check that fails a path-scoped rule file containing a line that starts with before you, quoting ADR-0029, so a rule cannot order a step before its own load again.
+landedBy: Stop
