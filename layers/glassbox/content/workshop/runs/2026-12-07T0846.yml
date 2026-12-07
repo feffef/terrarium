@@ -3,7 +3,7 @@ mode: autonomous
 focus: "Stale or missing, Auditing docs against code: no page teaches how a docs audit keeps instruction prose true to the code (reviewers by lens, an independent fact-check, fixes by pointer to the file that holds a value). It is the only item on the memory page; no open PR touches Glass Box. It needs a new Lesson, so its PR waits for the owner (rule 6)."
 writer: yes
 changes:
-  - "self-improvement/45.documentation-audits | New Lesson on auditing docs against code, with audit-docs as the example: three lens reviewers, independent checkers (CONFIRMED, CONFIRMED-BUT, WRONG), sweep and escalation PRs, a Covered: rotation, and a Try it path-exists loop whose output was run. Placed in Self-improvement at 45 (waits for the owner, rule 6). The claim check found Why 4 and Why 2 overstated, the lens sentence incomplete and the CI sentence untrue of the loop; all four were reworded or softened without a second claim check (the fixes are the checker's own smallest corrections). The fresh reader's other findings are not fixed: Whys without cost or alternative (no source states one), terms before definitions (plain.ts puts definitions after the paragraph), a worked finding example (none sourced) | the memory page's gap: no page taught the docs audit"
+  - "self-improvement/45.documentation-audits | New Lesson on auditing docs against code, with audit-docs as the example: three lens reviewers, independent checkers (CONFIRMED, CONFIRMED-BUT, WRONG), sweep and escalation PRs, a Covered: rotation, and a Try it path-exists loop whose output was run. Placed in Self-improvement at 45 (waits for the owner, rule 6). The claim check found Why 4 and Why 2 overstated, the lens sentence incomplete and the CI sentence untrue of the loop; all four were reworded or softened without a second claim check (the fixes are the checker's own smallest corrections). The Standards review's counts in prose (three reviewers, two PRs, the last two runs) were dropped and the unexplained 'facing pages' removed, with no second claim check since each edit only removes a specific. The Spec review's pagesRead finding was fixed by reading the whole Subject. The fresh reader's other findings are not fixed: Whys without cost or alternative (no source states one), terms before definitions (plain.ts puts definitions after the paragraph), a worked finding example (none sourced) | the memory page's gap: no page taught the docs audit"
   - "self-improvement/10.self-improvement-loop | The audit-docs bullet links the new page | sibling link"
   - "self-improvement/40.pruning-instructions | Where next lists the new page | the audit reads, a trial tests"
   - "terrarium-practice/20.decision-records | Where next lists the new page | one home per fact, checked by the audit"
@@ -16,3 +16,7 @@ pagesRead:
   - terrarium-practice/70.cross-tenant-reads
   - terrarium-practice/90.outside-contributions
   - self-improvement/10.self-improvement-loop
+  - self-improvement/20.session-logs
+  - self-improvement/30.ideas-and-lessons-learned
+  - self-improvement/40.pruning-instructions
+  - self-improvement/50.skill-inventory
