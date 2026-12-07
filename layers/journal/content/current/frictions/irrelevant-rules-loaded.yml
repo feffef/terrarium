@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-27"
     summary: "Narrows three rules' paths (adr-0021, adr-0029, mermaid-lanes) after 84-97% of their loads were rated unrelated."
 occurrences:
-  - session: session_013zxzeSBnJpmHMj77KQcdWv
-    date: "2026-11-22"
-    severity: nit
-    description: "The adr-0004-human-merge rule loaded when I only grepped package.json and read tests/README.md, saying I touched a Human-only file when none changed."
-    solution: "Load the rule on edits to its paths only, not on shell reads of them."
   - session: session_013zxzePo4mtQsMpDHLLDFmb
     date: "2026-11-26"
     severity: nit

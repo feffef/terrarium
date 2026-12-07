@@ -2,7 +2,8 @@ name: gh-api-body-path-refused-by-provenance-guard
 surface: guard-or-hook
 summary: "The provenance guard refused a gh api call whose body file path sat in a shell variable or whose file was written in the same command, so the call was redone with a literal path. see: github-mcp-tools-retired (no MCP tool, so gh api was the only route)."
 cause: "scripts/hooks/github-provenance-guard.ts reads a -F body=@path file before the command runs; github-integration.md (Local CLI vs cloud session) says the path must be literal and the file written in an earlier Bash call. Sessions that use gh api for lack of MCP tools write the file in the same command or pass $VAR, so the guard cannot read it and denies the call; the cost is one retry, up to five calls redone. Signals: 'the provenance guard blocked', 'body path came from a shell variable', 'file was written in the same Bash command', 'a literal path passed'. PR #3818 (2026-11-30) documents the accepted body forms; a session started after 2026-11-30T23:46Z that is still refused is a new occurrence. PR #3872 (2026-12-02T21:01Z) reworded the guard's deny message and the ADR-0017 rule to allow gh api when the tools are absent; a session started after that and still told to use MCP by the guard is a new occurrence."
-status: open
+status: tracked
+ref: "#3958"
 related:
   - entry: github-mcp-tools-retired
     rule: The MCP tools were absent and the session lost turns finding that out; here gh api was in use and the guard refused the body path.

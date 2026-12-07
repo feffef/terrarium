@@ -9,11 +9,6 @@ notes: |-
   2026-10-20 design: a repo doc granting pushes to other branches dropped: the harness pins one pushable branch and a repo doc cannot grant that; issue-tracker.md already says to flag it upfront and ask.
 fixes: []
 occurrences:
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: minor
-    description: "The system prompt names a harness branch to develop on while glassbox-curate says never use the harness-assigned branch; I followed the Skill."
-    solution: "State once, in the scheduled routine's prompt or the Skill, which of the two wins for curate runs."
   - session: session_013zxzeQU1aX4cz6nKeBuxbP
     date: "2026-11-25"
     severity: nit

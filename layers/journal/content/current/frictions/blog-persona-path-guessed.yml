@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-24"
     summary: "The blog-post Skill names Persona files by their full path .agents/skills/blog-post/personas/ instead of the bare personas/."
 occurrences:
-  - session: session_013zxzeQsBr9EFDJoRDQQzh5
-    date: "2026-11-22"
-    severity: nit
-    description: "Guessed the Persona file at layers/blog/personas/eyra.md; it lives under .agents/skills/blog-post/personas/, costing one failed command."
-    solution: "The Skill's step 4 could name the full personas path."
   - session: session_013zxzeQcWYfBxqngG8mJ56N
     date: "2026-11-23"
     severity: nit

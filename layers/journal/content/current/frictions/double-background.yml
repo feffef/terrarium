@@ -10,33 +10,11 @@ ref: "issue #2310 closed not planned on 2026-10-20: the owner accepts the cost. 
 related:
   - entry: blocked-waiting
     rule: The session sleeps, polls or schedules a wake-up to wait for a background run.
-  - entry: foreground-gate
-    rule: A long command ran in the foreground, or was backgrounded with a shell & instead.
 fixes:
   - pr: 2172
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeRKMTCrTfnEGHcTwAZ
-    date: "2026-11-21"
-    severity: nit
-    description: "A chained sleep and a command mixing run_in_background with a text-level ampersand were blocked by guards, costing two retries."
-    solution: "State in the audit-skills Skill to run gates with run_in_background alone and wait for the notification."
-  - session: session_013zxzeT3ZUhBeG84jQUD1Hw
-    date: "2026-11-21"
-    severity: nit
-    description: "A Bash call of mine stacked run_in_background with a text-level ampersand and was blocked by the double-background guard before anything ran."
-    solution: "Use run_in_background alone with a plain foreground command, as the guard says."
-  - session: session_013zxzeQQP2yCoP7hw7GD1Gx
-    date: "2026-11-22"
-    severity: nit
-    description: "A Bash call with run_in_background and a trailing & was blocked by the double-background guard; resent plainly."
-    solution: "None needed; the guard worked as designed."
-  - session: session_013zxzeSxk2Nq3K4cxLysUN2
-    date: "2026-11-22"
-    severity: nit
-    description: "Ran a background gate with a text-level & plus run_in_background; the double-background guard blocked it and nothing ran"
-    solution: "Pass run_in_background alone with a plain foreground command"
   - session: session_013zxzeRQQomSvhPo9RWTEkC
     date: "2026-11-23"
     severity: nit

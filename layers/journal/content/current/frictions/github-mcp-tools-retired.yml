@@ -6,8 +6,6 @@ status: open
 related:
   - entry: gh-api-body-path-refused-by-provenance-guard
     rule: The call reached the guard because gh api was used, and the guard refused its body; here the cost is the missing MCP tools themselves.
-  - entry: subagent-fanout-before-probe
-    rule: A fan-out of agents over transcripts before one was probed; here the fan-out researched an answer the tool list already held.
 notes: |-
   2026-12-04 survey: issue #3815 closed completed 2026-12-03T21:36:14Z by PR #3892 (merged 2026-12-03T21:36:12Z, recorded in fixes with #3886); status reset from tracked.
 fixes:

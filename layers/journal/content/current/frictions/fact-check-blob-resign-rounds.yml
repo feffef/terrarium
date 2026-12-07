@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
 occurrences:
-  - session: session_013zxzeQsBr9EFDJoRDQQzh5
-    date: "2026-11-22"
-    severity: minor
-    description: "Fact-checker's tally forced a recheck round twice because small post-review edits changed the blob hash."
-    solution: "Apply review findings before the first fact-check dispatch, or batch them into one edit."
   - session: session_013zxzeSNzFS3pFsxSWmEuYC
     date: "2026-11-28"
     severity: minor

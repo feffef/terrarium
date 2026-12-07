@@ -6,8 +6,6 @@ status: open
 related:
   - entry: blocked-waiting
     rule: The main session waits for a check by sleeping or scheduling; here a subagent is refused backgrounding.
-  - entry: foreground-gate
-    rule: A long command run in the foreground in the main session; here the guard refused the background route.
 occurrences:
   - session: session_013zxzeS4TXVZHAe2sotVqf4
     date: "2026-11-29"

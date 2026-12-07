@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzePwfhRzFTnSPtXLumX
-    date: "2026-11-21"
-    severity: minor
-    description: "Reviewers B and C each read only a handful of files before reporting, leaving all Skill bodies and most ADRs unread; both reports called themselves shallow."
-    solution: "Skill brief could name a minimum file count or split lenses by file area across more agents."
   - session: session_013zxzePiPyk1zG2CKhVGEzg
     date: "2026-11-27"
     severity: minor

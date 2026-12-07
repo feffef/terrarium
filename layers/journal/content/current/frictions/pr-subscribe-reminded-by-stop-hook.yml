@@ -5,11 +5,6 @@ cause: "Comes from pr-opened-without-subscribe and PR #2972 (Stop hook that prom
 status: open
 ref: "pr-opened-without-subscribe, fix PR #2972"
 occurrences:
-  - session: session_013zxzeSqAbnHFPu1QTXgBfS
-    date: "2026-11-22"
-    severity: minor
-    description: "I opened the first PRs and moved on without calling subscribe_pr_activity; the Stop hook had to ask for it. I subscribed to all five PRs afterwards."
-    solution: "clear-backlog section 4 could name the subscribe step beside opening the PR, since ADR-0003 says it only in prose."
   - session: session_013zxzeT6Ss7hjULbaTx2PS2
     date: "2026-11-23"
     severity: minor

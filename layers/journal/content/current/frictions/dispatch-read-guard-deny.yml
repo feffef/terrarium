@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeSd7Ki1925oLx6Voj4
-    date: "2026-11-22"
-    severity: nit
-    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the guard blocked the call and I had to retry after reading it."
-    solution: "Read the Skill before writing the first brief."
   - session: session_013zxzeSMNGy8G5ktwppozy2
     date: "2026-11-24"
     severity: nit

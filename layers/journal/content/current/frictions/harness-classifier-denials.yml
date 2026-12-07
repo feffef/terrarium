@@ -6,8 +6,6 @@ cause: >-
 surface: outside
 status: open
 related:
-  - entry: harness-proxy-blocks
-    rule: The proxy refused a network host (403 or connection failure).
   - entry: worktree-guard-blocks-compound-bash
     rule: The container's worktree guard or another guard refused a compound Bash call.
 fixes:

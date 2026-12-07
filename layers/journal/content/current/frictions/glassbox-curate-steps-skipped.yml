@@ -32,11 +32,6 @@ fixes:
     date: "2026-12-01"
     summary: "glassbox-curate step 7.4 sends a sentence changed for a review finding back through step 5 (writer) and step 6.1 (claim checker) before the push (closes #3825)."
 occurrences:
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: minor
-    description: "Stopped after one run although the curate Skill says to start the next run at once; I misread the pause rule, which applies only when open PRs block every remaining item."
-    solution: "Step 8 could say a PR waiting for the owner is never a reason to end the session, and that the pause rule needs every remaining item blocked."
   - session: session_013zxzeQF4hazkBfaftfPo5b
     date: "2026-11-24"
     severity: minor

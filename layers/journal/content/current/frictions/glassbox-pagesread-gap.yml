@@ -6,16 +6,6 @@ status: open
 notes: |-
   2026-12-04 design: a test that each changes[].page is in pagesRead dropped: the owner closed #3226 (no mechanical pagesRead check), the Skill text is in an open prune trial's territory (.agents/prune-trials/2026-12-02-glassbox-curate.yml); revisit after the trial verdict
 occurrences:
-  - session: session_013zxzeSDvoZ2wQAG644Uhz7
-    date: "2026-11-22"
-    severity: nit
-    description: "Linked the Testing page from the new Lesson without reading it; the review's Spec reviewer found the pagesRead gap, then I read it and added it."
-    solution: "The Skill's step 3 could ask to list every page a writer is told to link before dispatching it."
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: nit
-    description: "First pagesRead left out two pages the run edited (Testing, Headless browser checks) because I only grepped them; the Spec reviewer caught it."
-    solution: "orient.ts could name the Where next pages a change will edit so they are read whole in step 3."
   - session: session_013zxzeSYNKHAFBxfHPQi9Qb
     date: "2026-11-28"
     severity: minor

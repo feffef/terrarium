@@ -9,16 +9,6 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzeQLrTRb5hCDjSRuQHb
-    date: "2026-11-21"
-    severity: nit
-    description: "Typed a session id from memory in the regression issue body; the provenance guard blocked it and I retried with the real id."
-    solution: "Copy the id from the system prompt's trailer template before writing any body."
-  - session: session_013zxzeNfqQhFTf6j6WBEjgF
-    date: "2026-11-22"
-    severity: minor
-    description: "Copied the previous run's session id into the new run entry instead of this session's id; fixed by a follow-up commit after the first push."
-    solution: "orient.ts could print this session's id in the run-entry skeleton so it is never copied from the last run."
   - session: session_013zxzePJuqzjJyKT2zEFnME
     date: "2026-11-23"
     severity: nit
