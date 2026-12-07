@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQJ913NvLjmZvyN34w
 startedAt: 2026-12-07T08:46:02Z
-endedAt: 2026-12-07T08:59:44Z
+endedAt: 2026-12-07T16:58:06Z
 kind: autonomous
 goal: "Scheduled Glass Box curate run: clear the guide's memory-page backlog"
-status: in-review
-outcome: One new Lesson on documentation audits opened as a PR that waits for the owner's merge; the backlog is empty.
-summary: "A scheduled glassbox-curate run (agent-initiated, no human prompt). The memory page held one item, the missing lesson on auditing docs against code, so I took it. A new Lesson needs the owner's merge (skill rule 6). I read the skill and the guide index, claimed the run on a branch, and had an opus writer draft self-improvement/45.documentation-audits from the audit-docs skill and ADRs 0027 and 0030. A sonnet claim checker and a fresh reader then reviewed it. The checker found four overstated or incomplete sentences, which I corrected with its smallest fixes. The code-review Standards and Spec axes ran on the head. They led me to drop counts from the prose and to read the whole Subject, which I had skipped; I then fixed pagesRead. gate:scoped passed on the final head. I opened PR 3966, subscribed to it, and left it open for the owner. Step 2 then found no item left, so the run stopped. Left unfixed on purpose: Why bullets without a cost or alternative, and a worked finding example, because no source states them."
+status: completed
+outcome: "The new Documentation audits Lesson landed: the owner merged its PR after green CI; the backlog is empty."
+summary: "A scheduled glassbox-curate run (agent-initiated, no human prompt). The memory page held one item, the missing lesson on auditing docs against code, so I took it. A new Lesson needs the owner's merge (skill rule 6). I read the skill and the guide index, claimed the run on a branch, and had an opus writer draft self-improvement/45.documentation-audits from the audit-docs skill and ADRs 0027 and 0030. A sonnet claim checker and a fresh reader then reviewed it. The checker found four overstated or incomplete sentences, which I corrected with its smallest fixes. The code-review Standards and Spec axes ran on the head. They led me to drop counts from the prose and to read the whole Subject, which I had skipped; I then fixed pagesRead. gate:scoped passed on the final head. I opened PR 3966, subscribed to it and left it open for the owner; CI went green and the owner merged it. Step 2 had found no item left, so the run stopped. Left unfixed on purpose: Why bullets without a cost or alternative, and a worked finding example, because no source states them."
 prs:
   - "3966"
 docsRead:
@@ -80,17 +80,18 @@ frictions:
   - description: A backgrounded gate command with a trailing & and a code-review call without the head sha were each blocked by guards and had to be resent.
     solution: Copy the printed --review-call args whole and pass run_in_background alone.
     severity: nit
-durationSec: 823
+durationSec: 29524
 models:
-  claude-sonnet-5-5: 111
+  claude-sonnet-5-5: 125
 toolCounts:
   Read: 18
-  Bash: 33
+  Bash: 35
   Skill: 5
   Agent: 5
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 4
 filesEdited:
   - layers/glassbox/content/guide/pages/self-improvement/45.documentation-audits.md
   - layers/glassbox/content/workshop/runs/2026-12-07T0846.yml
@@ -316,35 +317,35 @@ subagents:
     durationSec: 200
     toolCalls: 20
     modelCalls: 19
-    tokenShare: 12.6
+    tokenShare: 9.3
   - type: general-purpose
     task: Fresh reader for new Lesson
     model: sonnet
     durationSec: 13
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.4
+    tokenShare: 1.8
   - type: general-purpose
     task: Claim-check new Lesson
     model: sonnet
     durationSec: 69
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.7
+    tokenShare: 3.5
   - type: general-purpose
     task: Standards review of lesson
     model: sonnet
     durationSec: 35
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.2
+    tokenShare: 2.4
   - type: general-purpose
     task: Spec review of lesson
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2
 gitBranch: claude/compassionate-bardeen-kry19s
 entrypoint: remote_trigger
 cliVersion: 2.1.337
