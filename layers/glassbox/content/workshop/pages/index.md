@@ -28,10 +28,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 
-### Stale or missing
-
-- Auditing docs against code: instruction prose points to the file that holds a value (an enum, a size limit) instead of copying it, and a sweep checks that the pointers still resolve. Nearest page: *Decision records* (`terrarium-practice/20.decision-records.md`, its "One home per fact" bullet). Commits 0abee5197, 5425a3a0e.
-
 ### Claims to check
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
@@ -39,6 +35,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
+- **Documentation audits sits in Self-improvement, not House rules.** `audit-docs` is a skill in the loop that *Self-improvement loop* lists, so the page sits beside *Pruning instructions*; *Decision records* keeps the one-home-per-fact reason and the new page links it.
 - **Walkthroughs are ordered by file prefix, not title.** Nine stories, from how a request becomes a merged PR to how a file reaches the browser last; a new one takes the number between two others, as Lessons do. A session log reaching `main` comes before a friction becoming a fix: the owner says logs on `main` are what lets frictions be picked up.
 - **A guard is any hook that can block, a `Stop` blocker included.** `docs/agents/guards.md` lists the three Stop blockers in its Guard column, so *Claude Code hooks* defines a guard that way and a hint as a hook that only adds advice (a fresh reader found the `PreToolUse`-only wording clashing with the roster).
 - **Author trust keeps its title.** It is clearer than the field name, and its lede names `author_association` (review).
