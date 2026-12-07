@@ -401,7 +401,7 @@ observations:
       Conventions read before drafting: held with the known gap that
       glassbox-content.md arrives only by hint. Delivery stands: #3922, #3923,
       #3937 and #3938 are on main, no revert, the prune trial was judged hold in
-      96b65d59d. Silent failure, n=1, but disclosed: 12-06 skipped steps 4 to 6 on
+      96b65d59d. Steps skipped, n=1 for this kind, but disclosed: 12-06 skipped steps 4 to 6 on
       verification-only items; the outcome (claim checked, item deleted) landed,
       though the Spec reviewer could not repeat the pnpm.io fetch (Vercel 403).
       Commented on #3876 with the new evidence only. Known repeats: merge-pr

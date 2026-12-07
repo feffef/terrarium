@@ -10,9 +10,10 @@ role: >-
   to amend a written log.
 auditSummary:
   date: "2026-12-07"
-  text: Records each session's judgement and frictions, and all 32 recent logs
-    landed complete with PRs and issues that exist. The Stop hook's mid-work
-    demands are its main annoyance.
+  text: Records each session's goal, outcome and problems in the Journal, and
+    all 32 recent logs landed complete, with the PRs and issues they name really
+    existing. Its main annoyance is a closing prompt that fires while other work
+    is still running.
 observations:
   - date: "2026-10-28"
     note: >-
@@ -444,8 +445,8 @@ observations:
       close-session, so the skip is not systematic), shell-read report clutter
       from subagent commands (n=2), and the Stop hook demanding a commit or
       close-session while subagents or PRs are pending (5 logs, nit or minor, up
-      from 4). Role and gist current; the auditSummary dated 12-06 is still
-      accurate. Idea (kept): have the Stop hook skip its commit and close-session
+      from 4). Role and gist current; the auditSummary is rewritten in this
+      pass to say it plainly. Idea (kept): have the Stop hook skip its commit and close-session
       demand while the session has running subagents or other open PRs, instead of
       asking models to work around it. Grade unchanged (essential). Next focus:
       whether summaries state human versus agent initiation accurately (the three
