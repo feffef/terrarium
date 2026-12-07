@@ -30,23 +30,19 @@ The gate skips `test`, `build` and `test:e2e` for some Markdown-only changes
 (`scripts/gate/gate.ts` has the exact paths), so a unit test that reads a
 Markdown file can fail first on `main`.
 
-**A simple change.** Count it; don't judge by how plain it looks. All of these
-must hold:
+**A simple change** touches at most 2 files and 10 lines (per file, the larger
+of added and deleted), adds, renames, copies or moves no file, and touches no
+`.ts`, `.js` or `.vue` file, `scripts/hooks/` or `.claude/workflows/`. It also
+changes no code logic, hook, Skill or rule frontmatter (bar an `adr:` hash or
+token-estimate restamp), and not the meaning of a Skill, rule, ADR or agent doc
+(a typo, rewrap, or broken link or path is fine). Count it; don't judge by how
+plain it looks.
 
-- at most 2 files and 10 lines, each file counting the larger of its added and
-  deleted lines;
-- no file added, renamed, copied or moved;
-- no `.ts`, `.js` or `.vue` file, and nothing under `scripts/hooks/` or
-  `.claude/workflows/`;
-- no change to code logic, a hook, Skill or rule frontmatter (bar an `adr:` hash
-  or token-estimate restamp), or the meaning of a Skill, rule, ADR or agent doc
-  (a typo, rewrap, or broken link or path is fine).
-
-`merge-pr.ts` checks the first three. A follow-up commit after a review takes the
-same test; a larger one gets `code-review` on its own diff. A later push to an
-open PR that changes only prose or docs may skip `gate:scoped` and rely on CI's
-gate; if `gate:scoped` passed but CI failed, check for base drift, then log a
-`major` Friction.
+`merge-pr.ts` enforces the counts, the file-add rule and the paths. A follow-up
+commit after a review takes the same test; a larger one gets `code-review` on
+its own diff. A later push to an open PR that changes only prose or docs may
+skip `gate:scoped` and rely on CI's gate; if `gate:scoped` passed but CI failed,
+check for base drift, then log a `major` Friction.
 
 ## Assembling several stories into one integration PR
 
