@@ -2,7 +2,7 @@ problem: >
   pr-workflow.md's simple-change definition restated checks `merge-pr.ts`
   already enforces (`simpleChangeRefusal`: 2 files, 10 lines, no add/rename, no
   code paths); sessions still skipped review or misjudged what is simple.
-  Cut the "merge-pr.ts checks the first three" scaffolding to one sentence and
+  Cut the "merge-pr.ts checks the first three" scaffolding to one reworded sentence and
   merged the criteria into one paragraph (-4 lines net, `git diff --numstat`).
   Chosen after a search subagent this run read the open and closed tracker
   (#3407, #3483, #3395, #3233) and the corpus; ranked first as a failed rule
