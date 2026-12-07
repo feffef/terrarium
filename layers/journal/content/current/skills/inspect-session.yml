@@ -12,12 +12,6 @@ auditSummary:
   date: "2026-12-04"
   text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 10 runs delivered; 10 non-users ruled out. Open,
-      unfixed: partial reads hit the page limit before the session start
-      (session_01PWZU3TqUdSp6uD1KaoQXit, session_019nDDDS9GsXdTKWK44j18fT, session_01VW5yg4NTMt1JBnXCcrhjw9).
-      Grade/role unchanged.
   - date: "2026-10-28"
     note: >-
       Behaviour check, 10 runs delivered, no revert. Watch item (n=1): in

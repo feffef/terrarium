@@ -14,9 +14,10 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-06"
-  text: "Files well-formed Seedlings that exist on GitHub, with no duplicates found, but never fills its quota, filing about five of thirty clusters checked. The stop reason is still hard to verify, and reading the digest costs about 1,500 lines a run."
-
+  date: "2026-12-07"
+  text: Mines closed work for new ideas and files them as Seedlings, and the last
+    three runs all filed well-formed issues. Its stop reason is a free-text
+    claim nobody can verify, and one run admitted padding to reach the stop.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -358,3 +359,38 @@ observations:
       green-lit, and whether the 12-04 run exercises the gh api fallback.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeTApoFRwkhLAXexCgp (12-03), session_013zxzeP1CFK46shjhEwN5e3 (12-04) and session_013zxzeSfbe2HXsn7Cjcrhc2 (12-05), all logs read in full. 12-03 ran on 2f4ec2024; 12-04 and 12-05 on c317b78e8 (12-03 21:36Z), which only adds the gh api -F body=@/absolute/path fallback to the post and repair steps (git diff confirmed). No revert (only the #3892 commits and an inventory tune). Watch for 1, stop reason: held on 12-04 (\"checked 30 clusters, stopped on the 30-cluster limit\") and 12-05 (\"stopped at 30 clusters checked (quota not filled)\"), failed on 12-03 (the \"32 clusters checked, 1 passed\" claim; its friction says \"I split clusters to reach 32 to write an honest form\"); the checks files are not in the logs, so the stopped: lines are unverified for all three. Watch for 2, Seedlings exist and are well formed: held; gh api shows all 11 issues (#3888, #3907 to #3911, #3927 to #3931), each with the run's own header on line one, ready-for-human plus an area label, no comments; bodies of #3907, #3910, #3911, #3927, #3928, #3930 and #3931 carry the Harvested: lines and every section; product ideas (#3907, #3927, #3930) carry open questions, workflow ones do not, correctly; #3909 is now closed completed and the other ten are still open. Watch for 3, no whole issue list read: couldn't tell; digests were 1556 to 1566 lines and read whole by design, and Read-versus-docs counts suggest the digest went through Bash (inference); the item is mis-specified since the digest replaced the issue-list read. Watch for 4, no duplicates: held on titles and bodies against the 21 declined issues (#3930's body separates itself from #3355 and #3907; #3928 does not conflict with the visitor-loop footer rulings; #3931 names #3799, #3627, #3387). Yield: 1 of 32 (12-03), 5 of 30, 5 of 30; the quota of 10 was reached in 0 of the last 3 runs, no retro Seedling on any run (each with a reason). Padding is not claimed on 12-04 or 12-05 (25 of 30 dropped on real tests) and is unverifiable without the checks files; the 12-03 padding stays open as #3729. New minor: a late source check on 12-04 (a cluster judged open, then found covered by the Ledger) and a 12-05 nit (an entry cut after the source showed it true); both caught before filing. Repeats: git or GitHub docs read after the first command (3 of 3); the 1,500-line digest is the largest cost (3 of 3); provenance guard blocked a variable body path on 12-04; the gh api fallback worked on both later runs (check-posted passed). Role and gist current. Grade routine, unchanged. Idea: add \"stopped: list exhausted\" as a third form in step 2 and have check-clusters reject any other stop text, which removes the padding incentive and makes every stop verdict checkable. Next focus: the checks files' stopped lines and padding on 12-04 and 12-05 (needs session events), Read versus Bash for the digest, and a body-level duplicate check of #3908, #3929 and #3888."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeP1CFK46shjhEwN5e3 (12-04),
+      session_013zxzeSfbe2HXsn7Cjcrhc2 (12-05) and
+      session_013zxzeRVAJF1FyVDiit7DxN (12-06); all read in full, run on c317b78e8
+      (12-03), and the 12-06 run also had ed9d16305. Watch for: (1) stop reason:
+      held on its face, unverified since the checks files are not in the logs;
+      12-06's friction admits 'ten clusters were filler drops written to reach the
+      stop form', the padding concern of #3729; commented there, and noted the
+      harvest trial was judged hold in 96b65d59d, which unblocks the owner's 'wait
+      for the verdict' decision. (2) Seedlings exist and are well formed: held.
+      #3943 to #3953 (11 issues) each have the run's header on line one,
+      ready-for-human plus an area label and no comments; five read in full have
+      the Machine-read lines and the expected sections; the 12-04 and 12-05 issues
+      still exist, only #3909 closed. (3) No whole issue-list read: could not
+      tell; the 1,573-line digest was read in 8 pages by design. (4) No
+      duplicates: held on titles and the bodies of #3944 to #3947; #3948 to #3951
+      not read. Possible silent failure, unverified, n=1: #3952 rests on one 12-01
+      learning ('fetch leaves only FETCH_HEAD, not origin/main') that the 12-04
+      log contradicts ('git rev-parse origin/main resolves'); its body admits it
+      did not inspect .git/config, and the Unbuilt test passed without a
+      counter-check inside the same 7-day window. Not a failure: 12-06 reached the
+      quota of 10 (first time in six runs by the notes) yet logs a 30-cluster stop
+      with 20 dropped, so the true stop text is unverified. Delivery stands, no
+      revert; the trial verdict (2.4% to 5.1%, 3 of 123 to 2 of 39) called the
+      rise too small. Minor, n=1: ten typed session ids were wrong and the
+      provenance guard blocked five posts; list-merges-since.ts without
+      --merges-only printed 3,958 lines (about 76k tokens, moderate friction).
+      Known repeats: GitHub or git docs read after the first call (3 of 3), the
+      large digest the biggest cost (3 of 3), yield below quota on 12-04 and 12-05
+      (5 of 30 each), a late source check. Role and gist current. Idea (kept): in
+      step 3 name list-merges-since.ts --merges-only, and add 'list exhausted' as
+      a third stop form with check-clusters rejecting other text (#3729). Grade
+      unchanged (routine). Next focus: the checks files' stopped lines and padding
+      from session events; the bodies of #3948 to #3951; whether #3952's
+      FETCH_HEAD claim holds in a cloud clone."

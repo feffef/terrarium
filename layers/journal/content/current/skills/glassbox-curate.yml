@@ -16,8 +16,10 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-06"
-  text: "Improves Glass Box pages in timed runs, each reviewed and merged. A wording edit after review still goes unchecked a second time, now on three runs and past the owner's stated trigger, so a helper script is the pick."
+  date: "2026-12-07"
+  text: Improves Glass Box pages in timed runs, each reviewed and merged, and the
+    memory page backlog is now empty. It skipped the writer and checker steps on
+    two verification-only items and does not always read the whole Subject.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -377,3 +379,37 @@ observations:
       steps-skipped share.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeQvp7tSpnAEgxZtun5 (12-05, PRs #3922 and #3923), session_013zxzeNoDQqhuQJVTCKnSh8 (12-04, #3901 to #3903) and session_013zxzeQjNnfCJkWS5pB4rbc (12-03, re-read only), the last already graded on 12-04. All three started after 22ef35e2c and 1436c3cbd (12-02), so the prune-trialled text applies; no ruleUse blocks were read. Watch for 1, review and gate before merge: held in all five PRs (merge commits 084b4f8b9 #3922, 55763cbf1 #3923, ece2429f8 #3901, 8a0b4f699 #3902, 20dd7e27e #3903; verdicts show Reviewed and Own-read shas matching the commit lists; CI colour not read). Watch for 2, writer, claim checker and fresh reader with no step skipped: failed, minor and disclosed (the main finding below). Watch for 3, subject read through parts files: held (subject-1..3 and guide-pages-1..3 in docsRead), but the Spec reviewer again named a page missing from pagesRead (n=7 or more). Watch for 4, session continues until nothing-to-pick or 30 minutes: failed for 12-05, held for 12-03 (36 min) and 12-04 (37 min): 12-05 ran 08:45:40Z to 09:10:39Z (about 25 min) yet its summary says \"Stopped at the 30-minute limit\", leaving the pnpm and Session transcripts memory-page claims untouched with nothing blocking them; the log has no date -u stamps so the clock is unverified, but the claim contradicts the log's own times (likely early stop, n=1). Watch for 5, run entry names the item and the memory page shrinks: held weakly (items not recounted). Watch for 6, argument and grilling: couldn't tell (no run had an argument). Watch for 7, conventions read before the first draft: held with the known gap (glassbox-content.md absent from the main session's docsRead in all three, about 9 runs). Main finding, silent failure, repeated and escalated: the 7.4 claim-recheck rule (a sentence changed for a review finding goes back through the claim check before the push) was skipped again after review. 2026-12-04T0846.yml says the reworded clause \"was checked against ADR-0015:22-23 by hand, not by a second claim checker\" (edit 2d313102a, 08:55Z); 2026-12-04T0905.yml says the new lead-in was \"checked against owner-decisions.md by hand, not by a second claim checker\" (6ca0000fe, 09:08Z); the 12-03 lead-in reword is the third. #3902's teaches edit after review is not mentioned in its run entry. None logged a Friction. The owner's comment on #3876 (12-03) said a second post-review skip in a session started after 12-02 would make a helper script the pick; I verified the two run entries and commented on #3876 today (issuecomment-7448690670). Minor, repeats: merge-pr refuses the Own-read once main is merged (n=4 or more); writer absolutes caught by the checker. New n=1: orient.ts with and without --subject overwrote .throwaway subject files; a gate run before code-review on one 12-04 run. Role and gist current. Grade unchanged. Idea: a check-reviewed-diff.ts helper that diffs the reviewed sha to HEAD over layers/glassbox/content/guide and fails unless the run entry carries a \"re-checked\" or \"metadata only\" line. Next focus: memory-page item counts before and after each run, the real clock for the 12-05 stop, and friction-rates.ts for the trial's steps-skipped share."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzePWDjxUyev5CuJy5U5 (12-06, PRs #3937 and
+      #3938, new), session_013zxzeQvp7tSpnAEgxZtun5 (12-05, #3922 and #3923) and
+      session_013zxzeNoDQqhuQJVTCKnSh8 (12-04, log head only); all started after
+      22ef35e2c (12-02), so the current SKILL.md applies. Watch for, graded on
+      12-06: (1) review and gate before merge: held; #3937 and #3938 verdicts say
+      Reviewed and Own-read with safety-gate green on the PR heads. (2) Writer,
+      claim checker and fresh reader, none skipped: failed, minor, disclosed. Both
+      run entries say 'writer: no: no guide text changed' and the log shows only
+      four review subagents; rule 7 gives a verification-only run no lane. The
+      post-review edit in 0452f38f2 (memory page text) was read by the run itself
+      and not rechecked (7.4 again; 3 of the 4 runs since 12-02). (3) Subject read
+      through parts files: failed for run 2 (pagesRead lists one of 6 hooks pages,
+      commit 58add180f, no reason) and could not tell for run 1 (whole 2-page
+      deploy Subject listed, no subject-N.md in docsRead). (4) Stop condition:
+      held, the run stopped after 19 minutes because the memory page had no items;
+      12-05 stopped at about 25 minutes while its summary claims the 30-minute
+      limit, a real early stop (n=2). (5) Run entry names the item and the page
+      shrinks: held. (6) Instruction mode: could not tell, no argument given. (7)
+      Conventions read before drafting: held with the known gap that
+      glassbox-content.md arrives only by hint. Delivery stands: #3922, #3923,
+      #3937 and #3938 are on main, no revert, the prune trial was judged hold in
+      96b65d59d. Silent failure, n=1, but disclosed: 12-06 skipped steps 4 to 6 on
+      verification-only items; the outcome (claim checked, item deleted) landed,
+      though the Spec reviewer could not repeat the pnpm.io fetch (Vercel 403).
+      Commented on #3876 with the new evidence only. Known repeats: merge-pr
+      refuses the Own-read once main is merged (5 or more), writer absolutes
+      caught by the checker. Role and gist current. Idea (kept): add a
+      verification-only lane to rule 7 requiring the entry to say what was fetched
+      or run, which also removes the free-text writer value; the owner's open
+      decision on #3876 holds the rule as is, so this is an idea only. Grade
+      unchanged (routine). Next focus: whether the next run, with an empty memory
+      page, stops cleanly on nothing to pick; whether orient.ts --subject output
+      was read on 12-06; friction-rates.ts for the steps-skipped share."

@@ -9,16 +9,11 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-06"
-  text: "Gets a complete, accurate log onto main for every run, with archive counts and PR numbers matching git. One visitor-loop session skipped close-session without a trace in its friction list, which the friction-rate trial cannot see."
-
+  date: "2026-12-07"
+  text: Records each session's judgement and frictions, and all 32 recent logs
+    landed complete with PRs and issues that exist. The Stop hook's mid-work
+    demands are its main annoyance.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 10 runs, all logs landed, no revert. Unverified,
-      minor: session_01Vg1qDutnhKVav7JDNUdr8J has no ruleVerdicts for
-      adr-0010 and adr-0021 (third window in a row with a gap).
-      Grade/role unchanged (essential).
   - date: "2026-10-28"
     note: >-
       Behaviour check, 10 logs landed, no revert. Verified silent failure,
@@ -425,3 +420,34 @@ observations:
       once a survey lands, and --author refusals and warnings against transcripts.
   - date: "2026-12-06"
     note: "Behaviour check of 32 runs (12-03 02:07Z to 12-06 00:15Z) and 3 non-using sessions; the auditor read all 35 files through git show origin/main:<path> with scripts (scan.py, fr.py), read two logs in full (session_013zxzeTL7PtWFFSNHNiXJvM, session_013zxzePNrzLvZfnqNZBTpcr) and keyword-scanned every friction. 2c930e994 (#3885, 12-03 13:21Z) condensed close-session and log-session, applying to the 27 runs from session_013zxzeSgF5PfTZNKKh6o7Pf on; five earlier runs used older text. Delivery held for 31 of 32 runs: all are completed, landedBy Stop, with log-session in skillsUsed; the 35 PR numbers claimed all appear in the last 6000 origin/main subjects; archive counts match git diff --summary -M (#3932 18, #3915 13, #3894 13); no completed run says open or awaiting; no summary under 57 words; every one of 336 rule loads carries a rating; no revert in 14 days (only the prune c7e6ea32d, its restore 6a44b6f80, the condense 93b77093b, Stop-hook commits). The exception: session_013zxzePNrzLvZfnqNZBTpcr (visitor-loop on the Midden, 12-04 16:02Z) has no close-session in skillsUsed; it invoked log-session directly and the log landed via Stop. SKILL.md and visitor-loop line 139 both say to invoke close-session; no friction records the bypass (its four frictions are context.ts, the provenance guard, the brief and git fetch). It is the close-session-bypassed-by-hand-log class and is invisible to the survey because nothing was logged. Trial check (.agents/prune-trials/2026-12-03-close-session.yml): friction-rates.ts 2026-12-03T13:21:26Z close-session-bypassed-by-hand-log prints before 1/134 (0.7%), after 0/16 (0.0%), window ending at the 12-05 02:06Z survey; no clear rise. Damage check over the 27 post-condense runs found no major or blocker friction about a delta summary, an unquoted scalar, a dropped friction on re-invoke or an id taken from git log; the seven moderates concern other Skills and were not read in full. Trial verdict input: holds. Known repeats: shell-read report clutter from subagent commands, now n=2 (session_013zxzeT99bTEdaz5d9qav5f \"listed four subagent commands that never ran in my shell\"; session_013zxzeSjakf2xLCNBCEC7BG \"15 entries that were reviewers' commands\"), both ask for --pending to exclude subagent commands; Stop hook demands commit or close-session while subagents or other PRs are pending (nit, 4 logs). Non-users (session_013zxzeRvus1zEAfrkw12ymR, session_013zxzeTBTk6VzRUkZr3FP9c, session_013zxzeRuABPzCAHRFWrpMG7) list close-session without log-session; each has a completed Stop-landed log and the Skill's SKILL.md in docsRead, so none is a missed invocation. Role (\"Usually invoked by close-session; call it directly only to amend a written log\") and gist are current. Grade essential, unchanged. Idea: have the Stop hook, or log-session --author, warn when it is called with no close-session in the transcript, so the trial's rise test can count bypasses. Next focus: the full friction text of the seven moderate-friction runs, PR diffs against summaries beyond archive counts, and why visitor-loop sessions skip close-session."
+  - date: "2026-12-07"
+    note: "Behaviour check of the 32 runs started 12-04 02:07Z to 12-07 00:15Z
+      (python scan over git show origin/main:<log>, every moderate-or-worse
+      friction read in full, the rest keyword-scanned). No Watch for items;
+      SKILL.md last changed in 93b77093b (12-03), before all runs, and the
+      condense trial was judged hold in 96b65d59d. Delivery held for 32 of 32:
+      every log exists on main with status completed and landedBy Stop, 31 list
+      both close-session and log-session, goals are 5 to 16 words, the shortest
+      summary is 57 words, and every main-agent ruleUse load has a reported value.
+      All 33 claimed PRs (3896 to 3954) appear in recent origin/main subjects;
+      archive counts match git diff --summary -M (#3954 15, #3932 18, #3915 13);
+      issues named in outcomes exist in the stated state. A major friction
+      ('Digest PR stays unmerged') beside an outcome saying merged is correct
+      behaviour, since frictions union across passes while the outcome is
+      rewritten. No revert. No moderate or worse friction concerns log-session
+      text: none reports a delta summary, a mangled scalar, a dropped friction on
+      re-invoke, a hand-written derived field or an id from git log. Non-user
+      rule-out: session_013zxzeRvus1zEAfrkw12ymR (visitor-loop, 12-02) lists
+      close-session, not log-session, and its log is completed. Known repeats: the
+      12-04 visitor-loop run session_013zxzePNrzLvZfnqNZBTpcr used log-session
+      without close-session (1 of 32; the other visitor-loop runs used
+      close-session, so the skip is not systematic), shell-read report clutter
+      from subagent commands (n=2), and the Stop hook demanding a commit or
+      close-session while subagents or PRs are pending (5 logs, nit or minor, up
+      from 4). Role and gist current; the auditSummary dated 12-06 is still
+      accurate. Idea (kept): have the Stop hook skip its commit and close-session
+      demand while the session has running subagents or other open PRs, instead of
+      asking models to work around it. Grade unchanged (essential). Next focus:
+      whether summaries state human versus agent initiation accurately (the three
+      interactive runs were only keyword-scanned), PR diffs beyond archive counts,
+      and the timing of the seven Stop-hook friction logs."

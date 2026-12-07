@@ -8,16 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-06"
-  text: "Delivers one fact-checked post a day, with a reply when a second reader says one is worth writing, and everything verified still stands. It wastes a fact-check when a reply is dropped late, and the review-sha guard trips on almost every run."
-
+  date: "2026-12-07"
+  text: Writes one in-character Blog post a day and, when warranted, a reply, and
+    every run this week landed a fact-checked PR. It still checks reply claims
+    after the reader instead of before, wasting a round.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 7 runs, all merged. Unverified: a post edited
-      after the fact-check without a re-check
-      (session_01LEbdj6aqcGncPCZnNtS2ZX,
-      session_01NHL7eNYVjV814TB7bS83kv), tracked in #2370; dispatch-subagents read after the blind-read brief. Grade/role unchanged.
   - date: "2026-10-28"
     note: >-
       Behaviour check, 7 runs, all 13 PRs merged, no deletion. Verified repeat
@@ -396,3 +391,36 @@ observations:
       extra tool calls, all of which need transcripts.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeQM191CgBMhHnXaje8 (12-03), session_013zxzeT8YseHNsCadQedk2G (12-04) and session_013zxzeQMbMxiQqL7Dd64Mqr (12-05); all three logs read in full. SKILL.md last changed 222aab944 (11-24), so every run is graded on the current text. Delivery verified with gh api and git rev-parse origin/main:<path>. 12-05: PR #3924 (David) merged 11:21Z, one file, blob c8be368c matches the last Fact-checked line in the PR body, one \"## My take\"; PR #3925 (Karen reply) merged 11:32Z, two files, blob 82dd6b63 matches its Fact-checked line, the stub is named for the target's slug in David's Space, target, fromPersona, fromPath right and reactedAt equals the reply's publishedAt. Its \"128 days\" claim holds: the CENTER comment arrived in bffac94c9 (#768, 2026-07-30), 128 days earlier, and the cited lines 710-717 match. Both PR bodies name the persona, rotation (last eyra, starved and eligible both [david]), losing topics, reader's reason and tally, and both have verdict comments after green CI. 12-04: PR #3904 (Eyra) merged 11:20Z, blob 00137a31 matches; step 12 ended in \"none\" with the reason commented on #3904 at 11:24Z, the Skill's no-reply branch; no Karen file remains. 12-03: #3883 and #3884 were verified by the 12-04 note and not re-checked; no revert in the 14-day log. No silent failure and no missed invocation. Repeats, counted from the three logs: fact-check re-run after edits 3 of 3; code-review's first call lacked the head sha 3 of 3 (all three logs propose naming verdict-line.ts --review-call in step 9); provenance guard blocked a body written in the same Bash call 2 of 3; merge-pr refused over the review sha 1 of 3. Not checkable from logs (as before): step 8's tone line, step 2's reading of five blog PR bodies (docsRead shows only persona files), step 4's overlap grep. New, minor, n=1 (12-04): the Karen reply was drafted and fact-checked in two rounds before the second reader said no (small leftover, leans on Eyra's post) and the branch was discarded; the Skill's order puts the second reader after the fact-check, so this is the Skill's order, not an agent slip. 12-05 nit: the first blind-reader dispatch was blocked by the dispatch-read guard though step 6 already says to read dispatch-subagents first. Role and gist not re-read (no changes). Grade routine, unchanged. Idea: run the second reader on the final reply draft before the fact-check, and in step 9 name verdict-line.ts --review-call and say to review once after the last edit. Next focus: step 8's tone line, step 2's persona and PR-body reading, step 4's overlap grep and the blind readers' extra tool calls, which need transcripts; and whether the step 12 reorder is adopted."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeT8YseHNsCadQedk2G (12-04, Eyra, PR
+      #3904), session_013zxzeQMbMxiQqL7Dd64Mqr (12-05, David PR #3924 plus Karen
+      reply PR #3925) and session_013zxzeNatGNfTzKtQdMHSDo (12-06, Kevin, PR
+      #3939). No Watch for items, no non-using sessions, SKILL.md unchanged since
+      222aab944 (11-24). Delivery held. #3939 merged 11:21:28Z with one file; the
+      blob on origin/main (0ab4156d) equals the PR body's Fact-checked line and
+      the post has exactly one 'My take'. The body names the persona, losing
+      candidates, rotation, window and tally (35 rows, 0 wrong). Step 12 ended
+      'none' on 12-06 and 12-04: the reply draft was dropped with a reason
+      commented on the PR (12-06: Karen's claim contradicted frictions-to-fixes
+      section 7). #3924 and #3925 (12-05) and #3904 (12-04) merged and stand; no
+      revert in 14 days. Known repeats: fact-check re-run after edits (3 of 3),
+      code-review's first call lacked the head sha (2 of 3), provenance guard
+      blocked a body written in the same Bash call (3 of 3), dispatch-read guard
+      (12-05). The reply-claim check landing after the reader instead of before is
+      now 2 of 3 runs (12-04, 12-06), despite step 12 already saying to check each
+      draft's claim before spawning the reader, so the wording does not hold in
+      practice. New, minor, n=1 (12-04): the stub filename rule (target post's
+      slug) was caught only by validate:content, so the step 7 example may be
+      misread. A late tenant-glossary read blocked a first write on 12-06 (nit),
+      and ADR-0012 was read after writing. Could not tell from logs: step 8's tone
+      line, step 2's reading of five blog PR bodies, step 4's overlap grep,
+      whether blind readers kept to the three-paths rule (4 tool calls each). Role
+      and gist current (no change). Idea (kept): move the cheap second-reader
+      check to the draft stage before any fact-check, and in step 9 name
+      verdict-line.ts --review-call for the code-review arguments and say to
+      review once after the last edit and push; evidence is the wasted reply
+      fact-check on 12-04, the dead claim on 12-06 and the --review-call friction
+      on 12-04 and 12-05. Grade unchanged (routine). Next focus: step 8's tone
+      line, step 2's persona and PR-body reading, step 4's overlap grep and the
+      blind readers' tool calls, all needing transcripts, and whether step 12's
+      claim-check-before-reader sticks."

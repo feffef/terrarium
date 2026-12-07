@@ -12,19 +12,11 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-06"
-  text: "Clears the backlog by the owner's picks, with merged PRs and closed issues matching its reports. Builders often cannot be resumed, so it dispatches replacements, and an owner-waived edit inside an open prune trial is never noted in the trial."
-
+  date: "2026-12-07"
+  text: Triages the backlog and asks the owner only what it cannot settle, and its
+    last two runs matched GitHub. Resuming builder agents keeps failing, and its
+    notification step conflicts with the grilling step.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 10 runs, no revert. Verified,
-      repeated from the 10-25 and 10-26 notes: §4 push-from-worktree
-      conflicts with the harness (session_013QKXoGLaEHEJanyw5TrPqj,
-      session_01AEph4xtY5Zhm8GkQLqacrX) and §3 follow-up grilling sent
-      with tool calls (session_01PYyNMqrrDLZdXEej11LMzs). Filed as
-      #2577. Unverified: no log mentions check:worktrees. Grade/role
-      unchanged (specialist).
   - date: "2026-10-28"
     note: >-
       Behaviour check, 10 runs, all PRs merged. Unverified: whether
@@ -434,3 +426,36 @@ observations:
       isolated builders.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeQLGjsjapWXazd7Ci3 (12-04), session_013zxzeRsfePoV6gfiaYCKze (12-03) and session_013zxzeSgF5PfTZNKKh6o7Pf (12-03). I read QLjs's log in full and the others up to ruleUse. SKILL.md last changed in 71e24c69c (merged 085213efd, 12-01), so one text applies; the workflow script clear-backlog-build.js changed in f9d757b7b (#3897, 12-04 02:18Z), after the two 12-03 runs and before QLjs. Watch for 1, report line per issue matching GitHub: couldn't tell (the reports are not in the logs); the summaries match GitHub: QLjs #3912 and #3913 merged 22:06Z, #3887 and #3906 closed completed, #3729 open ready-for-human as logged; RsfePo #3889 to #3893 merged, #3815, #3846, #3795, #3864, #3867 closed; SgF5 #3886 merged, #3878 closed not_planned, #3876 open with \"[Wait until 2026-12-07]\". Watch for 2, each PR follows the owner's pick: held as far as logs and PR bodies show (#3912 cites Q4a; #3913 cites Q1b, Q2a, Q3b, Q6a; the .f-faint deviation is disclosed). Watch for 3, no merge of a Public-issue PR or one with a round-3 finding: held (all issue authors are feffef, OWNER; PR bodies list only round-1 findings). Delivery: both QLjs PR bodies carry the session header, a Human-only line and a gate line; logging preceded the first merge (ce0c7eea4 22:03Z before 22:06Z) and a re-log followed (36f4ce9b5). No revert (only follow-ups #3897, #3914). New findings: prune-trial handling is inconsistent (n=2): RsfePo's #3892 edited harvest/SKILL.md although .agents/prune-trials/2026-12-01-harvest.yml is open, with the owner's explicit inclusion in the PR body, while SgF5 held its harvest edit; the trial file does not mention #3892 (grep for 3892, 3815, gh api finds nothing), so its verdict will not see the change. Builders could not be resumed by SendMessage in QLjs and RsfePo (n=2, \"worktree not recorded, fence error\", moderate); the plain-Agent fallback in section 3 was used, costing replacement builders a transcript read. One-off frictions (n=1 each): the ADR-0017 guard blocked a PR body path in a shell variable; no CSS-injection option in scripts/ui/screenshot.ts; eval-in-page has no dark-scheme flag. Known repeats: read-first docs late (n=7 or more), low-yield review on small diffs, agent merges of prose-only PRs raising the ADR-0004 question. Role and gist current (role under 50 words, no ids). Grade unchanged. Idea: have the explore result run trial-territory.ts on each result's files and put any overlap into optionChecks so grilling asks it up front, and the owner can decide to note an in-trial edit in the trial file. Next focus: whether the trial file ever gets a note for an owner-waived edit like #3892, the subagent token bulk, and whether SendMessage resume of workflow builders fails every run (at least three consecutive)."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeQuJqEj8gXEu2yzFvw (12-06, whole log)
+      and session_013zxzeQLGjsjapWXazd7Ci3 (12-04, through frictions). SKILL.md
+      last changed 12-01 (71e24c69c, 085213efd), before both. No silent failure,
+      no missed invocation. Watch for: (1) one report line per issue matching
+      GitHub: could not tell, since final reports are not in the logs; the logged
+      states match GitHub (#3919 and #3918 closed completed, #3918 'already done
+      by #3921' merged 2026-12-05T08:30:07Z, #3729 open ready-for-human). One
+      mismatch: the log says #3729 was retitled to 2026-12-07, but its events show
+      12-07 at 07:42:22Z and a second rename to 2026-12-08 at 07:43:08Z, after the
+      log ended; who renamed it is unverified. (2) PRs follow the owner's recorded
+      pick: held. The 12-06 run opened no PR; the owner chose option a on both
+      questions and the #3919 and #3729 comments record it. The 12-04 run's #3912
+      and #3913 cited the owner's picks (earlier note, not re-checked). (3) No
+      merge of a Public-built PR or one with a round-3 finding: held. Delivery:
+      ADR-0027 steered correctly, since the harvest trial file existed during the
+      run and was left alone, then judged and deleted later in 96b65d59d. No
+      revert. Small inconsistencies, n=1: #3918 closed completed but still
+      labelled wontfix; #3919 closed but still ready-for-human. Known repeat:
+      SendMessage could not resume isolated builders on 12-04 ('worktree not
+      recorded, fence error'), third consecutive build run with it; late
+      read-first docs in both runs. New, n=1: section 2's 'notification, then only
+      the questions, no tool calls' conflicts with invoking grilling, which needs
+      a tool call; and the expected date for #3729's title is in no file, so about
+      four searches produced an estimate that moved within a minute. Explore
+      agents closing #3918 before the grilling phase is allowed by section 1. Role
+      and gist not re-opened beyond the earlier 'current' (unverified). Idea
+      (kept): when an issue title says Wait until, have explore print the owning
+      trial's judgeable-from date and the Routine's next fire time, extending
+      find-trial-window.ts, to end the estimate-and-retitle churn. Grade unchanged
+      (specialist). Next focus: the explore-to-build path on non-trivial branches,
+      the 12-04 ruleUse, subagent token bulk, and whether SendMessage resume of
+      workflow builders fails on every build run."

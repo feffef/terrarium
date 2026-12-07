@@ -9,17 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-06"
-  text: "Lands its inventory update as a merged PR each day with notes and summaries in the required shape. It still relays subagent counts without recounting them, and hand-written notes keep needing word-count rework."
-
+  date: "2026-12-07"
+  text: Checks each Skill against its recent runs and lands the Inventory update,
+    and the last run's PR held up. It still hits the same guard on its first
+    subagent call and relays subagent counts without rechecking them.
 observations:
-  - date: "2026-10-27"
-    note: >-
-      Behaviour check, 9 runs. Repeat on
-      #2472: session_01CKXPocBm85jSCheqepKn2v skipped first-push code-review. Minor: session_011Rbnf9T9YqNztEcWNXsHsF left a
-      humanPromptedClosures entry unexamined;
-      session_013SbWSgqz4tjVcTMz9vF1mu gave no orphanScan result in its
-      summary. Grade/role unchanged.
   - date: "2026-10-28"
     note: >-
       Behaviour check of 9 runs, 7 Inventory PRs merged (#2578, #2555, #2530,
@@ -412,3 +406,37 @@ observations:
       trimmed.
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeSmY5WhsyHodcLffzf (12-04 run, PR #3895). SKILL.md last changed 11-28 (757933c5d); the only listed change is the scorecard script (17767dcff, 11-29), so the text in effect is on disk. PR #3895 is merged (gh api: merged, commit 0bdaa0846); git diff of its parents lists 24 files, 9 routines and 15 skills, matching the log. A script over the 15 skill files at that commit found exactly one 12-04 note each, 379 to 491 words, each ending \"Next focus:\", and each auditSummary dated 12-04, two sentences, 25 to 38 words. The log's one-line follow-up is real (8ce6c5b31, one line in inspect-session.yml). The escalation comment 7397251512 on #3729 exists, opens with the run's header, adds new evidence and flags what is unverified. Glossary-first held again (GLOSSARY.md is first in docsRead) but per-write order is not visible. The subagent tally reconciles with the log (34 Agent calls: 16 denied, 16 run, 2 reviewers; my count from the log, not event by event). No revert: only later owner watchFor commits (c1b93cc6a, 000e74294, a49e19cfc). Known repeats: relaying subagent counts and findings without recounting (seventh consecutive run, the run's own moderate friction: \"Wrote most Inventory notes from subagent reports without recounting their counts, ids or tallies myself\"); the dispatch guard blocked every first Agent call because step 2 does not name dispatch-subagents (third sighting, 11-20, 12-03, 12-04, and again in this run, all 15 first dispatches were blocked until I read the Skill); git-conventions read after the first state-changing git command (nit); two word-count rework rounds (one note 31 words over, one 12 over); check-states flagging ordinary prose (nit). Roles at 50 to 52 words (glassbox-curate, harvest, prune-trial, log-session by whitespace count, an unreliable method) are unchanged since 12-03, so nothing enforces the limit. Role and gist read current (about 47 words, no ids). Grade routine, unchanged. Idea: have prune-observations.ts also flag any role over 50 words and any auditSummary that is not exactly two sentences; evidence: 12-03 and 12-04 both hand-fixed counts and four roles sit at 50 to 52. A second small idea: name dispatch-subagents in step 2, since the guard fires on every run. Next focus: per-write order of the glossary read against the first Inventory edit, and whether roles at 51 to 52 words get trimmed."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeNkwVc6CnwNsaL6aj7 (12-06, PR #3933); no
+      Watch for items, no non-using sessions, no SKILL.md change in the window.
+      Delivery held. PR #3933 is merged (merge 8dd0d666d, 26 files: 11 routines
+      and 15 skills, nothing else). A YAML script over the merged tree found 14
+      Skills with one 2026-12-06 note of 376 to 498 words, every note ending in
+      Next focus, every auditSummary dated 12-06 and two sentences of 33 to 42
+      words, inspect-session untouched, no role naming an id. Escalation: comment
+      7448690670 on #3876 exists with the run's header on line one; the log's
+      'second and third skip' claim there is unverified because the 12-04 run
+      entries were not opened. No revert in 14 days of git log. Glossary-first
+      held for the sixth run (layers/journal/GLOSSARY.md first in docsRead;
+      per-write order is not visible). Subagent tally reconciles with the log (32
+      Agent calls, 15 denied, 15 run, 2 reviewers). Not re-run: the step 3 signals
+      (121 merged PRs, 64 issues, zero orphans), taken from the run's own claim.
+      Known repeats: first Agent calls blocked by the dispatch guard because step
+      2 does not name dispatch-subagents (4th consecutive sighting), subagent
+      counts relayed without recounting (8th consecutive run, moderate),
+      git-conventions read after the first state-changing command, a
+      provenance-guard block on a body path in a shell variable, and hand-fixed
+      notes after check-states flagged four wrong issue states. Roles at 50 to 52
+      words (glassbox-curate, harvest, prune-trial, log-session) are unchanged
+      since 12-03, so nothing enforces the limit. New, n=1, outside the Skill
+      text: the first gate:scoped failed on a Journal e2e that reads a live code
+      span in the audit-docs observations; pruning removed the last old note
+      holding backticks, and the rerun cost about six minutes. Idea (kept): extend
+      prune-observations.ts to also flag roles over 50 words, auditSummary entries
+      that are not exactly two sentences, and a prune that removes the last
+      backtick-bearing note; and name dispatch-subagents in step 2. This run
+      repeats the dispatch-guard friction too (see the run's own log). Role and
+      gist current. Grade unchanged (routine). Next focus: per-write order of the
+      glossary read against the first Inventory edit; whether the four 50 to 52
+      word roles get trimmed; open the 12-04 glassbox-curate run entries to
+      confirm the #3876 quotes."

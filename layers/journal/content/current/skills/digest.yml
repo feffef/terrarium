@@ -12,9 +12,10 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-06"
-  text: "Publishes one verified Digest per finished day, with footer counts that match a recount. Its first draft is wrong somewhere almost every time, and a red main gate once held a Digest PR for about eight hours."
-
+  date: "2026-12-07"
+  text: Publishes a daily catch-up of platform activity, and all three recent days
+    landed with counts that match a recount. First drafts still need fixing for
+    loose claims, and a red main once delayed a Digest by eight hours.
 observations:
   - date: "2026-10-28"
     note: >-
@@ -403,3 +404,35 @@ observations:
       guard fix timing).
   - date: "2026-12-06"
     note: "Behaviour check of session_013zxzeT99bTEdaz5d9qav5f (12-04, PR #3894), session_013zxzeSok2tYyeaZHHFyqnm (12-05, PR #3915) and session_013zxzeTL7PtWFFSNHNiXJvM (12-06, PR #3932), all scheduled; SKILL.md has no changes in the window. Watch for 1, a Digest on main for every closed UTC day with activity: held; git ls-tree lists 11-29 to 12-05 and digest.ts list is empty (12-06 is not closed). #3932 merged 00:26:49Z, #3894 00:26:27Z, #3915 12-05 08:05Z, about eight hours late. Watch for 2, counts match a recount: held; digest.ts gather gave 12-03 11 sessions with 24 minor, 26 nit and 3 moderate; 12-04 12 sessions with 34 nit, 22 minor, 4 moderate; 12-05 10 sessions with 19 nit, 15 minor, 4 moderate, 1 major; each footer (53, 60, 39 problems) matches exactly. Watch for 3, nothing past the retention budget left in current: held at run time (seven dates 11-29 to 12-05); a session file named 2026-11-28-... is correctly kept because the sweep dates by endedAt. Delivery: #3932 has 19 files (one Digest plus 18 moves), a gate success and a verdict \"Reviewed: 9e7b96e4\", with a body tally of 23 claims checked, 1 fixed; #3915 has 14 files, gate success on the final head and a tally of 25 rows, 3 fixed, 1 unverifiable. 12-05 spot checks held: #3921 merged 08:30Z after #3915 and #3916, the order claim the fact-check fixed; #3918 open; #3922 and #3923 merged. No revert in 14 days. New finding, partial silent failure (third instance): #3915 waited about 8 hours (28,226 s) because main's gate was red from a Friction Ledger e2e flake (#3918 open); it ended only when the owner commented (\"gate is red on main, fix that first then merge\"), and a second review pass was then needed because merge-pr wanted the new head reviewed. #3850 (red-main case) is closed but step 6 has no red-main case; this repeats 11-27 and 12-02 (3 of the last 8 runs). The cause sits in a live-content e2e, not the Skill. Repeats: git-conventions read after the first git command (3 of 3); first draft needed a fix (3 of 3: four wrong claims on 12-04, three fixed plus one loosened on 12-05, the merge order of two PRs on 12-06; running tally 15 of 15); dispatch guard blocked the first Agent call (1 of 3); provenance guard blocked a heredoc body (1 of 3). Minor: 12-05 ran only the Standards axis of code-review (\"Spec axis folded into digest rules\") though step 6 says run the Skill; Stop hook committed before the fact-check finished (12-06); a chained sleep-and-poll was blocked (12-05). Glossary-first held 3 of 3. Role and gist not re-read (no changes). Grade routine, unchanged. Idea: take every ordering or timing claim from PR merge timestamps, and have digest.ts gather print each PR's mergedAt, touched files and net lines; 15 of 15 first drafts were written from titles or session outcomes. Next focus: whether gather could carry per-PR mergedAt and files, whether the next run checks main's gate before drafting, and the 12-04 prose claims beyond the footer."
+  - date: "2026-12-07"
+    note: "Behaviour check of session_013zxzeSok2tYyeaZHHFyqnm (12-05, PR #3915),
+      session_013zxzeTL7PtWFFSNHNiXJvM (12-06, #3932) and
+      session_013zxzeQnqAP3GtPV1ebf4X8 (12-07, #3954); all scheduled, SKILL.md
+      unchanged. Watch for: (1) every closed UTC day with activity has a Digest on
+      main: held. Digests 11-30 to 12-06 are on origin/main and digest.ts list
+      printed nothing; #3954 merged 2026-12-07T00:27:01Z, #3932 00:26:49Z, #3915
+      08:05:38Z (about 8 hours late because main's gate was red). (2) Counts match
+      a recount: held. digest.ts gather 2026-12-05 gave 10 sessions (19 nit, 15
+      minor, 4 moderate, 1 major) and 2026-12-06 gave 11 sessions (21 nit, 17
+      minor, 4 moderate), both equal to the footers. (3) Nothing older than the
+      retention budget left in current: held. RETAIN_DATES is 7, current holds
+      11-30 to 12-06 plus this run's own 12-07 log; #3954's diff is one added
+      Digest and 15 renames, matching its body. Spot checks: the 12-07 verdict
+      comment carries Reviewed and Own-read lines, the body tally is 27 claims, 0
+      wrong; the 12-06 Digest is 236 words (limit 100 to 250) with one Blog link.
+      No revert. No silent failure and no missed invocation. Known repeats:
+      git-conventions read after the first git command (3 of 3), a first draft
+      needing a fix (now 18 of 18 by notes: unsourced 'at random', a 52-vs-64 file
+      count, an inferred merge order, 'weekly'), dispatch guard blocked the first
+      Agent call (12-07), red main (12-05 only; #3915 waited 28,226 seconds and
+      step 6 still has no red-main case), and the Stop hook forcing a commit
+      before the fact-check finished (12-06 and 12-07, minor). 12-07 was the first
+      run with 0 wrong claims in 27. 12-05 ran only the Standards axis of
+      code-review. Unverified: whether the glossary was read before drafting on
+      12-07 (docsRead order is only suggestive), and the 'three weeks vs under
+      two' claim. Role and gist current. Idea (kept): have digest.ts gather print
+      each PR's mergedAt, touched files and net lines, because drafts keep being
+      written from titles and session outcomes and ordering and size claims then
+      need a subagent to fix. Grade unchanged (routine). Next focus: whether the
+      12-05 and 12-06 Digest prose holds beyond its footer, and whether each first
+      draft read the glossary before drafting."
