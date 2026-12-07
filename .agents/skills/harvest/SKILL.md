@@ -64,8 +64,9 @@ none, both.
      names the one it replaces. A learning passes when its home doc lacks the
      fact and two sessions raised it or it cost one a wrong turn.
    - **Unacted.** Run `harvest block <extract.json> <n> [n...]` for the
-     cluster's entries and read its stderr: the source sessions' summaries,
-     frictions, `prs` and outcome do not show the session already did it.
+     cluster's entries; its stderr gives the source sessions' summaries,
+     frictions, `prs` and outcome. Pass only if none shows the session already
+     did it.
 4. **File one Seedling per passing cluster,** at most 10 in total and, when
    harvesting both kinds, 5 per kind (the other kind fills what one leaves
    unused). At most 3 are workflow clusters. A cluster that mixes kinds counts
