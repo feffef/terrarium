@@ -87,3 +87,8 @@ occurrences:
     severity: nit
     description: "Stop hook asked to commit and push while the fact-check subagent was still running, so I committed the Digest before the check finished and needed a second commit for the fix."
     solution: "Have the Stop hook skip when a subagent is running, or commit after the fact-check."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: minor
+    description: "Stop hook asked to commit and push before the fact-check and review finished, forcing an amend and a follow-up commit."
+    solution: "Digest Skill could say commit locally early and push after review."

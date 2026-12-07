@@ -76,3 +76,8 @@ occurrences:
     severity: minor
     description: "A 60-file ledger-only PR fails the simple-change test, so it cost two review subagents (about 170k tokens) though the diff is generated and spec-checked by the survey."
     solution: "Let pr-workflow.md treat a ledger-only PR that the ledger-set and prune scripts produced and that the content spec passes as a simple change."
+  - session: session_013zxzeSnHizkwLBirjYnGjb
+    date: "2026-12-06"
+    severity: minor
+    description: "A ledger-only 20-file append PR fails the simple-change test, so it needed two review subagents (about 160k tokens) for generated data."
+    solution: "Let the simple-change test exempt script-generated ledger-only diffs, or point §5 at a cheaper review."

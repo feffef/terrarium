@@ -183,3 +183,8 @@ occurrences:
     severity: nit
     description: "Ran the code-review Skill with args lacking the head sha; the review-call guard blocked it until I used the verdict-line.ts --review-call output."
     solution: "Run verdict-line.ts --review-call first, every time, and paste its args whole."
+  - session: session_013zxzeSnHizkwLBirjYnGjb
+    date: "2026-12-06"
+    severity: nit
+    description: "First code-review Skill call was blocked for missing head sha in args; I had run verdict-line --review-call but not pasted its output."
+    solution: "Run verdict-line.ts --review-call before the first code-review call, as pr-workflow step 3 says."

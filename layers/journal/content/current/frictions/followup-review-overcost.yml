@@ -73,3 +73,8 @@ occurrences:
     severity: minor
     description: "Ran three code-review rounds (six subagents) on a 12-line YAML change; rounds two and three returned mostly judgement calls while the PR waits for a human merge anyway."
     solution: "Cap review at one round for a human-merge Inventory change and list the open judgement calls in the PR for the owner."
+  - session: session_013zxzeSZW2sAob3anTJKhbh
+    date: "2026-12-06"
+    severity: minor
+    description: "A prune-trial run that finds no prune worth a trial still needs a PR with code-review and a full gate for a data-only verdict diff (3 deletions, 4 ledger edits)."
+    solution: "Let a verdict-only diff of trial-file deletions and ledger status changes count as a simple change."

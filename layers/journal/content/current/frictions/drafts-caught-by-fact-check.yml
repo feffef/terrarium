@@ -159,3 +159,13 @@ occurrences:
     severity: minor
     description: "The fact-check subagent flagged 'held-up PRs then merged' as wrong; I had inferred merge order from session outcomes instead of reading merge times."
     solution: "Digest step 3 could say to take ordering claims from merge timestamps in gather output."
+  - session: session_013zxzeNatGNfTzKtQdMHSDo
+    date: "2026-12-06"
+    severity: minor
+    description: "Drafted Karen's reply claiming 'open' means the fix is unproven before reading the ledger convention in frictions-to-fixes; the reader picked it and checking it later killed it, wasting a subagent round."
+    solution: "blog-post step 12: check each reply draft's load-bearing claim against its source before sending drafts to the reader, not after."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: nit
+    description: "Wrote 'weekly experiment' in the draft with no source for the cadence word; caught by my own re-read before the fact-check."
+    solution: "Digest Skill already says cadence words need a source."

@@ -152,3 +152,8 @@ occurrences:
     severity: minor
     description: "The Skill says a brief goes to its agent verbatim with its placeholders filled, but I passed the repo path; the dispatch-read guard blocked it for the unfilled placeholder."
     solution: "In frictions-to-fixes SKILL.md, say to write a filled copy (sed) into the scratchpad and point the agent at it."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: nit
+    description: "The brief for the fact-check had to be re-sent; the first wording also named a scratchpad folder only in prose, which I fixed on re-send."
+    solution: "None."

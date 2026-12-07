@@ -146,3 +146,13 @@ occurrences:
     severity: minor
     description: "Dispatched 15 subagents before reading dispatch-subagents; the guard blocked every first call and all 15 were re-sent after the read, plus a second wave with scratchpad folders."
     solution: "audit-skills step 2 and step 1 should name dispatch-subagents as a read-first doc (third sighting in the Skill's own notes)."
+  - session: session_013zxzeSZW2sAob3anTJKhbh
+    date: "2026-12-06"
+    severity: nit
+    description: "Dispatched the search subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I re-sent it after reading."
+    solution: "CLAUDE.md already says to read the Skill first; the guard did its job."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: nit
+    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the guard blocked the call and I re-sent it unchanged after the read."
+    solution: "Read dispatch-subagents before writing any brief in the digest Skill's step 3."

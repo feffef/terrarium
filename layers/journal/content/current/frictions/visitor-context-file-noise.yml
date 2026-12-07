@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "The ideas.ts list for the context file includes ideas the content already satisfies, so the editor re-checked pages to find which were stale."
     solution: "Have .agents/skills/visitor-loop/scripts/ideas.ts or the Skill's context step mark ideas shipped before handing them to informed visitors."
+  - session: session_013zxzeS3cveoroPaqPXVGAg
+    date: "2026-12-06"
+    severity: nit
+    description: "The ideas list put into the context file held a stale idea (Previous and Next lesson links, marked not checked) that already exists; the UI tester had to verify it."
+    solution: "In .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 2, have the run check one-line existence claims before passing ideas to informed lenses, or mark stale ideas."

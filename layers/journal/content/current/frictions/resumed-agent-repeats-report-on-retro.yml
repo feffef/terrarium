@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "A resumed UI tester answered the retro question by re-sending its visit report, so I had no retro from it."
     solution: ".agents/skills/visitor-loop/SKILL.md step 5: say to reply with the retro only, not repeat the report."
+  - session: session_013zxzeS3cveoroPaqPXVGAg
+    date: "2026-12-06"
+    severity: nit
+    description: "The content editor's retro reply was its earlier full report re-delivered, so one visitor gave no retro; I also tried a foreground sleep that the harness blocked."
+    solution: "In .agents/skills/visitor-loop/SKILL.md step 5, say to wait for the retro by ending the turn, and to treat a re-sent report as no answer."

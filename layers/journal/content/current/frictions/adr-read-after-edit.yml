@@ -122,3 +122,13 @@ occurrences:
     severity: nit
     description: "Edited tests/README.md and journal GLOSSARY.md before the ADR-0004 and ADR-0008 reads their hooks demanded; both loaded only after the edit."
     solution: "Load adr-0004 when reading tests/README.md, or accept the late read; the ADRs showed the edits were right."
+  - session: session_013zxzeSZW2sAob3anTJKhbh
+    date: "2026-12-06"
+    severity: nit
+    description: "Edited dispatch-subagents SKILL.md before reading ADR-0005 and ADR-0027; the post-edit hook asked for them. The edit was reverted anyway."
+    solution: "Read the governing ADRs before the first edit of a Skill."
+  - session: session_013zxzeSrUF17nKdKuTzrifi
+    date: "2026-12-06"
+    severity: minor
+    description: "Edited four governed files before their rules loaded; PostToolUse hooks then demanded reading ADR-0005/0015/0022/0027 after the fact, and the tenant-glossary guard blocked two edits."
+    solution: "Read the glossary and ADRs a file's rule names before the first Edit; a scheduled doc sweep touches many governed paths, so audit-docs could say so in its step 4."

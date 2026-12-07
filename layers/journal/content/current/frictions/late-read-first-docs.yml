@@ -535,3 +535,28 @@ occurrences:
     severity: nit
     description: "I ran git and GitHub-adjacent scripts before reading docs/agents/git-conventions.md, as a hook reminded afterwards; the commands (checkout --detach, fetch) were harmless."
     solution: "Skill step 1 could name git-conventions.md for the fresh-checkout step."
+  - session: session_013zxzeQuJqEj8gXEu2yzFvw
+    date: "2026-12-06"
+    severity: nit
+    description: "Ran gh api reads before reading docs/agents/github-integration.md; a hook reminded me after the first call. No harm, the calls were plain REST reads."
+    solution: "Read the doc at the start of any clear-backlog run."
+  - session: session_013zxzeS3cveoroPaqPXVGAg
+    date: "2026-12-06"
+    severity: nit
+    description: "Ran git log and diff style commands before reading docs/agents/git-conventions.md; a hook reminded me afterwards. No wrong conclusion came of it."
+    solution: "No change needed; the hook reminder works. The doc showed my calls were right."
+  - session: session_013zxzeQnqAP3GtPV1ebf4X8
+    date: "2026-12-07"
+    severity: nit
+    description: "Ran gh api and git status reads before reading git-conventions.md and github-integration.md; later read them. Commands were read-only."
+    solution: "Hooks already remind; none needed."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: nit
+    description: "Read github-integration.md and git-conventions.md after my first gh and git commands, because the audit-skills Skill does not name them."
+    solution: "Name both docs at the head of audit-skills step 4 and step 6."
+  - session: session_013zxzeRVAJF1FyVDiit7DxN
+    date: "2026-12-06"
+    severity: minor
+    description: "Ran git log and gh api issue reads before reading git-conventions.md and github-integration.md; the hooks reminded me afterwards. I read git-conventions.md only after, and never read github-integration.md whole."
+    solution: "Read both docs at step 1 of a harvest run; the read-first hints fire only after the first call."

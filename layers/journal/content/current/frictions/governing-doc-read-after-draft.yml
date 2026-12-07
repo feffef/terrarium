@@ -171,3 +171,13 @@ occurrences:
     severity: nit
     description: "Retro, hook builder: hooks demanded late reads (tenant-glossary guard blocked the Glass Box edit until the GLOSSARY was read; ADR-reading prompts after edits)."
     solution: "The brief could name the likely reads up front; small cost."
+  - session: session_013zxzeSrUF17nKdKuTzrifi
+    date: "2026-12-06"
+    severity: minor
+    description: "Edited four governed files before their rules loaded; PostToolUse hooks then demanded reading ADR-0005/0015/0022/0027 after the fact, and the tenant-glossary guard blocked two edits."
+    solution: "Read the glossary and ADRs a file's rule names before the first Edit; a scheduled doc sweep touches many governed paths, so audit-docs could say so in its step 4."
+  - session: session_013zxzeNatGNfTzKtQdMHSDo
+    date: "2026-12-06"
+    severity: nit
+    description: "First write of the post was blocked by the tenant-glossary guard because I had not read layers/blog/GLOSSARY.md; the retry cost one turn."
+    solution: "Have the blog-post Skill's step 7 name layers/blog/GLOSSARY.md as required reading before saving."

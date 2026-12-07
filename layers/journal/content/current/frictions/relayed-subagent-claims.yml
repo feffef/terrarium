@@ -88,3 +88,8 @@ occurrences:
     severity: moderate
     description: "Wrote most of the 14 observation notes from subagent reports and only spot-verified the #3876 evidence; check-states then flagged four wrongly worded issue states and I hand-fixed notes and one that ran 504 words."
     solution: "Extend prune-observations.ts or a check script to flag over-length notes and roles over 50 words so hand counting is unnecessary, as the Skill's earlier notes already suggest."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: minor
+    description: "Relayed most subagent counts and verdicts into notes without recounting; I spot-checked only the PR 3934 commit list, issue states and word counts."
+    solution: "Known repeat; a script that recomputes the cited counts would replace the manual trust."

@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "Merging main into the branch to sync after the fix added two session-log files to the diff since the reviewed sha, so merge-pr refused the own-read verdict and a second full code-review was needed."
     solution: "merge-pr could ignore files the base merge brought in, or the doc could say to merge main before the first review."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: minor
+    description: "Posted an Own-read verdict on a 25-file Inventory diff; merge-pr refused because own-read covers only a simple diff of at most 2 files, costing a code-review round."
+    solution: "pr-workflow step 4 should state the simple-diff size bound next to --own-read, or verdict-line --own-read should refuse a large diff before posting."

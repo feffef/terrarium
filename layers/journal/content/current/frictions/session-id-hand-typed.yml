@@ -89,3 +89,13 @@ occurrences:
     severity: minor
     description: "Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it."
     solution: "Take the id from get_session or the Claude-Session trailer, never retype it."
+  - session: session_013zxzeRVAJF1FyVDiit7DxN
+    date: "2026-12-06"
+    severity: minor
+    description: "Typed this session's id from memory into ten Seedling bodies; the provenance guard blocked the first five posts and the bodies were redone with the resolved id."
+    solution: "body-template.md could say to copy the id from the guard's message or the attribution reminder, and check-body could reject an id that is not this session's."
+  - session: session_013zxzeQVNBBbNZ2fSASp48S
+    date: "2026-12-07"
+    severity: nit
+    description: "Typed my session id by hand into the first issue header and got it wrong; caught by reading get_session before posting."
+    solution: "check-body or the Skill should fill the header from the session, not from typing."

@@ -100,3 +100,8 @@ occurrences:
     severity: nit
     description: "Brief names launchChromium() but not its return shape, so the UI tester grepped chromium.ts to learn it returns a browser."
     solution: "Add a six-line skeleton to docs/agents/verifying-ui-changes.md, or one line in visitor-brief.md."
+  - session: session_013zxzeS3cveoroPaqPXVGAg
+    date: "2026-12-06"
+    severity: minor
+    description: "The brief's clipped-content scan flags every Shiki span inside a scrollable pre; the UI tester spent two extra scripts separating real faults from noise."
+    solution: "In .agents/skills/visitor-loop/visitor-brief.md clipped-content bullet, add: skip descendants of an element that scrolls on its own, and report pre scrollWidth over clientWidth with tabindex instead."
