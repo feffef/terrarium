@@ -34,7 +34,7 @@ the tests a new Campaign disturbs.
    prints `ok` and the % funded matches the intended state.
 4. **Add the people and chatter.**
    - Inventor: reuse one, or add `inventors/<slug>.yml` (a one-sentence bio in
-     the voice, a portrait ≤ 4096 B on a 100×100 viewBox, tokens only).
+     the voice, a portrait on a 100×100 viewBox, tokens only).
    - Live or Ended: `comments/<slug>.yml` with 5–10 comments, some with one
      level of Inventor replies (`inventor: true`), and 2–3 Updates in
      `updates/<slug>.yml`, each dated within the Campaign's timeline.
@@ -107,8 +107,8 @@ published offset and the Campaign's launch and end offsets, not the clock.
 
 ## Categories and Promotions
 
-A new category is `categories/<slug>.yml`: `name`, a `blurb`, an icon ≤ 1024 B
-on a 24×24 viewBox, and an `order`; the header menu and Discover pick it up. Its
+A new category is `categories/<slug>.yml` with an icon on a 24×24 viewBox; the
+header menu and Discover pick it up. Its
 blurb follows the shelf-label pattern — a plain scope, then one dry qualifier;
 read the existing ones in `layers/tinkerfund/content/prod/categories/*.yml`. The
 shelves and the inventions each invites:
@@ -124,13 +124,11 @@ shelves and the inventions each invites:
 | Sleep | measuring the unmeasurable |
 | Pets | human logic imposed on cats |
 
-A Promotion (`promotions/<slug>.yml`) targets one Campaign or the whole shop, as
-a percentage or a fixed EUR amount, from `start` to an optional `end`; a `code`
-is upper-case, and at most one code applies per checkout. Its title and
-`description` read like a real shop's offer.
+A Promotion (`promotions/<slug>.yml`) targets one Campaign or the whole shop. At
+most one code applies per checkout. Its title and `description` read like a real
+shop's offer.
 
-A `bundle: { min, campaigns? }` Promotion takes its percentage off each Pledge
-once `min` Campaigns get Rewards or Add-ons in one checkout. It has no `code` and
-no `campaign`; `campaigns` limits it to the ones listed (at least `min`), which
-then carry a Deal badge while enough of them are Live. `validate:content` checks
-these rules. Keep prod to one shop-wide bundle.
+A `bundle` Promotion takes its percentage off each Pledge once `min` Campaigns
+get Rewards or Add-ons in one checkout; `campaigns` limits it to the ones listed,
+which then carry a Deal badge while enough of them are Live. Keep prod to one
+shop-wide bundle.
