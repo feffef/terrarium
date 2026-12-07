@@ -28,6 +28,10 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 
+### Stale or missing
+
+- Auditing docs against code: instruction prose points to the file that holds a value (an enum, a size limit) instead of copying it, and a sweep checks that the pointers still resolve. Nearest page: *Decision records* (`terrarium-practice/20.decision-records.md`, its "One home per fact" bullet). Commits 0abee5197, 5425a3a0e.
+
 ### Claims to check
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
