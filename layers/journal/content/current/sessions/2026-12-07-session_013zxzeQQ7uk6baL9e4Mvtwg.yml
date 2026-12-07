@@ -1,0 +1,154 @@
+schemaVersion: 1
+session: session_013zxzeQQ7uk6baL9e4Mvtwg
+startedAt: 2026-12-07T17:06:22Z
+endedAt: 2026-12-07T17:13:52Z
+kind: autonomous
+goal: Harvest the last week's ideas and learnings into Seedlings
+status: completed
+outcome: "Two Seedlings filed (#3971, #3972) from 30 clusters; no PR"
+summary: "Scheduled harvest run, agent-initiated with no human prompt. Extracted 50 entries (28 ideas, 22 learnings), read the whole list and the 1580-line digest, and clustered all entries into 30 clusters. Two passed and filed as Seedlings, #3971 (Atlas links under 24px at 390px, which I measured myself in a dev preview) and #3972 (homepage of-the-day cards omit the page description). 28 dropped, mostly because an open or closed issue, a Ledger entry, an owner ruling or the simplifying test already covered them. The retro found no new candidate; the one real gap (no stopped line for an exhausted list) is held by #3729. Changed nothing in the repo."
+prs: []
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled task itself
+  - name: close-session
+    reason: closing the run
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git log and a preview start before reading git-conventions.md and verifying-ui-changes.md; the hooks pointed to them only afterwards.
+    solution: Read the named doc before the first git or UI probe step.
+    severity: nit
+  - description: Step 2's stopped line allows only quota or 30 clusters, but the list ran out first, so I wrote free text that check-clusters accepts.
+    solution: "Held by open #3729; a list-exhausted form would fit."
+    severity: minor
+  - description: I guessed a cluster's distinct-session count and check-clusters rejected it once; the count came from a jq query on the extract.
+    solution: Have harvest list print the session count per entry group.
+    severity: nit
+  - description: I only grepped triage-labels.md and issue-tracker.md instead of reading both before filing, though step 4 asks to read them.
+    solution: Read both whole once before the first post.
+    severity: minor
+durationSec: 450
+models:
+  claude-sonnet-5-5: 78
+toolCounts:
+  Bash: 35
+  Read: 7
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: Seedlings only, no build"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header and body file via Write first
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: missed
+        why: "late: probed pages before reading doc"
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-tde57x
+entrypoint: remote_trigger
+cliVersion: 2.1.337
+trigger: harvest
+learnings:
+  - Measuring tap sizes on a Tenant needed a dev server and a Playwright probe, about 5 minutes, before a Seedling could cite real counts.
+landedBy: Stop
