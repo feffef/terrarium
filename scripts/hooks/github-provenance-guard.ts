@@ -286,7 +286,14 @@ function fileBody(path: Pick<Token, 'text' | 'dynamic'>, cwd: string | undefined
   if (cwd === undefined && !isAbsolute(path.text)) return { uninspectable: `\`${path.text}\` is relative to a directory the guard cannot follow` }
   try {
     return { text: readFileSync(resolve(cwd ?? '/', path.text), 'utf8') }
-  } catch {
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'ENOENT') {
+      return {
+        uninspectable:
+          `\`${path.text}\` does not exist yet; a file written in the same command is never created, ` +
+          'because the guard blocks the command first. Write it first (Write tool or an earlier Bash call), then run `gh api` alone',
+      }
+    }
     return { uninspectable: `\`${path.text}\` could not be read` }
   }
 }
