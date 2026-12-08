@@ -20,7 +20,8 @@ const gloss = computed(() => middenGlossFor(props.term))
   all: unset;
   cursor: help;
   /* WCAG 2.5.8 (#3969): padding grows the tap area; the dotted line is a
-     background so it stays at the text, not the padding edge. */
+     background so it stays at the text, not the padding edge (its 4px offset
+     equals padding-block). */
   padding-block: 4px;
   margin-block: -4px;
   background: linear-gradient(90deg, var(--midden-accent) 50%, transparent 0)
