@@ -30,24 +30,30 @@ no pilot.
 
 ## 3. Write the brief
 
-The subagent sees none of your context, so the brief is self-contained.
-Re-read it before dispatching: every `{…}` filled, every path existing and
-repo-relative, every value copied from its source. Include every line that
-applies.
+The subagent sees none of your context. Before dispatching, re-read the brief:
+every `{…}` filled, every path real and repo-relative, every value copied from
+its source, never from memory. Paste in what you already hold (counts, fetched
+sources, a named file); for a review give the path of a draft to `Read`, never
+its content, and scope a blind reviewer to named paths. Name the relevant ADR
+for routing or architecture work. Give a size ceiling for a "simple" fix
+("under ~50 lines, one new test") and have the agent report back rather than
+exceed it. Include CLAUDE.md's "Every subagent brief" asks. Let it refuse a
+listed item with proof; a proven refusal is a finding about the list, so don't
+re-dispatch it.
 
 **Git and checkout**
 - Run git as `git -C <worktree-root> ...` with literal paths (no `$VAR`); if the
-  worktree guard still blocks one, run one git command per Bash call
+  worktree guard still blocks, one git command per Bash call
   (`docs/agents/environment-caveats.md`). Run `pnpm install` in the worktree first.
 - Pin the SHA to work from (`origin/<default-branch>` if none); the agent checks
   HEAD matches and re-branches if not (issue #1420). Agents sharing one checkout
-  each get an explicit SHA.
+  each get their own SHA.
 - Never move a checkout someone else is on. A review or read-only agent reads
   with `git show <sha>:<path>` or `git diff` (never the branch name), or checks the PR's SHA out detached
-  in its own worktree; outside that worktree it never runs `checkout`, `switch`
-  or `reset`, and its brief says so. To experiment, it copies a file aside.
+  in its own worktree, and never runs `checkout`, `switch` or `reset` elsewhere;
+  say so in its brief. To experiment, it copies a file aside.
 - Impl agents on the branch you have checked out: detach your checkout first and
-  re-sync after hand-back. Each agent bases on a fresh `origin/<branch>`, with no
+  re-sync after hand-back. Each bases on a fresh `origin/<branch>` with no
   same-named local branch.
 
 **Stranding**
@@ -56,36 +62,27 @@ applies.
   harness refuses a subagent's Write of report files.
 - Create the agent's scratchpad subfolder first (CLAUDE.md); a shared name
   collides silently.
-- Tell it to run every check in the foreground (a guard denies a subagent's
-  background run). If one may outlast a call, name a log-file marker as the done
-  signal and resume with `SendMessage`, pasting the log's real tail.
-- Launch at most (20 − running) agents and wait for each notification. After a
-  user interrupt, check agents are alive before reporting them running.
+- It runs every check in the foreground (a guard denies a subagent's background
+  run). If one may outlast a call, name a log-file marker as the done signal and
+  resume with `SendMessage`, pasting the log's real tail.
+- Launch at most (20 − running) agents and wait for each notification; after a
+  user interrupt, check they are alive before calling them running.
 - Run at most 2 full gates at once in one container (`pnpm gate:scoped` waits for
   a slot; plain `pnpm gate` does not); rerun an exit-137 run alone first.
-- A screenshot agent shoots once `pnpm build` succeeds, reads at most about 12
-  images, and stops and reports at the first image "request limit" error.
+- A screenshot agent shoots once `pnpm build` succeeds, reads about 12 images at
+  most, and stops at the first image "request limit" error.
 
 **Scope and trust**
-- Include the asks in CLAUDE.md's "Every subagent brief" bullet.
 - Impl agents never call `merge-pr.ts`, whatever the brief says, and neither run
   `close-session` nor spawn subagents (run any nested dispatch yourself). They
-  hand back a committed, green, unpushed branch. You run `/code-review` on its
-  worktree with the args `verdict-line.ts --review-call` prints there
+  hand back a committed, green, unpushed branch. You run `/code-review` on
+  its worktree with the args `verdict-line.ts --review-call` prints there
   (`pr-workflow.md`, "Review before opening the PR"), resume the agent for every
   fix, later ones included, and review again; once clean, push
   (`git -C <worktree> push origin HEAD:<branch>`), open and land the PR.
 - A reply that must outlive your context (a pool, or a review others read):
   `pnpm exec tsx scripts/session/save-handback.ts <agent-id> <out>`, never
-  retyped. A read-only reply already in context needs no file.
-- Give a size ceiling for a "simple" fix ("under ~50 lines, one new test") and
-  tell the agent to report back rather than exceed it.
-- Name the relevant ADR when the work touches routing or architecture.
-- Allow a listed item to be refused with proof; a proven refusal is a finding
-  about the list, so don't re-dispatch it.
-- Paste in what you already hold (counts, fetched sources, a named file). For a
-  review, give the path of a draft file to `Read`, never its content; scope a
-  blind reviewer to named paths rather than banning `Read`.
+  retyped.
 
 ## 4. Check for same-file collisions
 
