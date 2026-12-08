@@ -49,11 +49,6 @@ occurrences:
     severity: minor
     description: "A 560-line Read of the harvest digest exceeded the token cap and cost a retry; the Skill gives no page size for the digest."
     solution: "State a page size of about 300 lines in step 3."
-  - session: session_013zxzePy1ZjrPSpQ5fDkVkz
-    date: "2026-11-23"
-    severity: minor
-    description: "harvest evidence printed 413 lines and only ten tracker hits per group, so most of the tracker could not be read hit by hit."
-    solution: "Let evidence print only hits matching two keywords, or let a group be narrowed to open or recent issues."
   - session: session_013zxzePtYAwKa616ChAQJrN
     date: "2026-11-29"
     severity: minor

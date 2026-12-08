@@ -8,16 +8,6 @@ related:
   - entry: merge-pr-review-args-refusal
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
 occurrences:
-  - session: session_013zxzeRQQomSvhPo9RWTEkC
-    date: "2026-11-23"
-    severity: nit
-    description: "First code-review call lacked the head sha and the guard blocked it; I reran with the printed args."
-    solution: "Run verdict-line.ts --review-call before invoking code-review."
-  - session: session_013zxzeT6Ss7hjULbaTx2PS2
-    date: "2026-11-23"
-    severity: nit
-    description: "My first code-review call was blocked by the Review-call sha guard because I passed 'origin/main' without the printed head sha."
-    solution: "The Skill step that tells me to run verdict-line.ts --review-call should say to paste its args whole, as the guard does."
   - session: session_013zxzeSk9yTcNdyR7eowQqV
     date: "2026-11-24"
     severity: nit
@@ -188,3 +178,28 @@ occurrences:
     severity: nit
     description: "First code-review Skill call was blocked for missing head sha in args; I had run verdict-line --review-call but not pasted its output."
     solution: "Run verdict-line.ts --review-call before the first code-review call, as pr-workflow step 3 says."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: nit
+    description: "Called code-review with args lacking the head sha; the review-call guard denied it until I pasted the printed args."
+    solution: "Run verdict-line --review-call first, as the doc says."
+  - session: session_013zxzeRgNjo3s9vSugHkYeX
+    date: "2026-12-07"
+    severity: nit
+    description: "The first code-review call was blocked by the sha guard because I passed only the fixed point and not the printed review-call args."
+    solution: "The skill listing could say to paste verdict-line.ts --review-call output whole, which docs/agents/pr-workflow.md already says."
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    date: "2026-12-07"
+    severity: nit
+    description: "A backgrounded gate command with a trailing & and a code-review call without the head sha were each blocked by guards and had to be resent."
+    solution: "Copy the printed --review-call args whole and pass run_in_background alone."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "Three guard blocks cost one retry each: code-review call without the head sha, a PR body edited with sed in the same command that sent it, and a sleep-based wait."
+    solution: "Paste verdict-line args whole, write bodies in an earlier call, and wait via background notification."
+  - session: session_013zxzeSMh839GGwG639c1n7
+    date: "2026-12-07"
+    severity: nit
+    description: "First code-review call omitted the head sha in args and the guard blocked it; one retry with the printed args fixed it."
+    solution: "Paste verdict-line.ts --review-call output whole at the first call."

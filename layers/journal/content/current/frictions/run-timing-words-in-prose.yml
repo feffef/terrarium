@@ -6,11 +6,6 @@ status: open
 notes: |-
   2026-11-17 design: no change: validate-skill-cadence.ts is the mechanism and caught both in seconds; a doc line would land in a Human-only rule for a self-correcting nit.
 occurrences:
-  - session: session_013zxzeRQQomSvhPo9RWTEkC
-    date: "2026-11-23"
-    severity: minor
-    description: "gate:scoped failed on validate-skill-cadence because a note said a Skill runs daily; this cost a fix commit, a second review round and two more gate runs."
-    solution: "State the never-say-when convention in audit-skills step 5 where notes are written, instead of only in the validator."
   - session: session_013zxzeNYn18EaafJDwrNHe9
     date: "2026-12-03"
     severity: minor

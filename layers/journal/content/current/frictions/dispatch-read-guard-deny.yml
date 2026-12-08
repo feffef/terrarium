@@ -151,3 +151,8 @@ occurrences:
     severity: nit
     description: "Dispatched the fact-check subagent before reading dispatch-subagents; the guard blocked the call and I re-sent it unchanged after the read."
     solution: "Read dispatch-subagents before writing any brief in the digest Skill's step 3."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: minor
+    description: "The first batch of 15 Agent calls was denied by the dispatch-read guard because I had not read dispatch-subagents, though CLAUDE.md names that trigger; all 15 were re-sent unchanged."
+    solution: "The Skill's own step 1 could say to read dispatch-subagents before the first dispatch, as the guard demands."

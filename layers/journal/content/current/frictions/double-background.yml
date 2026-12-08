@@ -15,26 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeRQQomSvhPo9RWTEkC
-    date: "2026-11-23"
-    severity: nit
-    description: "A background gate command also contained a trailing ampersand and the double-background guard refused it; nothing ran."
-    solution: "Pass run_in_background alone with a plain foreground command."
-  - session: session_013zxzeQTiD2k55P7AkEWYBY
-    date: "2026-11-23"
-    severity: nit
-    description: "Sent a background Bash call with a trailing & too; the double-background guard refused it and nothing ran."
-    solution: "Pass run_in_background alone with a plain command."
-  - session: session_013zxzeQtxW3Ee58XJAgSyVi
-    date: "2026-11-23"
-    severity: nit
-    description: "A Bash call with run_in_background plus a trailing & was blocked by the double-background guard; resent as two calls."
-    solution: "None needed; the guard worked as designed."
-  - session: session_013zxzeS6gys4MPSEMWnZd1m
-    date: "2026-11-23"
-    severity: nit
-    description: "Stacked run_in_background with a text-level ampersand on the gate command; the double-background guard denied it and I resent it."
-    solution: "The Skill and pr-workflow could say to run the gate with run_in_background alone and no trailing ampersand."
   - session: session_013zxzeQQqZzQUP929AxkcZo
     date: "2026-11-24"
     severity: nit
@@ -140,3 +120,13 @@ occurrences:
     severity: nit
     description: "Provenance guard blocked a gh api call whose body path used a shell variable, and the double-background guard blocked one background gate call."
     solution: "Use literal absolute paths and a plain run_in_background command; both are in the docs but I hit them first."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: nit
+    description: "Started the gate with both run_in_background and a trailing & and the double-background guard refused it; one retry."
+    solution: "Pass run_in_background alone."
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    date: "2026-12-07"
+    severity: nit
+    description: "A backgrounded gate command with a trailing & and a code-review call without the head sha were each blocked by guards and had to be resent."
+    solution: "Copy the printed --review-call args whole and pass run_in_background alone."

@@ -42,3 +42,8 @@ occurrences:
     severity: nit
     description: "The Stop hook demanded close-session after the first merge although a closing ledger PR and an escalated PR were still pending."
     solution: "Have the hook skip the demand while this session's other PRs are open."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: nit
+    description: "Stop hook demanded close-session and subscribe mid-run before the work was done, forcing an interim log."
+    solution: "Hook could skip while a scheduled run still has open PRs."

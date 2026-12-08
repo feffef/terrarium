@@ -45,16 +45,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzeQTiD2k55P7AkEWYBY
-    date: "2026-11-23"
-    severity: nit
-    description: "My design brief gave the clear-backlog source as a nonexistent Skill path; the design agent had to correct it."
-    solution: "Check each path in a filled brief exists before dispatch."
-  - session: session_013zxzeQemDnZfmHdeYUmhur
-    date: "2026-11-23"
-    severity: nit
-    description: "Retro, builder: brief step 2 says to read implement/SKILL.md, whose lines 15-16 say to invoke code-review, while the brief says to skip it; reconciling the two cost a re-read (builder's claim, not re-checked)."
-    solution: "Have the build brief say once which implement/SKILL.md steps apply, in .claude/workflows/clear-backlog-build.js."
   - session: session_013zxzeSBTTxHztyPoJeEwAj
     date: "2026-11-24"
     severity: minor

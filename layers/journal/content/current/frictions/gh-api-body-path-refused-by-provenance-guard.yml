@@ -243,3 +243,28 @@ occurrences:
     severity: nit
     description: "Provenance guard blocked a gh api call whose body path used a shell variable, and the double-background guard blocked one background gate call."
     solution: "Use literal absolute paths and a plain run_in_background command; both are in the docs but I hit them first."
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    date: "2026-12-07"
+    severity: nit
+    description: "Wrote the PR body file and ran gh api in one Bash call; the provenance guard blocked it twice before I used Write for the file in its own call."
+    solution: "The pr-workflow recipe could say to write the body with the Write tool first, then run gh api in a separate call."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "Three guard blocks cost one retry each: code-review call without the head sha, a PR body edited with sed in the same command that sent it, and a sleep-based wait."
+    solution: "Paste verdict-line args whole, write bodies in an earlier call, and wait via background notification."
+  - session: session_013zxzeSMh839GGwG639c1n7
+    date: "2026-12-07"
+    severity: minor
+    description: "First PR create call used a JSON file input the provenance guard cannot read and failed closed; also lost the file, so I rewrote the body."
+    solution: "pr-workflow or github-integration could show the PR-create call with -F body=@path as the first example."
+  - session: session_013zxzeQNfrgVooL8s9yv4Mc
+    date: "2026-12-07"
+    severity: nit
+    description: "First gh api call with the body file written in the same command was refused by the ADR-0017 guard, so the whole command including file writes did not run; cost one retry."
+    solution: "Write the body file with Write in an earlier call, as docs/agents/github-integration.md says; the visitor-loop Skill could point there."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: nit
+    description: "A verdict comment body was written in the same Bash call as the gh api post and the provenance guard blocked it, costing one retry."
+    solution: "Known repeat; issue 3958 tracks making the guard message say the file must already exist."

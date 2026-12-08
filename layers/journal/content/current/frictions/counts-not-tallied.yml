@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzeQemDnZfmHdeYUmhur
-    date: "2026-11-23"
-    severity: nit
-    description: "I wrote 'five nits fixed' in PR #3615's body from memory; the triage lines show four fixed and one skipped. Corrected by a PR edit."
-    solution: "Count from triage.md before writing the PR body, as CLAUDE.md says (verify before you state)."
   - session: session_013zxzePQedy4SaB83pQYkET
     date: "2026-11-26"
     severity: nit
@@ -71,3 +66,8 @@ occurrences:
     severity: nit
     description: "A note in the pushed commit said the close-session role was cut to 47 words when the script printed 44; found only after the second review, needing another commit and CI round."
     solution: "Generate word counts in notes from the apply script instead of typing them."
+  - session: session_013zxzeQwypfHerNHtf6NsFT
+    date: "2026-12-07"
+    severity: minor
+    description: "Verdict comment first said 4 confirmed; real tally was 2 confirmed, 7 confirmed-but, 9 wrong. Caught by recounting from the checker replies and corrected before merge."
+    solution: "Count verdicts from the checker replies before writing the comment."

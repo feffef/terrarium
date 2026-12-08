@@ -12,11 +12,6 @@ notes: |-
   2026-11-20 design (moved from merge-pr-review-args-refusal at the split): verdict-line --own-read pre-check dropped: the refusal already names the next command; the tweak covered one of three occurrences; pr-workflow prose is in an open trial
   2026-12-07 design: verdict-line.ts --own-read pre-check via simpleChangeRefusal; dropped: four occurrences in about 3 weeks, each costs one extra comment, the refusal already names the next step, and it covers one of the four cases
 occurrences:
-  - session: session_013zxzeS6gys4MPSEMWnZd1m
-    date: "2026-11-23"
-    severity: minor
-    description: "Merging main into a run branch pulled the other run's files into the diff, so merge-pr.ts refused an Own-read verdict and I had to run a second code-review."
-    solution: "The Skill could say to merge main into a branch only after the review, or to expect a second review when a merge brings in files."
   - session: session_013zxzeR67EGdvDDNgGomDr6
     date: "2026-11-25"
     severity: minor
@@ -32,3 +27,8 @@ occurrences:
     severity: minor
     description: "Posted an Own-read verdict on a 25-file Inventory diff; merge-pr refused because own-read covers only a simple diff of at most 2 files, costing a code-review round."
     solution: "pr-workflow step 4 should state the simple-diff size bound next to --own-read, or verdict-line --own-read should refuse a large diff before posting."
+  - session: session_013zxzeSMh839GGwG639c1n7
+    date: "2026-12-07"
+    severity: minor
+    description: "Own-read verdict for the restoring follow-up was refused by merge-pr.ts: the rewrap made it 12 lines, over 10; cost a second code-review round."
+    solution: "Count the follow-up with the simple-change test before choosing own read, or skip the rewrap."
