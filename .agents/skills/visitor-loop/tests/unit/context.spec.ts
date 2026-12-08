@@ -5,8 +5,13 @@ import { describe, expect, it } from 'vitest'
 import { contextPages } from '../../scripts/context.ts'
 
 describe('contextPages()', () => {
-  it('prints only / for the homepage', () => {
-    expect(contextPages('homepage', { spaces: {}, routes: [] })).toEqual(['/'])
+  it('prints / and each Tenant\'s first Space for the homepage', () => {
+    const tenants = { atlas: 'pool', glassbox: 'guide' }
+    expect(contextPages('homepage', { spaces: {}, routes: [], tenants })).toEqual([
+      '/',
+      '/t/atlas/pool',
+      '/t/glassbox/guide',
+    ])
   })
 
   it('prints each Space, then its pages with NN. prefixes and .md dropped', () => {

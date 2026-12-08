@@ -41,6 +41,8 @@ export interface FocusFiles {
   spaces: Record<string, string[]>
   /** The Tenant's `app/pages/t/<tenant>` Vue files, relative to that folder. */
   routes: string[]
+  /** Tenant → its first Space; the homepage focus links each (a bare `/t/<tenant>` may redirect). */
+  tenants?: Record<string, string>
 }
 
 const stripPrefix = (segment: string) => segment.replace(/^\d+\./, '')
@@ -64,7 +66,9 @@ function routeUrl(tenant: string, firstSpace: string, file: string): string | nu
 
 /** The pages-section lines for `focus`: URLs, `…(+N more pages)` count lines, then `note:` lines. */
 export function contextPages(focus: string, files: FocusFiles): string[] {
-  if (focus === 'homepage') return ['/']
+  if (focus === 'homepage') {
+    return ['/', ...Object.entries(files.tenants ?? {}).map(([t, space]) => `/t/${t}/${space}`)]
+  }
   const spaces = Object.keys(files.spaces).filter((s) => !EXCLUDED_SPACES[focus]?.includes(s))
   const urls = new Set<string>()
   for (const space of spaces) {
@@ -104,19 +108,22 @@ function listFiles(dir: string, ext: string): string[] {
 async function main(): Promise<void> {
   const focus = process.argv[2] ?? ''
   if (!FOCUSES.includes(focus)) fail(`unknown focus "${focus}": expected ${FOCUSES.join(' | ')}`)
+  const mapFile = join(root, '.nuxt/routing.mjs')
+  if (!existsSync(mapFile)) fail('.nuxt/routing.mjs is missing: run pnpm install')
+  const { routingMap } = (await import(pathToFileURL(mapFile).href)) as {
+    routingMap: Record<string, Record<string, unknown>>
+  }
   const spaces: Record<string, string[]> = {}
-  if (focus !== 'homepage') {
-    const mapFile = join(root, '.nuxt/routing.mjs')
-    if (!existsSync(mapFile)) fail('.nuxt/routing.mjs is missing: run pnpm install')
-    const { routingMap } = (await import(pathToFileURL(mapFile).href)) as {
-      routingMap: Record<string, Record<string, unknown>>
-    }
+  const tenants: Record<string, string> = {}
+  if (focus === 'homepage') {
+    for (const [t, map] of Object.entries(routingMap)) tenants[t] = Object.keys(map)[0]!
+  } else {
     for (const space of Object.keys(routingMap[focus] ?? {})) {
       spaces[space] = listFiles(join(root, 'layers', focus, 'content', space, 'pages'), '.md')
     }
   }
   const routes = listFiles(join(root, 'layers', focus, 'app/pages/t', focus), '.vue')
-  process.stdout.write(contextPages(focus, { spaces, routes }).join('\n') + '\n')
+  process.stdout.write(contextPages(focus, { spaces, routes, tenants }).join('\n') + '\n')
 }
 
 runIfMain(import.meta.url, main)
