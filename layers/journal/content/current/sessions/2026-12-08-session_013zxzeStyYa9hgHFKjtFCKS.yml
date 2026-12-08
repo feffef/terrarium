@@ -1,0 +1,257 @@
+schemaVersion: 1
+session: session_013zxzeStyYa9hgHFKjtFCKS
+startedAt: 2026-12-08T13:08:51Z
+endedAt: 2026-12-08T13:19:40Z
+kind: autonomous
+goal: "Scheduled prune trial: cut dispatch-subagents brief rules to their goal"
+status: in-review
+outcome: "PR #3996 open: trial opened, Sonnet probe passed, gate green; the one open trial was not yet judgeable"
+summary: Scheduled prune-trial run, no human input. Open trial 2026-12-07-simple-change-test is not judgeable until 2026-12-10, so nothing was judged. A search subagent scanned the tracker and ranked the brief-writing rules of dispatch-subagents first by prose mass (failure issues 2996 and 2751). I cut section 3 of that Skill, opened trial 2026-12-08-dispatch-brief and set subagent-brief-defects on-trial. A Sonnet probe pinned to the post-prune commit wrote correct briefs. The code-review round then found four dropped rule fragments and that I had wrongly put relayed-subagent-claims (owner-accepted) on trial; I restored both. My re-pin of the Glass Box page excerpts failed the gate because that page reads its pinned revision, so I reverted it. The PR is open and waits on CI; all of this was agent-initiated under the schedule.
+prs:
+  - "3996"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/prune-trials/2026-12-07-simple-change-test.yml
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (read before editing)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: docs/adr/0005-skill-model.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/environment-caveats.md
+    reason: (no reason given)
+skillsUsed:
+  - name: prune-trial
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: briefing the search, probe and review agents
+  - name: code-review
+    reason: pre-PR review of the prune
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Re-pinned line ranges of a Glass Box page's Skill excerpts; the page is pinned to a revision, so the gate failed and needed a second full run.
+    solution: dispatch-subagents or prune-trial could say a Skill edit must leave Glass Box excerpts alone (they read the pinned revision); grep layers/glassbox for the Skill path before editing.
+    severity: minor
+  - description: First prune dropped four rule fragments (never the branch name, whatever the brief says, nested dispatch, later fixes); only the code-review round caught them after the probe passed.
+    solution: Diff old and new text for every imperative clause before committing; the probe only tests a situation, not every clause.
+    severity: minor
+  - description: Put relayed-subagent-claims on trial, overwriting its owner-accepted status, though the cut did not cover it; the Spec reviewer caught it.
+    solution: prune-trial section 3 could say to set on-trial only entries whose cause the cut text addresses, and check the existing status first.
+    severity: minor
+durationSec: 649
+models:
+  claude-sonnet-5-5: 96
+toolCounts:
+  Bash: 35
+  Read: 8
+  Skill: 4
+  Agent: 4
+  ReadNotifications: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/glassbox/content/guide/pages/agents/10.subagents.md
+  - .agents/prune-trials/2026-12-08-dispatch-brief.yml
+  - .agents/skills/dispatch-subagents/SKILL.md
+  - layers/journal/content/current/frictions/relayed-subagent-claims.yml
+  - layers/journal/content/current/frictions/subagent-brief-defects.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0005.md
+adrHints:
+  - adr: 27
+    via: path
+    readAfter: true
+    by: main
+  - adr: 5
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - docs/agents/environment-caveats.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/agents/10.subagents.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/agents/10.subagents.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: close-session at PR open
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR, subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: PR body header and commit trailers
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: territory check, own trial only
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: confirmed
+        why: "agreed: Skill change via gated PR"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: missed
+        why: "late: edited excerpt pins before it loaded"
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Find failed prose rules
+    model: sonnet
+    durationSec: 112
+    toolCalls: 12
+    modelCalls: 11
+    tokenShare: 13.5
+  - type: general-purpose
+    task: Probe pruned dispatch Skill
+    model: sonnet
+    durationSec: 14
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 3.5
+  - type: general-purpose
+    task: Standards review of prune
+    model: sonnet
+    durationSec: 21
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 5.4
+  - type: general-purpose
+    task: Spec review of prune
+    model: sonnet
+    durationSec: 18
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 4.7
+gitBranch: claude/practical-rubin-krus3n
+entrypoint: remote_trigger
+cliVersion: 2.1.339
+trigger: prune-trial
+landedBy: Stop
