@@ -17,7 +17,7 @@ describe('commons Tenant', async () => {
   it('redirects the Tenant root /t/commons to its main Space', () =>
     expectRedirect('/t/commons', '/t/commons/search'))
 
-  it('keeps ?q= when redirecting the Tenant root, so the box arrives filled (#3970)', async () => {
+  it('keeps ?q= when redirecting the Tenant root, so the box arrives filled', async () => {
     await expectRedirect('/t/commons?q=gate', '/t/commons/search?q=gate')
     await withRendered('/t/commons?q=gate', async (page) => {
       await expect.poll(() => page.locator('.se-box').inputValue()).toBe('gate')
