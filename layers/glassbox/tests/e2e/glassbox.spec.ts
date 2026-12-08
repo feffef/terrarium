@@ -139,6 +139,20 @@ describe('glassbox Tenant', async () => {
     expect(html).toMatch(new RegExp(`<figcaption[^>]*id="${id}"`))
   })
 
+  // A lesson's code fence scrolls sideways on a phone, so a keyboard must be able to reach it (#3942).
+  it('lets the keyboard focus and scroll a lesson code fence', async () => {
+    await withRendered('/t/glassbox/guide/web-standards/responsive-layout', async (page) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      const fences = page.getByRole('region', { name: /^\w+ code$/ })
+      const wide = await fences.evaluateAll((els) => els.findIndex((el) => el.scrollWidth > el.clientWidth))
+      expect(wide, 'a fence that overflows at 390px').toBeGreaterThanOrEqual(0)
+      const fence = fences.nth(wide)
+      await fence.focus()
+      await page.keyboard.press('ArrowRight')
+      await expect.poll(() => fence.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+    })
+  })
+
   // The workshop is a live record of one page: no Subject menu, no edition date, and a link to the guide.
   it('serves the workshop without a sidebar or edition date, linking to the guide', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
