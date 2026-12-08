@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeRjwJe2a9wcj7keW6R
 startedAt: 2026-12-08T07:32:40Z
-endedAt: 2026-12-08T07:42:35Z
+endedAt: 2026-12-08T07:46:15Z
 kind: autonomous
 goal: Scheduled sync of the Glass Box guide pages to the latest main commit
-status: in-review
-outcome: "PR 3993 open: 86 pages re-pinned, 5 pages fully claim-checked with no false claims; waiting on CI"
+status: completed
+outcome: "PR 3993 merged: 86 pages re-pinned, 5 pages fully claim-checked with no false claims"
 summary: Scheduled glassbox-update run (agent-initiated by the schedule, no human prompt). The report flagged 10 pages; the changed sources were a reworded simple-change paragraph in pr-workflow.md, a swapped prune-trial file, deleted ledger friction files, a survey-brief gh api edit and a GLOSSARY Inventory entry. None contradicted any page prose, so only pins moved. The Scout subagent found no new topics (it read stat lines for most commits, so that is shallow). Three claim-check subagents (scoped A and B, plus the 5-page rotation with update.yml dates) found no false claims; I rechecked the Playwright pressed option myself. No lesson is over the soft word limit. Reviewed with code-review (clean), gate:scoped passed, PR opened and subscribed.
 prs:
   - "3993"
@@ -62,17 +62,18 @@ frictions:
   - description: Scout subagent admitted reading mostly stat lines, not every commit diff, so its none result is weak coverage of step 3's read every commit.
     solution: Brief the scout to read each non-journal diff, or say the step accepts stat-level reads.
     severity: nit
-durationSec: 595
+durationSec: 815
 models:
-  claude-sonnet-5-5: 95
+  claude-sonnet-5-5: 111
 toolCounts:
   Read: 5
-  Bash: 31
-  Skill: 4
+  Bash: 37
+  Skill: 5
   Agent: 6
-  ReadNotifications: 3
-  Write: 1
+  ReadNotifications: 5
+  Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/checks/update.yml
   - layers/glassbox/content/guide/pages/agents/10.subagents.md
@@ -405,37 +406,37 @@ subagents:
     durationSec: 20
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 9.4
+    tokenShare: 8.3
   - task: Claim check rotation pages
     model: sonnet
     durationSec: 145
     toolCalls: 28
     modelCalls: 21
-    tokenShare: 20.3
+    tokenShare: 17.9
   - task: Claim check flagged pages A
     model: sonnet
     durationSec: 27
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.3
+    tokenShare: 4.6
   - task: Claim check flagged pages B
     model: sonnet
     durationSec: 30
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.5
+    tokenShare: 3.9
   - task: Review standards axis
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.8
+    tokenShare: 4.3
   - task: Review spec axis
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.9
+    tokenShare: 4.3
 gitBranch: claude/relaxed-einstein-1k981a
 entrypoint: remote_trigger
 cliVersion: 2.1.339
