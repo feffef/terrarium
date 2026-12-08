@@ -171,6 +171,24 @@ describe('L2 smoke render', async () => {
       }
     })
 
+    // WCAG 2.5.8 (#3969): inline links and gloss buttons are tap targets.
+    it('keeps the home page’s inline links and gloss buttons at least 24px tall on a phone', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(url('/'), { waitUntil: 'hydration' })
+        // The rotating find may carry no note link or gloss: check each class that shows.
+        const heights = async (sel: string) =>
+          page.locator(sel).evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        for (const sel of ['.tagline a', '.find-more']) expect((await heights(sel)).length).toBeGreaterThan(0)
+        for (const sel of ['.tagline a', '.find-more', '.find-note a', '.find-note .midden-gloss__term']) {
+          for (const h of await heights(sel)) expect(h, sel).toBeGreaterThanOrEqual(24)
+        }
+      } finally {
+        await page.close()
+      }
+    })
+
     it('explains the Midden find’s condition stamp by tap, from the condition table (#1464)', async () => {
       const page = await createPage()
       try {

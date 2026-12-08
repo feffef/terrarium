@@ -10,6 +10,8 @@ const parts = computed(() => props.text.split(/`([^`]+)`/))
 </template>
 
 <style scoped>
+/* WCAG 2.5.8 (#3969): a link in a line of prose gets a 24px tap area. */
+a { padding-block: 4px; }
 .midden-ticks {
   font-family: var(--midden-mono);
   font-size: 0.88em;
