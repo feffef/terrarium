@@ -606,7 +606,8 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   line-height: 1.55;
   color: var(--root-muted);
 }
-.tagline a { color: inherit; text-underline-offset: 2px; }
+/* Padding alone, no negative margin: the links wrap inside prose (#3969). */
+.tagline a { color: inherit; text-underline-offset: 2px; padding-block: 4px; }
 .tagline a:hover { color: var(--root-ink); }
 
 /* Desktop: a well fills whatever height its row already has and scrolls the
@@ -878,8 +879,8 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
 }
 .find-more {
   align-self: flex-start;
-  padding-block: 4px;
-  margin-block: -4px;
+  padding-block: 6px;
+  margin-block: -6px;
   font-family: var(--midden-typewriter);
   font-size: 0.78rem;
   color: var(--midden-accent);

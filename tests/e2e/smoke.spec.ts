@@ -171,6 +171,22 @@ describe('L2 smoke render', async () => {
       }
     })
 
+    // WCAG 2.5.8 (#3969): inline links and gloss buttons are tap targets.
+    it('keeps the home page’s inline links and gloss buttons at least 24px tall on a phone', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(url('/'), { waitUntil: 'hydration' })
+        const heights = await page
+          .locator('.tagline a, .find-more, .find-note a, .find-note .midden-gloss__term')
+          .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        expect(heights.length).toBeGreaterThanOrEqual(4)
+        for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
+      } finally {
+        await page.close()
+      }
+    })
+
     it('explains the Midden find’s condition stamp by tap, from the condition table (#1464)', async () => {
       const page = await createPage()
       try {
