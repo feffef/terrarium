@@ -49,7 +49,7 @@ re-dispatch it.
   HEAD matches and re-branches if not (issue #1420). Agents sharing one checkout
   each get their own SHA.
 - Never move a checkout someone else is on. A review or read-only agent reads
-  with `git show <sha>:<path>` or `git diff`, or checks the PR's SHA out detached
+  with `git show <sha>:<path>` or `git diff` (never the branch name), or checks the PR's SHA out detached
   in its own worktree, and never runs `checkout`, `switch` or `reset` elsewhere;
   say so in its brief. To experiment, it copies a file aside.
 - Impl agents on the branch you have checked out: detach your checkout first and
@@ -57,9 +57,10 @@ re-dispatch it.
   same-named local branch.
 
 **Stranding**
-- The agent commits before stopping, even mid-gate, and logs progress after each
-  step. It returns results in its final message (the harness refuses its Write
-  of report files). Create its scratchpad subfolder first; a shared name
+- Tell the agent to commit before stopping, even mid-gate, and to log progress
+  after each step. It returns structured results in its final message; the
+  harness refuses a subagent's Write of report files.
+- Create the agent's scratchpad subfolder first (CLAUDE.md); a shared name
   collides silently.
 - It runs every check in the foreground (a guard denies a subagent's background
   run). If one may outlast a call, name a log-file marker as the done signal and
@@ -72,11 +73,12 @@ re-dispatch it.
   most, and stops at the first image "request limit" error.
 
 **Scope and trust**
-- Impl agents never call `merge-pr.ts`, run `close-session` or spawn subagents.
-  They hand back a committed, green, unpushed branch. You run `/code-review` on
+- Impl agents never call `merge-pr.ts`, whatever the brief says, and neither run
+  `close-session` nor spawn subagents (run any nested dispatch yourself). They
+  hand back a committed, green, unpushed branch. You run `/code-review` on
   its worktree with the args `verdict-line.ts --review-call` prints there
   (`pr-workflow.md`, "Review before opening the PR"), resume the agent for every
-  fix and review again; once clean, push
+  fix, later ones included, and review again; once clean, push
   (`git -C <worktree> push origin HEAD:<branch>`), open and land the PR.
 - A reply that must outlive your context (a pool, or a review others read):
   `pnpm exec tsx scripts/session/save-handback.ts <agent-id> <out>`, never
