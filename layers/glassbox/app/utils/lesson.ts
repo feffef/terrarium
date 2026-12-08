@@ -1,4 +1,5 @@
 import type { MinimarkElement, MinimarkNode } from '@nuxt/content'
+import { glassboxIsDiagram } from './page-nav'
 import { glassboxSubjectOf, glassboxWalkthroughOf } from './subjects'
 
 // Design 1b frames a Lesson's sections without new syntax for writers (#2015):
@@ -102,8 +103,8 @@ export function glassboxFocusableFences(nodes: MinimarkNode[]): MinimarkNode[] {
     if (typeof node === 'string') return node
     const [tag, props, ...children] = node
     if (tag !== 'pre') return [tag, props, ...glassboxFocusableFences(children as MinimarkNode[])] as MinimarkNode
+    if (glassboxIsDiagram(node)) return node
     const language = typeof props.language === 'string' ? props.language : ''
-    if (language === 'mermaid') return node
     return [tag, { ...props, role: 'region', tabindex: '0', 'aria-label': `${language} code`.trim() }, ...children] as MinimarkNode
   })
 }

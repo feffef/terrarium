@@ -153,6 +153,14 @@ describe('glassbox Tenant', async () => {
     })
   })
 
+  // Only guide lessons get it; a draft's fences stay plain.
+  it('leaves a draft page code fence unfocusable', async () => {
+    await withRendered('/t/glassbox/drafts/web-standards/horizontal-overflow', async (page) => {
+      expect(await page.locator('pre').count()).toBeGreaterThan(0)
+      expect(await page.locator('pre[tabindex="0"][role="region"]:not(.excerpt pre)').count()).toBe(0)
+    })
+  })
+
   // The workshop is a live record of one page: no Subject menu, no edition date, and a link to the guide.
   it('serves the workshop without a sidebar or edition date, linking to the guide', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
