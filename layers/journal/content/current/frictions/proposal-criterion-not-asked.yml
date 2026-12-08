@@ -1,0 +1,13 @@
+name: proposal-criterion-not-asked
+summary: An agent proposed checklist items against a criterion it chose itself, and the owner corrected it twice.
+cause: The agent drafts a proposal from its own reading of what the items should check, without asking the owner which criterion they follow; the owner then rewrites the criterion. Not the unanswered-reply boundary of misread-owner-instruction (#3919 closed it).
+surface: safe
+status: tracked
+notes: |-
+  2026-12-08 survey: split out of misread-owner-instruction (#3978); #3919 decided no new instruction, and a new occurrence on this boundary would justify reopening. Left tracked at moderate.
+occurrences:
+  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
+    date: "2026-12-04"
+    severity: moderate
+    description: "First watchFor proposal was builder-level checks, with dispatch-subagents items overlapping clear-backlog; the owner corrected it twice and the items were rebuilt around silent outcome misses."
+    solution: "Read each candidate's full SKILL.md and ADR-0015's rationale (Frictions miss quiet failures) before proposing items, and ask the owner for the criterion first."

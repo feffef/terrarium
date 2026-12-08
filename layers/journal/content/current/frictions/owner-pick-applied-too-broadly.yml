@@ -1,0 +1,14 @@
+name: owner-pick-applied-too-broadly
+summary: An agent applied one owner pick to text it did not name, and a reviewer caught it a round later.
+cause: "An owner pick that names one step or item is read as covering its neighbours, so a judgement call is settled by a pick that never mentioned it. Signal: a reviewer's owner-call finding that the cited pick does not name the text."
+surface: safe
+status: accepted
+acceptedSeverity: minor
+notes: |-
+  2026-12-08 survey: one occurrence (minor), caught by a reviewer within the session; accepted at minor, no new instruction (#3978).
+occurrences:
+  - session: session_013zxzeRUba9NPHECxHvDkdf
+    date: "2026-11-30"
+    severity: minor
+    description: "I told the builder to keep a removed Instruction-mode exit as a judgement call, reading owner pick 4c too broadly; the round-2 Spec reviewer caught it and I reversed it, costing one extra fix round."
+    solution: "When checking an owner-call against picks, apply a pick only to the text it names (4c named step 8, not Instruction mode)."
