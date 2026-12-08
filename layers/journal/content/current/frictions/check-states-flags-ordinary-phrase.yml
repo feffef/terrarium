@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "check-states flagged two ordinary phrases (open prune trial, a ledger entry name) as wrong PR states; I reworded the notes and regenerated two files."
     solution: "check-states could skip a state word that is not adjacent to the number."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: nit
+    description: "check-states flagged a note saying a ledger entry was open as if it were an issue state, and later a label remark as a state claim; both needed rewording, and validate-skill-cadence flagged the word daily."
+    solution: "Run validate:content and check-states on the notes file before writing it into the YAML."

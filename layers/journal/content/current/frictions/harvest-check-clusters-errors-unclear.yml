@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "check-clusters demanded the failed test's own field on dropped clusters, which I wrote under other test names; a script patch was needed to rerun it."
     solution: "Say in step 3 that a dropped cluster's evidence goes under the failed test's field name."
+  - session: session_013zxzeQQ7uk6baL9e4Mvtwg
+    date: "2026-12-07"
+    severity: nit
+    description: "I guessed a cluster's distinct-session count and check-clusters rejected it once; the count came from a jq query on the extract."
+    solution: "Have harvest list print the session count per entry group."

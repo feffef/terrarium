@@ -47,3 +47,8 @@ occurrences:
     severity: minor
     description: "After the claim check I edited several sentences myself (front-door wording, Why bullet) and ran no second claim check on them, which step 6 asks for."
     solution: "Send fixes through the writer, or run the claim checker again on the changed sentences only."
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    date: "2026-12-07"
+    severity: minor
+    description: "Reworded four sentences after the claim check and dropped prose counts after review without a second claim check, though step 7.4 sends review-driven changes back through 5 and 6.1."
+    solution: "The skill could say whether pure deletions or the checker's own smallest corrections skip a second check."

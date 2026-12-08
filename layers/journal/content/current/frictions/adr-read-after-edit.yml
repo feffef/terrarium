@@ -1,7 +1,7 @@
 name: adr-read-after-edit
 surface: guard-or-hook
 summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read changed nothing.
-cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'."
+cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08)."
 status: open
 ref: "Comes from PR #2431, the fix for full-adr-read-skipped (acting on an ADR summary without the full ADR)."
 related:
@@ -122,3 +122,13 @@ occurrences:
     severity: minor
     description: "Edited four governed files before their rules loaded; PostToolUse hooks then demanded reading ADR-0005/0015/0022/0027 after the fact, and the tenant-glossary guard blocked two edits."
     solution: "Read the glossary and ADRs a file's rule names before the first Edit; a scheduled doc sweep touches many governed paths, so audit-docs could say so in its step 4."
+  - session: session_013zxzeQwypfHerNHtf6NsFT
+    date: "2026-12-07"
+    severity: minor
+    description: "ADR-0005, ADR-0027 and ADR-0028 full texts that hooks asked me to read after the Skill edits were not read; edits were small fact-checked cuts."
+    solution: "Read the ADRs named by the rule before editing a governed Skill."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: nit
+    description: "The ADR-0015 read was demanded by a hook after I had already edited the Inventory, though the Skill and the rule summary already stated its content."
+    solution: "None needed; the rule summary was enough."

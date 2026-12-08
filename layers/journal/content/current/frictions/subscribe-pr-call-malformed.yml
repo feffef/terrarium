@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "The first subscribe_pr_activity call lacked its arguments and was rejected before I retried with owner, repo and number."
     solution: "Load the tool schema before the first call."
+  - session: session_013zxzeP2kWP79BmG5TqVymJ
+    date: "2026-12-08"
+    severity: nit
+    description: "First subscribe_pr_activity call had no arguments because its schema was not loaded; retried with owner, repo and number."
+    solution: "Load the tool schema first or always pass the three fields."

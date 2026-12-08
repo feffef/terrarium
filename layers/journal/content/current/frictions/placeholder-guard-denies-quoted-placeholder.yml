@@ -61,3 +61,8 @@ occurrences:
     severity: nit
     description: "First Agent dispatch was blocked by the dispatch-read guard because the survey brief held a literal SCRATCH_DIR placeholder; I re-sent with a prose substitution."
     solution: "Have SKILL.md say to substitute the scratch path before sending, or the guard exempt a quoted placeholder name."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: nit
+    description: "My first dispatch brief named the scratch placeholder literally and the dispatch-read guard denied it; I reworded and retried."
+    solution: "Fill or avoid naming placeholders in a brief."

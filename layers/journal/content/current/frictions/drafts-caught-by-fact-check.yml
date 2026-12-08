@@ -154,3 +154,13 @@ occurrences:
     severity: nit
     description: "Wrote 'weekly experiment' in the draft with no source for the cadence word; caught by my own re-read before the fact-check."
     solution: "Digest Skill already says cadence words need a source."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "First blind-read draft had a garbled sentence and a claim worded as in force the day before; the outside reader and fact-checker caught both before merge."
+    solution: "Re-read drafts for sentence-level slips before the blind read."
+  - session: session_013zxzeP2kWP79BmG5TqVymJ
+    date: "2026-12-08"
+    severity: nit
+    description: "Fact-check subagent flagged one wrong claim (PR 3963 described as replacing lists in three instructions) that I wrote from the PR title and a diff snippet without checking the files touched."
+    solution: "Read the full file list per PR before describing what it changed."

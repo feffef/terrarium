@@ -57,3 +57,8 @@ occurrences:
     severity: minor
     description: "Step 3 asks for 30 clusters even when the list is thin, so ten clusters were filler drops (one-entry or merged learnings) written to reach the stop form."
     solution: "Add a 'list exhausted' stop to harvest step 2 and check-clusters, as #3729 and the Ledger entry harvest-first-pass-shallow already say."
+  - session: session_013zxzeQQ7uk6baL9e4Mvtwg
+    date: "2026-12-07"
+    severity: minor
+    description: "Step 2's stopped line allows only quota or 30 clusters, but the list ran out first, so I wrote free text that check-clusters accepts."
+    solution: "Held by open #3729; a list-exhausted form would fit."

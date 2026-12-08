@@ -34,3 +34,8 @@ occurrences:
     severity: minor
     description: "The review's Standards axis found I had cut two worked examples and a rationale that prune-trial section 3 says to keep; cost one fix commit."
     solution: "prune-trial could list worked examples and quoted pitfalls as a check before the probe."
+  - session: session_013zxzeP2kWP79BmG5TqVymJ
+    date: "2026-12-08"
+    severity: minor
+    description: "Draft prose first came out at 254 words with project jargon (harvest, Tenant, problem ledger); the Standards review caught it after the fact-check, costing a second commit and gate run."
+    solution: "Count words with the link-stripping one-liner before saving a Digest, and re-read the jargon list in step 3."

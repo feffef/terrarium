@@ -114,3 +114,18 @@ occurrences:
     severity: nit
     description: "The content editor's retro reply was its earlier full report re-delivered, so one visitor gave no retro; I also tried a foreground sleep that the harness blocked."
     solution: "In .agents/skills/visitor-loop/SKILL.md step 5, say to wait for the retro by ending the turn, and to treat a re-sent report as no answer."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "Three guard blocks cost one retry each: code-review call without the head sha, a PR body edited with sed in the same command that sent it, and a sleep-based wait."
+    solution: "Paste verdict-line args whole, write bodies in an earlier call, and wait via background notification."
+  - session: session_013zxzeQNfrgVooL8s9yv4Mc
+    date: "2026-12-07"
+    severity: nit
+    description: "Bash blocked 'sleep 240' while I waited for visitors; I ended turns to wait for notifications instead."
+    solution: "Say in visitor-loop section 2 to end the turn and wait for the task notifications, not sleep."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: nit
+    description: "ScheduleWakeup was refused as a heartbeat while waiting on subagents; the Skill says nothing about waiting for notifications."
+    solution: "Add one line to step 2: end the turn and wait, never schedule a wakeup."

@@ -89,3 +89,8 @@ occurrences:
     severity: nit
     description: "Typed my session id by hand into the first issue header and got it wrong; caught by reading get_session before posting."
     solution: "check-body or the Skill should fill the header from the session, not from typing."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "Typed a wrong session id into a commit trailer from memory; the commit-msg hook corrected it, and later I took the id from the trailer."
+    solution: "Copy the id from the system-prompt template every time."

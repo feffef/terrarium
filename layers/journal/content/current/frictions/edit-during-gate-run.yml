@@ -71,3 +71,8 @@ occurrences:
     severity: nit
     description: "I ran gate:scoped before the code-review call on run one, so review fixes landed after the gated head; pr-workflow order is review first, then the gate on the final head."
     solution: "Follow pr-workflow step order: run the review call, fix, then gate:scoped once on the final head."
+  - session: session_013zxzeP2kWP79BmG5TqVymJ
+    date: "2026-12-08"
+    severity: minor
+    description: "Edited the Digest to apply review fixes while the first gate:scoped was still running; had to kill the gate and its orphan vitest processes and rerun it."
+    solution: "Wait for the gate to finish before applying review output, or start the gate only after review fixes."

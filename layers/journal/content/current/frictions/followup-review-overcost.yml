@@ -70,3 +70,8 @@ occurrences:
     severity: minor
     description: "A prune-trial run that finds no prune worth a trial still needs a PR with code-review and a full gate for a data-only verdict diff (3 deletions, 4 ledger edits)."
     solution: "Let a verdict-only diff of trial-file deletions and ledger status changes count as a simple change."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: minor
+    description: "Three review rounds (two agents each) for a 4-line doc follow-up and a 4-file ledger follow-up; each follow-up fails the simple-change test as a meaning change or over 2 files."
+    solution: "A reviewer-dictated rewording could count as simple; see followup-review-overcost, filed as #3959."

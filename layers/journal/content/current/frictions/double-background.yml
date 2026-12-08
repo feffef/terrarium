@@ -140,3 +140,13 @@ occurrences:
     severity: nit
     description: "Provenance guard blocked a gh api call whose body path used a shell variable, and the double-background guard blocked one background gate call."
     solution: "Use literal absolute paths and a plain run_in_background command; both are in the docs but I hit them first."
+  - session: session_013zxzeP1zreWGV4bMv1JRe9
+    date: "2026-12-07"
+    severity: nit
+    description: "Started the gate with both run_in_background and a trailing & and the double-background guard refused it; one retry."
+    solution: "Pass run_in_background alone."
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    date: "2026-12-07"
+    severity: nit
+    description: "A backgrounded gate command with a trailing & and a code-review call without the head sha were each blocked by guards and had to be resent."
+    solution: "Copy the printed --review-call args whole and pass run_in_background alone."

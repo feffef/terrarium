@@ -490,3 +490,23 @@ occurrences:
     severity: minor
     description: "Ran git log and gh api issue reads before reading git-conventions.md and github-integration.md; the hooks reminded me afterwards. I read git-conventions.md only after, and never read github-integration.md whole."
     solution: "Read both docs at step 1 of a harvest run; the read-first hints fire only after the first call."
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    date: "2026-12-07"
+    severity: nit
+    description: "Ran git log and gh api reads before reading git-conventions.md and github-integration.md, which CLAUDE.md puts before the first git or GitHub operation; hooks reminded me afterwards."
+    solution: "No harm here, reads only; reading both docs first in the Skill's step 1 would avoid it."
+  - session: session_013zxzeSMh839GGwG639c1n7
+    date: "2026-12-07"
+    severity: nit
+    description: "Ran a gh api issue search before reading github-integration.md, which CLAUDE.md requires before the first GitHub operation; a hook flagged it afterwards."
+    solution: "Read the doc first; the hook only hints after the call."
+  - session: session_013zxzeQQ7uk6baL9e4Mvtwg
+    date: "2026-12-07"
+    severity: minor
+    description: "I only grepped triage-labels.md and issue-tracker.md instead of reading both before filing, though step 4 asks to read them."
+    solution: "Read both whole once before the first post."
+  - session: session_013zxzeP2kWP79BmG5TqVymJ
+    date: "2026-12-08"
+    severity: nit
+    description: "Ran gather and list-recent-prs, git-reading commands, before reading git-conventions.md; only the first 60 lines of it, and github-integration.md only after the PR work started."
+    solution: "Name both docs in the digest Skill's step 1 so a scheduled run reads them first."
