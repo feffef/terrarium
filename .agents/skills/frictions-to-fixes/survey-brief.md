@@ -5,10 +5,9 @@ session works only from your report and never re-reads the raw corpus. You
 Friction Ledger, which you commit (§5). Write scratch files only under
 {SCRATCH_DIR}.
 
-Run every script through `pnpm exec tsx` (bare `tsx` isn't on PATH). Before
-your first GitHub call, load the tools you need in one `ToolSearch`
-(`select:mcp__github__list_issues,mcp__github__list_pull_requests,mcp__github__issue_read,mcp__github__pull_request_read`).
-`docs/agents/github-integration.md` owns tool names and overflow guidance.
+Run every script through `pnpm exec tsx` (bare `tsx` isn't on PATH). Read
+GitHub with `gh api` REST on `feffef/terrarium` (`gh pr` and `gh issue` are
+GraphQL and refused). `docs/agents/github-integration.md` owns the rest.
 
 ## 1. Read the ledger and the window
 
@@ -26,7 +25,7 @@ Goal: the ledger's state and every in-window Friction in front of you.
    and read the file, not stdout. It drops Frictions the ledger already carries
    per Friction (a session's other Frictions stay listed: skip one already in
    the target cluster), and keeps each remaining one's `index` and its
-   session's `subagents`. It prints where the window starts. Open a full log
+   session's `subagents`. A record's `id` is the full session id `--append` takes. It prints where the window starts. Open a full log
    (its `file`) only when a candidate needs it.
 
 The window is a recency window: read every session in it and chase nothing from
@@ -154,7 +153,7 @@ never-fixed or regression and any you rank high, and mark the rest unconfirmed.
    - **Open-already:** an open issue or PR tracks it (cite it). One with no
      commit or comment within the horizon is idle: surface it.
    - **Regression:** it reappeared after its fix merged. When the issue is
-     closed, read its `closed_by_pull_requests` (`issue_read`) and cite any PR.
+     closed, read `gh api repos/feffef/terrarium/issues/<N>/timeline` for the closing PR and cite it.
 
 An earlier run's decisions are the ledger's `status`, `ref` and `notes`; when
 an entry lacks them, the window's `trigger: frictions-to-fixes` logs are the
