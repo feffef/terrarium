@@ -157,7 +157,10 @@ export default defineTenant({
   // A lifecycle split: `current` is the live week, `archived` the older entries
   // (issue #868). It also exercises ADR-0004's L3 isolation invariant: this
   // layer's e2e checks an archived route doesn't leak `current` content.
-  spaces: ['current', 'archived'],
+  // `qa` holds fixture `frictions` and `skills` for the e2e tests, which must
+  // not read content the archive sweeps move; no `pages` or `sessions`, so the
+  // Catalog sees nothing of it (issue #3957).
+  spaces: ['current', 'archived', 'qa'],
   collections: {
     // Rendered documentation pages — 1:1 file → route within the Space.
     pages: {

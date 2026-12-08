@@ -1,0 +1,15 @@
+name: qa-accepted
+summary: A fixture cluster whose cost the owner accepts.
+cause: Fixture for the e2e tests; it describes no real cause.
+surface: outside
+status: accepted
+acceptedSeverity: minor
+related:
+  - entry: qa-recurring
+    rule: The fixture friction is a recurrence after a merged fix.
+occurrences:
+  - session: qa-session-4
+    date: "2026-01-13"
+    severity: nit
+    description: "An accepted fixture friction."
+    solution: "None needed."

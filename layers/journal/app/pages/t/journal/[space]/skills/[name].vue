@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// One Skill's page, current Space only. Reads that Space's own Skill Inventory
+// One Skill's page, in every Space but archived. Reads that Space's own Skill Inventory
 // and session logs via useSpace (ADR-0006). No Frictions: the stored shapes tie
 // none to a Skill.
 const route = useRoute()
 const { space, collections } = useSpace('journal')
 const name = String(route.params.name)
 const notFound = () => createError({ statusCode: 404, statusMessage: 'No such Skill', fatal: true })
-if (space !== 'current') throw notFound()
+if (space === 'archived') throw notFound()
 
 const { data } = await useAsyncData(route.path, async () => ({
   skill: (await queryCollection(collections.skills).where('name', '=', name).first()) ?? null,
@@ -27,7 +27,7 @@ const ideas = computed(() => (showAllIdeas.value ? allIdeas : allIdeas.slice(0, 
 const recent = computed(() => (showAllSessions.value ? allSessions : allSessions.slice(0, CAP)))
 const observations = computed(() => (showAllObservations.value ? allObservations : allObservations.slice(0, CAP)))
 
-useSeoMeta({ title: `${name} · journal/${space}` })
+useSeoMeta({ title: `${name} · journal/${space}`, robots: journalRobots(space) })
 </script>
 
 <template>

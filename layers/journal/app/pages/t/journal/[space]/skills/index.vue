@@ -17,11 +17,11 @@ const groupedSkills = computed(() => skillGroups(platformSkills.value))
 const groupedInstalled = computed(() => skillGroups(installedSkills(data.value?.skills ?? [])))
 const uses = computed(() => skillUseCounts(data.value?.sessions ?? []))
 const ideas = computed(() => skillIdeaCounts(data.value?.sessions ?? []))
-// Per-Skill pages exist only in the current Space.
-const pageBase = computed(() => (space === 'current' ? `/t/journal/${space}/skills` : undefined))
+// Per-Skill pages exist in every Space but archived.
+const pageBase = computed(() => (space === 'archived' ? undefined : `/t/journal/${space}/skills`))
 const sessionTotal = computed(() => data.value?.sessions.length ?? 0)
 
-useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
+useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRobots(space) })
 </script>
 
 <template>

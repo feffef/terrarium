@@ -12,7 +12,8 @@ const read = (dir: string) => readdirSync(dir).filter((f) => f.endsWith('.yml'))
 describe('Friction Ledger content', () => {
   const sessions = new Map<string, { frictions: { severity: string; description: string; solution: string }[] }>()
   const flat = (text: string) => text.split(/\s+/).filter(Boolean).join(' ')
-  for (const space of readdirSync(content)) {
+  // qa has no session logs; `qa-fixtures.spec.ts` guards its fixtures.
+  for (const space of readdirSync(content).filter((s) => s !== 'qa')) {
     for (const s of read(join(content, space, 'sessions'))) sessions.set(s.session, s)
   }
 

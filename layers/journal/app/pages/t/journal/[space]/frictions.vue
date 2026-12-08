@@ -43,7 +43,9 @@ function stateHint(e: { state: string; since?: number; acceptedSeverity?: string
 }
 // The server's date renders first so hydration matches; then the viewer's clock
 // takes over, since a cached render's "today" can be old (ADR-0028).
-const isoToday = () => new Date().toISOString().slice(0, 10)
+// qa's fixtures pin it to their newest occurrence, so no window ages them out (issue #3957).
+const pinnedToday = space === 'qa' ? data.value?.clusters.flatMap((c) => c.occurrences.map((o) => o.date)).sort().at(-1) : undefined
+const isoToday = () => pinnedToday ?? new Date().toISOString().slice(0, 10)
 const today = useState('journal-ledger-today', isoToday)
 onMounted(() => (today.value = isoToday()))
 const days = computed({
@@ -99,7 +101,7 @@ onMounted(async () => {
   document.getElementById(target)?.scrollIntoView()
 })
 
-useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
+useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRobots(space) })
 </script>
 
 <template>
