@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQ6Zz4bpDPTq7eJcTE
 startedAt: 2026-12-08T06:39:28Z
-endedAt: 2026-12-08T07:47:39Z
+endedAt: 2026-12-08T08:12:57Z
 kind: interactive
 goal: Triage and build the open backlog (clear-backlog run)
 status: completed
-outcome: "Nine PRs opened; eight merged, #3987 (Human-only guard message) waits for a human merge; #3959 deferred and #3977 held at the owner's word; logger gap filed as #3994"
-summary: "The owner started /clear-backlog. Human-instructed: the owner started the run, answered the grilling (Q1-Q18, including the Journal qa Space idea, the cluster split, and approving three UI samples) and chose every build direction. Agent-initiated within that: the auto-triage sweep resolved 11 eligible issues (all uncommented); explore agents labelled #3941, #3958, #3970 and #3974 ready-for-agent under ADR-0022 and sent seven to grilling. Three read-only investigators answered the owner's questions (qa Space feasibility, the misread-owner-instruction cluster, whether the audit-docs Covered claim was true). I built two throwaway UI samples in a dev preview, then ran clear-backlog-build for nine branches: #3941, #3942, #3957, #3958, #3969, #3970, #3974, #3975, #3978. #3959 and #3977 were parked at the owner's word (defer; hold). Surprises: pick 11a (add a move option to ledger-set.ts) rested on a false premise, because prune-friction-ledger.ts --move already existed, which cost an extra owner question; and the harness could not resume the round-1 builders (worktree not recorded), so I re-dispatched fresh agents for fixes and gates. Reviewers resumed fine. Review found one real defect (audit-docs pooled read list), resolved by wording; a second round ran on #3942 and #3969 and found only nits. All gates passed (one flaky timing test on the first journal-qa-space run). PRs #3984-#3992: eight merged, #3987 changes a Human-only file and waits for a human merge. The read logger's Tenant-content gap is filed as #3994 (owner's Q13 pick). Retro done with one builder and one reviewer per kind."
+outcome: "Nine PRs opened; all nine merged (#3987, Human-only, by the owner); #3959 deferred and #3977 held at the owner's word; logger gap filed as #3994"
+summary: "The owner started /clear-backlog. Human-instructed: the owner started the run, answered the grilling (Q1-Q18, including the Journal qa Space idea, the cluster split, and approving three UI samples) and chose every build direction. Agent-initiated within that: the auto-triage sweep resolved 11 eligible issues (all uncommented); explore agents labelled #3941, #3958, #3970 and #3974 ready-for-agent under ADR-0022 and sent seven to grilling. Three read-only investigators answered the owner's questions (qa Space feasibility, the misread-owner-instruction cluster, whether the audit-docs Covered claim was true). I built two throwaway UI samples in a dev preview, then ran clear-backlog-build for nine branches: #3941, #3942, #3957, #3958, #3969, #3970, #3974, #3975, #3978. #3959 and #3977 were parked at the owner's word (defer; hold). Surprises: pick 11a (add a move option to ledger-set.ts) rested on a false premise, because prune-friction-ledger.ts --move already existed, which cost an extra owner question; and the harness could not resume the round-1 builders (worktree not recorded), so I re-dispatched fresh agents for fixes and gates. Reviewers resumed fine. Review found one real defect (audit-docs pooled read list), resolved by wording; a second round ran on #3942 and #3969 and found only nits. All gates passed (one flaky timing test on the first journal-qa-space run). PRs #3984-#3992: all nine merged; #3987 changes a Human-only file and the owner merged it. The read logger's Tenant-content gap is filed as #3994 (owner's Q13 pick). Retro done with one builder and one reviewer per kind."
 prs:
   - "3984"
   - "3985"
@@ -215,11 +215,11 @@ frictions:
   - description: run-summary.ts lives under .agents/skills/clear-backlog/scripts/ but the Skill and my first call looked for it under scripts/session/, so the first call failed.
     solution: Give the full path in clear-backlog SKILL.md section 4.
     severity: nit
-durationSec: 4090
+durationSec: 5609
 models:
-  claude-sonnet-5-5: 294
+  claude-sonnet-5-5: 298
 toolCounts:
-  Bash: 97
+  Bash: 98
   Read: 12
   Skill: 4
   Workflow: 4
@@ -230,7 +230,7 @@ toolCounts:
   SendMessage: 23
   mcp__claude-code-remote__subscribe_pr_activity: 9
   Write: 1
-  ReadNotifications: 2
+  ReadNotifications: 3
   Grep: 1
 filesEdited:
   - layers/journal/tenant.config.ts
@@ -2726,7 +2726,7 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Spec audit-docs-covered-line r1
     model: claude-sonnet-5-5
