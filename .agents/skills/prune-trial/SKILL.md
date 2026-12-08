@@ -171,11 +171,10 @@ the hook issue (§3).
 An answer whose reported SHA is missing or differs from the pinned one doesn't
 count — a stale worktree may have fed it the deleted text (issue #1420); re-run
 the probe. A dispatched implementer has no `Agent` tool, so the orchestrator
-runs the probe. Once a probe returns the pinned SHA and passes, set `proven:
-true` in a follow-up commit (a trial file isn't probed text) and quote the
-reported SHA in the PR body. If no subagent tool is available at all, say so in
-the PR and leave `proven: false` — the entry is what the verdict reads later.
-Never treat the step as satisfied.
+runs the probe. Once a probe returns the pinned SHA and passes, set
+`proven: true` in a follow-up commit (a trial file isn't probed text) and quote
+the reported SHA in the PR body. If no subagent tool is available at all, say
+so in the PR and leave `proven: false`; never treat the step as satisfied.
 
 ## 5. Ship and record
 
