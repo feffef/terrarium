@@ -332,7 +332,7 @@ describe('journal Tenant', async () => {
   it('keeps the qa Space off the Space switcher and out of search engines', async () => {
     expect(await $fetch<string>('/t/journal/current')).not.toContain('/t/journal/qa')
     expect(await $fetch<string>('/t/journal/qa/frictions')).toMatch(/<meta name="robots" content="noindex, nofollow"/)
-    expect(await $fetch<string>('/t/journal/current/frictions')).not.toContain('noindex')
+    expect(await $fetch<string>('/t/journal/current/frictions')).not.toMatch(/<meta name="robots"/)
   })
 
   it('404s a Skill page for an unknown Skill and in the archived Space, which links none', async () => {
