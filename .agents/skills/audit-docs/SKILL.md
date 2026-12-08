@@ -51,8 +51,7 @@ lenses.
    `awk 'FNR==1{print FILENAME} /^docsReadBySubagents:/{p=1;next} /^[^ ]/{p=0} p' $(grep -l '^trigger: audit-docs' layers/journal/content/current/sessions/*.yml | tail -2)`
    and paste the output verbatim into the Agent B and C briefs: they skip those
    files, unless one changed since that run (`git log --since=<date in its filename>`).
-   The log omits Tenant content (the journal's facing pages), so those are
-   never skipped.
+   The list pools all three agents, A's included; the log records no split.
 2. Dispatch three read-only reviewer agents in parallel, one per pair of
    lenses below.
 3. Tell every agent the finding format: the file plus the exact sentence,
