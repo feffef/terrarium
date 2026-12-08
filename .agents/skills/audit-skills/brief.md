@@ -61,6 +61,7 @@ is covered.
 End your report with one line, `Focus: <what you barely touched>`: the
 next audit's depth target.
 
-Report in under 600 words plus 200 per finding, plus the idea. The parent
-writes the 300–500 word observation note (`SKILL.md` step 5) from your report,
-so include what it needs.
+Report in under 600 words plus 200 per finding, plus the idea. Give every
+count, id or attribution its source (command or file:line), or mark it
+unverified. The parent writes the 300–500 word observation note (`SKILL.md`
+step 5) from your report, so include what it needs.

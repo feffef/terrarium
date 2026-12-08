@@ -72,6 +72,10 @@ One recorded pain-point within a Session: something that went wrong, was
 needlessly complex, or wasted effort or tokens. It has a description, a possible
 solution and a severity (grading: `log-session`).
 
+### Inventory
+A derived, current-state readout refreshed in place, not appended to. The
+**Friction Ledger** and the **Skill Inventory** are the two (ADR-0008).
+
 ### Friction Ledger
 An **Inventory** of Friction clusters: one entry per root cause, with each
 occurrence by Session and each PR meant to fix it. `frictions-to-fixes`
@@ -87,8 +91,7 @@ never edited (ADR-0015). Every other Skill is ours.
 
 ### Skill Inventory
 An **Inventory** of the Skills in use, each with its **role** and
-**importance**, kept current by `audit-skills`. An Inventory is a derived,
-current-state readout refreshed in place, not appended to.
+**importance**, kept current by `audit-skills`.
 
 ### Importance (of a Skill)
 How essential a Skill is when its kind of work comes up, never how often it
