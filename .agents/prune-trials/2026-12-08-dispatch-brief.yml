@@ -1,0 +1,24 @@
+problem: >
+  dispatch-subagents §3 ("Write the brief") listed ~58 lines of per-case brief
+  asks while briefs were still written from memory with unfilled placeholders
+  (#2996, #2751: five earlier fixes did not hold). Reworded to one goal paragraph
+  first (fill from source, paste what you hold, ceilings, refusals), then the
+  git, stranding and trust rules, with justifications and restatements cut
+  (-5 lines net, `git diff --numstat`). Chosen after a search subagent this run
+  scanned 1283 issues and the corpus; ranked first by prose mass. CLAUDE.md's
+  "Every subagent brief" bullet untouched.
+territory:
+  paths:
+    - .agents/skills/dispatch-subagents/SKILL.md
+  keywords:
+    - subagent brief
+    - write the brief
+opened: 2026-12-08
+proven: false
+check: >
+  Damage is a major or blocker Friction where a brief lacked something the cut
+  text asked for (a pinned SHA, commit-before-stop, no-checkout-move, fill
+  placeholders) and work was lost, stranded or run on the wrong checkout because
+  §3 no longer said so. Compare the `subagent-brief-defects` and
+  `relayed-subagent-claims` shares with `friction-rates.ts`. NOT damage: a
+  brief defect whose rule is still in §3 or CLAUDE.md and was simply skipped.
