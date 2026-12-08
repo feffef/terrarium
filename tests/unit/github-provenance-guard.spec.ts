@@ -599,6 +599,7 @@ describe('Bash `gh api` and `curl` writes (#1900)', () => {
       const msg = formatGuardMessage(check('gh api x -F body=@/nonexistent/file.md')!)
       expect(msg).toContain('does not exist')
       expect(msg).toContain('never created')
+      expect(msg).toContain('Write it first')
       expect(msg).not.toContain('could not be read')
     })
 
