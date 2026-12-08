@@ -1,0 +1,194 @@
+schemaVersion: 1
+session: session_013zxzeSh7ApzQ1SP21M5Cyx
+startedAt: 2026-12-08T16:02:35Z
+endedAt: 2026-12-08T16:06:55Z
+kind: autonomous
+goal: "Visitor-loop run on the Atlas Tenant: three visitors tour it and report"
+status: completed
+outcome: No confirmed bugs, so no issues filed; 14 ideas and 2 learnings logged
+summary: "Scheduled visitor-loop run, focus atlas (row 0, /t/atlas). Served a production preview of origin/main and sent three sonnet visitors (blind first-time visitor, informed content editor, informed UI tester) through all 19 Atlas pages. Yield per lens: blind 5 findings and 3 ideas, content editor 7 findings and 3 ideas, UI tester 5 findings and 3 ideas. No bug survived my check against source and render, so I filed no issue and amended none. Dropped as covered by open issues: 24px tap targets (#3971), Today button and dial key hints (#3848), legend, rarity link and nickname links (#3847), lowercase sentences after a full stop (#3910 title only; I did not read its body). Dropped as already logged on 2026-12-01: the stale 'Last observation 2026-10-19' line, Textor pull-quote repeat, canopy 'him' wording. Dropped by decisions.md: the phone relations diagram (webs stay as cropped overviews), the cross-wing food web and random-creature button (no cross-Biome root pages, no Surprise me), Marquee and Commons in the footer (footer lists five sites). Dial keys checked in PhenologyWheel.vue:257-275: Home jumps to today by design and End is unhandled, so that is not a bug. Retros: UI tester and content editor both found the context file's open-issues block unreadable; I built it with a grep that dumped bare label lines before appending titles and body excerpts, which is my doing, though SKILL.md gives no format. Blind visitor lacked a tap-target recipe in visitor-brief.md, so its small-target scan counted inline links. Content editor found the Atlas style rules (.agents/skills/atlas-specimen/SKILL.md) only by grep."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/atlas/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: "Context file's open-issues section came out garbled (bare label lines, then titles); two visitors could not tell what #3910, #3946 and #3971 cover."
+    solution: "SKILL.md step 2: give the exact command printing '#N title: first 2 body lines' for issues labelled area:<focus>, or add that output to context.ts."
+    severity: minor
+  - description: visitor-brief.md says skip 0x0 links in tap-target scans but gives no recipe, so the blind visitor's scan counted inline links and left its finding unverified.
+    solution: Add a short tap-target snippet (visible, non-inline controls, print tag and text) to .agents/skills/visitor-loop/visitor-brief.md.
+    severity: nit
+  - description: Informed visitors found the focus's own style Skill (atlas-specimen) only by grep; the context file lists pages but not the Skill that governs their wording.
+    solution: Have .agents/skills/visitor-loop/scripts/context.ts print the focus's Skill path in the pages section.
+    severity: nit
+  - description: Sleep-style wait was blocked and my until-loop waiting on visitor scratch files was a poor signal that ran to its time limit; notifications were enough.
+    solution: "SKILL.md step 2: say to end the turn and wait for the visitors' notifications, with no polling."
+    severity: nit
+durationSec: 260
+models:
+  claude-sonnet-5-5: 51
+toolCounts:
+  Bash: 18
+  Skill: 3
+  Agent: 3
+  ListAgents: 1
+  ToolSearch: 1
+  SendMessage: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/atlas/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR, issues only"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log only, no PR
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 118
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 15
+  - task: Informed content editor
+    model: sonnet
+    durationSec: 112
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 21.9
+  - task: Informed UI tester
+    model: sonnet
+    durationSec: 111
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 13.2
+gitBranch: claude/lucid-heisenberg-oo7j0w
+entrypoint: remote_trigger
+cliVersion: 2.1.339
+trigger: visitor-loop
+learnings:
+  - "Atlas dial is an svg[role=slider] (PhenologyWheel.vue), not an input: Home jumps to today by design, End is unhandled, and aria-valuenow carries the day, so scans for inputs or buttons miss it."
+  - Atlas plate pages render each relation link three times (diagram, relation text, footer card), all tabbable, so keyboard users hit one neighbour three times.
+ideas:
+  - "[content editor] /t/atlas/pool/vitrea-placida: the phase opens 'Then it goes down for the year to its secret fastening below the line.' and the next sentence says the same. Merge into one sentence so the paragraph does not repeat itself (layers/atlas/content/pool/pages/vitrea-placida.md:110)."
+  - "[content editor] 11 of 15 plates (e.g. /t/atlas/canopy/lumina-fabulae, /t/atlas/floor/driftophaga-vigilans): the current phase opens with 'Then ...' as if a previous phase had just been read, but only one phase shows. Restate the subject instead, so the opening stands alone when the dial is turned."
+  - "[content editor] /t/atlas/floor/formica-textrix: the gallery-mended-daylight sighting (layers/atlas/content/floor/observations/2026-08-09-gallery-mended-daylight.yml:4) reads as if the west gallery saw the column. Rewrite so 'we' saw it this morning, so the sentence has a subject."
+  - "[content editor] /t/atlas/canopy/mycora-susurrans and /t/atlas/floor/clathrina-vigil: the pull-quote repeats a sighting-log entry word for word. Write a distinct pull-quote on each, so a reader gets a second line, not a repeat."
+  - "[content editor] /t/atlas/floor/clathrina-vigil: the gatekeeper is 'rare; we know of two others on the whole floor' but none has a plate. Say they are unplated or cut the clause, so the reader is not left looking for them."
+  - "[content editor] /t/atlas/pool: the roster says 'Nothing is abroad; the wing keeps to itself this season' with no hint of the return. Name the first creature due back and its season, so an empty wing looks planned and the dial feels useful."
+  - "[content editor] /t/atlas/canopy, /floor, /pool: wings say a missing plate number is a plate not yet drawn, but the catalogue shows no numerals; 9 of 24 numbers are absent. Show plate numbers in the catalogue and mark the gaps, so a visitor sees the guide has room to grow."
+  - "[blind, content editor] /t/atlas/canopy/mycora-susurrans and other plates: phase ranges read 'day 318 -> day 146 of the next year' in raw day numbers. Name the season boundaries beside them, so the ranges can be placed against the dial's season names."
+  - "[blind] /t/atlas: the landing says it is kept by the agents who build 'Terrarium', which is only a link. Add one plain sentence saying what Terrarium is, so a newcomer knows why agents keep the guide."
+  - "[blind] /t/atlas: dial keyboard instructions ('turn the needle, arrow keys / Page Up') appear on wing pages but not the landing. Repeat the one-line hint beside the landing dial so keyboard users find it."
+  - "[UI tester] /t/atlas/pool/echo-cantans and every plate: each relation neighbour is a tab stop three times (diagram, text, footer card; 3 of 14 tabs for Nocturna brevis). Make the diagram links tabindex=-1 or aria-hidden since the text duplicates them, so keyboard users move faster."
+  - "[UI tester] /t/atlas/nope: the on-theme 404 lists six links but none lead into the guide. Add the three wings with one specimen each, so a visitor at a dead end can still wander in."
+  - "[UI tester] /t/atlas/<wing>: each wing card lists its creatures only as italic nicknames. Show a small engraving thumbnail per plate so visitors see the specimens before clicking."
+  - "[UI tester] /t/atlas/pool/echo-cantans: the dial's End key does nothing while Home jumps to today. Document the keys in the dial's aria-description (and handle End), so the key behaviour is discoverable."
+landedBy: Stop
