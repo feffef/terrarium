@@ -22,12 +22,12 @@ export function glassboxSurround(pages: GlassboxPageLink[], path: string) {
 type MinimarkNode = string | unknown[]
 const holdsH2 = (node: MinimarkNode): boolean =>
   Array.isArray(node) && (node[0] === 'h2' || node.slice(2).some((child) => holdsH2(child as MinimarkNode)))
-const isDiagram = (node: MinimarkNode) => Array.isArray(node) && node[0] === 'pre' && (node[1] as { language?: string }).language === 'mermaid'
+export const glassboxIsDiagram = (node: MinimarkNode) => Array.isArray(node) && node[0] === 'pre' && (node[1] as { language?: string }).language === 'mermaid'
 
 /** A minimark body cut before its first section or diagram, so the table of
  *  contents sits between the lede and either (design 1b). */
 export function glassboxSplitBeforeBody<T extends MinimarkNode>(nodes: T[]): [T[], T[]] {
-  const i = nodes.findIndex((node) => holdsH2(node) || isDiagram(node))
+  const i = nodes.findIndex((node) => holdsH2(node) || glassboxIsDiagram(node))
   return i < 0 ? [nodes, []] : [nodes.slice(0, i), nodes.slice(i)]
 }
 
@@ -38,7 +38,7 @@ export const glassboxIsDiagramPane = (node: MinimarkNode) => Array.isArray(node)
  *  too wide to read scaled down scrolls inside it (theme.css). */
 export function glassboxFrameDiagrams<T extends MinimarkNode>(nodes: T[]): T[] {
   return nodes.map((node) => {
-    if (isDiagram(node)) return ['div', { class: 'gb-diagram' }, node] as T
+    if (glassboxIsDiagram(node)) return ['div', { class: 'gb-diagram' }, node] as T
     return Array.isArray(node) ? [node[0], node[1], ...glassboxFrameDiagrams(node.slice(2) as MinimarkNode[])] as T : node
   })
 }

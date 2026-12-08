@@ -102,11 +102,6 @@ figcaption > :first-child {
   background: transparent;
   font: 12.5px/1.75 var(--gb-mono);
 }
-/* Inset: the card's overflow clip hides an outset ring. */
-.excerpt pre:focus-visible {
-  outline: 2px solid var(--gb-accent);
-  outline-offset: -2px;
-}
 /* Rows span the widest line, so a tint reaches past the scroll edge. */
 code {
   display: inline-block;

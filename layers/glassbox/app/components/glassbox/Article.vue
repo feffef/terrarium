@@ -32,7 +32,8 @@ const current = ref<string>()
 // lede and the first section, and each Walkthrough stop can show it is current.
 const parts = computed(() => {
   const { body } = props.page
-  const framed = subject.value ? glassboxLessonSections(body.value, props.base, props.titles, readable.value, props.descriptions) : body.value
+  const lesson = subject.value ? glassboxLessonSections(body.value, props.base, props.titles, readable.value, props.descriptions) : body.value
+  const framed = subject.value && !props.draft ? glassboxFocusableFences(lesson) : lesson
   const [intro, rest] = glassboxSplitBeforeBody(framed)
   const sections = glassboxFrameDiagrams(rest)
   // A Walkthrough's diagram only makes sense beside its steps: it leaves the flow and sits after the last stop,

@@ -318,6 +318,11 @@ body:has(.gb) { margin: 0; }
   background: var(--gb-code-bg);
   font: 13.5px/1.6 var(--gb-mono);
 }
+/* Inset like Excerpt's: the fence's own overflow clips an outset ring. */
+.gb pre:focus-visible {
+  outline: 2px solid var(--gb-accent);
+  outline-offset: -2px;
+}
 .gb pre code { font: inherit; }
 .gb pre .line { padding: 0 18px; }
 .gb pre .line.highlight {

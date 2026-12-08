@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { MinimarkNode } from '@nuxt/content'
-import { glassboxLessonSections, glassboxLessonToc, glassboxNextLessons, glassboxNextList, glassboxNextTargets } from '../../app/utils/lesson.ts'
+import { glassboxFocusableFences, glassboxLessonSections, glassboxLessonToc, glassboxNextLessons, glassboxNextList, glassboxNextTargets } from '../../app/utils/lesson.ts'
 
 const h2 = (id: string, text: string): MinimarkNode => ['h2', { id }, text]
 const h3 = (id: string, text: string): MinimarkNode => ['h3', { id }, text]
@@ -56,6 +56,26 @@ describe('glassboxLessonSections', () => {
       ['div', { class: 'gb-cards' }, ['div', { class: 'gb-card' }, h3('what-to-watch-for', 'What to watch for'), ['p', {}, 'Trap.']]],
       h3('more', 'More'),
     ])
+  })
+})
+
+describe('glassboxFocusableFences', () => {
+  const pre = (props: Record<string, unknown>): MinimarkNode => ['pre', props, ['code', {}, 'x']]
+  const region = { role: 'region', tabindex: '0' }
+
+  it('makes each fence a focusable region named by its language, inside any box', () => {
+    expect(glassboxFocusableFences([
+      pre({ language: 'ts' }),
+      ['div', { class: 'gb-try' }, ['ul', {}, ['li', {}, pre({})]]],
+    ])).toEqual([
+      ['pre', { language: 'ts', ...region, 'aria-label': 'ts code' }, ['code', {}, 'x']],
+      ['div', { class: 'gb-try' }, ['ul', {}, ['li', {}, ['pre', { ...region, 'aria-label': 'code' }, ['code', {}, 'x']]]]],
+    ])
+  })
+
+  it('leaves a mermaid fence, which renders as a diagram, alone', () => {
+    const diagram = pre({ language: 'mermaid' })
+    expect(glassboxFocusableFences([diagram])).toEqual([diagram])
   })
 })
 
