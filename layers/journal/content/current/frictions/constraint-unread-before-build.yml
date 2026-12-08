@@ -8,8 +8,6 @@ related:
     rule: The ADR was read late but the edit was already right.
   - entry: governing-doc-read-after-draft
     rule: The doc was read after drafting, and a reviewer or hint found a wording or term it settles.
-  - entry: human-merge-need-found-after-pr-opened
-    rule: ADR-0004's untested-behaviour exception was recognised only after the PR was open.
 notes: |-
   2026-11-07 design: no change: RCJH read ADR-0006 and built the cross-Space read anyway (judgement against a rule in front of it); QUzc's page-check miss is caught mechanically by the gate. dropped: more prose would not change it; revisit on a third occurrence.
 fixes:

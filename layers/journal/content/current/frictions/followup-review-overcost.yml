@@ -15,16 +15,6 @@ notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
 occurrences:
-  - session: session_013zxzeQemDnZfmHdeYUmhur
-    date: "2026-11-23"
-    severity: minor
-    description: "Retro, reviewers: round-1 Standards and Spec reviews of two diffs of about 10 to 40 lines found only cosmetic nits (import order, cast, test title) and no defect, which looked costly for their size (reviewers' reports and findings files)."
-    solution: "Evidence only, from n=2 branches: a lower bar for small:true than the simple-change test would cut one reviewer per small branch; weigh before cutting, since a safety net is kept."
-  - session: session_013zxzeT6Ss7hjULbaTx2PS2
-    date: "2026-11-23"
-    severity: nit
-    description: "Round 2 on the visitor-loop branch was triggered by a 25-line prose-and-list fix commit (over the 10-line rule) and returned only nits; one data point that the line threshold over-triggers for content edits."
-    solution: "Gather more rounds before changing step 4 of clear-backlog; the one case here suggests counting only code or logic lines."
   - session: session_013zxzeSBTTxHztyPoJeEwAj
     date: "2026-11-24"
     severity: nit

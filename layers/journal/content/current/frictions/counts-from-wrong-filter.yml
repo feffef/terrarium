@@ -17,11 +17,6 @@ fixes:
     date: "2026-11-13"
     summary: "midden-survey lists closed-unmerged PRs with a script that pages completely, replacing the search call and hand paging."
 occurrences:
-  - session: session_013zxzeQcWYfBxqngG8mJ56N
-    date: "2026-11-23"
-    severity: minor
-    description: "Counting the over-limit Lessons at the PR 3608 merge needed three tries: a worktree at the wrong commit, then a script run that printed other checks."
-    solution: "list-recent-prs.ts could print each PR's merge commit sha next to its number."
   - session: session_013zxzeRqFJ5BGDzBLZemPrH
     date: "2026-11-28"
     severity: minor

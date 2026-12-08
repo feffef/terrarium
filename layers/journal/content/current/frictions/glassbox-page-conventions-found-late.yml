@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-04"
     summary: "builder rules() forbid editing pinned Glass Box pages"
 occurrences:
-  - session: session_013zxzeQtxW3Ee58XJAgSyVi
-    date: "2026-11-23"
-    severity: minor
-    description: "Excerpt fences need a gap marker line between ranges; I learned that from two failing glassbox-pages tests after re-lining, not from the page-writing doc."
-    solution: "State in writing-pages.md or the Excerpt glossary entry that each gap between ranges is a // … line in the fence."
   - session: session_013zxzePxkwAcvTVUDd7sToK
     date: "2026-11-25"
     severity: minor

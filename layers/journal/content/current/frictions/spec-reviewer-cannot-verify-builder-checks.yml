@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-27"
     summary: "clear-backlog-build: builders record each check and screenshot in decisions.md; the Spec reviewer treats them as claims, reads screenshots with Read and also reads the layer GLOSSARY."
 occurrences:
-  - session: session_013zxzeT6Ss7hjULbaTx2PS2
-    date: "2026-11-23"
-    severity: minor
-    description: "Subagent retro (Spec reviewer): it skipped the glossary and owner-decisions reads and could not confirm that pnpm validate:content passed, since a read-only reviewer cannot run it."
-    solution: "Have the builder record its fast-check results in decisions.md, and say in reviewPrompt() which reads the Spec axis needs."
   - session: session_013zxzeSBTTxHztyPoJeEwAj
     date: "2026-11-24"
     severity: nit

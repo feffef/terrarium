@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-16"
     summary: "survey-brief §3: check direct commits on a named doc path before never-fixed; confirm only likely picks."
 occurrences:
-  - session: session_013zxzeQTiD2k55P7AkEWYBY
-    date: "2026-11-23"
-    severity: minor
-    description: "A prune-friction-ledger --move of a cluster's only occurrence silently deleted the entry with its fixes and notes; the survey agent had to restore it from git."
-    solution: "Have --move refuse or warn when the source entry would end empty."
   - session: session_013zxzeRF9wSXqBPZvCnNxKb
     date: "2026-11-27"
     severity: nit
