@@ -28,7 +28,8 @@ const { space, pagesKey, collections } = useSpace(tenant)
 
 // The resolver deliberately exposes only the one resolved Space, so read the map
 // directly for the Space-toggle's list of sibling Spaces.
-const spaces = Object.keys(routingMap[tenant])
+// `qa` is for the e2e tests, so only its own landing lists it (issue #3957).
+const spaces = Object.keys(routingMap[tenant]).filter((s) => s !== 'qa' || s === space)
 
 const { data } = await useAsyncData(route.path, async () => {
   const pages = await queryCollection(pagesKey).all()
@@ -155,6 +156,7 @@ const lede = computed(() => rootDoc.value?.description ?? `The ${space} Space of
 useSeoMeta({
   title: () => `${title.value} · journal/${space}`,
   description: () => lede.value,
+  robots: journalRobots(space),
 })
 </script>
 
@@ -182,6 +184,9 @@ useSeoMeta({
         <div v-if="space === 'current'" class="snapshot">
           <span class="live">live snapshot</span><br >
           the last week · updates as sessions are logged
+        </div>
+        <div v-else-if="space === 'qa'" class="snapshot">
+          fixtures for the e2e tests
         </div>
         <div v-else class="snapshot">
           older logs, from before the last week

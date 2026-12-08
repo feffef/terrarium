@@ -1,0 +1,8 @@
+name: qa-code-note
+category: general-engineering
+importance: supporting
+role: A fixture Skill for the e2e tests.
+observations:
+  - date: "2026-01-14"
+    note: >-
+      A note with inline code: `a-long-path/that-has-no-spaces/and-keeps-going/until-it-would-overflow.ts`.

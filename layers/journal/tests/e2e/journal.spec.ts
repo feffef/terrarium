@@ -329,6 +329,12 @@ describe('journal Tenant', async () => {
     expect(page).toMatch(/href="\/t\/journal\/current#session-session_[^"]+"/)
   })
 
+  it('keeps the qa Space off the Space switcher and out of search engines', async () => {
+    expect(await $fetch<string>('/t/journal/current')).not.toContain('/t/journal/qa')
+    expect(await $fetch<string>('/t/journal/qa/frictions')).toMatch(/<meta name="robots" content="noindex, nofollow"/)
+    expect(await $fetch<string>('/t/journal/current/frictions')).not.toContain('noindex')
+  })
+
   it('404s a Skill page for an unknown Skill and in the archived Space, which links none', async () => {
     expect((await fetch('/t/journal/current/skills/no-such-skill')).status).toBe(404)
     expect((await fetch('/t/journal/archived/skills/close-session')).status).toBe(404)
@@ -399,8 +405,9 @@ describe('journal Tenant', async () => {
   })
 
   // WCAG 2.5.8: the window select and the PR links are tap targets at phone width (#3498).
+  // The `qa` Space's fixtures, not live content, which sweeps prune and archive (#3957).
   it('gives the Friction Ledger window select and PR links 24px tap targets at 390px', async () => {
-    await withRendered('/t/journal/current/frictions?days=90', async (page) => {
+    await withRendered('/t/journal/qa/frictions', async (page) => {
       await page.setViewportSize({ width: 390, height: 844 })
       const height = async (selector: string) => (await page.locator(selector).first().boundingBox())!.height
       expect(await height('#ledger-window')).toBeGreaterThanOrEqual(24)
@@ -456,14 +463,14 @@ describe('journal Tenant', async () => {
   }
 
   it('keeps a Skill page inside the viewport at 390px when an entry holds an unbreakable token', async () => {
-    await withRendered('/t/journal/current/skills/dependabot-sweep', async (page) => {
+    await withRendered('/t/journal/qa/skills/qa-long-token', async (page) => {
       await page.setViewportSize({ width: 390, height: 844 })
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     })
   })
 
   it('keeps a Skill page inside the viewport at 390px with Audit observations open', async () => {
-    await withRendered('/t/journal/current/skills/audit-docs', async (page) => {
+    await withRendered('/t/journal/qa/skills/qa-code-note', async (page) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.locator('details.observations > summary').click()
       expect(await page.locator('.observations code').count()).toBeGreaterThan(0)
@@ -472,7 +479,7 @@ describe('journal Tenant', async () => {
   })
 
   it('shows each Friction Ledger occurrence with its goal, friction and proposed solution', async () => {
-    await withRendered('/t/journal/current/frictions?days=90', async (page) => {
+    await withRendered('/t/journal/qa/frictions', async (page) => {
       const cluster = page.locator('.ledger > li').first()
       await openCluster(cluster)
       const row = cluster.locator('.occ li').first()

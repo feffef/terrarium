@@ -1,0 +1,28 @@
+name: qa-recurring
+summary: A fixture cluster with a merged fix and a later occurrence, so it reads as still recurring.
+cause: Fixture for the e2e tests; it describes no real cause.
+surface: safe
+status: open
+related:
+  - entry: qa-accepted
+    rule: The fixture friction is a nit the owner accepted.
+fixes:
+  - pr: 101
+    date: "2026-01-11"
+    summary: A fixture fix.
+occurrences:
+  - session: qa-session-1
+    date: "2026-01-09"
+    severity: minor
+    description: "A fixture friction before the fix."
+    solution: "A fixture solution."
+  - session: qa-session-2
+    date: "2026-01-12"
+    severity: minor
+    description: "A fixture friction after the fix."
+    solution: "Another fixture solution."
+  - session: qa-session-3
+    date: "2026-01-14"
+    severity: moderate
+    description: "A fixture friction on the newest day."
+    solution: "A third fixture solution."

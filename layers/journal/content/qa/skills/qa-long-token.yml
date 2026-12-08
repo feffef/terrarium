@@ -1,0 +1,9 @@
+name: qa-long-token
+category: platform-operation
+importance: routine
+gist: A fixture Skill whose observation holds an unbreakable token.
+role: A fixture Skill for the e2e tests.
+observations:
+  - date: "2026-01-14"
+    note: >-
+      An unbreakable token follows: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
