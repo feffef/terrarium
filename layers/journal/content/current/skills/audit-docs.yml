@@ -12,19 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-07"
-  text: Sweeps the docs for wrong or stale claims and lands verified fixes as one
-    PR, and delivered that every day this week. It still over-reports what it
-    read in full, and its fixes are often only partly right, so a checker step
-    does real work.
+  date: "2026-12-08"
+  text: >-
+    Runs the daily docs sweep and lands the fixes, and the recent merged changes
+    kept every rule they moved. Its report of which areas it read in full keeps
+    naming areas nobody read.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 7 runs, 10 PRs merged, no revert. Minor repeat:
-      session_01BgQzSd9CmFPiugdXAQh6HW (PR #2560) named the
-      github-integration.md line 10 vs guard conflict in its summary but
-      logged no Friction (ADR-0027); the conflict is still live. Same shape as
-      session_012XnetQuxWoyaVFYw1BqMoy. Grade/role unchanged (routine).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 7 runs, all 12 PRs merged, no revert. Verified
@@ -437,3 +430,43 @@ observations:
       Next focus: whether reviewers' unread lists match what they read, the
       Inventory entries (never read in the logs except code-review.yml), and
       first-hand use of save-handback.ts."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeQwypfHerNHtf6NsFT (12-07, new),
+      session_013zxzeSrUF17nKdKuTzrifi (12-06) and
+      session_013zxzeSjakf2xLCNBCEC7BG (12-05); the last two were graded in the
+      12-07 note and only re-confirmed (PRs #3935 and #3916 are on main, no
+      revert). SKILL.md last changed in bd57f927f (12-02), before all three runs,
+      so one text applies. Role and gist current. Delivery held: PR #3963 merged
+      12-07 04:14Z as 91cd58c6b, five files matching the log, head 0abee5197
+      green, and a verdict comment ending "Reviewed: 0abee519...". PR #3964 merged
+      06:52Z as 638390bf4 with one file, .claude/rules/tenant-glossary.md, a
+      Human-only path, so the rule edit travelled in its own escalation PR as
+      promised. Neither was reverted in 14 days. Content check of the sweep: the
+      merged-branch push paragraph moved intact from pr-workflow.md to a new
+      git-conventions.md section; the send_later line gained a threshold; the one
+      real cut, the sentence on what merge-pr.ts merges, duplicates ADR-0004 and
+      the script's own comments. Checkers rejected 9 of 18 findings (2 confirmed,
+      7 confirmed-but, 9 wrong per the verdict comment on #3963); the log admits
+      the comment first said "4 confirmed" and was corrected before merge. Watch
+      for: (1) Covered line lists only areas read in full: failed in part on
+      12-07. The line names "journal pages index and routines", yet no journal
+      page is in docsRead or docsReadBySubagents (listed every path); this is the
+      18th mismatch by earlier counts, escalated as issue #3975 because the
+      watchFor item has failed repeatedly. The 12-06 failure was already on
+      record. (2) No merged fix dropped a rule or exception: held on 12-07. (3)
+      Human-merge fixes go in the escalation PR: held on all three, 12-05 and
+      12-06 vacuously. Unverified: whether step 1.4 used save-handback.ts (Bash is
+      not logged), whether a human merged #3964 (merged_by is feffef, the login
+      agents also use), and whether the trial-territory check ran for each edit;
+      no open trial covered the touched files on 12-07 (the pr-workflow trial
+      opened later at 562e33430). Repeats: hooks demanded ADR-0005/0027/0028 reads
+      after the Skill edits, three runs in a row; checker WRONG share stays high;
+      verdict count self-corrected before merge. No non-using sessions. Idea
+      (kept, simple and feasible): derive the Covered line from docsRead and
+      docsReadBySubagents with a script, printing unmatched claims, replacing
+      prose with data. Grade routine unchanged: all three were scheduled runs with
+      no human prompt. Next focus: the reviewers' own unread lists (never logged);
+      Inventory entries (still unread in the logs); first-hand use of
+      save-handback.ts; whether human merges of escalation PRs can be proved
+      beyond the merged_by login.

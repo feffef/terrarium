@@ -8,11 +8,11 @@ role: >-
   session log via `log-session`. Its invocation rate is the evidence for
   ADR-0009's choice of a Skill over a reminder hook.
 auditSummary:
-  date: "2026-12-07"
-  text: "Closes sessions reliably: every audited session this week left a
-    completed log shortly after its last merge, and no orphans turned up. Its
-    look-back step still cannot be seen in any log, and some visitor-loop runs
-    bypass it."
+  date: "2026-12-08"
+  text: >-
+    Gets a log written and landed for every session, and all 31 recent ones did,
+    usually within a minute of the last merge. Whether it does its look-back for
+    lost time cannot be seen in any log.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -398,3 +398,40 @@ observations:
       within about 30 runs (ADR-0027). Grade unchanged (essential). Next focus:
       transcript-level event order at PR-open in the four single-log self-merging
       runs, and whether step 2 runs at all."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check over 31 logs started 12-05 02:07Z to 12-08 00:15Z, by script
+      at field level plus git log origin/main --grep per session and gh api
+      pulls/N for 30 PRs; only session_013zxzeP2kWP79BmG5TqVymJ was read in full,
+      and no transcripts were read. SKILL.md last changed in 2c930e994 (12-03, the
+      condense), before every run, and the one later Skill-folder commit,
+      96b65d59d, judged the trial "hold", so no trial is open on it. No Watch for
+      section. Delivery held for all 31: every log is completed, lists
+      close-session and log-session, has zero human-prompted and zero major or
+      blocker frictions, and has at least one journal(sessions) commit on main.
+      All 30 PRs in the logs (#3916 to #3973) are merged. The last log commit
+      follows the last merge by 13 to 90 s in 27 PR-bearing runs, for example
+      #3973 merged 00:26:09Z with its log at 00:26:29Z and #3966 merged 16:57:29Z
+      with its log at 16:58:09Z; the two exceptions are
+      session_013zxzeSjakf2xLCNBCEC7BG (interactive, +7.5 min) and
+      session_013zxzeNatGNfTzKtQdMHSDo (+90 s), both landed. Next-focus result on
+      event order at PR-open: for the interactive and multi-PR runs, commit times
+      show a log before the first merge and a re-log after the last, such as R5S3
+      (PR created 08:26:54Z, log 08:27:56Z, merge 08:30:07Z, re-log 08:30:26Z).
+      For single-turn self-merging autonomous runs git shows one post-merge log
+      commit, so whether close-session ran at PR open stays unverified and needs
+      transcripts. Step 3 signals: the scorecard shows zero orphans, no
+      suppressions and no human-nudged closures; this audit carried that over
+      without re-opening it. The non-user session_013zxzePNrzLvZfnqNZBTpcr
+      (visitor-loop, 12-04) used log-session and its log landed 2 s after endedAt,
+      so it is not a missed invocation; the three visitor-loop runs in this window
+      all list close-session. No revert. Known repeats: step 2's look-back leaves
+      no mark in any log, 31 of 31, so a skipped look-back cannot be told from a
+      zero-friction run; late reads of git-conventions or github-integration; the
+      Stop hook firing while subagents or gates were pending in four logs (P1zr,
+      QnqA, TL7P, R5S3), roughly nine logs overall by the notes, hook-side. Role
+      and gist current; the role could mention re-closing after a merge. Idea
+      (kept): an optional friction kind of "late" so step 2's output can be
+      counted, cutting step 2 if no run uses it in about 30 runs (ADR-0027). Grade
+      essential unchanged. Next focus: transcript-level event order at PR-open in
+      single-turn self-merging autonomous runs, and whether step 2 runs at all.

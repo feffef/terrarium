@@ -8,19 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-07"
-  text: Writes one in-character Blog post a day and, when warranted, a reply, and
-    every run this week landed a fact-checked PR. It still checks reply claims
-    after the reader instead of before, wasting a round.
+  date: "2026-12-08"
+  text: >-
+    Publishes a fact-checked post each day, and the latest three all merged and
+    still stand. The check that a reply's claim is true still tends to run after
+    the reader has picked a draft.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 7 runs, all 13 PRs merged, no deletion. Verified repeat
-      of #2370 under #2512's text: session_013zxzeQV6Jcqg4jYk2tkwBq (PR #2591)
-      fact-checked (7baaf82b3), then code-review nits changed a factual
-      sentence (7ef693578) with no re-dispatch. Reopened #2370 with this.
-      session_01GKJysgAiGN7bmdFJcKvFoC did its own read for the review
-      (disclosed). Grade/role unchanged (routine).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 7 runs, all 13 PRs merged. Verified repeat of
@@ -424,3 +417,43 @@ observations:
       line, step 2's persona and PR-body reading, step 4's overlap grep and the
       blind readers' tool calls, all needing transcripts, and whether step 12's
       claim-check-before-reader sticks."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeQMbMxiQqL7Dd64Mqr (12-05),
+      session_013zxzeNatGNfTzKtQdMHSDo (12-06) and
+      session_013zxzeQMad1bRcrVgab3b5P (12-07). SKILL.md last changed in 222aab944
+      and the Changes list is empty, so every run is graded on the text on disk;
+      role and gist current. No Watch for section and no non-using sessions.
+      Delivery held: the 12-07 run was verified on GitHub and git. PR #3967
+      (Karen, standalone) merged 2026-12-07T11:20:57Z with one changed file under
+      layers/blog/content/karen/pages/; the blob on origin/main equals the PR
+      body's last "Fact-checked:" line and the post has exactly one "## My take".
+      The PR body names the persona, three candidates and the blind reader's
+      reason, the rotation (last kevin, starved none, eligible david, eyra,
+      karen), the 33-claim tally and the reviewed head aff911915; the verdict
+      comment and the green safety-gate both name aff911915. Step 12 ended in
+      "none" with the reason commented at 11:21Z, since no reader named a draft.
+      The 12-05 (#3924, #3925) and 12-06 (#3939) merge commits are still on main
+      with no revert; the 12-05 stub was not re-checked. Repeats across the three
+      runs: fact-check re-run after edits, three of three; code-review's first
+      call lacked the head sha, two of three; the provenance guard blocked a body
+      written in the same Bash call, three of three; GitHub or git commands before
+      the docs were read; ADR-0012 read after writing the post (nit, standalone
+      posts). The step 12 ordering problem repeats: on 12-06 Karen's "open means
+      unproven" claim was checked only after the reader picked it and was killed
+      by frictions-to-fixes, which is two of the last three runs counting 12-04;
+      on 12-07 the logs do not show the order. New, minor, n=1: a sleep-based wait
+      was blocked by a guard; the first blind-read draft held a garbled sentence
+      and a claim dated a day before the rule applied, both caught by the reader
+      and the fact-checker, so the mechanism worked. Could not tell from logs:
+      step 8's tone line, step 2's reading of five blog PR bodies (docsRead shows
+      only persona files), the blind readers' three-path scope, and whether step
+      4's overlap grep ran on every run (the 12-07 summary says a grep dropped
+      David's prune-trial topic). Idea (kept): make the claim check its own
+      sub-step before the reader is spawned in step 12, and name verdict-line.ts
+      --review-call with a single review after the last edit in step 9, from the
+      12-06 wasted reader round and the head-sha friction. Grade routine
+      unchanged: scheduled runs. Next focus: step 8's tone line, step 2's
+      persona and PR-body reading, the blind readers' tool calls (all need
+      transcripts), and whether step 12's claim-check-before-reader happens on
+      runs like 12-07.

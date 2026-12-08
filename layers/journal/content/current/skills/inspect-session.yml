@@ -12,13 +12,6 @@ auditSummary:
   date: "2026-12-04"
   text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 10 runs delivered, no revert. Watch item (n=1): in
-      session_013zxzeQ8EBq9v7NXqWmAFRF an inspector subagent stopped after 34
-      of 184 pages despite page limit 9999 and needed a resume. Partial reads
-      hit the page limit before session start in 3 runs (known). Grade/role
-      unchanged (specialist).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 8 runs delivered, no revert, no missed
