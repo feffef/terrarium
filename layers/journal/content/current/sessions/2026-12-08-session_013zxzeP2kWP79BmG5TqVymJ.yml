@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP2kWP79BmG5TqVymJ
 startedAt: 2026-12-08T00:15:30Z
-endedAt: 2026-12-08T00:22:42Z
+endedAt: 2026-12-08T00:26:28Z
 kind: autonomous
 goal: Write the 2026-12-07 Journal Digest and archive old content
-status: in-review
-outcome: PR 3973 open with the 2026-12-07 Digest and 15 archive moves; gate green, awaiting CI and merge
-summary: Scheduled digest run, agent-initiated by the schedule with no human prompt. One closed day lacked a Digest (2026-12-07). I wrote it from gather output, fact-checked it with a Sonnet subagent (one wrong claim about what PR 3963 changed, fixed), ran the archive sweep (15 renames), then ran code-review with a Standards and a Spec agent. Standards found the prose over the 250-word cap and some project jargon; I fixed both. I edited the Digest while the first gate was running, so I stopped that gate and reran it on the final head, which passed. PR 3973 is open and subscribed; merge is next.
+status: completed
+outcome: PR 3973 merged with the 2026-12-07 Digest and 15 archive moves; gate green
+summary: Scheduled digest run, agent-initiated by the schedule with no human prompt. One closed day lacked a Digest (2026-12-07). I wrote it from gather output, fact-checked it with a Sonnet subagent (one wrong claim about what PR 3963 changed, fixed), ran the archive sweep (15 renames), then ran code-review with a Standards and a Spec agent. Standards found the prose over the 250-word cap and some project jargon; I fixed both. I edited the Digest while the first gate was running, so I stopped that gate and reran it on the final head, which passed. PR 3973 merged on a green gate after an own-read of the final 4-line prose follow-up.
 prs:
   - "3973"
 docsRead:
@@ -49,17 +49,18 @@ frictions:
   - description: First subscribe_pr_activity call had no arguments because its schema was not loaded; retried with owner, repo and number.
     solution: Load the tool schema first or always pass the three fields.
     severity: nit
-durationSec: 432
+durationSec: 657
 models:
-  claude-sonnet-5-5: 73
+  claude-sonnet-5-5: 93
 toolCounts:
-  Bash: 25
+  Bash: 32
   Read: 6
-  Write: 3
-  Skill: 4
+  Write: 4
+  Skill: 5
   Agent: 3
   Edit: 3
   mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-07.md
   - layers/journal/content/archived/pages/digests/2026-11-30.md
@@ -220,21 +221,21 @@ subagents:
     durationSec: 62
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 15.7
+    tokenShare: 12.8
   - type: general-purpose
     task: "Review Digest PR: Standards"
     model: sonnet
     durationSec: 31
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 5.1
+    tokenShare: 4.2
   - type: general-purpose
     task: "Review Digest PR: Spec"
     model: sonnet
     durationSec: 33
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 6.9
+    tokenShare: 5.6
 gitBranch: claude/compassionate-lovelace-xhqlam
 entrypoint: remote_trigger
 cliVersion: 2.1.339
