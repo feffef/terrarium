@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP3acRnkoViU5HqJo8
 startedAt: 2026-12-08T00:45:42Z
-endedAt: 2026-12-08T01:01:11Z
+endedAt: 2026-12-08T01:04:47Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills
-status: in-review
-outcome: Audit written up and PR 3976 opened with a posted verdict; waiting on CI and merge
-summary: "Scheduled audit-skills run, agent-initiated with no human prompt. Gathered the 7-day scorecard (79 sessions, 14 behaviour checks, 11 Routines), dispatched one Sonnet subagent for the 10 missing Routine run costs and 14 read-only Sonnet subagents, one per Skill. Every Skill delivered what it promised and nothing was reverted. Step 3 closure signals are clean (152 sessions scanned, zero orphans, no suppressions, no human-nudged closures). Repeated findings went to issues: comments on 3729 (harvest stop form), 3876 (glassbox-curate recheck skip) and 3955 (frictions-to-fixes skip rule), and two new needs-triage issues, 3974 (prune-trial writes proven true before the probe, sixth run) and 3975 (audit-docs Covered line names areas nobody read, 18th mismatch). Wrote one 300-500 word observation and a refreshed auditSummary per Skill, no grade or role change (no Skill had two windowed sessions of new evidence), appended the 10 run costs, and landed one 25-file data-only PR (3976) after code-review Standards and Spec (no findings) and a passing gate:scoped; verdict comment posted, CI and merge still to come. Notes were written from subagent reports; I did not recount their figures myself beyond check-states and a review subagent's spot-checks of five facts. The Journal glossary was read first as the Skill requires."
+status: completed
+outcome: Audit written up and merged as PR 3976; two issues filed and three threads commented
+summary: "Scheduled audit-skills run, agent-initiated with no human prompt. Gathered the 7-day scorecard (79 sessions, 14 behaviour checks, 11 Routines), dispatched one Sonnet subagent for the 10 missing Routine run costs and 14 read-only Sonnet subagents, one per Skill. Every Skill delivered what it promised and nothing was reverted. Step 3 closure signals are clean (152 sessions scanned, zero orphans, no suppressions, no human-nudged closures). Repeated findings went to issues: comments on 3729 (harvest stop form), 3876 (glassbox-curate recheck skip) and 3955 (frictions-to-fixes skip rule), and two new needs-triage issues, 3974 (prune-trial writes proven true before the probe, sixth run) and 3975 (audit-docs Covered line names areas nobody read, 18th mismatch). Wrote one 300-500 word observation and a refreshed auditSummary per Skill, no grade or role change (no Skill had two windowed sessions of new evidence), appended the 10 run costs, and landed one 25-file data-only PR (3976) after code-review Standards and Spec (no findings) and a passing gate:scoped; posted the verdict, waited for the green safety-gate and merged it with merge-pr.ts as 8bbc29957. Notes were written from subagent reports; I did not recount their figures myself beyond check-states and a review subagent's spot-checks of five facts. The Journal glossary was read first as the Skill requires."
 prs:
   - "3976"
 docsRead:
@@ -99,18 +99,21 @@ frictions:
   - description: The ADR-0015 read was demanded by a hook after I had already edited the Inventory, though the Skill and the rule summary already stated its content.
     solution: None needed; the rule summary was enough.
     severity: nit
-durationSec: 929
+durationSec: 1145
 models:
-  claude-sonnet-5-5: 144
+  claude-sonnet-5-5: 159
 toolCounts:
-  Bash: 44
+  Bash: 46
   Read: 2
   Agent: 32
   ScheduleWakeup: 1
   mcp__Claude_Code_Remote__get_session: 1
   Write: 2
-  Skill: 3
+  Skill: 4
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  Edit: 2
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/routines/audit-docs.yml
   - layers/journal/content/current/routines/audit-skills.yml
@@ -708,103 +711,103 @@ subagents:
     durationSec: 25
     toolCalls: 13
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2.6
   - task: Audit audit-docs
     model: sonnet
     durationSec: 77
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 4.2
+    tokenShare: 4
   - task: Audit audit-skills
     model: sonnet
     durationSec: 74
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 4.5
+    tokenShare: 4.2
   - task: Audit blog-post
     model: sonnet
     durationSec: 44
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 3.1
+    tokenShare: 2.9
   - task: Audit clear-backlog
     model: sonnet
     durationSec: 40
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 2.9
+    tokenShare: 2.7
   - task: Audit close-session
     model: sonnet
     durationSec: 113
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 4.8
+    tokenShare: 4.5
   - task: Audit digest
     model: sonnet
     durationSec: 89
     toolCalls: 12
     modelCalls: 9
-    tokenShare: 4.2
+    tokenShare: 4
   - task: Audit dispatch-subagents
     model: sonnet
     durationSec: 81
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 3.9
+    tokenShare: 3.7
   - task: Audit frictions-to-fixes
     model: sonnet
     durationSec: 107
     toolCalls: 18
     modelCalls: 13
-    tokenShare: 5.8
+    tokenShare: 5.5
   - task: Audit glassbox-curate
     model: sonnet
     durationSec: 84
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 4.4
+    tokenShare: 4.2
   - task: Audit glassbox-update
     model: sonnet
     durationSec: 55
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 3.4
+    tokenShare: 3.2
   - task: Audit harvest
     model: sonnet
     durationSec: 64
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 3.6
+    tokenShare: 3.5
   - task: Audit log-session
     model: sonnet
     durationSec: 76
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 4.1
+    tokenShare: 3.9
   - task: Audit prune-trial
     model: sonnet
     durationSec: 53
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 3.3
+    tokenShare: 3.1
   - task: Audit visitor-loop
     model: sonnet
     durationSec: 71
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 3.9
+    tokenShare: 3.7
   - task: Review standards axis
     model: sonnet
     durationSec: 35
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.9
+    tokenShare: 2.7
   - task: Review spec axis
     model: sonnet
     durationSec: 48
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 3.5
+    tokenShare: 3.3
 gitBranch: claude/loving-tesla-5ftqs6
 entrypoint: remote_trigger
 cliVersion: 2.1.339
