@@ -177,11 +177,13 @@ describe('L2 smoke render', async () => {
       try {
         await page.setViewportSize({ width: 390, height: 844 })
         await page.goto(url('/'), { waitUntil: 'hydration' })
-        const heights = await page
-          .locator('.tagline a, .find-more, .find-note a, .find-note .midden-gloss__term')
-          .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
-        expect(heights.length).toBeGreaterThanOrEqual(4)
-        for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
+        // The rotating find may carry no note link or gloss: check each class that shows.
+        const heights = async (sel: string) =>
+          page.locator(sel).evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        for (const sel of ['.tagline a', '.find-more']) expect((await heights(sel)).length).toBeGreaterThan(0)
+        for (const sel of ['.tagline a', '.find-more', '.find-note a', '.find-note .midden-gloss__term']) {
+          for (const h of await heights(sel)) expect(h, sel).toBeGreaterThanOrEqual(24)
+        }
       } finally {
         await page.close()
       }

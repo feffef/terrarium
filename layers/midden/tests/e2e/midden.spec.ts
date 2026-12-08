@@ -127,14 +127,14 @@ describe('midden Tenant', async () => {
     }
   })
 
-  // WCAG 2.5.8 (#3969): a gloss button is a tap target.
-  it('keeps a dig report\'s gloss buttons at least 24px tall on a phone', async () => {
+  // WCAG 2.5.8 (#3969): a gloss button and the note's link (the obituary) are tap targets.
+  it('keeps a dig report\'s gloss buttons and note links at least 24px tall on a phone', async () => {
     const page = await createPage()
     try {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto(url('/t/midden/trench/the-generated-map'), { waitUntil: 'hydration' })
       const heights = await page
-        .locator('.midden-gloss__term')
+        .locator('.midden-gloss__term, .midden-find__note a')
         .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
       expect(heights.length).toBeGreaterThan(0)
       for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
