@@ -47,10 +47,11 @@ lenses.
 ### Instructions
 
 1. Fetch `origin/main` (`docs/agents/git-conventions.md`).
-   Print the last two runs' Covered lines with
-   `grep -o 'Covered *[(:] *[^"]*' $(grep -l '^trigger: audit-docs' layers/journal/content/current/sessions/*.yml | tail -2)`
+   Print what the last two runs' subagents read with
+   `awk 'FNR==1{print FILENAME} /^docsReadBySubagents:/{p=1;next} /^[^ ]/{p=0} p' $(grep -l '^trigger: audit-docs' layers/journal/content/current/sessions/*.yml | tail -2)`
    and paste the output verbatim into the Agent B and C briefs: they skip those
-   areas, unless a file in one changed since that run (`git log --since=<date in its filename>`).
+   files, unless one changed since that run (`git log --since=<date in its filename>`).
+   The list pools all three agents, A's included; the log records no split.
 2. Dispatch three read-only reviewer agents in parallel, one per pair of
    lenses below.
 3. Tell every agent the finding format: the file plus the exact sentence,
@@ -204,9 +205,6 @@ human.
    changes the page's route, ADR-0006). Subscribe to it and follow it until
    it merges or closes.
 3. Log the session (ADR-0009). Its summary gives the verdict counts
-   (CONFIRMED / CONFIRMED-BUT / WRONG) and ends with the areas Agents B and
-   C read in full, as `Covered: <areas>` (step 1's grep matches that
-   form), e.g. `Covered: docs/agents/*, GLOSSARY.md, Skills a-f`,
-   even on a no-PR run.
+   (CONFIRMED / CONFIRMED-BUT / WRONG), even on a no-PR run.
 
 Done when the sweep PR has merged green, or is open and honestly escalated.
