@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQ6Zz4bpDPTq7eJcTE
 startedAt: 2026-12-08T06:39:28Z
-endedAt: 2026-12-08T07:45:03Z
+endedAt: 2026-12-08T07:47:39Z
 kind: interactive
 goal: Triage and build the open backlog (clear-backlog run)
-status: in-review
-outcome: "Nine PRs opened; two merged (#3989, #3990), six merging as CI goes green, #3987 waits for a human merge; retro and the logger issue follow"
-summary: "The owner started /clear-backlog. Human-instructed: the owner started the run, answered the grilling (Q1-Q18, including the Journal qa Space idea, the cluster split, and approving three UI samples) and chose every build direction. Agent-initiated within that: the auto-triage sweep resolved 11 eligible issues (all uncommented); explore agents labelled #3941, #3958, #3970 and #3974 ready-for-agent under ADR-0022 and sent seven to grilling. Three read-only investigators answered the owner's questions (qa Space feasibility, the misread-owner-instruction cluster, whether the audit-docs Covered claim was true). I built two throwaway UI samples in a dev preview, then ran clear-backlog-build for nine branches: #3941, #3942, #3957, #3958, #3969, #3970, #3974, #3975, #3978. #3959 and #3977 were parked at the owner's word (defer; hold). Surprises: pick 11a (add a move option to ledger-set.ts) rested on a false premise, because prune-friction-ledger.ts --move already existed, which cost an extra owner question; and the harness could not resume the round-1 builders (worktree not recorded), so I re-dispatched fresh agents for fixes and gates. Reviewers resumed fine. Review found one real defect (audit-docs pooled read list), resolved by wording; a second round ran on #3942 and #3969 and found only nits. All gates passed (one flaky timing test on the first journal-qa-space run). PRs #3984-#3992 are open and subscribed; #3989 and #3990 are merged and the other six are merging after CI; #3987 changes a Human-only file and waits for a human merge. Still open: land the rest after CI, the retro, and a separate issue for the read logger's Tenant-content gap (owner's Q13 pick)."
+status: completed
+outcome: "Nine PRs opened; eight merged, #3987 (Human-only guard message) waits for a human merge; #3959 deferred and #3977 held at the owner's word; logger gap filed as #3994"
+summary: "The owner started /clear-backlog. Human-instructed: the owner started the run, answered the grilling (Q1-Q18, including the Journal qa Space idea, the cluster split, and approving three UI samples) and chose every build direction. Agent-initiated within that: the auto-triage sweep resolved 11 eligible issues (all uncommented); explore agents labelled #3941, #3958, #3970 and #3974 ready-for-agent under ADR-0022 and sent seven to grilling. Three read-only investigators answered the owner's questions (qa Space feasibility, the misread-owner-instruction cluster, whether the audit-docs Covered claim was true). I built two throwaway UI samples in a dev preview, then ran clear-backlog-build for nine branches: #3941, #3942, #3957, #3958, #3969, #3970, #3974, #3975, #3978. #3959 and #3977 were parked at the owner's word (defer; hold). Surprises: pick 11a (add a move option to ledger-set.ts) rested on a false premise, because prune-friction-ledger.ts --move already existed, which cost an extra owner question; and the harness could not resume the round-1 builders (worktree not recorded), so I re-dispatched fresh agents for fixes and gates. Reviewers resumed fine. Review found one real defect (audit-docs pooled read list), resolved by wording; a second round ran on #3942 and #3969 and found only nits. All gates passed (one flaky timing test on the first journal-qa-space run). PRs #3984-#3992: eight merged, #3987 changes a Human-only file and waits for a human merge. The read logger's Tenant-content gap is filed as #3994 (owner's Q13 pick). Retro done with one builder and one reviewer per kind."
 prs:
   - "3984"
   - "3985"
@@ -25,6 +25,8 @@ docsRead:
   - path: .agents/skills/prototype/SKILL.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/implement/SKILL.md
     reason: (no reason given)
@@ -138,8 +140,6 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/triage/SKILL.md
     reason: (no reason given)
-  - path: .agents/skills/clear-backlog/SKILL.md
-    reason: (no reason given)
   - path: .agents/skills/inspect-session/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/SKILL.md
@@ -200,21 +200,38 @@ frictions:
   - description: The first PushNotification call omitted the message because the deferred tool's schema was not loaded, and failed validation.
     solution: Load the schema with ToolSearch before the first deferred-tool call.
     severity: nit
-durationSec: 3934
+  - description: "Retro (builder): rules() says no chaining or heredocs, but e2eCheck() itself uses flock ... ; echo EXIT=$?; the builder broke the rule to follow the command (clear-backlog-build.js:25, builder's report; guard enforcement unverified)."
+    solution: Reword the rules() bullet in clear-backlog-build.js to allow the given gate and e2e commands and say to use Edit instead of heredocs.
+    severity: minor
+  - description: "Retro (builder and Standards reviewer): no step required a screenshot path for UI work, so both round-1 reviews flagged the same missing 390px shot; verifying-ui-changes.md has no focused-element recipe."
+    solution: Add a UI-needs-screenshot line to buildPrompt step 4 and a focus-shot recipe to docs/agents/verifying-ui-changes.md.
+    severity: minor
+  - description: "Retro (Spec and Standards reviewers): the first-turn tool list lacked SubagentHandback and the brief's 'return nothing structured again' conflicted with the later re-check's findings-file request (reviewers' reports, unverified in the workflow file)."
+    solution: State the hand-off path once in reviewPrompt() in clear-backlog-build.js.
+    severity: minor
+  - description: "Retro (Both reviewer): the Standards and Spec round found nothing on a one-line prose edit (#3984) and its brief sent the reviewer to a code-review smell baseline it could not use."
+    solution: "Let reviewPrompt() merge or skip the round for a diff of one file and about five lines; keep the full round above that (reviews caught real gaps on #3985 and #3990)."
+    severity: nit
+  - description: run-summary.ts lives under .agents/skills/clear-backlog/scripts/ but the Skill and my first call looked for it under scripts/session/, so the first call failed.
+    solution: Give the full path in clear-backlog SKILL.md section 4.
+    severity: nit
+durationSec: 4090
 models:
-  claude-sonnet-5-5: 263
+  claude-sonnet-5-5: 294
 toolCounts:
-  Bash: 88
-  Read: 10
+  Bash: 97
+  Read: 12
   Skill: 4
   Workflow: 4
   PushNotification: 6
-  ToolSearch: 2
+  ToolSearch: 3
   Agent: 19
   SendUserFile: 1
-  SendMessage: 19
+  SendMessage: 23
   mcp__claude-code-remote__subscribe_pr_activity: 9
   Write: 1
+  ReadNotifications: 2
+  Grep: 1
 filesEdited:
   - layers/journal/tenant.config.ts
   - layers/journal/app/utils/robots.ts
@@ -316,12 +333,12 @@ adrHints:
     readAfter: false
     by: subagent
 docsReadBySubagents:
+  - .agents/skills/code-review/SKILL.md
   - .agents/skills/implement/SKILL.md
   - layers/journal/GLOSSARY.md
   - docs/adr/0002-manifest-driven-config-generation.md
   - docs/adr/0008-self-documentation-tenant-is-a-journal.md
   - docs/adr/0006-runtime-routing-path-prefix.md
-  - .agents/skills/code-review/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
   - layers/midden/GLOSSARY.md
   - docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
@@ -333,7 +350,6 @@ docsReadBySubagents:
   - .agents/skills/inspect-session/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
   - .agents/skills/triage/SKILL.md
-  - .agents/skills/clear-backlog/SKILL.md
   - docs/adr/0028-navigation-reads-server-payloads.md
   - docs/adr/0004-objective-safety-gate.md
   - .agents/skills/glassbox-lesson/owner-decisions.md
@@ -791,8 +807,21 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: hint
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 20
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -865,7 +894,7 @@ ruleUse:
         via: hint
     reported: []
   - by: general-purpose
-    subagent: 20
+    subagent: 21
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -884,7 +913,7 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: general-purpose
-    subagent: 21
+    subagent: 22
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -897,7 +926,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 22
+    subagent: 23
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -940,7 +969,7 @@ ruleUse:
         trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
     reported: []
   - by: general-purpose
-    subagent: 23
+    subagent: 24
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -953,7 +982,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 24
+    subagent: 25
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -978,7 +1007,7 @@ ruleUse:
         trigger: scripts/hooks/github-provenance-guard.ts
     reported: []
   - by: workflow-subagent
-    subagent: 25
+    subagent: 26
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1003,7 +1032,7 @@ ruleUse:
         trigger: .agents/skills/prune-trial/SKILL.md
     reported: []
   - by: general-purpose
-    subagent: 26
+    subagent: 27
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1016,7 +1045,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 27
+    subagent: 28
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1053,7 +1082,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: general-purpose
-    subagent: 28
+    subagent: 29
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1066,7 +1095,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 29
+    subagent: 30
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1109,7 +1138,7 @@ ruleUse:
         trigger: layers/commons/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 30
+    subagent: 31
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1143,7 +1172,7 @@ ruleUse:
         trigger: layers/journal/content/current/frictions/audit-docs-covered-lines-handcopied.yml
     reported: []
   - by: workflow-subagent
-    subagent: 31
+    subagent: 32
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1172,19 +1201,6 @@ ruleUse:
       - rule: .claude/rules/glossary-terms.md
         via: native
         trigger: layers/glassbox/GLOSSARY.md
-    reported: []
-  - by: general-purpose
-    subagent: 32
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: general-purpose
     subagent: 33
@@ -1251,7 +1267,7 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 38
     answered: false
     loads:
@@ -1266,6 +1282,19 @@ ruleUse:
     reported: []
   - by: workflow-subagent
     subagent: 39
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 40
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1338,19 +1367,6 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 40
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 41
     answered: false
     loads:
@@ -1378,6 +1394,19 @@ ruleUse:
     reported: []
   - by: workflow-subagent
     subagent: 43
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 44
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1420,7 +1449,7 @@ ruleUse:
         trigger: docs/adr/0025-cross-tenant-catalog-and-collection-kinds.md
     reported: []
   - by: workflow-subagent
-    subagent: 44
+    subagent: 45
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1433,7 +1462,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 45
+    subagent: 46
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1458,7 +1487,7 @@ ruleUse:
         trigger: scripts/hooks/github-provenance-guard.ts
     reported: []
   - by: workflow-subagent
-    subagent: 46
+    subagent: 47
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1483,7 +1512,7 @@ ruleUse:
         trigger: .agents/skills/prune-trial/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 47
+    subagent: 48
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1496,7 +1525,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 48
+    subagent: 49
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1533,7 +1562,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 49
+    subagent: 50
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1546,7 +1575,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 50
+    subagent: 51
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1589,7 +1618,7 @@ ruleUse:
         trigger: layers/commons/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 51
+    subagent: 52
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1623,7 +1652,7 @@ ruleUse:
         trigger: layers/journal/content/current/frictions/audit-docs-covered-lines-handcopied.yml
     reported: []
   - by: workflow-subagent
-    subagent: 52
+    subagent: 53
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1654,7 +1683,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 53
+    subagent: 54
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1667,7 +1696,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 54
+    subagent: 55
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1705,19 +1734,6 @@ ruleUse:
       - rule: .claude/rules/adr-0008.md
         via: native
         trigger: layers/journal/tenant.config.ts
-    reported: []
-  - by: workflow-subagent
-    subagent: 55
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 56
@@ -1809,6 +1825,19 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 63
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: docs/agents/github-integration.md
@@ -1847,7 +1876,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 63
+    subagent: 64
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1878,7 +1907,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 64
+    subagent: 65
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1913,7 +1942,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 65
+    subagent: 66
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1944,7 +1973,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 66
+    subagent: 67
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1979,7 +2008,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 67
+    subagent: 68
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2012,7 +2041,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 68
+    subagent: 69
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2053,7 +2082,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 69
+    subagent: 70
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2086,7 +2115,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 70
+    subagent: 71
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2125,7 +2154,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 71
+    subagent: 72
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2154,7 +2183,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 72
+    subagent: 73
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2188,7 +2217,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 73
+    subagent: 74
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2211,19 +2240,6 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: native
         trigger: layers/journal/content/current/frictions/misread-owner-instruction.yml
-    reported: []
-  - by: workflow-subagent
-    subagent: 74
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 75
@@ -2250,12 +2266,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 77
@@ -2269,6 +2279,12 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 78
@@ -2296,13 +2312,26 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: workflow-subagent
+    subagent: 80
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Journal qa Space feasibility
     durationSec: 43
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Split misread-owner-instruction cluster
     durationSec: 1935
@@ -2314,13 +2343,13 @@ subagents:
     durationSec: 50
     toolCalls: 10
     modelCalls: 10
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Fix findings 3942
-    durationSec: 218
-    toolCalls: 20
-    modelCalls: 18
-    tokenShare: 1.5
+    durationSec: 1811
+    toolCalls: 21
+    modelCalls: 19
+    tokenShare: 2.1
   - type: general-purpose
     task: Fix findings journal qa
     durationSec: 81
@@ -2338,7 +2367,7 @@ subagents:
     durationSec: 31
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Fix findings prune-trial
     durationSec: 37
@@ -2356,7 +2385,7 @@ subagents:
     durationSec: 212
     toolCalls: 14
     modelCalls: 13
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: Gate 3941 branch
     durationSec: 256
@@ -2410,6 +2439,13 @@ subagents:
     durationSec: 553
     toolCalls: 4
     modelCalls: 3
+    tokenShare: 0.4
+  - type: general-purpose
+    task: Both fix-3941-blocking-hooks-sentence r1
+    model: claude-sonnet-5-5
+    durationSec: 2352
+    toolCalls: 4
+    modelCalls: 4
     tokenShare: 0.5
   - type: workflow-subagent
     task: build journal-qa-space
@@ -2417,14 +2453,14 @@ subagents:
     durationSec: 516
     toolCalls: 83
     modelCalls: 45
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards home-tap-targets r2
     model: claude-sonnet-5-5
     durationSec: 554
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards audit-docs-covered-line r1
     model: claude-sonnet-5-5
@@ -2438,7 +2474,7 @@ subagents:
     durationSec: 400
     toolCalls: 62
     modelCalls: 37
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: general-purpose
     task: Standards commons-root-redirect-query r1
     model: claude-sonnet-5-5
@@ -2459,7 +2495,7 @@ subagents:
     durationSec: 61
     toolCalls: 16
     modelCalls: 9
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Spec home-tap-targets r1
     model: claude-sonnet-5-5
@@ -2473,28 +2509,28 @@ subagents:
     durationSec: 362
     toolCalls: 55
     modelCalls: 33
-    tokenShare: 3
+    tokenShare: 2.9
   - type: general-purpose
     task: Spec fix-3942-glassbox-fence-focus r1
     model: claude-sonnet-5-5
-    durationSec: 694
-    toolCalls: 8
-    modelCalls: 6
-    tokenShare: 1
+    durationSec: 2068
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 1.5
   - type: workflow-subagent
     task: build commons-root-redirect-query
     model: claude-sonnet-5-5
     durationSec: 168
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build audit-docs-covered-line
     model: claude-sonnet-5-5
     durationSec: 78
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build fix-3941-blocking-hooks-sentence
     model: claude-sonnet-5-5
@@ -2515,28 +2551,28 @@ subagents:
     durationSec: 980
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: general-purpose
     task: Standards journal-qa-space r1
     model: claude-sonnet-5-5
     durationSec: 539
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Standards prune-trial-proven-flag r1
     model: claude-sonnet-5-5
     durationSec: 993
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards fix-3942-glassbox-fence-focus r1
     model: claude-sonnet-5-5
-    durationSec: 696
-    toolCalls: 8
-    modelCalls: 7
-    tokenShare: 1.1
+    durationSec: 2068
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 1.6
   - type: general-purpose
     task: Standards guard-body-file-message r1
     model: claude-sonnet-5-5
@@ -2557,7 +2593,7 @@ subagents:
     durationSec: 516
     toolCalls: 83
     modelCalls: 45
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: workflow-subagent
     task: Spec commons-root-redirect-query r1
     model: claude-sonnet-5-5
@@ -2585,7 +2621,7 @@ subagents:
     durationSec: 400
     toolCalls: 62
     modelCalls: 37
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Standards commons-root-redirect-query r1
     model: claude-sonnet-5-5
@@ -2606,42 +2642,42 @@ subagents:
     durationSec: 61
     toolCalls: 16
     modelCalls: 9
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Spec home-tap-targets r1
     model: claude-sonnet-5-5
     durationSec: 17
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: build fix-3942-glassbox-fence-focus
     model: claude-sonnet-5-5
     durationSec: 362
     toolCalls: 55
     modelCalls: 33
-    tokenShare: 3
+    tokenShare: 2.9
   - type: workflow-subagent
     task: Spec fix-3942-glassbox-fence-focus r1
     model: claude-sonnet-5-5
     durationSec: 15
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: build commons-root-redirect-query
     model: claude-sonnet-5-5
     durationSec: 168
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build audit-docs-covered-line
     model: claude-sonnet-5-5
     durationSec: 78
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build fix-3941-blocking-hooks-sentence
     model: claude-sonnet-5-5
@@ -2655,14 +2691,14 @@ subagents:
     durationSec: 16
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: build ledger-split-misread-owner
     model: claude-sonnet-5-5
     durationSec: 57
     toolCalls: 24
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: Spec guard-body-file-message r1
     model: claude-sonnet-5-5
@@ -2704,7 +2740,7 @@ subagents:
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Standards guard-body-file-message r1
     model: claude-sonnet-5-5
@@ -2718,49 +2754,49 @@ subagents:
     durationSec: 148
     toolCalls: 20
     modelCalls: 15
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #3977"
     model: claude-sonnet-5-5
     durationSec: 149
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #3974"
     model: claude-sonnet-5-5
     durationSec: 88
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #3958"
     model: claude-sonnet-5-5
     durationSec: 81
     toolCalls: 15
     modelCalls: 10
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: "triage #3975"
     model: claude-sonnet-5-5
     durationSec: 88
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #3969"
     model: claude-sonnet-5-5
     durationSec: 110
     toolCalls: 18
     modelCalls: 15
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #3942"
     model: claude-sonnet-5-5
     durationSec: 83
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: "triage #3959"
     model: claude-sonnet-5-5
@@ -2774,7 +2810,7 @@ subagents:
     durationSec: 90
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: "triage #3941"
     model: claude-sonnet-5-5
@@ -2788,7 +2824,7 @@ subagents:
     durationSec: 63
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build ledger-split-misread-owner
     model: claude-sonnet-5-5
@@ -2802,14 +2838,14 @@ subagents:
     durationSec: 15
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Spec ledger-split-misread-owner r1
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Standards home-tap-targets r2
     model: claude-sonnet-5-5
@@ -2823,7 +2859,7 @@ subagents:
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Standards fix-3942-glassbox-fence-focus r2
     model: claude-sonnet-5-5
