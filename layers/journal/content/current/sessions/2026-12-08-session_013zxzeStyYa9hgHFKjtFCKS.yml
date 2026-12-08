@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStyYa9hgHFKjtFCKS
 startedAt: 2026-12-08T13:08:51Z
-endedAt: 2026-12-08T13:19:40Z
+endedAt: 2026-12-08T13:23:35Z
 kind: autonomous
 goal: "Scheduled prune trial: cut dispatch-subagents brief rules to their goal"
-status: in-review
-outcome: "PR #3996 open: trial opened, Sonnet probe passed, gate green; the one open trial was not yet judgeable"
-summary: Scheduled prune-trial run, no human input. Open trial 2026-12-07-simple-change-test is not judgeable until 2026-12-10, so nothing was judged. A search subagent scanned the tracker and ranked the brief-writing rules of dispatch-subagents first by prose mass (failure issues 2996 and 2751). I cut section 3 of that Skill, opened trial 2026-12-08-dispatch-brief and set subagent-brief-defects on-trial. A Sonnet probe pinned to the post-prune commit wrote correct briefs. The code-review round then found four dropped rule fragments and that I had wrongly put relayed-subagent-claims (owner-accepted) on trial; I restored both. My re-pin of the Glass Box page excerpts failed the gate because that page reads its pinned revision, so I reverted it. The PR is open and waits on CI; all of this was agent-initiated under the schedule.
+status: completed
+outcome: "PR #3996 merged: trial opened, Sonnet probe passed, gate green; the one open trial was not yet judgeable"
+summary: Scheduled prune-trial run, no human input. Open trial 2026-12-07-simple-change-test is not judgeable until 2026-12-10, so nothing was judged. A search subagent scanned the tracker and ranked the brief-writing rules of dispatch-subagents first by prose mass (failure issues 2996 and 2751). I cut section 3 of that Skill, opened trial 2026-12-08-dispatch-brief and set subagent-brief-defects on-trial. A Sonnet probe pinned to the post-prune commit wrote correct briefs. The code-review round then found four dropped rule fragments and that I had wrongly put relayed-subagent-claims (owner-accepted) on trial; I restored both. My re-pin of the Glass Box page excerpts failed the gate because that page reads its pinned revision, so I reverted it. I re-ran code-review on the final head (no violations), posted the verdict and merged PR 3996 with merge-pr.ts after CI went green; all of this was agent-initiated under the schedule.
 prs:
   - "3996"
 docsRead:
@@ -47,16 +47,17 @@ frictions:
   - description: Put relayed-subagent-claims on trial, overwriting its owner-accepted status, though the cut did not cover it; the Spec reviewer caught it.
     solution: prune-trial section 3 could say to set on-trial only entries whose cause the cut text addresses, and check the existing status first.
     severity: minor
-durationSec: 649
+durationSec: 884
 models:
-  claude-sonnet-5-5: 96
+  claude-sonnet-5-5: 121
 toolCounts:
-  Bash: 35
+  Bash: 41
   Read: 8
-  Skill: 4
-  Agent: 4
-  ReadNotifications: 1
+  Skill: 6
+  Agent: 6
+  ReadNotifications: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/10.subagents.md
   - .agents/prune-trials/2026-12-08-dispatch-brief.yml
@@ -221,6 +222,42 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Find failed prose rules
@@ -228,25 +265,39 @@ subagents:
     durationSec: 112
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 13.5
+    tokenShare: 9.5
   - type: general-purpose
     task: Probe pruned dispatch Skill
     model: sonnet
     durationSec: 14
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.5
+    tokenShare: 2.5
   - type: general-purpose
     task: Standards review of prune
     model: sonnet
     durationSec: 21
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 5.4
+    tokenShare: 3.8
   - type: general-purpose
     task: Spec review of prune
     model: sonnet
     durationSec: 18
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Standards review final head
+    model: sonnet
+    durationSec: 18
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 5.1
+  - type: general-purpose
+    task: Spec review final head
+    model: sonnet
+    durationSec: 19
     toolCalls: 3
     modelCalls: 3
     tokenShare: 4.7
