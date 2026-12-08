@@ -25,8 +25,9 @@ Goal: the ledger's state and every in-window Friction in front of you.
    and read the file, not stdout. It drops Frictions the ledger already carries
    per Friction (a session's other Frictions stay listed: skip one already in
    the target cluster), and keeps each remaining one's `index` and its
-   session's `subagents`. A record's `id` is the full session id `--append` takes. It prints where the window starts. Open a full log
-   (its `file`) only when a candidate needs it.
+   session's `subagents`. A record's `id` is the full session id `--append`
+   takes. It prints where the window starts. Open a full log (its `file`) only
+   when a candidate needs it.
 
 The window is a recency window: read every session in it and chase nothing from
 older sessions. External sessions are already excluded (ADR-0009).
@@ -153,7 +154,8 @@ never-fixed or regression and any you rank high, and mark the rest unconfirmed.
    - **Open-already:** an open issue or PR tracks it (cite it). One with no
      commit or comment within the horizon is idle: surface it.
    - **Regression:** it reappeared after its fix merged. When the issue is
-     closed, read `gh api repos/feffef/terrarium/issues/<N>/timeline` for the closing PR and cite it.
+     closed, read `gh api repos/feffef/terrarium/issues/<N>/timeline` and cite
+     the PR on its `cross-referenced` or `closed` event.
 
 An earlier run's decisions are the ledger's `status`, `ref` and `notes`; when
 an entry lacks them, the window's `trigger: frictions-to-fixes` logs are the
