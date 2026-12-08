@@ -9,20 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-07"
-  text: Records each session's goal, outcome and problems in the Journal, and
-    all 32 recent logs landed complete, with the PRs and issues they name really
-    existing. Its main annoyance is a closing prompt that fires while other work
-    is still running.
+  date: "2026-12-08"
+  text: >-
+    Writes each session's honest log, and all 31 recent logs landed on main with
+    no dropped friction or invented figures. The Stop hook sometimes asks for a
+    log before the work is done.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 10 logs landed, no revert. Verified silent failure,
-      fourth window in a row: ruleVerdicts incomplete in
-      session_013zxzeRkASapvnaGkGVdSBk (8 rules),
-      session_013zxzePwzHSC4uh6dyhsHxg (2), session_013zxzeQ8EBq9v7NXqWmAFRF
-      (1); adr-0030 missing in 2 of 3. Filed #2607. Grade/role unchanged
-      (essential).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 10 runs, 22 PRs merged, no revert. Verified:
@@ -452,3 +444,44 @@ observations:
       whether summaries state human versus agent initiation accurately (the three
       interactive runs were only keyword-scanned), PR diffs beyond archive counts,
       and the timing of the seven Stop-hook friction logs."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check over 31 logs started 2026-12-05T02:06Z to 12-08T00:15Z, read
+      from git show origin/main (tip 147aeef5d) with a script; the
+      moderate-or-worse frictions were read in full and the rest keyword-scanned,
+      and no log was read end to end. SKILL.md last changed in 2c930e994 and
+      93b77093b (12-03), before every run, so the file on disk applies; only
+      e4c573ff8 (12-07) touched the Inventory entry, the auditSummary rewrite. No
+      Watch for section; role and gist current. Delivery held in 31 of 31: every
+      log exists on main, completed, with landedBy Stop, and lists close-session
+      and log-session; every prs entry appears as #N in the last 8,000 main
+      subjects (25 distinct numbers); an archive-count spot check held (#3932 has
+      18 renames, git show --summary -M); every main-agent rule load has a
+      reported value; no summary is under 57 words and no goal under 5; every
+      summary says who initiated the work, with 28 autonomous and 3 interactive
+      logs and kinds consistent with the summaries. Qhds is labelled interactive
+      though scheduled, since the owner commented "merge main and try again"; Sjak
+      is the same pattern, not opened. No revert in the Skill or log-session.ts
+      history beyond the known prune c7e6ea32d, restore 6a44b6f80 and condense
+      commits. None of the eight moderate-or-worse frictions concerns log-session
+      text (an unfiltered merge list read, a --help that pruned files, hand-fixed
+      audit notes, a Journal e2e depending on live content, causes guessed before
+      reading the ledger, a red Journal e2e on main in two logs; the eighth
+      subject was not identified). The non-user session
+      session_013zxzeRvuS1zEAfrkw12ymR (visitor-loop, 12-02) lists close-session,
+      its log is completed and landed by Stop, and its docsRead lists this
+      SKILL.md, so it is ruled out (fourth straight audit). Known repeats: the
+      Stop hook demanding commit, push or close-session while subagents or PRs are
+      pending in four more logs (P1zr, QnqA, TL7P, R5S3), about nine overall by
+      the notes' arithmetic; shell-read report clutter from subagent commands
+      (Sjak, n=3 or 2 distinct sessions, unverified). The dispatch-guard and
+      placeholder frictions belong to dispatch-subagents and the survey brief.
+      Condense trial: another clean damage check, with no delta summary, mangled
+      scalar, dropped friction, hand-written derived field or id from git log in
+      the window; friction-rates.ts was not run. Idea (repeated): have the Stop
+      hook stay quiet while the session has running subagents or an unmerged PR it
+      is working on. Grade essential unchanged; the auditSummary only needs a
+      run-count refresh. Next focus: whether kind agrees with the transcript's
+      human prompts (only Qhds was checked), PR diffs against summaries beyond one
+      archive count, and the two non-moderate friction texts in each interactive
+      run.

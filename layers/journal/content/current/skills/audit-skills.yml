@@ -9,19 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-07"
-  text: Checks each Skill against its recent runs and lands the Inventory update,
-    and the last run's PR held up. It still hits the same guard on its first
-    subagent call and relays subagent counts without rechecking them.
+  date: "2026-12-08"
+  text: >-
+    Produces the weekly Skill audit and lands it as one PR, and the last two
+    landed cleanly. Its notes still get counted and relayed by hand, which has
+    caused wrong figures that later checks caught.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check of 9 runs, 7 Inventory PRs merged (#2578, #2555, #2530,
-      #2502, #2473, #2423, #2396). Unverified, from the logs: session_01WKUyPyRBzirHHAhDr7Y8Ek
-      and session_019g1t4RX7PcR54io7GRdxXK read their own diff, not code-review,
-      after non-simple review-fix commits (a follow-up variant, commented on
-      #2472); session_01TaUpbA3idjNZSgGpNjXj8S left subagent counts unchecked
-      (step 2); citation drafting gap #2352. Grade/role unchanged (routine).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 8 runs, all 8 Inventory PRs merged, no revert.
@@ -440,3 +433,43 @@ observations:
       glossary read against the first Inventory edit; whether the four 50 to 52
       word roles get trimmed; open the 12-04 glassbox-curate run entries to
       confirm the #3876 quotes."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeQVNBBbNZ2fSASp48S (12-07, PR #3956) and
+      session_013zxzeNkwVc6CnwNsaL6aj7 (12-06, PR #3933). SKILL.md last changed in
+      2ffae77d8 (11-28), before both, so the file on disk applies; no role/gist
+      verdict due. Delivery held for 12-07: PR #3956 merged as eefde5bbf; git diff
+      of the merge lists 10 routines and 15 skills, 25 files, nothing else. A
+      script over the 15 skill files at that commit found 14 with exactly one
+      12-07 note (309 to 393 words, each with "Next focus:") and each auditSummary
+      dated 12-07 at 33 to 45 words, agreeing with the run's "14 notes";
+      inspect-session was untouched and correctly kept its 12-04 summary. No role
+      contains a #n or session id. Issue #3955 exists, open, needs-triage, signed
+      on line one; its body was not read. 12-06 (merge 8dd0d666d, 11 routines and
+      15 skills) was verified in the earlier note; comment 7448690670 on #3876
+      exists. No revert in 14 days. Next-focus results: roles over 50 words failed
+      again: glassbox-curate and harvest at 51, prune-trial at 52, log-session at
+      50, unchanged since 12-03, so nothing enforces the limit (repeat). The #3876
+      quotes are confirmed in
+      layers/glassbox/content/workshop/runs/2026-12-04T0846.yml line 6 and
+      ...T0905.yml line 6. Glossary-first per write cannot be told:
+      layers/journal/GLOSSARY.md is first in docsRead in both runs (seventh run
+      held at that level). Repeats: subagent counts relayed into notes without
+      recounting, nine runs in a row (12-06 moderate: four wrong issue states
+      caught by check-states and one 504-word note); the dispatch-read guard
+      denied every first Agent call on 12-06 and all 15 were re-sent, while 12-07
+      read the Skill first; late git-conventions and github-integration reads;
+      provenance-guard blocks on shell-variable body paths; hand-rolled note
+      editing, where the yaml library reflowed every file on 12-07 (an 8,934-line
+      diff, redone as text edits). New, unverified, n=1: merge-pr.ts accepts an
+      Own-read verdict only for diffs of at most 2 files, so a 25-file Inventory
+      PR always needs code-review; the 12-07 run posted an Own-read first and the
+      merge was refused. Step 3 signals from the logs: zero orphans in both
+      windows. Idea (kept): extend prune-observations.ts into one pass that flags
+      a role over 50 words, an auditSummary that is not two sentences and a note
+      outside 300 to 500 words, since three roles sit at 51 to 52 words and counts
+      were hand-checked in both runs. Grade routine unchanged. Next focus:
+      per-write glossary order against the first Inventory edit (needs session
+      events); whether the 12-07 follow-up commit e4c573ff8 changed any role;
+      whether merge-pr.ts really enforces the 2-file Own-read bound (read the
+      script and pr-workflow.md step 4).

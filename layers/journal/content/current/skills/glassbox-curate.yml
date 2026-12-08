@@ -16,10 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-07"
-  text: Improves Glass Box pages in timed runs, each reviewed and merged, and the
-    memory page backlog is now empty. It skipped the writer and checker steps on
-    two verification-only items and does not always read the whole Subject.
+  date: "2026-12-08"
+  text: >-
+    Adds and fixes textbook pages and lands them for the owner to merge, and the
+    latest page merged and stands. It still skips a second fact check on wording
+    changed after review.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -413,3 +414,41 @@ observations:
       unchanged (routine). Next focus: whether the next run, with an empty memory
       page, stops cleanly on nothing to pick; whether orient.ts --subject output
       was read on 12-06; friction-rates.ts for the steps-skipped share."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeQJ913NvLjmZvyN34w (12-07, PR #3966,
+      new), session_013zxzePWDjxUyev5CuJy5U5 (12-06, PRs #3937 and #3938) and
+      session_013zxzeQvp7tSpnAEgxZtun5 (12-05, #3922 and #3923); the last two were
+      graded on 12-07 and only re-read. SKILL.md last landed in 22ef35e2c (12-02),
+      so one text applies; role current. Delivery: PR #3966 merged
+      2026-12-07T16:57:29Z as 349e65f2a; page 45.documentation-audits, the sibling
+      links in pages 10, 40 and 20 and the run entry are on main, the memory item
+      went from one to zero, no revert. Watch for, graded on 12-07: (1) held, the
+      PR waited for the owner under rule 6, had Standards and Spec review on
+      e24ea9d and a green safety-gate on dc18b775e, and has no agent Reviewed
+      comment, correct for an owner-merged PR. (2) Failed, minor, disclosed: the
+      run entry says the claim-check fixes "were reworded or softened without a
+      second claim check". Commit dc18b775e after review is not pure deletion: the
+      Review sentence became "a pair of lenses" and "some of them", "the last two
+      runs" became "the most recent runs", and the Land sentence gained "when
+      something must be escalated". Only one fresh-reader call (13 s) appears, so
+      step 6.3's re-read of changed pages is unverified. This is the 7.4 skip
+      tracked on #3876, a further session after 12-02, and a comment adds it. (3)
+      Held late: orient.ts --subject terrarium-practice was the wrong Subject, the
+      Spec reviewer caught it and the run then read the whole self-improvement
+      Subject (about 70 KB re-read). (4) Held: step 2 found nothing to pick and
+      stopped; the log duration is 29,524 s because the session stayed open until
+      the owner merged, and why it did not end at green CI (09:03Z) is unverified.
+      (5) Held: the memory page item deleted. (6) Could not tell: no argument was
+      given. (7) Held with the known gap: glassbox-content.md is absent from the
+      main session's docsRead though a subagent read it, about ten runs. No item
+      held in every graded run, so no retirement suggestion. Repeat: wrong or
+      incomplete orient.ts --subject choice. Nits: provenance guard blocked a body
+      written and sent in one Bash call, twice; an ampersand plus
+      run_in_background blocked. No missed invocation. Idea (kept): make orient.ts
+      --subject default to the Subject folder of the edited page, read from the
+      run entry's changes, and refuse a Subject the focus does not name, since
+      about seven earlier runs show pagesRead gaps the Spec review had to catch.
+      Grade routine unchanged. Next focus: whether the fresh reader (6.3) ran on
+      the changed pages in the 12-07 run, why that session stayed open for eight
+      hours after green CI, and the real clock of the 12-05 early stop.

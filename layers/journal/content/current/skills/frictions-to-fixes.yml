@@ -11,18 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-07"
-  text: Mines the Friction Ledger and turns the worst recurring problems into
-    fixes or issues, and its PRs land. It still skips ledger entries by
-    judgement rather than by the stated rule and once skipped the cleanup prune.
+  date: "2026-12-08"
+  text: >-
+    Turns recurring pain points into fixes and tracked issues, and the latest
+    run merged them and pruned the ledger. It keeps skipping unfixed serious
+    entries it is told to pick, which an open issue tracks.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 3 newest runs delivered (#2583 to #2585, #2559, #2547).
-      Unverified: session_01CpD4piFGbFhvGG5KWdtsCG dropped two designs with no
-      'dropped:' note (step 5.3); session_01S9UeKa9mCWdPVBjAezCSaL hand-edited
-      notes. The --note flag (#2567) fixed it and the 10-27 run used it.
-      Grade/role unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 10 runs delivered, no revert. Verified silent failure:
@@ -449,3 +443,43 @@ observations:
       12-04 and 12-05 survey parts (b) and (e), whether the picker saw the
       dropped-design notes, and the 12-05 skip reasons against its own survey
       tree."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeP1zreWGV4bMv1JRe9 (12-07, read in full,
+      PRs, issues and ledger rebuilt), session_013zxzeSnHizkwLBirjYnGjb (12-06)
+      and session_013zxzeTJZswKa968XcX3N9L (12-05), the last two by outcome,
+      summary and frictions only. SKILL.md changed in 65abde23e (12-04), before
+      all three, so one text applies; role and gist current. Watch for: (1)
+      top-three rule: mixed on 12-07. Rebuilding the ledger at survey commit
+      6d120954d, misread-owner-instruction (moderate, status open) got no issue
+      because the ledger PR (#3961) says the owner accepted it at minor in #3919,
+      but ledger-set refuses a ceiling below a stored moderate occurrence, so the
+      accept could not be recorded; the rest of the top-three set was clean, and
+      #3957 was filed for ledger-severe-count-breaks-journal-e2e. The never-fixed
+      half failed again: workflow-builder-resume-fails (moderate, no note) was
+      skipped on 12-05, 12-06 and 12-07, and three entries carrying "design:
+      dropped" notes, which section 3's skip list does not name, were skipped too:
+      three of three runs, tracked on #3955 where a comment now adds this run.
+      12-05 and 12-06 held the regression half as before. (2) Designed clusters
+      end fixed, filed or noted: held on 12-07, where four were designed:
+      harvest-open-verdict-before-source-read became PR #3960 (merged 4bffc2d37,
+      its text stands, no revert), two became issues #3958 and #3959 (open,
+      needs-triage, signed), one was dropped with a dated note; the item has held
+      in every exercisable run, so the owner may retire it. Delivery: ledger PR
+      #3961 merged (a7d996489) with survey, decisions-and-prune and repoint
+      commits; the PR body's 12 pruned entries match 12 D lines in git show
+      --name-status, so the prune step that was skipped on 12-06 ran. Two new
+      entries match two added files; the roughly 28 appends were not recounted.
+      Repeats: survey-brief.md still names retired mcp__github__ tools; the
+      dispatch guard denied the first survey brief in all three runs; a
+      ledger-only PR paid a two-agent code-review (tracked by #3959); first
+      code-review call without the head sha; the survey brief gives no source for
+      full session ids. New, minor, n=1: the prune left three see: lines naming
+      deleted entries, caught only by the standards reviewer; the ledger PR needed
+      a merge of main so the gated head differed from the pushed head. No new
+      silent failure beyond the tracked skip-reason repeat. Idea (kept): name the
+      skips runs actually take (a dropped design with no later evidence, an owner
+      decision in a closed issue) in sections 2 and 3, or let ledger-set record an
+      accepted ceiling below a stored occurrence. Grade routine unchanged. Next
+      focus: the 12-05 and 12-06 logs' docsRead and survey parts (b) and (e), and
+      why workflow-builder-resume-fails keeps being skipped.

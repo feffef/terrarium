@@ -1,13 +1,5 @@
 name: blog-post
 runs:
-  - session: session_013zxzePc3zKAyZGZfucZa9y
-    startedAt: 2026-11-07T11:08:39Z
-    durationSeconds: 1901
-    inputTokens: 374
-    outputTokens: 113879
-    cacheReadTokens: 23829207
-    cacheWriteTokens: 707188
-    costUsd: 5.5937947
   - session: session_013zxzeR6WXvZ48FrLjwtn9b
     startedAt: 2026-11-08T11:08:44Z
     durationSeconds: 1676
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 12716486
     cacheWriteTokens: 384837
     costUsd: 2.9881091
+  - session: session_013zxzeQMad1bRcrVgab3b5P
+    startedAt: 2026-12-07T11:07:40Z
+    durationSeconds: 861
+    inputTokens: 176
+    outputTokens: 47817
+    cacheReadTokens: 10258479
+    cacheWriteTokens: 369879
+    costUsd: 2.6379289

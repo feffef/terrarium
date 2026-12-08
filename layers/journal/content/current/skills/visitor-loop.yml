@@ -8,20 +8,13 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-07"
-  text: Sends blind visitors through a Tenant and files the real defects they
-    find, and the last glassbox run filed two well-evidenced issues. Visitors
-    keep tripping over the same tooling gaps and the ideas list lets through
-    stale items.
+  date: "2026-12-08"
+  text: >-
+    Sends fresh visitors through a site area and files the bugs they find, and
+    all four issues from the last three runs exist and cite their source. The
+    blind visitor can still see inherited context, and the same small script
+    gaps recur.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged, no revert. Repeat minor: the
-      dispatch-read guard blocked the first Agent call before
-      dispatch-subagents was read in session_01C8G2W6ZfQN7WE4UNUi2GzA and
-      session_013zxzePwzHSC4uh6dyhsHxg (a hook reminder in
-      session_01BZNS3KuWTBxqAHxTfx3uzp); all three propose naming it in step
-      2. Grade/role unchanged (routine).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 7 runs, all 13 PRs merged, no revert.
@@ -445,3 +438,45 @@ observations:
       unchanged (routine). Next focus: whether a PR addresses #3941 and #3942, and
       which PR, the closing PRs for #3887 and #3906, the area:tinkerfund claim,
       and whether the 12-07 homepage run prints only the home page."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeRsSkRVNJt7ZH2g4Mf (12-05 tinkerfund),
+      session_013zxzeS3cveoroPaqPXVGAg (12-06 glassbox) and
+      session_013zxzeQNfrgVooL8s9yv4Mc (12-07 homepage), all read in full.
+      SKILL.md last changed in c317b78e8 (12-03, the gh api fallback in step 4)
+      and context.ts was capped by 3bd8f76f1 (12-04, #3898); all runs started
+      after both, so the current text applies. Role and gist current (role three
+      sentences, no ids; word count not re-measured). No Watch for section and no
+      non-using sessions. Delivery: the 12-07 run filed #3969 (homepage tap
+      targets under 24 px, four elements with sizes) and #3970 (Commons ?q=
+      ignored in the production build, source Search.vue:21-23, with a working
+      theory marked unverified), both open, created 16:07Z, needs-triage, header
+      on line one, neither with an area label; neither bug was re-measured. The
+      12-06 run filed #3941 and #3942, still open, needs-triage, area:glassbox,
+      with no PR touching them since; the 12-05 run filed nothing. All three used
+      close-session and log-session, durations 359, 330 and 325 s, and no revert
+      in 14 days. Next-focus results: #3887 and #3906 are closed as completed
+      (2026-12-04T22:06Z) though their closing PRs were not identified; the 12-05
+      claim that no area:tinkerfund issue was open holds (#3927 to #3929 were
+      created at 17:12Z, after the run ended at 16:08Z); context.ts homepage still
+      prints only the single page "/". Yield by lens: 12-05 blind 0, editor 0, UI
+      tester 0; 12-06 editor 1 and tester 1; 12-07 blind 1 and tester 1. Known
+      repeats: the launchChromium return shape missing from the brief (12-05 and
+      12-07, three of the last four runs); a provenance-guard block on a
+      same-command body file, now with open issue #3958 tracking it; git or fetch
+      before git-conventions.md; stale or built ideas let through the ideas list
+      (12-05, 12-06); a foreground sleep blocked (12-06 and 12-07, n=2);
+      context.ts showing "(+19 more pages)" so a blind crawl never reached a
+      campaign; triage-labels.md unread before filing, four of four runs over two
+      windows by notes. New, minor, n=1: the 12-07 blind visitor's crawl stayed in
+      Glass Box and Blog and missed Atlas, Marquee and Commons, and per the retro
+      it saw GLOSSARY-MAP.md through inherited context (unverified); brief wording
+      that says "create the directories" while they already exist; the 12-06
+      content editor's retro reply re-sent its earlier report. Idea (kept): one
+      fix in visitor-brief.md and step 2: one page per top-level site before going
+      deeper, launchChromium's return shape, strip query strings when counting
+      pages, a pre scrollWidth check, "end the turn to wait, never sleep" and
+      "write the body file in an earlier call". Grade routine unchanged. Next
+      focus: whether a PR addresses #3941, #3942, #3969 or #3970; whether #3958
+      lands; the GLOSSARY-MAP.md leak claim; whether the area labels used on
+      homepage and Commons filings match triage-labels.md.

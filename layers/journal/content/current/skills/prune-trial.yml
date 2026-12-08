@@ -12,20 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-07"
-  text: Cuts one problem's instructions and judges the result on later frictions,
-    and its last run judged three trials on schedule with no revert. It records
-    its probe commits only in subagent output and called a doubled friction
-    share too small to count.
+  date: "2026-12-08"
+  text: >-
+    Cuts instructions to their goal, judges old trials on time and lands each as
+    a merged PR. It keeps marking a cut as proven before the check that should
+    prove it has run.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 9 runs, PRs merged, no revert. Last three of four runs
-      cut only 1 to 2 lines (#2443, #2538, #2593), the reshape signal their
-      frictions name; the retire trigger has not fired. Unverified: 9231b5215
-      (#2539) is titled prune-trial yet +452/-219. Old line-delta mismatches
-      (#2412, #2447) predate the numstat clause. Grade/role unchanged
-      (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 9 runs delivered, none reverted. Verified minor, repeat:
@@ -436,3 +428,45 @@ observations:
       after shares in the PR for every covered entry. Grade unchanged (routine).
       Next focus: probe-reported SHAs, whether 12-06's PR body quoted the harvest
       rates, and judging frictions-to-fixes from 12-07T12:21Z."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, sessions 013zxzeSZW2sAob3anTJKhbh (12-06) and
+      013zxzeSMh839GGwG639c1n7 (12-07), both read in full with SKILL.md (204
+      lines, in effect since 54aebd3b2, 12-02). Watch for: (1) no open trial
+      unjudged past its window: held. The 12-06 run judged the harvest,
+      glassbox-curate and close-session trials in 96b65d59d (PR #3940, +4/-94,
+      three trial files deleted, four ledger entries set tracked); the 12-07 run
+      judged the frictions-to-fixes trial in 47b898514, judgeable from
+      12-07T12:21Z, run started 13:08Z. The only trial now open is
+      2026-12-07-simple-change-test.yml (0f2cea5e5), judgeable from 12-10T12:24Z.
+      The 12-05 gap was the schedule, not a skip. (2) Every prune probed on the
+      pinned post-prune SHA or proven:false: failed on ordering on 12-07,
+      self-logged as "Wrote proven: true in the trial file before the Sonnet probe
+      ran"; prune commit 562e33430 already has proven: true; the probe took 9 s
+      and 2 tool calls, and the SHA it reported is in no log. This is the sixth
+      run in the notes with proven written early, escalated as issue #3974 because
+      the item has repeatedly failed. The 12-06 run was not applicable (a
+      dispatch-subagents rewrite cut 7 words and was reverted). (3) No new trial
+      overlaps one open at start: held; the 12-07 new territory was
+      docs/agents/pr-workflow.md only and 562e33430 touches that file, the trial
+      yml and one ledger entry. Delivery: #3968 merged as 0f2cea5e5; the entry's
+      -4 lines matches git show 562e33430 --numstat (9 added, 13 removed on
+      pr-workflow.md); the restore f71856e18 landed inside the PR; the ledger
+      entry prepush-gate-review-skipped is on-trial and names the new trial file
+      (marking held, eighth consecutive run). No revert in git log since 12-05.
+      Unverified: two of the four issues the trial entry says search read (#3395,
+      #3233); the 12-07 rates (7 of 134 to 2 of 27 per the log) because
+      friction-rates.ts was rerun from the wrong path; the 12-06 harvest rates 3
+      of 123 to 2 of 39 were called too small, a judgment call. Minor: the trial's
+      problem field starts as a goal but then narrates the cut; a pure-verdict run
+      (12-06) needed code-review plus a full gate for a data-only diff;
+      merge-pr.ts refused an own-read at 12 lines (n=1, one review round). Known
+      repeats: git-conventions read after the first git command; provenance-guard
+      blocks; a double-background block; late ADR reads; head-sha friction. Role
+      and gist carried forward as current. The two-in-a-row retire signal is not
+      met, since 12-06 opened no trial and 12-07 one. Idea (kept): write proven:
+      only after the probe returns and put the probe's reported SHA in the PR
+      body, or have validate-prune-trials.ts reject proven: true without a
+      recorded probe SHA. Grade routine unchanged. Next focus: probe-reported
+      SHAs, the 12-07 rate figures rerun with the correct script path, and judging
+      the simple-change trial from 12-10.

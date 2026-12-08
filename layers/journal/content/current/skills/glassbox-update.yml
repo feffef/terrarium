@@ -8,20 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-07"
-  text: Advances the Glass Box textbook's pins to the latest commits and checks
-    flagged pages, and the last run's pins, dates and 71-commit range all
-    matched. The scout's range and the by-concept page read are never recorded,
-    so they cannot be checked.
+  date: "2026-12-08"
+  text: >-
+    Keeps the textbook's pinned pages current and re-checks the oldest ones, and
+    the latest merged PR matches its log. A small share of its per-page reading
+    still cannot be confirmed from logs.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 8 runs delivered, no revert. Repeat of #2472: 6 of 8
-      skipped first-push code-review on 24 to 32-file pin restamps (e.g.
-      session_01A7PwrNRBtY9LTX6HrttXWW). Screenshot skips
-      (session_01G2d5G6TrdoTQYQr7S2Eu7o, session_01PGQQj6iUaMYCkphVjFEsBP)
-      closed by 53c0e059b. Unverified nit: --write does not shift lines ranges
-      on pages with an edited range. Grade/role unchanged (specialist).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 8 runs delivered, no revert. Verified repeat:
@@ -463,3 +455,44 @@ observations:
       per-page by-concept read and the scout's real range and depth from a
       transcript, and the claim readers' verdicts on the eight flagged pages of
       12-05."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeRgNjo3s9vSugHkYeX (12-07, PR #3965,
+      new), session_013zxzeNttjVmCuv1NnYem9Z (12-06, #3936) and
+      session_013zxzeQhdsWeoE6Sds2rzZE (12-05, #3917); the 12-07 log was read in
+      full, the others in part. The one listed SKILL.md change, 91cd58c6b (12-07
+      04:14Z), edited only step 6 (added "add it if absent" for the Too long
+      section) and precedes only the 12-07 run, where no Lesson was over the
+      limit; role and gist current. No Watch for items. Delivery on 12-07,
+      verified: PR #3965 merged 07:47:17Z as b149ad87c with 87 files (85 pages
+      plus update.yml plus the memory page), title "glassbox-update: 2026-12-07".
+      The update.yml diff moves exactly five checked dates from 2026-11-19 to
+      2026-12-07, matching the five oldest walkthroughs; the guide diff excluding
+      revision, revisionDate and lines is empty, matching "none found a false
+      claim"; the memory page gained a "Stale or missing" heading with one bullet
+      citing commits 0abee5197 and 5425a3a0e. The Agent count of 7 matches the
+      subagents list (Scout 32 s and 7 calls, four claim checkers, two code-review
+      axes). Commits 1927afcd9, feb4713d0 and b149ad87c are on main with no
+      revert; the 12-06 (cfec3b194) and 12-05 (a74a64c62) merges stand. Frictions:
+      the 12-07 first code-review call was blocked for lacking head-sha arguments
+      (nit, about nine by earlier counts); ScheduleWakeup was refused on 12-06 by
+      the loop-only guard, the fourth sighting, because the Skill lacks "end the
+      turn and wait"; on 12-05 the Journal e2e was red on main (#3918), a
+      pins-every-page versus step 2 mismatch, a provenance-guard block and a head
+      that changed after the owner's request so merge-pr refused the old verdict
+      (moderate). Known repeats: the Scout's range and orient.ts --index output
+      unrecorded in all three logs (the Scouts ran 20 to 32 s over 52, 71 and 57
+      commits); step 3's per-page by-concept read unconfirmed; checkers listing
+      eight unrelated Skills and docs in docsReadBySubagents, with no false claim
+      from it. Not verified: the claim readers' no-false-claim verdicts, whether
+      the verdict comment landed on #3965, the long-lessons check output, and
+      whether dispatch-subagents was read before the first Agent call on 12-07.
+      Minor, n=1: the 12-05 log has kind interactive though the run was scheduled.
+      No silent failure, no missed invocation. Idea (kept): at the head of step 3
+      add "read dispatch-subagents first; dispatched readers notify on completion,
+      so never wait or schedule a wakeup", and in step 2 add "flagged pages stay
+      on their old pin until step 4". Grade routine unchanged: three scheduled
+      runs of 901, 947 and 2,128 s. Next focus: the Scout's real range and depth
+      from its transcript, a per-page by-concept sample (diff one prose-flagged
+      page against a claim), whether verdict comments land and what page-checks.ts
+      --long returns.

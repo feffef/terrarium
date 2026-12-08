@@ -8,18 +8,12 @@ role: >-
   and the post-dispatch check that no finished subagent work is stranded. Every
   rule in it was paid for by a session that lost work.
 auditSummary:
-  date: "2026-12-07"
-  text: Steers subagent dispatch, and every PR from the audited runs landed with
-    no stranded worktree. The first dispatch is often blocked because the brief
-    was written before reading the Skill, and builder agents cannot be resumed.
+  date: "2026-12-08"
+  text: >-
+    Gets subagent work landed without strays, and all 25 recent runs left no
+    stray worktrees or reverted work. The guard that makes it read this Skill
+    first still blocks first dispatches often.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 10 runs, no stranded work.
-      session_013zxzeRkASapvnaGkGVdSBk: check:worktrees failed on ~15 agent
-      worktrees whose work landed as cherry-picks (the earlier false-positive
-      class), and two promotion agents edited each other's draft link (step 4
-      same-file miss). Grade/role unchanged (essential).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 10 runs, 40 non-users ruled out. Unverified, n=1:
@@ -447,3 +441,42 @@ observations:
       Skill-tool load is what docsRead misses (compare the Skill tool-call stream
       for the 19 runs); whether isolated-builder resume works in the next build
       run."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check over 25 runs (12-05 02:07Z to 12-08 00:15Z), reading log
+      fields of all 25 and of the 15 non-using sessions with a script; evidence is
+      session-log fields only, so run-level claims are self-reported, and sections
+      1, 2 and 7 cannot be exercised from logs. Nine runs are newer than the last
+      note. SKILL.md has no change in the window (last prune-trial commit
+      07ce03c13, 12-01); no Watch for section; role and gist not re-checked.
+      Delivery held: every claimed PR appears as #N in git log origin/main (31 PR
+      numbers), git worktree list prints only the main checkout so nothing is
+      stranded, and there is no revert. Non-using sessions: all 15 ruled out; 8
+      dispatched no agents (harvest six, Dependabot sweep, the clear-backlog
+      triage run), and the 7 that dispatched show the SKILL.md in docsRead, three
+      of them after a dispatch-read guard denial. Repeats by the logs' frictions:
+      the dispatch-read guard denied the first Agent call in 6 of 25 runs (one run
+      re-sent all 15 calls), three of them from a literal SCRATCH_DIR placeholder
+      in the survey brief; the review-call head-sha guard in 5 runs; the
+      provenance guard on a same-call body file in 9; the double-background guard
+      in 4; late git-conventions or github-integration reads in 5; relayed or
+      unchecked values in six runs, for example a verdict "4 confirmed" whose real
+      tally was 2, 7 and 9; ledger-only PRs of 20 to 60 files paying two review
+      agents (about 160k to 170k tokens) in 3 runs; a resumed agent re-delivering
+      its earlier report, which section 6 warns about and the lead did not take as
+      new. The docs-read credit gap persists: only 7 of 25 logs show the SKILL.md
+      in docsRead though all list the Skill, so the symlink fix 6d930821d did not
+      close it (cause unverified). The isolated-builder SendMessage resume is
+      untested, since no clear-backlog-build run fell in the window. New, minor,
+      n=1: in one run a survey subagent ran prune-friction-ledger.ts --help; the
+      script has no --help, pruned 8 entries and about 45 files, and the agent
+      restored them with git checkout, so no work was lost; the brief lacked a
+      "never probe a repo script's flags" line, though a script without argument
+      validation is the likelier cause. The blind visitor seeing GLOSSARY-MAP.md
+      via inherited context belongs to the visitor brief. Section 5 held and
+      section 6 was used in seven runs with all work landing. Idea (kept): in
+      section 3 Stranding, brief diff-readers with a committed sha range rather
+      than the working tree, so the Stop hook's commit demand never races them
+      (TL7P and RxqW). Grade essential unchanged. Next focus: sections 2 and 7 and
+      Stranding from raw events; whether a Skill-tool load is what docsRead
+      misses; isolated-builder resume in the next clear-backlog-build run.

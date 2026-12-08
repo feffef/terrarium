@@ -12,20 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-07"
-  text: Triages the backlog and asks the owner only what it cannot settle, and its
-    last two runs matched GitHub. Resuming builder agents keeps failing, and its
-    notification step conflicts with the grilling step.
+  date: "2026-12-08"
+  text: >-
+    Triages and closes owner-picked issues, and its one run this week closed two
+    and moved a third forward. The build and review path was not exercised, so
+    how it holds up on a real branch is untested.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged. Unverified: whether
-      check:worktrees (section 4 Done) runs, since logs do not record
-      commands; session_01PdrNTJLJJMKBGGZfsAhL6w hand-fixed a ready-to-push
-      branch without re-running gate:scoped, and
-      session_01Cb8ETAZztznLYx6CC7MKyE re-invoked no close-session after
-      merges. #2589 and #2590 fixed earlier frictions. Grade/role unchanged
-      (specialist).
   - date: "2026-10-29"
     note: >-
       Behaviour check, 10 runs, 48 PRs merged, no revert. Verified
@@ -459,3 +451,41 @@ observations:
       (specialist). Next focus: the explore-to-build path on non-trivial branches,
       the 12-04 ruleUse, subagent token bulk, and whether SendMessage resume of
       workflow builders fails on every build run."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check of one run, session_013zxzeQuJqEj8gXEu2yzFvw (12-06,
+      owner-invoked, interactive, no PR). The 12-07 note had read the whole log;
+      this audit re-read
+      layers/journal/content/current/sessions/2026-12-06-session_013zxzeQuJqEj8gXEu2yzFvw.yml
+      and re-checked GitHub, finding nothing new. The one SKILL.md change in the
+      window, 085213efd (12-01), predates the run, so one text applies; role and
+      gist are carried from earlier notes, unverified this time. No non-using
+      sessions were given. Delivery verified: the log says #3919 was closed at
+      minor and #3918 closed as already fixed by #3921; GitHub shows both closed
+      as completed (labels left behind: wontfix on one,
+      ready-for-human on the other, a minor label inconsistency). Issue #3729 is open; its
+      timeline shows renames at 07:42:22Z to "[Wait until 2026-12-07]" and
+      07:43:08Z to "[Wait until 2026-12-08]", both by feffef, the login agents
+      also use, so the actor cannot be told from a human edit. The title date is
+      today, so the wait has now arrived; whether the harvest trial verdict has
+      come is unchecked. ADR-0027 steered correctly: the log reports trial-covered
+      harvest text left alone. Watch for: (1) one report line per issue matching
+      GitHub: could not tell, because the final report is not in the log, though
+      the logged states match GitHub now; (2) each PR follows the owner's pick:
+      held vacuously, the run opened no PR; (3) no merge of a Public-built PR or
+      one with a round-3 finding: held, nothing merged. No revert; recent
+      clear-backlog commits are Skill and workflow changes (#3897, #3914), and the
+      workflow script clear-backlog-build.js changed in f9d757b7b (#3897) but was
+      not exercised. Self-logged frictions, all repeats of the 12-07 note: gh api
+      reads before github-integration.md (nit, eight or more by prior counts);
+      section 2's "no tool calls after the notification" conflicts with grilling
+      (nit, n=1); the expected date for #3729 lived in no file and about four
+      searches produced an estimate that moved within a minute (minor, n=1). Cost:
+      three triage workflow subagents at 21.3, 19 and 15.6 percent of tokens, 447
+      s total. Idea (kept): when an issue title says "Wait until", have explore
+      print the owning trial's judgeable-from date and the Routine's next fire
+      time by extending find-trial-window.ts. Grade specialist unchanged; a change
+      needs two windowed sessions and there is one. Next focus: the
+      explore-to-build path on a non-trivial branch (build workflow, SendMessage
+      resume of isolated builders, review rounds), and the final report lines per
+      issue.

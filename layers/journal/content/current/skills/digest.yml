@@ -12,20 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-07"
-  text: Publishes a daily catch-up of platform activity, and all three recent days
-    landed with counts that match a recount. First drafts still need fixing for
-    loose claims, and a red main once delayed a Digest by eight hours.
+  date: "2026-12-08"
+  text: >-
+    Publishes a daily catch-up, and the last three days landed with counts that
+    match a recount, within 11 minutes of opening. First drafts still need claim
+    fixes before merge.
 observations:
-  - date: "2026-10-28"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged. Verified:
-      session_013zxzePhRwXqYLtsycYUhqv (PR #2606) dropped the retention sweep
-      because it broke the smoke test 'hydrates /t/journal/archived';
-      origin/main holds 8 Digests, budget 7. Fifth sweep side-effect case;
-      reopened #2105. First-push code-review skips on sweep diffs continue on
-      #2472 (session_0174aaydYCKDuWSrJkkTD1dM,
-      session_014yTcrjFw1Qa6ABqQoGpzYq). Grade/role unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 7 runs delivered, none reverted. Unverified:
@@ -436,3 +428,43 @@ observations:
       need a subagent to fix. Grade unchanged (routine). Next focus: whether the
       12-05 and 12-06 Digest prose holds beyond its footer, and whether each first
       draft read the glossary before drafting."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeP2kWP79BmG5TqVymJ (12-08, PR #3973),
+      session_013zxzeQnqAP3GtPV1ebf4X8 (12-07, #3954) and
+      session_013zxzeTL7PtWFFSNHNiXJvM (12-06, #3932), all scheduled and
+      autonomous. SKILL.md was unchanged, so the files on disk apply; no role/gist
+      verdict needed. Watch for: (1) every closed UTC day with activity has a
+      Digest on main: held, git ls-tree origin/main lists 12-01 to 12-07, and the
+      three PRs merged at 2026-12-06T00:26:49Z, 12-07T00:27:01Z and
+      12-08T00:26:09Z, each in about 11 minutes with a green gate; digest.ts list
+      was not run because the script lives at
+      .agents/skills/digest/scripts/digest.ts. (2) Session and problem counts
+      match a recount by UTC end date: held, a python recount over the sessions
+      found 10, 11 and 10 sessions for 12-05, 12-06 and 12-07 and footers of 39,
+      42 and 47 problems, all matching. (3) Nothing older than the 7-date
+      retention is left in current: held, current holds Digests 12-01 to 12-07,
+      archived holds 11-30; #3973 has 1 added and 15 renamed files, matching "15
+      archive moves", and #3932 has 19 files, matching one Digest and 17 session
+      logs. No revert or rewrite. Verdict comments on #3973 and #3954 carry the
+      Reviewed and Own-read sha lines, 23 claims with 1 wrong and 27 claims with 0
+      wrong. Prose is 201, 236 and 243 words, within 100 to 250. Repeats: a first
+      draft needed a fix, 19 of 19 by the notes' count: on 12-08 a wrong claim
+      about what #3963 changed, written from the title and a diff snippet, and
+      prose at 254 words with jargon; on 12-06 a merge order inferred from session
+      outcomes. Git-conventions or github-integration read after the first
+      command, three of three (12-08 read only the first 60 lines of
+      git-conventions). The first Agent call was blocked by the dispatch guard on
+      12-07 and re-sent after reading the Skill. The Stop hook forced a commit
+      before the fact-check finished on 12-06 and 12-07. The first
+      subscribe_pr_activity call on 12-08 had no arguments and was retried. New,
+      minor, n=1: the 12-08 run edited the Digest while the first gate was
+      running, then killed the gate and its orphan vitest processes and reran.
+      Glossary-first held on 12-06 and 12-08; on 12-07 it could not be told. No
+      red-main case in the window, so step 6's gap was not exercised. No non-using
+      sessions. Idea (kept): have digest.ts gather print per PR the merge time,
+      touched files and net lines, and have step 3 check ordering and size claims
+      against it, since every one of the 19 first drafts fixed a claim written
+      from titles or outcomes. Grade routine unchanged. Next focus: whether the
+      12-07 first draft read the glossary before drafting, the prose of the 12-05
+      and 12-06 Digests beyond their footers, and any red-main run.

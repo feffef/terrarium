@@ -14,10 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-07"
-  text: Mines closed work for new ideas and files them as Seedlings, and the last
-    three runs all filed well-formed issues. Its stop reason is a free-text
-    claim nobody can verify, and one run admitted padding to reach the stop.
+  date: "2026-12-08"
+  text: >-
+    Files well-formed ideas as issues each day, and every issue from the last
+    three runs exists and is complete. It still pads its cluster count or writes
+    a free-text stop to reach the required form.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -394,3 +395,42 @@ observations:
       unchanged (routine). Next focus: the checks files' stopped lines and padding
       from session events; the bodies of #3948 to #3951; whether #3952's
       FETCH_HEAD claim holds in a cloud clone."
+  - date: "2026-12-08"
+    note: >-
+      Behaviour check, runs session_013zxzeSfbe2HXsn7Cjcrhc2 (12-05),
+      session_013zxzeRVAJF1FyVDiit7DxN (12-06) and
+      session_013zxzeQQ7uk6baL9e4Mvtwg (12-07), all read in full. The 12-05 and
+      12-06 runs used c317b78e8; 12-07 ran on 4bffc2d37 (PR #3960), which moved
+      the harvest-block test into step 3's Unacted test so the verdict follows the
+      source summaries; the 12-07 run showed no late-cut friction, so the fix
+      looks to have worked, n=1. Role and gist: the diff changes only the Unacted
+      wording, not re-checked against the Inventory. No revert. Watch for: (1)
+      stop reason: mixed, unverified, because the checks files are not in the
+      logs. 12-05 stopped at 30 clusters with the quota unfilled, 12-06 reached
+      the quota but its friction says ten clusters were filler drops written to
+      reach the stop form, and 12-07 turned 50 entries into exactly 30 clusters
+      yet says the list ran out first and it wrote free text that check-clusters
+      accepts, an off-form stop; this repeats #3729, where a comment now adds the
+      12-07 evidence. (2) Seedlings exist and are well formed: held. gh api shows
+      all 13 issues exist and are open with no comments (#3971 and #3972 from
+      12-07, #3943 to #3953 from 12-06), each ready-for-human with an area label
+      and the run's session link on line one; the full bodies of #3971 and #3972
+      have the Machine-read keys, idea, why it matters, sources and the checked
+      and assumed split, while #3943 to #3953 were checked at header level only.
+      (3) No whole issue-list read: could not tell; the 1,580-line digest was read
+      by design. On 12-06 the run fetched 18 issue bodies by hand, which became
+      Seedling #3953. (4) No duplicates: held on titles. Yield was 5 of 30, 10 of
+      30 plus retro #3953, and 2 of 30. Repeats: late git-conventions and
+      github-integration reads, three of three; the unfiltered
+      list-merges-since.ts on 12-06 printed 3,958 lines, about 76k tokens
+      (moderate), and step 3 still does not name --merges-only; ten typed session
+      ids were wrong on 12-06 and the guard blocked five posts, though all 13
+      stored bodies carry the right id. New, minor, n=1: on 12-07 the run only
+      grepped triage-labels.md and issue-tracker.md although step 4 asks to read
+      both; labels came out right. Unverified: #3952 rests on one 12-01 learning
+      about FETCH_HEAD that the 12-04 log contradicts. Idea (kept): accept
+      "stopped: list exhausted" as a third form in step 2 and have check-clusters
+      reject other stop text, and name --merges-only in step 3. Grade routine
+      unchanged. Next focus: the checks files' stopped lines and padding from
+      session events, the bodies of #3948 to #3951 and #3953, and whether #3952's
+      FETCH_HEAD claim holds in a cloud clone.

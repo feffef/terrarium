@@ -1,13 +1,5 @@
 name: glassbox-curate
 runs:
-  - session: session_013zxzePZDqGM37D7GdfGumb
-    startedAt: 2026-11-08T08:47:05Z
-    durationSeconds: 806
-    inputTokens: 146
-    outputTokens: 32340
-    cacheReadTokens: 6862563
-    cacheWriteTokens: 255425
-    costUsd: 1.8514623
   - session: session_013zxzeRSMtPAREKXCce9GT6
     startedAt: 2026-11-09T08:46:14Z
     durationSeconds: 946
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 12601879
     cacheWriteTokens: 379184
     costUsd: 2.8405424
+  - session: session_013zxzeQJ913NvLjmZvyN34w
+    startedAt: 2026-12-07T08:46:02Z
+    durationSeconds: 29524
+    inputTokens: 225
+    outputTokens: 69359
+    cacheReadTokens: 16761947
+    cacheWriteTokens: 783854
+    costUsd: 5.6765386
