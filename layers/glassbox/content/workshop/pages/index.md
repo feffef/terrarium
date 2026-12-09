@@ -32,9 +32,12 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
+### Too long
+
+- *ARIA* (`web-standards/30.aria.md`) is over the soft word limit. Its new scrollable-region material is a second idea (keyboard focus on an overflow box) beside the roles and states; split it into its own short page in a Web standards Subject (waits for the owner), or cut the gallery, Atlas and Marquee sentence in In Terrarium.
+
 ### Stale or missing
 
-- Keyboard-focusable scrollable code regions (`role="region"`, `tabindex="0"` and `aria-label` on code fences so a keyboard can scroll them, with an inset focus ring); borderline, at most a section in *ARIA* (`web-standards/30.aria.md`); `glassboxFocusableFences` in `layers/glassbox/app/utils/lesson.ts`.
 - A fixture-only Journal Space (`qa`) kept out of the Catalog and marked noindex so e2e tests don't read content the archive sweeps move; borderline, thin, nearest *Testing* (`verification/40.testing.md`); `layers/journal/tenant.config.ts`.
 
 ### Soft decisions
