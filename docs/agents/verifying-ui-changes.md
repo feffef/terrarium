@@ -56,9 +56,6 @@ These facts hold for the `playwright-core` and `nuxt` versions in
   fixed-width columns): this Linux build's fallback fonts are narrow. Force a
   wider font (DejaVu Serif or Sans Mono, installed here), then compare `scrollWidth` with
   `clientWidth` with `eval-in-page.ts`; ideally pin it with an e2e assert.
-- **A diagram, illustration or layout from a brief needs the owner's eye first:**
-  agree the reader and the question it answers, and show a rough draft before you
-  polish. Passing gates is necessary, not sufficient.
 - **A Space landing may be a custom `.vue` dashboard,** so editing `index.md` may
   not change the page. Check the layer's `app/pages/` and its glossary's "What
   lives where".
