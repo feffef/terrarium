@@ -22,8 +22,8 @@ other branches keep going.
 
 Write to the owner only to ask a question, to raise what needs them (a
 `needs-owner`, a failure you can't fix, a PR only they may merge), and for the
-report. A turn that waits on agents ends with no text. Each time you write to
-them, repeat in full, under its `Q` number, every question still unanswered.
+report. A turn that only waits on agents ends with no text. Each time you write
+to them, repeat in full, under its `Q` number, every question still unanswered.
 
 Two saved workflows do the agent work, so their steps can't be skipped:
 `clear-backlog-explore` (§1) and `clear-backlog-build` (§3). Invoking this
