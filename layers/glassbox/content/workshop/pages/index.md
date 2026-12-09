@@ -34,7 +34,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 ### Too long
 
-- *ARIA* (`web-standards/30.aria.md`) is over the soft word limit. Its new scrollable-region material is a second idea (keyboard focus on an overflow box) beside the roles and states; split it into its own short page in a Web standards Subject (waits for the owner), or cut the Journal row's test detail and the gallery, Atlas and Marquee sentence.
+- *ARIA* (`web-standards/30.aria.md`) is over the soft word limit. Its new scrollable-region material is a second idea (keyboard focus on an overflow box) beside the roles and states; split it into its own short page in a Web standards Subject (waits for the owner), or cut the gallery, Atlas and Marquee sentence in In Terrarium.
 
 ### Stale or missing
 
