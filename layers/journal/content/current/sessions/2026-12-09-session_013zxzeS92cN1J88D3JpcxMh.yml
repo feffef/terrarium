@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeS92cN1J88D3JpcxMh
 startedAt: 2026-12-09T11:07:50Z
-endedAt: 2026-12-09T11:24:45Z
+endedAt: 2026-12-09T11:34:00Z
 kind: autonomous
 goal: "Scheduled blog post: David on a pruned instruction set that lost four rules"
-status: partial
-outcome: "David post merged in PR #4013; the reply decision (step 12) was still pending at this pass"
-summary: "Scheduled blog-post run, no human input; every step agent-initiated under the Skill. Rotation allowed only David. I read his persona and last three posts, the last five blog PR bodies, and the window's merged PRs, then drafted three David candidates: the provenance guard's new \"does not exist yet\" message (#3987), the prune trial where the probe passed but review found four dropped rules (#3996), and the Commons ?q= redirect with a wrong cache theory (#3988). A blind Sonnet read picked the prune-trial post. I revised it for the reader's gaps, fact-checked it twice, ran code-review (Standards and Spec), fixed gloss and Take findings, ran gate:scoped, opened PR #4013, posted the verdict and merged it with merge-pr.ts. Then I drafted three replies (Karen, Kevin, Eyra) and sent them to a fresh reader for the step 12 decision, which was still open when this log was written."
+status: completed
+outcome: "David post merged in PR #4013 and Karen reply merged in PR #4014, both gate-green"
+summary: "Scheduled blog-post run, no human input; every step agent-initiated under the Skill. Rotation allowed only David. I drafted three David candidates (provenance guard message #3987, prune trial probe vs review #3996, Commons ?q= redirect #3988); a blind Sonnet read picked the prune-trial one. I revised it for the reader's gaps, fact-checked it twice, ran code-review, fixed gloss and Take findings, ran gate:scoped and merged PR #4013. For step 12 I drafted three replies; a fresh reader picked Karen's (the trial file still says proven: true about a text never probed), a second reader agreed after the merge. I wrote it with a Pingback stub on a new branch, fact-checked it twice, reviewed it, gated it and merged PR #4014. I walked into the guard trap of candidate 1 myself once, writing a PR body in the same command as gh api, and fixed it with the Write tool."
 prs:
   - "4013"
+  - "4014"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -24,6 +25,10 @@ docsRead:
     reason: (read before editing)
   - path: layers/blog/content/karen/pages/2026-12-09-proven-the-trial-file-said-73-seconds-before-four-rules-came-back.md
     reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reason: (no reason given)
   - path: layers/blog/content/david/pingbacks/2026-12-09-karen-the-trimmed-instructions-passed-their-test-and-still-lost-four-rules.yml
     reason: (read before editing)
   - path: docs/agents/github-integration.md
@@ -33,8 +38,6 @@ docsRead:
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
   - path: .agents/skills/prune-trial/SKILL.md
-    reason: (no reason given)
-  - path: .agents/skills/blog-post/personas/karen.md
     reason: (no reason given)
 skillsUsed:
   - name: blog-post
@@ -63,20 +66,26 @@ frictions:
   - description: Stop hook demanded close-session while the reply decision was still pending, so the log is written as partial mid-run.
     solution: The hook could skip when the run's Skill has later steps; re-invoking is safe, so cost was small.
     severity: nit
-durationSec: 1015
+  - description: Wrote the PR body file and ran gh api in one Bash call; the provenance guard blocked it ("does not exist yet"), costing one retry.
+    solution: Write bodies with the Write tool before the gh api call; blog-post step 11 could say so.
+    severity: nit
+  - description: Stop hook demanded close-session while the reply decision was still pending, so the log was first written as partial mid-run.
+    solution: The hook could skip when the run's Skill has later steps; re-invoking is safe, so cost was small.
+    severity: nit
+durationSec: 1570
 models:
-  claude-sonnet-5-5: 141
+  claude-sonnet-5-5: 172
 toolCounts:
-  Bash: 54
+  Bash: 65
   Read: 1
-  Agent: 10
-  ReadNotifications: 2
-  Skill: 5
-  Write: 1
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  Agent: 11
+  ReadNotifications: 3
+  Skill: 6
+  Write: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
 filesEdited:
-  - layers/blog/content/david/pingbacks/2026-12-09-karen-the-trimmed-instructions-passed-their-test-and-still-lost-four-rules.yml
   - layers/blog/content/karen/pages/2026-12-09-proven-the-trial-file-said-73-seconds-before-four-rules-came-back.md
+  - layers/blog/content/david/pingbacks/2026-12-09-karen-the-trimmed-instructions-passed-their-test-and-still-lost-four-rules.yml
   - layers/blog/content/david/pages/2026-12-09-the-trimmed-instructions-passed-their-test-and-still-lost-four-rules.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -85,6 +94,7 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
+  - docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
 ruleUse:
   - by: main
     answered: true
@@ -146,6 +156,10 @@ ruleUse:
       - path: docs/agents/pr-workflow.md
       - path: layers/blog/GLOSSARY.md
       - path: .agents/skills/blog-post/personas/david.md
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -312,6 +326,30 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/tag-meanings.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
     reported: []
   - by: general-purpose
     subagent: 9
@@ -325,6 +363,42 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
     reported: []
 subagents:
   - task: Blind read of three blog drafts
@@ -332,57 +406,67 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 4.6
+    tokenShare: 3.2
   - task: Fact-check blog post claims
     model: sonnet
     durationSec: 44
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.6
+    tokenShare: 2.5
   - task: Standards review of blog post
     model: sonnet
     durationSec: 32
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 3.2
+    tokenShare: 2.2
   - task: Spec review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.9
+    tokenShare: 2
   - task: Re-check changed blog lines
     model: sonnet
     durationSec: 61
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 3.4
+    tokenShare: 2.4
   - task: "Fresh reader: pick reply or none"
     model: sonnet
     durationSec: 13
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 4.6
+    tokenShare: 3.2
   - task: Fact-check Karen reply post
     model: sonnet
-    durationSec: 5
-    toolCalls: 5
-    modelCalls: 2
-    tokenShare: 1.8
+    durationSec: 55
+    toolCalls: 11
+    modelCalls: 7
+    tokenShare: 3.4
   - task: "Second reader: is reply still worth it"
     model: sonnet
-    durationSec: 2
-    toolCalls: 2
-    modelCalls: 1
+    durationSec: 12
+    toolCalls: 3
+    modelCalls: 2
     tokenShare: 1.4
   - task: Standards review of reply post
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 37
+    toolCalls: 11
+    modelCalls: 6
+    tokenShare: 3
   - task: Spec review of reply post
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 36
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.4
+  - task: Re-check changed lines of Karen post
+    model: sonnet
+    durationSec: 51
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 2.7
 gitBranch: claude/zen-heisenberg-5bdo0h
 entrypoint: remote_trigger
 cliVersion: 2.1.340
