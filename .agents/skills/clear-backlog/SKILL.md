@@ -115,10 +115,9 @@ only when it changes the issue's state or scope, and set the label it
 implies (`docs/agents/triage-labels.md`, `docs/agents/issue-tracker.md`).
 
 **Prototypes.** Once every question is answered, build a sample (`prototype`
-Skill, `.claude/rules/ui-verification.md`) in this session for each issue whose
-look the owner asked to see or the answers leave open, and show all the
-screenshots in one message with one numbered approval question per sample. A
-change request gets a revised sample and a new round.
+Skill, `.claude/rules/ui-verification.md`) for each issue whose look the owner
+asked to see or the answers leave open. Show all the screenshots in one message,
+one numbered approval question per sample; a change request gets a new round.
 
 **Done:** every question is answered, every needed sample is approved, every
 issue in §1's set, bar the `blocked` ones, is `ready-for-agent`, closed, or

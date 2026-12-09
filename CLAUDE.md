@@ -64,10 +64,9 @@ once per session; read it whole if you can, since a rule can sit anywhere in it.
   before you build, merge or open the PR. For UI, settle first what each
   displayed value (label, hover, metric) follows, and agree the look on a
   sample the owner confirms (`.claude/rules/ui-verification.md`). Data shapes:
-  `.claude/rules/data-shapes.md`. Asking covers what to build, not whether to
-  open the PR: once the branch has passed review and the gate, open it without
-  asking, unless the owner has not yet confirmed UI screenshots or answered an
-  open question.
+  `.claude/rules/data-shapes.md`. Once the branch has passed review and the
+  gate, open the PR without asking, unless a question or UI sample is still
+  unconfirmed.
 - **Question the premise.** Before you recommend, build or harden a change,
   give each part a reason from the current goal; drop the parts you can't, and
   add nothing beyond the ask. Before you show a new ordering, split or

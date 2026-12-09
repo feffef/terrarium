@@ -1,0 +1,30 @@
+problem: >
+  Owner-facing UI built or merged before the owner confirmed a sample
+  (ledger entry `built-before-owner-decided-ui`; #3297: three earlier fixes,
+  #3032, #3094, #3107, did not hold). The rule stood in CLAUDE.md,
+  `.claude/rules/ui-verification.md`, `docs/agents/verifying-ui-changes.md` and
+  clear-backlog's Prototypes paragraph, each worded differently. Kept one
+  statement in the rule (diagram/layout case folded in), cut the verifying doc's
+  restating bullet, tightened the CLAUDE.md and clear-backlog sentences
+  (-4 lines net, `git diff --numstat`). Chosen after a search subagent this run
+  read the tracker (800 issues) and the corpus; ranked first as a failed rule
+  with only a hint (`read-first-hint.ts`) behind it. No ADR touched.
+territory:
+  paths:
+    - .claude/rules/ui-verification.md
+    - docs/agents/verifying-ui-changes.md
+    - .agents/skills/clear-backlog/SKILL.md
+    - CLAUDE.md
+  keywords:
+    - sample the owner confirms
+    - owner's eye
+    - Prototypes
+opened: 2026-12-09
+proven: false
+check: >
+  Damage is a major or blocker Friction where owner-facing UI (or a diagram or
+  layout) was built, merged or opened as a PR without a sample the owner
+  confirmed, and the shortened text, not a session ignoring it, is why. Compare
+  the `built-before-owner-decided-ui` share with `friction-rates.ts`. NOT
+  damage: a session that never loaded the path-scoped rule (the #3297 theory)
+  or a UI change with no owner-facing look.
