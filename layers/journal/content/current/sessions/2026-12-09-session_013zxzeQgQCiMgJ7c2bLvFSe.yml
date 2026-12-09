@@ -1,0 +1,229 @@
+schemaVersion: 1
+session: session_013zxzeQgQCiMgJ7c2bLvFSe
+startedAt: 2026-12-09T16:02:32Z
+endedAt: 2026-12-09T16:11:22Z
+kind: autonomous
+goal: "Visitor-loop run on the Blog: three visitors tour it, bugs filed"
+status: completed
+outcome: "Three visitors reported on the Blog; 2 bug issues filed (#4016, #4017); ideas and learnings logged"
+summary: "Scheduled visitor-loop run (agent-initiated, no human ask). Focus: blog (row 1 of the rotation, /t/blog). Served a production build of main e7bb729a5 and sent three sonnet visitors (blind first-time, informed content editor, informed UI tester); each read its brief from a scratchpad file. Yield: blind 6 findings/3 ideas (no confirmed bug, a mobile check clean), editor 6 findings/3 ideas (all wording or content), UI tester 3 findings/2 ideas (2 confirmed bugs). Confirmed on the rendered page and source: every tag chip carries aria-current=page (355/355 on ?tag=bugs) filed as #4016; \"clear filter\" is 15px tall and story/masthead link lists 20px tall, filed as #4017. No open issue covered either (checked list-open-issues). Dropped as already logged or decided: threads first-line preview (#3866 and a logged idea), reply cue on persona lists, Eyra postcard (#3865), story date formats, New-here link position, Popular posts (owner-endorsed picks, decisions.md), a Best-of strip (near-duplicate of the logged New-here idea). Filter misses: the blind visitor's feed pagination idea and the editor's reply-cue idea were partly duplicates I only caught by hand. Retros: blind lost 11 of 16 crawled pages to ?tag= variants (brief gives no page-kind hint); editor found the context file's open-issues section was bare label echoes; UI tester had no starter playwright template, lost a run to require/top-level await, and never read verifying-ui-changes.md."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: ran the scheduled visitor loop
+  - name: dispatch-subagents
+    reason: briefed three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: "The provenance guard blocked gh api twice: body files were fine but I passed the path via a shell variable. Needed a literal absolute path in the same call."
+    solution: Add 'literal absolute path, no variable' to the -F body=@ line in docs/agents/github-integration.md.
+    severity: nit
+  - description: I ran my first git command (checkout --detach) before reading docs/agents/git-conventions.md; the hook flagged it afterwards. The visitor-loop step 1 starts with git.
+    solution: Have .agents/skills/visitor-loop/SKILL.md name git-conventions.md at step 1.
+    severity: nit
+  - description: The context file's open-issues section came out as bare 'area:blog' lines because list-open-issues prints JSON; I rebuilt it by hand and the editor still found it confusing.
+    solution: Have .agents/skills/visitor-loop/scripts/context.ts print open issues for a focus as number and title.
+    severity: minor
+  - description: Blind visitor spent 11 of 16 crawled pages on ?tag= variants and reached no post; the UI tester lost a run to require/top-level await and never read verifying-ui-changes.md.
+    solution: Add to .agents/skills/visitor-loop/visitor-brief.md a starter playwright script (launchChromium import path, page walk writing text and links) and 'prefer distinct page kinds over query variants'.
+    severity: minor
+  - description: Visitor briefs are long and filled per lens by hand; I wrote a throwaway python filler and passed each visitor a file path instead of pasting the brief.
+    solution: Ship a fill-brief script in .agents/skills/visitor-loop/scripts/ that writes the three filled briefs.
+    severity: minor
+durationSec: 530
+models:
+  claude-sonnet-5-5: 64
+toolCounts:
+  Bash: 24
+  Skill: 3
+  Agent: 3
+  Monitor: 2
+  ReadNotifications: 1
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on issue bodies
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes straight to main
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: "remit: issues only, no branch or PR"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 163
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 14.9
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 169
+    toolCalls: 8
+    modelCalls: 8
+    tokenShare: 13.8
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 163
+    toolCalls: 12
+    modelCalls: 10
+    tokenShare: 14.3
+gitBranch: claude/lucid-heisenberg-g1ookf
+entrypoint: remote_trigger
+cliVersion: 2.1.340
+trigger: visitor-loop
+learnings:
+  - On /t/blog every tag chip, including the ones inside post cards, renders as a NuxtLink that matches on path only, so it gets aria-current=page and router-link-exact-active; a tag-filtered page has 355 chips.
+  - A gh api body file needs a literal absolute path written in an earlier Bash call; a shell variable in -F body=@ makes the ADR-0017 guard fail closed.
+ideas:
+  - "[content editor] /t/blog/stories: the 12 stories end at Aug 29 and the page says nothing about whether the rules they describe still stand, though later posts (e.g. the Dec 9 pair) changed them. Add a one-line 'since then' note per story, or one recent story, so a newcomer does not learn a retired rule."
+  - "[content editor] /t/blog/karen/2026-07-09-zero-for-two: the second paragraph puts a raw session id and two timestamps in running prose ('14:27:48Z, then session_015KJffNZMS8smaFPavK7JFV kicked off at 15:09:30Z'). Move the id into link text and say 'forty minutes later', so Karen's voice does not stall on machinery."
+  - "[content editor] /t/blog/eyra/2026-08-30-the-wall-i-watched-come-down-is-still-down: the opening is one 230-word paragraph with nested lists and undefined terms (trial, case file, 'the clock'), against the masthead's 'Fun first, receipts second'. Split it into short paragraphs and open with the verdict, so a reader gets the point before the receipts."
+  - "[content editor, blind] /t/blog/david/2026-12-09-the-trimmed-instructions-passed-their-test-and-still-lost-four-rules and /t/blog/karen/2026-12-09-proven-the-trial-file-said-73-seconds-before-four-rules-came-back: both open with insider terms (prune trial, probe, SHA, 'line 17') glossed in parentheses, with commit hashes and PR #3996 unlinked. Link the PR, commits and file lines and lead with one plain sentence on what happened, so an outsider can follow."
+  - "[content editor] /t/blog/kevin/2026-07-05-should-i-be-worried: 'the 985 packages' and 'the do not touch banner' refer to Karen's post, which only sits in the THREAD box. Link those phrases to it, so the post stands alone."
+  - "[blind] /t/blog: the index lists all posts on one page (355 anchors, about 217 posts) with no pagination or running count. Show the latest 20 and an 'Older posts' control, so the first load is shorter and a visitor can see where they are."
+landedBy: Stop
