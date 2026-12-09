@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP3n2eGFkdhKiRsKti
 startedAt: 2026-12-09T02:07:04Z
-endedAt: 2026-12-09T02:28:57Z
+endedAt: 2026-12-09T02:32:46Z
 kind: autonomous
 goal: "Scheduled run: turn the window's logged Frictions into ledger updates and fixes"
-status: in-review
-outcome: Ledger PR and one doc-fix PR merged, one regression issue filed; closing ledger PR open
-summary: "Scheduled frictions-to-fixes run, agent-initiated with no human prompt. A survey subagent appended 44 occurrences from 18 sessions, opened one new entry, recorded fixes #3986, #3987 and #3990 and reset four stale tracked entries. The main session filed regression issue #4005 for harvest-list-read-cost (fix #3750 failed to cut the digest read) and picked one never-fixed cluster, clear-backlog-chat-rules-slips. Every other candidate was a regression already tracked, an accepted entry, or carried an earlier run's dropped design. A design agent found the Skill's own text contradicted itself (no tool calls vs §3 interrupts); a Sonnet builder made the one-file prose fix. Ledger PR #4006 and fix PR #4007 were reviewed with code-review and merged; the closing status PR #4008 is open and still waits for CI and merge. The ledger PR touched 57 files so it failed the simple-change test and needed two review agents, which the ledger entry frictions-to-fixes-skill-gaps already records."
+status: completed
+outcome: Ledger PR, doc-fix PR and closing ledger PR merged; one regression issue filed
+summary: "Scheduled frictions-to-fixes run, agent-initiated with no human prompt. A survey subagent appended 44 occurrences from 18 sessions, opened one new entry, recorded fixes #3986, #3987 and #3990 and reset four stale tracked entries. The main session filed regression issue #4005 for harvest-list-read-cost (fix #3750 failed to cut the digest read) and picked one never-fixed cluster, clear-backlog-chat-rules-slips. Every other candidate was a regression already tracked, an accepted entry, or carried an earlier run's dropped design. A design agent found the Skill's own text contradicted itself (no tool calls vs §3 interrupts); a Sonnet builder made the one-file prose fix. Ledger PR #4006 and fix PR #4007 were reviewed with code-review and merged; the closing status PR #4008 (fix recorded, status open) merged after green CI. The ledger PR touched 57 files so it failed the simple-change test and needed two review agents, which the ledger entry frictions-to-fixes-skill-gaps already records."
 prs:
   - "4006"
   - "4007"
@@ -70,17 +70,18 @@ frictions:
   - description: verdict-line.ts printed a wrong head warning on my first own-read call because I passed the PR number without --sha; I had to rerun with the full sha.
     solution: pr-workflow.md could show the two-line verdict form (Reviewed sha plus Own-read sha) with full shas.
     severity: nit
-durationSec: 1312
+durationSec: 1542
 models:
-  claude-sonnet-5-5: 148
+  claude-sonnet-5-5: 163
 toolCounts:
-  Bash: 52
-  Skill: 5
+  Bash: 56
+  Skill: 6
   Agent: 8
   mcp__Claude_Code_Remote__get_session: 1
-  Write: 7
+  Write: 8
   mcp__github__subscribe_pr_activity: 4
-  ReadNotifications: 3
+  ReadNotifications: 5
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/frictions/clear-backlog-chat-rules-slips.yml
   - .agents/skills/clear-backlog/SKILL.md
@@ -374,44 +375,44 @@ subagents:
     durationSec: 405
     toolCalls: 41
     modelCalls: 36
-    tokenShare: 26.6
+    tokenShare: 24.4
   - type: general-purpose
     task: Design fix for friction pick
     durationSec: 44
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: general-purpose
     task: Review standards axis
     durationSec: 40
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2.9
+    tokenShare: 2.6
   - type: general-purpose
     task: Review spec axis
     durationSec: 23
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 2
   - type: general-purpose
     task: Build clear-backlog doc fix
     model: sonnet
     durationSec: 63
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: general-purpose
     task: Review doc fix standards
     durationSec: 16
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.8
+    tokenShare: 1.6
   - type: general-purpose
     task: Review doc fix spec
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.4
+    tokenShare: 1.3
 gitBranch: claude/eager-ptolemy-z4y1q7
 entrypoint: remote_trigger
 cliVersion: 2.1.340
