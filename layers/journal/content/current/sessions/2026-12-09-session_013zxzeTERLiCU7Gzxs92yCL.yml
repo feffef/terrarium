@@ -1,0 +1,227 @@
+schemaVersion: 1
+session: session_013zxzeTERLiCU7Gzxs92yCL
+startedAt: 2026-12-09T00:15:25Z
+endedAt: 2026-12-09T00:26:00Z
+kind: autonomous
+goal: Write the 2026-12-08 Journal Digest and archive old content
+status: completed
+outcome: PR 4002 merged with the 2026-12-08 Digest and 12 archive moves; gate green
+summary: Scheduled digest run, no human prompts. One closed day was missing a Digest (2026-12-08). I gathered its material, wrote the Digest, had a fresh subagent fact-check it (no wrong claims; one overreaching phrase reworded), ran the archive sweep (the 2026-12-01 Digest and its 11 session logs moved to archived), reviewed with code-review (Standards and Spec, no hard findings), trimmed two wording nits in a follow-up commit, ran the scoped gate, opened PR 4002 and merged it on green. All agent-initiated by the schedule.
+prs:
+  - "4002"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/pages/digests/2026-12-08.md
+    reason: (read before editing)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: digest
+    reason: the run's own steps
+  - name: dispatch-subagents
+    reason: before writing the fact-check brief
+  - name: code-review
+    reason: review of the Digest PR before opening it
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: I chained a git commit with a backgrounded gate run in one Bash call, against git-conventions; the commit landed and nothing broke.
+    solution: Commit in its own call and check it before starting the gate.
+    severity: nit
+  - description: The first draft prose ran about 254 words including the heading, over the 250 limit; the Spec reviewer caught it and I needed a second commit.
+    solution: Count words with the heading excluded before saving the draft.
+    severity: nit
+  - description: I read only the first 80 lines of github-integration.md before my first gh api call, though CLAUDE.md says read it whole.
+    solution: Read the whole file at once; it is short.
+    severity: nit
+durationSec: 635
+models:
+  claude-sonnet-5-5: 66
+toolCounts:
+  Bash: 21
+  Read: 5
+  Write: 4
+  Skill: 4
+  Agent: 3
+  Edit: 3
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-08.md
+  - layers/journal/content/archived/pages/digests/2026-12-01.md
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeNzLeQdsKe3HzHxV8r.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeP9AyLQdLhZJMnide5.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeQATdWheSdokB6rMnV.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeQb7xFFrwo8mv7gizz.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeQdkDRJ3skr3JajYc3.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeRQ1F3VRQq468Arrc4.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeRQ5htUSNxAUVQBh3u.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeRrUhtJkaURo2wiDGL.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeRrwVLaM6QKyvtaJUd.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeSUryRaRk8AQfeo2Cf.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeSwmim5g8JDGfx85zS.yml
+  - layers/journal/content/current/pages/digests/2026-12-01.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-08.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR after review and gate
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on PR body and comment
+      - path: .claude/rules/adr-0010.md
+        value: steered
+        why: Digest by PR, never rewritten
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-08.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-08.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fact-check 2026-12-08 Digest
+    model: sonnet
+    durationSec: 45
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 14.6
+  - task: Standards review of digest PR
+    model: sonnet
+    durationSec: 14
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 5.1
+  - task: Spec review of digest PR
+    model: sonnet
+    durationSec: 19
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 6.3
+gitBranch: claude/compassionate-lovelace-yr8vs9
+entrypoint: remote_trigger
+cliVersion: 2.1.340
+trigger: digest
+landedBy: Stop
