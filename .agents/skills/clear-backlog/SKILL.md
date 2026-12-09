@@ -115,7 +115,7 @@ only when it changes the issue's state or scope, and set the label it
 implies (`docs/agents/triage-labels.md`, `docs/agents/issue-tracker.md`).
 
 **Prototypes.** Once every question is answered, build a sample (`prototype`
-Skill, `.claude/rules/ui-verification.md`) for each issue whose look the owner
+Skill, `.claude/rules/ui-verification.md`) in this session for each issue whose look the owner
 asked to see or the answers leave open. Show all the screenshots in one message,
 one numbered approval question per sample; a change request gets a new round.
 

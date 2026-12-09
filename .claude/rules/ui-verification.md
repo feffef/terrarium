@@ -20,4 +20,5 @@ for an existing one. Agree the UI on a short sample
 (`scripts/ui/preview.ts start --dev`, no full build) and have the owner confirm
 each screenshot, even for UI they asked for directly. Run review and the gate
 and open the PR only after they confirm. A diagram or layout needs the same
-sample first: passing gates is not enough.
+sample first, after you agree its reader and the question it answers: passing
+gates is not enough.
