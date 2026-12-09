@@ -32,6 +32,11 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
+### Stale or missing
+
+- Keyboard-focusable scrollable code regions (`role="region"`, `tabindex="0"` and `aria-label` on code fences so a keyboard can scroll them, with an inset focus ring); borderline, at most a section in *ARIA* (`web-standards/30.aria.md`); `glassboxFocusableFences` in `layers/glassbox/app/utils/lesson.ts`.
+- A fixture-only Journal Space (`qa`) kept out of the Catalog and marked noindex so e2e tests don't read content the archive sweeps move; borderline, thin, nearest *Testing* (`verification/40.testing.md`); `layers/journal/tenant.config.ts`.
+
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
