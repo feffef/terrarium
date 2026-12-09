@@ -15,14 +15,15 @@ run with every branch together. An issue that needs no grilling waits too. After
 that, the owner is asked only a §3 `needs-owner` question, and those go out
 together.
 
-Whenever you wait on an answer (the grilling, a follow-up round, a §3 interrupt),
-send the push notification first, then only the questions, with no tool calls.
+Whenever you wait on the owner (the grilling, a follow-up round, a §3
+interrupt), send the push notification first. Then write only the questions.
+Make no tool calls while only the grilling is pending; in a §3 interrupt the
+other branches keep going.
 
-Keep the chat readable: while agents work, write no status lines or per-agent
-news. Write to the owner only to ask a question, to raise what needs them (a
+Write to the owner only to ask a question, to raise what needs them (a
 `needs-owner`, a failure you can't fix, a PR only they may merge), and for the
-report. Each time you write to them, repeat in full, under its `Q` number,
-every question of theirs still unanswered.
+report. A turn that waits on agents ends with no text. Each time you write to
+them, repeat in full, under its `Q` number, every question still unanswered.
 
 Two saved workflows do the agent work, so their steps can't be skipped:
 `clear-backlog-explore` (§1) and `clear-backlog-build` (§3). Invoking this
