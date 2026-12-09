@@ -1,0 +1,122 @@
+schemaVersion: 1
+session: session_013zxzeSsL5jfFiLj8HoFmXk
+startedAt: 2026-12-09T17:05:44Z
+endedAt: 2026-12-09T17:13:23Z
+kind: autonomous
+goal: "Daily harvest: turn the week's unfiled ideas and learnings into Seedling issues"
+status: completed
+outcome: "Checked 30 clusters, 4 passed and 26 dropped; filed Seedlings #4018 to #4021; no retro Seedling"
+summary: "Scheduled harvest run, agent-initiated with no human ask. Extracted 54 entries (37 ideas, 17 learnings) from 23 sessions, read the whole list and the 1,593-line digest, and clustered from the top into 30 clusters (stopped: 30 clusters; 24 entries past the 30th were not checked). 26 clusters dropped: most were already built (a Blog index that shows the newest 20, the Atlas cover sentence, the Glass Box root redirect), filed by the same session or closed completed (#3656, #3385, #3384, #3942, #3970), ruled out in decisions.md (homepage hero, Marquee and Commons links), or covered by the Friction Ledger. Four product clusters passed and were filed as ready-for-human Seedlings: #4018 (Blog stories since-then note), #4019 (two old Blog posts), #4020 (Atlas wing thumbnails), #4021 (Atlas not-found page). No workflow cluster passed within the 30. Retro: nothing filed; the digest read cost is held by open issue #4005 and the one gap seen (how a learning is labelled for the simplifying test) cost nothing."
+prs: []
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .claude/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled run's own steps
+  - name: retro
+    reason: step 5 read of the installed file
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran gh api issue searches before reading docs/agents/github-integration.md, and git fetch via list-merges-since before git-conventions.md; hooks flagged both afterwards.
+    solution: Read both docs as the Skill's first action, since harvest always needs GitHub and git.
+    severity: nit
+  - description: Judged Blog and Atlas clusters Unbuilt from grep and file reads without reading layers/blog/GLOSSARY.md or layers/atlas/GLOSSARY.md whole; the tenant-glossary rule loaded only on later reads.
+    solution: Have harvest step 3 name the Tenant glossary as a read before the Unbuilt test on a Tenant cluster.
+    severity: minor
+  - description: The digest was 1,593 lines (about 8 pages), mostly closed tracker titles, and only a few dozen bore on any cluster; the full read dominated the run's reading cost.
+    solution: "Tracked by open issue #4005; no new fix proposed."
+    severity: minor
+  - description: "Hand-written harvest block output needed a rewrite twice: check-body rejected a session id inside a pasted quote and a bare angle-bracket span; both were caught before posting."
+    solution: Mention in body-template.md that quotes with ids or angle brackets need rewording or fencing.
+    severity: nit
+durationSec: 459
+models:
+  claude-sonnet-5-5: 95
+toolCounts:
+  Bash: 44
+  Read: 13
+  Skill: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/harvest/body-template.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+gitBranch: claude/eager-cerf-4htj13
+entrypoint: remote_trigger
+cliVersion: 2.1.340
+trigger: harvest
+learnings:
+  - A closed-completed Seedling for the same idea can still leave the feature unbuilt (#3656 asked for plate numerals; the wing page's note still says a missing number is a plate not yet drawn), so Unfiled's completed rule may hide a never-built idea.
+landedBy: Stop
