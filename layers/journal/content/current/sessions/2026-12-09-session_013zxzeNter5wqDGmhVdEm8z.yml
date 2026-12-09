@@ -1,0 +1,828 @@
+schemaVersion: 1
+session: session_013zxzeNter5wqDGmhVdEm8z
+startedAt: 2026-12-09T00:45:39Z
+endedAt: 2026-12-09T01:05:26Z
+kind: autonomous
+goal: Weekly check of the Platform's own Skills
+status: completed
+outcome: Inventory notes for 14 Skills and Routine run costs merged; one issue filed and one commented
+summary: "Scheduled audit-skills run, all agent-initiated, no human prompt. I gathered the 7-day scorecard, had one Sonnet subagent fetch usage for the 10 new Routine runs, and dispatched 14 read-only Sonnet subagents, one per Skill in behaviourChecks. None found a silent failure that was new and significant; verified delivery held for every Skill (PRs on main, no revert). Step 3 closure signals: orphanScan scanned true (100 merged PRs, 60 issues, 159 sessions with a log), orphanedSessions empty, orphanSuppressionLog empty, humanPromptedClosures and manuallyRescuedClosures empty, so zero orphans and the check is conclusive. Escalations: filed #4003 (needs-triage) for dispatch-subagents having no fallback when SendMessage cannot resume an isolated builder, third sighting across session_013zxzeRsfePoV6gfiaYCKze, session_013zxzeQLGjsjapWXazd7Ci3 and session_013zxzeQ6Zz4bpDPTq7eJcTE; commented on the open #3955 with the fourth skip of workflow-builder-resume-fails and an inconsistent owner-decision case. Everything else became observations (audit-docs Covered line, clear-backlog log-after-merge gap, harvest padding already on #3729). No grade changes (no Skill had two windowed sessions of new evidence). Rewrote the close-session and dispatch-subagents roles. Landed PR #4004 (25 files: 14 notes and summaries, 2 roles, 10 Routine rows, one pruned observation) after code-review Standards and Spec both came back clean and gate:scoped passed; merged by merge-pr.ts with the owner standing instructions in CLAUDE.md. Ideas dropped on feasibility or simplicity: a script diffing audit-docs' Covered line against docsRead, a named claim-check line in blog-post, persisting builder briefs in clear-backlog-build (folded into #4003), a late friction kind for log-session, a quieter Stop hook, digest gather output plus a word counter, harvest's third stop form (already the owner decision on #3729)."
+prs:
+  - "4004"
+docsRead:
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/brief.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-12-08-session_013zxzeSh7ApzQ1SP21M5Cyx.yml
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-12-07-session_013zxzeQNfrgVooL8s9yv4Mc.yml
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-12-06-session_013zxzeS3cveoroPaqPXVGAg.yml
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-12-08-session_013zxzeRjwJe2a9wcj7keW6R.yml
+    reason: (no reason given)
+  - path: layers/journal/content/current/sessions/2026-12-08-session_013zxzePVve1qL1XHszJFGti.yml
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/close-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: audit-skills
+    reason: the scheduled run itself
+  - name: dispatch-subagents
+    reason: read after the guard blocked the first 15 dispatches
+  - name: code-review
+    reason: Standards and Spec review of the Inventory PR
+  - name: close-session
+    reason: closure after the merge
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Sent 15 Agent dispatches before reading dispatch-subagents SKILL.md; the dispatch-read guard denied all 15 and I re-sent them unchanged after reading it.
+    solution: audit-skills step 1 and 2 should name dispatch-subagents as a read before the first dispatch (the guard fires in about six of 28 runs).
+    severity: minor
+  - description: The Stop hook asked me to commit and push uncommitted routine files eight times while the audit was still waiting on subagents; each time I had to restate that they ship in step 6.
+    solution: Stop hook should stay quiet while background subagents run, or step 5's routine run rows should be committed as soon as written.
+    severity: minor
+  - description: Ran git fetch and gh api reads before reading git-conventions.md whole; my first cat of the three docs was truncated at 300 lines and cut it off.
+    solution: Read each required doc in its own call; CLAUDE.md's order of docs is easy to satisfy only without head.
+    severity: nit
+  - description: A gh api call passed the body file through a shell variable and the provenance guard blocked it; I resent it with the literal path.
+    solution: audit-skills step 4 could say to write the body file first and pass its literal absolute path.
+    severity: nit
+  - description: First code-review call lacked the head sha and the review-call sha guard blocked it; I reran verdict-line.ts --review-call.
+    solution: Run verdict-line.ts --review-call before invoking code-review, as pr-workflow says.
+    severity: nit
+  - description: The Spec reviewer reported that no role line changed in the diff because its grep matched only the role key, not the folded body lines; two roles had changed, so its report was wrong on that point.
+    solution: Brief reviewers to diff the whole file, not grep keys, for folded block scalars.
+    severity: nit
+  - description: Several subagent reports gave truncated session ids; I had to check every id in the 14 notes against the sessions folder before writing them.
+    solution: audit-skills brief.md should ask for full session ids, not tails.
+    severity: minor
+  - description: ADR-0015 was read in full only after I had edited the Inventory entries; the hook flagged it as read-after. Its content matched what I had done.
+    solution: "None needed: the rule summary already stated the limits."
+    severity: nit
+durationSec: 1187
+models:
+  claude-sonnet-5-5: 178
+toolCounts:
+  Read: 4
+  Bash: 41
+  Agent: 32
+  mcp__Claude_Code_Remote__get_session: 1
+  Write: 6
+  Skill: 4
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  PushNotification: 1
+filesEdited:
+  - layers/journal/content/current/routines/audit-docs.yml
+  - layers/journal/content/current/routines/audit-skills.yml
+  - layers/journal/content/current/routines/blog-post.yml
+  - layers/journal/content/current/routines/digest.yml
+  - layers/journal/content/current/routines/frictions-to-fixes.yml
+  - layers/journal/content/current/routines/glassbox-curate.yml
+  - layers/journal/content/current/routines/glassbox-update.yml
+  - layers/journal/content/current/routines/harvest.yml
+  - layers/journal/content/current/routines/prune-trial.yml
+  - layers/journal/content/current/routines/visitor-loop.yml
+  - layers/journal/content/current/skills/audit-docs.yml
+  - layers/journal/content/current/skills/audit-skills.yml
+  - layers/journal/content/current/skills/blog-post.yml
+  - layers/journal/content/current/skills/clear-backlog.yml
+  - layers/journal/content/current/skills/close-session.yml
+  - layers/journal/content/current/skills/digest.yml
+  - layers/journal/content/current/skills/dispatch-subagents.yml
+  - layers/journal/content/current/skills/frictions-to-fixes.yml
+  - layers/journal/content/current/skills/glassbox-curate.yml
+  - layers/journal/content/current/skills/glassbox-update.yml
+  - layers/journal/content/current/skills/harvest.yml
+  - layers/journal/content/current/skills/inspect-session.yml
+  - layers/journal/content/current/skills/log-session.yml
+  - layers/journal/content/current/skills/prune-trial.yml
+  - layers/journal/content/current/skills/visitor-loop.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0015.md
+adrHints:
+  - adr: 15
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/visitor-loop/SKILL.md
+  - .agents/skills/prune-trial/SKILL.md
+  - .agents/skills/glassbox-update/SKILL.md
+  - .agents/skills/close-session/SKILL.md
+  - .agents/skills/log-session/SKILL.md
+  - .agents/skills/blog-post/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+  - .agents/skills/harvest/SKILL.md
+  - .agents/skills/frictions-to-fixes/SKILL.md
+  - .agents/skills/glassbox-curate/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review and gate:scoped before the PR
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log only, no log in the branch"
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: PR from a branch, scheduled scope only"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on every body
+      - path: .claude/rules/adr-0015.md
+        value: steered
+        why: no Skill, watchFor or grade edits
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: diff has no Human-only path"
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: layers/journal/GLOSSARY.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: .agents/skills/audit-skills/brief.md
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 16
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/sessions/2026-12-08-session_013zxzePVve1qL1XHszJFGti.yml
+    reported: []
+  - by: general-purpose
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 21
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+    reported: []
+  - by: general-purpose
+    subagent: 22
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 23
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 24
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 25
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/sessions/2026-12-08-session_013zxzeRjwJe2a9wcj7keW6R.yml
+    reported: []
+  - by: general-purpose
+    subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 27
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+    reported: []
+  - by: general-purpose
+    subagent: 28
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 29
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/sessions/2026-12-08-session_013zxzeSh7ApzQ1SP21M5Cyx.yml
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 30
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 31
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fetch routine run usage
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit audit-docs
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit audit-skills
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit blog-post
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit clear-backlog
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit close-session
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit digest
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit dispatch-subagents
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit frictions-to-fixes
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit glassbox-curate
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit glassbox-update
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit harvest
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit log-session
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit prune-trial
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Audit visitor-loop
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Fetch routine run usage
+    model: sonnet
+    durationSec: 19
+    toolCalls: 13
+    modelCalls: 4
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Audit audit-docs
+    model: sonnet
+    durationSec: 52
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 3
+  - type: general-purpose
+    task: Audit audit-skills
+    model: sonnet
+    durationSec: 59
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 3.1
+  - type: general-purpose
+    task: Audit blog-post
+    model: sonnet
+    durationSec: 51
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Audit clear-backlog
+    model: sonnet
+    durationSec: 75
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Audit close-session
+    model: sonnet
+    durationSec: 185
+    toolCalls: 23
+    modelCalls: 21
+    tokenShare: 6.7
+  - type: general-purpose
+    task: Audit digest
+    model: sonnet
+    durationSec: 47
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 3.1
+  - type: general-purpose
+    task: Audit dispatch-subagents
+    model: sonnet
+    durationSec: 97
+    toolCalls: 12
+    modelCalls: 10
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Audit frictions-to-fixes
+    model: sonnet
+    durationSec: 64
+    toolCalls: 9
+    modelCalls: 6
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Audit glassbox-curate
+    model: sonnet
+    durationSec: 56
+    toolCalls: 11
+    modelCalls: 7
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Audit glassbox-update
+    model: sonnet
+    durationSec: 48
+    toolCalls: 9
+    modelCalls: 6
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Audit harvest
+    model: sonnet
+    durationSec: 130
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Audit log-session
+    model: sonnet
+    durationSec: 65
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Audit prune-trial
+    model: sonnet
+    durationSec: 62
+    toolCalls: 10
+    modelCalls: 6
+    tokenShare: 3.4
+  - type: general-purpose
+    task: Audit visitor-loop
+    model: sonnet
+    durationSec: 66
+    toolCalls: 11
+    modelCalls: 6
+    tokenShare: 3.4
+  - type: general-purpose
+    task: Review standards axis
+    model: sonnet
+    durationSec: 38
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 2.8
+  - type: general-purpose
+    task: Review spec axis
+    model: sonnet
+    durationSec: 45
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 3.1
+gitBranch: claude/loving-tesla-s0f2os
+entrypoint: remote_trigger
+cliVersion: 2.1.340
+trigger: audit-skills
+learnings:
+  - A subagent that greps `role:` in a git diff misses changes to the folded role body; ask reviewers to read the whole diff for YAML block scalars.
+  - Subagent hand-backs for audit runs may cite session ids by their tails only; check each against layers/journal/content/current/sessions before writing it into a note.
+ideas:
+  - "dispatch-subagents: add one line to section 6 for a builder SendMessage cannot resume: take its commits from `git -C <worktree> log`, then dispatch one replacement at that worktree path with a brief naming those commits (evidence: three runs, filed as #4003)."
+  - "frictions-to-fixes: name the skips runs take in section 3 (a dropped design with no newer evidence, an owner decision newer than the latest occurrence) so workflow-builder-resume-fails is the one picked (evidence: skipped four of four runs, #3955)."
+  - "glassbox-curate: run orient and read the memory page first, and read the guide indexes only after a focus is picked, since a no-item run skipped them against step 1's wording (session_013zxzeSqCayv6kdz21wqZpV)."
+  - "glassbox-update: step 5 should say a new page's row is appended to update.yml in file order, never re-sorted (the 12-08 run made a 42-line mistaken re-sort)."
+  - "harvest: name --merges-only in step 3's list-merges-since line (a 3,958-line output on 12-06)."
+  - "prune-trial: step 3 should have the run diff old and new text and confirm each imperative clause survived or was cut on purpose (the 12-08 prune dropped four rules that only code-review caught)."
+  - "visitor-loop: have context.ts print the open area issues as '#N title' directly, replacing the ad hoc build that garbled the 12-08 open-issues section."
+  - "audit-skills: extend prune-observations.ts to flag roles over 50 words (four sit at 50 to 52 since 12-03) and an auditSummary over about 40 words, so counts stop being done by hand."
+landedBy: Stop
