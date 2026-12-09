@@ -15,11 +15,6 @@ notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
 occurrences:
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro (Both reviewer, unverified in the workflow file): on a 5-line, 2-file content diff the full review re-found nothing that mattered, and it spent two Bash calls on unrelated rule-use echoes; the code-review Skill section it was told to read is mostly about its own sub-agent spawning."
-    solution: "In reviewPrompt() of .claude/workflows/clear-backlog-build.js paste the smell list instead of pointing at the Skill, and consider the orchestrator's own read for diffs of 10 lines or fewer when the owner's picks are binding."
   - session: session_013zxzeQLTeC8GETW73Aho8C
     date: "2026-11-26"
     severity: nit

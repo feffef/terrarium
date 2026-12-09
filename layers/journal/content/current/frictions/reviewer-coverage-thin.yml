@@ -33,3 +33,8 @@ occurrences:
     severity: nit
     description: "Reviewer B proposed three duplication fixes that the checker found would lose rules (two-call and issue_write mapping); reviewer A read almost nothing in full, so coverage was thin."
     solution: "Tell Single-home reviewers that a replacement must keep every condition, and have Freshness read the 48-hour changed files in full instead of only grepping."
+  - session: session_013zxzeRjwJe2a9wcj7keW6R
+    date: "2026-12-08"
+    severity: nit
+    description: "Scout subagent admitted reading mostly stat lines, not every commit diff, so its none result is weak coverage of step 3's read every commit."
+    solution: "Brief the scout to read each non-journal diff, or say the step accepts stat-level reads."

@@ -5,6 +5,7 @@ cause: "The run edits or links a guide page after only grepping it or never open
 status: open
 notes: |-
   2026-12-04 design: a test that each changes[].page is in pagesRead dropped: the owner closed #3226 (no mechanical pagesRead check), the Skill text is in an open prune trial's territory (.agents/prune-trials/2026-12-02-glassbox-curate.yml); revisit after the trial verdict
+  2026-12-09 survey: the glassbox-curate Prune Trial named in the 2026-12-04 note was judged and deleted 2026-12-06; no open trial covers the Skill text now, so the 'revisit after the verdict' condition holds.
 occurrences:
   - session: session_013zxzeSYNKHAFBxfHPQi9Qb
     date: "2026-11-28"

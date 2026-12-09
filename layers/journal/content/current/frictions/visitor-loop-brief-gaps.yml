@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeSqibnzqVVC4yRJ1eN
-    date: "2026-11-24"
-    severity: minor
-    description: "Brief gives no pointer to content paths or a starter crawl script, so each visitor rewrote the same crawl and hit the same page.evaluate string-escaping trap."
-    solution: "Add to .agents/skills/visitor-loop/visitor-brief.md: content lives at layers/<tenant>/, a one-line string page.evaluate example (join with '|', never a newline), and that SVG a.href is an object."
   - session: session_013zxzeRByCWuYi8gThTfvKA
     date: "2026-11-25"
     severity: minor
@@ -98,3 +93,8 @@ occurrences:
     severity: minor
     description: "context.ts prints only '/' under pages for the homepage focus, so visitors crawl for Tenant entry paths; same gap was logged on 2026-12-01 and is still open."
     solution: "Print each Tenant's entry path in .agents/skills/visitor-loop/scripts/context.ts for the homepage focus."
+  - session: session_013zxzeSh7ApzQ1SP21M5Cyx
+    date: "2026-12-08"
+    severity: nit
+    description: "visitor-brief.md says skip 0x0 links in tap-target scans but gives no recipe, so the blind visitor's scan counted inline links and left its finding unverified."
+    solution: "Add a short tap-target snippet (visible, non-inline controls, print tag and text) to .agents/skills/visitor-loop/visitor-brief.md."

@@ -76,3 +76,8 @@ occurrences:
     severity: minor
     description: "Edited the Digest to apply review fixes while the first gate:scoped was still running; had to kill the gate and its orphan vitest processes and rerun it."
     solution: "Wait for the gate to finish before applying review output, or start the gate only after review fixes."
+  - session: session_013zxzeQnii1oMs9oTKFptrU
+    date: "2026-12-08"
+    severity: minor
+    description: "I wrote a stray empty .throwaway-check file into the repo root in a command; deleting it mid-run made the first gate:scoped abort and cost a rerun."
+    solution: "Never create probe files in the repo tree; use the scratchpad, and don't touch the tree while a gate runs."

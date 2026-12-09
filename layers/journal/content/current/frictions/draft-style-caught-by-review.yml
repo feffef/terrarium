@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeQ5m7BGxJD5bJ1fkPZ
-    date: "2026-11-24"
-    severity: nit
-    description: "First draft opened with 'Confession:', the same opening as Kevin's 2026-11-18 post; the tone re-read caught it before the PR."
-    solution: "Step 4's overlap grep could include the opening line of the Persona's last three posts."
   - session: session_013zxzeTESLEzqQdzHHV4gJj
     date: "2026-11-29"
     severity: minor
@@ -34,3 +29,8 @@ occurrences:
     severity: minor
     description: "Draft prose first came out at 254 words with project jargon (harvest, Tenant, problem ledger); the Standards review caught it after the fact-check, costing a second commit and gate run."
     solution: "Count words with the link-stripping one-liner before saving a Digest, and re-read the jargon list in step 3."
+  - session: session_013zxzeTERLiCU7Gzxs92yCL
+    date: "2026-12-09"
+    severity: nit
+    description: "The first draft prose ran about 254 words including the heading, over the 250 limit; the Spec reviewer caught it and I needed a second commit."
+    solution: "Count words with the heading excluded before saving the draft."

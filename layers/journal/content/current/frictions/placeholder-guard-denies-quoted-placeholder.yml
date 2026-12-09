@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "My first dispatch brief named the scratch placeholder literally and the dispatch-read guard denied it; I reworded and retried."
     solution: "Fill or avoid naming placeholders in a brief."
+  - session: session_013zxzeRwLeZjnuvNWDxLW3h
+    date: "2026-12-08"
+    severity: minor
+    description: "Naming the brief's scratch-directory placeholder in my own dispatch prompts tripped the placeholder guard twice (survey and design dispatches), costing two retries."
+    solution: "Skill briefs should say the value is passed as prose, or SKILL.md section 1 should say to refer to it without braces."

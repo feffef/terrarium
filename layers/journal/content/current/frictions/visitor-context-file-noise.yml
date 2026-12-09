@@ -1,7 +1,7 @@
 name: visitor-context-file-noise
 surface: safe
 summary: "The Journal visitor loop's context file listed far more pages than the visitors needed (a 245-line blog pages list, 146 archived Digest URLs in the journal focus), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.)"
-cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts listed every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253), and the ideas list in the same file includes ideas the content already satisfies, so editors re-checked pages to find the stale ones. Prose in visitor-brief.md did not stop the sampling. PR #3898 (2026-12-04) keeps the first 10 pages per folder with a count line; it did not change the ideas list. Signals: 'context file', 'context.ts', 'ideas.ts', 'Digest URL', visitors sampling URLs, ideas the content already satisfies."
+cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts listed every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253), and the ideas list in the same file includes ideas the content already satisfies, so editors re-checked pages to find the stale ones. Prose in visitor-brief.md did not stop the sampling. PR #3898 (2026-12-04) keeps the first 10 pages per folder with a count line; it did not change the ideas list. Signals: 'context file', 'context.ts', 'ideas.ts', 'Digest URL', visitors sampling URLs, ideas the content already satisfies. On 2026-12-08 (after #3898) the context file's open-issues section came out garbled (bare label lines, then titles), so two visitors could not tell what #3910, #3946 and #3971 cover."
 status: open
 related:
   - entry: visitor-loop-brief-gaps
@@ -33,3 +33,8 @@ occurrences:
     severity: nit
     description: "The ideas list put into the context file held a stale idea (Previous and Next lesson links, marked not checked) that already exists; the UI tester had to verify it."
     solution: "In .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 2, have the run check one-line existence claims before passing ideas to informed lenses, or mark stale ideas."
+  - session: session_013zxzeSh7ApzQ1SP21M5Cyx
+    date: "2026-12-08"
+    severity: minor
+    description: "Context file's open-issues section came out garbled (bare label lines, then titles); two visitors could not tell what #3910, #3946 and #3971 cover."
+    solution: "SKILL.md step 2: give the exact command printing '#N title: first 2 body lines' for issues labelled area:<focus>, or add that output to context.ts."

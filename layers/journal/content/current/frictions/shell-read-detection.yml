@@ -39,3 +39,8 @@ occurrences:
     severity: nit
     description: "The shell-read report listed four subagent commands that never ran in my shell; no real read was missed."
     solution: "Exclude subagent commands from the report."
+  - session: session_013zxzePVve1qL1XHszJFGti
+    date: "2026-12-08"
+    severity: nit
+    description: "I printed only the word count of ADR-0021, 0008, 0005, 0015 and 0027 after a hook said to read them in full, so the read did not count. The rule check and edit came first."
+    solution: "Fire the read-in-full hint before the edit, or let a wc -w of a named ADR not satisfy it."

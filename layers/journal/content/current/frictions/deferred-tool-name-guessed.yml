@@ -4,13 +4,13 @@ summary: Agents called a deferred tool under the wrong name or without loading i
 cause: "A deferred MCP tool (subscribe_pr_activity, Monitor) is called with a guessed prefix or before ToolSearch loads its schema; resolution is by fully-qualified name only (github-integration.md 'Resolving deferred tool names'). Signals: 'No such tool available', 'mcp__github__subscribe_pr_activity', 'without loading its schema'."
 status: open
 occurrences:
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "subscribe_pr_activity is under mcp__claude-code-remote, but the PR text says use mcp__github tools; my first call used the wrong namespace and failed."
-    solution: "Name the full tool in ADR-0003 or pr-workflow.md where subscription is required."
   - session: session_013zxzeNcuZCqA6JsRvGJND1
     date: "2026-11-29"
     severity: nit
     description: "issue_write, SendMessage, PushNotification and create_pull_request were deferred tools; each needed a ToolSearch round trip before first use."
     solution: "List the deferred tools clear-backlog needs in its opening so one ToolSearch loads them."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: nit
+    description: "The first PushNotification call omitted the message because the deferred tool's schema was not loaded, and failed validation."
+    solution: "Load the schema with ToolSearch before the first deferred-tool call."

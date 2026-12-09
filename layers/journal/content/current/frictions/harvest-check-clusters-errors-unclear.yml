@@ -1,7 +1,7 @@
 name: harvest-check-clusters-errors-unclear
 surface: safe
 summary: The harvest check-clusters errors do not say how to fix the file, so a first draft was rejected and rerun.
-cause: "harvest's check-clusters refused a file with errors that omitted the comma separator for entries and the computed per-entry session count; a session wrote sessions counted per entry and the verdict as one line with its evidence and needed two reruns. PR #3790 reworded both messages (comma-separated, computed count) and named the separator in Skill step 3; no example block was added. Signals: check-clusters rejected, comma separator, session count."
+cause: "harvest's check-clusters refused a file with errors that omitted the comma separator for entries and the computed per-entry session count; a session wrote sessions counted per entry and the verdict as one line with its evidence and needed two reruns. PR #3790 reworded both messages (comma-separated, computed count) and named the separator in Skill step 3; no example block was added. Signals: check-clusters rejected, comma separator, session count. On 2026-12-08 check-clusters said 'found 1 distinct sessions' for a cluster without naming which entries, so the session re-derived each entry's session by hand."
 status: open
 fixes:
   - pr: 3790
@@ -38,3 +38,8 @@ occurrences:
     severity: nit
     description: "I guessed a cluster's distinct-session count and check-clusters rejected it once; the count came from a jq query on the extract."
     solution: "Have harvest list print the session count per entry group."
+  - session: session_013zxzeSRqQKBypa3TeRNFYG
+    date: "2026-12-08"
+    severity: nit
+    description: "check-clusters said 'found 1 distinct sessions' for cluster 8 without naming which entries, so I had to re-derive each entry's session by hand."
+    solution: "Print the entry numbers with their sessions in that error; the Ledger entry harvest-check-clusters-errors-unclear holds it."

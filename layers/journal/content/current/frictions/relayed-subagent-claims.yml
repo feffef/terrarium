@@ -33,11 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSk9yTcNdyR7eowQqV
-    date: "2026-11-24"
-    severity: minor
-    description: "One agent returned a report that its own scorecard mislabelled (StkfK as a non-user); checking it cost extra reads of the log."
-    solution: "Brief agents to cite file and line for every claimed hole, as the log-session agent partly did."
   - session: session_013zxzeQi2wG6G8UMWa2bHxB
     date: "2026-11-28"
     severity: minor
@@ -88,3 +83,8 @@ occurrences:
     severity: minor
     description: "I relayed subagent counts, quotes and verdicts into 14 notes without recounting them; only one review subagent spot-checked five facts."
     solution: "Known repeat across runs; a derived-figures check or a recount step would remove it."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: minor
+    description: "Several subagent reports gave truncated session ids; I had to check every id in the 14 notes against the sessions folder before writing them."
+    solution: "audit-skills brief.md should ask for full session ids, not tails."

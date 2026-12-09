@@ -2,7 +2,7 @@ name: glassbox-curate-steps-skipped
 surface: safe
 summary: "A glassbox-curate run skipped Skill steps or ended its loop with budget left, on its own judgement, and the owner had to ask why. see: blog-post-skill-steps-skipped (the same slip in a blog-post run); glassbox-curate-read-first-skipped (the skipped steps are the required first reads)."
 cause: "The glassbox-curate Skill listed Scout, writer, claim checker, fresh reader, code-review and the gate per run and a Loop step; runs skipped most of them as too large for the change ('by judgement not rule', 'calling it budget') or ended the turn mid-loop with budget left, and the owner found the gap afterwards. PR #3461 (2026-11-18) dropped the budget wording; PR #3537 (2026-11-20) rewrote the Skill as two modes with numbered steps and a stop only at full context; PR #3593 (2026-11-22) has each run push its own branch, because runs had stopped after one PR on a belief they could push only the harness branch. PR #3805 (2026-11-30) changed step 8 to stop the Loop only at nothing-to-pick or 30 minutes and added a rename-only and a cut-only lane that skip the whole-Subject read by rule. PR #3838 (2026-12-01T09:49Z) sends sentences edited after review back through the writer and claim check. A skip or stop in a session started after 2026-11-30T08:01Z is a new occurrence. Signals: 'skipped the Scout, writer, claim checker', 'ended the turn mid-loop', 'I stopped mid run', 'user had to ask why', 'may push only one assigned branch'."
-status: tracked
+status: open
 related:
   - entry: blog-post-skill-steps-skipped
     rule: The skipped Skill is blog-post, not glassbox-curate.
@@ -15,6 +15,7 @@ notes: |-
   2026-11-24 survey: issue #3610 closed completed 2026-11-23 by PR #3615, which only made orient.ts print the session id (not the skipped writer or early stop); status reset from tracked.
   2026-11-24 survey: issue #3634 (audit-skills, open, opened 2026-11-24T00:51Z) reports the writer skipped and the loop stopped early again (7 of 7 unattended runs) after #3610 closed; status set to tracked.
   2026-12-01 survey: issue #3634 closed completed 2026-11-30T08:01:02Z by PR #3805 (merged 2026-11-30T08:00:59Z, recorded in fixes); status reset from tracked.
+  2026-12-09 survey: the Prune Trial on its territory was judged and deleted 2026-12-06 (commit 96b65d59d; .agents/prune-trials/ holds no file for it), so the stale tracked status is reset to open.
 fixes:
   - pr: 3461
     date: "2026-11-18"
@@ -32,11 +33,6 @@ fixes:
     date: "2026-12-01"
     summary: "glassbox-curate step 7.4 sends a sentence changed for a review finding back through step 5 (writer) and step 6.1 (claim checker) before the push (closes #3825)."
 occurrences:
-  - session: session_013zxzeQF4hazkBfaftfPo5b
-    date: "2026-11-24"
-    severity: minor
-    description: "The Skill's step 8 loops to the next run, but a single turn cannot wait for CI between runs, so the session stopped after one run and PR."
-    solution: "Say in the Skill how a scheduled one-turn run should end when the first PR is still waiting on checks and the owner."
   - session: session_013zxzeR9wuoRUezpWhAdNaL
     date: "2026-11-27"
     severity: minor

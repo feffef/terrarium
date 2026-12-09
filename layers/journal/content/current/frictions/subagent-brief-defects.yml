@@ -46,11 +46,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: minor
-    description: "Retro (builder, unverified in the workflow file): the build brief says to run the e2e spec in the background, but the subagent hook refuses run_in_background, costing a lost call and a foreground rerun."
-    solution: "Say foreground with a long timeout for dispatched agents in .claude/workflows/clear-backlog-build.js e2eCheck and rules()."
   - session: session_013zxzePxkwAcvTVUDd7sToK
     date: "2026-11-25"
     severity: minor

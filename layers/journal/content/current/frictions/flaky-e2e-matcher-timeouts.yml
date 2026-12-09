@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The journal branch's first gate run failed on a timing assert in tests/unit/shell-reads.spec.ts that the diff did not touch; the rerun passed, costing one gate run."
     solution: "Make the heredoc linearity test robust against load, or run it with a generous bound."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "The first journal-qa-space gate failed on the timing test shell-reads.spec 'stays linear on heredocs' and passed on rerun, with five gates queued in parallel."
+    solution: "Loosen or de-flake that timing assertion; limit parallel gate agents to two."

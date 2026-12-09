@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-20"
     summary: "clear-backlog-build common(b): one sentence says the first turn ends with the structured result and a resume message names the whole hand-off."
 occurrences:
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro (both reviewers): hooks demanded a rule-use echo round trip on each Bash call, and the hand-off format changed between the first brief and a later message (structured output, then a JSON file with a one-line reply)."
-    solution: "Fold the rule-use echo into the final call for reviewers, and state the findings-file hand-off once in reviewPrompt()."
   - session: session_013zxzeNjMkETRciBPKPEja5
     date: "2026-11-28"
     severity: nit
@@ -51,3 +46,8 @@ occurrences:
     severity: minor
     description: "Retro (both reviewers): the first turn forces a structured result but the resume asks for a JSON file plus one line, so two hand-off channels had to be reconciled each time."
     solution: "Name the result channel at the top of reviewPrompt() in .claude/workflows/clear-backlog-build.js for both turns."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "Retro (Spec and Standards reviewers): the first-turn tool list lacked SubagentHandback and the brief's 'return nothing structured again' conflicted with the later re-check's findings-file request (reviewers' reports, unverified in the workflow file)."
+    solution: "State the hand-off path once in reviewPrompt() in clear-backlog-build.js."

@@ -15,11 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeQQqZzQUP929AxkcZo
-    date: "2026-11-24"
-    severity: nit
-    description: "Tried to background a gate run with both run_in_background and a trailing ampersand; the double-background guard blocked it."
-    solution: "Pass run_in_background alone."
   - session: session_013zxzeR67EGdvDDNgGomDr6
     date: "2026-11-25"
     severity: nit

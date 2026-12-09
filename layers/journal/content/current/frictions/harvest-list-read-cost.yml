@@ -1,8 +1,9 @@
 name: harvest-list-read-cost
 summary: A harvest run read its whole list of ideas and learnings, 60,000 to 90,000 tokens over several reads, and then checked only a small part of it.
-cause: "Comes from harvest-first-pass-shallow and PR #3106: the harvest Skill has the run read the whole list (270 to 577 lines) before it stops at a capped number of clusters, and many entries are old ideas for a removed Skill (glassbox-improve). The harm is read cost, not a shallow pass. Since PR #3454 (2026-11-18) step 1 reads the list in pages with a last-entry count check, since PR #3470 a harvest evidence command replaced per-cluster hand searches, since PR #3505 it read a saved issue list, and PR #3532 (2026-11-20) ranked and capped each group's tracker block at 10 hits; the list read was still whole. PR #3707 (2026-11-26) replaced keyword evidence with a harvest digest of about 181 KB read whole; its read cost is unmeasured on a scheduled run. Signals: 'whole read of 577 lines took about 90,000 tokens', 'read the whole 561-line harvest list', 'then checked only 17 clusters', many hand-run searches per cluster, 'each harvest evidence call took about 33 s', '5,215 lines', '3,625 lines for nine groups'. Since PR #3750 (2026-11-28) step 3 names a page of about 200 lines for the digest read. On 2026-12-01 (after #3750) a run still read the 1545-line digest in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little. On 2026-12-06 (after #3750) a run ran list-merges-since.ts without --merges-only over a 7-day window, printed 3,958 lines and read them for about 76,000 tokens the checks did not need, and read the digest in eight pages (1,573 lines, mostly issue titles); step 3's list-merges-since line names no --merges-only."
+cause: "Comes from harvest-first-pass-shallow and PR #3106: the harvest Skill has the run read the whole list (270 to 577 lines) before it stops at a capped number of clusters, and many entries are old ideas for a removed Skill (glassbox-improve). The harm is read cost, not a shallow pass. Since PR #3454 (2026-11-18) step 1 reads the list in pages with a last-entry count check, since PR #3470 a harvest evidence command replaced per-cluster hand searches, since PR #3505 it read a saved issue list, and PR #3532 (2026-11-20) ranked and capped each group's tracker block at 10 hits; the list read was still whole. PR #3707 (2026-11-26) replaced keyword evidence with a harvest digest of about 181 KB read whole; its read cost is unmeasured on a scheduled run. Signals: 'whole read of 577 lines took about 90,000 tokens', 'read the whole 561-line harvest list', 'then checked only 17 clusters', many hand-run searches per cluster, 'each harvest evidence call took about 33 s', '5,215 lines', '3,625 lines for nine groups'. Since PR #3750 (2026-11-28) step 3 names a page of about 200 lines for the digest read. On 2026-12-01 (after #3750) a run still read the 1545-line digest in four pages of 200 to 500 lines, over the Skill's 200-line page size, for evidence that narrowed little. On 2026-12-06 (after #3750) a run ran list-merges-since.ts without --merges-only over a 7-day window, printed 3,958 lines and read them for about 76,000 tokens the checks did not need, and read the digest in eight pages (1,573 lines, mostly issue titles); step 3's list-merges-since line names no --merges-only. On 2026-12-08 (after #3750) a harvest run again read the 1,586-line digest in eight reads, mostly closed Seedling titles."
 surface: safe
 status: tracked
+ref: "#4005"
 related:
   - entry: harvest-first-pass-shallow
     rule: The harm is a shallow pass or a skipped step, not the read cost.
@@ -13,6 +14,7 @@ notes: |-
   2026-11-19 survey: the PBxP-era occurrence (NYPw, 2026-11-18) is per-cluster search cost; PR #3470 (merged 2026-11-18T21:05Z, after that session) added 'harvest evidence' for it, so no regression issue filed.
   2026-11-28 survey: P4F3 (2026-11-27, after PR #3707 merged 2026-11-26) read the 560-line harvest digest in one Read that exceeded the token cap and cost a retry; the Skill gives no page size for the digest.
   2026-11-29 survey: PR #3750 merged 2026-11-28; issue #3731 closed completed; status reset from tracked.
+  2026-12-09 survey: the Prune Trial on its territory was judged and deleted 2026-12-06 (commit 96b65d59d; .agents/prune-trials/ holds no file for it), so the stale tracked status is reset to open.
 fixes:
   - pr: 3195
     date: "2026-11-12"
@@ -74,3 +76,8 @@ occurrences:
     severity: moderate
     description: "Ran list-merges-since.ts without --merges-only over a 7-day window; it printed 3958 lines and a Read of it cost about 76k tokens that the checks did not need."
     solution: "harvest SKILL.md step 3 should name --merges-only (the script header already says the full list overflows)."
+  - session: session_013zxzeSRqQKBypa3TeRNFYG
+    date: "2026-12-08"
+    severity: moderate
+    description: "The digest was 1586 lines, eight reads, mostly closed Seedling titles irrelevant to the clusters; it dominated the run's reading cost."
+    solution: "The Ledger entry harvest-list-read-cost already holds it; a digest filtered to the clusters' topics would cut it."
