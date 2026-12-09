@@ -14,11 +14,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Files well-formed ideas as issues each day, and every issue from the last
-    three runs exists and is complete. It still pads its cluster count or writes
-    a free-text stop to reach the required form.
+    Turns recurring ideas and learnings into well-formed Seedling issues each day,
+    and none duplicated an existing issue. How it decides when to stop is still
+    unreliable: it sometimes pads its list to reach its stopping count or ends with
+    free text.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -434,3 +435,41 @@ observations:
       unchanged. Next focus: the checks files' stopped lines and padding from
       session events, the bodies of #3948 to #3951 and #3953, and whether #3952's
       FETCH_HEAD claim holds in a cloud clone.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeRVAJF1FyVDiit7DxN (12-06),
+      session_013zxzeQQ7uk6baL9e4Mvtwg (12-07) and session_013zxzeSRqQKBypa3TeRNFYG
+      (12-08), all read in full. The newest SKILL.md change, 4bffc2d37 (#3960,
+      12-07T02:26Z), predates all three, so one text applies; no revert in git log.
+      Watch-for verdicts. Item 1, stop reason: mixed and unverified, as the checks
+      files are not in the logs. On 12-08 the summary says "30 clusters checked ...
+      (stopped: 30 clusters)", five of ten quota, 25 dropped, and 65 entries becoming
+      30 clusters is plausible; on 12-06 the friction says "ten clusters were filler
+      drops ... written to reach the stop form"; on 12-07 it says "the list ran out
+      first, so I wrote free text that check-clusters accepts". This is the padding
+      concern already on #3729, now three runs of three, though the 12-08 run claims
+      nothing off-form. Item 2, Seedlings exist and are well formed: held. #3997 to
+      #4001 (12-08) and #3971 and #3972 (12-07) are open, uncommented, labelled
+      ready-for-human with an area label, and carry the session header on line one;
+      the full bodies of #3997, #4001 and #3971 have the Machine-read Harvested key,
+      idea, why it matters, source, what would change, a checked-and-assumed split
+      and, for UI ones, open questions. The 12-06 Seedlings (#3943 to #3953) were not
+      re-read. Item 3, no whole issue-list read: couldn't tell; the 1,586-line digest
+      was read whole by design, ten reads against seven docsRead, and the friction
+      says it was mostly closed Seedling titles, tracked by a ledger entry. Item 4, no
+      duplicates: held on titles; #3997 differs from #3848, and #3971 from the closed
+      #3969, #3699 and #3557; not-planned issues were not body-searched. Yield was 5
+      of 30 (12-08), 2 of 30 (12-07) and 10 plus a retro of 30 (12-06). Repeats: docs
+      read after the first call (12-08 gh api before github-integration.md, 12-07 git
+      log before git-conventions.md, five of five recent runs by earlier counts);
+      check-clusters session-count errors that do not name the entries; 12-06
+      list-merges-since.ts without --merges-only printed 3,958 lines and step 3 still
+      does not name the flag; a mistyped session id in ten 12-06 bodies, five blocked
+      by the guard. Unverified, n=1: 12-07's 24px probe was not reproduced. No retro
+      Seedling on 12-07 or 12-08, each with a reason. No new silent failure or missed
+      invocation. Idea (kept, trimmed): name --merges-only in step 3's
+      list-merges-since line; the third stop form is already the owner's decision on
+      #3729. Role and gist current. Grade routine unchanged. Next focus: the checks
+      files' stopped lines and padding from session events, the full bodies of the
+      12-06 Seedlings and #3998 to #4000, and whether the 12-06 FETCH_HEAD claim
+      holds.

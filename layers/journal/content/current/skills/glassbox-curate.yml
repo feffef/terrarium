@@ -16,11 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Adds and fixes textbook pages and lands them for the owner to merge, and the
-    latest page merged and stands. It still skips a second fact check on wording
-    changed after review.
+    Keeps the Glass Box textbook up to date and stops cleanly when there is nothing
+    to do, which is what the latest run did. Its merged changes have stood; whether
+    it re-checks pages it edits with a fresh reader is still unclear.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -452,3 +452,40 @@ observations:
       Grade routine unchanged. Next focus: whether the fresh reader (6.3) ran on
       the changed pages in the 12-07 run, why that session stayed open for eight
       hours after green CI, and the real clock of the 12-05 early stop.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of one new run, session_013zxzeSqCayv6kdz21wqZpV (12-08, 50
+      seconds, no PR), with the 12-07 and 12-06 logs re-read at head and ruleUse only
+      and the 12-07 PR #3966 rechecked for presence on main (349e65f2a, six files, no
+      revert). SKILL.md last changed in 22ef35e2c (12-02), before all three runs.
+      Outcome of the new run: "Memory page had no backlog items and no Glass Box PR
+      was open, so the run stopped without a change." Verified against
+      layers/glassbox/content/workshop/pages/index.md: Claims to check says "None
+      now", the owner's direction names no missing topic, and Waiting and Soft
+      decisions are not items (step 2.2); no Glass Box PR was open (latest Glass Box
+      merges #3985 and #3993 precede the run's start). Step 2.3 says to stop
+      otherwise, so the stop was legitimate and its reason is in the summary. Minor,
+      n=1: step 1 says to read each guide index file whole and "never skip or shorten
+      the index read", yet the summary says "I skipped the guide index reads" citing
+      2.3; the text is ambiguous about order, and the skip is cost-sensible. The run
+      correctly did not turn page-check warnings (orphan walkthroughs, a capitalised
+      Skill) into a focus, though a clean memory page means a Loop never acts on them;
+      whether that is intended is unverified. Watch-for verdicts, 12-08 run only
+      (12-06 and 12-07 stand per the earlier note): item 1 held vacuously, no PR; item
+      2 couldn't tell, no change made so no writer or checker ran; item 3 held with a
+      caveat, no Subject read and the reason stated; item 4 held, stopped on
+      nothing-to-pick and said why; items 5 and 6 couldn't tell, nothing to address
+      and no argument given; item 7 held, writing-pages.md and owner-decisions.md are
+      in docsRead and glassbox-content.md is read via ruleUse. Next-focus answers: the
+      12-07 fresh reader (6.3) made one call, whether it re-read post-review pages is
+      still unverified; the 12-07 run ended one second after its PR merged at
+      16:57:29Z, so it waited for the owner's merge, and whether step 8 permits that
+      wait I couldn't tell; the 12-05 early-stop clock was not checked. Issue #3876
+      remains open with the 12-07 reword skip already on it. Idea (kept): run orient
+      and check the memory page first and read the guide indexes only after a focus is
+      picked, since a no-item run skipped them for a saving of about 50 seconds and
+      step 1 forbids it. No silent failure, no missed invocation, no non-using
+      sessions. Role and gist current (the role's loop-until-nothing-left or 30
+      minutes matches step 8). Grade routine unchanged. Next focus: the fresh-reader
+      call on changed pages in multi-edit runs, and the real clock of the 12-05 early
+      stop.

@@ -9,22 +9,13 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Produces the weekly Skill audit and lands it as one PR, and the last two
-    landed cleanly. Its notes still get counted and relayed by hand, which has
-    caused wrong figures that later checks caught.
+    Keeps the Skill Inventory current and files issues for repeated misbehaviour;
+    its runs landed their changes and none was reverted. It still passes on subagent
+    counts and quotes without rechecking them, and its first dispatch of helpers is
+    often blocked until it reads the dispatch Skill.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 8 runs, all 8 Inventory PRs merged, no revert.
-      Repeats: first-push code-review skipped in
-      session_01CKXPocBm85jSCheqepKn2v (#2472) and a follow-up in
-      session_01WKUyPyRBzirHHAhDr7Y8Ek; orphanScan counts missing from
-      the summary in session_013SbWSgqz4tjVcTMz9vF1mu and
-      session_01WKUyPyRBzirHHAhDr7Y8Ek; citation and length errors
-      caught only by code-review in four runs (#2352). Grade/role
-      unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 8 runs delivered. Verified
@@ -473,3 +464,38 @@ observations:
       events); whether the 12-07 follow-up commit e4c573ff8 changed any role;
       whether merge-pr.ts really enforces the 2-file Own-read bound (read the
       script and pr-workflow.md step 4).
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of two runs: session_013zxzeP3acRnkoViU5HqJo8 (12-08, PR #3976)
+      and session_013zxzeQVNBBbNZ2fSASp48S (12-07, PR #3956). No watchFor items, no
+      non-using sessions. SKILL.md was last changed on 11-28 (2ffae77d8), before both
+      runs; the only change in the window is d51e096f2 to brief.md at 12-08T04:10Z,
+      after both, so it is untested. Delivery held. PR #3976 merged with 25 files, all
+      under content/current/skills and routines. A YAML script over the merged tree
+      found 14 Skills with exactly one 12-08 note, 388 to 458 words, each ending in
+      Next focus, and 14 auditSummary blocks of 29 to 42 words; inspect-session was
+      untouched. No role contains a PR or session id. This is the first window with no
+      note over 500 words. Escalations: #3974 (prune-trial) and #3975 (audit-docs)
+      were filed with the run's header and are now closed as completed; comment
+      7501166579 on #3955 exists; #3729 and #3876 remain open. No revert in 14 days.
+      Known repeats. The run relayed subagent counts, quotes and verdicts into 14
+      notes without recounting (tenth consecutive run; its own friction says "I did
+      not recount their figures"), though the script found every note within limits.
+      The dispatch-read guard denied the first batch of 15 Agent calls on 12-08 and
+      all were re-sent unchanged; the 12-07 run read the Skill first (fifth sighting
+      overall). A one-off script was hand-written to append notes (12-08), and a YAML
+      library reflowed 8,934 lines (12-07). The provenance guard blocked a body path
+      held in a shell variable in both runs. Four roles sit at 50 to 52 words since
+      12-03 and nothing enforces the limit. check-states and validate-skill-cadence
+      flagged ordinary prose again. Verified in scripts/github/merge-pr.ts lines 168
+      to 181: SIMPLE_MAX_FILES is 2 and SIMPLE_MAX_LINES is 10, so an own-read merge
+      is refused for a 25-file diff; the 12-08 run used code-review from the start.
+      Glossary-first held at docsRead level (layers/journal/GLOSSARY.md first in both
+      logs); per-write order needs session events. Unverified, n=1: a refused
+      ScheduleWakeup while waiting on subagents, which SKILL.md does not address. Idea
+      (kept): extend prune-observations.ts to flag roles over 50 words and notes
+      outside 300 to 500 words, replacing hand counts. Role and gist were not re-read;
+      SKILL.md did not change in the window. No grade change. Next focus: per-write
+      order of the glossary read against the first Inventory edit; the open #3729 and
+      #3876 comments; whether the label changes on #3974 and #3975 came from the run
+      or a human; whether the brief.md change affects the next run.

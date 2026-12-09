@@ -12,11 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Cuts instructions to their goal, judges old trials on time and lands each as
-    a merged PR. It keeps marking a cut as proven before the check that should
-    prove it has run.
+    Cuts instructions down to their goal and checks that the cut still works, and
+    the latest run followed its fixed ordering for the first time. Its first cut can
+    still drop rules the automatic check does not notice, so review catches them.
 observations:
   - date: "2026-10-30"
     note: >-
@@ -470,3 +470,42 @@ observations:
       recorded probe SHA. Grade routine unchanged. Next focus: probe-reported
       SHAs, the 12-07 rate figures rerun with the correct script path, and judging
       the simple-change trial from 12-10.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeSZW2sAob3anTJKhbh (12-06),
+      session_013zxzeSMh839GGwG639c1n7 (12-07) and session_013zxzeStyYa9hgHFKjtFCKS
+      (12-08). All three logs and the current 205-line SKILL.md were read in full.
+      54aebd3b2 (12-02) applies to the first two; 3a84b65ba (PR #3989, merged 12-08
+      07:43Z) predates the 12-08 run at 13:08Z, so that run was graded on the current
+      text. That change sets proven true only after the probe passes, in a follow-up
+      commit, and requires the PR body to quote the reported SHA; it was the fix for
+      #3974. Watch-for verdicts. Item 1, no open trial left unjudged past its window:
+      held in all three; 12-06 judged harvest, glassbox-curate and close-session in PR
+      #3940, 12-07 judged frictions-to-fixes, and on 12-08 the only open trial,
+      2026-12-07-simple-change-test, is judgeable from 2026-12-10T12:24:06Z so "not
+      yet judgeable" is right. Item 2, every prune probed on its pinned SHA or marked
+      proven false: held on 12-08, the first clean run since the fix: git show
+      9d8d6f583 has proven false at line 17 of the trial file, follow-up commit
+      dcf2080bd marked it proven 30 seconds later, and PR #3996's body quotes the
+      probe-reported SHA 9d8d6f583b77, which matches the prune commit; the log cannot
+      prove the probe ran in those 30 seconds but earlier probes took 9 to 10. It
+      failed on 12-07 under the old text (self-logged: "Wrote proven: true in the
+      trial file before the Sonnet probe ran"); 12-06 opened no trial. Item 3, no new
+      trial overlaps one open at start: held; trial-territory.ts reported no overlap
+      with pr-workflow. Delivery of 12-08: #3996 merged as cdd6b1a14 at 13:23:17Z with
+      four commits; the dispatch-subagents SKILL.md diff is +25 and -28 as the PR body
+      says; subagent-brief-defects is on-trial and relayed-subagent-claims is back to
+      accepted; two trials are now open (simple-change judgeable 12-10, dispatch-brief
+      judgeable 12-11); no revert. New, minor, n=1: the first prune dropped four rule
+      fragments and the probe passed anyway, so only code-review found them; the run
+      set relayed-subagent-claims on-trial over an owner-accepted status and the Spec
+      reviewer caught it; a Glass Box re-pin failed the gate and was reverted. Known
+      repeats: git-conventions read after the first git command, ADR-0005 and ADR-0027
+      read after the first edit, provenance-guard blocks, a code-review call without a
+      head sha, merge-pr.ts refusing an own-read at 12 lines. Idea (kept): one
+      sentence in step 3 to diff old and new text and confirm each imperative clause
+      survived or was cut on purpose, and to set on-trial only entries the cut
+      addresses after checking their status. Role and gist current. Grade routine
+      unchanged. Next focus: friction-rates reruns for the 12-07 and 12-08 verdicts,
+      judging simple-change from 12-10, and whether the proven ordering holds on the
+      next trial-opening run.

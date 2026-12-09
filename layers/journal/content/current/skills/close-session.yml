@@ -4,15 +4,15 @@ importance: essential
 gist: Wraps up a session and writes its honest closing diary entry.
 role: >-
   Front door for Session closure: checks the session against CLAUDE.md and the
-  always-loaded rules, logs a Friction for each rule broken, and writes the
-  session log via `log-session`. Its invocation rate is the evidence for
-  ADR-0009's choice of a Skill over a reminder hook.
+  always-loaded rules, records a Friction for each broken rule, late find or
+  detour, then writes the session log through log-session. Re-invoked at PR open
+  and again after the merge.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Gets a log written and landed for every session, and all 31 recent ones did,
-    usually within a minute of the last merge. Whether it does its look-back for
-    lost time cannot be seen in any log.
+    Reliably wraps up sessions and gets their closing log onto the main branch
+    shortly after the work merges, with no log missing and none nudged by a human.
+    Whether its look-back step does anything cannot be told from the logs.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -435,3 +435,39 @@ observations:
       counted, cutting step 2 if no run uses it in about 30 runs (ADR-0027). Grade
       essential unchanged. Next focus: transcript-level event order at PR-open in
       single-turn self-merging autonomous runs, and whether step 2 runs at all.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of 31 runs from 12-06T02:07Z to 12-09T00:15Z, by a script over
+      every log plus git and GitHub lookups, with the interactive run
+      session_013zxzeQ6Zz4bpDPTq7eJcTE read in depth; transcripts were not read.
+      SKILL.md was condensed in 2c930e994 (12-03), before every run, so one text
+      applies; no revert shows in git log. Delivery held in all 31: status completed,
+      close-session and log-session in skillsUsed, no HUMAN-PROMPTED friction, at
+      least one journal(sessions) commit on main per log, and all 37 PRs named in the
+      logs merged. In 23 of 23 PR-bearing runs the last log commit follows the last
+      merge by 17 to 90 seconds (for example #4002 merged 00:25:33Z, log 00:26:02Z).
+      Of those 23, ten have a log commit between PR creation and first merge and
+      thirteen only the post-merge log; the thirteen are autonomous single-turn
+      self-merges, three to six minutes from open to merge, and whether close-session
+      ran at PR open there cannot be told without transcripts. In the interactive run
+      (nine PRs) the first log, status in-review, landed at 07:44:44Z, after #3989 and
+      #3990 had merged and 3.7 minutes after the first PR; it was slightly late but
+      delivered, and it mildly weakens the logged-before-first-merge pattern for
+      interactive runs. Step 3 signals this window: orphanedSessions empty with
+      orphanScan scanned true (100 merged PRs, 60 issues, 159 sessions with a log),
+      orphanSuppressionLog empty, humanPromptedClosures and manuallyRescuedClosures
+      empty; all cleared. Non-user session session_013zxzePNrzLvZfnqNZBTpcr
+      (visitor-loop, 12-04) lists log-session without close-session but its log has
+      landedBy Stop, so the outcome was delivered another way; the three visitor-loop
+      runs in this window all list close-session. Known repeats: step 2's look-back
+      leaves no mark (31 of 31, untestable; 11 of 31 logs carry late-knowledge or
+      detour frictions, none attributable to it); late git-conventions or
+      github-integration reads in at least five logs; the Stop hook firing mid-run
+      (session_013zxzeP1zreWGV4bMv1JRe9, session_013zxzeQnqAP3GtPV1ebf4X8), already in
+      the Friction Ledger. Role is stale in a small way: it omits that the Skill is
+      re-invoked at PR open and after the merge, so it is rewritten. Idea considered
+      and dropped: a late friction kind, which adds a field to the log schema
+      (ADR-0009) on speculation. Grade essential unchanged: about eight sessions cite
+      it as the thing that caught something, which is no new evidence either way. Next
+      focus: transcript-level order of events at PR open in the single-turn
+      self-merging autonomous runs, and whether step 2 runs at all.

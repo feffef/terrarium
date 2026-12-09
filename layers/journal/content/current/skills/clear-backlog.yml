@@ -12,23 +12,13 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Triages and closes owner-picked issues, and its one run this week closed two
-    and moved a third forward. The build and review path was not exercised, so
-    how it holds up on a real branch is untested.
+    Works through the issue backlog with the owner's direction: the latest run
+    opened nine PRs, all merged with the right checks. It cannot restart its own
+    builder helpers, so it re-briefs fresh ones, and its final report is not visible
+    in the logs.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 10 runs, 48 PRs merged, no revert. Verified
-      repeat: section 4 close-session re-invoke skipped in
-      session_01Cb8ETAZztznLYx6CC7MKyE,
-      session_01PdrNTJLJJMKBGGZfsAhL6w and
-      session_013zxzeTK9c2HVcabwCx3b18; filed #2654. Hand edit after a
-      failed review pushed without re-gating in those last two and
-      session_013QKXoGLaEHEJanyw5TrPqj (spec gap, CI still gated each
-      merge). check:worktrees still absent from the 10 logs
-      (unverified). Grade/role unchanged (specialist).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 10 runs, no revert. Verified repeat of #2654:
@@ -489,3 +479,40 @@ observations:
       explore-to-build path on a non-trivial branch (build workflow, SendMessage
       resume of isolated builders, review rounds), and the final report lines per
       issue.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of one new run, session_013zxzeQ6Zz4bpDPTq7eJcTE (12-08,
+      owner-started, nine PRs #3984 to #3992), read in full. The earlier run
+      (session_013zxzeQuJqEj8gXEu2yzFvw) was covered by the previous note. The Skill's
+      last edits (085213efd 12-01, #3897 12-04, #3914 12-05) precede the run, so the
+      disk text applies. Watch-for verdicts. Item 1, one report line per issue
+      matching GitHub: couldn't tell, because the final report is not in the log; the
+      logged states do match GitHub: PRs #3984 to #3992 merged, #3941, #3942, #3957,
+      #3958, #3969, #3970, #3974, #3975 and #3978 closed as completed, #3959 and #3977
+      open as logged, and #3994 open as logged. Item 2, PRs follow the owner's picks:
+      held as far as the log shows; the summary says the owner chose every build
+      direction, but PR bodies were not read against each pick. Item 3, no merge of a
+      Public-built PR or one with a round-3 finding: held; all nine source issues are
+      by the owner, reviews found one real defect (#3975, resolved by wording) and
+      round 2 on #3942 and #3969 found only nits; #3987 is the Human-only PR and the
+      owner merged it at 08:12:32Z. All nine PR bodies carry the session header and
+      mention the gate; nine subscribe_pr_activity calls are logged; open prune trials
+      were respected. New, n=1 and weak: section 4 says to invoke close-session "now,
+      before you land any", yet the PRs opened 07:40:56Z to 07:41:13Z, #3989 and #3990
+      merged at 07:43:32Z and 07:43:41Z, and the first log commit on main is 06eb1f3d1
+      at 07:44:44Z (the log was then re-committed at 07:45:05Z, 07:47:45Z and
+      08:13:01Z). The gap was one to two minutes and the log was delivered, so this is
+      an observation, not an issue; the five earlier runs logged first. Self-logged
+      frictions, unverified: SendMessage could not resume the round-1 build agents
+      ("worktree not recorded"), moderate, so eight fresh agents ran without the
+      original briefs, at least the fourth consecutive build run (filed as #4003 under
+      dispatch-subagents); a hand-written eligible-set script for auto-triage; status
+      lines against the no-news rule; PR #3987 opened before its gate log was read; a
+      flaky shell-reads timing test under five parallel gates; retro items on
+      clear-backlog-build.js (rules() forbids chaining while e2eCheck() chains, no
+      screenshot step for UI work). Idea considered and dropped here: persisting each
+      builder's brief and worktree, as it belongs to #4003. Role and gist current.
+      Grade specialist unchanged: only one windowed session carries new evidence and a
+      change needs two. Next focus: the final-report-per-issue lines, absent from
+      every log; PR bodies against the owner's recorded picks; per-subagent token
+      bulk; and whether the log-before-merge gap repeats.

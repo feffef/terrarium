@@ -12,11 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Publishes a daily catch-up, and the last three days landed with counts that
-    match a recount, within 11 minutes of opening. First drafts still need claim
-    fixes before merge.
+    Writes a correct daily catch-up on all activity and tidies old content every
+    day; the latest Digest's counts matched a recount. Its first draft has needed a
+    fix on every run so far, usually length, which reviewers catch before it lands.
 observations:
   - date: "2026-10-30"
     note: >-
@@ -468,3 +468,39 @@ observations:
       from titles or outcomes. Grade routine unchanged. Next focus: whether the
       12-07 first draft read the glossary before drafting, the prose of the 12-05
       and 12-06 Digests beyond their footers, and any red-main run.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQnqAP3GtPV1ebf4X8 (12-07, PR
+      #3954, the 12-06 Digest plus 15 moves), session_013zxzeP2kWP79BmG5TqVymJ (12-08,
+      PR #3973) and session_013zxzeTERLiCU7Gzxs92yCL (12-09, PR #4002, the 12-08
+      Digest plus 12 moves). SKILL.md is unchanged, so the disk text applies. Only the
+      12-09 run is newly verified; #3954 and #3973 were verified in earlier notes and
+      not rechecked. Watch-for verdicts for 12-09. Item 1, every closed UTC day with
+      activity has a Digest on main: held. git ls-tree of origin/main for the digests
+      folder ends at 12-08, current holds 12-02 to 12-08 and archived holds 12-01 and
+      earlier; PR #4002 merged 2026-12-09T00:25:33Z with 13 changed files, one Digest
+      plus 12 moves, matching the log; the gate check run on merge commit 245fcc6ab
+      succeeded. Item 2, counts match a recount: held. Eleven session files have
+      endedAt on 12-08, all completed, with 25 minor, 3 moderate and 26 nit frictions,
+      54 in all, and the Digest footer reads "Sessions: 11 (all completed) · Problems
+      noted: 54 (3 moderate, 25 minor, 26 nit)". Item 3, nothing past retention is
+      left in current: held. Two files named 2026-12-01-* remain in current
+      (session_013zxzeNZ2doHMspgvFuBVZs, session_013zxzeSBkpqj3pRx9JcX5mF) but end on
+      12-02, and the sweep dates by endedAt, so keeping them is correct. Delivery: the
+      verdict comment on #4002 carries Reviewed and Own-read shas that exist in git
+      log (701fd7864 and 0fe84825d). The prose count is borderline against the 100 to
+      250 word limit (about 251 after stripping links, headings and the footer, but
+      the filter also counted bold lines, so the true count is lower; unverified). No
+      digest-related revert in 14 days. Known repeats: the first draft needed a fix,
+      now 20 of 20 by the notes' count (the 12-09 draft ran about 254 words and the
+      Spec reviewer caught it; the fact-check found no wrong claim); git-conventions
+      and github-integration read late or partly, 4 of 4 (the 12-09 run chained a
+      commit with a backgrounded gate in one call); the dispatch guard blocked the
+      first Agent call on 12-07; the Stop hook forced a commit before the fact-check
+      finished on 12-07. New, minor, n=1: the chained backgrounded gate. Red-main path
+      of step 6 still has no case. Idea considered and dropped: extra gather output
+      and a word counter, since two additions are too much for a fix the Spec reviewer
+      already catches. Role and gist current. Grade routine unchanged. Next focus: the
+      red-main path of step 6, whether the 12-07 first draft read the glossary before
+      drafting, and the real prose word count of each Digest under the exact counting
+      rule.

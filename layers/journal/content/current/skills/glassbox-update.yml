@@ -8,23 +8,13 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Keeps the textbook's pinned pages current and re-checks the oldest ones, and
-    the latest merged PR matches its log. A small share of its per-page reading
-    still cannot be confirmed from logs.
+    Re-checks the Glass Box textbook against recent changes and moves its pinned
+    versions forward; the latest merged update matched its log and was not reverted.
+    How deeply it reads each page for contradictions still cannot be confirmed from
+    the logs.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 8 runs delivered, no revert. Verified repeat:
-      first-push code-review skipped on 24 to 39-file mechanical
-      re-pins in session_013zxzeSJQfnNdJHrSWjVT2x,
-      session_013zxzePLLgArtn1cuyZAmNd,
-      session_01A7PwrNRBtY9LTX6HrttXWW and
-      session_01URZoDXk9zQsY2HDhUruLd4 (#2472). Unverified: --write
-      does not shift lines ranges on pages with an edited range
-      (session_01A7PwrNRBtY9LTX6HrttXWW). Grade/role unchanged
-      (specialist).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 8 runs delivered, no revert. Pin-restamp review skips
@@ -496,3 +486,39 @@ observations:
       from its transcript, a per-page by-concept sample (diff one prose-flagged
       page against a claim), whether verdict comments land and what page-checks.ts
       --long returns.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of the 12-08 run, session_013zxzeRjwJe2a9wcj7keW6R, read in
+      full. The 12-07 and 12-06 runs were not re-read because the earlier note covers
+      them and no commit has touched them since. The only SKILL.md change, 91cd58c6b
+      (12-07T04:14Z, step 6 gains a Too long section), precedes the runs. No watchFor
+      items, no non-using sessions, and the Skill is disable-model-invocation so a
+      missed invocation is not possible. Delivery verified: PR #3993 titled
+      "glassbox-update: 2026-12-08" merged 07:45:59Z as merge commit 1ed6fadaf with 87
+      files, +178 and -176, matching the log's 86 pages plus update.yml. The pin
+      commit 8a7821aea ("advance pins to 0096327ae") and the claim-check commit
+      fb9978808 are on origin/main with no revert in 14 days. fb9978808 moved four
+      dates in update.yml from 2026-11-20 to 2026-12-08 and added a row for
+      self-improvement/45.documentation-audits, consistent with the rule that an
+      undated page is oldest. The verdict comment on #3993 landed with the provenance
+      header and says "Merging as-is: pins and update.yml only", closing an earlier
+      unverified item. Subagent counts match toolCounts (Agent 6: a Scout, three claim
+      checkers, two review axes). The range from b453548a1 to 0096327ae holds 47
+      commits, probably the Scout's range, but the log does not record it. The
+      no-false-claim verdicts are unverified: a diff of the guide across the PR shows
+      only a reworded blocking-hooks sentence whose author I could not trace. The run
+      took 815 s, scheduled (entrypoint remote_trigger), no human prompt. Earlier PRs
+      #3965 and #3936 still stand on main. Frictions, both nits, self-logged: the run
+      re-sorted update.yml whole by mistake (a 42-line diff) then redid it as an
+      append, because step 5 does not say where a new page's row goes; the Scout read
+      mostly stat lines (the known shallow-Scout pattern, about 20 earlier sightings).
+      Known repeats: the Scout's range and orient.ts --index output unrecorded again;
+      step 3's by-concept per-page read unconfirmed again; no ScheduleWakeup refusal,
+      head-sha block, dispatch-guard denial or Stop-hook WIP commit this run. "No
+      lesson over the limit" is stated but the page-checks.ts --long output is not in
+      the log, so unverified. Idea (kept): step 5 should say to append a new page's
+      row to update.yml in file order and never re-sort. Role and gist were judged
+      current by the earlier note and not re-read. Grade routine unchanged. Next
+      focus: the Scout's real range and depth from its transcript, a per-page
+      by-concept sample (diff one flagged page against a claim), the page-checks.ts
+      --long output, and the 12-07 and 12-06 logs.

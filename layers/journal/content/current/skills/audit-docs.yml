@@ -12,21 +12,13 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Runs the daily docs sweep and lands the fixes, and the recent merged changes
-    kept every rule they moved. Its report of which areas it read in full keeps
-    naming areas nobody read.
+    Finds and fixes stale or wrong instructions in the repo's docs, and its fixes
+    have landed cleanly and stayed. It still lists areas as fully read that its own
+    logs show it only saw as background, and it rejects most of its own early
+    findings.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 7 runs, all 12 PRs merged, no revert. Verified
-      repeat: session_01BgQzSd9CmFPiugdXAQh6HW left a live
-      github-integration.md vs guard conflict unfiled because the text is
-      under a trial and logged no Friction; the doc still says a
-      single backtick is not enough. Commented on #2553. The step 1.3
-      trial note (757e501c3) held in the 10-27 and 10-28 runs.
-      Grade/role unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 7 runs delivered, none reverted. Verified minor repeat:
@@ -470,3 +462,41 @@ observations:
       Inventory entries (still unread in the logs); first-hand use of
       save-handback.ts; whether human merges of escalation PRs can be proved
       beyond the merged_by login.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of the 2026-12-08 run (session_013zxzePVve1qL1XHszJFGti). The
+      12-07 and 12-06 runs (session_013zxzeQwypfHerNHtf6NsFT,
+      session_013zxzeSrUF17nKdKuTzrifi) were graded in earlier notes and not re-read;
+      their PRs #3963, #3964 and #3935 appear in git log origin/main with no revert.
+      Watch-for verdicts. Item 1, the Covered line lists only areas read in full:
+      failed in part. The run's Covered line names CLAUDE.md, GLOSSARY-MAP.md,
+      tests/README.md and the non-ADR rules, but none of these is in the log's
+      docsRead or docsReadBySubagents; they loaded as context, which is not a read,
+      and the line itself admits that Agent A read only the 48-hour diffs. This
+      repeats the mismatch tracked in #3975, whose fix text (e9a330704, 07:07Z, and
+      fb3ab979b, 07:17Z) landed after this run started at 04:02Z, so that fix is
+      untested, not broken. Item 2, no merged fix dropped a rule, condition or
+      exception: held; the glossary edit moved one definition and removed only its
+      duplicate sentence, and the brief.md edit only added a requirement. Item 3,
+      fixes needing a human merge went to the escalation PR: held vacuously, none was
+      needed. Delivery verified: PR #3983 merged 2026-12-08T04:10:42Z with two files,
+      GLOSSARY.md and .agents/skills/audit-skills/brief.md, matching the log's
+      filesEdited. Its verdict comment reads "7 findings checked (1 CONFIRMED, 1
+      CONFIRMED-BUT, 5 WRONG)", which matches the log summary, and safety-gate was
+      green on head 09472a303. No Human-only file or ADR was touched. Repeats of known
+      friction: hooks demanded reads of ADRs 21, 8, 5, 15 and 27 after the edits and
+      the log's adrHints show readAfter false for all five (at least the fifth run in
+      a row); the provenance guard blocked a PR body file written in the same call as
+      gh api; the checker rejected 5 of 7 findings, again a high share, because
+      reviewers called a rewrite that was not shorter equivalent; reviewers' own
+      unread lists are still not logged. Unverified: whether step 1.4 used
+      save-handback.ts, and whether a human or the agent merged #3983, since merged_by
+      is the shared owner login. Role and gist were not re-read, so no verdict on them
+      this window. Idea considered and dropped: a script that diffs the Covered line
+      against docsRead. It adds a moving part before the wording fix has had a single
+      run; revisit only if the mismatch survives the next run. No new silent failure,
+      no missed invocation, no non-using sessions. Grade routine unchanged, since
+      scheduled sessions run it. Next focus: whether the new brief, which pastes the
+      logged read lists, makes reviewers skip already-read files and shrinks the
+      Covered mismatch; the reviewers' unread lists; and the Inventory entries, which
+      no run's logs show as read.
