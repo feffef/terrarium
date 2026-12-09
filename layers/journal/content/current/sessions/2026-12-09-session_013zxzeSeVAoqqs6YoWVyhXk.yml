@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeSeVAoqqs6YoWVyhXk
 startedAt: 2026-12-09T08:45:38Z
-endedAt: 2026-12-09T09:10:27Z
+endedAt: 2026-12-09T09:20:35Z
 kind: autonomous
 goal: "Scheduled Glass Box guide curation: clear items from the workshop memory page"
-status: in-review
-outcome: One guide page improved and merged; a second run is still open
-summary: "Started by the glassbox-curate Routine (no human prompt). Read the prepare files and the whole guide index, then took the first memory-page item: no page taught keyboard access to a scrollable code region. Added it to the ARIA lesson (written by an opus writer with sources, claim-checked by a sonnet checker, re-read by a fresh reader, then a code-review of both axes) and merged it as the first PR. The Standards review doubted a Watch bullet saying a scrolling box clips its own focus ring; a Chromium test showed it does not (a parent's overflow can), so the bullet was corrected before the merge. The second run took the last item, a fixture-only Journal space: my first plan to drop it as already covered was wrong (a grep of Testing showed nothing on fixtures), so a writer added a short passage to Testing. That run is not yet claim-checked, reviewed or merged when this log was written. The ARIA page is now over the soft word limit; a Too long item on the memory page proposes a split, which waits for the owner."
+status: completed
+outcome: Two Glass Box guide pages improved and merged in two PRs; the memory page backlog is empty
+summary: "Started by the glassbox-curate Routine (no human prompt; everything here was agent-initiated within the Skill's remit). Read the prepare files and the whole guide index, then took the first memory-page item: no page taught keyboard access to a scrollable code region. Added it to the ARIA lesson (an opus writer with sources, a sonnet claim checker, a fresh reader, then a code-review of both axes) and merged it as the first PR. The Standards review doubted a Watch bullet saying a scrolling box clips its own focus ring; a Chromium test showed it does not (a parent's overflow can), so the bullet was corrected before the merge. The second run took the last item, a fixture-only Journal space: my first plan to drop it as already covered was wrong (a grep of Testing showed nothing on fixtures), so a writer added a short passage to Testing; the claim check narrowed two claims, the reviews added three pages to pagesRead and fixed teaches, and that PR merged too. The ARIA page is now over the soft word limit; a Too long item on the memory page proposes a split, which waits for the owner. Both runs stopped because step 2 found nothing left to pick."
 prs:
   - "4011"
+  - "4012"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -44,6 +45,12 @@ docsRead:
     reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/verification/40.testing.md
     reason: (read before editing)
+  - path: layers/glassbox/content/guide/pages/nuxt-content/10.content-collections.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/nuxt-content/20.multi-tenant-isolation.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/terrarium-practice/70.cross-tenant-reads.md
+    reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/digest/SKILL.md
@@ -72,25 +79,28 @@ frictions:
   - description: A review-finding edit was not sent back through a third claim check, so the run entry has to admit it.
     solution: Allow a lead-in narrowing that only reduces a claim to what a cited file says to skip the claim check.
     severity: nit
-durationSec: 1489
+  - description: Stop hooks asked to commit and push while a writer subagent was still editing the working tree, so I committed a half-written draft twice.
+    solution: Let the stop hook skip while a dispatched agent runs, or have writers commit their own file.
+    severity: nit
+durationSec: 2097
 models:
-  claude-sonnet-5-5: 179
+  claude-sonnet-5-5: 229
 toolCounts:
-  Bash: 57
-  Read: 18
-  Skill: 5
-  Write: 5
+  Bash: 71
+  Read: 21
+  Skill: 7
+  Write: 7
   WebFetch: 1
-  Agent: 12
+  Agent: 14
   SendMessage: 2
-  mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 5
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-09T0846.yml
   - layers/glassbox/content/guide/pages/web-standards/30.aria.md
-  - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/guide/pages/verification/40.testing.md
   - layers/glassbox/content/workshop/runs/2026-12-09T0905.yml
+  - layers/glassbox/content/workshop/pages/index.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -407,6 +417,44 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Fresh reader of ARIA page
@@ -414,82 +462,96 @@ subagents:
     durationSec: 20
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 1.2
   - type: general-purpose
     task: Write ARIA scrollable-region section
     model: opus
     durationSec: 508
     toolCalls: 56
     modelCalls: 37
-    tokenShare: 10.4
+    tokenShare: 7.9
   - type: general-purpose
     task: Claim-check ARIA page changes
     model: sonnet
     durationSec: 36
     toolCalls: 11
     modelCalls: 5
-    tokenShare: 2
+    tokenShare: 1.5
   - type: general-purpose
     task: Fresh reader re-read of ARIA
     model: sonnet
     durationSec: 25
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 1.2
   - type: general-purpose
     task: Claim-check round-2 ARIA edits
     model: sonnet
     durationSec: 31
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.4
+    tokenShare: 1
   - type: general-purpose
     task: Standards review of ARIA change
     durationSec: 32
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of ARIA change
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.6
   - type: general-purpose
     task: Standards review of final head
     durationSec: 35
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of final head
     durationSec: 37
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 2
+    tokenShare: 1.5
   - type: general-purpose
     task: Write fixture-Space passage in Testing
     model: opus
-    durationSec: 278
-    toolCalls: 20
-    modelCalls: 19
-    tokenShare: 5.8
+    durationSec: 373
+    toolCalls: 26
+    modelCalls: 25
+    tokenShare: 5.7
   - type: general-purpose
     task: Claim-check Testing page edit
     model: sonnet
     durationSec: 34
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2.1
+    tokenShare: 1.6
   - type: general-purpose
     task: Fresh reader of Testing page
     model: sonnet
     durationSec: 9
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.4
+    tokenShare: 1
+  - type: general-purpose
+    task: Standards review of Testing change
+    durationSec: 37
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 1.9
+  - type: general-purpose
+    task: Spec review of Testing change
+    durationSec: 24
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.8
 gitBranch: claude/compassionate-bardeen-ygqhfo
 entrypoint: remote_trigger
 cliVersion: 2.1.340
 trigger: glassbox-curate
+learnings:
+  - An element's own overflow does not clip its own outline in Chromium (tested); only a parent with overflow hidden does, as Glass Box's excerpt frame does
 landedBy: Stop
