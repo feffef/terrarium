@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQw13KevejLbyS2zfa
 startedAt: 2026-12-09T13:08:53Z
-endedAt: 2026-12-09T13:19:38Z
+endedAt: 2026-12-09T14:37:25Z
 kind: autonomous
 goal: "Prune Trial run: shorten one problem's instructions and open a trial"
-status: in-review
-outcome: "No open trial was judgeable; pruned the UI sample-first rule, opened a trial; PR #4015 waits for a human merge"
-summary: "Scheduled Prune Trial run, agent-initiated, no human prompt. Both open trials (2026-12-07, 2026-12-08) were not yet judgeable, so none was judged. A search subagent ranked the owner-facing UI sample-first rule first (ledger entry built-before-owner-decided-ui, #3297, three earlier fixes). I cut its restating bullet in verifying-ui-changes.md and tightened CLAUDE.md, ui-verification.md and clear-backlog, net -3 lines by numstat. A Sonnet probe pinned to 47a5e9bf passed, so the trial file says proven. Code-review (Standards and Spec) led to two small restorations. The gate passed on the final head. PR #4015 is open and subscribed; it edits .claude/rules, which is Human-only, so a human merges it."
+status: completed
+outcome: "No open trial was judgeable; pruned the UI sample-first rule, opened a trial; PR #4015 merged by a human"
+summary: "Scheduled Prune Trial run, agent-initiated, no human prompt. Both open trials (2026-12-07, 2026-12-08) were not yet judgeable, so none was judged. A search subagent ranked the owner-facing UI sample-first rule first (ledger entry built-before-owner-decided-ui, #3297, three earlier fixes). I cut its restating bullet in verifying-ui-changes.md and tightened CLAUDE.md, ui-verification.md and clear-backlog, net -3 lines by numstat. A Sonnet probe pinned to 47a5e9bf passed, so the trial file says proven. Code-review (Standards and Spec) led to two small restorations. The gate passed on the final head. PR #4015 is open and subscribed; it edits .claude/rules, which is Human-only, so a human merged it (merged 2026-12-09)."
 prs:
   - "4015"
 docsRead:
@@ -44,18 +44,19 @@ frictions:
   - description: Wrote a -4 net line count into the trial file from the four-file numstat before checking it against the full diff; the true figure was -3, fixed in a follow-up commit and a gate rerun.
     solution: Take the delta once from git diff --numstat against the parent, then write it.
     severity: minor
-durationSec: 644
+durationSec: 5312
 models:
-  claude-sonnet-5-5: 92
+  claude-sonnet-5-5: 105
 toolCounts:
-  Bash: 32
+  Bash: 33
   Read: 3
   Agent: 4
-  Skill: 4
+  Skill: 5
   Monitor: 2
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 4
 filesEdited:
   - .agents/prune-trials/2026-12-09-ui-sample-first.yml
   - .agents/skills/clear-backlog/SKILL.md
@@ -204,28 +205,28 @@ subagents:
     durationSec: 52
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 9.2
+    tokenShare: 6.7
   - type: general-purpose
     task: Probe pruned UI rule
     model: sonnet
     durationSec: 8
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 4
+    tokenShare: 2.9
   - type: general-purpose
     task: Standards review of prune
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 4
+    tokenShare: 2.9
   - type: general-purpose
     task: Spec review of prune
     model: sonnet
     durationSec: 15
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 4.2
+    tokenShare: 3
 gitBranch: claude/practical-rubin-tbeuk4
 entrypoint: remote_trigger
 cliVersion: 2.1.340
