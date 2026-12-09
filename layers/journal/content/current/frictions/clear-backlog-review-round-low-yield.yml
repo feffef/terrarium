@@ -11,16 +11,6 @@ notes: |-
   2026-11-23 design: widen small bar / narrow Spec prompt / drop round-1 Spec axis dropped: two sessions with mixed evidence (round 1 found real defects on four branches in NisE); a review-cost policy call for the owner, not a deletion
   2026-11-30 survey: issue #3774 closed not planned 2026-11-29: the owner keeps the current small: true rule; the Standards and Spec pair also helps for instructions, so the cost is accepted.
 occurrences:
-  - session: session_013zxzeRQRYWw3yLJzSdaozk
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro verdict on review value: the Standards re-check caught a real defect (loop cap relied on an unconfirmed field) and the Spec round caught a missing test; the small-diff watchFor branch's review found only nits."
-    solution: "Keep the review rounds; no cut is supported by evidence from this run."
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro (Standards and builder, unverified): all four round-1 reviews found only nits and no defects on diffs of 5 to about 40 lines; the re-check round added little. Evidence is one run of four small branches."
-    solution: "Keep the review; consider marking diffs under about 50 lines small by default. One run is too little evidence to cut a step."
   - session: session_013zxzePxkwAcvTVUDd7sToK
     date: "2026-11-25"
     severity: nit

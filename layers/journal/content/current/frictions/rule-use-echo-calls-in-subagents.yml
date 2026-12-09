@@ -14,16 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzeRQRYWw3yLJzSdaozk
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro, reviewers (their claims, unverified by me): briefs gave no line ranges (code-review SKILL.md section 3, harvest.ts:361 for the stopped check), so each searched; read-only reviewers also paid rule-use echo round trips."
-    solution: "Have reviewPrompt() in .claude/workflows/clear-backlog-build.js carry file paths and line numbers for spec sources and say the smell list is section 3 only."
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "Retro (both reviewers): hooks demanded a rule-use echo round trip on each Bash call, and the hand-off format changed between the first brief and a later message (structured output, then a JSON file with a one-line reply)."
-    solution: "Fold the rule-use echo into the final call for reviewers, and state the findings-file hand-off once in reviewPrompt()."
   - session: session_013zxzePxkwAcvTVUDd7sToK
     date: "2026-11-25"
     severity: nit

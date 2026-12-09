@@ -33,11 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSk9yTcNdyR7eowQqV
-    date: "2026-11-24"
-    severity: minor
-    description: "One agent returned a report that its own scorecard mislabelled (StkfK as a non-user); checking it cost extra reads of the log."
-    solution: "Brief agents to cite file and line for every claimed hole, as the log-session agent partly did."
   - session: session_013zxzeQi2wG6G8UMWa2bHxB
     date: "2026-11-28"
     severity: minor

@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeSqibnzqVVC4yRJ1eN
-    date: "2026-11-24"
-    severity: minor
-    description: "Brief gives no pointer to content paths or a starter crawl script, so each visitor rewrote the same crawl and hit the same page.evaluate string-escaping trap."
-    solution: "Add to .agents/skills/visitor-loop/visitor-brief.md: content lives at layers/<tenant>/, a one-line string page.evaluate example (join with '|', never a newline), and that SVG a.href is an object."
   - session: session_013zxzeRByCWuYi8gThTfvKA
     date: "2026-11-25"
     severity: minor

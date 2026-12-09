@@ -33,11 +33,6 @@ fixes:
     date: "2026-12-01"
     summary: "glassbox-curate step 7.4 sends a sentence changed for a review finding back through step 5 (writer) and step 6.1 (claim checker) before the push (closes #3825)."
 occurrences:
-  - session: session_013zxzeQF4hazkBfaftfPo5b
-    date: "2026-11-24"
-    severity: minor
-    description: "The Skill's step 8 loops to the next run, but a single turn cannot wait for CI between runs, so the session stopped after one run and PR."
-    solution: "Say in the Skill how a scheduled one-turn run should end when the first PR is still waiting on checks and the owner."
   - session: session_013zxzeR9wuoRUezpWhAdNaL
     date: "2026-11-27"
     severity: minor

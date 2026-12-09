@@ -19,11 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeSWvk9VQkVz1BtXm6k
-    date: "2026-11-24"
-    severity: nit
-    description: "ScheduleWakeup was blocked outside /loop; the prune-trial Skill and subagent wait gave no hint, costing one call."
-    solution: "End the turn and wait for the subagent notification."
   - session: session_013zxzeR2f7URRYrx7PdwVDH
     date: "2026-11-25"
     severity: nit

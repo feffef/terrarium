@@ -16,11 +16,6 @@ fixes:
     date: "2026-12-08"
     summary: "audit-docs step 1 prints the logged docsReadBySubagents lists of the last two runs instead of lead-written Covered prose, and step 6.3 no longer requires a Covered line."
 occurrences:
-  - session: session_013zxzeQqSgD4eRH99VvRtLc
-    date: "2026-11-24"
-    severity: nit
-    description: "A reviewer cannot be told the Covered lines sit in two logs; I had to hand-copy both lists into briefs, and agents B and C still partly re-read areas."
-    solution: "A script printing the last two audit-docs Covered lines would replace the copying."
   - session: session_013zxzeQU1aX4cz6nKeBuxbP
     date: "2026-11-25"
     severity: minor

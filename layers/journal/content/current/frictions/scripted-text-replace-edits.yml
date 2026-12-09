@@ -14,11 +14,6 @@ notes: |-
   2026-11-13 design: run-entry writer script or Skill line dropped: only 2 of the 4 new occurrences hit run-entry YAML (both nits, caught in-run), the wrapping is the session's own and no script owns the entry.
   2026-11-14 design: no change: a guard or prose line dropped: every slip was caught by an assertion, diff or git, a guard is Human-only and would flag legitimate migration scripts. Cause text cites a CLAUDE.md Read-tool rule that is not in CLAUDE.md.
 occurrences:
-  - session: session_013zxzeSMNGy8G5ktwppozy2
-    date: "2026-11-24"
-    severity: nit
-    description: "A sed edit meant to fix two words changed a third phrase and left an ambiguous 'its'; I had to edit again and amend."
-    solution: "Use Edit with exact strings for prose fixes."
   - session: session_013zxzeQi2wG6G8UMWa2bHxB
     date: "2026-11-28"
     severity: nit

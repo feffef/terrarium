@@ -20,46 +20,6 @@ fixes:
     date: "2026-10-15"
     summary: "Hint now says a late read that clears the call is not a Friction."
 occurrences:
-  - session: session_013zxzeSMNGy8G5ktwppozy2
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran list-recent-prs (a git fetch) before reading git-conventions.md; the hook named it only afterwards. Harmless."
-    solution: "Have the digest Skill step 3 name git-conventions.md before the list-recent-prs command."
-  - session: session_013zxzeSk9yTcNdyR7eowQqV
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran git fetch before reading git-conventions.md; the hook then reminded me. The fetch itself was correct, so no harm."
-    solution: "Move the fetch-before-trust advice into CLAUDE.md's first-git-command trigger or make the read-only list include fetch."
-  - session: session_013zxzeQtsYHUcYiiVy88LyU
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran a read-only git log before reading git-conventions.md; the hook reminded me afterwards. The doc showed the call was right."
-    solution: "None needed; the exemption list already allows reads."
-  - session: session_013zxzeRQRYWw3yLJzSdaozk
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran git log on a worktree before reading docs/agents/git-conventions.md; a hook reminded me after the command. No harm, the command was read-only."
-    solution: "Read git-conventions.md together with github-integration.md at the start of clear-backlog, since §3 always uses git."
-  - session: session_013zxzeQ5m7BGxJD5bJ1fkPZ
-    date: "2026-11-24"
-    severity: nit
-    description: "Called pull_request_read before reading github-integration.md, which CLAUDE.md requires first; a hook reminded me after the call."
-    solution: "A rule that loads before the first mcp__github call, not after it."
-  - session: session_013zxzeSqibnzqVVC4yRJ1eN
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran `git checkout --detach origin/main` before reading docs/agents/git-conventions.md; the hook reminded me afterwards. The command was read-safe in effect."
-    solution: "Have the visitor-loop step 1 say 'detach with git checkout --detach origin/main' so the git-conventions read is not triggered late, or exempt that command in CLAUDE.md."
-  - session: session_013zxzeTByFmhGSRvkLKBFUY
-    date: "2026-11-24"
-    severity: nit
-    description: "Posted issues before reading docs/agents/github-integration.md; the hook reminded me afterwards."
-    solution: "Read it with the issue-tracker doc before the first GitHub write."
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: nit
-    description: "Ran git push-free but state-changing git commands (apply, checkout, restore) for the sample before reading docs/agents/git-conventions.md; a hook reminded me afterwards."
-    solution: "Load git-conventions when the first non-read-only git command is planned, or make the hook fire before the command."
   - session: session_013zxzeT1KJU1C5ggyu5ibSA
     date: "2026-11-25"
     severity: nit

@@ -28,11 +28,6 @@ fixes:
     date: "2026-11-14"
     summary: "ui-verification.md: for owner-facing UI, review, gate and PR wait until the owner confirms the screenshot, including a change asked for directly."
 occurrences:
-  - session: session_013zxzeSBTTxHztyPoJeEwAj
-    date: "2026-11-24"
-    severity: minor
-    description: "PR opening for UI-visible branches needs owner confirmation of unshown text and unchanged looks; the skill gives no step to show these before the build, so it surfaces late."
-    solution: "Add to the clear-backlog grilling step that visitor-visible prose edits are shown as a sample sentence with the pick."
   - session: session_013zxzeNtPTv4E3Fzp2mGqW3
     date: "2026-11-28"
     severity: minor

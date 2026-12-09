@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeQ5m7BGxJD5bJ1fkPZ
-    date: "2026-11-24"
-    severity: nit
-    description: "First draft opened with 'Confession:', the same opening as Kevin's 2026-11-18 post; the tone re-read caught it before the PR."
-    solution: "Step 4's overlap grep could include the opening line of the Persona's last three posts."
   - session: session_013zxzeTESLEzqQdzHHV4gJj
     date: "2026-11-29"
     severity: minor
