@@ -37,3 +37,8 @@ occurrences:
     severity: nit
     description: "Read only the first 150 lines of layers/glassbox/GLOSSARY.md before editing Glass Box pages, though tenant-glossary.md asks for its terms in full; the guard did not block."
     solution: "Read the whole Tenant glossary with one Read before the first edit under the layer."
+  - session: session_013zxzeTERLiCU7Gzxs92yCL
+    date: "2026-12-09"
+    severity: nit
+    description: "I read only the first 80 lines of github-integration.md before my first gh api call, though CLAUDE.md says read it whole."
+    solution: "Read the whole file at once; it is short."

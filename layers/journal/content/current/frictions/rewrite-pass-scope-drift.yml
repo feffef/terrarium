@@ -17,3 +17,8 @@ occurrences:
     severity: minor
     description: "Checker confirmed the Glass Box trim that dropped hover and whole-width link rules; code-review caught it after the gate was already running, forcing a stopped and rerun gate."
     solution: "Have the checker list every UI rule in an entry as verdict evidence, and run review before the gate."
+  - session: session_013zxzeStyYa9hgHFKjtFCKS
+    date: "2026-12-08"
+    severity: minor
+    description: "First prune dropped four rule fragments (never the branch name, whatever the brief says, nested dispatch, later fixes); only the code-review round caught them after the probe passed."
+    solution: "Diff old and new text for every imperative clause before committing; the probe only tests a situation, not every clause."

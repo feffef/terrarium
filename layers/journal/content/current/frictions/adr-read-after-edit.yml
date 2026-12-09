@@ -117,3 +117,8 @@ occurrences:
     severity: nit
     description: "The ADR-0015 read was demanded by a hook after I had already edited the Inventory, though the Skill and the rule summary already stated its content."
     solution: "None needed; the rule summary was enough."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: nit
+    description: "ADR-0015 was read in full only after I had edited the Inventory entries; the hook flagged it as read-after. Its content matched what I had done."
+    solution: "None needed: the rule summary already stated the limits."

@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "context.ts prints only '/' under pages for the homepage focus, so visitors crawl for Tenant entry paths; same gap was logged on 2026-12-01 and is still open."
     solution: "Print each Tenant's entry path in .agents/skills/visitor-loop/scripts/context.ts for the homepage focus."
+  - session: session_013zxzeSh7ApzQ1SP21M5Cyx
+    date: "2026-12-08"
+    severity: nit
+    description: "visitor-brief.md says skip 0x0 links in tap-target scans but gives no recipe, so the blind visitor's scan counted inline links and left its finding unverified."
+    solution: "Add a short tap-target snippet (visible, non-inline controls, print tag and text) to .agents/skills/visitor-loop/visitor-brief.md."

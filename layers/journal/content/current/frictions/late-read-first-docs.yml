@@ -480,3 +480,13 @@ occurrences:
     severity: nit
     description: "Ran gather and list-recent-prs, git-reading commands, before reading git-conventions.md; only the first 60 lines of it, and github-integration.md only after the PR work started."
     solution: "Name both docs in the digest Skill's step 1 so a scheduled run reads them first."
+  - session: session_013zxzeSRqQKBypa3TeRNFYG
+    date: "2026-12-08"
+    severity: minor
+    description: "I ran gh api to read issues before reading github-integration.md, which CLAUDE.md requires before the first GitHub operation; a hook reminded me after."
+    solution: "Read the doc right after step 4's instruction to read the tracker docs, before step 3's issue reads; move that read earlier in the Skill."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: nit
+    description: "Ran git fetch and gh api reads before reading git-conventions.md whole; my first cat of the three docs was truncated at 300 lines and cut it off."
+    solution: "Read each required doc in its own call; CLAUDE.md's order of docs is easy to satisfy only without head."

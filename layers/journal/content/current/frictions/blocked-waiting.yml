@@ -129,3 +129,8 @@ occurrences:
     severity: nit
     description: "ScheduleWakeup was refused as a heartbeat while waiting on subagents; the Skill says nothing about waiting for notifications."
     solution: "Add one line to step 2: end the turn and wait, never schedule a wakeup."
+  - session: session_013zxzeSh7ApzQ1SP21M5Cyx
+    date: "2026-12-08"
+    severity: nit
+    description: "Sleep-style wait was blocked and my until-loop waiting on visitor scratch files was a poor signal that ran to its time limit; notifications were enough."
+    solution: "SKILL.md step 2: say to end the turn and wait for the visitors' notifications, with no polling."

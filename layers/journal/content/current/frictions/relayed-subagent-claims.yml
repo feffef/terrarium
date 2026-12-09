@@ -88,3 +88,8 @@ occurrences:
     severity: minor
     description: "I relayed subagent counts, quotes and verdicts into 14 notes without recounting them; only one review subagent spot-checked five facts."
     solution: "Known repeat across runs; a derived-figures check or a recount step would remove it."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: minor
+    description: "Several subagent reports gave truncated session ids; I had to check every id in the 14 notes against the sessions folder before writing them."
+    solution: "audit-skills brief.md should ask for full session ids, not tails."

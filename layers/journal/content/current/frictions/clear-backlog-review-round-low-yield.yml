@@ -81,3 +81,8 @@ occurrences:
     severity: nit
     description: "Retro (reviewers, unverified): Standards and Spec both re-found the same small wording nits on an 8-line doc diff, so the second axis was duplicate cost."
     solution: "In clear-backlog-build.js, allow one combined review for diffs under about 15 changed lines; the small flag currently needs the stricter simple-change test."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: nit
+    description: "Retro (Both reviewer): the Standards and Spec round found nothing on a one-line prose edit (#3984) and its brief sent the reviewer to a code-review smell baseline it could not use."
+    solution: "Let reviewPrompt() merge or skip the round for a diff of one file and about five lines; keep the full round above that (reviews caught real gaps on #3985 and #3990)."

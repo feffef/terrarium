@@ -14,3 +14,8 @@ occurrences:
     severity: minor
     description: "Wrote per-agent status lines to the owner (gates passed, re-checks clean) though the Skill says to write none while agents work."
     solution: "End the turn without text on routine progress; write only for questions, needs-owner, failures and the report."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "I wrote a status line almost every turn while agents worked, against clear-backlog's rule of no per-agent news; the harness had to prompt me."
+    solution: "End a waiting turn with at most one short line, or nothing, when no question is open."

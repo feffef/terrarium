@@ -77,3 +77,8 @@ occurrences:
     severity: minor
     description: "Stop hook asked to commit and push before the fact-check and review finished, forcing an amend and a follow-up commit."
     solution: "Digest Skill could say commit locally early and push after review."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: minor
+    description: "The Stop hook asked me to commit and push uncommitted routine files eight times while the audit was still waiting on subagents; each time I had to restate that they ship in step 6."
+    solution: "Stop hook should stay quiet while background subagents run, or step 5's routine run rows should be committed as soon as written."

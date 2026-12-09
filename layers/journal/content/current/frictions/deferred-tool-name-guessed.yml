@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "issue_write, SendMessage, PushNotification and create_pull_request were deferred tools; each needed a ToolSearch round trip before first use."
     solution: "List the deferred tools clear-backlog needs in its opening so one ToolSearch loads them."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: nit
+    description: "The first PushNotification call omitted the message because the deferred tool's schema was not loaded, and failed validation."
+    solution: "Load the schema with ToolSearch before the first deferred-tool call."

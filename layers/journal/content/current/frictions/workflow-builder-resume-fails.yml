@@ -2,7 +2,8 @@ name: workflow-builder-resume-fails
 surface: outside
 summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
 cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched."
-status: open
+status: tracked
+ref: "#4003 (open, needs-triage, filed 2026-12-09 by audit-skills)"
 occurrences:
   - session: session_013zxzeRsfePoV6gfiaYCKze
     date: "2026-12-03"
@@ -14,3 +15,8 @@ occurrences:
     severity: moderate
     description: "SendMessage could not resume the original builders (worktree not recorded, fence error); I dispatched replacements that had to read the old builders' transcripts for their briefs."
     solution: "Make the build workflow record each builder's worktree so resume works, or write each branch entry to a file the fallback can read."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: moderate
+    description: "SendMessage could not resume the round-1 build agents (worktree not recorded), so eight fresh agents re-read context without the original briefs."
+    solution: "Have clear-backlog-build write each branch entry and its worktree into the branch folder so a fallback agent can read the brief."

@@ -43,3 +43,8 @@ occurrences:
     severity: nit
     description: "Reported the glassbox session's log claim of a mid-run MCP retirement as a timeline before checking its events; the events later showed no MCP error in that session."
     solution: "Check a session log's claim against its events before building on it."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "Pick 11a (add a move option to ledger-set.ts) assumed none existed; prune-friction-ledger.ts --move did, costing a build start and an extra owner question."
+    solution: "The investigator brief for a pick that adds tooling must first grep the scripts for an existing one."

@@ -3,6 +3,7 @@ surface: safe
 summary: "A first harvest run stopped after a few clusters, padded the pass with filler dropped clusters, or skipped a step of its Skill, so the owner had to challenge it before a real pass. see: harvest-list-read-cost (the read cost, not a shallow pass); harvest-open-verdict-before-source-read (an open verdict written before the source logs were read)."
 cause: "The harvest Skill's steps are read and then compressed: the list is read in part, a learning is judged by the idea test, or the list-merges step is skipped, so a run files nothing or records no per-cluster result. PR #3106 made step 1 read the list whole and step 3 name the failed test; PR #3137 made the per-cluster record and the source read checked. The stop is a free-text stopped: line that any reason satisfies; step 2 used to put every product cluster before the first workflow one, so an early stop never checked a workflow cluster (#3680). PR #3707 (2026-11-26) dropped that ordering and its check so a stop covers both kinds. Signals: 'first pass stopped after about ten clusters', 'filed nothing', 'skipped the Skill's list-merges-since step', 'head -300'. The opposite slip also occurs: the step 2 rule to check 30 clusters when the quota is not filled made a run pad the pass with filler dropped clusters (2026-12-02)."
 status: tracked
+ref: "#3729 (open; covers the free-text stop reason)"
 related:
   - entry: harvest-list-read-cost
     rule: The harm is the token cost of reading the whole list.
@@ -10,6 +11,7 @@ related:
     rule: That entry is an open verdict written before the source sessions' logs were read, found late at step 4; here the pass was shallow, short or skipped a step.
 notes: |-
   2026-12-02 survey: RrwV (2026-12-01T17:06Z, minor) stopped clustering at 17 of 30 with the quota unfilled on its own judgement, after #3707 and #3750; open issue #3729 covers the free-text stop reason; status set to tracked.
+  2026-12-09 survey: the Prune Trial was judged and deleted 2026-12-06 (commit 96b65d59d); ref now names the open issue #3729.
 fixes:
   - pr: 3106
     date: "2026-11-11"

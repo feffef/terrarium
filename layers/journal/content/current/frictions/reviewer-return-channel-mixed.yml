@@ -51,3 +51,8 @@ occurrences:
     severity: minor
     description: "Retro (both reviewers): the first turn forces a structured result but the resume asks for a JSON file plus one line, so two hand-off channels had to be reconciled each time."
     solution: "Name the result channel at the top of reviewPrompt() in .claude/workflows/clear-backlog-build.js for both turns."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "Retro (Spec and Standards reviewers): the first-turn tool list lacked SubagentHandback and the brief's 'return nothing structured again' conflicted with the later re-check's findings-file request (reviewers' reports, unverified in the workflow file)."
+    solution: "State the hand-off path once in reviewPrompt() in clear-backlog-build.js."

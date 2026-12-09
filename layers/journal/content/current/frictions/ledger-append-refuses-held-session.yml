@@ -1,7 +1,7 @@
 name: ledger-append-refuses-held-session
 surface: safe
 summary: The ledger append script refused a whole call because one session was already in the entry, so the survey had to retry without it.
-cause: "print-ledger-occurrence.ts --append writes through ledger-set.ts, which refuses a session the entry already holds or the call repeats (PR #2366's content test, PR #2567's named refusal); extract-frictions --unledgered still offers that session's other Frictions, so one call fails whole and is re-run. Signals: '--append fails whole', 'refuses a session already in an entry', 'no way to upgrade its severity'."
+cause: "print-ledger-occurrence.ts --append writes through ledger-set.ts, which refuses a session the entry already holds or the call repeats (PR #2366's content test, PR #2567's named refusal); extract-frictions --unledgered still offers that session's other Frictions, so one call fails whole and is re-run. Signals: '--append fails whole', 'refuses a session already in an entry', 'no way to upgrade its severity'. On 2026-12-08 (RwLe) --skip-held dropped two held occurrences without naming them, so the survey inferred the skips from git diff."
 status: open
 related:
   - entry: ledger-yaml-hand-edit-errors
@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "print-ledger-occurrence --append refuses a whole call when one session is already held; the survey agent needed --skip-held, which the brief mentions only in parentheses."
     solution: "Make --skip-held the default or name it in survey-brief §2 step 1 as the normal path."
+  - session: session_013zxzeRwLeZjnuvNWDxLW3h
+    date: "2026-12-08"
+    severity: minor
+    description: "The survey agent's --append --skip-held silently dropped two held occurrences without naming them, so it had to infer skips from git diff."
+    solution: "Have print-ledger-occurrence.ts list each skipped session when --skip-held is set."

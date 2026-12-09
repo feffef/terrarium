@@ -1,0 +1,22 @@
+name: skill-step-hand-scripted
+surface: safe
+summary: A Skill step needed a bulk read or edit that no named script does (or the agent missed the one that exists), so the session hand-wrote a one-off script or loop.
+cause: "Skills whose step handles many issues, observations or ledger rows (harvest, clear-backlog auto-triage, audit-skills) name no script for it, or the script exists but was missed, so the session wrote its own loop (gh api and awk over 18 issue bodies; a fetch of 43 issues' comments with authorship tests; a script appending 14 observations and replacing 14 auditSummary blocks as text). Signals: 'hand loop', 'wrote my own script', 'step names no script', 'one-off script'."
+status: tracked
+ref: "#3953 (open Seedling for the harvest instance; waits for a Trusted user's green light)"
+occurrences:
+  - session: session_013zxzeRVAJF1FyVDiit7DxN
+    date: "2026-12-06"
+    severity: minor
+    description: "To judge entries marked 'same session in issues' I fetched 18 issue bodies by a hand loop with gh api and awk, though the helper already holds every body in the extract's issues file."
+    solution: "Filed as Seedling #3953: digest prints each Seedling's idea line."
+  - session: session_013zxzeP3acRnkoViU5HqJo8
+    date: "2026-12-08"
+    severity: minor
+    description: "I had to hand-write a one-off script to append 14 observations and replace 14 auditSummary blocks as text, and wrap the notes myself."
+    solution: "A small append-note script in .agents/skills/audit-skills/scripts taking skill, note and summary files."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "Computing the eligible issue set meant writing my own script to fetch 43 issues' comments and test authorship markers; auto-triage step 1 names no script."
+    solution: "Add a script that lists the eligible set (state, last-comment authorship, wayfinder, Seedling) and name it in auto-triage step 1."

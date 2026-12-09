@@ -203,3 +203,13 @@ occurrences:
     severity: nit
     description: "First code-review call omitted the head sha in args and the guard blocked it; one retry with the printed args fixed it."
     solution: "Paste verdict-line.ts --review-call output whole at the first call."
+  - session: session_013zxzeRwLeZjnuvNWDxLW3h
+    date: "2026-12-08"
+    severity: nit
+    description: "First code-review call was blocked by the review-call sha guard because I passed args without the head sha; verdict-line --review-call printed them."
+    solution: "Run verdict-line.ts --review-call before the first call, as pr-workflow.md says."
+  - session: session_013zxzeNter5wqDGmhVdEm8z
+    date: "2026-12-09"
+    severity: nit
+    description: "First code-review call lacked the head sha and the review-call sha guard blocked it; I reran verdict-line.ts --review-call."
+    solution: "Run verdict-line.ts --review-call before invoking code-review, as pr-workflow says."

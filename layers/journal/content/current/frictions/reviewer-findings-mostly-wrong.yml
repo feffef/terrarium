@@ -40,3 +40,8 @@ occurrences:
     severity: nit
     description: "Reviewer B proposed three duplication fixes that the checker found would lose rules (two-call and issue_write mapping); reviewer A read almost nothing in full, so coverage was thin."
     solution: "Tell Single-home reviewers that a replacement must keep every condition, and have Freshness read the 48-hour changed files in full instead of only grepping."
+  - session: session_013zxzePVve1qL1XHszJFGti
+    date: "2026-12-08"
+    severity: minor
+    description: "Five of seven pooled findings were WRONG and the cost of checking them was most of the run. Two came from reviewers judging a rewrite as equivalent when it was not shorter."
+    solution: "Tell reviewers in the brief to report only findings where the replacement is strictly shorter or removes a contradiction."
