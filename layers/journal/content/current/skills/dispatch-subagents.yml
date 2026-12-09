@@ -3,16 +3,17 @@ category: platform-operation
 importance: essential
 gist: Rules for safely handing work off to helper agents.
 role: >-
-  Single-homes how this Platform spawns work: which worktree-isolation mechanism
-  to use, the self-contained brief that survives this environment's sharp edges,
-  and the post-dispatch check that no finished subagent work is stranded. Every
-  rule in it was paid for by a session that lost work.
+  Single-homes how this Platform hands work to helper agents: the isolation to
+  use, the self-contained brief that survives this environment's guards, the check
+  that no finished work is stranded, resuming a stopped agent, and how to talk to
+  another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Gets subagent work landed without strays, and all 25 recent runs left no
-    stray worktrees or reverted work. The guard that makes it read this Skill
-    first still blocks first dispatches often.
+    Gets helper-agent work landed without stray worktrees: every recent PR it
+    covered is on main and nothing was reverted. It has no fallback when a stopped
+    builder cannot be resumed, and its first dispatch is often blocked until it
+    reads the Skill.
 observations:
   - date: "2026-10-30"
     note: >-
@@ -480,3 +481,41 @@ observations:
       (TL7P and RxqW). Grade essential unchanged. Next focus: sections 2 and 7 and
       Stranding from raw events; whether a Skill-tool load is what docsRead
       misses; isolated-builder resume in the next clear-backlog-build run.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of 28 runs (12-06T02:07Z to 12-09T00:15Z) plus 14 non-using
+      sessions, from a script over log fields (frictions, summary, docsRead,
+      toolCounts); no raw events were read, so run-level claims are self-reported. One
+      change in the window: cdd6b1a14 (PR #3996, 12-08 13:23Z) rewrote section 3 and
+      opened the prune trial 2026-12-08-dispatch-brief.yml; only two runs started
+      after it (session_013zxzeSh7ApzQ1SP21M5Cyx and
+      session_013zxzeTERLiCU7Gzxs92yCL), both clean, so the other 26 were graded on
+      the earlier text. The trial's damage check, a major or blocker friction where a
+      brief lacked something the cut text asked for, finds none in the 28 logs; the
+      trial run itself (session_013zxzeStyYa9hgHFKjtFCKS) logged that its first prune
+      dropped four rule fragments and code-review caught them before merge. Delivery
+      held: the runs claim 38 distinct PRs, each found as #N in git log origin/main
+      subjects; git worktree list shows only the main checkout, so nothing is
+      stranded; no revert. The 14 non-users are ruled out (eight dispatched nothing,
+      six dispatched with the SKILL.md in docsRead). Finding, silent failure, third
+      sighting: session_013zxzeQ6Zz4bpDPTq7eJcTE (19 Agent calls, 23 SendMessage
+      calls) logged "SendMessage could not resume the round-1 build agents (worktree
+      not recorded), so eight fresh agents re-read context without the original
+      briefs", after session_013zxzeRsfePoV6gfiaYCKze (12-03) and
+      session_013zxzeQLGjsjapWXazd7Ci3 (12-04). Section 6 says never re-dispatch and
+      gives no fallback; all nine PRs landed, so the cost is rework. This meets the
+      repeated bar and is filed as #4003; no earlier open issue matched. Known
+      repeats, counted by keyword over 28 logs (approximate): the dispatch-read guard
+      denied the first Agent call in about six runs (session_013zxzeP3acRnkoViU5HqJo8
+      re-sent all 15 unchanged); the provenance guard blocked a same-call body file in
+      10; the code-review head-sha guard in 7; the double-background guard in 4; a
+      late or partial git-conventions or github-integration read in 8; subagent values
+      relayed without recounting in 3; ledger-only PRs of 20 to 51 files costing two
+      review agents in 3. Sections 2 and 7 cannot be graded from logs and no run
+      exercised 7. Nine of 28 logs show the SKILL.md in docsRead although all list the
+      Skill; cause unverified. Role was stale (it omitted resume and talking to
+      another session) and is rewritten. Idea (kept): one line in section 6 for the
+      resume failure, taking the builder's commits from its worktree log and
+      dispatching one replacement at that path. Grade essential unchanged. Next focus:
+      sections 2, 7 and the Stranding rules from raw events; whether a Skill-tool load
+      explains the docsRead gap; and post-#3996 brief quality over more runs.

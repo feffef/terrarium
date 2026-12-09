@@ -11,11 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Turns recurring pain points into fixes and tracked issues, and the latest
-    run merged them and pruned the ledger. It keeps skipping unfixed serious
-    entries it is told to pick, which an open issue tracks.
+    Turns recurring session frictions into fix PRs and keeps the friction ledger up
+    to date, and the fixes it designed landed. It keeps skipping one repeatedly
+    reported problem without a recorded reason, and applies its own filing rule
+    inconsistently between runs.
 observations:
   - date: "2026-10-30"
     note: >-
@@ -483,3 +484,41 @@ observations:
       accepted ceiling below a stored occurrence. Grade routine unchanged. Next
       focus: the 12-05 and 12-06 logs' docsRead and survey parts (b) and (e), and
       why workflow-builder-resume-fails keeps being skipped.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeRwLeZjnuvNWDxLW3h (12-08, read in
+      full), session_013zxzeP1zreWGV4bMv1JRe9 (12-07) and
+      session_013zxzeSnHizkwLBirjYnGjb (12-06), the last two read for outcome, summary
+      and frictions. SKILL.md last changed in 65abde23e (12-04), so one text applies;
+      survey-brief.md changed in 1a2bd219c (PR #3979, 12-08T02:24Z) during the 12-08
+      run, which therefore ran the old brief. Watch-for verdicts. Item 1, the
+      top-three rule: failed in part. The regression-issue half was followed to the
+      letter on 12-08: #3977 and #3978 were filed "as the Skill's top-three rule
+      demands", though the run's own friction admits the ledger shows an owner
+      decision (accepted at minor in #3919); the owner closed #3978 the same morning,
+      and the 12-07 run skipped that same entry, so the two runs treated one entry
+      differently. The never-fixed half failed again: workflow-builder-resume-fails is
+      still open with two moderate occurrences (session_013zxzeRsfePoV6gfiaYCKze
+      12-03, session_013zxzeQLGjsjapWXazd7Ci3 12-04), a concrete solution and no
+      design note or trial, and it has now been skipped in four of four runs (12-05 to
+      12-08, the earlier three from #3955). Evidence added to #3955. Item 2, designed
+      clusters end fixed, filed or noted: held on 12-08 (PRs #3979 and #3980 merged at
+      02:24:32Z and 02:24:38Z, closing ledger PR #3982 recorded both) and 12-07 (PR #3960 merged, issues #3958 and #3959 filed, one design dropped with a note); 12-06 ran no
+      design agent. It has held in every exercisable run, so the owner may retire it.
+      Delivery: ledger PR #3981 merged at 02:24:00Z with 51 files, two commits; no
+      revert in git log. New, minor, n=1: --append --skip-held drops held occurrences
+      without naming them, so the survey agent inferred skips from git diff; both
+      builders started on a worktree-agent branch rather than the branch the brief
+      named. Repeats: the dispatch-read guard denied the first Agent dispatch in three
+      of three runs; a ledger-only PR paid a two-agent code-review of about 160k to
+      170k tokens in three of three (#3959); the first code-review call lacked the
+      head sha in three of three; the provenance guard blocked a body again;
+      ledger-set refuses an accepted ceiling below a stored moderate occurrence
+      (12-07). The survey brief's retired-tool and session-id gaps are fixed by #3979
+      but untested. Idea (kept): name the skips runs actually take in section 3, a
+      dropped design with no newer evidence and an owner decision newer than the
+      latest occurrence, so the entry runs keep skipping unlicensed becomes the one
+      that must be picked. Role and gist look current, unverified. Grade routine
+      unchanged. Next focus: whether the survey runs on the new survey brief and why
+      workflow-builder-resume-fails keeps being skipped; the 12-06 and 12-07 docsRead
+      and the third regression-issue slot on 12-08.

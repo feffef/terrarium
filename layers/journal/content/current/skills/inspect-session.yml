@@ -12,15 +12,6 @@ auditSummary:
   date: "2026-12-04"
   text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 8 runs delivered, no revert, no missed
-      invocation. Verified repeat, now the fourth window: partial
-      reads stop at the page limit before the session start
-      (session_01PWZU3TqUdSp6uD1KaoQXit,
-      session_01VW5yg4NTMt1JBnXCcrhjw9,
-      session_013zxzeQ8EBq9v7NXqWmAFRF); filed #2655. Grade/role
-      unchanged (specialist).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 8 runs delivered, none reverted, 100 non-users ruled out.

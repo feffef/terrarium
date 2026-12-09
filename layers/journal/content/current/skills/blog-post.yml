@@ -8,21 +8,13 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Publishes a fact-checked post each day, and the latest three all merged and
-    still stand. The check that a reply's claim is true still tends to run after
-    the reader has picked a draft.
+    Publishes a daily in-character blog post that is fact-checked before it lands,
+    and every recent post merged and stayed. It does this reliably; its remaining
+    weakness is small process slips such as late reads, and its tone and reader
+    steps cannot be checked from logs.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 7 runs, all 13 PRs merged. Verified repeat of
-      #2370: session_013zxzeRin6kPuaDZ27jyuUk (PR #2637) edited the
-      post in 8b582f4fc after the fact-check with no re-dispatch; the
-      PR body tally omits it. Runs ran under bd33631; fix 0526bbb
-      (10-28 13:53) postdates all of them, so it is untested. Not
-      commented, as #2370 already carries this shape. Grade/role
-      unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 7 runs, all PRs merged. Verified repeat of #2370 under
@@ -457,3 +449,40 @@ observations:
       persona and PR-body reading, the blind readers' tool calls (all need
       transcripts), and whether step 12's claim-check-before-reader happens on
       runs like 12-07.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeNatGNfTzKtQdMHSDo (12-06, PR
+      #3939), session_013zxzeQMad1bRcrVgab3b5P (12-07, PR #3967) and
+      session_013zxzeQnii1oMs9oTKFptrU (12-08, PR #3995). All three logs were read in
+      full. The Skill text did not change in the window (git log over 14 days is
+      empty), so the file on disk applies. No watchFor items and no non-using
+      sessions. Delivery held. PR #3995 (Eyra) merged 2026-12-08T11:23:06Z with one
+      changed file under layers/blog/content/eyra/pages. The post blob on main
+      (021ddd75a8d8) equals the PR body's last Fact-checked line. The post has exactly
+      one "## My take". The PR body names the persona, form, the two losing candidates
+      with the reader's reason, rotation and the claim tally. The verdict comment at
+      11:23:00Z follows the green safety-gate at 11:22:46Z and both name head
+      41329a8db. Step 12 ended "none", with a comment giving the reason. The 12-07 and
+      12-06 PRs merged with one file each, and the last three days of git log over
+      layers/blog/content show seven commits, all from these runs' branches and none
+      reverted. Step 13 held in all three logs, each carrying ideas and learnings. The
+      mechanism worked as intended: on 12-08 the fact-checker ran three passes and
+      fixed seven loose claims, "mostly the issue's own wording paraphrased from
+      memory of a PR body", and on 12-07 the blind reader and checker caught a garbled
+      sentence and a claim worded as in force a day early. Repeats: guard blocks in
+      the 12-06 and 12-07 frictions (the 12-08 friction lists none, so two of three,
+      not three of three as an earlier note said); code-review's first call lacked the
+      head sha (12-07); ADR-0012 read after writing (12-06, 12-07); git or GitHub
+      commands before the docs were read (12-07). New, minor, n=1: on 12-08 the run
+      left a stray .throwaway-check file in the repo root and deleted it mid-run,
+      aborting the first gate:scoped and costing a rerun, its own slip rather than the
+      Skill's; and git show on a merge commit printed nothing, so the run lost a call
+      finding a PR's diff (it suggests naming git diff with the first parent). Could
+      not tell from logs: step 8's tone line, step 2's reading of five blog PR bodies,
+      step 4's overlap grep on 12-06 and 12-08, whether each blind reader kept to
+      three paths, and whether the 12-07 and 12-08 runs checked reply claims before
+      the reader. Idea considered and dropped: a named claim-check output line before
+      the reader, for lack of evidence beyond one wasted reader round. Role and gist
+      current. Grade routine unchanged. Next focus: step 8's tone line, step 2's
+      persona and PR-body reading, the blind readers' tool calls, and whether step 12
+      checks claims before the reader on 12-07 and 12-08 (all need transcripts).

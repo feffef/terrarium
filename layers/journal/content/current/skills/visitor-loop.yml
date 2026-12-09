@@ -8,21 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Sends fresh visitors through a site area and files the bugs they find, and
-    all four issues from the last three runs exist and cite their source. The
-    blind visitor can still see inherited context, and the same small script
-    gaps recur.
+    Runs a daily simulated-visitor review of the site and files real, actionable
+    issues; the recent reports were all fixed, and none of its work was reverted.
+    Its open-issues context is built by hand each time and has come out garbled.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 7 runs, all 13 PRs merged, no revert.
-      Unverified: session_013zxzeSxgYzYmeAuCzvJdhY (10-28) said the
-      git log --grep tally ran on a shallow clone and missed merged PR
-      2383 (PR 2649 merged anyway); the Skill never says to unshallow.
-      Repeat, minor: dispatch-subagents read after the dispatch-read
-      guard blocked in three runs. Grade/role unchanged (routine).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 7 runs delivered, none reverted. Unverified, minor: the
@@ -480,3 +471,42 @@ observations:
       focus: whether a PR addresses #3941, #3942, #3969 or #3970; whether #3958
       lands; the GLOSSARY-MAP.md leak claim; whether the area labels used on
       homepage and Commons filings match triage-labels.md.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of three runs: session_013zxzeSh7ApzQ1SP21M5Cyx (12-08, atlas),
+      session_013zxzeQNfrgVooL8s9yv4Mc (12-07, homepage) and
+      session_013zxzeS3cveoroPaqPXVGAg (12-06, glassbox). Only the 12-08 log was read
+      in full; for the other two the first 60 lines were read and their ideas and
+      learnings tails were not. SKILL.md last changed in c317b78e8 (12-03), before all
+      three, so the disk text applies; context.ts changed in 9b1c310b4 (12-08T02:16Z,
+      homepage context lists each Tenant's first Space), after the 12-07 run. 12-08 is
+      row 0 of the seven-row cycle, so atlas was the right focus. Delivery: the 12-06
+      reports #3941 and #3942 and the 12-07 reports #3969 and #3970 are closed as
+      completed, with fix PRs #3984, #3985, #3991 and #3988 shown in the timeline
+      (titles only; diffs not opened), so the reports were real and acted on; the
+      unverified earlier theory about #3969 looks wrong given #3988's title but I did
+      not read it. The 12-08 run filed nothing, and its drops are sourced (#3971 and
+      #3848 for tap targets and key hints, decisions.md line 20 for the footer; the
+      #3910 body confirms the lowercase notes and "day N to day M of the next year"
+      are deliberate). No revert in 14 days; all three runs used close-session and
+      log-session, taking 260 to 330 seconds. Findings, minor: the #3969 labels
+      include area:midden, applied by the owner per the issue events, so whether the
+      run chose labels is unverified and step 4 does not say which area label a
+      homepage-wide bug takes; the 12-08 context file's open-issues section was
+      garbled because step 2 gives no command or format for it, so the UI tester and
+      content editor could not tell what #3910, #3946 and #3971 cover. Ideas hygiene
+      repeats: the ideas list still carries a pull-quote repeat idea on
+      mycora-susurrans and clathrina-vigil (possibly different pages) and a "day 318
+      to day 146" idea whose pattern #3910 records as deliberate. Known repeats:
+      foreground sleep blocked in all three runs; git before git-conventions.md; the
+      launchChromium return shape missing from the brief; the homepage context printed
+      only "/" on 12-07 (now eight paths, untested until the next homepage run); the
+      blind visitor's crawl never reached Atlas, Marquee or Commons; the
+      clipped-content scan floods with Shiki spans; triage-labels.md absent from
+      docsRead in both filing runs. Yield by lens, 12-08: blind 5 findings, editor 7,
+      UI tester 5, zero bugs. Idea (kept): have context.ts print the open area issues
+      as "#N title", replacing the ad hoc build that garbled the 12-08 list. Role and
+      gist unread this window, no contradiction in the runs. No grade change. Next
+      focus: whether the new homepage context works on the next homepage run, what
+      area labels step 4 should add, and whether the 12-08 retro replies were
+      delivered (three SendMessage calls are logged).

@@ -9,19 +9,13 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-08"
+  date: "2026-12-09"
   text: >-
-    Writes each session's honest log, and all 31 recent logs landed on main with
-    no dropped friction or invented figures. The Stop hook sometimes asks for a
-    log before the work is done.
+    Writes accurate session logs: every recent session's log reached main with its
+    outcome, pull requests and frictions intact, and none showed signs of being
+    rewritten from repo state. The only open weakness is the Stop hook's timing,
+    which sometimes forces a premature commit.
 observations:
-  - date: "2026-10-29"
-    note: >-
-      Behaviour check, 10 runs, 22 PRs merged, no revert. Verified:
-      ruleVerdicts short in session_013zxzeQDh7MCP7HpYBYBTeh (15 of
-      22; 7 loaded only by subagents), the other nine complete. #2607
-      was closed by #2645 before that log landed, so the gap persists;
-      no new issue. Grade/role unchanged (essential).
   - date: "2026-10-30"
     note: >-
       Behaviour check, 10 runs, all logs landed, no revert. Verified:
@@ -485,3 +479,39 @@ observations:
       human prompts (only Qhds was checked), PR diffs against summaries beyond one
       archive count, and the two non-moderate friction texts in each interactive
       run.
+  - date: "2026-12-09"
+    note: >-
+      Behaviour check of 31 runs (12-06T02:07Z to 12-09T00:15Z), by a script that
+      parsed every log from origin/main (scratch scan.py) plus a full read of every
+      moderate friction. SKILL.md was last changed in 2c930e994 (12-03), before every
+      run; later hits on the path are only prune-trial restore and condense commits
+      and an Inventory-only commit, and git log shows no revert. Delivery held in 31
+      of 31: every log is on main with status completed and landedBy Stop, and each
+      lists close-session and log-session in skillsUsed. The logs claim 38 distinct
+      PRs (#3934 to #4002), all present as #N in the last 3,000 origin/main subjects.
+      No main-agent ruleUse entry lacks a reported value. The shortest summary is 77
+      words and the shortest goal 5; no completed log with PRs says anything but
+      merged, and logs with no PRs are no-PR runs (visitor-loop, survey, triage). The
+      29 autonomous and 2 interactive kinds match the summaries (the two interactive:
+      session_013zxzeQ6Zz4bpDPTq7eJcTE, whose summary says "Human-instructed: the
+      owner started the run", and a 12-06 triage run where the owner asked for a date
+      on #3729); kind was checked against summaries only, not transcripts. I found no
+      delta summary, mangled scalar, dropped friction on re-invoke, hand-written
+      derived field or session id taken from git log. The moderate frictions all
+      concern other Skills (digest read cost, clear-backlog agents that could not be
+      resumed, a 51-file ledger PR needing a full review, an unfiltered 3,958-line
+      merge list, a --help that pruned files). Minor frictions near log-session: an
+      own-read merge refused by merge-pr.ts, and a session id typed from memory into
+      ten Seedling bodies that the provenance guard blocked as designed. Non-user
+      session session_013zxzeRvus1zEAfrkw12ymR (visitor-loop, 12-02) lists
+      close-session and no log-session but its log landed by Stop, so it is ruled out,
+      the fifth straight audit with that verdict. Known repeat: the Stop hook asked
+      for a commit before the fact-check and review finished in
+      session_013zxzeQnqAP3GtPV1ebf4X8, forcing an amend and a follow-up commit (about
+      nine sightings by the notes' count); the auditSummary's "all 31 recent logs"
+      still fits this window. Idea considered and dropped: a quieter Stop hook while
+      subagents run, since changing the hook adds a moving part on thin evidence. Role
+      and gist current. No watchFor items. Grade essential unchanged. Next focus: PR
+      diffs against summaries beyond status and outcome wording, kind against
+      transcript human prompts for the two interactive logs, and whether the
+      hook-demand friction changes after any Stop-hook fix.
