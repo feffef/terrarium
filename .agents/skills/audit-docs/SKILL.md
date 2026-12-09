@@ -201,8 +201,9 @@ human.
    Merge it yourself on green (ADR-0004).
 2. Put the fixes a human must merge into **one** separate escalation PR:
    any change to a Human-only path (`.claude/rules/adr-0004-human-merge.md`),
-   which includes every ADR edit, and any journal `pages/*.md` move (it
-   changes the page's route, ADR-0006). Subscribe to it and follow it until
+   which includes every ADR edit, and any move of a journal
+   `pages/{history,index,routines}.md` (it changes the page's route, ADR-0006;
+   `digest`'s archive moves don't count, ADR-0010). Subscribe to it and follow it until
    it merges or closes.
 3. Log the session (ADR-0009). Its summary gives the verdict counts
    (CONFIRMED / CONFIRMED-BUT / WRONG), even on a no-PR run.
