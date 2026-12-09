@@ -36,10 +36,6 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 - *ARIA* (`web-standards/30.aria.md`) is over the soft word limit. Its new scrollable-region material is a second idea (keyboard focus on an overflow box) beside the roles and states; split it into its own short page in a Web standards Subject (waits for the owner), or cut the gallery, Atlas and Marquee sentence in In Terrarium.
 
-### Stale or missing
-
-- A fixture-only Journal Space (`qa`) kept out of the Catalog and marked noindex so e2e tests don't read content the archive sweeps move; borderline, thin, nearest *Testing* (`verification/40.testing.md`); `layers/journal/tenant.config.ts`.
-
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
