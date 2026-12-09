@@ -1,0 +1,12 @@
+session: session_013zxzeSeVAoqqs6YoWVyhXk
+mode: autonomous
+focus: "Stale or missing, the Journal's fixture-only qa Space: no page taught that e2e tests read fixture content from a Space of their own, kept out of the Catalog and out of search engines, so archive sweeps cannot move what a test reads. It was the last item on the memory page; the only open PR then (4011) touched ARIA, the memory page and a run entry. Done as a short passage in Testing, no new Lesson."
+writer: yes
+changes:
+  - "verification/40.testing | New passage and Why bullet: the Journal's qa space holds made-up frictions and skills for e2e specs, has no pages or sessions so the catalog sees none of it, is hidden from the landing page unless open and asks search engines to stay away on its landing, frictions and skills pages (journalRobots excerpt); the sweep that moves digests and session logs to archived never touches it. To stay under the soft word limit, three sentences elsewhere on the page were shortened without dropping a claim. The claim check found the noindex pages and the sweep's scope too broad; both were narrowed. A fresh reader's wishes (a counter-case or cost, a Try it step, Tinkerfund's qa as a second example) are not done: no source states a cost, and Tinkerfund's qa has another role (edge-case data and a pinned now). publishedAt moved; revision kept. The Spec review named three catalog pages as missing from pagesRead; all were read in full, none contradicts the passage (Cross-tenant reads shows the Journal's pages and sessions kinds) and they are added. The Standards review's teaches findings (a file name the page never cites, expect.poll out of place) were fixed | the memory page's gap: no page taught the fixture-only Space"
+  - "workshop/pages/index | The fixture-only Space item and its now-empty Stale or missing heading deleted | solved"
+pagesRead:
+  - verification/40.testing
+  - nuxt-content/10.content-collections
+  - nuxt-content/20.multi-tenant-isolation
+  - terrarium-practice/70.cross-tenant-reads
