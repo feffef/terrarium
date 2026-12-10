@@ -716,6 +716,15 @@ describe('docsReadViaShell (issues #1074, #1545)', () => {
     expect(folded.docsReadViaShell.sort()).toEqual(['GLOSSARY.md', 'docs/agents/domain.md'])
   })
 
+  it('does not mark a tenant page a subagent read through the shell', () => {
+    const fern = 'The fern unrolls its fronds slowly in the damp understory.'
+    const idx = buildDocLineIndex([{ path: 'layers/atlas/content/prod/pages/fern.md', text: `# Fern\n\n${fern}` }])
+    const parent = extractTrace(withCwd(), process.env, idx)
+    const folded = foldSubagentTrace(parent, [{ records: withCwd(bash('cat layers/atlas/content/prod/pages/fern.md', fern)) }], process.env, idx)
+    expect(folded.docsReadViaShell).toEqual(['layers/atlas/content/prod/pages/fern.md'])
+    expect(folded.docsReadBySubagents).toEqual([])
+  })
+
   it('folds shell reads into docsRead and never writes the deprecated field', () => {
     const authored: AuthoredScratch = { session: 'session_01SH', goal: 'g', status: 'completed', outcome: 'o', summary: 's', frictions: [] }
     const entry = stitch(authored, extractTrace(withCwd(bash('cat GLOSSARY.md', CONTEXT)), process.env, index))

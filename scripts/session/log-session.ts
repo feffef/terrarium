@@ -824,7 +824,7 @@ export function loadAuthorContext(cwd: string, repoRoot: string = root): AuthorC
 }
 
 /** The names the main agent picks `reported` from: its own path-scoped rule
- *  loads and the instruction docs it read, never a subagent's, which answers
+ *  loads and the instruction docs and tenant pages it read, never a subagent's, which answers
  *  for itself (#3009). Also the docs a command named but did not show enough
  *  of, since `docsRead` cannot hold them. Prints nothing when the transcript
  *  can't be found, which degrades the report, never the authoring. */
