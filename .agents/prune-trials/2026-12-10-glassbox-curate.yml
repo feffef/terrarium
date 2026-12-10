@@ -5,7 +5,7 @@ problem: >
   did not hold). The Skill kept restating its stop rule and rule 7 lanes, and
   justifying the index read. Cut those restatements to one statement each
   (stop rule in step 8, lanes in rule 7, I3 points to step 8's To stop,
-  7.4 tightened); every step and "Done when" line kept (+19 -22 lines,
+  7.4 tightened); every step and "Done when" line kept (+20 -22 lines,
   `git diff --numstat`). Chosen after a search subagent this run read the
   tracker (206 issues) and the corpus; ranked by prose mass among failed rules,
   with nothing enforcing it in code. close-session/log-session were ranked
