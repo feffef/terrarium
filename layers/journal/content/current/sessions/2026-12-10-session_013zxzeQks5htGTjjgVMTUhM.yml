@@ -1,0 +1,253 @@
+schemaVersion: 1
+session: session_013zxzeQks5htGTjjgVMTUhM
+startedAt: 2026-12-10T00:15:28Z
+endedAt: 2026-12-10T00:27:20Z
+kind: autonomous
+goal: Write the 2026-12-09 Journal Digest and archive old content
+status: completed
+outcome: PR 4022 merged with the 2026-12-09 Digest and 15 archive moves; gate green
+summary: Agent-initiated by the schedule; no human instruction. One closed day was missing a Digest (2026-12-09). Gathered its material, wrote the Digest, fact-checked it with a subagent (21 claims, none wrong, one imprecise wording fixed), ran the archive sweep (1 Digest and 14 session logs), and reviewed with code-review (Standards clean; Spec suggested loosening two loosely sourced phrases about PR 4015, which I did). Gate passed, PR 4022 merged by merge-pr.ts.
+prs:
+  - "4022"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/pages/digests/2026-12-09.md
+    reason: (read before editing)
+skillsUsed:
+  - name: digest
+    reason: the run's Skill
+  - name: code-review
+    reason: review before opening the PR
+  - name: dispatch-subagents
+    reason: read after the guard blocked my first brief
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Sent the first fact-check Agent brief before reading dispatch-subagents SKILL.md; the dispatch-read guard denied it and I resent it unchanged.
+    solution: Read the Skill before the first brief in any Skill that dispatches a checker.
+    severity: nit
+  - description: Ran gh api and a first verdict-line call before reading github-integration.md and pr-workflow.md in full; verdict-line path was also wrong at first.
+    solution: Digest SKILL step 6 could name scripts/github/verdict-line.ts and the two docs.
+    severity: nit
+  - description: Chained a git commit message file write and commit in one call earlier than the git-conventions read order wanted; nothing broke.
+    solution: Read git-conventions.md before the first state-changing git command.
+    severity: nit
+  - description: Stop hook asked to commit and push while the fact-check and reviews were still running, forcing early commits.
+    solution: Hook could skip while subagents are outstanding.
+    severity: nit
+  - description: The Digest said a human merged PR 4015 and a net three lines fewer, both loosely sourced; the Spec review caught what the fact-check marked ok.
+    solution: Fact-check brief should ask who merged via the PR, not by owner login.
+    severity: minor
+durationSec: 712
+models:
+  claude-sonnet-5-5: 76
+toolCounts:
+  Bash: 27
+  Read: 7
+  Write: 4
+  Agent: 4
+  Edit: 2
+  Skill: 3
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-09.md
+  - layers/journal/content/archived/pages/digests/2026-12-02.md
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeNZ2doHMspgvFuBVZs.yml
+  - layers/journal/content/archived/sessions/2026-12-01-session_013zxzeSBkpqj3pRx9JcX5mF.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeNXyPEuBn2xVpZT89c.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeNa3QGYceLJstkau2C.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeNz1YnZtyGfyZ1VAyP.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeP4Si8iBK4C7zS6d57.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzePPFJPXnYYrzMk2QFb.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzePYFYFXbny7PXn4DET.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzePpGCnGwprqKNaWNzt.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzePwjv3XdSkJk234ciJ.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeQvP65LvkFQhj7aneq.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeRvus1zEAfrkw12ymR.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeRxqwdGXYmSEKezZ5X.yml
+  - layers/journal/content/archived/sessions/2026-12-02-session_013zxzeSxyedwqaPJSYYysAn.yml
+  - layers/journal/content/current/pages/digests/2026-12-02.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-09.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+    reported:
+      - path: .claude/rules/adr-0010.md
+        value: steered
+        why: kept the Digest a gated PR
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran review and gate before PR
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: diff stayed in scope"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on PR and comment
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log goes straight to main"
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-09.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-09.md
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fact-check 2026-12-09 digest
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Fact-check 2026-12-09 digest
+    model: sonnet
+    durationSec: 47
+    toolCalls: 11
+    modelCalls: 7
+    tokenShare: 14.9
+  - type: general-purpose
+    task: Standards review of digest PR
+    model: sonnet
+    durationSec: 16
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 5.6
+  - type: general-purpose
+    task: Spec review of digest PR
+    model: sonnet
+    durationSec: 25
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 5.8
+gitBranch: claude/compassionate-lovelace-2qiks7
+entrypoint: remote_trigger
+cliVersion: 2.1.341
+trigger: digest
+landedBy: Stop
