@@ -177,7 +177,9 @@ Grade each Skill's importance by the definitions below, after reading its
   can follow it: what the audited runs did against what the `SKILL.md`
   promises, which runs and sources the audit read and what it verified or
   couldn't tell, the key evidence quoted with its ids (PRs, issues, sessions,
-  commits), and the reasoning behind the verdict, grade or idea. Then run
+  commits), and the reasoning behind the verdict, grade or idea. Write it
+  with `pnpm exec tsx .agents/skills/audit-skills/scripts/append-note.ts <skill> --note -`
+  (note on stdin; optional `--summary`, `--role`). Then run
   `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts`,
   which removes entries past that window (git keeps the history), prints what
   it removed, and flags any note of today outside 300–500 words.
@@ -188,8 +190,9 @@ Grade each Skill's importance by the definitions below, after reading its
   giving the overall picture from all its `observations` and this window's runs,
   not only the latest: how well it does what its `role` says, and where it falls
   short. Weigh repeated, verified findings above single or unverified ones. Use
-  words a site reader knows, and no counts unless one is the evidence. Replace it for every Skill with runs in
-  the window; leave it for one with none, so its `date` ages and the page dims it.
+  words a site reader knows, and no counts unless one is the evidence. Pass it
+  as `--summary` for every Skill with runs in the window; leave it for one with
+  none, so its `date` ages and the page dims it.
 - **Routine runs**: run
   `pnpm exec tsx scripts/session/prune-routine-runs.ts --append <dir>/usage.jsonl --scorecard <dir>/scorecard.json`.
   It appends each step 1 run to its Routine's file, prunes old rows and
@@ -202,7 +205,8 @@ Grade each Skill's importance by the definitions below, after reading its
   split or retirement the evidence suggests, as this run's session-log `ideas`
   entry, concrete enough to file as an issue, and never act on it.
 
-Done when every entry's grade and `role` match the evidence. Step 6 checks the
+Done when every entry's grade and `role` match the evidence. Run
+`pnpm validate:content` before committing an Inventory edit. Step 6 checks the
 issue and PR states your notes write.
 
 ## 6. Land the Inventory PR
