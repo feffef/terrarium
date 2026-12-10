@@ -46,6 +46,7 @@ import {
   foldSubagentTrace,
   formatModelId,
   isContentPath,
+  isTenantContent,
   loadDocLineIndex,
   parseTranscript,
   readSubagentJsonls,
@@ -823,7 +824,7 @@ export function loadAuthorContext(cwd: string, repoRoot: string = root): AuthorC
 }
 
 /** The names the main agent picks `reported` from: its own path-scoped rule
- *  loads and the instruction docs it read, never a subagent's, which answers
+ *  loads and the instruction docs and tenant pages it read, never a subagent's, which answers
  *  for itself (#3009). Also the docs a command named but did not show enough
  *  of, since `docsRead` cannot hold them. Prints nothing when the transcript
  *  can't be found, which degrades the report, never the authoring. */
@@ -832,7 +833,7 @@ export function reportReads(ctx: AuthorContext | undefined, log: (line: string) 
   const { trace, scan } = ctx
   const bySubagents = new Set(trace.docsReadBySubagents ?? [])
   const docs = [...new Set([...trace.filesRead, ...trace.docsReadViaShell])]
-    .filter((p) => isInstructionDoc(p) && !p.startsWith('.claude/rules/') && !bySubagents.has(p))
+    .filter((p) => (isInstructionDoc(p) || isTenantContent(p)) && !p.startsWith('.claude/rules/') && !bySubagents.has(p))
   if (trace.ruleLoads.length || docs.length) {
     log('')
     const ask = ruleUseAsk(
