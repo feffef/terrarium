@@ -30,4 +30,8 @@ describe('addedLines', () => {
   it('is empty for a diff that only removes', () => {
     expect(addedLines('--- a/x\n+++ b/x\n@@ -1 +0,0 @@\n-gone\n')).toEqual([])
   })
+
+  it('keeps an added line that starts with "++ "', () => {
+    expect(addedLines('+++ b/x.md\n@@ -1 +1 @@\n-a\n+++ b\n')).toEqual(['x.md:1: ++ b'])
+  })
 })

@@ -220,10 +220,9 @@ every changed page.
    the glassbox-content rule, without the code-smell baseline; say the page
    checks already ran. If its Spec reviewer names a
    page the change needed read that `pagesRead` lacks, read it, recheck the
-   change against it and add it. A sentence changed for a review finding
-   (`pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <reviewed commit>`
-   lists them) goes back through steps 5 and 6.1 (changed sentences only)
-   before the push; say so in the run entry.
+   change against it and add it. A sentence changed for a review finding goes
+   back through steps 5 and 6.1 (changed sentences only) before the push; say so
+   in the run entry. `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>` lists them.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 

@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { fail, root, runIfMain } from '../../../../scripts/lib/cli.ts'
 
-export const guide = 'layers/glassbox/content/guide/'
+const guide = 'layers/glassbox/content/guide/'
 
 /** `path:line: text` for each line a zero-context diff adds. */
 export function addedLines(diff: string): string[] {
@@ -12,7 +12,7 @@ export function addedLines(diff: string): string[] {
   let path = ''
   let line = 0
   for (const row of diff.split('\n')) {
-    if (row.startsWith('+++ ')) path = row.slice(6)
+    if (row.startsWith('+++ b/')) path = row.slice(6)
     else if (row.startsWith('@@')) line = Number(/\+(\d+)/.exec(row)?.[1] ?? 0)
     else if (row.startsWith('+') && path) out.push(`${path}:${line++}: ${row.slice(1)}`)
   }
