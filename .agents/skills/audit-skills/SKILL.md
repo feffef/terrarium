@@ -179,7 +179,7 @@ Grade each Skill's importance by the definitions below, after reading its
   couldn't tell, the key evidence quoted with its ids (PRs, issues, sessions,
   commits), and the reasoning behind the verdict, grade or idea. Write it
   with `pnpm exec tsx .agents/skills/audit-skills/scripts/append-note.ts <skill> --note -`
-  (note on stdin; optional `--summary`, `--role`), never by hand. Then run
+  (note on stdin; optional `--summary`, `--role`). Then run
   `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts`,
   which removes entries past that window (git keeps the history), prints what
   it removed, and flags any note of today outside 300–500 words.

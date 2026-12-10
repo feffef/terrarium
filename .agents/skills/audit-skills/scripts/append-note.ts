@@ -4,7 +4,8 @@
 // `observations` entry, and optionally replaces `auditSummary` and `role`, by
 // editing only those ranges of the source text.
 // Refuses a result the Inventory schema rejects or `validate-skill-cadence`
-// would (a Routine's schedule restated); nothing is written then.
+// would (a Routine's schedule restated); nothing is written then. The summary
+// is not cadence-checked, as in that check.
 //
 // Usage: tsx .agents/skills/audit-skills/scripts/append-note.ts <skill>
 //   --note TEXT|- [--summary TEXT] [--role TEXT] [--today YYYY-MM-DD]
@@ -21,7 +22,7 @@ import { INVENTORY_DIR } from '../../../../scripts/session/audit-skills.ts'
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const WIDTH = 80
 
-export interface Changes {
+interface Changes {
   today: string
   note: string
   summary?: string
@@ -38,6 +39,7 @@ export function fold(text: string, indent: number): string {
     if (tokens.length && /[A-Za-z0-9]-$/.test(tokens.at(-1)!)) tokens[tokens.length - 1] += ` ${word}`
     else tokens.push(word)
   }
+  if (/[A-Za-z0-9]-$/.test(tokens.at(-1) ?? '')) throw new Error('text must not end in a hyphen after an alphanumeric: the fold would split it')
   const lines: string[] = []
   for (const token of tokens) {
     const last = lines.length - 1
@@ -49,7 +51,7 @@ export function fold(text: string, indent: number): string {
 
 const field = (key: string, value: string) => `${key}: >-\n${fold(value, 2)}`
 
-/** Replaces the whole `key: value` pair, or returns the text unchanged if the key is absent. */
+/** Replaces the whole `key: value` pair; throws if the key is absent. */
 function replacePair(text: string, key: string, block: string): string {
   const doc = parseDocument(text)
   const pair = isMap(doc.contents) ? doc.contents.items.find((p) => isScalar(p.key) && p.key.value === key) : undefined
@@ -77,7 +79,7 @@ export function appendNote(text: string, changes: Changes): string {
   const parsed = skillSchema.safeParse(parseDocument(result).toJS())
   if (!parsed.success) throw new Error(`schema refuses the result:\n${parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')}`)
   const cadence = [note, role ?? ''].flatMap((t) => findCadenceViolations(t))
-  if (cadence.length) throw new Error(`restates a Routine's schedule ("${cadence[0]!.match}"): say a Skill is scheduled, never when`)
+  if (cadence.length) throw new Error(`restates a Routine's schedule ("${cadence[0]!.match}"): see validate-skill-cadence`)
   return result
 }
 

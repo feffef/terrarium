@@ -33,7 +33,13 @@ describe('fold', () => {
   it('keeps a hyphenated word whole at the wrap point', () => {
     const lead = 'a '.repeat(36) // 72 chars of text plus 6 of indent: "well-known" crosses column 80
     const lines = fold(`${lead}well-known end`, 6).trimEnd().split('\n')
-    expect(lines.some((l) => l.includes('well-known'))).toBe(true)
+    expect(lines).toHaveLength(2)
+    expect(lines[1]).toBe('      well-known end')
+  })
+
+  it('joins a chain of hyphen tokens and refuses text ending in one', () => {
+    expect(fold('a- b- c d', 2)).toBe('  a- b- c d\n')
+    expect(() => fold('see pre-', 2)).toThrow(/hyphen/)
   })
 })
 
@@ -70,6 +76,12 @@ observations:
   it('fills an empty `observations: []`', () => {
     const out = appendNote(entry.replace(/observations:[\s\S]*/, 'observations: []\n'), { today, note: 'n' })
     expect(noteOf(out, 0)).toBe('n')
+  })
+
+  it('replaces only the summary or only the role, and throws when the key is absent', () => {
+    expect(appendNote(entry, { today, note: 'n', role: 'R.' })).toContain('role: >-\n  R.\nauditSummary:\n  date: "2026-10-01"')
+    expect(appendNote(entry, { today, note: 'n', summary: 'S.' })).toContain('role: >-\n  A role.')
+    expect(() => appendNote(entry.replace(/role: >-\n  A role.\n/, ''), { today, note: 'n', role: 'R.' })).toThrow(/no `role`/)
   })
 
   it('refuses a result the schema rejects', () => {
