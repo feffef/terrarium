@@ -464,6 +464,41 @@ describe('simpleChangeRefusal() (#3483)', () => {
   it('fails closed on a missing line count', () => {
     expect(simpleChangeRefusal([{ filename: 'a.md', status: 'modified' }])).toMatch(/lines/)
   })
+
+  describe('exempt ledger and trial files (#3977, #3959)', () => {
+    const ledger = (n: number, adds = 40, status = 'modified') =>
+      file(`layers/journal/content/current/frictions/f${n}.yml`, adds, 3, status)
+    const trial = file('.agents/prune-trials/t.yml', 0, 24, 'removed')
+
+    it('accepts a 50-file ledger-only PR', () => {
+      expect(simpleChangeRefusal(Array.from({ length: 50 }, (_, i) => ledger(i)))).toBeNull()
+    })
+
+    it('accepts the verdict commit 664cda522 shape: a deleted trial and a ledger edit', () => {
+      expect(simpleChangeRefusal([file('.agents/prune-trials/t.yml', 0, 26, 'removed'), ledger(1, 2)])).toBeNull()
+    })
+
+    it('counts only the non-exempt files and lines of a mixed PR', () => {
+      expect(simpleChangeRefusal([file('a.md', 3), file('b.md', 3), ledger(1)])).toBeNull()
+      expect(simpleChangeRefusal([file('a.md', 3), file('b.md', 3), file('c.md', 1), ledger(1)])).toMatch(/3 files/)
+      expect(simpleChangeRefusal([file('a.md', 11), ledger(1)])).toMatch(/11 lines/)
+      expect(simpleChangeRefusal([trial, file('a.md', 3)])).toBeNull()
+    })
+
+    it('exempts a trial file only when deleted', () => {
+      expect(simpleChangeRefusal([{ ...trial, status: 'modified' }])).toMatch(/24 lines/)
+      expect(simpleChangeRefusal([{ ...trial, status: 'added' }])).toContain('t.yml')
+    })
+
+    it('refuses an added or renamed ledger file', () => {
+      expect(simpleChangeRefusal([ledger(1, 1, 'added')])).toContain('f1.yml')
+      expect(simpleChangeRefusal([{ ...ledger(1, 1, 'renamed'), previousFilename: 'x.yml' }])).toContain('f1.yml')
+    })
+
+    it('does not exempt a yml elsewhere', () => {
+      expect(simpleChangeRefusal([file('layers/journal/content/current/other/f.yml', 40)])).toMatch(/lines/)
+    })
+  })
 })
 
 describe('verdictRefusal() (issues #1276, #1844, #3483)', () => {

@@ -169,6 +169,18 @@ const SIMPLE_MAX_FILES = 2
 const SIMPLE_MAX_LINES = 10
 const NOT_SIMPLE_PATH_RE = /^(?:scripts\/hooks\/|\.claude\/workflows\/)|\.(?:ts|js|vue)$/
 
+const LEDGER_FILE_RE = /^layers\/journal\/content\/current\/frictions\/[^/]+\.yml$/
+const TRIAL_FILE_RE = /^\.agents\/prune-trials\/[^/]+\.yml$/
+
+/** A Friction Ledger file the PR edits or deletes, or a prune-trial file it
+ *  deletes: machine-written bulk that counts toward neither cap (#3977, #3959).
+ *  An added or renamed one is not exempt. */
+function exemptFromCaps(f: PrFile): boolean {
+  if (f.previousFilename) return false
+  if (TRIAL_FILE_RE.test(f.filename)) return f.status === 'removed'
+  return LEDGER_FILE_RE.test(f.filename) && ['modified', 'removed'].includes(f.status ?? '')
+}
+
 /** Why `files` fail the countable part of `pr-workflow.md`'s simple-change
  *  test, or null (#3483); the judged part stays with the author. A missing
  *  line count fails closed. */
@@ -177,6 +189,7 @@ export function simpleChangeRefusal(files: PrFile[]): string | null {
   if (larger.length) return `it adds, renames or copies ${larger.map((f) => f.filename).join(', ')}`
   const code = prFilePaths(files).filter((p) => NOT_SIMPLE_PATH_RE.test(p))
   if (code.length) return `it changes ${code.join(', ')}, a code, hook or workflow path`
+  files = files.filter((f) => !exemptFromCaps(f))
   if (files.length > SIMPLE_MAX_FILES) return `it changes ${files.length} files, over ${SIMPLE_MAX_FILES}`
   const lines = files.reduce((n, f) => n + Math.max(f.additions ?? Infinity, f.deletions ?? Infinity), 0)
   return lines > SIMPLE_MAX_LINES ? `it changes ${lines} lines, over ${SIMPLE_MAX_LINES}` : null
