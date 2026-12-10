@@ -435,11 +435,12 @@ describe('digestReport()', () => {
       { number: 3, title: 'old rejected', body: null, state: 'closed', state_reason: 'not_planned', ...at('2026-01-01T00:00:00Z') },
       { number: 4, title: 'old dup', body: null, state: 'closed', state_reason: 'duplicate', ...at('2026-01-01T00:00:00Z') },
       { number: 5, title: 'open', body: null, state: 'open' },
+      { number: 6, title: 'no date', body: null, state: 'closed', state_reason: 'completed' },
     ]
     const since = Date.parse('2026-11-10T00:00:00Z')
     const tracker = (s?: number) => digestReport({ ...sources, issues }, s).split('\n').filter((l) => l.startsWith('#')).map((l) => l.split(':')[0])
-    expect(tracker(since)).toEqual(['#5 open', '#4 closed duplicate', '#3 closed not_planned', '#2 closed completed'])
-    expect(tracker()).toHaveLength(5)
+    expect(tracker(since)).toEqual(['#6 closed completed', '#5 open', '#4 closed duplicate', '#3 closed not_planned', '#2 closed completed'])
+    expect(tracker()).toHaveLength(6)
   })
 
   it('says a source is empty', () => {

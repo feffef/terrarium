@@ -262,7 +262,7 @@ export interface DigestIssue extends IssueBody {
 }
 
 /** `digest` leaves out issues closed `completed` longer ago than this, unless `--all`. */
-export const DIGEST_COMPLETED_DAYS = 30
+const DIGEST_COMPLETED_DAYS = 30
 
 export interface DigestSources {
   rulings: { file: string; text: string }[]
@@ -277,7 +277,7 @@ export interface DigestSources {
  *  settled (#4005). */
 export function digestReport(src: DigestSources, completedSince?: number): string {
   const old = (i: DigestIssue) =>
-    completedSince !== undefined && i.state === 'closed' && i.state_reason === 'completed' && !!i.closed_at && Date.parse(i.closed_at) < completedSince
+    completedSince !== undefined && i.state === 'closed' && i.state_reason === 'completed' && Date.parse(i.closed_at!) < completedSince
   const issues = src.issues.filter((i) => !old(i))
   const section = (name: string, found: string[]) => [`${name}:`, ...(found.length ? found : ['  (none)'])]
   return [
