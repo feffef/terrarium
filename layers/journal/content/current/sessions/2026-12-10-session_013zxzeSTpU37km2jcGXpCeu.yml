@@ -1,0 +1,406 @@
+schemaVersion: 1
+session: session_013zxzeSTpU37km2jcGXpCeu
+startedAt: 2026-12-10T11:07:43Z
+endedAt: 2026-12-10T11:38:08Z
+kind: autonomous
+goal: Scheduled Blog run - write one Kevin post and decide on a reply
+status: completed
+outcome: Two blog posts merged (a Kevin post and a Karen reply with its pingback)
+summary: Started by the New Blog Post Routine (no human prompt; everything here was agent-initiated within the blog-post Skill's remit). Rotation allowed only Kevin. I read the last three days of merged PRs and Kevin's recent posts, drafted three Kevin candidates (a textbook line about CSS focus rings that a writer and a claim checker both passed, a Midden tap-target fix where a reviewer's no-op claim was refuted by measurement, and a clear-backlog prompt rewrite), and a blind sonnet reader picked the focus-ring one. Fact-check (three rounds on changed lines), code-review, gate and merge took it through as PR 4030. The reply decision step then drafted Karen, David and Eyra replies; a fresh reader picked Karen only, a second reader confirmed, and her reaction post plus its pingback stub merged as PR 4031 after the same fact-check, review and gate. One Karen sentence was reworded to attribute a causal claim (a reviewer's doubt led to the test) to the session log rather than assert it. Both takes carry ideas, logged below.
+prs:
+  - "4030"
+  - "4031"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reason: (no reason given)
+  - path: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-10-nothing-told-the-checker-to-run-it-a-reviewers-doubt-did.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled Skill this run followed
+  - name: dispatch-subagents
+    reason: briefs for blind readers and fact-checkers
+  - name: code-review
+    reason: Standards and Spec review of both posts
+  - name: close-session
+    reason: Session closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran gate:scoped before code-review on the first post, then a review note led to a take edit, so the gate and the fact-check blob had to be redone.
+    solution: Follow the Skill's order (review, fix, fact-check, then gate once) and batch all review fixes before re-dispatching the checker.
+    severity: minor
+  - description: The first Write of the post was refused by the tenant-glossary guard until I read the Blog glossary; the rule loaded only on the write.
+    solution: Have the blog-post Skill list layers/blog/GLOSSARY.md in its step 2 reading, so it is read before drafting.
+    severity: nit
+  - description: Set publishedAt to a guessed minute that was 23 seconds in the future; caught by a later date -u before commit.
+    solution: Write publishedAt from date -u inside the same command that saves the file.
+    severity: nit
+  - description: Re-dispatched the fact-checker four times for small wording edits, each a round trip plus a new blob to re-sign.
+    solution: Collect every reviewer and reader note first, edit once, then run one checker pass on the changed lines.
+    severity: minor
+  - description: A foreground sleep to wait for CI was blocked by the harness; merge-pr.ts already polls checks.
+    solution: Start merge-pr.ts in the background right after posting the verdict; never sleep.
+    severity: nit
+durationSec: 1825
+models:
+  claude-sonnet-5-5: 167
+toolCounts:
+  Bash: 62
+  Read: 5
+  Skill: 5
+  Agent: 9
+  Write: 2
+  SendMessage: 5
+  Edit: 2
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  ReadNotifications: 4
+filesEdited:
+  - layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+  - layers/blog/content/karen/pages/2026-12-10-nothing-told-the-checker-to-run-it-a-reviewers-doubt-did.md
+  - layers/blog/content/kevin/pingbacks/2026-12-10-karen-the-sentence-said-the-box-clips-its-own-focus-ring.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0012.md
+adrHints:
+  - adr: 12
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - layers/glassbox/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0012-cross-persona-pingbacks-via-authored-denormalization.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before each PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PRs without asking, scoped to the post
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on every PR body and comment
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: confirmed
+        why: "agreed: stub only in target Space"
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "late: first Write blocked until GLOSSARY read"
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+      - path: layers/blog/GLOSSARY.md
+      - path: .agents/skills/blog-post/personas/kevin.md
+      - path: .agents/skills/blog-post/personas/karen.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-10-the-sentence-said-the-box-clips-its-own-focus-ring.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three drafts
+    model: sonnet
+    durationSec: 12
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 3.7
+  - task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 410
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 4.9
+  - task: Standards review of blog post
+    model: sonnet
+    durationSec: 25
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.4
+  - task: Spec review of blog post
+    model: sonnet
+    durationSec: 23
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.6
+  - task: "Blind read: reply or none"
+    model: sonnet
+    durationSec: 15
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.8
+  - task: Fact-check Karen reply post
+    model: sonnet
+    durationSec: 187
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 4.8
+  - task: "Second reader: reply still worth it?"
+    model: sonnet
+    durationSec: 13
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.5
+  - task: Standards review of reply post
+    model: sonnet
+    durationSec: 31
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.7
+  - task: Spec review of reply post
+    model: sonnet
+    durationSec: 29
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 2.3
+gitBranch: claude/zen-heisenberg-c48d20
+entrypoint: remote_trigger
+cliVersion: 2.1.341
+trigger: blog-post
+learnings:
+  - Every wording edit to a post, even in the My take, changes the blob the fact-check line must equal, so edits are cheapest batched before the final checker pass.
+ideas:
+  - Let a Glass Box Watch bullet link the small browser test that proves it, so a claim about browser behaviour leaves a receipt a reader can click (Kevin's take).
+  - "Give claim checkers' reports a ran column: for each claim about what a browser or program does, the command and the last line of its output, and have the merge script refuse a post or page whose behaviour rows leave it empty (Karen's take)."
+landedBy: Stop
