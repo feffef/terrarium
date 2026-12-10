@@ -81,7 +81,7 @@ observations:
   it('replaces only the summary or only the role, and throws when the key is absent', () => {
     expect(appendNote(entry, { today, note: 'n', role: 'R.' })).toContain('role: >-\n  R.\nauditSummary:\n  date: "2026-10-01"')
     expect(appendNote(entry, { today, note: 'n', summary: 'S.' })).toContain('role: >-\n  A role.')
-    expect(() => appendNote(entry.replace(/role: >-\n  A role.\n/, ''), { today, note: 'n', role: 'R.' })).toThrow(/no `role`/)
+    expect(() => appendNote(entry.replace(/role: >-\n {2}A role.\n/, ''), { today, note: 'n', role: 'R.' })).toThrow(/no `role`/)
   })
 
   it('refuses a result the schema rejects', () => {
