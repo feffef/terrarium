@@ -132,13 +132,14 @@ useSeoMeta({
                 {{ showMeanings ? 'Hide tag meanings' : 'What do the tags mean?' }}
               </button>
               <nav class="tag-directory" :class="{ 'tag-directory--meanings': showMeanings }" aria-label="Browse by tag">
-                <NuxtLink to="/t/blog" class="tag-chip" :class="{ active: !selectedTag }">all</NuxtLink>
+                <NuxtLink to="/t/blog" class="tag-chip" :class="{ active: !selectedTag }" :aria-current="selectedTag ? undefined : 'page'">all</NuxtLink>
                 <NuxtLink
                   v-for="[t, count] in tagCounts"
                   :key="t"
                   :to="`/t/blog?tag=${t}`"
                   class="tag-chip"
                   :class="{ active: selectedTag === t }"
+                  :aria-current="selectedTag === t ? 'page' : undefined"
                 >{{ t }} <span class="tag-count">{{ count }}</span><span v-if="showMeanings" class="tag-meaning">{{ blogTagMeaning(t) }}</span></NuxtLink>
               </nav>
             </component>

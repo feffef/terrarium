@@ -26,6 +26,10 @@ defineProps<{
   linkPrefix: string
   persona?: string
 }>()
+
+// The router's own aria-current ignores the query, so on `/t/blog` it would
+// mark every chip; only the selected tag is current (#4016).
+const route = useRoute()
 </script>
 
 <template>
@@ -45,7 +49,7 @@ defineProps<{
     </p>
     <ul v-if="post.tags?.length" class="tag-chips">
       <li v-for="t in post.tags" :key="t">
-        <NuxtLink :to="`/t/blog?tag=${t}`" class="tag-chip" @click.stop>{{ t }}</NuxtLink>
+        <NuxtLink :to="`/t/blog?tag=${t}`" class="tag-chip" :aria-current="route.query.tag === t ? 'page' : undefined" @click.stop>{{ t }}</NuxtLink>
       </li>
     </ul>
   </li>
