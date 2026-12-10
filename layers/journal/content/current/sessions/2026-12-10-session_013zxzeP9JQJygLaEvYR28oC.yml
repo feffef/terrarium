@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP9JQJygLaEvYR28oC
 startedAt: 2026-12-10T15:04:51Z
-endedAt: 2026-12-10T15:41:45Z
+endedAt: 2026-12-10T15:43:53Z
 kind: interactive
 goal: "Clear the issue backlog: triage, grill the owner, build and gate fixes"
-status: in-review
-outcome: Six gated PRs open for seven issues; retro and merges still to do
-summary: "Human-instructed: the owner started the clear-backlog run, answered the grilling (1a, 2a, 3a, 4a, 5b, 6a, 7a, accept the rest). Agent-initiated: the sweep set, grouping into branches, and the in-run triage labels. The sweep picked 8 eligible issues (4024, 4017, 4016, 4005, 3955, 4003, 3994, 3729). Explore labelled 4016 and 4024 ready-for-agent; its #3955 agent wrote nothing, so I posted that brief and label myself. After the owner's answers I recorded them on 3729, 4005, 3994 and 4017 and set ready-for-agent; 4003 stays parked (owner picked 5b, wait for the two open prune trials). Six branches were built (harvest 3729+4005, 3955, 3994, 4016, 4017, 4024). None of the six builders could be resumed (the #4003 failure), so each fix round went to a fresh plain agent given the entry and worktree. Round-1 re-checks were clean. Three branches with fix commits over 10 lines got a round 2, which found only nits plus one missing test (3994) and a temp-dir leak (3955); both were fixed. I read two tiny fix diffs (3955 test cleanup, 4024 lint regex) myself instead of re-resuming reviewers. All six gates passed (4024 after one lint fix). PRs 4033 to 4038 are open and subscribed; none is Human-only. The harvest ledger fix entry guessed PR 4033 and the real number matched. Branches were pushed under their own names per the Skill, not the session's default branch. Merged so far: 4034 (3955), 4038 (4024), 4036 (4016). The first merge attempt was refused because my transcript held no review naming the final heads of 3955, 3994 and 4024; I sent the named re-checks, which came back clean. Still open: PRs 4033, 4035 and 4037 waiting on CI, then the section 5 retro."
+status: completed
+outcome: Six PRs merged, seven issues closed; one issue parked for the owner
+summary: "Human-instructed: the owner started the clear-backlog run, answered the grilling (1a, 2a, 3a, 4a, 5b, 6a, 7a, accept the rest). Agent-initiated: the sweep set, grouping into branches, and the in-run triage labels. The sweep picked 8 eligible issues (4024, 4017, 4016, 4005, 3955, 4003, 3994, 3729). Explore labelled 4016 and 4024 ready-for-agent; its #3955 agent wrote nothing, so I posted that brief and label myself. After the owner's answers I recorded them on 3729, 4005, 3994 and 4017 and set ready-for-agent; 4003 stays parked (owner picked 5b, wait for the two open prune trials). Six branches were built (harvest 3729+4005, 3955, 3994, 4016, 4017, 4024). None of the six builders could be resumed (the #4003 failure), so each fix round went to a fresh plain agent given the entry and worktree. Round-1 re-checks were clean. Three branches with fix commits over 10 lines got a round 2, which found only nits plus one missing test (3994) and a temp-dir leak (3955); both were fixed. I read two tiny fix diffs (3955 test cleanup, 4024 lint regex) myself instead of re-resuming reviewers. All six gates passed (4024 after one lint fix). PRs 4033 to 4038 are open and subscribed; none is Human-only. The harvest ledger fix entry guessed PR 4033 and the real number matched. Branches were pushed under their own names per the Skill, not the session's default branch. All six PRs merged (4033 to 4038); issues 3729, 3955, 3994, 4005, 4016, 4017 and 4024 are closed; 4003 stays open by the owner's pick. The first merge attempt was refused because my transcript held no review naming the final heads of 3955, 3994 and 4024; I sent the named re-checks, which came back clean. Retro replies (one builder, Standards, Spec) are in the frictions below."
 prs:
   - "4033"
   - "4034"
@@ -129,21 +129,30 @@ frictions:
   - description: Round 2 ran for three branches because fix commits passed 10 lines; it found only nits, one missing test and a temp-dir leak, costing six reviewer agents. Two 4-line fixes were checked by my own diff read, not the named re-check.
     solution: Judge whether the 10-line round rule should count only code lines or exclude test-only cleanup; the retro replies carry the evidence.
     severity: minor
-durationSec: 2213
+  - description: "Retro, Spec reviewer: round 1 re-found only small things (a guessed PR number the builder had flagged, a defensive guard); nothing important caught. Brief and picks made checking mechanical (worked well)."
+    solution: Tell reviewers in reviewPrompt() in clear-backlog-build.js that decisions.md known-guess items are pre-flagged; unverified home.
+    severity: nit
+  - description: "Retro, Standards reviewer: the guessed ledger PR number was re-flagged by both reviewers (duplicate finding); the only real catch was an unneeded closed_at guard plus its missing test."
+    solution: Builder leaves a placeholder token for the PR number that the orchestrator fills; reviewPrompt() tells reviewers to skip it. The guess actually matched this run.
+    severity: nit
+  - description: "Retro, replacement builder: rules() bans compound commands and heredocs but the guard let them through; it also got no copy of the original brief or issue text, only decisions.md plus my restated picks."
+    solution: "Align rules() in clear-backlog-build.js with the guard; persist each branch entry to its branch folder (the #4003 fix)."
+    severity: nit
+durationSec: 2342
 models:
-  claude-sonnet-5-5: 238
+  claude-sonnet-5-5: 270
 toolCounts:
-  Bash: 75
+  Bash: 88
   Read: 5
-  Skill: 4
+  Skill: 5
   Workflow: 3
-  Write: 15
+  Write: 18
   ToolSearch: 2
   PushNotification: 1
-  SendMessage: 28
+  SendMessage: 31
   Agent: 6
   mcp__claude-code-remote__subscribe_pr_activity: 6
-  ReadNotifications: 3
+  ReadNotifications: 4
   Edit: 2
 filesEdited:
   - .agents/skills/audit-skills/scripts/append-note.ts
@@ -1574,22 +1583,22 @@ ruleUse:
 subagents:
   - type: general-purpose
     task: "Fix findings: harvest branch"
-    durationSec: 574
-    toolCalls: 14
-    modelCalls: 13
-    tokenShare: 1.8
+    durationSec: 1431
+    toolCalls: 15
+    modelCalls: 14
+    tokenShare: 2.4
   - type: general-purpose
     task: "Fix findings: frictions-to-fixes branch"
     durationSec: 723
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: "Fix findings: session-log reads branch"
     durationSec: 1022
     toolCalls: 16
     modelCalls: 15
-    tokenShare: 2.2
+    tokenShare: 2
   - type: general-purpose
     task: "Fix findings: blog aria-current branch"
     durationSec: 556
@@ -1601,48 +1610,48 @@ subagents:
     durationSec: 835
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: "Fix findings: audit-skills append-note branch"
     durationSec: 1009
     toolCalls: 16
     modelCalls: 14
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Standards blog-tag-chip-aria-current r1
     model: claude-sonnet-5-5
     durationSec: 336
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: build audit-skills-append-note
     model: claude-sonnet-5-5
     durationSec: 198
     toolCalls: 38
     modelCalls: 21
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Standards frictions-to-fixes-skip-and-prune r1
     model: claude-sonnet-5-5
     durationSec: 1447
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards session-log-tenant-content-reads r1
     model: claude-sonnet-5-5
     durationSec: 1405
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: build blog-tag-chip-aria-current
     model: claude-sonnet-5-5
     durationSec: 233
     toolCalls: 28
     modelCalls: 17
-    tokenShare: 2.1
+    tokenShare: 2
   - type: general-purpose
     task: Standards blog-tap-targets r1
     model: claude-sonnet-5-5
@@ -1653,24 +1662,24 @@ subagents:
   - type: general-purpose
     task: Spec harvest-stop-forms-and-digest r1
     model: claude-sonnet-5-5
-    durationSec: 368
-    toolCalls: 8
-    modelCalls: 7
-    tokenShare: 1.4
+    durationSec: 1575
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec frictions-to-fixes-skip-and-prune r1
     model: claude-sonnet-5-5
     durationSec: 429
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build harvest-stop-forms-and-digest
     model: claude-sonnet-5-5
     durationSec: 198
     toolCalls: 54
     modelCalls: 25
-    tokenShare: 3.5
+    tokenShare: 3.3
   - type: general-purpose
     task: Spec audit-skills-append-note r1
     model: claude-sonnet-5-5
@@ -1684,14 +1693,14 @@ subagents:
     durationSec: 1385
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Standards harvest-stop-forms-and-digest r1
     model: claude-sonnet-5-5
-    durationSec: 368
-    toolCalls: 9
-    modelCalls: 8
-    tokenShare: 1.6
+    durationSec: 1577
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 2
   - type: general-purpose
     task: Spec blog-tag-chip-aria-current r1
     model: claude-sonnet-5-5
@@ -1705,14 +1714,14 @@ subagents:
     durationSec: 184
     toolCalls: 40
     modelCalls: 21
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: build blog-tap-targets
     model: claude-sonnet-5-5
     durationSec: 280
     toolCalls: 40
     modelCalls: 21
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: general-purpose
     task: Spec session-log-tenant-content-reads r1
     model: claude-sonnet-5-5
@@ -1726,7 +1735,7 @@ subagents:
     durationSec: 137
     toolCalls: 31
     modelCalls: 19
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Standards blog-tag-chip-aria-current r1
     model: claude-sonnet-5-5
@@ -1740,7 +1749,7 @@ subagents:
     durationSec: 198
     toolCalls: 38
     modelCalls: 21
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: workflow-subagent
     task: Standards frictions-to-fixes-skip-and-prune r1
     model: claude-sonnet-5-5
@@ -1761,7 +1770,7 @@ subagents:
     durationSec: 233
     toolCalls: 28
     modelCalls: 17
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: Standards blog-tap-targets r1
     model: claude-sonnet-5-5
@@ -1775,21 +1784,21 @@ subagents:
     durationSec: 20
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Spec frictions-to-fixes-skip-and-prune r1
     model: claude-sonnet-5-5
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build harvest-stop-forms-and-digest
     model: claude-sonnet-5-5
     durationSec: 198
     toolCalls: 54
     modelCalls: 25
-    tokenShare: 3.5
+    tokenShare: 3.3
   - type: workflow-subagent
     task: Spec audit-skills-append-note r1
     model: claude-sonnet-5-5
@@ -1803,7 +1812,7 @@ subagents:
     durationSec: 25
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Spec blog-tap-targets r1
     model: claude-sonnet-5-5
@@ -1824,21 +1833,21 @@ subagents:
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build session-log-tenant-content-reads
     model: claude-sonnet-5-5
     durationSec: 184
     toolCalls: 40
     modelCalls: 21
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: build blog-tap-targets
     model: claude-sonnet-5-5
     durationSec: 280
     toolCalls: 40
     modelCalls: 21
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: Spec session-log-tenant-content-reads r1
     model: claude-sonnet-5-5
@@ -1852,21 +1861,21 @@ subagents:
     durationSec: 137
     toolCalls: 31
     modelCalls: 19
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: "triage #4016"
     model: claude-sonnet-5-5
     durationSec: 87
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: "triage #3994"
     model: claude-sonnet-5-5
     durationSec: 107
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #4017"
     model: claude-sonnet-5-5
@@ -1880,42 +1889,42 @@ subagents:
     durationSec: 116
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #3729"
     model: claude-sonnet-5-5
     durationSec: 99
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: "triage #3955"
     model: claude-sonnet-5-5
     durationSec: 116
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #4005"
     model: claude-sonnet-5-5
     durationSec: 245
     toolCalls: 23
     modelCalls: 17
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4024"
     model: claude-sonnet-5-5
     durationSec: 94
     toolCalls: 18
     modelCalls: 13
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Standards frictions-to-fixes-skip-and-prune r2
     model: claude-sonnet-5-5
     durationSec: 15
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Standards audit-skills-append-note r2
     model: claude-sonnet-5-5
