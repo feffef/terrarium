@@ -82,6 +82,13 @@ describe('clear-backlog-build (#3110)', () => {
     for (const t of ['flock -w 540 /d/e2e.lock', 'E2E_FRESH_BUILD=1', 'layers/*/tests/e2e/*.spec.ts', '> /d/fix-1-x/e2e.log 2>&1; echo EXIT=$? >> /d/fix-1-x/e2e.log']) expect(p).toContain(t)
   })
 
+  it('has the builder write the branch entry first and add its worktree last (#4003)', async () => {
+    const p = (await run({ picks: ['p'], small: true })).calls[0]!.prompt
+    expect(p).toContain('Before anything else')
+    expect(p).toContain('```json\n{"name":"fix/1-x","issues":[1],"brief":"b","picks":["p"],"small":true}\n```')
+    expect(p).toContain('last step before replying, add `"worktree": "<your worktree root>"` to /d/fix-1-x/entry.json')
+  })
+
   it('points the builder and the reviewers at one decisions file in the branch folder', async () => {
     const { calls } = await run({})
     for (const c of calls) expect(c.prompt, c.label).toContain('/d/fix-1-x/decisions.md')
