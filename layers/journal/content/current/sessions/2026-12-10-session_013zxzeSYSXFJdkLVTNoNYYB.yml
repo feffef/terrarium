@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSYSXFJdkLVTNoNYYB
 startedAt: 2026-12-10T07:32:38Z
-endedAt: 2026-12-10T07:42:26Z
+endedAt: 2026-12-10T07:46:08Z
 kind: autonomous
 goal: "Scheduled glassbox-update: re-pin Glass Box guide pages to main and claim-check them"
-status: in-review
-outcome: "PR 4028 open: 86 pages re-pinned, one false claim fixed, five pages fully checked"
-summary: Scheduled run, no human prompt. Advanced all pins from 627eba3cd to 2dd3b10e5, dispatched four claim-check subagents (two full, two scoped, 18 flagged pages plus the 5-page rotation) and a Scout. One false claim found on claude-code/permissions (default mode wording), confirmed against the permission-modes docs and fixed. update.yml dates set on the five rotation pages; the aria Too long bullet replaced with a reader's split proposal. code-review (both axes) clean, gate:scoped green, PR 4028 opened and subscribed. Merge still pending CI.
+status: completed
+outcome: "PR 4028 merged: 86 pages re-pinned, one false claim fixed, five pages fully checked"
+summary: Scheduled run, no human prompt. Advanced all pins from 627eba3cd to 2dd3b10e5, dispatched four claim-check subagents (two full, two scoped, 18 flagged pages plus the 5-page rotation) and a Scout. One false claim found on claude-code/permissions (default mode wording), confirmed against the permission-modes docs and fixed. update.yml dates set on the five rotation pages; the aria Too long bullet replaced with a reader's split proposal. code-review (both axes) clean, gate:scoped green, PR 4028 opened and subscribed. Merged via merge-pr.ts after green CI.
 prs:
   - "4028"
 docsRead:
@@ -62,17 +62,18 @@ frictions:
   - description: Stop hook asked to commit and push mid-run, before step 4 edits existed, forcing an extra intermediate pin commit.
     solution: Hook could skip when the Skill's own steps are still pending, or the Skill could say to commit pins after step 2.
     severity: nit
-durationSec: 588
+durationSec: 810
 models:
-  claude-sonnet-5-5: 86
+  claude-sonnet-5-5: 99
 toolCounts:
-  Bash: 30
+  Bash: 35
   Read: 2
   Agent: 8
   WebFetch: 1
-  Skill: 4
+  Skill: 5
   Write: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/glassbox/content/guide/pages/claude-code/40.permissions.md
   - layers/glassbox/content/workshop/checks/update.yml
@@ -401,56 +402,56 @@ subagents:
     durationSec: 19
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 8.9
+    tokenShare: 8
   - type: general-purpose
     task: "Full claim check: claude-code 10-30"
     model: sonnet
     durationSec: 78
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 9.3
+    tokenShare: 8.4
   - type: general-purpose
     task: "Full claim check: permissions, hooks"
     model: sonnet
     durationSec: 98
     toolCalls: 17
     modelCalls: 6
-    tokenShare: 9.7
+    tokenShare: 8.7
   - type: general-purpose
     task: Scoped claim check batch 1
     model: sonnet
     durationSec: 29
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 4.7
+    tokenShare: 4.2
   - type: general-purpose
     task: Scoped claim check batch 2
     model: sonnet
     durationSec: 45
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 5.9
+    tokenShare: 5.3
   - type: general-purpose
     task: Propose split for long ARIA lesson
     model: sonnet
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 5
+    tokenShare: 4.5
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3.1
+    tokenShare: 2.8
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.2
+    tokenShare: 2.9
 gitBranch: claude/relaxed-einstein-19nu2z
 entrypoint: remote_trigger
 cliVersion: 2.1.341
