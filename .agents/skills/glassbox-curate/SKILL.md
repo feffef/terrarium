@@ -222,7 +222,7 @@ every changed page.
    page the change needed read that `pagesRead` lacks, read it, recheck the
    change against it and add it. A sentence changed for a review finding goes
    back through steps 5 and 6.1 (changed sentences only) before the push; say so
-   in the run entry.
+   in the run entry. Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>` to list them.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
