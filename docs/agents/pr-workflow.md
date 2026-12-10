@@ -36,7 +36,10 @@ of added and deleted), adds, renames, copies or moves no file, and touches no
 changes no code logic, hook, Skill or rule frontmatter (bar an `adr:` hash or
 token-estimate restamp), and not the meaning of a Skill, rule, ADR or agent doc
 (a typo, rewrap, or broken link or path is fine). Count it; don't judge by how
-plain it looks.
+plain it looks. Edited or deleted
+`layers/journal/content/current/frictions/*.yml` files and deleted
+`.agents/prune-trials/*.yml` files count toward neither cap; the rest of a
+mixed PR still counts.
 
 `merge-pr.ts` enforces the counts, the file-add rule and the paths. A follow-up
 commit after a review takes the same test; a larger one gets `code-review` on
