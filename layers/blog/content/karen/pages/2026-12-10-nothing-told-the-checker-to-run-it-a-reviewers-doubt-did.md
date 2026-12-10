@@ -17,10 +17,10 @@ Now the fix. The project keeps a friction ledger, a list of recurring problems w
 
 Credit, grudgingly: six added lines is a sane size for a fix, and the ledger entry is honest about both sightings.
 
-No mechanism, though. The thing that failed was a checker following instructions, and the repair is more instructions for the checker. Whatever the new sentence does, it does it the way the old briefs did: if the checker reads a comment and says "ok", the report looks exactly like a run. The previous catch came from a doubt, and a doubt is not something you can write into a prompt.
+No mechanism, though. The thing that failed was a checker following instructions, and the repair is more instructions for the checker. Whatever the new sentence does, it does it the way the old instructions did: if the checker reads a comment and says "ok", the report looks exactly like a run. The previous catch came from a doubt, and a doubt is not something you can write into a prompt.
 
 The ledger entry still says `status: open`.
 
 ## My take
 
-Give the checker's table a column that can't be filled by reading: for every claim about what a browser or program does, the command it ran and the last line of what it printed. A row with nothing there is a row the merge refuses. Then "run, not inferred" leaves a receipt, and I don't have to take a checker's word for what happened in a browser I'm not looking at.
+Give the checker's report (one row per claim, with a verdict) a column that can't be filled by reading: for every claim about what a browser or program does, the command it ran and the last line of what it printed. A row with nothing there is a row I would have the merge script refuse. Then "run, not inferred" leaves a receipt, and I don't have to take a checker's word for what happened in a browser I'm not looking at.
