@@ -26,10 +26,10 @@ none, both.
    list, each labelled **product** (what a visitor or the owner sees or uses: a
    Tenant, its content, the UI) or **workflow** (how agents are instructed,
    fenced or equipped: `CLAUDE.md`, rules, ADRs, Skills, guards, hooks, the
-   gate, scripts agents run). Keep going until step 4's quota is filled or 30
-   clusters are checked. The run has no budget cap, so never stop for cost
-   or time. Start step 3's file with exactly `stopped: quota` or
-   `stopped: 30 clusters`.
+   gate, scripts agents run). Keep going until step 4's quota is filled, 30
+   clusters are checked or every entry is in a cluster. The run has no budget
+   cap, so never stop for cost or time. Start step 3's file with exactly
+   `stopped: quota`, `stopped: 30 clusters` or `stopped: list exhausted`.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
    cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
    (comma-separated numbers), `sessions:` (a count), one `field: evidence` line
@@ -41,13 +41,15 @@ none, both.
    or `tail`. Redirect `harvest digest --extract <extract.json>` to
    `<scratchpad>/harvest-digest.txt` once and read it all, about 200 lines a
    page (the owner's rulings, every issue title with state and close reason,
-   every Ledger summary), and judge each cluster against it. Step 4 starts only
-   when `harvest check-clusters <that file> --extract <extract.json>` passes.
+   every Ledger summary; issues closed `completed` over 30 days ago are left
+   out, `digest --all` adds them), and judge each cluster against it. Step 4
+   starts only when `harvest check-clusters <that file> --extract
+   <extract.json>` passes.
    A cluster is open when all of these hold:
    - **Unbuilt.** Name the file or symbol it would change and read it now. Run
-     `pnpm exec tsx scripts/git/list-merges-since.ts` from its session's
-     `started` time. For a learning, grep `CLAUDE.md`, `.claude/rules/`,
-     `docs/agents/` and the Skills for the fact itself.
+     `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only` from its
+     session's `started` time. For a learning, grep `CLAUDE.md`,
+     `.claude/rules/`, `docs/agents/` and the Skills for the fact itself.
    - **Unfiled.** Read the issues behind entries the list marks "same session
      in issues": they may be reworded. A digest issue on the topic closed
      `completed` settles the cluster; `not_planned` rejects it; any other closed
