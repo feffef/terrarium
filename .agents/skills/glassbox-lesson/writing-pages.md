@@ -60,7 +60,8 @@ link fails the Glass Box page checks (`link ... resolves to no page`).
 
 - **From the source, never memory.** Take every claim about a tool or about
   Terrarium from its source: the cited file at `revision`, the package in
-  `node_modules`, the official docs.
+  `node_modules`, the official docs. A claim about what a browser or program
+  does is run, not inferred from a code comment.
 - **Stand alone.** A reader landing from search follows the page without
   reading another first: link a sibling for depth, never as a prerequisite.
 - **Excerpts teach.** Excerpt the code that makes the decision, not a comment
