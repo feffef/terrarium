@@ -490,13 +490,13 @@ describe('blog Tenant', async () => {
     const page = await createPage()
     try {
       await page.setViewportSize({ width: 390, height: 844 })
-      for (const [path, selector] of [
-        ['/t/blog?tag=slop', '.feed-filter a'],
-        ['/t/blog/stories', '.prose a'],
+      for (const { path, selector } of [
+        { path: '/t/blog?tag=slop', selector: '.feed-filter a' },
+        { path: '/t/blog/stories', selector: '.prose a' },
       ]) {
-        await page.goto(url(path!), { waitUntil: 'hydration' })
+        await page.goto(url(path), { waitUntil: 'hydration' })
         const heights = await page
-          .locator(selector!)
+          .locator(selector)
           .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
         expect(heights.length).toBeGreaterThan(0)
         for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
