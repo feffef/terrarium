@@ -524,19 +524,17 @@ observations:
       territories (pr-workflow.md, dispatch-subagents SKILL.md) share no path with the
       new trial's ui-verification.md, verifying-ui-changes.md, clear-backlog SKILL.md
       and CLAUDE.md, though keywords were not compared. Delivery on 12-09: PR #4015
-      merged by a human as d4ca506f4 because it edits Human-only .claude/rules/ui-
-      verification.md; git diff --numstat shows the four prose files at +10/-13, net
+      merged by a human as d4ca506f4 because it edits Human-only .claude/rules/ui-verification.md; git diff --numstat shows the four prose files at +10/-13, net
       -3, matching the trial text after fix 17d22f43c. Review restored two cut clauses
       (dd307ab25), the known pattern of review catching content a prune lost (now
       seven or more runs). No revert in git log since 11-26. Repeats from self-logged
-      frictions: github-integration read after the first gh call (12-07, 12-09); code-
-      review called without head sha (12-07, 12-09); stale net-line delta in drafts
+      frictions: github-integration read after the first gh call (12-07, 12-09); code-review called without head sha (12-07, 12-09); stale net-line delta in drafts
       (12-09 first said -4). New, minor, n=1: 12-09 edited files while gate:scoped ran
       in the background, aborting it and costing about two minutes; the trial problem
       field was long and the run flagged it. Idea kept: in step 3, copy the trial
       file's net-line figure from git diff --numstat after the last review fix; the
       delta was stale in the 11-30, 12-02, 12-03 and 12-09 drafts. Grade routine
-      unchanged (scheduled daily at 13:08Z in all three). Next focus: friction-rates
+      unchanged (scheduled). Next focus: friction-rates
       reruns for the simple-change verdict (judgeable 12-10T12:24Z) and dispatch-brief
       (12-11), whether the 12-09 ledger entry was really set on-trial, and keyword
       overlap between trial territories.

@@ -503,18 +503,15 @@ observations:
       lengths were 40 to 46 words on 12-09 and 29 to 42 on 12-08. inspect-session was
       untouched, as it should be with no runs. Issues checked with gh api: #4003 open
       and needs-triage with the run's header, #3974 and #3975 closed, #3955 open; the
-      comment on #3955 and the three sessions cited as #4003's evidence were not re-
-      read. Step 3 from the logs: orphanScan scanned true on 12-09 (100 merged PRs, 60
+      comment on #3955 and the three sessions cited as #4003's evidence were not re-read. Step 3 from the logs: orphanScan scanned true on 12-09 (100 merged PRs, 60
       issues, 159 logged sessions) with no orphans and no human-nudged closures; the
-      12-08 log says zero orphans over 152 sessions. No revert in git log. Glossary-
-      first held at docsRead level. Repeats: subagent figures relayed without
+      12-08 log says zero orphans over 152 sessions. No revert in git log. Glossary-first held at docsRead level. Repeats: subagent figures relayed without
       recounting (12-08 friction: 14 notes, the eleventh run in a row, though 12-09
       checked ids against the sessions folder); the dispatch-read guard denied the
       first Agent call in both runs (about six of 28 runs; step 2 still does not name
       dispatch-subagents); the provenance guard blocked a body path in a shell
       variable (12-09) and a same-command body (12-08); roles over 50 words stay
-      unchanged since 12-03 (glassbox-curate 51, harvest 51, prune-trial 52, log-
-      session 50). New, n=1 and mostly unverified: subagents gave truncated session
+      unchanged since 12-03 (glassbox-curate 51, harvest 51, prune-trial 52, log-session 50). New, n=1 and mostly unverified: subagents gave truncated session
       ids because the brief says "id" not "full id"; the 12-09 Spec reviewer grepped
       role: and missed folded bodies; the Stop hook asked eight times to commit while
       subagents ran. Role and gist not re-checked because SKILL.md did not change.
@@ -522,7 +519,7 @@ observations:
       auditSummary over about 40 words or not two sentences, since both runs counted
       by hand; this idea is recorded repeatedly. This run itself repeated the
       dispatch-read guard denial on all 15 first Agent calls. Grade routine unchanged
-      (daily at 00:45Z). Next focus: per-write order of the glossary read against the
+      (scheduled). Next focus: per-write order of the glossary read against the
       first Inventory edit (needs session events), the comment on #3955 and #4003's
       evidence sessions, and whether the source-for-every-count brief line improves
       subagent reports.

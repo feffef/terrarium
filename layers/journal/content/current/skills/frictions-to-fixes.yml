@@ -527,8 +527,7 @@ observations:
       harvest-list-read-cost recurring, six occurrences since the #3750 fix getting issue #4005
       (filed 02:15:10Z, ledger moved to tracked) and frictions-to-fixes-skill-gaps
       already tracked to open #3977. The skip half failed again in part: the untracked
-      never-fixed moderate entries stated-action-done-not-verified, summary-from-
-      narrow-evidence-span and usage-limit-kills-agents were skipped because each
+      never-fixed moderate entries stated-action-done-not-verified, summary-from-narrow-evidence-span and usage-limit-kills-agents were skipped because each
       carries a dated "design: dropped" note, a reason section 3's skip rule does not
       name; stated-action-done-not-verified has an occurrence on 12-01 after its 11-27
       note, not checked. workflow-builder-resume-fails was skipped licitly this time,
@@ -542,8 +541,7 @@ observations:
       lines, cause unknown. The survey ran on the new brief: it has no mcp__github__
       or ToolSearch text and the 12-09 log has no ToolSearch calls (12-08 had one), so
       github-mcp-tools-retired looks fixed, n=1 after the fix. Repeats, 3 of 3: the
-      first Agent dispatch denied by the dispatch-read or placeholder guard; a ledger-
-      only PR paying a full two-agent code-review (51 and 57 files, about 150k to 170k
+      first Agent dispatch denied by the dispatch-read or placeholder guard; a ledger-only PR paying a full two-agent code-review (51 and 57 files, about 150k to 170k
       tokens by the logs' own claims); first code-review call lacking head sha;
       provenance guard blocking a body path. New, n=1, unchecked against source: the
       survey read all of layers/journal/GLOSSARY.md before any ledger write and called

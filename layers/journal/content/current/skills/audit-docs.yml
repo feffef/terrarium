@@ -495,14 +495,12 @@ observations:
   - date: "2026-12-10"
     note: >-
       Behaviour check of session_013zxzeQXG2XCj3PZVM27zu3 (12-09, new) with 12-08 and
-      12-07 (session_013zxzePVve1qL1XHszJFGti, session_013zxzeQwypfHerNHtf6NsFT) re-
-      confirmed only against main state. The 12-09 run is the first on the new step
+      12-07 (session_013zxzePVve1qL1XHszJFGti, session_013zxzeQwypfHerNHtf6NsFT) re-confirmed only against main state. The 12-09 run is the first on the new step
       1.1, which pastes the logged docsReadBySubagents lists into reviewer briefs, and
       on text with no Covered line in step 6.3 (e9a330704 and fb3ab979b, merged as
       #3990). Delivery verified: PR #4009 merged 2026-12-09T04:09:07Z as 8a4d84925,
       one file (SKILL.md, +3/-2), matching the log's filesEdited and prs; the verdict
-      comment reads "2 findings (CONFIRMED 0, CONFIRMED-BUT 1, WRONG 1)" and safety-
-      gate was green. The fix is right: ADR-0010 allows moving digests from current to
+      comment reads "2 findings (CONFIRMED 0, CONFIRMED-BUT 1, WRONG 1)" and safety-gate was green. The fix is right: ADR-0010 allows moving digests from current to
       archived and pages/ holds only history.md, index.md, routines.md and digests/,
       so narrowing the move rule to those pages drops nothing. No revert in git log
       since 14 days; #3963, #3964 and #3983 remain on main. Watch-for items: item 1
@@ -525,7 +523,7 @@ observations:
       missed invocation. Idea kept: retire watchFor item 1 and replace it with
       "reviewers B and C skipped the files the pasted lists named", since the Covered
       requirement is gone and the zero overlap is now the checkable promise. Grade
-      routine unchanged (daily at 04:02Z). Next focus: whether reviewers skip only
+      routine unchanged (scheduled). Next focus: whether reviewers skip only
       files unchanged since the last run, as the git log --since exception requires;
       the checker's per-finding reasoning; and the Inventory entries and Skills, which
       are still barely read.

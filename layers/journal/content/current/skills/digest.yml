@@ -513,8 +513,7 @@ observations:
       Digest plus 15 archive moves), #4002 changed 13, #3973 changed 16; prose is 170,
       201 and 243 words, inside the 100 to 250 limit; both 12-09 Blog files cited
       exist; the #4022 verdict comment carries Reviewed and Own-read shas that appear
-      in git log; no deleted Digest path in 14 days. Run notes: on 12-10 the fact-
-      check found 21 claims, none wrong, then the Spec reviewer caught two loosely
+      in git log; no deleted Digest path in 14 days. Run notes: on 12-10 the fact-check found 21 claims, none wrong, then the Spec reviewer caught two loosely
       sourced phrases about #4015 that the check had marked ok (that a human merged
       it, and "net three lines fewer"); I checked that #4015's additions and deletions
       are 42 and 14 and merged_by is the shared owner login, and the final Digest no
@@ -530,6 +529,5 @@ observations:
       have digest.ts gather print each PR's mergedAt, merged-by login, touched files
       and net lines, and add a --word-count check on the saved Digest; evidence is 23
       of 23 drafts needing a fix and claims written from titles. Grade routine
-      unchanged (scheduled, daily). Role and gist not re-read. Next focus: the red-
-      main path of step 6, whether ordering claims in the Digests hold beyond the
+      unchanged (scheduled). Role and gist not re-read. Next focus: the red-main path of step 6, whether ordering claims in the Digests hold beyond the
       footers, and whether each run read the glossary before drafting.

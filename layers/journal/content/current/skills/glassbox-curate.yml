@@ -20,8 +20,7 @@ auditSummary:
   text: >-
     Picks one gap in the Glass Box textbook each run and lands it as a reviewed,
     self-merged PR; recent PRs merged and stayed. It repeatedly skips the final
-    claim re-check after review edits, and its claim checks are weak on browser-
-    behaviour facts.
+    claim re-check after review edits, and its claim checks are weak on browser-behaviour facts.
 observations:
   - date: "2026-11-07"
     note: >-

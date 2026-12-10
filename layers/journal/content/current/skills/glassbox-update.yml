@@ -533,9 +533,7 @@ observations:
       "### Stale or missing" heading with two borderline Scout topics, matching the
       log, and showing the new "add it if absent" clause was needed. Prose fixes
       checked: hydration (pinnedToday and isoToday at frictions.vue:47-48, so the
-      added qa sentence is true) and pruning-instructions ("proven: true in a follow-
-      up commit" matches prune-trial SKILL.md lines 117 and 175-177); documentation-
-      audits, subagents and minimum-target-size were not verified. #3993 (1ed6fadaf)
+      added qa sentence is true) and pruning-instructions ("proven: true in a follow-up commit" matches prune-trial SKILL.md lines 117 and 175-177); documentation-audits, subagents and minimum-target-size were not verified. #3993 (1ed6fadaf)
       and #3965 (b149ad87c) and their pin commits stand. Subagent counts match
       toolCounts on all three runs (Agent 10, 6 and 7) and all were scheduled
       autonomous runs of 929, 815 and 901 seconds, supporting the routine grade.
@@ -548,11 +546,9 @@ observations:
       and orient.ts --index output unrecorded in all three logs; step 3's by-concept
       read unconfirmed; page-checks.ts --long output unrecorded so "no Lesson over
       limit" is unverified; head sha omitted on the first code-review call. New, n=1:
-      the first claim-check brief went out with a literal $PAGES unfilled. No false-
-      claim findings were verified by me. Idea kept: in step 2 say "a page with an
+      the first claim-check brief went out with a literal $PAGES unfilled. No false-claim findings were verified by me. Idea kept: in step 2 say "a page with an
       edited range stays unpinned; pin and re-line it in step 4", and in step 5 say
       "append a new page's row to update.yml in file order, never re-sort". No silent
       failure or missed invocation. Grade routine unchanged. Next focus: the Scout's
-      real range and depth from a transcript, a by-concept sample against one prose-
-      flagged page's diff, the page-checks.ts --long output, and the 12-08 and 12-07
+      real range and depth from a transcript, a by-concept sample against one prose-flagged page's diff, the page-checks.ts --long output, and the 12-08 and 12-07
       ruleUse blocks.

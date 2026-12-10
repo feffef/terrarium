@@ -539,7 +539,7 @@ observations:
       of them from the UI-tester lens. No silent failure or missed invocation. Idea
       kept: add a script to .agents/skills/visitor-loop/scripts/ that writes the three
       filled briefs and the context file's open-issues block as "#N title", since all
-      three runs hand-built one or both. Grade routine unchanged (daily). Next focus:
+      three runs hand-built one or both. Grade routine unchanged (scheduled). Next focus:
       whether the two issues filed on 12-09 (#4016, #4017) get a fix PR, whether the next homepage run
       (12-13, row 6) uses the eight-path context well, the blind visitor's reach on
       non-focus pages, who set area labels on #3969 and #4016, and the 12-09 retro

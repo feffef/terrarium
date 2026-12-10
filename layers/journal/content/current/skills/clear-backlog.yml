@@ -534,16 +534,12 @@ observations:
       builders were not resumable because the worktree was not recorded, at least the
       fourth consecutive build run and tracked by open #4003; status lines every turn
       (fixed by #4007); #3987 opened before its gate log was read; a screenshot viewed
-      before section 4; pick 11a rested on a false premise because prune-friction-
-      ledger.ts --move already existed; a hand-written eligible-set script for auto-
-      triage; a flaky shell-reads.spec timing test under five parallel gates; retro
+      before section 4; pick 11a rested on a false premise because prune-friction-ledger.ts --move already existed; a hand-written eligible-set script for auto-triage; a flaky shell-reads.spec timing test under five parallel gates; retro
       items on clear-backlog-build.js (e2eCheck chains commands the rules forbid, no
-      screenshot step for UI work, conflicting reviewer hand-off instructions, low-
-      yield review on a one-line prose diff). Token bulk across 81 subagent entries
+      screenshot step for UI work, conflicting reviewer hand-off instructions, low-yield review on a one-line prose diff). Token bulk across 81 subagent entries
       could not be confirmed. Grade specialist unchanged: one windowed session is
       below the two a change needs. Idea kept: have clear-backlog-build.js write each
       branch's entry and worktree path into its branch folder so a fallback agent can
       read the real brief; round-1 resume has failed in at least four consecutive
       runs. No role change. Next focus: the per-issue report lines (absent from every
-      log), PR bodies against the owner's picks, and whether the post-#4007 no-text-
-      while-waiting wording removes the status-line friction.
+      log), PR bodies against the owner's picks, and whether the post-#4007 no-text-while-waiting wording removes the status-line friction.

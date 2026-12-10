@@ -473,8 +473,7 @@ observations:
       self-merging autonomous runs, and whether step 2 runs at all.
   - date: "2026-12-10"
     note: >-
-      Behaviour check of 30 runs (2026-12-07T02:06Z to 12-10T00:15Z) plus one non-
-      using session, at field level from logs and git, with one log
+      Behaviour check of 30 runs (2026-12-07T02:06Z to 12-10T00:15Z) plus one non-using session, at field level from logs and git, with one log
       (session_013zxzeQks5htGTjjgVMTUhM) read in full; no transcripts. SKILL.md last
       changed 2c930e994 (12-03), before every run, so one text applies; the prune
       trial was judged "hold" in 96b65d59d; role and gist current. Delivery held in 30
@@ -485,8 +484,7 @@ observations:
       about 20 to 90 seconds (for example #4022 merged 00:26:49Z, log 00:27:21Z).
       Next-focus result from commit times only: in 11 of the 23 a log commit falls
       between PR creation and first merge (session_013zxzeP2kWP79BmG5TqVymJ: PR
-      00:22:08Z, log 00:22:44Z, merge 00:26:09Z); in the other 12 only an earlier pre-
-      PR log exists plus the post-merge one (session_013zxzeQks5htGTjjgVMTUhM), so
+      00:22:08Z, log 00:22:44Z, merge 00:26:09Z); in the other 12 only an earlier pre-PR log exists plus the post-merge one (session_013zxzeQks5htGTjjgVMTUhM), so
       whether close-session ran at PR open there cannot be told without transcripts.
       The interactive session_013zxzeQ6Zz4bpDPTq7eJcTE has 21 log commits, the last 29
       seconds after its final merge. Step 3 signals this window: orphanedSessions
@@ -498,12 +496,10 @@ observations:
       missed invocation. Known repeats: step 2's look-back leaves no mark in any log
       (30 of 30, untestable); the Stop hook fires while subagents or a reply are
       pending in four logs (it asked eight times in session_013zxzeNter5wqDGmhVdEm8z),
-      tracked in the Ledger entries close-session-reminded-by-stop-hook and close-
-      session-bypassed-by-hand-log; a late git-conventions read in
+      tracked in the Ledger entries close-session-reminded-by-stop-hook and close-session-bypassed-by-hand-log; a late git-conventions read in
       session_013zxzeQks5htGTjjgVMTUhM. No silent failure or missed invocation. Idea
       kept: add an optional friction kind late to log-session so step 2's output
       becomes countable, and cut step 2 under ADR-0027 if no run uses it within about
       30 runs; this repeats the last five notes. Grade essential unchanged: no new
-      evidence. Next focus: transcript-level event order at PR open in the 12 single-
-      turn self-merging runs, and whether step 2 runs at all, both unreadable from
+      evidence. Next focus: transcript-level event order at PR open in the 12 single-turn self-merging runs, and whether step 2 runs at all, both unreadable from
       logs and git alone.
