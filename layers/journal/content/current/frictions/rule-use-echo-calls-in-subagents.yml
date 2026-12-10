@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "Deleted the SubagentStart note, echo rule-use and SubagentStop rating hooks (issue #3741)."
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: nit
-    description: "Retro (builder and Standards reviewer): subagents hit repeated SubagentStop blocks as each new rule loaded and re-sent rule-use echoes for unrelated rules; a few extra calls with no new information."
-    solution: "Unverified how much it cost; the capped 3-block hook in PR 3689 bounds it, so judge after it merges."
   - session: session_013zxzeQMTfvZZmLxob6aT7A
     date: "2026-11-26"
     severity: nit

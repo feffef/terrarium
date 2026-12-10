@@ -24,11 +24,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: nit
-    description: "A builder appended to decisions.md without updating earlier lines, so the #3662 file contradicted itself (no count added, then count added); I had to use my own summary for the PR body."
-    solution: "Tell builders to rewrite superseded decisions.md lines instead of appending."
   - session: session_013zxzePo4mtQsMpDHLLDFmb
     date: "2026-11-26"
     severity: minor

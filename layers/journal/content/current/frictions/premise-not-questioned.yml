@@ -25,11 +25,6 @@ fixes:
     date: "2026-11-08"
     summary: "glassbox-curate SKILL.md: before taking any lead from the memory page, check it still stands and that no earlier step (settled titles, a pending Subject move) should come first (closes #2958)."
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: moderate
-    description: "I asked the owner Q5 a on an explore pick whose audit-counting premise the agent itself marked unverified; no such count existed, which cost an extra owner question and a fix round."
-    solution: "Before asking, check each pick premise that explore marks unverified, or ask it as an open question instead of a recommendation."
   - session: session_013zxzeQLTeC8GETW73Aho8C
     date: "2026-11-26"
     severity: minor

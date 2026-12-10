@@ -24,16 +24,6 @@ fixes:
     date: "2026-10-16"
     summary: "Made the shell-read advisory's text neutral: it no longer calls a disputed credit a false positive and tells the agent to check the transcript for the earlier reader."
 occurrences:
-  - session: session_013zxzeRByCWuYi8gThTfvKA
-    date: "2026-11-25"
-    severity: moderate
-    description: "SHELL-READ-DETECTION: I read docs/agents/triage-labels.md (first 30 lines, label table) in a command the detector did not count: pnpm exec tsx scripts/github/list-open-issues.ts 5000 2>&1 | grep -E '\"(number|title)\"' | paste - - | head -30 (same Bash call as cat docs/agents/triage-labels.md | head -30). Path expected: docs/agents/triage-labels.md."
-    solution: "Count a cat of a doc as read when it shares a Bash call with another command."
-  - session: session_013zxzePSaj6hZQUzYVaqg4f
-    date: "2026-11-25"
-    severity: minor
-    description: "Filed issues after only grepping issue-tracker.md and triage-labels.md in a shell call, not reading issue-tracker.md whole as CLAUDE.md requires; the detector did not count it."
-    solution: "Read issue-tracker.md whole before the first issue_write; the harvest Skill step 4 could name it as the first call."
   - session: session_013zxzeT99bTEdaz5d9qav5f
     date: "2026-12-04"
     severity: nit

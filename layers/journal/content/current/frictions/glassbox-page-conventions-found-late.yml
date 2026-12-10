@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-04"
     summary: "builder rules() forbid editing pinned Glass Box pages"
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: minor
-    description: "The Glass Box page edit in the #3662 brief failed glassbox-pages.spec on the first gate because the page is pinned to a revision; one full gate run was wasted."
-    solution: "A brief that names a Glass Box page should say it is pinned and may not be edited outside a Glass Box run."
   - session: session_013zxzeStBRt2KjgPqdvQfSn
     date: "2026-11-29"
     severity: minor

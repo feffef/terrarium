@@ -4,7 +4,8 @@ summary: >-
 cause: >-
   YAML data is patched by string replacement, sed, a re-wrapping serializer or by hand: unquoted dates, hashes or colons, a hyphen-split folded scalar, a replaced ref, a match inside a comment, or a parse-and-restringify that rewraps every prose field broke the file or bloated the diff (gate cycle or repair needed). Where a helper lacked a flag or no helper placed blocks under a named entry, the agent hand-edited or scripted its own splitter; since PR #2630 ledger-set.ts sets summary, cause and surface on an existing entry and --move writes block style, and since PR #3513 prune-friction-ledger.ts removes related links to the entries it deletes. Signals: validate-content-schema failure on a YAML file, 'split word', 'unquoted', 'no flag for', a several-thousand-line reformatting diff, a dangling related link after a prune.
 surface: safe
-status: open
+status: tracked
+ref: "#4024 regression issue (hyphen-split re-wrap after #3513)"
 related:
   - entry: scripted-text-replace-edits
     rule: A scripted replace broke a file that is not a YAML data file.
@@ -38,11 +39,6 @@ fixes:
     date: "2026-11-20"
     summary: "prune-friction-ledger.ts drops related links that name an entry it deletes, so a prune or move no longer leaves a dangling link for ledger-content.spec to fail on."
 occurrences:
-  - session: session_013zxzeR2f7URRYrx7PdwVDH
-    date: "2026-11-25"
-    severity: minor
-    description: "My first apply script re-serialized every Inventory yml (1815 deleted lines) because the yaml library reflowed old block notes; I redid it as a text append."
-    solution: "audit-skills could ship a small append-observation script so each run does not hand-roll one."
   - session: session_013zxzeNXyPEuBn2xVpZT89c
     date: "2026-12-02"
     severity: minor

@@ -11,11 +11,6 @@ notes: |-
   2026-11-23 design: widen small bar / narrow Spec prompt / drop round-1 Spec axis dropped: two sessions with mixed evidence (round 1 found real defects on four branches in NisE); a review-cost policy call for the owner, not a deletion
   2026-11-30 survey: issue #3774 closed not planned 2026-11-29: the owner keeps the current small: true rule; the Standards and Spec pair also helps for instructions, so the cost is accepted.
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: nit
-    description: "Retro (Standards reviewer): round 2, triggered by the over-10-lines fix rule, found only wording leftovers, while the check on the Glass Box revert caught the one real issue."
-    solution: "Keep the size rule but let the re-check of a revert or pin conflict count as the second look; one data point, so frictions-to-fixes should wait for more."
   - session: session_013zxzeQLTeC8GETW73Aho8C
     date: "2026-11-26"
     severity: nit

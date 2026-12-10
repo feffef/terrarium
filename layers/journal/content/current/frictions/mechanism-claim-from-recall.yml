@@ -28,11 +28,6 @@ fixes:
     date: "2026-10-28"
     summary: "glassbox-improve's lead proposes only facts and wording found in the source (an absence claim most of all), and its researcher checks an absence claim against every code location."
 occurrences:
-  - session: session_013zxzeRuV2ywUTZimzQvXAN
-    date: "2026-11-25"
-    severity: moderate
-    description: "Told the PR and the push notification that prune-trials.yml needs a human merge without checking the Human-only rule's paths; the owner had to ask, delaying the merge."
-    solution: "Check a file against adr-0004-human-merge.md paths before claiming Human-only; the rule loads on other triggers too."
   - session: session_013zxzeRrUhtJkaURo2wiDGL
     date: "2026-12-01"
     severity: minor

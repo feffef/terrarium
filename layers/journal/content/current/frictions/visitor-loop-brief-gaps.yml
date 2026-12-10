@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRByCWuYi8gThTfvKA
-    date: "2026-11-25"
-    severity: minor
-    description: "Blind visitor's first crawl followed only filter links and found no posts, costing an extra script run; brief gives no way to enumerate article links."
-    solution: "Add to .agents/skills/visitor-loop/visitor-brief.md: save text and links per page and follow article links, not only filters."
   - session: session_013zxzeQMTfvZZmLxob6aT7A
     date: "2026-11-26"
     severity: minor

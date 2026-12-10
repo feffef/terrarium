@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzePSaj6hZQUzYVaqg4f
-    date: "2026-11-25"
-    severity: nit
-    description: "check-clusters rejected my first file twice: sessions counted per entry and the verdict written as one line with its evidence. The Skill gives no example block."
-    solution: "Add one filled example block to harvest step 3."
   - session: session_013zxzeSJY7CjGgJdwhJmTgV
     date: "2026-11-26"
     severity: nit

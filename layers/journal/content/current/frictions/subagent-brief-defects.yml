@@ -46,11 +46,6 @@ notes: |-
   2026-11-23 prune trial (dispatch-subagents §3 cut) judged: it holds; the post-cut rise (6/36 vs 14/218) traces to clear-backlog-build.js rules(), not the cut text
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
 occurrences:
-  - session: session_013zxzePxkwAcvTVUDd7sToK
-    date: "2026-11-25"
-    severity: minor
-    description: "Retro (builder): my brief named list-human-only-paths.ts without its path, so the builder looked under scripts/hooks, wrongly reported it missing and needed a correction round."
-    solution: "Briefs in clear-backlog-build.js should give the script's full path .agents/skills/clear-backlog/scripts/list-human-only-paths.ts."
   - session: session_013zxzeQ3rmR3XHfvXpobcpr
     date: "2026-11-27"
     severity: nit

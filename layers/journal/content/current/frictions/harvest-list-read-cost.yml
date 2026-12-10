@@ -41,11 +41,6 @@ fixes:
     date: "2026-11-28"
     summary: "harvest step 3 reads the digest in pages of about 200 lines."
 occurrences:
-  - session: session_013zxzePSaj6hZQUzYVaqg4f
-    date: "2026-11-25"
-    severity: moderate
-    description: "harvest evidence printed tracker hits unrelated to the keywords (the same Midden survey and audit-skills issues in most groups) and omitted hundreds, so I searched the tracker by hand instead."
-    solution: "Rank tracker hits by keyword overlap and print only those matching two or more keywords; held by closed Seedlings #3529 and #3562."
   - session: session_013zxzeP4F3aYSUT97sA7pou
     date: "2026-11-27"
     severity: minor

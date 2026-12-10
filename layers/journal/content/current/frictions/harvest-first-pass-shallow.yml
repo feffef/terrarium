@@ -29,11 +29,6 @@ fixes:
     date: "2026-11-26"
     summary: "Harvest step 2 drops the product-before-workflow ordering and the workflowSeen check, so a mid-way stop covers both kinds; the 3-workflow cap and a non-empty stopped: line stay."
 occurrences:
-  - session: session_013zxzePSaj6hZQUzYVaqg4f
-    date: "2026-11-25"
-    severity: moderate
-    description: "Stopped after eight product clusters and checked no workflow cluster or learning, so the quota was not filled; the same slip harvest-first-pass-shallow records."
-    solution: "Cap the evidence read, then check at least one workflow cluster before stopping."
   - session: session_013zxzeP4F3aYSUT97sA7pou
     date: "2026-11-27"
     severity: minor
