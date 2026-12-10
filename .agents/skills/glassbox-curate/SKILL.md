@@ -59,13 +59,12 @@ The only thing that decides the mode is whether the invocation has an argument.
    or a move between Subjects, a change to this Skill, the `glassbox-lesson`
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
-7. Every run does every step that applies to its change. No step is skipped
-   because the change is small, except two lanes. A rename or move-only run
-   owes a word-level diff showing only link lines changed, a link grep, the
-   gate and a review, records `writer: "no: rename-only"`, and skips the writer
-   only then. A cut-only run (it only removes text) skips only step 3's
-   whole-Subject read: it reads the focus page and the pages it links to
-   instead, and lists only those in `pagesRead`; every other step stays.
+7. Every run does every step; a small change skips none. Two lanes skip one
+   each. A rename or move-only run skips the writer and records
+   `writer: "no: rename-only"`; it owes a word-level diff showing only link
+   lines changed, a link grep, the gate and a review. A cut-only run (it only
+   removes text) skips step 3's whole-Subject read: it reads the focus page and
+   the pages it links to, and lists only those in `pagesRead`.
 
 ## Steps
 
@@ -86,8 +85,7 @@ Loop only: run `date -u +%s` and note it; step 8's clock starts here. Then run
 prints the run entry's skeleton, the open PRs, the memory page, the recent runs
 and the page-check warnings. Read its output whole, never through `head` (if it
 is saved to a file, read that file), then each guide index file it names whole,
-one Read per file. Never skip or shorten the index read: you need the whole
-guide in view to decide what to link, update or not duplicate.
+one Read per file; the whole guide must be in view to decide what to link.
 
 **Done when** every file above is read in full, and you know the open PRs and
 the memory page's items.
@@ -215,11 +213,11 @@ every changed page.
    owner decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
    `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
-4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening
-   the PR", always with the `code-review` call, never the own read of a simple change.
-   Add as its standards the Lesson contract, writing-pages.md,
-   owner-decisions.md and the glassbox-content rule, without the code-smell
-   baseline, and say the page checks already ran. If its Spec reviewer names a
+4. Follow `docs/agents/pr-workflow.md`, "Review before opening the PR", always
+   with the `code-review` call, never the own read of a simple change. Its
+   standards are the Lesson contract, writing-pages.md, owner-decisions.md and
+   the glassbox-content rule, without the code-smell baseline; say the page
+   checks already ran. If its Spec reviewer names a
    page the change needed read that `pagesRead` lacks, read it, recheck the
    change against it and add it. A sentence changed for a review finding goes
    back through steps 5 and 6.1 (changed sentences only) before the push; say so
@@ -234,11 +232,11 @@ run entry are current.
 
 After a run ends, go to step 2 at once, without waiting for CI or a merge.
 
-- Stop only when step 2 finds nothing to pick, or 30 minutes have passed
-  (`date -u +%s` now minus the value you noted in step 1).
-- Never stop earlier for any other reason: a PR waiting for CI or the owner, a
-  finished `close-session`, a small or done-looking memory page, a full context
-  or a compaction, or a belief that the next scheduled run will do it.
+Stop only when step 2 finds nothing to pick, or 30 minutes have passed
+(`date -u +%s` now minus the value you noted in step 1). Nothing else is a
+reason: not a PR waiting for CI or the owner, a finished `close-session`, a
+done-looking memory page, a full context or a compaction, or a belief that the
+next scheduled run will do it.
 
 **To stop:** do *Merging your PRs* until none of your PRs has checks still
 running (between passes, end your turn; the PR's activity wakes you). Then
@@ -285,9 +283,8 @@ them to confirm the outline.
 
 ### I3. Finish
 
-After the last PR of the outline, do step 8's **To stop**: merge your PRs,
-invoke `close-session`, and report what landed and what is left open. If the
-person later sends a new instruction, start again at I1.
+After the last PR of the outline, do step 8's **To stop** and report what
+landed and what is left open. A later instruction starts again at I1.
 
 **Done when** each of your PRs is merged or named as left open, and
 `close-session` has run.
