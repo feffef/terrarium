@@ -2,5 +2,19 @@ session: session_013zxzeSkiiLHBcDvEgeXDhV
 mode: autonomous
 focus: "Too long, ARIA (web-standards/30.aria, 1978 words, over the soft word limit): split the scrollable-region material into its own Lesson, Scrollable regions, after it in Web standards, as the memory page proposes. It is the only item on the memory page and no open PR touches Glass Box. It needs a new Lesson, so its PR waits for the owner (rule 6)."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "web-standards/32.scrollable-regions | New Lesson: why a keyboard can't scroll an overflowing box until it takes focus (WCAG 2.1.1, axe's scrollable-region-focusable, tabindex 0, Chrome 132's own focus of a scroller with no focusable child), the role and name a focused box needs, three cases where each step is the wrong tool (a box that doesn't scroll, one with focusable content, a region on every box; MDN points an ordinary scrolling box to group), Terrarium's glassboxFocusableFences, Excerpt's pre and the inset focus ring, their unit and e2e tests, and a Tab-order Try it run in Chromium. The claim check found a diary-style Why opening, a cost that hid MDN's group advice and a loose lede clause; all three were fixed by the writer with no second claim check (each is the checker's own smallest correction). A fresh reader's other wishes are not done: why the Journal row is not a button (no source, see the memory page), and an alternative to region (no source gives the reason). Waits for the owner (rule 6) | the memory page's Too long item: ARIA over the soft word limit"
+  - "web-standards/30.aria | The scrollable-regions concept bullet, the code-block paragraphs with the lesson.ts excerpt, the focus Why bullet, the focus-ring Watch bullet and the Tab-order Try it paragraph moved to the new Lesson; one pointer sentence left; Where next swaps Colour and motion settings for the new Lesson; the live-region sentence now says what a live region is (a fresh reader found it used before defined). publishedAt moved because the teaching narrowed; revision kept, no remaining claim changed. The page falls from 1976 to 1586 words | too long"
+  - "web-standards/15.responsive-layout | Where next links the new Lesson | code blocks that overflow on a phone are the concept's neighbour"
+  - "workshop/pages/index | The ARIA Too long item and its heading deleted; two items added under Waiting for owner decision (the region versus group choice, a wrong comment in theme.css), one weak spot (the Journal row's reason) and a soft decision on the new page's place | solved; things only the owner or another Skill can fix"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/35.web-storage
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - verification/40.testing
+  - verification/80.headless-browser-checks
