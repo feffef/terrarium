@@ -1,0 +1,179 @@
+schemaVersion: 1
+session: session_013zxzePLf2aREFdFCkCrARH
+startedAt: 2026-12-10T17:05:36Z
+endedAt: 2026-12-10T17:13:22Z
+kind: autonomous
+goal: Scheduled harvest of the last week's ideas and learnings into Seedlings
+status: completed
+outcome: 58 entries clustered into 38 clusters; 3 passed and were filed as Seedlings 4043, 4044 and 4045; no branch or PR
+summary: "Scheduled harvest run, agent-initiated with no human prompt. Extracted 58 unharvested entries (39 ideas, 19 learnings), read the whole list and the digest, clustered every entry (stopped: list exhausted) and checked each cluster against the code, merges, issues, rulings and the Friction Ledger. 35 clusters were dropped (most already built, filed, ruled out or held by a Ledger entry); 3 passed: a Journal Ideas page marker for picked-up ideas (4043), a clearer Journal qa Space landing (4044) and a visitor-loop ideas list that skips built ideas (4045). Each body passed check-body and check-posted. The retro found nothing new to file; its two candidates (list-merges-since output size, digest read cost) are held by Ledger entries. Changed nothing in the repo but this log."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git commands before reading docs/agents/git-conventions.md; a hook reminder pointed to it afterwards and the doc showed no harm.
+    solution: Nothing to change; the hook already catches it.
+    severity: nit
+  - description: Ran read-only gh api calls before reading docs/agents/github-integration.md; the hook reminded me afterwards, no harm.
+    solution: Nothing to change; the hook already catches it.
+    severity: nit
+  - description: list-merges-since --merges-only printed 664 lines of verbose JSON with no compact format, flooding context for a one-line-per-merge need.
+    solution: Add a one-line-per-merge output option to scripts/git/list-merges-since.ts.
+    severity: minor
+  - description: First check-clusters run failed because I miscounted the distinct sessions behind one cluster; the error named the right count.
+    solution: None needed; the check worked as designed.
+    severity: nit
+durationSec: 466
+models:
+  claude-sonnet-5-5: 98
+toolCounts:
+  Bash: 47
+  Read: 7
+  Skill: 2
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/body-template.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed only Seedlings, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every issue body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log lands via the hook"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0018.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+gitBranch: claude/eager-cerf-cblv4m
+entrypoint: remote_trigger
+cliVersion: 2.1.341
+trigger: harvest
+learnings:
+  - A cloud session's id is in CLAUDE_CODE_REMOTE_SESSION_ID with the cse_ prefix swapped for session_, which gives the ADR-0017 header id without hand-typing it.
+landedBy: Stop
