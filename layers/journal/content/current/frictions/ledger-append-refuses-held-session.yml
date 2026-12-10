@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "print-ledger-occurrence --append --skip-held skips sessions the entry already holds and prints each skip"
 occurrences:
-  - session: session_013zxzeR67EGdvDDNgGomDr6
-    date: "2026-11-25"
-    severity: minor
-    description: "The survey subagent reported the survey brief section 3 asks to label every candidate but cannot confirm 157 entries; append aborts on repeated sessions within one call."
-    solution: "Say which subset to confirm in survey-brief section 3 (inside an open prune trial's territory, so left for the trial)."
   - session: session_013zxzeNXyPEuBn2xVpZT89c
     date: "2026-12-02"
     severity: nit

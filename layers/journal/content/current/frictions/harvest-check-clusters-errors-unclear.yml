@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzePSaj6hZQUzYVaqg4f
-    date: "2026-11-25"
-    severity: nit
-    description: "check-clusters rejected my first file twice: sessions counted per entry and the verdict written as one line with its evidence. The Skill gives no example block."
-    solution: "Add one filled example block to harvest step 3."
   - session: session_013zxzeSJY7CjGgJdwhJmTgV
     date: "2026-11-26"
     severity: nit
@@ -43,3 +38,8 @@ occurrences:
     severity: nit
     description: "check-clusters said 'found 1 distinct sessions' for cluster 8 without naming which entries, so I had to re-derive each entry's session by hand."
     solution: "Print the entry numbers with their sessions in that error; the Ledger entry harvest-check-clusters-errors-unclear holds it."
+  - session: session_013zxzeSsL5jfFiLj8HoFmXk
+    date: "2026-12-09"
+    severity: nit
+    description: "Hand-written harvest block output needed a rewrite twice: check-body rejected a session id inside a pasted quote and a bare angle-bracket span; both were caught before posting."
+    solution: "Mention in body-template.md that quotes with ids or angle brackets need rewording or fencing."

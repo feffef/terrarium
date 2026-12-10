@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "Told the owner subjects.ts was not Human-only after grepping the human-merge rule for the word glassbox, though its paths are globs; also miscounted two positions as 6 and 7 instead of 5 and 6."
     solution: "Run the list-human-only-paths.ts script instead of grepping the rule, and count items from the file before stating a position; both claims were corrected before the PR."
+  - session: session_013zxzeQw13KevejLbyS2zfa
+    date: "2026-12-09"
+    severity: minor
+    description: "Wrote a -4 net line count into the trial file from the four-file numstat before checking it against the full diff; the true figure was -3, fixed in a follow-up commit and a gate rerun."
+    solution: "Take the delta once from git diff --numstat against the parent, then write it."

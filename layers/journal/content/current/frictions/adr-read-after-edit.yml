@@ -17,11 +17,6 @@ notes: |-
   2026-10-28 design: another digest Skill line dropped: it already says to read ADR-0010 before the first Digest; the hint is the designed backstop and the late read changed nothing. dropped: a guard would be Human-only.
   2026-10-30 design: change the hint or its rules' paths (issue #2575's candidates) dropped: all Human-only files; 85 of 86 late reads changed nothing, 0 'no' verdicts, so the cost is one call
 occurrences:
-  - session: session_013zxzeRuV2ywUTZimzQvXAN
-    date: "2026-11-25"
-    severity: nit
-    description: "Edited prune-trials.yml and committed before reading ADR-0027 in full, which the hook asked for; the late read changed nothing."
-    solution: "Read the ADR with the Skill's first reads."
   - session: session_013zxzeRCqnsnapQCvq1q748
     date: "2026-11-26"
     severity: nit
@@ -117,3 +112,8 @@ occurrences:
     severity: nit
     description: "ADR-0015 was read in full only after I had edited the Inventory entries; the hook flagged it as read-after. Its content matched what I had done."
     solution: "None needed: the rule summary already stated the limits."
+  - session: session_013zxzeQXG2XCj3PZVM27zu3
+    date: "2026-12-09"
+    severity: nit
+    description: "Edited the audit-docs Skill before reading the ADRs governing it; the post-edit hook then listed eight ADRs to read in full."
+    solution: "Read the governing ADRs before editing a Skill; the edit was still right."

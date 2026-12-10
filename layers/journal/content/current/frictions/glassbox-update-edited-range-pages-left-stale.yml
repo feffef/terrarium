@@ -23,3 +23,8 @@ occurrences:
     severity: nit
     description: "glassbox-update step 2 pins every page except flagged ones, but the Skill text says it pins all; I had to pin the eight flagged pages by hand."
     solution: "Say in glassbox-update step 2 that flagged pages stay on their old pin until step 4."
+  - session: session_013zxzeRXkq3ETgbUJeYmYeP
+    date: "2026-12-09"
+    severity: nit
+    description: "glassbox-update step 2 leaves a page with an edited range wholly unpinned, so its excerpts failed the layer test until pinned by hand."
+    solution: "Name in the Skill that unpinned edited pages must be pinned and re-lined before the page test."

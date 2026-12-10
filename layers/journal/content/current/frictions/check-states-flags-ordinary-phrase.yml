@@ -19,3 +19,8 @@ occurrences:
     severity: nit
     description: "check-states flagged a note saying a ledger entry was open as if it were an issue state, and later a label remark as a state claim; both needed rewording, and validate-skill-cadence flagged the word daily."
     solution: "Run validate:content and check-states on the notes file before writing it into the YAML."
+  - session: session_013zxzeSj1XBdFUyyZJAt1fL
+    date: "2026-12-10"
+    severity: nit
+    description: "check-states flagged three ordinary phrasings as wrong issue states (a number near the word open or fixed); I reworded notes to dodge the checker."
+    solution: "Have check-states look only at 'is open'/'was closed' immediately after the number."

@@ -286,3 +286,23 @@ occurrences:
     severity: nit
     description: "A gh api call passed the body file through a shell variable and the provenance guard blocked it; I resent it with the literal path."
     solution: "audit-skills step 4 could say to write the body file first and pass its literal absolute path."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: nit
+    description: "Two gh api calls were blocked by the provenance guard (labels via stdin, PR creation through a shell variable), costing two retries."
+    solution: "Have the guard message and github-integration.md say to pass a literal absolute path with one command per call; #3958 only covers a missing file."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: minor
+    description: "gh api issue create with the body file written in the same command was blocked by the provenance guard; nothing ran, so I rewrote and reran."
+    solution: "github-integration.md says it, but the pointer is easy to miss; a hint at the first gh api write would help."
+  - session: session_013zxzeS92cN1J88D3JpcxMh
+    date: "2026-12-09"
+    severity: nit
+    description: "Wrote the PR body file and ran gh api in one Bash call; the provenance guard blocked it (\"does not exist yet\"), costing one retry."
+    solution: "Write bodies with the Write tool before the gh api call; blog-post step 11 could say so."
+  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
+    date: "2026-12-09"
+    severity: nit
+    description: "The provenance guard blocked gh api twice: body files were fine but I passed the path via a shell variable. Needed a literal absolute path in the same call."
+    solution: "Add 'literal absolute path, no variable' to the -F body=@ line in docs/agents/github-integration.md."

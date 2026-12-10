@@ -47,11 +47,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeR67EGdvDDNgGomDr6
-    date: "2026-11-25"
-    severity: minor
-    description: "The survey subagent reported the survey brief section 3 asks to label every candidate but cannot confirm 157 entries; append aborts on repeated sessions within one call."
-    solution: "Say which subset to confirm in survey-brief section 3 (inside an open prune trial's territory, so left for the trial)."
   - session: session_013zxzePHUnDuN2sgW4ghamU
     date: "2026-11-26"
     severity: minor
@@ -117,3 +112,8 @@ occurrences:
     severity: minor
     description: "The survey brief still told the agent to ToolSearch retired mcp__github__ tools and the design and survey agents improvised with gh api; fixed this run in PR 3979."
     solution: "Merged fix 3979; check for recurrence next run."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: minor
+    description: "Survey agent reported that the stale tracked status with no ref (a judged Prune Trial) contradicts SKILL §2.5 'leave alone', and that print-ledger-occurrence gives an unhelpful error on a truncated session id."
+    solution: "Say in survey-brief §2.5 that a tracked entry whose trial was judged and deleted is reset; make the occurrence script name the id it could not match."

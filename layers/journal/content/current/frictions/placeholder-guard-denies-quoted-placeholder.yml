@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "The dispatch-read guard's deny message now says to reword the text if it only names the placeholder; the regex is unchanged."
 occurrences:
-  - session: session_013zxzeR67EGdvDDNgGomDr6
-    date: "2026-11-25"
-    severity: nit
-    description: "First survey dispatch was blocked by the dispatch-read guard because my brief named the scratch placeholder literally; I reworded and resent."
-    solution: "Guard could allow a placeholder named in prose, or the Skill could say to fill it in the brief."
   - session: session_013zxzePHUnDuN2sgW4ghamU
     date: "2026-11-26"
     severity: nit
@@ -71,3 +66,8 @@ occurrences:
     severity: minor
     description: "Naming the brief's scratch-directory placeholder in my own dispatch prompts tripped the placeholder guard twice (survey and design dispatches), costing two retries."
     solution: "Skill briefs should say the value is passed as prose, or SKILL.md section 1 should say to refer to it without braces."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: nit
+    description: "First brief mentioning the literal curly-brace SCRATCH_DIR placeholder was denied by the dispatch-read guard; I reworded and resent it."
+    solution: "Let a brief name its own placeholder in a 'fill the placeholder' line without tripping the guard, or say in the Skill to reword."

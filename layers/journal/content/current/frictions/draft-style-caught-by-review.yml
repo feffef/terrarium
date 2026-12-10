@@ -34,3 +34,8 @@ occurrences:
     severity: nit
     description: "The first draft prose ran about 254 words including the heading, over the 250 limit; the Spec reviewer caught it and I needed a second commit."
     solution: "Count words with the heading excluded before saving the draft."
+  - session: session_013zxzeSj1XBdFUyyZJAt1fL
+    date: "2026-12-10"
+    severity: nit
+    description: "A note used bare 'closure' twice against the glossary's 'Session closure'; reviewers flagged it as optional wording and I left it."
+    solution: "prune-observations.ts could flag bare closure in notes."

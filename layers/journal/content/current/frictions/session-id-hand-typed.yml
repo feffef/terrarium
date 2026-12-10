@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzeR2f7URRYrx7PdwVDH
-    date: "2026-11-25"
-    severity: minor
-    description: "Drafted two issue bodies with a session id I had not looked up, then caught it before posting by calling get_session."
-    solution: "Print the session id once at the start (get_session) and paste from it; the system prompt's commit template gives it."
   - session: session_013zxzeSL3eQmU15DFjqDwqw
     date: "2026-11-27"
     severity: nit

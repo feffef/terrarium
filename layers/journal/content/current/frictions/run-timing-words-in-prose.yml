@@ -5,9 +5,15 @@ cause: Text names a cadence ('daily') where the Glass Box content rule or the sk
 status: open
 notes: |-
   2026-11-17 design: no change: validate-skill-cadence.ts is the mechanism and caught both in seconds; a doc line would land in a Human-only rule for a self-correcting nit.
+  2026-12-10 survey: Sj1X (moderate): seven notes said 'daily' about Routines and failed validate-skill-cadence at the gate, costing a follow-up commit, a second gate run and a second code-review; same cause at higher cost, not a new one.
 occurrences:
   - session: session_013zxzeNYn18EaafJDwrNHe9
     date: "2026-12-03"
     severity: minor
     description: "Wrote daily, weekly and a clock time into notes and summaries against the never-say-when convention; validate:content and the Standards reviewer caught them, costing a follow-up commit and a second review round."
     solution: "Step 5 could state the convention beside the role word limit, or run validate-skill-cadence before the commit."
+  - session: session_013zxzeSj1XBdFUyyZJAt1fL
+    date: "2026-12-10"
+    severity: moderate
+    description: "Seven notes said 'daily' about Routines; validate-skill-cadence failed at the gate, not earlier. Needed a follow-up commit, a second gate run and a second code-review (two more agents)."
+    solution: "Same fix: step 5 or 6 names pnpm validate:content as the pre-commit check for Inventory edits."

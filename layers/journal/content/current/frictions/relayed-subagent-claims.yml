@@ -88,3 +88,8 @@ occurrences:
     severity: minor
     description: "Several subagent reports gave truncated session ids; I had to check every id in the 14 notes against the sessions folder before writing them."
     solution: "audit-skills brief.md should ask for full session ids, not tails."
+  - session: session_013zxzeSj1XBdFUyyZJAt1fL
+    date: "2026-12-10"
+    severity: minor
+    description: "I relayed subagent counts, PR states and quotes into 14 notes after spot checks only (gh api states via check-states, word counts); most quoted figures were not recounted."
+    solution: "Ask subagents for sources per count (the brief already does) and have the note writer re-verify the two or three load-bearing ones per Skill."

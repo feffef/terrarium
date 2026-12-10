@@ -12,11 +12,6 @@ notes: |-
   2026-11-20 design (moved from merge-pr-review-args-refusal at the split): verdict-line --own-read pre-check dropped: the refusal already names the next command; the tweak covered one of three occurrences; pr-workflow prose is in an open trial
   2026-12-07 design: verdict-line.ts --own-read pre-check via simpleChangeRefusal; dropped: four occurrences in about 3 weeks, each costs one extra comment, the refusal already names the next step, and it covers one of the four cases
 occurrences:
-  - session: session_013zxzeR67EGdvDDNgGomDr6
-    date: "2026-11-25"
-    severity: minor
-    description: "merge-pr.ts refused my own-read verdict because the follow-up commit touched a .ts file, though it was a one-line comment edit; I ran another full code-review."
-    solution: "Let the simple-change test ignore comment-only lines, or say in the Skill that a builder's comment fix needs a review round."
   - session: session_013zxzeQivG2v72EMRPiQ5aR
     date: "2026-11-27"
     severity: minor
@@ -32,3 +27,8 @@ occurrences:
     severity: minor
     description: "Own-read verdict for the restoring follow-up was refused by merge-pr.ts: the rewrap made it 12 lines, over 10; cost a second code-review round."
     solution: "Count the follow-up with the simple-change test before choosing own read, or skip the rewrap."
+  - session: session_013zxzeRXkq3ETgbUJeYmYeP
+    date: "2026-12-09"
+    severity: minor
+    description: "A verdict naming the full-diff review head, then an Own-read verdict, were each refused by merge-pr.ts; the follow-up touched 3 files, over the 2-file own-read limit."
+    solution: "Run the review call for the final head, or keep post-review follow-ups to 2 files, before posting the verdict."
