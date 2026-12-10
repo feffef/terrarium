@@ -11,20 +11,13 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Turns recurring session frictions into fix PRs and keeps the friction ledger up
-    to date, and the fixes it designed landed. It keeps skipping one repeatedly
-    reported problem without a recorded reason, and applies its own filing rule
-    inconsistently between runs.
+    Surveys the friction ledger daily and files or fixes its most recurring
+    problems, with fix PRs that stay merged. It skips some unresolved moderate
+    entries for a reason its rules do not list, and ledger-only PRs cost a full
+    review.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 10 runs delivered, no revert. Verified silent failure:
-      session_013zxzeRnPtjPsVQM71SzX63 wrote 'fix #2660' in PR #2661, which
-      closed the filed-only Human-only issue #2660 unfixed; filed #2691. Known,
-      disclosed: every run since 10-24 skips two top-three regression entries
-      (owner-declined). Grade/role unchanged (routine).
   - date: "2026-11-01"
     note: >-
       Behaviour check, 10 runs, all PRs merged. Top-three regression rule overridden in session_013zxzeRnPtjPsVQM71SzX63, session_013zxzePnfDGz3F3p9spej9f, session_013zxzeSiq7TZmfmF5D5Rbwt; #2724 was closed by #2735 on 10-31, so later runs show whether it holds. Grade/role unchanged (routine).
@@ -522,3 +515,44 @@ observations:
       unchanged. Next focus: whether the survey runs on the new survey brief and why
       workflow-builder-resume-fails keeps being skipped; the 12-06 and 12-07 docsRead
       and the third regression-issue slot on 12-08.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 12-07 (session_013zxzeP1zreWGV4bMv1JRe9), 12-08
+      (session_013zxzeRwLeZjnuvNWDxLW3h) and 12-09 (session_013zxzeP3n2eGFkdhKiRsKti),
+      with the ledger rebuilt at the 12-09 survey commit 69d5922bc via
+      summarizeLedger; 12-07 and 12-08 delivery was taken from the earlier audit.
+      SKILL.md last changed 65abde23e (12-04), before all runs; survey-brief.md
+      changed on 12-08 (80827aa2d, 6aded849d) so 12-08 ran the old brief and 12-09 the
+      new one. Watch-for item 1 (top-three rule): the regression half held, with
+      harvest-list-read-cost recurring, six occurrences since the #3750 fix getting issue #4005
+      (filed 02:15:10Z, ledger moved to tracked) and frictions-to-fixes-skill-gaps
+      already tracked to open #3977. The skip half failed again in part: the untracked
+      never-fixed moderate entries stated-action-done-not-verified, summary-from-
+      narrow-evidence-span and usage-limit-kills-agents were skipped because each
+      carries a dated "design: dropped" note, a reason section 3's skip rule does not
+      name; stated-action-done-not-verified has an occurrence on 12-01 after its 11-27
+      note, not checked. workflow-builder-resume-fails was skipped licitly this time,
+      now tracked to #4003. This repeats the earlier failed verdict on item 1. Item 2
+      (designed clusters end fixed, filed or noted) held: the clear-backlog design
+      became fix PR #4007 (merged 02:24:03Z, +2/-2) and closing ledger PR #4008
+      (02:32:27Z, d62a9eec3), the text still stands on main, and the owner may retire
+      the item since it held in every exercisable run. Delivery 12-09: ledger PR #4006
+      merged 02:24:24Z with 57 files and 3 commits; one discrepancy, the PR body and
+      log say 44 occurrences appended but the survey commit has 40 added session
+      lines, cause unknown. The survey ran on the new brief: it has no mcp__github__
+      or ToolSearch text and the 12-09 log has no ToolSearch calls (12-08 had one), so
+      github-mcp-tools-retired looks fixed, n=1 after the fix. Repeats, 3 of 3: the
+      first Agent dispatch denied by the dispatch-read or placeholder guard; a ledger-
+      only PR paying a full two-agent code-review (51 and 57 files, about 150k to 170k
+      tokens by the logs' own claims); first code-review call lacking head sha;
+      provenance guard blocking a body path. New, n=1, unchecked against source: the
+      survey read all of layers/journal/GLOSSARY.md before any ledger write and called
+      it irrelevant; survey-brief 2.5 says leave tracked entries alone though four
+      needed a reset after a judged trial; print-ledger-occurrence gives no useful
+      error on a truncated session id. Idea kept: add a skip reason to section 3, "an
+      entry whose latest note is a dropped design with no later occurrence, an open
+      Prune Trial or an existing tracker issue", closing the standing item-1 gap. No
+      silent failure or missed invocation. Grade routine unchanged. Next focus: the
+      stated-action-done-not-verified 12-01 occurrence against its dropped-design
+      note, 12-07 and 12-08 delivery recounts, and whether 12-10 still has no
+      ToolSearch and no mcp__github__ text in the brief.

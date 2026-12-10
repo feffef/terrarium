@@ -12,21 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Works through the issue backlog with the owner's direction: the latest run
-    opened nine PRs, all merged with the right checks. It cannot restart its own
-    builder helpers, so it re-briefs fresh ones, and its final report is not visible
-    in the logs.
+    Triages the backlog, builds the owner's chosen fixes as reviewed PRs and lands
+    them; the one recent run delivered all nine. Its builders cannot be resumed
+    after review, which forces re-reading and has recurred several runs.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 10 runs, no revert. Verified repeat of #2654:
-      close-session re-invoke skipped in session_013zxzeSgD6cuF2mawqY6jWM and
-      session_013zxzeTK9c2HVcabwCx3b18 (on hold behind a prune trial; no
-      comment). Hand edit pushed without re-gating in both (spec gap, CI gated
-      each merge). check:worktrees still absent from the logs (unverified).
-      Grade/role unchanged (specialist).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 10 runs. Verified from logs: close-session re-invoke at §4 replaced by a direct log-session call (session_013zxzeSgD6cuF2mawqY6jWM, session_013zxzeTK9c2HVcabwCx3b18); fix landed in #2707. Hand fixes pushed without re-gate (session_01PdrNTJLJJMKBGGZfsAhL6w, session_013zxzeTK9c2HVcabwCx3b18), CI still gated. Grade/role unchanged.
@@ -516,3 +507,43 @@ observations:
       change needs two. Next focus: the final-report-per-issue lines, absent from
       every log; PR bodies against the owner's recorded picks; per-subagent token
       bulk; and whether the log-before-merge gap repeats.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of one run, session_013zxzeQ6Zz4bpDPTq7eJcTE (12-08,
+      interactive: the owner started /clear-backlog). Graded against git show
+      42b44eaf^:.agents/skills/clear-backlog/SKILL.md because both window changes
+      landed after the run: 42b44eaf (#4007, 12-09) replaced "write no status lines or
+      per-agent news" with "A turn that only waits on agents ends with no text",
+      answering this run's own friction; d4ca506f (#4015) touched the UI sample-first
+      line. Fixed but untested. Delivery verified with gh api: PRs #3984 to #3992 all
+      merged (created 07:40:56Z to 07:41:13Z, merged 07:43:32Z to 07:45:45Z, except
+      Human-only #3987 merged by the owner at 08:12:32Z), every body begins with the
+      run's session header, nine subscribe_pr_activity calls and close-session are
+      logged, and every source issue's author is the owner, so no Public-built PR
+      landed. Issues #3941, #3942, #3957, #3958, #3969, #3970, #3974, #3975 and #3978
+      are closed as completed; #3959 and #3977 are open as ready-for-human as logged;
+      #3994 and #4003 are open. No revert. Watch-for: item 1 (one report line per
+      issue matching GitHub) could not be told, because the final report is not in the
+      log; the logged states match GitHub now. Item 2 (PRs follow the owner's picks)
+      held as far as the summary shows, but PR bodies were not read against individual
+      picks. Item 3 held: rounds ran at most twice, no round-3 PR. Repeat, n=2: the
+      first log commit 06eb1f3d1 landed 07:44:44Z, about a minute after #3989 and
+      #3990 merged, against section 4's "invoke close-session before you land any";
+      the log was re-committed at 07:45:05Z, 07:47:45Z and 08:13:01Z, so it was
+      delivered. Self-logged frictions (unverified except where noted): round-1
+      builders were not resumable because the worktree was not recorded, at least the
+      fourth consecutive build run and tracked by open #4003; status lines every turn
+      (fixed by #4007); #3987 opened before its gate log was read; a screenshot viewed
+      before section 4; pick 11a rested on a false premise because prune-friction-
+      ledger.ts --move already existed; a hand-written eligible-set script for auto-
+      triage; a flaky shell-reads.spec timing test under five parallel gates; retro
+      items on clear-backlog-build.js (e2eCheck chains commands the rules forbid, no
+      screenshot step for UI work, conflicting reviewer hand-off instructions, low-
+      yield review on a one-line prose diff). Token bulk across 81 subagent entries
+      could not be confirmed. Grade specialist unchanged: one windowed session is
+      below the two a change needs. Idea kept: have clear-backlog-build.js write each
+      branch's entry and worktree path into its branch folder so a fallback agent can
+      read the real brief; round-1 resume has failed in at least four consecutive
+      runs. No role change. Next focus: the per-issue report lines (absent from every
+      log), PR bodies against the owner's picks, and whether the post-#4007 no-text-
+      while-waiting wording removes the status-line friction.

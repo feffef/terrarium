@@ -8,20 +8,13 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Gets helper-agent work landed without stray worktrees: every recent PR it
-    covered is on main and nothing was reverted. It has no fallback when a stopped
-    builder cannot be resumed, and its first dispatch is often blocked until it
-    reads the Skill.
+    Its rules for writing briefs and checking that agents' work landed held: all
+    recent merged work is on main and nothing was stranded. Agents still trip its
+    guard on the first call, and relayed subagent figures are sometimes not
+    rechecked.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 10 runs, 40 non-users ruled out. Unverified, n=1:
-      session_013zxzeT84bc5MXpkCAApyxA told the Journal agent to push before
-      code-review, against the unpushed hand-back rule; the Glass Box agent's
-      push was then denied, and the owner approved it. No stranded worktrees.
-      Grade/role unchanged (essential).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 10 runs, all PRs merged. Verified: §5 check:worktrees absent from session_013zxzePnfDGz3F3p9spej9f, session_013zxzeQUV6c2tzkFzv3WgiY, session_013zxzeRoWcNj4VhbkkjybNG (repeat of the 10-26 note); filed #2721. Unverified, n=1: §3 "it pushes once a review is clean" vs lead pushing (session_013zxzePnfDGz3F3p9spej9f). About 55 save-handback calls in session_013zxzeQUV6c2tzkFzv3WgiY (cost only). Dispatch-read guard still fires first. Grade/role unchanged (essential).
@@ -519,3 +512,41 @@ observations:
       dispatching one replacement at that path. Grade essential unchanged. Next focus:
       sections 2, 7 and the Stranding rules from raw events; whether a Skill-tool load
       explains the docsRead gap; and post-#3996 brief quality over more runs.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 25 runs (12-07T02:07Z to 12-10T00:15Z) from log fields only,
+      so run-level claims are self-reported; sections 2 and 7 cannot be graded from
+      logs and section 7 was not exercised. SKILL.md changed in the window: cdd6b1a14
+      (12-08 13:23Z, merging prune 9d8d6f583) rewrote section 3's opening and moved
+      the CLAUDE.md-asks, size-ceiling, ADR, paste-in and refuse-with-proof lines into
+      it; nine runs started after that and the other sixteen are graded on the earlier
+      text. Trial-damage check: no major or blocker friction in the nine post-change
+      runs where a brief lacked something the cut text had asked for. Session RXkq's
+      first claim-check brief went out with literal $PAGES unfilled, but "every {…}
+      filled" survives in the new text, so the lead skipped a surviving rule; session
+      SeVA's moderate friction (a writer and a checker both passed a false claim about
+      a scrolling box clipping its focus ring until a Standards reviewer doubted it)
+      is a gap in checker briefs for browser-behaviour claims, not a cut rule. Role
+      and gist current. Delivery held: PRs 4022, 4013, 4014, 4011, 4012, 4010, 4006,
+      4008, 4004, 4002, 3996 and 4015 each appear as a merge commit in git log
+      origin/main and #4007 as 42b44eaf6; git worktree list shows only the main
+      checkout, so nothing is stranded; no revert. Non-using sessions: three new ones
+      ruled out (harvest dispatched nothing; prune-trial and audit-docs followed the
+      Skill with SKILL.md in docsRead); eleven older ones were not re-read. Known
+      repeats, counted from frictions and approximate: the dispatch-read guard denied
+      the first Agent call in 6 of 25 runs, three of them from naming the scratch
+      placeholder literally; relayed or unchecked subagent values in five runs;
+      ledger-only PRs of 51 to 57 files costing two review agents each (about 150k to
+      170k tokens); the Stop hook forcing commits while subagents ran (eight times in
+      session Nter); a late git-conventions read in about five runs; SendMessage
+      resume failure for isolated builders, n=3, tracked by open #4003, with reviewers
+      resuming fine. New, n=1: visitor briefs filled by hand with a throwaway script
+      (visitor-loop's problem); two builders started on a worktree-agent branch rather
+      than the branch the brief named. This audit itself hit the guard on all 15 first
+      calls. Idea kept: add one line to section 3, "a brief never names a {…}
+      placeholder, even to describe it; the dispatch guard denies it", because three
+      runs lost a call or two to it. Grade essential unchanged: no new evidence moving
+      it. Next focus: sections 2 and 7 and Stranding from raw events, whether false-
+      claim passes like SeVA's need a checker-brief rule, post-cdd6b1a brief quality
+      over more clear-backlog-build runs, and the docsRead gap (about half of
+      dispatching runs do not list the SKILL.md).
