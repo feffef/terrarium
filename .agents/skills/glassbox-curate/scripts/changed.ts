@@ -1,5 +1,5 @@
 // The guide lines added since the commit the review ran on (SKILL.md, Land 4): the sentences that
-// must go back through Write and Check before the push. Every run skipped it by hand.
+// must go back through Write and Check before the push.
 // Usage: pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <reviewed commit>
 import { execFileSync } from 'node:child_process'
 import { fail, root, runIfMain } from '../../../../scripts/lib/cli.ts'
