@@ -2,11 +2,14 @@ name: fact-check-passed-false-claim
 surface: safe
 summary: "A fact-check or claim-check step marked a false or loosely sourced claim ok and a later reviewer caught it. see: drafts-caught-by-fact-check (The check worked and caught the draft's wrong fact.)"
 cause: "The claim checker verified a draft's claim against a source it read loosely (a code comment, an owner login, a count) or never ran the behaviour, so the false statement passed the check and only a Standards or Spec review caught it. Signals: 'both passed', 'the fact-check marked ok', 'Spec review caught'. Distinct from drafts-caught-by-fact-check, where the check worked."
-status: tracked
-ref: "#4025 doc fix PR (claim checks run behaviour claims; human vs agent by authorship marker)"
+status: open
 related:
   - entry: drafts-caught-by-fact-check
     rule: That entry is a draft's wrong fact caught by the fact-check as designed; here the check itself passed it and a later review caught it.
+fixes:
+  - pr: 4025
+    date: "2026-12-10"
+    summary: "Claim-check briefs now say a behaviour claim is run, not read from a comment, and human vs agent is settled by the authorship marker (ADR-0017), not the owner login."
 occurrences:
   - session: session_013zxzeSeVAoqqs6YoWVyhXk
     date: "2026-12-09"
