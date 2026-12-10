@@ -59,8 +59,8 @@ The only thing that decides the mode is whether the invocation has an argument.
    or a move between Subjects, a change to this Skill, the `glassbox-lesson`
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
-7. Every run does every step; a small change skips none. Two lanes skip one
-   each. A rename or move-only run skips the writer and records
+7. Every run does every step that applies to its change; a small change skips
+   none. Only two lanes skip anything, one step each. A rename or move-only run skips the writer and records
    `writer: "no: rename-only"`; it owes a word-level diff showing only link
    lines changed, a link grep, the gate and a review. A cut-only run (it only
    removes text) skips step 3's whole-Subject read: it reads the focus page and
@@ -85,7 +85,8 @@ Loop only: run `date -u +%s` and note it; step 8's clock starts here. Then run
 prints the run entry's skeleton, the open PRs, the memory page, the recent runs
 and the page-check warnings. Read its output whole, never through `head` (if it
 is saved to a file, read that file), then each guide index file it names whole,
-one Read per file; the whole guide must be in view to decide what to link.
+one Read per file. Never skip or shorten the index read: the whole guide must
+be in view to decide what to link.
 
 **Done when** every file above is read in full, and you know the open PRs and
 the memory page's items.
@@ -213,7 +214,7 @@ every changed page.
    owner decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
    `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
-4. Follow `docs/agents/pr-workflow.md`, "Review before opening the PR", always
+4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening the PR", always
    with the `code-review` call, never the own read of a simple change. Its
    standards are the Lesson contract, writing-pages.md, owner-decisions.md and
    the glassbox-content rule, without the code-smell baseline; say the page
