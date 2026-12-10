@@ -475,7 +475,8 @@ describe('simpleChangeRefusal() (#3483)', () => {
     })
 
     it('accepts the verdict commit 664cda522 shape: a deleted trial and a ledger edit', () => {
-      expect(simpleChangeRefusal([file('.agents/prune-trials/t.yml', 0, 26, 'removed'), ledger(1, 2)])).toBeNull()
+      const edit = file('layers/journal/content/current/frictions/f1.yml', 2, 0)
+      expect(simpleChangeRefusal([file('.agents/prune-trials/t.yml', 0, 26, 'removed'), edit])).toBeNull()
     })
 
     it('counts only the non-exempt files and lines of a mixed PR', () => {
@@ -483,6 +484,10 @@ describe('simpleChangeRefusal() (#3483)', () => {
       expect(simpleChangeRefusal([file('a.md', 3), file('b.md', 3), file('c.md', 1), ledger(1)])).toMatch(/3 files/)
       expect(simpleChangeRefusal([file('a.md', 11), ledger(1)])).toMatch(/11 lines/)
       expect(simpleChangeRefusal([trial, file('a.md', 3)])).toBeNull()
+    })
+
+    it('exempts a deleted ledger file', () => {
+      expect(simpleChangeRefusal([ledger(1, 0, 'removed')])).toBeNull()
     })
 
     it('exempts a trial file only when deleted', () => {

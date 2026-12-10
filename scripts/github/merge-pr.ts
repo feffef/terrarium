@@ -174,11 +174,10 @@ const TRIAL_FILE_RE = /^\.agents\/prune-trials\/[^/]+\.yml$/
 
 /** A Friction Ledger file the PR edits or deletes, or a prune-trial file it
  *  deletes: machine-written bulk that counts toward neither cap (#3977, #3959).
- *  An added or renamed one is not exempt. */
+ *  Added, renamed and copied files are refused before this runs. */
 function exemptFromCaps(f: PrFile): boolean {
-  if (f.previousFilename) return false
   if (TRIAL_FILE_RE.test(f.filename)) return f.status === 'removed'
-  return LEDGER_FILE_RE.test(f.filename) && ['modified', 'removed'].includes(f.status ?? '')
+  return LEDGER_FILE_RE.test(f.filename)
 }
 
 /** Why `files` fail the countable part of `pr-workflow.md`'s simple-change
