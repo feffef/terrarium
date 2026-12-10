@@ -34,7 +34,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 ### Too long
 
-- *ARIA* (`web-standards/30.aria.md`) is over the soft word limit. Its new scrollable-region material is a second idea (keyboard focus on an overflow box) beside the roles and states; split it into its own short page in a Web standards Subject (waits for the owner), or cut the gallery, Atlas and Marquee sentence in In Terrarium.
+- *ARIA* (`web-standards/30.aria.md`, 1978 words) is over the soft word limit. Split the scrollable-region material (keyboard focus on an overflow box) into its own Lesson, *Scrollable regions*, after it in Web standards (waits for the owner): the concept bullet, the In Terrarium paragraphs with the `lesson.ts` excerpt, the Why bullet on code-block focus, the focus-ring watch bullet and the Try it `<pre>` paragraph move (about 600 words); ARIA keeps a one-line pointer and a Where next link, dropping to about 1400.
 
 ### Soft decisions
 
