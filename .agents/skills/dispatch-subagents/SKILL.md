@@ -108,6 +108,9 @@ memory, risking a duplicate branch or lost local commits.
   spell out the check it must run. Its later replies follow the §3 save rule.
 - A hand-back after a resume may be the earlier report delivered late: wait for
   the next notification before re-sending, and verify the work against git.
+- Only if `SendMessage` refuses an isolated workflow agent (worktree not
+  recorded), use `clear-backlog` §3's plain-`Agent` fallback; the branch's
+  `entry.json` holds its entry and worktree.
 
 ## 7. Another session is not a subagent
 
