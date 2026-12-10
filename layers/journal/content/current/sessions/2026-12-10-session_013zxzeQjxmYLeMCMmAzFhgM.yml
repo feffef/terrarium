@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeQjxmYLeMCMmAzFhgM
 startedAt: 2026-12-10T02:07:00Z
-endedAt: 2026-12-10T02:29:35Z
+endedAt: 2026-12-10T02:36:22Z
 kind: autonomous
 goal: "Scheduled run: turn the latest session frictions into fixes"
-status: in-review
-outcome: "Doc fix #4025 and ledger PR #4026 merged, regression issue #4024 filed; closing ledger PR in flight"
-summary: Scheduled frictions-to-fixes run, no human prompts. A survey subagent appended 45 occurrences, opened one ledger entry (fact-check-passed-false-claim) and committed the ledger. I filed regression issue 4024 for ledger-yaml-hand-edit-errors, had a design agent and a sonnet builder produce a three-line doc fix, ran code-review, applied two of its judgement calls, and merged PR 4025 once CI was green. Ledger PR 4026 is open with its gate green; the closing status-only ledger PR (record the 4025 fix) and the final log are still to do. Every action was agent-initiated under the Skill.
+status: completed
+outcome: "Doc fix #4025, ledger PRs #4026 and #4027 merged; regression issue #4024 filed"
+summary: Scheduled frictions-to-fixes run, no human prompts. A survey subagent appended 45 occurrences, opened one ledger entry (fact-check-passed-false-claim) and committed the ledger. I filed regression issue 4024 for ledger-yaml-hand-edit-errors, had a design agent and a sonnet builder produce a three-line doc fix, ran code-review, applied two of its judgement calls, and merged PR 4025 once CI was green. Ledger PR 4026 merged after review; the closing status-only ledger PR 4027 recorded the 4025 fix and merged. Every action was agent-initiated under the Skill.
 prs:
   - "4025"
   - "4026"
+  - "4027"
 docsRead:
   - path: .agents/skills/digest/SKILL.md
     reason: (read before editing)
@@ -81,17 +82,18 @@ frictions:
   - description: Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents.
     solution: Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry.
     severity: minor
-durationSec: 1355
+durationSec: 1762
 models:
-  claude-sonnet-5-5: 139
+  claude-sonnet-5-5: 157
 toolCounts:
-  Bash: 49
+  Bash: 55
   Agent: 8
-  Skill: 5
+  Skill: 7
   Read: 2
   Edit: 2
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  ReadNotifications: 4
+  PushNotification: 1
 filesEdited:
   - .agents/skills/digest/SKILL.md
   - .agents/skills/glassbox-curate/SKILL.md
@@ -442,48 +444,48 @@ subagents:
     durationSec: 648
     toolCalls: 37
     modelCalls: 34
-    tokenShare: 23.3
+    tokenShare: 21.1
   - type: general-purpose
     task: Design fix for fact-check friction
     durationSec: 56
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.9
+    tokenShare: 3.5
   - type: general-purpose
     task: Build doc fix for fact-check friction
     model: sonnet
     durationSec: 99
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 4.1
+    tokenShare: 3.7
   - type: general-purpose
     task: Standards review of doc fix
     model: sonnet
     durationSec: 19
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review of doc fix
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.5
+    tokenShare: 1.3
   - type: general-purpose
     task: Standards review of ledger PR
     model: sonnet
     durationSec: 27
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3.2
+    tokenShare: 2.9
   - type: general-purpose
     task: Spec review of ledger PR
     model: sonnet
     durationSec: 49
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 4
+    tokenShare: 3.7
 gitBranch: claude/eager-ptolemy-adwcq4
 entrypoint: remote_trigger
 cliVersion: 2.1.341
