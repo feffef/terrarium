@@ -10,7 +10,7 @@
 //     (also writes the issue list to PATH.issues.json, which `digest` reads)
 //   tsx .agents/skills/harvest/scripts/harvest.ts list <extract.json>
 //   tsx .agents/skills/harvest/scripts/harvest.ts block <extract.json> <n> [n...]
-//   tsx .agents/skills/harvest/scripts/harvest.ts digest [--extract <extract.json>]
+//   tsx .agents/skills/harvest/scripts/harvest.ts digest [--extract <extract.json>] [--all]
 //   tsx .agents/skills/harvest/scripts/harvest.ts check-clusters <harvest-checks.md> --extract <extract.json>
 //   tsx .agents/skills/harvest/scripts/harvest.ts check-body <body-file> --extract <extract.json> [--title T]
 //   tsx .agents/skills/harvest/scripts/harvest.ts check-posted <issue-number> <body-file>
@@ -258,7 +258,11 @@ export interface DigestIssue extends IssueBody {
   title: string
   state: string
   state_reason?: string | null
+  closed_at?: string | null
 }
+
+/** `digest` leaves out issues closed `completed` longer ago than this, unless `--all`. */
+export const DIGEST_COMPLETED_DAYS = 30
 
 export interface DigestSources {
   rulings: { file: string; text: string }[]
@@ -268,8 +272,13 @@ export interface DigestSources {
 
 /** Everything step 3 judges clusters against, for the model to read whole: the owner's
  *  rulings, every issue title with its state and close reason, every Ledger summary.
- *  No keyword matching, so no cut can hide a hit (#3681). */
-export function digestReport(src: DigestSources): string {
+ *  No keyword matching, so no cut can hide a hit (#3681). With `completedSince`, an issue
+ *  closed `completed` before it is left out: the bulk of the tracker, and its topics are
+ *  settled (#4005). */
+export function digestReport(src: DigestSources, completedSince?: number): string {
+  const old = (i: DigestIssue) =>
+    completedSince !== undefined && i.state === 'closed' && i.state_reason === 'completed' && !!i.closed_at && Date.parse(i.closed_at) < completedSince
+  const issues = src.issues.filter((i) => !old(i))
   const section = (name: string, found: string[]) => [`${name}:`, ...(found.length ? found : ['  (none)'])]
   return [
     ...section(
@@ -278,7 +287,7 @@ export function digestReport(src: DigestSources): string {
     ),
     ...section(
       'tracker',
-      [...src.issues].sort((a, b) => b.number - a.number).map((i) => `#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`),
+      [...issues].sort((a, b) => b.number - a.number).map((i) => `#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`),
     ),
     ...section('ledger', src.frictions.map((f) => `${f.file}: ${f.summary}`)),
   ].join('\n')
@@ -295,6 +304,9 @@ export function loadIssues<T>(extract: string | undefined, fetch: () => T[]): T[
 /** The tests of step 3, and the fields a cluster record carries. */
 const TESTS = ['unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifying', 'unacted'] as const
 
+/** The stop reasons step 2 allows; the last two are checked against the file. */
+const STOPS = ['quota', '30 clusters', 'list exhausted']
+
 /** What is wrong with the per-cluster record (empty: fine). A cluster is a `## ` block of
  *  `field: value` lines. An open one holds evidence for every test (`simplifying` only
  *  when workflow); a dropped one holds the evidence of the test it failed. */
@@ -302,8 +314,12 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
   const problems: string[] = []
   const [preamble, ...blocks] = text.split(/^## /m)
   if (!blocks.length) return ['no "## " cluster blocks']
-  // Without a recorded reason a run can quit clustering early unnoticed (#3396).
-  if (!/^stopped:[ \t]*\S/m.test(preamble!)) problems.push('no "stopped:" reason line before the first cluster')
+  // Without a recorded reason a run can quit clustering early unnoticed (#3396, #3729).
+  const stop = /^stopped:[ \t]*(.*\S)[ \t]*$/m.exec(preamble!)?.[1]
+  if (stop === undefined) problems.push('no "stopped:" reason line before the first cluster')
+  else if (!STOPS.includes(stop)) problems.push(`stopped: must be one of ${STOPS.join(' | ')}`)
+  else if (stop === '30 clusters' && blocks.length !== 30) problems.push(`stopped: 30 clusters, but the file has ${blocks.length} "## " blocks`)
+  const covered = new Set<number>()
   blocks.forEach((block, i) => {
     const f = new Map<string, string>()
     for (const l of block.split(/\r?\n/).slice(1)) {
@@ -316,6 +332,7 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
     const ns = (f.get('entries') ?? '').split(',').map((n) => Number(n.trim()))
     if (!f.has('entries') || ns.some((n) => !sessionOf.has(n))) problems.push(`${at}: entries must be comma-separated entry numbers of the extract (e.g. "3, 7")`)
     else {
+      ns.forEach((n) => covered.add(n))
       const found = new Set(ns.map((n) => sessionOf.get(n))).size
       if (Number(f.get('sessions')) !== found) problems.push(`${at}: found ${found} distinct sessions behind the entries; sessions must be that count`)
     }
@@ -327,6 +344,10 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
     const need = verdict === 'open' ? TESTS.filter((t) => t !== 'simplifying' || label === 'workflow') : dropped ? [dropped] : []
     for (const t of need) if (!f.has(t)) problems.push(`${at}: no "${t}:" evidence`)
   })
+  if (stop === 'list exhausted') {
+    const missing = [...sessionOf.keys()].filter((n) => !covered.has(n))
+    if (missing.length) problems.push(`stopped: list exhausted, but no cluster holds entries ${missing.join(', ')}`)
+  }
   return problems
 }
 
@@ -448,7 +469,8 @@ function cmdDigest(argv: string[]): void {
   })
   const ledger = 'layers/journal/content/current/frictions'
   const frictions = readdirSync(join(root, ledger)).map((f) => ({ file: `${ledger}/${f}`, summary: summaryOf(readFileSync(join(root, ledger, f), 'utf8')) }))
-  console.log(digestReport({ rulings, issues, frictions }))
+  const since = argv.includes('--all') ? undefined : Date.now() - DIGEST_COMPLETED_DAYS * 86_400_000
+  console.log(digestReport({ rulings, issues, frictions }, since))
 }
 
 function readExtract(path: string): { entries: Entry[] } {

@@ -40,6 +40,9 @@ fixes:
   - pr: 3750
     date: "2026-11-28"
     summary: "harvest step 3 reads the digest in pages of about 200 lines."
+  - pr: 4033
+    date: "2026-12-10"
+    summary: "harvest digest prints issues closed completed only from the last 30 days (--all for the rest), step 3 runs list-merges-since with --merges-only, and check-clusters accepts only three verified stop forms."
 occurrences:
   - session: session_013zxzeP4F3aYSUT97sA7pou
     date: "2026-11-27"

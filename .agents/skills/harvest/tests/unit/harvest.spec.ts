@@ -348,7 +348,7 @@ describe('retro key', () => {
 
 describe('checkClusters()', () => {
   const ns = new Map([[1, 'a'], [2, 'b'], [3, 'b']])
-  const check = (text: string, sessions: Map<number, string>) => checkClusters(`stopped: quota filled\n${text}`, sessions)
+  const check = (text: string, sessions: Map<number, string>) => checkClusters(`stopped: quota\n${text}`, sessions)
   const open = (label: string, extra = '') =>
     `## c\nlabel: ${label}\nentries: 1, 2\nsessions: 2\nunbuilt: read x.ts\nunfiled: no match, title filter\nunrejected: none\nledger: none\nunacted: prs empty\n${extra}verdict: open\n`
 
@@ -375,7 +375,22 @@ describe('checkClusters()', () => {
 
   it('refuses a record with no stopped reason before the first cluster', () => {
     expect(checkClusters(open('product'), ns)).toEqual(['no "stopped:" reason line before the first cluster'])
-    expect(checkClusters(`stopped: 30 checked\n${open('product')}`, ns)).toEqual([])
+  })
+
+  it('accepts only the three stop forms', () => {
+    expect(checkClusters(`stopped: 30 checked\n${open('product')}`, ns).join()).toContain('stopped: must be one of')
+    expect(checkClusters(`stopped: quota\n${open('product')}`, ns)).toEqual([])
+  })
+
+  it('verifies "30 clusters" against the number of blocks', () => {
+    expect(checkClusters(`stopped: 30 clusters\n${open('product')}`, ns)).toEqual(['stopped: 30 clusters, but the file has 1 "## " blocks'])
+    expect(checkClusters(`stopped: 30 clusters\n${open('product').repeat(30)}`, ns)).toEqual([])
+  })
+
+  it('verifies "list exhausted" against every entry number of the extract', () => {
+    expect(checkClusters(`stopped: list exhausted\n${open('product')}`, ns)).toEqual(['stopped: list exhausted, but no cluster holds entries 3'])
+    const rest = '## d\nlabel: workflow\nentries: 3\nsessions: 1\nledger: entry z\nverdict: dropped ledger\n'
+    expect(checkClusters(`stopped: list exhausted\n${open('product')}${rest}`, ns)).toEqual([])
   })
 })
 
@@ -410,6 +425,21 @@ describe('digestReport()', () => {
   it('prints no cap: 300 issues all appear', () => {
     const issues = Array.from({ length: 300 }, (_, i) => ({ number: i + 1, title: 't', body: null, state: 'open' }))
     expect(digestReport({ ...sources, issues }).split('\n').filter((l) => l.startsWith('#'))).toHaveLength(300)
+  })
+
+  it('leaves out issues closed completed before the cutoff, and keeps every other kind', () => {
+    const at = (closed_at: string) => ({ closed_at })
+    const issues = [
+      { number: 1, title: 'old done', body: null, state: 'closed', state_reason: 'completed', ...at('2026-01-01T00:00:00Z') },
+      { number: 2, title: 'new done', body: null, state: 'closed', state_reason: 'completed', ...at('2026-12-01T00:00:00Z') },
+      { number: 3, title: 'old rejected', body: null, state: 'closed', state_reason: 'not_planned', ...at('2026-01-01T00:00:00Z') },
+      { number: 4, title: 'old dup', body: null, state: 'closed', state_reason: 'duplicate', ...at('2026-01-01T00:00:00Z') },
+      { number: 5, title: 'open', body: null, state: 'open' },
+    ]
+    const since = Date.parse('2026-11-10T00:00:00Z')
+    const tracker = (s?: number) => digestReport({ ...sources, issues }, s).split('\n').filter((l) => l.startsWith('#')).map((l) => l.split(':')[0])
+    expect(tracker(since)).toEqual(['#5 open', '#4 closed duplicate', '#3 closed not_planned', '#2 closed completed'])
+    expect(tracker()).toHaveLength(5)
   })
 
   it('says a source is empty', () => {
