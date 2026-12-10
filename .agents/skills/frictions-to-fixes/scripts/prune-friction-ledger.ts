@@ -5,8 +5,9 @@
 // Usage:
 //   tsx .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
 //     [--today YYYY-MM-DD]
-//   Edits `layers/journal/content/current/frictions/*.yml` in place and prints
-//   what it dropped. `--today` defaults to the current UTC date.
+//   A bare run prunes `layers/journal/content/current/frictions/*.yml` in place
+//   and prints what it dropped. `--today` defaults to the current UTC date.
+//   An unrecognised flag exits non-zero and edits nothing; `--help` prints usage.
 //   `--summary` edits nothing and prints one line per entry: name, state (the
 //   stored status, or with merged PRs and not `accepted` what the page shows:
 //   fix landed, likely fixed, still recurring with the count since the latest
@@ -301,7 +302,18 @@ export function routeReport(argv: string[], mode: ReportMode, report: { text: st
   return `prune-friction-ledger --${mode}: ${report.entries} entries, ${bytes} bytes, written to ${target}\n`
 }
 
+const USAGE = 'usage: prune-friction-ledger.ts [--today YYYY-MM-DD] | --summary|--candidates [--out PATH] | --move <session> <from> <to>\n'
+  + 'A bare run prunes the ledger in place.'
+const FLAGS = ['--move', '--today', '--summary', '--candidates', '--out']
+
 function main(): void {
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    console.log(USAGE)
+    return
+  }
+  // A typo must not fall through to the in-place prune.
+  const bad = process.argv.slice(2).find((a) => a.startsWith('-') && !FLAGS.includes(a))
+  if (bad) fail(`unknown flag ${bad}\n${USAGE}`)
   if (process.argv.includes('--move')) {
     const [session, from, to] = process.argv.slice(process.argv.indexOf('--move') + 1).map((a) => a.replace(/\.yml$/, ''))
     if (!session || !from || !to) fail('usage: --move <session> <from-entry> <to-entry>')
