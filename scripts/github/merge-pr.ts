@@ -188,9 +188,9 @@ export function simpleChangeRefusal(files: PrFile[]): string | null {
   if (larger.length) return `it adds, renames or copies ${larger.map((f) => f.filename).join(', ')}`
   const code = prFilePaths(files).filter((p) => NOT_SIMPLE_PATH_RE.test(p))
   if (code.length) return `it changes ${code.join(', ')}, a code, hook or workflow path`
-  files = files.filter((f) => !exemptFromCaps(f))
-  if (files.length > SIMPLE_MAX_FILES) return `it changes ${files.length} files, over ${SIMPLE_MAX_FILES}`
-  const lines = files.reduce((n, f) => n + Math.max(f.additions ?? Infinity, f.deletions ?? Infinity), 0)
+  const counted = files.filter((f) => !exemptFromCaps(f))
+  if (counted.length > SIMPLE_MAX_FILES) return `it changes ${counted.length} files, over ${SIMPLE_MAX_FILES}`
+  const lines = counted.reduce((n, f) => n + Math.max(f.additions ?? Infinity, f.deletions ?? Infinity), 0)
   return lines > SIMPLE_MAX_LINES ? `it changes ${lines} lines, over ${SIMPLE_MAX_LINES}` : null
 }
 
