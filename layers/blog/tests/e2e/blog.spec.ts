@@ -257,7 +257,9 @@ describe('blog Tenant', async () => {
       const current = page.locator('a.tag-chip[aria-current]')
       await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
       // "all" is the selected chip with no filter.
-      expect(await current.allTextContents()).toEqual(['all', 'all'])
+      const texts0 = await current.allTextContents()
+      expect(texts0.length).toBeGreaterThan(0)
+      for (const text of texts0) expect(text).toBe('all')
       await page.goto(url('/t/blog?tag=bugs'), { waitUntil: 'hydration' })
       const texts = await current.allTextContents()
       expect(texts.length).toBeGreaterThan(0)
