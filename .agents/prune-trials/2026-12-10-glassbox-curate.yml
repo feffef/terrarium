@@ -1,0 +1,31 @@
+problem: >
+  glassbox-curate runs skipped steps or ended the Loop early (ledger entries
+  `glassbox-curate-steps-skipped`, `glassbox-curate-read-first-skipped`;
+  #3507, #3634, #3574 and open #3876: PRs #3461, #3537, #3593, #3805, #3838
+  did not hold). The Skill kept restating its stop rule and rule 7 lanes, and
+  justifying the index read. Cut those restatements to one statement each
+  (stop rule in step 8, lanes in rule 7, I3 points to step 8's To stop,
+  7.4 tightened); every step and "Done when" line kept (+20 -22 lines,
+  `git diff --numstat`). Chosen after a search subagent this run read the
+  tracker (206 issues) and the corpus; ranked by prose mass among failed rules,
+  with nothing enforcing it in code. close-session/log-session were ranked
+  safer (merge-close-stop.ts) but are already goal-shaped and were trialled
+  and judged earlier.
+territory:
+  paths:
+    - .agents/skills/glassbox-curate/SKILL.md
+  keywords:
+    - glassbox-curate
+    - rename-only
+    - cut-only
+    - Loop stops
+opened: 2026-12-10
+proven: true
+check: >
+  Damage is a major or blocker Friction from a glassbox-curate run that
+  skipped a step (writer, claim checker, fresh reader, the whole-Subject or
+  index read, review) or stopped the Loop before step 8's conditions, and the
+  shortened step 8, rule 7 or step 1 text is why. Compare the shares of
+  `glassbox-curate-steps-skipped` and `glassbox-curate-read-first-skipped` with
+  `friction-rates.ts`. NOT damage: a run that ignored text the cut left intact
+  (a "Done when" line, the stop rule), or one that used a lane correctly.
