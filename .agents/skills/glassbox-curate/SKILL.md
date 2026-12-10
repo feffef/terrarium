@@ -188,7 +188,8 @@ links.
 ### 6. Check
 
 1. A separate sonnet claim checker checks every changed sentence against its
-   source, and a promoted draft's whole page. Unchanged text is `glassbox-update`'s job.
+   source (run any browser-behaviour claim in Chromium; a code comment is not
+   a source), and a promoted draft's whole page. Unchanged text is `glassbox-update`'s job.
 2. Run writing-pages.md's Check on every changed page.
 3. A fresh reader re-reads every changed page, as in step 4.
 4. If the change cuts text or a page: grep the guide for links, slugs and terms
