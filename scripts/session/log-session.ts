@@ -50,6 +50,7 @@ import {
   parseTranscript,
   readSubagentJsonls,
   stitch,
+  isTenantContent,
   shellReadScanOf,
   LAST_LANDED_FILE,
   SCRATCH_DIR,
@@ -832,7 +833,7 @@ export function reportReads(ctx: AuthorContext | undefined, log: (line: string) 
   const { trace, scan } = ctx
   const bySubagents = new Set(trace.docsReadBySubagents ?? [])
   const docs = [...new Set([...trace.filesRead, ...trace.docsReadViaShell])]
-    .filter((p) => isInstructionDoc(p) && !p.startsWith('.claude/rules/') && !bySubagents.has(p))
+    .filter((p) => (isInstructionDoc(p) || isTenantContent(p)) && !p.startsWith('.claude/rules/') && !bySubagents.has(p))
   if (trace.ruleLoads.length || docs.length) {
     log('')
     const ask = ruleUseAsk(

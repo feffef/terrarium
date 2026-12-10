@@ -938,11 +938,17 @@ export function foldSubagentTrace(
   folded.rulesFollowedUp = dedup([...trace.rulesFollowedUp, ...subs.flatMap((s) => s.rulesFollowedUp)])
   folded.adrHints = mergeAdrHints([...trace.adrHints, ...subs.flatMap((s) => s.adrHints.map((h) => ({ ...h, by: 'subagent' as const })))])
   const mainDocs = new Set([...trace.filesRead, ...trace.docsReadViaShell].map(canonicalizeInstructionPath))
-  folded.docsReadBySubagents = dedup(subs.flatMap((s) => [...s.filesRead, ...s.docsReadViaShell])).filter(
-    (p) => isInstructionDoc(p) && !mainDocs.has(canonicalizeInstructionPath(p)),
-  )
+  // Only a subagent's Read call counts a tenant page; shell reads stay instruction-only.
+  folded.docsReadBySubagents = dedup([
+    ...subs.flatMap((s) => s.filesRead.filter(isTenantContent)),
+    ...subs.flatMap((s) => [...s.filesRead, ...s.docsReadViaShell].filter(isInstructionDoc)),
+  ]).filter((p) => !mainDocs.has(canonicalizeInstructionPath(p)))
   return folded
 }
+
+/** A tenant's content page; the Journal's derived data is not one. */
+export const isTenantContent = (p: string): boolean =>
+  /^layers\/[^/]+\/content\//.test(p) && !/^layers\/journal\/content\/(?:current|archived)\/(?:sessions|frictions|skills|routines)\//.test(p)
 
 const seenRules = (loads: RuleLoad[], read: string[]) => [...loads.map((l) => l.rule), ...read]
 
