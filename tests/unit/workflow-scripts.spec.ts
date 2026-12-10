@@ -84,7 +84,8 @@ describe('clear-backlog-build (#3110)', () => {
 
   it('has the builder write the branch entry first and add its worktree last (#4003)', async () => {
     const p = (await run({ picks: ['p'], small: true })).calls[0]!.prompt
-    expect(p).toContain('`/d/fix-1-x/entry.json` first: exactly `{"name":"fix/1-x","issues":[1],"brief":"b","picks":["p"],"small":true}`')
+    expect(p).toContain('Before anything else')
+    expect(p).toContain('```json\n{"name":"fix/1-x","issues":[1],"brief":"b","picks":["p"],"small":true}\n```')
     expect(p).toContain('last step before replying, add `"worktree": "<your worktree root>"` to /d/fix-1-x/entry.json')
   })
 

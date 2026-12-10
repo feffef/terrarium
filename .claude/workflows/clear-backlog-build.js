@@ -92,7 +92,9 @@ function rules(b) {
 }
 
 // What a plain Agent needs to rebuild this branch's prompt; a script can't write files, so the builder does.
-const entry = ({ name, issues, brief, picks, cherryPick, answer, small }) => ({ name, issues, brief, picks, cherryPick, answer, small })
+const entry = ({ name, issues, brief, picks, cherryPick, question, answer, small }) => ({ name, issues, brief, picks, cherryPick, question, answer, small })
+// A fence longer than any backtick run in the JSON, so a brief's backticks can't close it.
+const fenced = s => { const f = '`'.repeat(Math.max(2, ...(s.match(/`+/g) || []).map(m => m.length)) + 1); return `${f}json\n${s}\n${f}` }
 
 function buildPrompt(b) {
   const start = b.worktree
@@ -100,7 +102,9 @@ function buildPrompt(b) {
     : fresh(b)
   return `You are the BUILD agent. ${common(b)}
 ## Task
-1. ${start} Then, with the Write tool, write \`${folder(b)}/entry.json\` first: exactly \`${JSON.stringify(entry(b))}\` (a resumed run reads it, #4003).
+0. Before anything else, with the Write tool, write \`${folder(b)}/entry.json\` with exactly this content (a resumed run reads it, #4003):
+${fenced(JSON.stringify(entry(b)))}
+1. ${start}
 2. Read .agents/skills/implement/SKILL.md with Read (it can't be invoked) and follow it, test-first with the tdd Skill (invoke it with the Skill tool) for a change with logic; you pick its seams, nobody can confirm them, and skip tdd for a content-only edit. Skip its code-review step: this workflow's reviewers do that next.
 3. Keep the change as small and plain as the brief allows.
 4. Run only the fast checks until they pass: ${FAST_CHECKS}. Record in ${folder(b)}/decisions.md each check you ran (e2e too) with its result, and each screenshot path with what it shows (only if you took any). ${e2eCheck(b)} Do not run \`pnpm gate:scoped\` now: review will likely change the code, and the gate runs once at the end. Commit. As your last step before replying, add \`"worktree": "<your worktree root>"\` to ${folder(b)}/entry.json.
