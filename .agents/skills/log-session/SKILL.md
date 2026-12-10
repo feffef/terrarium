@@ -87,6 +87,8 @@ ideas:                             # OPTIONAL — omit unless something sparked
   unrelated to your task** that confused you or cost you work (ADR-0029): name
   the `.claude/rules/` file, what you were on, and the narrower `paths` that
   would have spared you.
+- **A Skill step you skipped and disclosed is a friction** too; name the Skill
+  and the step.
 - **`summary` states plainly which work was human-instructed (a direct ask or
   explicit green-light) and which agent-initiated**; ADR-0003's approval rule
   depends on it.
