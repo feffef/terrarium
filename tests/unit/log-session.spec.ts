@@ -367,6 +367,10 @@ describe('reportReads (the names reported is picked from)', () => {
     expect(out).toContain('SHELL-READ-DETECTION')
   })
 
+  it('lists a tenant page the session read', () => {
+    expect(run(store([{ read: 'layers/atlas/content/prod/pages/fern.md' }])).join('\n')).toContain('layers/atlas/content/prod/pages/fern.md')
+  })
+
   it('says nothing at all when there is nothing to check', () => {
     expect(run(store(['echo hello', 'git status']))).toEqual([])
   })

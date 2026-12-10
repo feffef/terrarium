@@ -146,14 +146,14 @@ describe('foldSubagentTrace() — subagent work counts as the session\'s (issue 
     expect(foldSubagentTrace(parent, [], NO_ENV)).toBe(parent)
   })
 
-  // Rules and docs work the same way: a doc only a subagent read is marked.
-  it('marks a tenant page a subagent Read, not Journal derived data or a shell read', () => {
+  it('marks a tenant page a subagent Read, not Journal derived data', () => {
     const read = (file_path: string) => ({ type: 'tool_use', name: 'Read', input: { file_path } })
     const sub = [
       { type: 'user', sessionId: 'session_01ABC', cwd: '/repo', isSidechain: true, timestamp: '2026-07-06T10:01:00Z', message: { content: 'go' } },
       { type: 'assistant', isSidechain: true, timestamp: '2026-07-06T10:02:00Z', message: { content: [
         read('/repo/layers/atlas/content/prod/pages/fern.md'),
         read('/repo/layers/journal/content/current/sessions/x.yml'),
+        read('/repo/layers/journal/content/qa/frictions/x.yml'),
         read('/repo/layers/journal/content/current/pages/index.md'),
       ] } },
     ].map((r) => JSON.stringify(r)).join('\n')
@@ -161,6 +161,7 @@ describe('foldSubagentTrace() — subagent work counts as the session\'s (issue 
     expect(f.docsReadBySubagents).toEqual(['layers/atlas/content/prod/pages/fern.md', 'layers/journal/content/current/pages/index.md'])
   })
 
+  // Rules and docs work the same way: a doc only a subagent read is marked.
   it('marks an instruction doc only a subagent read, not one the parent read or a code file', () => {
     expect(folded.docsReadBySubagents).toEqual(['docs/agents/pr-workflow.md'])
     const entry = stitch({ session: 'session_01ABC', goal: 'g', status: 'completed', outcome: 'o', summary: 's', frictions: [] }, folded)
