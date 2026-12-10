@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeNmQGmuDt2U5VQtsqx
 startedAt: 2026-12-10T15:48:07Z
-endedAt: 2026-12-10T17:03:15Z
+endedAt: 2026-12-10T17:18:39Z
 kind: interactive
 goal: "Clear the issue backlog: triage, grill the owner, build and land fixes"
-status: completed
-outcome: "PRs #4039, #4040 and #4042 merged; #3977 and #3959 closed; #4003 and #3876 stay open on purpose"
-summary: "The owner invoked clear-backlog (human-instructed), then asked in a second prompt to also look at the non-Seedling issues the sweep had skipped (human-instructed). The sweep alone found only #4003 eligible; the owner's ask added #3977, #3959 and #3876 to explore. All four came back as grill; the owner answered Q1-Q6 (1c 2b 3c 4a 5 yes 6 yes). Agent-initiated: I labelled #4003, #3977 and #3959 ready-for-agent after those answers, dropped the stale title prefix on #3876, and grouped the work into four branches. Built: merge-pr-ledger-exemption (#3977 and #3959, Human-only, two review rounds, final nit fix awaiting re-check and gate), log-session wording for #3876 (gated; PR #4039 merged), build-persist-entry for #4003 (builder stopped: a workflow script cannot write files; Q7 asks the owner which route), and ledger-dangling-see-fix, which ended with no PR because the script already clears related items. SendMessage could not resume either isolated builder, the very failure #4003 describes, so I used clear-backlog 3's plain-Agent fallback. After Q7 (a) the #4003 build landed as PR #4042 together with the dispatch-subagents pointer the owner approved in chat (agent-initiated edit of trial-covered text only after that go-ahead). #4040 and #4042 were merged by the owner. Retro replies from one builder and three reviewers are in the frictions below."
+status: in-review
+outcome: "PRs #4039, #4040 and #4042 merged; #3977 and #3959 closed; PR #4046 (the #3876 step 7.4 helper script) awaits CI and merge; #4003 stays open on purpose"
+summary: "After the first report the owner asked whether the pointer edit really hurt the trial, then told me in chat to build the #3876 step 7.4 helper script now (human-instructed); it became PR #4046 with the trial overlap waived by the owner. The owner invoked clear-backlog (human-instructed), then asked in a second prompt to also look at the non-Seedling issues the sweep had skipped (human-instructed). The sweep alone found only #4003 eligible; the owner's ask added #3977, #3959 and #3876 to explore. All four came back as grill; the owner answered Q1-Q6 (1c 2b 3c 4a 5 yes 6 yes). Agent-initiated: I labelled #4003, #3977 and #3959 ready-for-agent after those answers, dropped the stale title prefix on #3876, and grouped the work into four branches. Built: merge-pr-ledger-exemption (#3977 and #3959, Human-only, two review rounds, final nit fix awaiting re-check and gate), log-session wording for #3876 (gated; PR #4039 merged), build-persist-entry for #4003 (builder stopped: a workflow script cannot write files; Q7 asks the owner which route), and ledger-dangling-see-fix, which ended with no PR because the script already clears related items. SendMessage could not resume either isolated builder, the very failure #4003 describes, so I used clear-backlog 3's plain-Agent fallback. After Q7 (a) the #4003 build landed as PR #4042 together with the dispatch-subagents pointer the owner approved in chat (agent-initiated edit of trial-covered text only after that go-ahead). #4040 and #4042 were merged by the owner. Retro replies from one builder and three reviewers are in the frictions below."
 prs:
   - "4039"
   - "4040"
   - "4042"
+  - "4046"
 docsRead:
   - path: .agents/skills/auto-triage/SKILL.md
     reason: (no reason given)
@@ -34,6 +35,12 @@ docsRead:
     reason: (read before editing)
   - path: tests/unit/workflow-scripts.spec.ts
     reason: (read before editing)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (read before editing)
+  - path: .agents/skills/glassbox-curate/scripts/plain.ts
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/tests/unit/plain.spec.ts
+    reason: (no reason given)
   - path: .agents/skills/log-session/SKILL.md
     reason: (read before editing)
   - path: scripts/github/merge-pr.ts
@@ -49,8 +56,6 @@ docsRead:
   - path: .agents/skills/triage/SKILL.md
     reason: (no reason given)
   - path: .agents/prune-trials/2026-12-10-glassbox-curate.yml
-    reason: (no reason given)
-  - path: .agents/skills/glassbox-curate/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/clear-backlog/SKILL.md
     reason: (no reason given)
@@ -114,27 +119,33 @@ frictions:
   - description: The sweep's idempotency rule skipped three non-Seedling issues whose last comment was an agent's; the owner had to ask me to look at them, which cost a second explore run.
     solution: clear-backlog 1 could list skipped non-Seedling issues with their last-comment author so the owner can pull them in at once.
     severity: minor
-durationSec: 4508
+  - description: "GitHub returned 500 with an empty body on PR creation for #4046 seven times over about four minutes before it succeeded; each failed call printed only 'unexpected end of JSON input'."
+    solution: Check the HTTP status with gh api -i and retry with backoff; github-integration.md covers 5xx but not this misleading message.
+    severity: minor
+durationSec: 5432
 models:
-  claude-sonnet-5-5: 323
+  claude-sonnet-5-5: 399
 toolCounts:
-  Bash: 82
+  Bash: 102
   Read: 10
-  Skill: 6
+  Skill: 7
   mcp__claude-code-remote__get_session: 1
-  Workflow: 6
+  Workflow: 8
   ReadNotifications: 17
   ToolSearch: 2
   PushNotification: 2
-  SendMessage: 17
-  Agent: 5
-  mcp__claude-code-remote__subscribe_pr_activity: 3
+  SendMessage: 24
+  Agent: 6
+  mcp__claude-code-remote__subscribe_pr_activity: 4
   Edit: 2
-  Write: 2
+  Write: 3
 filesEdited:
   - .agents/skills/dispatch-subagents/SKILL.md
   - .claude/workflows/clear-backlog-build.js
   - tests/unit/workflow-scripts.spec.ts
+  - .agents/skills/glassbox-curate/scripts/changed.ts
+  - .agents/skills/glassbox-curate/tests/unit/changed.spec.ts
+  - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/log-session/SKILL.md
   - scripts/github/merge-pr.ts
   - tests/unit/merge-pr.spec.ts
@@ -164,7 +175,7 @@ adrHints:
     by: subagent
   - adr: 27
     via: path
-    readAfter: false
+    readAfter: true
     by: subagent
   - adr: 4
     via: path
@@ -179,7 +190,6 @@ docsReadBySubagents:
   - .agents/skills/triage/SKILL.md
   - .agents/skills/prune-trial/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
-  - .agents/skills/glassbox-curate/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -344,6 +354,8 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
     reported: []
   - by: general-purpose
     subagent: 6
@@ -371,8 +383,21 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 9
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -395,19 +420,6 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: native
         trigger: docs/adr/0005-skill-model.md
-    reported: []
-  - by: general-purpose
-    subagent: 9
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: general-purpose
     subagent: 10
@@ -439,10 +451,29 @@ ruleUse:
         trigger: docs/agents/git-conventions.md
       - rule: .claude/rules/adr-0005.md
         via: native
-        trigger: .agents/skills/log-session/SKILL.md
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
     reported: []
   - by: workflow-subagent
-    subagent: 12
+    subagent: 13
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -455,31 +486,12 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0027.md
         via: native
-        trigger: .agents/skills/implement/SKILL.md
+        trigger: docs/agents/git-conventions.md
       - rule: .claude/rules/adr-0005.md
         via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0004-human-merge.md
-        via: native
-        trigger: scripts/github/merge-pr.ts
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: docs/adr/0004-objective-safety-gate.md
+        trigger: .agents/skills/log-session/SKILL.md
     reported: []
   - by: general-purpose
-    subagent: 13
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 14
     answered: false
     loads:
@@ -492,7 +504,7 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 15
     answered: false
     loads:
@@ -517,14 +529,20 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .claude/workflows/clear-backlog-build.js
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: scripts/github/merge-pr.ts
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 17
     answered: false
     loads:
@@ -536,17 +554,8 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0015.md
-        via: native
-        trigger: .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 18
     answered: false
     loads:
@@ -559,7 +568,7 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 19
     answered: false
     loads:
@@ -597,12 +606,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: docs/agents/git-conventions.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/log-session/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 22
@@ -616,18 +619,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0004-human-merge.md
-        via: native
-        trigger: scripts/github/merge-pr.ts
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: docs/adr/0004-objective-safety-gate.md
     reported: []
   - by: workflow-subagent
     subagent: 23
@@ -654,9 +645,197 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/workflows/clear-backlog-build.js
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 25
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
+    reported: []
+  - by: workflow-subagent
+    subagent: 26
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 27
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 28
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 29
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 30
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: scripts/github/merge-pr.ts
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 31
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 32
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 33
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 34
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 35
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 36
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -685,7 +864,7 @@ ruleUse:
         trigger: layers/journal/content/current/frictions/workflow-builder-resume-fails.yml
     reported: []
   - by: workflow-subagent
-    subagent: 26
+    subagent: 37
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -714,7 +893,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 27
+    subagent: 38
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -727,7 +906,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 28
+    subagent: 39
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -752,7 +931,7 @@ ruleUse:
         trigger: docs/adr/0005-skill-model.md
     reported: []
   - by: workflow-subagent
-    subagent: 29
+    subagent: 40
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -765,7 +944,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 30
+    subagent: 41
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -796,7 +975,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 31
+    subagent: 42
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -829,7 +1008,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 32
+    subagent: 43
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -862,223 +1041,298 @@ subagents:
     durationSec: 326
     toolCalls: 19
     modelCalls: 16
-    tokenShare: 2.4
+    tokenShare: 1.8
   - task: Fix log-session review nit
     durationSec: 60
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.4
+    tokenShare: 1
   - task: Fix persist-entry review findings
     durationSec: 333
     toolCalls: 19
     modelCalls: 16
-    tokenShare: 2.6
+    tokenShare: 1.9
   - task: Standards review of pointer line
     durationSec: 12
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 0.9
   - task: Spec review of pointer line
     durationSec: 14
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 0.9
+  - task: Fix glassbox 7.4 review findings
+    durationSec: 222
+    toolCalls: 17
+    modelCalls: 16
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec merge-pr-ledger-exemption r1
     model: claude-sonnet-5-5
     durationSec: 102
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.7
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec build-persist-entry r1
     model: claude-sonnet-5-5
     durationSec: 367
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.8
+    tokenShare: 1.4
   - type: general-purpose
     task: Standards merge-pr-ledger-exemption r2
     model: claude-sonnet-5-5
     durationSec: 54
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build build-persist-entry
     model: claude-sonnet-5-5
     durationSec: 67
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 2.8
+    tokenShare: 2.1
   - type: general-purpose
     task: Both log-session-skipped-step-friction r1
     model: claude-sonnet-5-5
     durationSec: 3171
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.6
+    tokenShare: 1.2
+  - type: workflow-subagent
+    task: build glassbox-7-4-changed-sentences
+    model: claude-sonnet-5-5
+    durationSec: 72
+    toolCalls: 33
+    modelCalls: 17
+    tokenShare: 2.2
   - type: general-purpose
     task: Standards merge-pr-ledger-exemption r1
     model: claude-sonnet-5-5
     durationSec: 103
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.8
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build log-session-skipped-step-friction
     model: claude-sonnet-5-5
     durationSec: 36
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.9
+    tokenShare: 1.4
+  - type: general-purpose
+    task: Spec glassbox-7-4-changed-sentences r1
+    model: claude-sonnet-5-5
+    durationSec: 94
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 1.3
+  - type: general-purpose
+    task: Standards glassbox-7-4-changed-sentences r1
+    model: claude-sonnet-5-5
+    durationSec: 94
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 1.8
   - type: workflow-subagent
     task: build merge-pr-ledger-exemption
     model: claude-sonnet-5-5
     durationSec: 67
     toolCalls: 27
     modelCalls: 13
-    tokenShare: 2.4
+    tokenShare: 1.8
+  - type: general-purpose
+    task: Standards glassbox-7-4-changed-sentences r2
+    model: claude-sonnet-5-5
+    durationSec: 57
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 0.8
+  - type: general-purpose
+    task: Spec glassbox-7-4-changed-sentences r2
+    model: claude-sonnet-5-5
+    durationSec: 58
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards build-persist-entry r1
     model: claude-sonnet-5-5
     durationSec: 368
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 2.5
+    tokenShare: 1.9
   - type: workflow-subagent
     task: Standards merge-pr-ledger-exemption r2
     model: claude-sonnet-5-5
     durationSec: 9
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Spec merge-pr-ledger-exemption r2
     model: claude-sonnet-5-5
     durationSec: 8
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
+  - type: workflow-subagent
+    task: Standards glassbox-7-4-changed-sentences r2
+    model: claude-sonnet-5-5
+    durationSec: 12
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.4
+  - type: workflow-subagent
+    task: Spec glassbox-7-4-changed-sentences r2
+    model: claude-sonnet-5-5
+    durationSec: 16
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 0.5
   - type: workflow-subagent
     task: build build-persist-entry
     model: claude-sonnet-5-5
     durationSec: 12
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1
   - type: workflow-subagent
     task: build ledger-dangling-see-fix
     model: claude-sonnet-5-5
     durationSec: 24
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 2
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Spec merge-pr-ledger-exemption r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Both log-session-skipped-step-friction r1
     model: claude-sonnet-5-5
     durationSec: 9
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Standards merge-pr-ledger-exemption r1
     model: claude-sonnet-5-5
     durationSec: 15
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build log-session-skipped-step-friction
     model: claude-sonnet-5-5
     durationSec: 36
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.9
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build merge-pr-ledger-exemption
     model: claude-sonnet-5-5
     durationSec: 67
     toolCalls: 27
     modelCalls: 13
-    tokenShare: 2.4
+    tokenShare: 1.8
+  - type: workflow-subagent
+    task: build glassbox-7-4-changed-sentences
+    model: claude-sonnet-5-5
+    durationSec: 72
+    toolCalls: 33
+    modelCalls: 17
+    tokenShare: 2.2
+  - type: workflow-subagent
+    task: Spec glassbox-7-4-changed-sentences r1
+    model: claude-sonnet-5-5
+    durationSec: 16
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.4
+  - type: workflow-subagent
+    task: Standards glassbox-7-4-changed-sentences r1
+    model: claude-sonnet-5-5
+    durationSec: 12
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Spec build-persist-entry r2
     model: claude-sonnet-5-5
     durationSec: 12
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Standards build-persist-entry r2
     model: claude-sonnet-5-5
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
   - type: workflow-subagent
     task: "triage #4003"
     model: claude-sonnet-5-5
     durationSec: 70
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 1.4
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #4003"
     model: claude-sonnet-5-5
     durationSec: 60
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 2
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Spec build-persist-entry r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build build-persist-entry
     model: claude-sonnet-5-5
     durationSec: 67
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 2.8
+    tokenShare: 2.1
   - type: workflow-subagent
     task: Standards build-persist-entry r1
     model: claude-sonnet-5-5
     durationSec: 17
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 0.9
   - type: workflow-subagent
     task: "triage #3959"
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 1.5
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #3977"
     model: claude-sonnet-5-5
     durationSec: 105
     toolCalls: 18
     modelCalls: 12
-    tokenShare: 2.3
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #3876"
     model: claude-sonnet-5-5
     durationSec: 81
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.9
+    tokenShare: 1.4
 gitBranch: claude/clear-backlog-i6cxvt
 entrypoint: remote_mobile
 cliVersion: 2.1.341
