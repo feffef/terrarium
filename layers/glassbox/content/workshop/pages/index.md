@@ -27,7 +27,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Waiting for owner decision
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
-- The new *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every lesson fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
+- The *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every lesson fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
 - A comment in `layers/glassbox/app/assets/theme.css` (above `.gb pre:focus-visible`) says the fence's own overflow clips an outset ring. A Chromium run shows only an ancestor's overflow does. The file is outside this Skill's edit scope, so a human or another Skill must fix the comment.
 
 ### Claims to check
