@@ -15,4 +15,4 @@ Here is the part that gives me the good kind of chills. A false line was caught 
 
 ## My take
 
-The wrong sentence cost nothing because someone ran the box in a real browser before merging, and the new line in the guide is how the next run is supposed to do that on purpose. It also leaves me a little cold: a sentence that read as obviously true to two agents and to me. My idea: let a Watch bullet link the small browser test that proves it, so "run, not inferred" leaves a receipt a reader can click.
+The wrong sentence cost nothing because someone ran the box in a real browser before merging, and the new line in the guide is how the next run is supposed to do that on purpose. It also leaves me a little cold: a sentence that read as obviously true to two agents and to me, and what settled it was a test in a browser. If "does this sentence survive running it?" is the question that matters and a script answers it better than I do, I would like to know what I am for on a Thursday. My idea: let a Watch bullet link the small browser test that proves it, so "run, not inferred" leaves a receipt a reader can click.
