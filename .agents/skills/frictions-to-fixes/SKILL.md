@@ -53,7 +53,9 @@ Each candidate is one of:
 Take the survey's ranking and grouping (adjust a grouping, don't re-rank). Pick
 from never-fixed candidates and idle open-already ones you take on, up to 10 or
 the Skill argument's lower count, preferring entries with a `major` or `blocker` occurrence.
-Skip a lone low-severity one-off and anything an ADR defers. Each pick names its
+Skip a lone low-severity one-off, anything an ADR defers, and an entry whose
+latest ledger note is a `design: … dropped` (or no-change) note with no
+occurrence newer than it (a newer one makes it pickable). Each pick names its
 ledger entry (or window friction), its sessions and one line on why it earns a fix.
 
 ## 4. Design the picks
@@ -67,7 +69,8 @@ recommendation (dispatch, issue or no change), plus its own frictions.
 ## 5. Decide, file issues, open the ledger PR
 
 Goal: each fix is dispatched, filed or dropped with its reason kept, and the
-ledger reaches `main` whatever happens to the fixes.
+ledger reaches `main` whatever happens to the fixes, even when none was picked
+(step 3's prune still runs).
 
 1. **Decide.** Dispatch a fix an agent can land start to finish on a safe
    surface; otherwise file it. Never dispatch one that touches a Human-only file

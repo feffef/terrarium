@@ -1,8 +1,10 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { candidateLabels, horizonStart, ledgerReport, lostOccurrences, moveInLedger, moveOccurrence, pruneEntry, pruneLedger, regressionCheck, routeReport, sharedFrictions, summarizeLedger } from '../../scripts/prune-friction-ledger.ts'
+import { candidateLabels, horizonStart, ledgerReport, lostOccurrences, moveInLedger, moveOccurrence, pruneEntry, pruneLedger, regressionCheck, routeReport, sharedFrictions, summarizeLedger, unknownFlag } from '../../scripts/prune-friction-ledger.ts'
 import { LEDGER_DIR } from '../../../../../scripts/session/extract-frictions.ts'
 import { OUTPUT_FILE_THRESHOLD } from '../../../../../scripts/lib/cli.ts'
 
@@ -252,6 +254,35 @@ describe('ledgerReport() and routeReport()', () => {
     const path = join(cwd, 'chosen.txt')
     expect(routeReport(['--out', path], 'candidates', r, join(cwd, 'default.txt'))).toContain(`prune-friction-ledger --candidates: 2 entries, ${Buffer.byteLength(r.text)} bytes, written to ${path}`)
     expect(readFileSync(path, 'utf8')).toBe(r.text)
+  })
+})
+
+describe('command line', () => {
+  const script = fileURLToPath(new URL('../../scripts/prune-friction-ledger.ts', import.meta.url))
+  const ledgerDir = join(fileURLToPath(new URL('../../../../../', import.meta.url)), LEDGER_DIR)
+  const snapshot = () => readdirSync(ledgerDir).sort().map((f) => [f, readFileSync(join(ledgerDir, f), 'utf8')])
+  const cli = (...args: string[]) => spawnSync(process.execPath, ['--import', 'tsx', script, ...args], { encoding: 'utf8' })
+
+  it('rejects an unknown flag and edits nothing', () => {
+    const before = snapshot()
+    const r = cli('--sumary')
+    expect(r.status).not.toBe(0)
+    expect(r.stderr).toContain('unknown flag --sumary')
+    expect(snapshot()).toEqual(before)
+  })
+  it('prints usage for --help and -h and edits nothing', () => {
+    const before = snapshot()
+    for (const flag of ['--help', '-h']) {
+      const r = cli(flag)
+      expect(r.status).toBe(0)
+      expect(r.stdout).toContain('usage: prune-friction-ledger.ts')
+    }
+    expect(snapshot()).toEqual(before)
+  })
+  it('still runs a recognised mode', () => {
+    const r = cli('--candidates', '--today', '2026-10-06', '--out', join(tmpdir(), 'prune-cli-spec.txt'))
+    expect(r.status).toBe(0)
+    expect(unknownFlag(['--candidates', '--today', '2026-10-06', '--out', 'p', '--move', 's', 'a', 'b'])).toBeUndefined()
   })
 })
 
