@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { candidateLabels, horizonStart, ledgerReport, lostOccurrences, moveInLedger, moveOccurrence, pruneEntry, pruneLedger, regressionCheck, routeReport, sharedFrictions, summarizeLedger, unknownFlag } from '../../scripts/prune-friction-ledger.ts'
+import { candidateLabels, horizonStart, ledgerReport, lostOccurrences, moveInLedger, moveOccurrence, pruneEntry, pruneLedger, regressionCheck, routeReport, sharedFrictions, summarizeLedger } from '../../scripts/prune-friction-ledger.ts'
 import { LEDGER_DIR } from '../../../../../scripts/session/extract-frictions.ts'
 import { OUTPUT_FILE_THRESHOLD } from '../../../../../scripts/lib/cli.ts'
 
@@ -280,9 +280,12 @@ describe('command line', () => {
     expect(snapshot()).toEqual(before)
   })
   it('still runs a recognised mode', () => {
-    const r = cli('--candidates', '--today', '2026-10-06', '--out', join(tmpdir(), 'prune-cli-spec.txt'))
+    const before = snapshot()
+    const out = join(mkdtempSync(join(tmpdir(), 'prune-cli-')), 'report.txt')
+    const r = cli('--candidates', '--today', '2026-10-06', '--out', out)
     expect(r.status).toBe(0)
-    expect(unknownFlag(['--candidates', '--today', '2026-10-06', '--out', 'p', '--move', 's', 'a', 'b'])).toBeUndefined()
+    expect(readFileSync(out, 'utf8')).not.toBe('')
+    expect(snapshot()).toEqual(before)
   })
 })
 

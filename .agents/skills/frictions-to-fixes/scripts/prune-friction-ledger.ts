@@ -302,21 +302,17 @@ export function routeReport(argv: string[], mode: ReportMode, report: { text: st
   return `prune-friction-ledger --${mode}: ${report.entries} entries, ${bytes} bytes, written to ${target}\n`
 }
 
-const USAGE = 'usage: prune-friction-ledger.ts [--today YYYY-MM-DD] | --summary | --candidates [--out PATH] | --move <session> <from> <to>\n'
+const USAGE = 'usage: prune-friction-ledger.ts [--today YYYY-MM-DD] | --summary|--candidates [--out PATH] | --move <session> <from> <to>\n'
   + 'A bare run prunes the ledger in place.'
 const FLAGS = ['--move', '--today', '--summary', '--candidates', '--out']
-
-/** The first argument that is a flag but not a known one: a typo must not fall through to the in-place prune. */
-export function unknownFlag(argv: string[]): string | undefined {
-  return argv.find((a) => a.startsWith('-') && !FLAGS.includes(a))
-}
 
 function main(): void {
   if (process.argv.includes('--help') || process.argv.includes('-h')) {
     console.log(USAGE)
     return
   }
-  const bad = unknownFlag(process.argv.slice(2))
+  // A typo must not fall through to the in-place prune.
+  const bad = process.argv.slice(2).find((a) => a.startsWith('-') && !FLAGS.includes(a))
   if (bad) fail(`unknown flag ${bad}\n${USAGE}`)
   if (process.argv.includes('--move')) {
     const [session, from, to] = process.argv.slice(process.argv.indexOf('--move') + 1).map((a) => a.replace(/\.yml$/, ''))
