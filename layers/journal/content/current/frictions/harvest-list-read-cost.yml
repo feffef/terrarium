@@ -81,3 +81,8 @@ occurrences:
     severity: moderate
     description: "The digest was 1586 lines, eight reads, mostly closed Seedling titles irrelevant to the clusters; it dominated the run's reading cost."
     solution: "The Ledger entry harvest-list-read-cost already holds it; a digest filtered to the clusters' topics would cut it."
+  - session: session_013zxzeSsL5jfFiLj8HoFmXk
+    date: "2026-12-09"
+    severity: minor
+    description: "The digest was 1,593 lines (about 8 pages), mostly closed tracker titles, and only a few dozen bore on any cluster; the full read dominated the run's reading cost."
+    solution: "Tracked by open issue #4005; no new fix proposed."

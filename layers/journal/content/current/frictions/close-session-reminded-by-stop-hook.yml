@@ -47,3 +47,8 @@ occurrences:
     severity: nit
     description: "Stop hook demanded close-session and subscribe mid-run before the work was done, forcing an interim log."
     solution: "Hook could skip while a scheduled run still has open PRs."
+  - session: session_013zxzeS92cN1J88D3JpcxMh
+    date: "2026-12-09"
+    severity: nit
+    description: "Stop hook demanded close-session while the reply decision was still pending, so the log is written as partial mid-run."
+    solution: "The hook could skip when the run's Skill has later steps; re-invoking is safe, so cost was small."

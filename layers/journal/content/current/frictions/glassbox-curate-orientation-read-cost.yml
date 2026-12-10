@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Orientation output was 22 KB plus 108 KB of guide index; most of it was not used for a small wording run."
     solution: "A compact orient mode that lists only the focus Subject's pages would spare about 100 KB of reads for a wording-only focus."
+  - session: session_013zxzeSeVAoqqs6YoWVyhXk
+    date: "2026-12-09"
+    severity: minor
+    description: "Reading the three guide index files (112 KB) plus the whole Subject (100 KB) was needed for one small focus and cost a lot of context."
+    solution: "Let a cut-only or one-section run read the focus page and neighbours only, or have orient.ts print a shorter index."

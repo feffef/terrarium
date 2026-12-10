@@ -98,3 +98,8 @@ occurrences:
     severity: nit
     description: "visitor-brief.md says skip 0x0 links in tap-target scans but gives no recipe, so the blind visitor's scan counted inline links and left its finding unverified."
     solution: "Add a short tap-target snippet (visible, non-inline controls, print tag and text) to .agents/skills/visitor-loop/visitor-brief.md."
+  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
+    date: "2026-12-09"
+    severity: minor
+    description: "Blind visitor spent 11 of 16 crawled pages on ?tag= variants and reached no post; the UI tester lost a run to require/top-level await and never read verifying-ui-changes.md."
+    solution: "Add to .agents/skills/visitor-loop/visitor-brief.md a starter playwright script (launchChromium import path, page walk writing text and links) and 'prefer distinct page kinds over query variants'."

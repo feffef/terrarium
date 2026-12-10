@@ -116,3 +116,13 @@ occurrences:
     severity: nit
     description: "The brief for the fact-check had to be re-sent; the first wording also named a scratchpad folder only in prose, which I fixed on re-send."
     solution: "None."
+  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
+    date: "2026-12-08"
+    severity: minor
+    description: "Retro (builder): rules() says no chaining or heredocs, but e2eCheck() itself uses flock ... ; echo EXIT=$?; the builder broke the rule to follow the command (clear-backlog-build.js:25, builder's report; guard enforcement unverified)."
+    solution: "Reword the rules() bullet in clear-backlog-build.js to allow the given gate and e2e commands and say to use Edit instead of heredocs."
+  - session: session_013zxzeRXkq3ETgbUJeYmYeP
+    date: "2026-12-09"
+    severity: minor
+    description: "First claim-check brief went out with the literal placeholder $PAGES unfilled; the reader stopped and a corrected message crossed its report."
+    solution: "Fill briefs from a generated file before dispatch, and re-read the brief for placeholders as dispatch-subagents section 3 says."

@@ -11,6 +11,7 @@ notes: |-
   2026-11-17 design: no change: 5 of the 8 since #2970 are the 5.4 simple-change test gap, tracked by #3397; the other 3 are one-offs.
   2026-11-18 issue #3397 (5.4 simple-change test cannot pass for script-written ledger diffs) closed not planned by the owner on 2026-11-17; accepted at minor, not re-proposed.
   2026-12-05 survey: PjvF (moderate) repeats the 52-file ledger-only PR failing the simple-change test (issue #3397 closed not planned 2026-11-17, accepted at minor); this one cost two code-review agents (about 200k tokens), above that ceiling. Trial open; surfaced to the owner, not re-proposed.
+  2026-12-10 survey: P3n2 (2026-12-09, moderate) repeats the 57-file ledger-only PR failing the simple-change test and costing two code-review agents; regression issue #3977 is open.
 fixes:
   - pr: 2149
     date: "2026-10-16"
@@ -76,3 +77,8 @@ occurrences:
     severity: moderate
     description: "The 51-file script-written ledger PR fails the simple-change test, so it needed a full code-review (two agents, roughly 170k tokens) for a diff the gate already verifies; both reviews found nothing."
     solution: "Let a ledger-only diff written by ledger-set.ts and prune-friction-ledger.ts take the own-read path (open prune trial on pr-workflow.md covers this prose)."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: moderate
+    description: "The 57-file script-written ledger PR failed the simple-change test, so it needed a full code-review (two agents, about 150k tokens) for a diff the gate already checks; it found one stale see: text."
+    solution: "Let a ledger-only diff written by the ledger scripts count as simple, or let the scripts clear see: text when they delete an entry."

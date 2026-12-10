@@ -42,3 +42,8 @@ occurrences:
     severity: nit
     description: "I read only the first 80 lines of github-integration.md before my first gh api call, though CLAUDE.md says read it whole."
     solution: "Read the whole file at once; it is short."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: minor
+    description: "Filed an issue after reading triage-labels.md only through a head -300 pipe that cut it off, so the doc was not fully read before the GitHub write."
+    solution: "Read each required doc with the Read tool, not a concatenating cat piped through head."

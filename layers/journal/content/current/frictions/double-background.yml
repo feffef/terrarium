@@ -125,3 +125,8 @@ occurrences:
     severity: nit
     description: "A backgrounded gate command with a trailing & and a code-review call without the head sha were each blocked by guards and had to be resent."
     solution: "Copy the printed --review-call args whole and pass run_in_background alone."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: nit
+    description: "Combined run_in_background with a trailing & on the gate command; the double-background guard blocked it and I resent it foreground-in-background."
+    solution: "None needed beyond the guard; the CLAUDE.md line already says pass run_in_background alone."

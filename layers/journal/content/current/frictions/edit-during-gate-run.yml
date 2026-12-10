@@ -81,3 +81,8 @@ occurrences:
     severity: minor
     description: "I wrote a stray empty .throwaway-check file into the repo root in a command; deleting it mid-run made the first gate:scoped abort and cost a rerun."
     solution: "Never create probe files in the repo tree; use the scratchpad, and don't touch the tree while a gate runs."
+  - session: session_013zxzeQw13KevejLbyS2zfa
+    date: "2026-12-09"
+    severity: minor
+    description: "Edited files while pnpm gate:scoped ran in the background; the gate aborted and the rerun cost about two minutes, and the gate-edit guard blocked my commit."
+    solution: "Wait for the gate to end before applying review fixes."

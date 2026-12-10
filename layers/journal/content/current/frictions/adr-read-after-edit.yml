@@ -117,3 +117,8 @@ occurrences:
     severity: nit
     description: "ADR-0015 was read in full only after I had edited the Inventory entries; the hook flagged it as read-after. Its content matched what I had done."
     solution: "None needed: the rule summary already stated the limits."
+  - session: session_013zxzeQXG2XCj3PZVM27zu3
+    date: "2026-12-09"
+    severity: nit
+    description: "Edited the audit-docs Skill before reading the ADRs governing it; the post-edit hook then listed eight ADRs to read in full."
+    solution: "Read the governing ADRs before editing a Skill; the edit was still right."

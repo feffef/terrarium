@@ -82,3 +82,13 @@ occurrences:
     severity: minor
     description: "The Stop hook asked me to commit and push uncommitted routine files eight times while the audit was still waiting on subagents; each time I had to restate that they ship in step 6."
     solution: "Stop hook should stay quiet while background subagents run, or step 5's routine run rows should be committed as soon as written."
+  - session: session_013zxzeSeVAoqqs6YoWVyhXk
+    date: "2026-12-09"
+    severity: nit
+    description: "Stop hooks asked to commit and push while a writer subagent was still editing the working tree, so I committed a half-written draft twice."
+    solution: "Let the stop hook skip while a dispatched agent runs, or have writers commit their own file."
+  - session: session_013zxzeQks5htGTjjgVMTUhM
+    date: "2026-12-10"
+    severity: nit
+    description: "Stop hook asked to commit and push while the fact-check and reviews were still running, forcing early commits."
+    solution: "Hook could skip while subagents are outstanding."

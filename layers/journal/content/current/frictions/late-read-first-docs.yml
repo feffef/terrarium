@@ -450,3 +450,28 @@ occurrences:
     severity: nit
     description: "Ran git fetch and gh api reads before reading git-conventions.md whole; my first cat of the three docs was truncated at 300 lines and cut it off."
     solution: "Read each required doc in its own call; CLAUDE.md's order of docs is easy to satisfy only without head."
+  - session: session_013zxzeS92cN1J88D3JpcxMh
+    date: "2026-12-09"
+    severity: nit
+    description: "Ran gh api reads before reading docs/agents/github-integration.md; the hook reminded me afterwards. The doc changed nothing about those calls."
+    solution: "The CLAUDE.md read-first trigger could fire on the first gh call, which the hook already does; no change needed."
+  - session: session_013zxzeQw13KevejLbyS2zfa
+    date: "2026-12-09"
+    severity: nit
+    description: "Made a gh api call to read an issue before reading docs/agents/github-integration.md, which CLAUDE.md says to read first."
+    solution: "Read the GitHub doc before the first gh call."
+  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
+    date: "2026-12-09"
+    severity: nit
+    description: "I ran my first git command (checkout --detach) before reading docs/agents/git-conventions.md; the hook flagged it afterwards. The visitor-loop step 1 starts with git."
+    solution: "Have .agents/skills/visitor-loop/SKILL.md name git-conventions.md at step 1."
+  - session: session_013zxzeSsL5jfFiLj8HoFmXk
+    date: "2026-12-09"
+    severity: nit
+    description: "Ran gh api issue searches before reading docs/agents/github-integration.md, and git fetch via list-merges-since before git-conventions.md; hooks flagged both afterwards."
+    solution: "Read both docs as the Skill's first action, since harvest always needs GitHub and git."
+  - session: session_013zxzeQks5htGTjjgVMTUhM
+    date: "2026-12-10"
+    severity: nit
+    description: "Ran gh api and a first verdict-line call before reading github-integration.md and pr-workflow.md in full; verdict-line path was also wrong at first."
+    solution: "Digest SKILL step 6 could name scripts/github/verdict-line.ts and the two docs."

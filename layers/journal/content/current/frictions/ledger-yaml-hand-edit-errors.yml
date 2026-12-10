@@ -10,6 +10,8 @@ related:
     rule: A scripted replace broke a file that is not a YAML data file.
   - entry: ledger-append-refuses-held-session
     rule: print-ledger-occurrence --append refused a whole call over one held session.
+notes: |-
+  2026-12-10 survey: Sj1X (moderate) re-wrapped notes with textwrap, split hyphenated words and failed 11 lines at gate:scoped; same cause as the stored hyphen-split case, higher cost (a gate cycle), not a new cause.
 fixes:
   - pr: 2154
     date: "2026-10-16"
@@ -66,3 +68,13 @@ occurrences:
     severity: minor
     description: "First attempt to append Inventory notes used the yaml library, which reformatted every file (8934-line diff); I reverted and redid it as a targeted text edit."
     solution: "Give audit-skills a script that appends a note and auditSummary textually, so the Skill need not hand-roll one each run."
+  - session: session_013zxzeRjwJe2a9wcj7keW6R
+    date: "2026-12-08"
+    severity: nit
+    description: "Re-sorted update.yml whole by mistake, producing a 42-line diff, then reverted and redid it as an append; the file is not strictly sorted so the sort guess was wrong."
+    solution: "glassbox-update step 5 could say where a new page row goes in update.yml (append, or file order)."
+  - session: session_013zxzeSj1XBdFUyyZJAt1fL
+    date: "2026-12-10"
+    severity: moderate
+    description: "My note-appending script wrapped text with textwrap, splitting hyphenated words across folded lines; validate-content-schema failed 11 lines on gate:scoped."
+    solution: "audit-skills step 5 should tell the run to run pnpm validate:content before committing, or ship an append-note script that wraps safely."

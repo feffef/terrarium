@@ -129,3 +129,8 @@ occurrences:
     severity: nit
     description: "Sleep-style wait was blocked and my until-loop waiting on visitor scratch files was a poor signal that ran to its time limit; notifications were enough."
     solution: "SKILL.md step 2: say to end the turn and wait for the visitors' notifications, with no polling."
+  - session: session_013zxzeS92cN1J88D3JpcxMh
+    date: "2026-12-09"
+    severity: nit
+    description: "Tried a foreground sleep to wait for CI; the harness blocked it. merge-pr.ts polls anyway, so I used that."
+    solution: "pr-workflow step 3 already says merge-pr.ts polls; point the CI wait there."

@@ -117,3 +117,8 @@ occurrences:
     severity: minor
     description: "The survey brief still told the agent to ToolSearch retired mcp__github__ tools and the design and survey agents improvised with gh api; fixed this run in PR 3979."
     solution: "Merged fix 3979; check for recurrence next run."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: minor
+    description: "Survey agent reported that the stale tracked status with no ref (a judged Prune Trial) contradicts SKILL §2.5 'leave alone', and that print-ledger-occurrence gives an unhelpful error on a truncated session id."
+    solution: "Say in survey-brief §2.5 that a tracked entry whose trial was judged and deleted is reset; make the occurrence script name the id it could not match."

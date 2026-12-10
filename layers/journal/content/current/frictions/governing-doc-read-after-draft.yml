@@ -121,3 +121,8 @@ occurrences:
     severity: nit
     description: "First write of the post was blocked by the tenant-glossary guard because I had not read layers/blog/GLOSSARY.md; the retry cost one turn."
     solution: "Have the blog-post Skill's step 7 name layers/blog/GLOSSARY.md as required reading before saving."
+  - session: session_013zxzeSsL5jfFiLj8HoFmXk
+    date: "2026-12-09"
+    severity: minor
+    description: "Judged Blog and Atlas clusters Unbuilt from grep and file reads without reading layers/blog/GLOSSARY.md or layers/atlas/GLOSSARY.md whole; the tenant-glossary rule loaded only on later reads."
+    solution: "Have harvest step 3 name the Tenant glossary as a read before the Unbuilt test on a Tenant cluster."

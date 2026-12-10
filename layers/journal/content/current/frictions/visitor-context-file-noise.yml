@@ -38,3 +38,8 @@ occurrences:
     severity: minor
     description: "Context file's open-issues section came out garbled (bare label lines, then titles); two visitors could not tell what #3910, #3946 and #3971 cover."
     solution: "SKILL.md step 2: give the exact command printing '#N title: first 2 body lines' for issues labelled area:<focus>, or add that output to context.ts."
+  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
+    date: "2026-12-09"
+    severity: minor
+    description: "The context file's open-issues section came out as bare 'area:blog' lines because list-open-issues prints JSON; I rebuilt it by hand and the editor still found it confusing."
+    solution: "Have .agents/skills/visitor-loop/scripts/context.ts print open issues for a focus as number and title."
