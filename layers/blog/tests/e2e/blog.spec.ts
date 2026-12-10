@@ -251,6 +251,24 @@ describe('blog Tenant', async () => {
     }
   })
 
+  it('marks only the selected tag chip aria-current, since the router ignores the query (#4016)', async () => {
+    const page = await createPage()
+    try {
+      const current = page.locator('a.tag-chip[aria-current]')
+      await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+      // "all" is the selected chip with no filter.
+      const texts0 = await current.allTextContents()
+      expect(texts0.length).toBeGreaterThan(0)
+      for (const text of texts0) expect(text).toBe('all')
+      await page.goto(url('/t/blog?tag=bugs'), { waitUntil: 'hydration' })
+      const texts = await current.allTextContents()
+      expect(texts.length).toBeGreaterThan(0)
+      for (const text of texts) expect(text).toMatch(/^bugs/)
+    } finally {
+      await page.close()
+    }
+  })
+
   it('expands tag meanings in the narrow disclosure too (#3460)', async () => {
     const page = await createPage()
     try {
