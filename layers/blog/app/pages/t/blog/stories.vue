@@ -124,7 +124,7 @@ useSeoMeta({
         <h1>{{ title }}</h1>
       </header>
 
-      <div class="prose">
+      <div class="prose prose--tap">
         <p>
           The Journal's start-here page, <NuxtLink to="/t/journal/current/history">How Terrarium Grew</NuxtLink>,
           tells how it got this way; the <NuxtLink to="/t/glassbox/guide">Glass Box guide</NuxtLink> explains

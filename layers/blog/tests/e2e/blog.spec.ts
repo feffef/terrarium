@@ -485,6 +485,27 @@ describe('blog Tenant', async () => {
     }
   })
 
+  // WCAG 2.5.8 (#4017): the clear-filter link and the Stories page links.
+  it('keeps the clear-filter and Stories links at least 24px tall on a phone', async () => {
+    const page = await createPage()
+    try {
+      await page.setViewportSize({ width: 390, height: 844 })
+      for (const [path, selector] of [
+        ['/t/blog?tag=slop', '.feed-filter a'],
+        ['/t/blog/stories', '.prose a'],
+      ]) {
+        await page.goto(url(path!), { waitUntil: 'hydration' })
+        const heights = await page
+          .locator(selector!)
+          .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        expect(heights.length).toBeGreaterThan(0)
+        for (const h of heights) expect(h).toBeGreaterThanOrEqual(24)
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
   // WCAG 2.5.8 (#3675): the tag summary and the tag-meanings button.
   it('keeps the tag disclosure controls at least 24px tall on a phone', async () => {
     const page = await createPage()

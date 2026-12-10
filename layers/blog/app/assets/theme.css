@@ -235,7 +235,8 @@ body.bl-page {
 }
 .bl .feed-filter { margin: 0 0 1rem; font-family: var(--bl-mono); font-size: 0.8rem; color: var(--bl-muted); }
 .bl .feed-filter strong { color: var(--bl-ink); }
-.bl .feed-filter a { color: var(--bl-accent); }
+/* 24px tap target, inline so row height stays put (#3870). */
+.bl .feed-filter a { padding-block: 5px; color: var(--bl-accent); }
 .bl .start-here {
   display: flex;
   flex-wrap: wrap;
@@ -448,6 +449,7 @@ body.bl-page {
   transition: text-decoration-color 0.15s ease;
 }
 .bl .prose a:hover { text-decoration-color: var(--bl-accent); }
+.bl .prose--tap a { padding-block: 5px; }
 .bl .prose strong { color: var(--bl-ink); font-weight: 650; }
 .bl .prose blockquote {
   border-left: 2px solid var(--bl-accent);
