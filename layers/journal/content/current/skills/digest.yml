@@ -12,20 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Writes a correct daily catch-up on all activity and tidies old content every
-    day; the latest Digest's counts matched a recount. Its first draft has needed a
-    fix on every run so far, usually length, which reviewers catch before it lands.
+    Writes one accurate daily catch-up page that merges on time, with counts that
+    match a recount. Every first draft still needs a fix for length or a loosely
+    sourced claim before it passes review.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 7 runs delivered, none reverted. Unverified:
-      session_013zxzePhRwXqYLtsycYUhqv (10-28, PR #2606) has no code-review or
-      self-read in its log, though step 6 promises review before push. Disclosed
-      gap: that run dropped the retention sweep after a failed smoke test.
-      The 757e501c ADR-0010 line works: no late-read friction since.
-      Grade/role unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 7 runs, all Digests on main. Unverified: session_013zxzePhRwXqYLtsycYUhqv (PR #2606) logged neither code-review nor a self-read for a 15-line page (#2472 family); its dropped step-5 sweep was disclosed and healed by #2653. Fact-check catches 2-4 wrong claims per run. Grade/role unchanged.
@@ -504,3 +496,38 @@ observations:
       red-main path of step 6, whether the 12-07 first draft read the glossary before
       drafting, and the real prose word count of each Digest under the exact counting
       rule.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of the 12-08, 12-09 and 12-10 runs
+      (session_013zxzeP2kWP79BmG5TqVymJ for #3973, session_013zxzeTERLiCU7Gzxs92yCL
+      for #4002, session_013zxzeQks5htGTjjgVMTUhM for #4022); SKILL.md did not change
+      in the window. All three Watch-for items held. Item 1, every closed day has a
+      Digest on main: PRs merged on time (#3973 at 2026-12-08T00:26:09Z, #4002 at
+      12-09T00:25:33Z, #4022 at 12-10T00:26:49Z; gh api), the gate check-run on merge
+      b537d3f06 succeeded, and current holds 12-03 to 12-09 with archived holding
+      12-02 and earlier. Item 2, counts match a recount from session logs by endedAt:
+      12-07 has 10 sessions and 47 problems (19 minor, 28 nit), 12-08 has 11 and 54 (3
+      moderate, 25 minor, 26 nit), 12-09 has 10 and 50 (2 moderate, 18 minor, 30 nit),
+      and all three footers match. Item 3, retention: seven current Digests and a
+      sessions folder starting at 2026-12-03. Delivery: #4022 changed 16 files (one
+      Digest plus 15 archive moves), #4002 changed 13, #3973 changed 16; prose is 170,
+      201 and 243 words, inside the 100 to 250 limit; both 12-09 Blog files cited
+      exist; the #4022 verdict comment carries Reviewed and Own-read shas that appear
+      in git log; no deleted Digest path in 14 days. Run notes: on 12-10 the fact-check found 21 claims, none wrong, then the Spec reviewer caught two loosely
+      sourced phrases about #4015 that the check had marked ok (that a human merged
+      it, and "net three lines fewer"); I checked that #4015's additions and deletions
+      are 42 and 14 and merged_by is the shared owner login, and the final Digest no
+      longer says a human merged it. On 12-09 the first draft ran about 254 words and
+      review caught it. On 12-08 the fact-check found one wrong claim about #3963
+      written from the PR title and a diff snippet, and the run edited the Digest
+      while a gate ran, killing and rerunning it. Known repeats: the first draft
+      needed a fix in all three runs (23 of 23 by earlier counts); git-conventions or
+      github-integration read late or partly (6 of 6); the dispatch guard blocked the
+      first Agent call on 12-07 and 12-10; the Stop hook forced an early commit on
+      12-06, 12-07 and 12-10. New, n=1, minor: the fact-check passed two phrases the
+      Spec review then caught. The red-main path of step 6 had no case. Idea kept:
+      have digest.ts gather print each PR's mergedAt, merged-by login, touched files
+      and net lines, and add a --word-count check on the saved Digest; evidence is 23
+      of 23 drafts needing a fix and claims written from titles. Grade routine
+      unchanged (scheduled). Role and gist not re-read. Next focus: the red-main path of step 6, whether ordering claims in the Digests hold beyond the
+      footers, and whether each run read the glossary before drafting.

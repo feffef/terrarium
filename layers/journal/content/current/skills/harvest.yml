@@ -14,12 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Turns recurring ideas and learnings into well-formed Seedling issues each day,
-    and none duplicated an existing issue. How it decides when to stop is still
-    unreliable: it sometimes pads its list to reach its stopping count or ends with
-    free text.
+    Files well-formed Seedling issues from the day's ideas each run, with no
+    duplicates found. How honestly it stops, and how much the digest read costs,
+    cannot be confirmed from logs.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -473,3 +472,43 @@ observations:
       files' stopped lines and padding from session events, the full bodies of the
       12-06 Seedlings and #3998 to #4000, and whether the 12-06 FETCH_HEAD claim
       holds.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 12-09 (session_013zxzeSsL5jfFiLj8HoFmXk), 12-08
+      (session_013zxzeSRqQKBypa3TeRNFYG) and 12-07 (session_013zxzeQQ7uk6baL9e4Mvtwg),
+      all logs read in full. The last harvest SKILL.md commits (5d21b574e, 1da3ce519,
+      d821aba3f, 12-07 02:20-02:22Z) precede every run, so one text applies; no revert
+      in git log. Role and gist current in substance; the role never mentions the
+      retro Seedling that step 5 adds outside the cap, a nit. Watch-for item 1 (stop
+      reason): held on its face but unverified. 12-09 stopped at 30 clusters (54
+      entries, 4 passed, 26 dropped) and 12-08 at 30 (65, 5 passed, 25 dropped),
+      neither claiming padding; on 12-07, 50 entries became 30 clusters with 2 passed
+      and the log's friction says "the list ran out first, so I wrote free text that
+      check-clusters accepts", an off-form stop tracked on #3729, still open with its
+      "[Wait until 2026-12-08]" date passed. The checks files are not in the logs, so
+      no stopped line was verified. Item 2 (Seedlings exist and are well formed):
+      held; gh api shows #4018 to #4021, #3997 to #4001, #3971 and #3972 open with
+      ready-for-human, an area label, the run's header on line one and a Seedling:
+      title. I read #4018, #4020 and #4021 in full (Harvested key, idea, why, source,
+      what would change, verified-versus-assumed split, sources, and the three open
+      questions on the UI ones); the others at header level only. Item 3 (no whole
+      issue-list read): could not tell; the digest is read whole by design, and 13
+      Read calls on 12-09 suggest Bash paging, an unverified inference; digest cost is
+      held by open #4005. Item 4 (no duplicates): held on titles, with #4021's
+      neighbours closed #3654 and #3434 named and distinguished; issues closed as not
+      planned were not body-searched. Yield was 4 of 30, 5 of 30 and 2 of 30; no retro
+      Seedling on any run, each with a stated reason. Repeats: GitHub or git docs read
+      after the first command, hook-nudged, 3 of 3; check-clusters session-count
+      errors that do not name entries (12-08, 12-07, held by a Ledger entry). New,
+      minor, n=1: 12-09 judged Blog and Atlas clusters unbuilt without reading the
+      Tenant GLOSSARY.md whole; 12-07 only grepped triage-labels.md and issue-tracker.md though step 4 says to read them; check-body rejected a session id
+      inside a pasted quote. Verified learning: #3656 is closed completed yet
+      layers/atlas/.../index.vue:91 still says "a missing number is a plate not yet
+      drawn", so "closed completed settles it" can hide an unbuilt idea. No silent
+      failure or missed invocation. Idea kept: add "stopped: list exhausted" as a
+      third form in step 2 and have check-clusters reject any other stop text, since
+      12-07 wrote free text to fit; the owner can now decide #3729. Grade routine
+      unchanged (scheduled). Next focus: the checks files' stopped lines and padding (need
+      session events), whether the digest went through Read or Bash, bodies of #4019,
+      #3998 to #4000 and the 12-06 Seedlings numbered 3943 to 3953, and issues closed as not
+      planned.

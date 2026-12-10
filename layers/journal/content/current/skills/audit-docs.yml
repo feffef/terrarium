@@ -12,20 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Finds and fixes stale or wrong instructions in the repo's docs, and its fixes
-    have landed cleanly and stayed. It still lists areas as fully read that its own
-    logs show it only saw as background, and it rejects most of its own early
-    findings.
+    Runs daily and lands small, checked doc fixes without dropping rules. Its newest
+    brief makes reviewers skip files earlier runs read, which narrows coverage of
+    Skills and Inventory entries, and about half its findings still turn out wrong.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 7 runs delivered, none reverted. Verified minor repeat:
-      session_01BgQzSd9CmFPiugdXAQh6HW left a conflict in trial text
-      (github-integration.md single-backtick line) with no Friction logged. The
-      one-checker pool fix holds since 10-27. Unverified: one reviewer covered
-      only part of the docs in session_013zxzeR94ZpyH5mhKXDH22Y. Grade/role unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 7 runs, PRs merged. Repeated, low severity: reviewers covered only part of the docs (session_013zxzeR94ZpyH5mhKXDH22Y, session_013zxzeS5X2KXN7xVdXxNmdN; earlier 10-04); step 1 has no coverage test. Unverified: 10-30 run did not read prune-trials.yml before dispatch; the checker caught the trial finding. Grade/role unchanged.
@@ -500,3 +492,38 @@ observations:
       logged read lists, makes reviewers skip already-read files and shrinks the
       Covered mismatch; the reviewers' unread lists; and the Inventory entries, which
       no run's logs show as read.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of session_013zxzeQXG2XCj3PZVM27zu3 (12-09, new) with 12-08 and
+      12-07 (session_013zxzePVve1qL1XHszJFGti, session_013zxzeQwypfHerNHtf6NsFT) re-confirmed only against main state. The 12-09 run is the first on the new step
+      1.1, which pastes the logged docsReadBySubagents lists into reviewer briefs, and
+      on text with no Covered line in step 6.3 (e9a330704 and fb3ab979b, merged as
+      #3990). Delivery verified: PR #4009 merged 2026-12-09T04:09:07Z as 8a4d84925,
+      one file (SKILL.md, +3/-2), matching the log's filesEdited and prs; the verdict
+      comment reads "2 findings (CONFIRMED 0, CONFIRMED-BUT 1, WRONG 1)" and safety-gate was green. The fix is right: ADR-0010 allows moving digests from current to
+      archived and pages/ holds only history.md, index.md, routines.md and digests/,
+      so narrowing the move rule to those pages drops nothing. No revert in git log
+      since 14 days; #3963, #3964 and #3983 remain on main. Watch-for items: item 1
+      (Covered line lists only areas read in full) could not be tested because the run
+      wrote none, which the new text allows; the item checks text that is gone, so a
+      retirement idea is recorded below. Item 2 (no merged fix dropped a rule) held on
+      12-09. Item 3 (human-merge fixes go in the escalation PR) held vacuously: no ADR
+      or Human-only path was touched. New, verified: the pasted-list brief shows an
+      effect. The 12-09 docsReadBySubagents has 16 files and overlaps the 12-08 list
+      (25) and the 12-07 list (42) in zero files, so reviewers skipped what earlier
+      runs read; the cost is thin coverage of Skills and Inventory entries. Only one
+      of the two findings was real (the log-session enum comment was wrong); the
+      checker's reasoning is not in the logs, so that verdict is unverified, as is
+      whether step 1.4 used save-handback.ts. Repeats: the governing ADRs were read
+      after the Skill edit, with adrHints readAfter true for all eight (at least the
+      sixth run in a row); a code-review call without head sha was blocked (nit); the
+      checker rejected a share of findings again. Role and gist were not re-read
+      against the new step 1.1 and the dropped Covered line; the stale-risk is whether
+      either still says the summary ends with covered areas. No silent failure or
+      missed invocation. Idea kept: retire watchFor item 1 and replace it with
+      "reviewers B and C skipped the files the pasted lists named", since the Covered
+      requirement is gone and the zero overlap is now the checkable promise. Grade
+      routine unchanged (scheduled). Next focus: whether reviewers skip only
+      files unchanged since the last run, as the git log --since exception requires;
+      the checker's per-finding reasoning; and the Inventory entries and Skills, which
+      are still barely read.

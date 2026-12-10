@@ -12,19 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Cuts instructions down to their goal and checks that the cut still works, and
-    the latest run followed its fixed ordering for the first time. Its first cut can
-    still drop rules the automatic check does not notice, so review catches them.
+    Opens and judges prune trials on schedule, and the probe-then-mark-proven order
+    now holds after an earlier slip was fixed. Review still has to restore clauses
+    the cut dropped, and draft line-count figures are sometimes stale before merge.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 9 runs delivered, none reverted. Verified minor, repeat:
-      code-review caught a wrong ledger count or overstated claim before push in
-      6 of 9 runs (e.g. session_013zxzePQM2TjRCTtcKaV61o, 'ledger claimed every
-      rule was kept'); no wrong figure landed. Watch: cuts keep shrinking (-1 to
-      -19 lines per run). Grade/role unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 7 runs, PRs merged. Verified: session_013zxzeSXsJSnGEYu9VQYXFH (#2641, severity-only verdict) was followed by 7576cccf6 restoring a cut dispatch-subagents line once rates rose (#2657); the rates step added since closes this gap. Unverified: session_013zxzeQmQLYRYBUN1FkDfN6 filed nothing on harness-proxy-blocks 4/177 to 4/41, judged unrelated (#2695). Grade/role unchanged.
@@ -509,3 +502,39 @@ observations:
       unchanged. Next focus: friction-rates reruns for the 12-07 and 12-08 verdicts,
       judging simple-change from 12-10, and whether the proven ordering holds on the
       next trial-opening run.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of the 12-07, 12-08 and 12-09 runs
+      (session_013zxzeSMh839GGwG639c1n7, session_013zxzeStyYa9hgHFKjtFCKS,
+      session_013zxzeQw13KevejLbyS2zfa). SKILL.md changed in the window (6caabb182 and
+      b268c8a49, merged as 3a84b65ba via #3989) but only reordered the proven step, so
+      role and gist stay current. Watch-for item 1, no open trial left unjudged past
+      its window: held in all three. 12-07 judged the frictions-to-fixes trial
+      (47b898514); 12-08 found simple-change not judgeable until 12-10; 12-09 judged
+      nothing and its PR #4015 body gives 2026-12-10T12:24Z for simple-change and
+      12-11T12:23Z for dispatch-brief; ls .agents/prune-trials/ now shows three files.
+      Item 2, probe on the pinned post-prune commit or proven: false: held on 12-09
+      and 12-08. git show 47a5e9bf3 shows proven: false at line 23 of the new trial
+      file, and 5cc05af0e (mark probe passed) follows 19 seconds later; the PR body
+      quotes the probe-reported SHA 47a5e9bf3, which matches. That the probe really
+      ran inside those 19 seconds cannot be shown from logs. 12-07 failed under the
+      old text (its own friction: "Wrote proven: true ... before the Sonnet probe
+      ran"), the failure #3989 fixed; 12-08 and 12-09 are the second and third clean
+      runs since. Item 3, no new trial overlapping an open one: held; the open
+      territories (pr-workflow.md, dispatch-subagents SKILL.md) share no path with the
+      new trial's ui-verification.md, verifying-ui-changes.md, clear-backlog SKILL.md
+      and CLAUDE.md, though keywords were not compared. Delivery on 12-09: PR #4015
+      merged by a human as d4ca506f4 because it edits Human-only .claude/rules/ui-verification.md; git diff --numstat shows the four prose files at +10/-13, net
+      -3, matching the trial text after fix 17d22f43c. Review restored two cut clauses
+      (dd307ab25), the known pattern of review catching content a prune lost (now
+      seven or more runs). No revert in git log since 11-26. Repeats from self-logged
+      frictions: github-integration read after the first gh call (12-07, 12-09); code-review called without head sha (12-07, 12-09); stale net-line delta in drafts
+      (12-09 first said -4). New, minor, n=1: 12-09 edited files while gate:scoped ran
+      in the background, aborting it and costing about two minutes; the trial problem
+      field was long and the run flagged it. Idea kept: in step 3, copy the trial
+      file's net-line figure from git diff --numstat after the last review fix; the
+      delta was stale in the 11-30, 12-02, 12-03 and 12-09 drafts. Grade routine
+      unchanged (scheduled). Next focus: friction-rates
+      reruns for the simple-change verdict (judgeable 12-10T12:24Z) and dispatch-brief
+      (12-11), whether the 12-09 ledger entry was really set on-trial, and keyword
+      overlap between trial territories.

@@ -16,11 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Keeps the Glass Box textbook up to date and stops cleanly when there is nothing
-    to do, which is what the latest run did. Its merged changes have stood; whether
-    it re-checks pages it edits with a fresh reader is still unclear.
+    Picks one gap in the Glass Box textbook each run and lands it as a reviewed,
+    self-merged PR; recent PRs merged and stayed. It repeatedly skips the final
+    claim re-check after review edits, and its claim checks are weak on browser-behaviour facts.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -489,3 +489,44 @@ observations:
       minutes matches step 8). Grade routine unchanged. Next focus: the fresh-reader
       call on changed pages in multi-edit runs, and the real clock of the 12-05 early
       stop.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of the new run session_013zxzeSeVAoqqs6YoWVyhXk (12-09, PRs
+      #4011 and #4012); the 12-08 and 12-07 runs (session_013zxzeSqCayv6kdz21wqZpV,
+      session_013zxzeQJ913NvLjmZvyN34w) were re-read from logs only. SKILL.md did not
+      change in the window; role and gist carry over from the previous note. Delivery
+      verified: gh api shows #4011 merged 09:09:12Z (head 4027bfd46) and #4012 merged
+      09:20:15Z (head 83d937894); merge commits 501207782 and fe0b803e8 are on
+      origin/main; run entries workshop/runs/2026-12-09T0846.yml and
+      2026-12-09T0905.yml exist; nothing edited 30.aria.md, 40.testing.md or the
+      workshop since 09:21Z; the memory page lost its two Stale or missing items and
+      gained a Too long item for ARIA (index.md:35-37). Watch-for: item 1 held (both
+      verdict comments carry Reviewed and Own-read lines; safety-gate green on each
+      head; a local gate on #4011 is unverified). Item 2 (a fresh reader re-reads
+      changed pages, step 6.3): failed in a minor, disclosed way, because the run
+      entry says round-2 sentences were claim-checked again but not that a fresh
+      reader re-read; could not tell without transcripts. Items 3, 4 and 5 held
+      (subject and guide pages in docsRead; 2097 seconds and stopping because step 2
+      found nothing left, step 8's first reason; each run entry names its item and the
+      item was deleted from the memory page). Item 6 had no argument. Item 7 held with
+      the known gap that glassbox-content.md is absent from docsRead and arrived by
+      hint (about 11 runs, from earlier notes). Finding, a repeat of #3876 (open, 5
+      comments): the step 7.4 post-review recheck was skipped. Commit 3e1957ed9
+      narrowed the Why lead-in; 4027bfd46 then rewrote the Watch bullet into a new
+      factual claim ("A parent's overflow can clip the focus ring… an excerpt's frame
+      is one (Excerpt.vue)") and the run entry admits it "did not go through a third
+      claim check". I checked both cited files: Excerpt.vue:64 has overflow: hidden
+      and theme.css:324 has outline-offset: -2px, so no damage, and the run disclosed
+      it, so it stays below step 4's bar for a new issue; #3876 is the thread. Process
+      working: the writer and claim checker both passed a false Watch bullet ("a
+      scrolling box clips its own focus ring") and a Standards reviewer's doubt plus a
+      Chromium test caught it, suggesting step 6.1 checks browser-behaviour claims
+      weakly. Known repeat: the Spec reviewer named three pages missing from pagesRead
+      on #4012 (Content collections, Multi-tenant isolation, Cross-tenant reads), the
+      incomplete-Subject-read family (n=8 or more). New, n=1: the run read 112 KB of
+      index files and 100 KB of Subject for one small focus; Idea kept: add to 7.4
+      that a post-review edit which only narrows a claim, or is verified by a quoted
+      run command or cited file, may skip the claim check if the run entry quotes that
+      evidence, since about six runs skipped it. Grade routine unchanged. Next focus:
+      whether a fresh reader ran on changed pages in multi-edit runs, item counts by
+      item not bullet, and whether #4011 had a local gate run.

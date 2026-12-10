@@ -9,20 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Writes accurate session logs: every recent session's log reached main with its
-    outcome, pull requests and frictions intact, and none showed signs of being
-    rewritten from repo state. The only open weakness is the Stop hook's timing,
-    which sometimes forces a premature commit.
+    Gets a complete session log committed for essentially every session, with
+    summaries that name who started the work. One run skipped rating its rule loads
+    by passing an empty list, a loophole the check allows.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 10 runs, all logs landed, no revert. Verified:
-      ruleVerdicts short in session_013zxzePQM2TjRCTtcKaV61o (7 of 17 loaded
-      rules without a verdict), the other nine complete, down from three of ten
-      on 10-28. #2645 (no verdict provided display) is the fix; no new issue.
-      Grade/role unchanged (essential).
   - date: "2026-11-01"
     note: >-
       Behaviour check, 10 runs, all logs landed. ruleVerdicts incomplete again in 3 of 10 (session_013zxzeScPetuchKVyaP1PDZ: all 7 subagent-loaded rules; session_013zxzeRaFPYidUVPvEBA6NU; session_013zxzeStBRUtsbccz5kMYNU), after 1 of 10 on 10-30. Unverified whether --pending listed them. No new issue (#2645 is the fix). Grade/role unchanged (essential).
@@ -515,3 +507,40 @@ observations:
       diffs against summaries beyond status and outcome wording, kind against
       transcript human prompts for the two interactive logs, and whether the
       hook-demand friction changes after any Stop-hook fix.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 30 runs (2026-12-07T02:07Z to 12-10T00:15Z), parsed with git
+      show origin/main:<path> (tip 4acff78ee); I read no log end to end and opened no
+      PR diffs. scripts/session/log-session.ts is unchanged since before the window;
+      the one SKILL.md change, 2c930e994 (12-03, #3885), predates every run; role and
+      gist current. Delivery held in 29 of 30 and the 30th used the reported: []
+      escape. Every log exists on main with status completed and landedBy Stop, lists
+      both close-session and log-session in skillsUsed, and the 41 distinct PR numbers
+      claimed (3960 to 4022) all appear in main's subjects (spot checks: #4022
+      b537d3f06, #4015 d4ca506f4, #3987 2dd451f10, #3984 1facdfb04). Goals are 6 to 13
+      words, summaries 70 to 268 words, none opens with a delta or a mangled scalar,
+      and every summary states who initiated the work; the 29 autonomous and 1
+      interactive kinds match the summaries (the interactive one,
+      session_013zxzeQ6Zz4bpDPTq7eJcTE, checked against its summary only). Of 400
+      main-agent rule loads, 377 are rated (unrelated 210, steered 98, confirmed 35,
+      in-scope 29, missed 4, duplicate 1). Verified finding, 1 of 30: harvest
+      session_013zxzeSsL5jfFiLj8HoFmXk (12-09, Seedlings #4018 to #4021) lists 23 rule
+      loads, including adr-0004, adr-0003, adr-0017 and tenant-glossary, with
+      reported: [] and no "none applies" note, whereas the 12-08 harvest run rated its
+      rules (adr-0017 steered, "header on every issue body"). Cause: unratedRules in
+      scripts/session/rule-use.ts:119-122 returns nothing for an empty reported, and
+      the SKILL text plus the error message make [] a one-keystroke bypass of the
+      #3508 refusal. Those 23 loads carry no signal for rule-use reports. Single
+      sighting with no damage, so no issue; escalate if it repeats. Cleared: no
+      frictions mention a hand-written derived field, a mangled scalar, a dropped
+      friction on re-invoke or an id taken from git log; no closure friction mentions
+      a human nudge, so the 12-07 note's human-prompted hypothesis is unseen; no
+      shell-read-detection friction. Known repeat: the Stop hook demanding commit,
+      push or close-session mid-run while subagents or PRs are pending in 5 logs (up
+      from 4 in the 12-06 note); the dispatch-read guard denied 15-agent batches in
+      two runs, which belongs to dispatch-subagents. Moderate frictions in the window
+      concern other Skills. Idea kept: close the loophole by accepting [] only with a
+      none-applies reason, or refusing [] when any adr-0017, adr-0003 or adr-0004
+      trigger loaded. Grade essential unchanged. Next focus: PR diffs against
+      summaries beyond merge presence, kind against transcripts, and how often
+      reported: [] is used across the full log history.

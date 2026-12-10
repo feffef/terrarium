@@ -8,20 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Re-checks the Glass Box textbook against recent changes and moves its pinned
-    versions forward; the latest merged update matched its log and was not reverted.
-    How deeply it reads each page for contradictions still cannot be confirmed from
-    the logs.
+    Re-pins the Glass Box textbook to current commits and checks its oldest pages
+    daily; recent PRs merged and stayed. The scouting step is shallow and
+    unrecorded, and a few steps leave ordering and pinning to guesswork.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 8 runs delivered, no revert. Pin-restamp review skips
-      (#2472, closed by #2638 on 10-28) all predate the fix; the one run after
-      it, session_013zxzeTDLMF5mxnvWB4oyWE, ran code-review, so the fix holds so
-      far. Unverified: --write does not shift lines ranges on edited pages
-      (session_01A7PwrNRBtY9LTX6HrttXWW). Grade/role unchanged (specialist).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 8 runs, all PRs merged. Known, tracked on #2472: first-push code-review replaced by a self-read on 31-39-file re-pin diffs (session_01A7PwrNRBtY9LTX6HrttXWW, session_013zxzePLLgArtn1cuyZAmNd, session_013zxzeSJQfnNdJHrSWjVT2x); session_013zxzeRYnqNveUu5w9oJd9q ran full review after #2638. Grade/role unchanged.
@@ -522,3 +514,41 @@ observations:
       focus: the Scout's real range and depth from its transcript, a per-page
       by-concept sample (diff one flagged page against a claim), the page-checks.ts
       --long output, and the 12-07 and 12-06 logs.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 12-09 (session_013zxzeRXkq3ETgbUJeYmYeP, PR #4010), 12-08
+      (session_013zxzeRjwJe2a9wcj7keW6R, #3993) and 12-07
+      (session_013zxzeRgNjo3s9vSugHkYeX, #3965); the Skill is disable-model-invocation
+      and no non-using sessions were given. I read the 12-09 log in full and the head,
+      subagent and toolCount sections of the others. SKILL.md changed in 91cd58c6b (a
+      merge from 0abee5197, 12-07T04:14Z): step 6 gained "(add it if absent; ...)" for
+      the Too long section, before all three runs; on 12-09 no Lesson was over the
+      limit, so the change was unexercised. Role and gist current. Delivery verified:
+      gh api shows #4010 merged 2026-12-09T07:47:31Z as 0f7396cc0 (88 files,
+      +204/-199, consistent with "86 pages" plus 5 corrected), with commits 7d6bc90f8
+      (advance pins to 627eba3cd), fb886d83e, b5ab71aaf, 656360807 and 13cbadca7 on
+      main and no revert. update.yml diff 1ed6fadaf..0f7396cc0 has exactly five moved
+      checked dates, all to 2026-12-09, for the five oldest rows (agents/10, 20, 30,
+      40, web-standards/40), matching "five fully checked". The memory page gained a
+      "### Stale or missing" heading with two borderline Scout topics, matching the
+      log, and showing the new "add it if absent" clause was needed. Prose fixes
+      checked: hydration (pinnedToday and isoToday at frictions.vue:47-48, so the
+      added qa sentence is true) and pruning-instructions ("proven: true in a follow-up commit" matches prune-trial SKILL.md lines 117 and 175-177); documentation-audits, subagents and minimum-target-size were not verified. #3993 (1ed6fadaf)
+      and #3965 (b149ad87c) and their pin commits stand. Subagent counts match
+      toolCounts on all three runs (Agent 10, 6 and 7) and all were scheduled
+      autonomous runs of 929, 815 and 901 seconds, supporting the routine grade.
+      Repeats: the first Scout Agent call denied by the dispatch-read guard on 12-09;
+      edited-range pages left unpinned, so the run pinned the subagents and hydration
+      pages by hand (656360807), where step 2 never says unpinned edited pages must be
+      pinned and re-lined; 12-08 re-sorted update.yml whole (a 42-line diff, redone as
+      an append), n=2 since step 5 does not say where a new row goes; shallow Scouts
+      (22, 20 and 32 seconds, 12-08 admitting "mostly stat lines"); the Scout's range
+      and orient.ts --index output unrecorded in all three logs; step 3's by-concept
+      read unconfirmed; page-checks.ts --long output unrecorded so "no Lesson over
+      limit" is unverified; head sha omitted on the first code-review call. New, n=1:
+      the first claim-check brief went out with a literal $PAGES unfilled. No false-claim findings were verified by me. Idea kept: in step 2 say "a page with an
+      edited range stays unpinned; pin and re-line it in step 4", and in step 5 say
+      "append a new page's row to update.yml in file order, never re-sort". No silent
+      failure or missed invocation. Grade routine unchanged. Next focus: the Scout's
+      real range and depth from a transcript, a by-concept sample against one prose-flagged page's diff, the page-checks.ts --long output, and the 12-08 and 12-07
+      ruleUse blocks.

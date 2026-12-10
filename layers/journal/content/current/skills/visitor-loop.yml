@@ -8,19 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Runs a daily simulated-visitor review of the site and files real, actionable
-    issues; the recent reports were all fixed, and none of its work was reverted.
-    Its open-issues context is built by hand each time and has come out garbled.
+    Sends in simulated visitors daily and files real, source-checked bugs that later
+    get fixed. Its context file still garbles the open-issues list, and its crawlers
+    waste effort on repeated page variants.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 7 runs delivered, none reverted. Unverified, minor: the
-      merged-PR duplicate check missed #2383 in session_013zxzeSxgYzYmeAuCzvJdhY
-      because its title lacks the keyword; the refiner caught the overlap.
-      Dispatch-read guard blocked the first Agent call in four of seven runs
-      (cost only). Grade/role unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 7 runs, all PRs merged. Repeat: dispatch-read guard blocked visitor dispatch in 6 of 7 runs; step 2 does not name it. Unverified: merged-PR keyword grep missed prior work in session_013zxzeSxgYzYmeAuCzvJdhY. Grade/role unchanged.
@@ -510,3 +503,44 @@ observations:
       focus: whether the new homepage context works on the next homepage run, what
       area labels step 4 should add, and whether the 12-08 retro replies were
       delivered (three SendMessage calls are logged).
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of 12-09 (session_013zxzeQgQCiMgJ7c2bLvFSe, blog), 12-08
+      (session_013zxzeSh7ApzQ1SP21M5Cyx, atlas) and 12-07
+      (session_013zxzeQNfrgVooL8s9yv4Mc, homepage), all logs read in full. SKILL.md
+      last changed c317b78e8 (12-03), before every run; context.ts changed in
+      9b1c310b4 (12-08T02:16Z), so 12-07 ran before it and 12-08 and 12-09 after; role
+      and gist not re-read, no contradiction seen. Rotation held: date arithmetic
+      gives the correct row each day. Delivery: 12-09 filed #4016 (every tag chip
+      carries aria-current=page, 355 of 355 on ?tag=bugs) and #4017 (stand-alone links
+      under 24px), both open with needs-triage and area:blog and the session header on
+      line one (gh api); I checked the cited source lines (index.vue:135-140, 160-161,
+      152 and FeedItem.vue:48 match #4016's account) but did not re-measure. 12-08
+      filed nothing and gave a source for each drop, though the drop of #3910 was by
+      title only. 12-07 filed #3969 and #3970, now closed as completed on 12-08
+      (07:45Z), as are #3941 and #3942, so filings were acted on; who set #3969's
+      labels stays unresolved. All three runs used close-session and log-session and
+      opened no PRs, as the Remit requires; no revert. Next-focus answers: the
+      homepage context now works, with context.ts homepage printing eight paths (/,
+      /t/atlas/canopy, /t/blog/david, /t/commons/search, /t/glassbox/guide,
+      /t/journal/current, /t/marquee/reel, /t/midden/trench, /t/tinkerfund/prod),
+      though no homepage run has happened since the change; the 12-09 filings carried
+      needs-triage plus area:blog; 12-08's three retro SendMessage replies were
+      delivered. Repeats: the context file's open-issues block comes out as bare
+      "area:blog" lines because list-open-issues prints JSON and step 2 gives no
+      command or format (third run in a row, confusing the editor again); git before
+      git-conventions.md on 12-09; provenance guard blocking a body path through a
+      shell variable (12-09) after a same-command body (12-07), with #3958 reportedly
+      tracking the latter; foreground sleep blocked on 12-07 and 12-08; the UI
+      tester's launchChromium misuse on 12-09; breadth-first crawl waste (11 of 16
+      pages lost to ?tag= variants); 12-08's day-318 idea still listed though #3910
+      treats the form as deliberate. New, nit: hand-written brief filler scripts
+      (12-09, and 12-03 earlier). Bug yield was four filed bugs from three runs, three
+      of them from the UI-tester lens. No silent failure or missed invocation. Idea
+      kept: add a script to .agents/skills/visitor-loop/scripts/ that writes the three
+      filled briefs and the context file's open-issues block as "#N title", since all
+      three runs hand-built one or both. Grade routine unchanged (scheduled). Next focus:
+      whether the two issues filed on 12-09 (#4016, #4017) get a fix PR, whether the next homepage run
+      (12-13, row 6) uses the eight-path context well, the blind visitor's reach on
+      non-focus pages, who set area labels on #3969 and #4016, and the 12-09 retro
+      replies.

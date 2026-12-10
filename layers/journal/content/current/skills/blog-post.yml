@@ -8,20 +8,13 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
     Publishes a daily in-character blog post that is fact-checked before it lands,
-    and every recent post merged and stayed. It does this reliably; its remaining
-    weakness is small process slips such as late reads, and its tone and reader
-    steps cannot be checked from logs.
+    and every recent post merged and stayed. It is reliable; small slips such as
+    late reads and a stale tool name remain, and its tone and reader steps cannot be
+    checked from logs.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged. Verified repeat of #2370 under
-      #2642's text: session_013zxzeQPnKXDNxriCwJfZnz (PR #2680) changed the post
-      in f01120b78 and 2c686826b after the fact-check commit 64d988939; which
-      agent made them is unverified. Reopened #2370 with this. Grade/role
-      unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 7 runs, 11 PRs merged. Known #2370 recurs: text edited after the fact-check without a re-check in session_013zxzeRin6kPuaDZ27jyuUk (#2637) and session_013zxzeQPnKXDNxriCwJfZnz (#2679); both predate the Fact-checked-blob rule, which held in #2715. Unverified: #2715 timestamps span 4 minutes. Grade/role unchanged.
@@ -486,3 +479,42 @@ observations:
       current. Grade routine unchanged. Next focus: step 8's tone line, step 2's
       persona and PR-body reading, the blind readers' tool calls, and whether step 12
       checks claims before the reader on 12-07 and 12-08 (all need transcripts).
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of the 12-07, 12-08 and 12-09 runs (sessions
+      session_013zxzeQMad1bRcrVgab3b5P, session_013zxzeQnii1oMs9oTKFptrU,
+      session_013zxzeS92cN1J88D3JpcxMh); SKILL.md did not change in the window, so
+      every run was graded on the text on disk. The Skill promises a rotation-gated,
+      fact-checked post chosen by a blind reader, a self-merged gated PR, and a
+      decision on a reply. Verified delivery on GitHub for 12-09: PR #4013 (David)
+      merged 2026-12-09T11:22:03Z with one file under
+      layers/blog/content/david/pages/, one "## My take", a Fact-checked blob equal to
+      the blob on origin/main, and a verdict comment (11:18:28Z) and green safety-gate
+      (11:21:49Z) before the merge; PR #4014 (Karen's reply, with the pingback stub in
+      David's Space) merged 11:33:29Z with the same ordering. Neither is reverted: git
+      log origin/main --since=3.days on layers/blog/content lists the run commits and
+      no revert. The 12-08 and 12-07 deliveries (#3995, #3967) were re-read from logs
+      and the earlier note only. Step 12 held: a fresh reader chose Karen on 12-09 and
+      a second said yes; 12-08 and 12-07 ended in "none" with reasons. Step 13 held:
+      all three logs carry learnings and ideas. Repeats, counted from frictions:
+      provenance guard blocked a body written in the same Bash call (12-09, and 12-07
+      in an adjacent form; 2 of 3); code-review's first call lacked the head sha
+      (12-09, 12-07); foreground sleep blocked (12-09, 12-07); git or gh before the
+      docs were read (12-09, 12-07); fact-check re-runs after edits worked, and on
+      12-08 fixed seven loose claims. New, minor, n=1: step 9 and pr-workflow's
+      simple-change rule leave open whether a post's follow-up edit needs a fresh
+      code-review; the 12-09 run took the own-read route after counting 9 added lines
+      (#4013) and 4 changed lines (#4014) and said so in both PR bodies. Unverified
+      staleness: step 2 names mcp__github__pull_request_read, a tool this organisation
+      retired; no run logged it as friction because runs use gh api. Could not tell
+      from logs: step 8's tone line, step 2's reading of the last five blog PR bodies
+      (docsRead shows persona files only), step 4's overlap grep on 12-08 and 12-09,
+      whether blind readers kept to three paths, and whether 12-08 and 12-09 checked
+      reply claims before the reader. Idea kept: rewrite step 2 to read PR bodies with
+      gh api repos/{owner}/{repo}/pulls/<n> and scripts/git/list-recent-prs.ts, and
+      tell step 9 to paste verdict-line.ts --review-call whole and review once after
+      the last edit; the evidence is the retired tool name and the head-sha friction
+      on two of three runs. Grade routine unchanged (scheduled); role and gist
+      current. Next focus: step 8's tone line, step 2's persona and PR-body reading
+      with the retired tool name, the blind readers' tool calls, and whether step 12
+      checks reply claims before the reader (all need transcripts).

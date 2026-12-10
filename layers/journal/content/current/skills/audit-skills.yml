@@ -9,22 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-09"
+  date: "2026-12-10"
   text: >-
-    Keeps the Skill Inventory current and files issues for repeated misbehaviour;
-    its runs landed their changes and none was reverted. It still passes on subagent
-    counts and quotes without rechecking them, and its first dispatch of helpers is
-    often blocked until it reads the dispatch Skill.
+    Runs daily and lands one data-only Inventory PR with fresh notes for every
+    audited Skill. It keeps relaying subagent figures without recounting and leaves
+    several roles just over the length limit.
 observations:
-  - date: "2026-10-30"
-    note: >-
-      Behaviour check, 8 runs delivered. Verified
-      repeat: follow-up code-review skipped in session_01WKUyPyRBzirHHAhDr7Y8Ek
-      and session_019g1t4RX7PcR54io7GRdxXK (4 files each; #2638 only covers
-      added or moved files). Citation drafting gap (#2352) persists;
-      orphanScan counts missing from the summaries of
-      session_013SbWSgqz4tjVcTMz9vF1mu and session_01WKUyPyRBzirHHAhDr7Y8Ek.
-      Grade/role unchanged (routine).
   - date: "2026-10-31"
     note: >-
       Behaviour check, 8 runs, all PRs merged. Known, tracked on #2472: follow-ups over 2 files self-read instead of code-review (session_01WKUyPyRBzirHHAhDr7Y8Ek, session_019g1t4RX7PcR54io7GRdxXK). Minor, self-corrected: orphanScan missing from the log summary on 10-24 and 10-25 (session_013SbWSgqz4tjVcTMz9vF1mu, session_01WKUyPyRBzirHHAhDr7Y8Ek). Grade/role unchanged.
@@ -499,3 +489,37 @@ observations:
       order of the glossary read against the first Inventory edit; the open #3729 and
       #3876 comments; whether the label changes on #3974 and #3975 came from the run
       or a human; whether the brief.md change affects the next run.
+  - date: "2026-12-10"
+    note: >-
+      Behaviour check of session_013zxzeNter5wqDGmhVdEm8z (12-09, PR #4004) and
+      session_013zxzeP3acRnkoViU5HqJo8 (12-08, PR #3976). The only change in the
+      window is d51e096f2 (12-08T04:10Z, brief.md only), which landed after the 12-08
+      run began and before the 12-09 run; the 12-09 run is the first to read the new
+      "give every count, id or attribution its source" line. Delivery verified by git:
+      #4004 merged as 5bace9fa5 with 25 files all under
+      layers/journal/content/current, and #3976 as 8bbc29957, also 25 files. A YAML
+      check at each merge found 14 Skills with exactly one note dated for that day,
+      each ending "Next focus:", and none over 500 words (388 to 458); auditSummary
+      lengths were 40 to 46 words on 12-09 and 29 to 42 on 12-08. inspect-session was
+      untouched, as it should be with no runs. Issues checked with gh api: #4003 open
+      and needs-triage with the run's header, #3974 and #3975 closed, #3955 open; the
+      comment on #3955 and the three sessions cited as #4003's evidence were not re-read. Step 3 from the logs: orphanScan scanned true on 12-09 (100 merged PRs, 60
+      issues, 159 logged sessions) with no orphans and no human-nudged closures; the
+      12-08 log says zero orphans over 152 sessions. No revert in git log. Glossary-first held at docsRead level. Repeats: subagent figures relayed without
+      recounting (12-08 friction: 14 notes, the eleventh run in a row, though 12-09
+      checked ids against the sessions folder); the dispatch-read guard denied the
+      first Agent call in both runs (about six of 28 runs; step 2 still does not name
+      dispatch-subagents); the provenance guard blocked a body path in a shell
+      variable (12-09) and a same-command body (12-08); roles over 50 words stay
+      unchanged since 12-03 (glassbox-curate 51, harvest 51, prune-trial 52, log-session 50). New, n=1 and mostly unverified: subagents gave truncated session
+      ids because the brief says "id" not "full id"; the 12-09 Spec reviewer grepped
+      role: and missed folded bodies; the Stop hook asked eight times to commit while
+      subagents ran. Role and gist not re-checked because SKILL.md did not change.
+      Idea kept: extend prune-observations.ts to flag roles over 50 words and an
+      auditSummary over about 40 words or not two sentences, since both runs counted
+      by hand; this idea is recorded repeatedly. This run itself repeated the
+      dispatch-read guard denial on all 15 first Agent calls. Grade routine unchanged
+      (scheduled). Next focus: per-write order of the glossary read against the
+      first Inventory edit (needs session events), the comment on #3955 and #4003's
+      evidence sessions, and whether the source-for-every-count brief line improves
+      subagent reports.
