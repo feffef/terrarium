@@ -46,34 +46,30 @@ it refuses a result the schema rejects) or `prune-friction-ledger.ts --move`
    holds; add `--skip-held` first to skip those). Match on the harm, not the
    slip behind it, and obey the entry's `see:` rules. A Friction sits in one
    cluster unless its text names two causes; one that fits only in part is
-   appended unless step 2 applies. A
-   session counts once per entry, at its highest severity. When the new text
-   goes beyond the entry's `summary` or `cause`, rewrite them
-   (`ledger-set.ts <entry> --summary TEXT --cause TEXT`) so they cover every
-   occurrence.
+   appended unless step 2 applies. A session counts once per entry, at its
+   highest severity. When the new text goes beyond the entry's `summary` or
+   `cause`, rewrite them (`ledger-set.ts <entry> --summary TEXT --cause TEXT`).
 2. **Open a new entry** for a cause seen twice, once at `moderate` or above, or
    when a Friction's cause or harm clearly differs from every entry it nearly
-   matched (including one that fits an entry only in part and is `moderate` or
-   above: don't bury a severe one in a milder cluster; a Friction worse than the
-   entry's worst severity, or above its `acceptedSeverity`, may be this or the
-   same problem at higher cost: check whether its cause or harm differs).
-   `summary` is one plain sentence a visitor can read; `cause` names the root
-   mechanism and the signals that identify a new occurrence (error text, file
-   or tool, trigger). Link each nearly-matching entry with
-   `ledger-set.ts --related <entry> <rule>`; state the distinction there only,
-   on both entries (`ledger-content.spec.ts` refuses a one-way link), and end
-   each `--summary` with `see:` its related entries and rules.
+   matched, including one that fits an entry only in part and is `moderate` or
+   above. Don't bury a severe one in a milder cluster: a Friction worse than
+   an entry's worst severity, or above its `acceptedSeverity`, may be a
+   different cause or harm; check. `summary` is one plain sentence a visitor can
+   read; `cause` names the root mechanism and the signals that identify a new
+   occurrence (error text, file or tool, trigger). Link each nearly-matching
+   entry with `ledger-set.ts --related <entry> <rule>`; state the distinction
+   there only, on both entries (`ledger-content.spec.ts` refuses a one-way
+   link), and end each `--summary` with `see:` its related entries and rules.
 3. **Re-cluster** when the stored texts show one entry holding several causes
    or two entries holding one (a cluster is a shared root cause: one change
-   would retire all of it), without reopening the logs. When you split, write
-   the distinction as a `related` pair; a Friction a `see:` rule sends
-   elsewhere moves; correct a `see:` rule that no longer holds. Move occurrences with
-   `prune-friction-ledger.ts --move <session> <from> <to>`. Afterwards make
-   every touched entry coherent: `summary`, `cause`, `fixes`, `status`, `ref`
-   and `notes` fit what it now holds (a `tracked` or `accepted` source may no
-   longer qualify), a deleted entry's `fixes`, `notes` and
-   `ref` go to the survivor, and grep the old name to repoint every `related`,
-   `cause` and `ref` that used it.
+   would retire all of it), without reopening the logs. Write a split as a
+   `related` pair, move a Friction a `see:` rule sends elsewhere, and correct a
+   `see:` rule that no longer holds. Move occurrences with
+   `prune-friction-ledger.ts --move <session> <from> <to>`. Afterwards every
+   touched entry must fit what it now holds (`summary`, `cause`, `fixes`,
+   `status`, `ref`, `notes`; a `tracked` or `accepted` source may no longer
+   qualify). A deleted entry's `fixes`, `notes` and `ref` go to the survivor;
+   grep the old name and repoint every `related`, `cause` and `ref` that used it.
 4. **Record each PR that merged to fix a cluster** in its `fixes`, oldest
    first: `pr`, `date` (UTC merge date) and a one-line `summary` from the PR's
    description (read the body; a batched doc PR's title names no cluster).
