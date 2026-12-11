@@ -186,5 +186,6 @@ describe('the legend', () => {
   it('lists every state a chip can show, each with a hint', () => {
     expect(LEDGER_STATES).toEqual(['open', 'tracked', 'on trial', 'fix landed', 'likely fixed', 'still recurring', 'accepted'])
     for (const state of LEDGER_STATES) expect(ledgerStateHint({ state })).not.toBe('')
+    expect(ledgerStateHint({ state: 'open' })).toBe('No fix merged and none in progress')
   })
 })
