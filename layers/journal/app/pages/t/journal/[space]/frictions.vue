@@ -32,15 +32,6 @@ const { data } = await useAsyncData(route.path, async () => {
   if (other && otherSpace !== space) await read(other.collections.sessions, false)
   return { clusters, goals, own }
 })
-// A merge is an attempt: the states say what happened after it, not that it worked.
-// The legend under the intro passes only a state, so `since` and the severity are optional.
-function stateHint(e: { state: string; since?: number; acceptedSeverity?: string }): string {
-  if (e.state === 'still recurring') return `${e.since === undefined ? 'Occurrences' : `${e.since} occurrence(s)`} dated after the latest merged PR`
-  if (e.state === 'likely fixed') return `Merged PR(s) and no occurrence for ${LEDGER_QUIET_DAYS}+ days`
-  if (e.state === 'fix landed') return `Merged PR(s), no occurrence yet, under ${LEDGER_QUIET_DAYS} days old`
-  if (e.state === 'accepted') return `The owner accepts this cost up to ${e.acceptedSeverity ?? 'a chosen severity'}; occurrences are still counted, and one above it reopens the cluster`
-  return ''
-}
 // The server's date renders first so hydration matches; then the viewer's clock
 // takes over, since a cached render's "today" can be old (ADR-0028).
 // qa's fixtures pin it to their newest occurrence, so no window ages them out (issue #3957).
@@ -68,7 +59,6 @@ function dayStrip(e: { occurrences: { date: string }[]; fixDates: string[] }) {
     label: `Sessions per day since ${windowStart.value}: ${hits || 'none'}${fixes ? `. A fix merged on ${fixes}` : ''}`,
   }
 }
-const STATES = ['fix landed', 'likely fixed', 'still recurring', 'accepted']
 const sections = computed(() => [
   {
     id: 'severe-h',
@@ -118,7 +108,7 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRo
         <NuxtLink to="/t/glassbox/guide/walkthroughs/a-friction-becomes-a-fix">see how a friction becomes a fix</NuxtLink>.
       </p>
       <ul class="legend" aria-label="What each state means">
-        <li v-for="s in STATES" :key="s"><b>{{ s }}</b> {{ stateHint({ state: s }) }}</li>
+        <li v-for="s in LEDGER_STATES" :key="s"><b>{{ s }}</b> {{ ledgerStateHint({ state: s }) }}</li>
       </ul>
       <p class="window">
         <label for="ledger-window">Frictions from the last</label>
@@ -139,7 +129,7 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRo
                 <span class="summary">{{ e.summary }}</span>
                 <span class="pills">
                   <span class="pill sev" :class="e.worst" :title="`Worst severity: ${e.worst}`">{{ e.worst }}</span>
-                  <JournalHint class="pill status" :class="e.state.replace(' ', '-')" :text="stateHint(e)">
+                  <JournalHint class="pill status" :class="e.state.replace(' ', '-')" :text="ledgerStateHint(e)">
                     {{ e.state }}
                     <template v-if="e.state === 'still recurring'"> · {{ e.since }} since last fix</template>
                     <template v-else-if="e.fixes.length"> {{ e.fixes[0]!.date.slice(5) }}</template>

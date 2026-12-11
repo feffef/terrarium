@@ -58,6 +58,21 @@ export const LEDGER_MAX_PRS = 5
 /** Days without a new occurrence after the latest PR before it reads "likely fixed". */
 export const LEDGER_QUIET_DAYS = 3
 
+/** Every state a chip can show, in the legend's order. */
+export const LEDGER_STATES: LedgerState[] = ['open', 'tracked', 'on trial', 'fix landed', 'likely fixed', 'still recurring', 'accepted']
+
+// A merge is an attempt: the states say what happened after it, not that it worked.
+// The legend passes only a state, so `since` and the severity are optional.
+export function ledgerStateHint(e: { state: LedgerState; since?: number; acceptedSeverity?: string }): string {
+  if (e.state === 'open') return 'No fix merged and none in progress'
+  if (e.state === 'tracked') return 'An issue or fix is in progress; nothing merged yet'
+  if (e.state === 'on trial') return 'A Prune Trial is testing whether the cut text mattered'
+  if (e.state === 'still recurring') return `${e.since === undefined ? 'Occurrences' : `${e.since} occurrence(s)`} dated after the latest merged PR`
+  if (e.state === 'likely fixed') return `Merged PR(s) and no occurrence for ${LEDGER_QUIET_DAYS}+ days`
+  if (e.state === 'fix landed') return `Merged PR(s), no occurrence yet, under ${LEDGER_QUIET_DAYS} days old`
+  return `The owner accepts this cost up to ${e.acceptedSeverity ?? 'a chosen severity'}; occurrences are still counted, and one above it reopens the cluster`
+}
+
 /** The fix state of a cluster with merged PRs, or `undefined` without any or
  *  when `status` is `accepted`, which overrides it.
  *  `since` counts occurrences dated after the latest PR; "now" is `asOf`, the
