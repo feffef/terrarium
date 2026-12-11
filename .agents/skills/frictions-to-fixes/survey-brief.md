@@ -51,7 +51,8 @@ it refuses a result the schema rejects) or `prune-friction-ledger.ts --move`
    `cause`, rewrite them (`ledger-set.ts <entry> --summary TEXT --cause TEXT`).
 2. **Open a new entry** for a cause seen twice, once at `moderate` or above, or
    when a Friction's cause or harm clearly differs from every entry it nearly
-   matched. Don't bury a severe one in a milder cluster: a Friction worse than
+   matched, including one that fits an entry only in part and is `moderate` or
+   above. Don't bury a severe one in a milder cluster: a Friction worse than
    an entry's worst severity, or above its `acceptedSeverity`, may be a
    different cause or harm; check. `summary` is one plain sentence a visitor can
    read; `cause` names the root mechanism and the signals that identify a new
