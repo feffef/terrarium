@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNv9t6fDBdLPdwV86h
 startedAt: 2026-12-11T06:33:30Z
-endedAt: 2026-12-11T06:54:41Z
+endedAt: 2026-12-11T06:58:43Z
 kind: interactive
 goal: Clear the open issue backlog with the owner's answers
 status: in-review
-outcome: Two PRs open (legend states, ADR-0027 waiver record); one stale issue closed as already done
-summary: 'The owner started /clear-backlog (human-instructed). The sweep found three eligible issues: #4048 and #4041 (uncommented, needs-triage) and #4003 (ready-for-agent). Explore closed #4003 as already shipped in PR #4042 (objective already-done close, no owner question), briefed #4048 as ready-for-agent, and sent #4041 to grilling. The owner answered the #4041 questions (all seven states in the legend, shorter hints, same style, qa empty-state left to Seedling #4044) and approved a dev-server sample after one unclear reply ("Oj") that I treated as unanswered. Build ran both branches with a Standards and Spec review each. Neither original builder could be resumed ("worktree not recorded"), so I used the plain-Agent fallback. The ADR-0027 branch had a real defect (a second waiver would repeat the YAML key) fixed by making waived a list, then a round-2 review found only nits. Both gates passed. PRs #4052 (merge-eligible by me once CI is green) and #4053 (Human-only: ADR-0027 and its rule) are open and subscribed. The retro (section 5) and the merge are still to do.'
+outcome: One PR merged (legend states), one waits for the owner (ADR-0027 waiver record); one stale issue closed as already done
+summary: "The owner started /clear-backlog (human-instructed). The sweep found three eligible issues: #4048 and #4041 (uncommented, needs-triage) and #4003 (ready-for-agent). Explore closed #4003 as already shipped in PR #4042 (objective already-done close, no owner question), briefed #4048 as ready-for-agent, and sent #4041 to grilling. The owner answered the #4041 questions (all seven states in the legend, shorter hints, same style, qa empty-state left to Seedling #4044) and approved a dev-server sample after one unclear reply that I treated as unanswered. Build ran both branches with a Standards and Spec review each. Neither original builder could be resumed (worktree not recorded), so I used the plain-Agent fallback. The ADR-0027 branch had a real defect (a second waiver would repeat the YAML key) fixed by making waived a list, then a round-2 review found only nits. Both gates passed. PR 4052 merged after I relabelled #4041 ready-for-agent (the owner's answers; merge-pr refused to close an issue not so labelled). PR 4053 is Human-only (ADR-0027 and its rule) and waits for the owner. The retro replies are logged as frictions below."
 prs:
   - "4052"
   - "4053"
@@ -74,20 +74,27 @@ frictions:
   - description: The provenance guard blocked `gh api -F body=@$S/pr1.md` because the path came from a shell variable; I had to retype the literal path.
     solution: Document in github-integration.md that the body path must be a literal, not a variable.
     severity: nit
-durationSec: 1272
+  - description: "Retro, builder (agent claim, unverified): clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs, yet a multi-statement call ran unrefused, so enforcement is unclear; its wrap-width awk counts the diff's leading plus, costing two edit rounds; rules() does not mention re-stamping ADR rules with validate-adr-rules --write after an ADR edit."
+    solution: In clear-backlog-build.js rules(), use awk 'length>82 && /^\+[^+]/' for the wrap check and add the --write re-stamp note after an ADR edit.
+    severity: minor
+  - description: "Retro, reviewers (agent claims, unverified against the script): reviewPrompt() asks to read the diff one file at a time though a six-file diff reads in one call; its first-turn text points to a tenant GLOSSARY even when no layer is touched; the no-duplicate-key constraint lived only in a validator, so only a grep found the round-1 defect."
+    solution: In reviewPrompt() read the whole diff when --stat shows under about 10 files, make the glossary read conditional on a layer being touched, and name the validator that governs any new file-format key.
+    severity: nit
+durationSec: 1513
 models:
-  claude-sonnet-5-5: 114
+  claude-sonnet-5-5: 137
 toolCounts:
-  Skill: 3
+  Skill: 4
   Read: 7
-  Bash: 33
+  Bash: 41
   Workflow: 3
   ToolSearch: 1
   PushNotification: 1
   SendUserFile: 1
-  SendMessage: 8
+  SendMessage: 11
   Agent: 2
   mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 1
 filesEdited:
   - docs/adr/0027-prune-trials.md
   - .claude/rules/adr-0027.md
@@ -673,131 +680,131 @@ subagents:
     durationSec: 316
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 3.8
+    tokenShare: 3.4
   - task: "Builder fixes: ADR-0027 waiver branch"
-    durationSec: 390
-    toolCalls: 11
-    modelCalls: 11
-    tokenShare: 4.2
+    durationSec: 695
+    toolCalls: 12
+    modelCalls: 12
+    tokenShare: 3.9
   - type: workflow-subagent
     task: build adr-0027-waived-edits
     model: claude-sonnet-5-5
     durationSec: 128
     toolCalls: 46
     modelCalls: 19
-    tokenShare: 7
+    tokenShare: 6.3
   - type: general-purpose
     task: Standards adr-0027-waived-edits r1
     model: claude-sonnet-5-5
-    durationSec: 140
-    toolCalls: 7
-    modelCalls: 6
-    tokenShare: 2.6
+    durationSec: 736
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 4.5
   - type: general-purpose
     task: Spec adr-0027-waived-edits r1
     model: claude-sonnet-5-5
-    durationSec: 141
-    toolCalls: 7
-    modelCalls: 6
-    tokenShare: 2.8
+    durationSec: 738
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 4.8
   - type: general-purpose
     task: Standards journal-ledger-legend-states r1
     model: claude-sonnet-5-5
     durationSec: 132
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 5.2
+    tokenShare: 4.7
   - type: general-purpose
     task: Spec journal-ledger-legend-states r1
     model: claude-sonnet-5-5
     durationSec: 132
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.6
+    tokenShare: 3.3
   - type: workflow-subagent
     task: build journal-ledger-legend-states
     model: claude-sonnet-5-5
     durationSec: 100
     toolCalls: 29
     modelCalls: 18
-    tokenShare: 6.4
+    tokenShare: 5.7
   - type: workflow-subagent
     task: "triage #4003"
     model: claude-sonnet-5-5
     durationSec: 63
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 3.3
+    tokenShare: 3
   - type: workflow-subagent
     task: "triage #4041"
     model: claude-sonnet-5-5
     durationSec: 95
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 4.2
+    tokenShare: 3.8
   - type: workflow-subagent
     task: "triage #4048"
     model: claude-sonnet-5-5
     durationSec: 123
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 6
+    tokenShare: 5.4
   - type: workflow-subagent
     task: Spec adr-0027-waived-edits r2
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: Standards adr-0027-waived-edits r2
     model: claude-sonnet-5-5
     durationSec: 16
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build adr-0027-waived-edits
     model: claude-sonnet-5-5
     durationSec: 128
     toolCalls: 46
     modelCalls: 19
-    tokenShare: 7
+    tokenShare: 6.3
   - type: workflow-subagent
     task: Standards adr-0027-waived-edits r1
     model: claude-sonnet-5-5
     durationSec: 19
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: Spec adr-0027-waived-edits r1
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: Standards journal-ledger-legend-states r1
     model: claude-sonnet-5-5
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Spec journal-ledger-legend-states r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build journal-ledger-legend-states
     model: claude-sonnet-5-5
     durationSec: 100
     toolCalls: 29
     modelCalls: 18
-    tokenShare: 6.4
+    tokenShare: 5.7
 gitBranch: claude/modest-bell-w5ueuq
 entrypoint: remote_mobile
 cliVersion: 2.1.345
