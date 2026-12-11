@@ -38,7 +38,7 @@ fix — `frictions-to-fixes` files those, naming the fix that didn't hold.
 - `moderate` damage that traces to the trial → the prune holds; see below.
 - `nit`, `minor`, silence → the prune holds.
 
-A trial file's `waived:` lines (ADR-0027) mark covered text edited with the
+A trial file's `waived:` list (ADR-0027) marks covered text edited with the
 owner's waiver: don't blame the cut alone for Frictions in that text.
 
 Read every hit in full before counting it: a session using the pruned topic's
@@ -122,7 +122,8 @@ check: how you would tell this broke — written now, while you still
        remember what the prose was for. Prose, not a command; say what
        distinguishes real damage from a session simply using the pruned
        topic's tools correctly.
-waived: "#PR or commit, date, what changed"   # optional; quote it
+waived:       # optional list, one quoted item per waiver (ADR-0027)
+  - "#PR or commit, date, what changed"
 ```
 
 Set each Friction Ledger entry that its `check` names to `on-trial` with
