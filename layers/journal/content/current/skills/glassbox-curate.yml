@@ -16,11 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Picks one gap in the Glass Box textbook each run and lands it as a reviewed,
-    self-merged PR; recent PRs merged and stayed. It repeatedly skips the final
-    claim re-check after review edits, and its claim checks are weak on browser-behaviour facts.
+    Picks one topic, drafts and fact checks a textbook page or Lesson, and
+    merges on green unless a rule holds it for the owner. It keeps skipping the
+    second claim check after review fixes, which is tracked on one issue.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -530,3 +530,45 @@ observations:
       evidence, since about six runs skipped it. Grade routine unchanged. Next focus:
       whether a fresh reader ran on changed pages in multi-edit runs, item counts by
       item not bullet, and whether #4011 had a local gate run.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of one new run, session_013zxzeSkiiLHBcDvEgeXDhV (12-10,
+      PR #4029); the 12-09 and 12-08 runs stand per earlier notes. It started
+      08:45:43Z on the text of 7665025d0, before the prune trial (b056f9773,
+      with 9a0ab4219 restoring three phrases) and changed.ts landed, so those do
+      not affect grading. Role and gist are current. Delivery. PR #4029 merged
+      12-10T15:18:20Z by the owner (merge commit 7a9a98a11), as rule 6 holds a
+      PR that adds a Lesson. Commits f410a8bad, adbb04018, 2419db663 and
+      351de039f are on origin/main. 32.scrollable-regions.md exists and
+      30.aria.md fell from 1978 to 1587 words by my subagent's count (the log
+      says 1976 to 1586, a counting difference). No page commit has reverted it.
+      Watch for. Item 1 (second claim check or code-review before merging): held
+      vacuously, since the owner merged; the Standards and Spec reviews ran and
+      the gate was green on head 351de039f. Item 2 (nothing left undone beyond
+      fixes without a second claim check): failed, minor and disclosed, a repeat
+      of #3876. The log admits the claim check and Standards wording fixes were
+      applied with no second claim check; commit 351de039f changed a browser
+      claim and a Why lead-in. Item 3 (reading list): held (subject and guide
+      pages in docsRead; 8 of the 9 web-standards files read), which breaks the
+      earlier streak of missing page findings. Item 4 (stop reason): held with a
+      caveat; the run stopped at 1333 s. Item 5 (Too long item counted): failed,
+      weak; the item count went from 1 to 1 because the run added one weak spot
+      bullet. Item 6: couldn't tell. Item 7 (conventions read): held with the
+      known gap that glassbox-content.md arrived by hint, and the Standards
+      review caught time words. New, n=1, minor: step 8's To stop says to keep
+      merging until none of your PRs has checks running, but the PR opened
+      09:07:11Z, the log ended 09:07:56Z, and the gate ran until 09:11:31Z. The
+      gate passed, but a red check would have gone unseen; the run took the held
+      PR as the end. The 12-07 run stayed open for hours, so behaviour varies.
+      #3876 already carries the 7.4 thread: its comments of 12-10 record the
+      owner's decision to build the helper script, which landed as #4046 after
+      this run, so no new comment. Known repeats: the 7.4 post-review recheck
+      skipped, now the eighth run by earlier counts; glassbox-content.md arrived
+      by hint in about 12 runs; the provenance guard blocked a PR body written
+      in the same call. No missed invocation (no non-users given). Grade stays
+      routine. Idea, kept: add a checked in writer brief file (limits, a lead in
+      that states the reason, no time words, source table format, browser claims
+      run in Chromium) that steps 5 and 6.1 reference; the evidence is friction
+      4 here and three repeated Standards findings across the 12-09 and 12-10
+      runs. Next focus: whether runs stop while their PR's gate is still running
+      (step 8 To stop), and item counts per run by heading.

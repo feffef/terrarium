@@ -12,15 +12,13 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Opens and judges prune trials on schedule, and the probe-then-mark-proven order
-    now holds after an earlier slip was fixed. Review still has to restore clauses
-    the cut dropped, and draft line-count figures are sometimes stale before merge.
+    Cuts one rule down to its goal and judges the cut by later friction rates,
+    and its trials were judged on time with the right evidence. Review often
+    restores phrases after the probe, and edits to trial text are not always
+    recorded.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 7 runs, PRs merged. Verified: session_013zxzeSXsJSnGEYu9VQYXFH (#2641, severity-only verdict) was followed by 7576cccf6 restoring a cut dispatch-subagents line once rates rose (#2657); the rates step added since closes this gap. Unverified: session_013zxzeQmQLYRYBUN1FkDfN6 filed nothing on harness-proxy-blocks 4/177 to 4/41, judged unrelated (#2695). Grade/role unchanged.
   - date: "2026-11-05"
     note: >-
       Unverified: session_013zxzeQmQLYRYBUN1FkDfN6 (10-30) filed no issue when harness-proxy-blocks rose from 4/177 to 4/41 sessions, judging it
@@ -538,3 +536,48 @@ observations:
       reruns for the simple-change verdict (judgeable 12-10T12:24Z) and dispatch-brief
       (12-11), whether the 12-09 ledger entry was really set on-trial, and keyword
       overlap between trial territories.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of the 12-08, 12-09 and 12-10 runs; all three logs and the
+      205 line SKILL.md were read. The only SKILL.md change in the window,
+      3a84b65ba (12-08 07:43Z), predates all three runs, so they are graded on
+      the current text. Role and gist (prune-trial.yml:4-9) are still accurate.
+      Watch for. Item 1 (no open trial left unjudged past its window): held in
+      all three. 12-08 and 12-09 had nothing judgeable; 12-10 (started 13:08Z)
+      judged simple-change in 664cda522 (13:10:15Z), PR #4032 giving 4/132
+      (3.0%) before and 0/25 after, and deleted the trial file. The remaining
+      open trials are not yet judgeable (dispatch-brief 12-11T12:23Z,
+      ui-sample-first 12-12T13:36Z, glassbox-curate 12-13T12:22Z). Item 2 (probe
+      on the pinned post-prune SHA, or proven: false): held in all three, with a
+      caveat. 12-09's PR body quotes 47a5e9bf3 and 12-10's quotes b056f9773,
+      both matching git rev-parse, and b056f9773 carries proven: false until
+      32d933a46 set it true 35 s later; whether the probe ran inside those 35 s
+      cannot be shown, since the probe agent took 13 s. The known caveat now
+      holds in 3 of 3 runs: review driven restores changed the shipped text
+      after the probe (12-10 9a0ab4219, +5/-4; 12-09 dd307ab25; 12-08 four
+      fragments). The 12-10 friction asks the Skill to say whether a restoring
+      follow up needs a re probe. Item 3 (no new trial overlaps one open at run
+      start): held by path sets (#3996, #4015, #4032); keywords were not
+      compared. Delivery. #4032 merged 13:22:06Z as 56a35fbdf; SKILL.md numstat
+      +20/-22 matches the trial text after 9a8d704a2 corrected a line count.
+      Ledger entries glassbox-curate-steps-skipped and
+      glassbox-curate-read-first-skipped are on-trial and cite the trial file;
+      prepush-gate-review-skipped was reset to open with a note. #4015 was
+      merged by a human at 15:36Z (Human-only file) and its numstat is -3 as
+      claimed. No revert. New finding, minor: commits 779aaff80, 2a923846d and
+      029af1f2a (12-10, 17:09 to 17:11Z, session_013zxzeNmQGmuDt2U5VQtsqx)
+      edited glassbox-curate SKILL.md about four hours after that trial landed;
+      779aaff80 says the owner waived the overlap, so it was sanctioned, but the
+      step 7.4 skip rate the verdict will measure cannot be attributed to the
+      cut alone. This matches the repeated gap now tracked in #4048. Other
+      repeats: review catches clauses the prune dropped in 3 of 3 runs; docs
+      read late; first code-review call without a head sha (12-09); a stale net
+      line count (12-09, fixed 12-10). New, n=1: two full review rounds for a
+      five line restore and a blocked foreground sleep (12-10); files edited
+      during a background gate run aborted it (12-09). Not checked: the 0/25
+      rate was not rerun with friction-rates.ts. No silent failure, no missed
+      invocation. Grade stays routine. Idea, kept: add one line to section 4
+      saying a review driven restore after a passing probe needs no re probe,
+      and the PR names the restored phrases. Next focus: keyword overlap between
+      trial territories, and whether the dispatch-brief verdict, judgeable
+      12-11T12:23Z, uses friction-rates.ts correctly.

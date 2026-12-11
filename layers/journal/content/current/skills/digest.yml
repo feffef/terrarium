@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Writes one accurate daily catch-up page that merges on time, with counts that
-    match a recount. Every first draft still needs a fix for length or a loosely
-    sourced claim before it passes review.
+    Writes one short catch-up page for each finished UTC day and archives old
+    ones, and every closed day has its page with counts that recount correctly.
+    The first draft needs a wording fix in nearly every run.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 7 runs, all Digests on main. Unverified: session_013zxzePhRwXqYLtsycYUhqv (PR #2606) logged neither code-review nor a self-read for a 15-line page (#2472 family); its dropped step-5 sweep was disclosed and healed by #2653. Fact-check catches 2-4 wrong claims per run. Grade/role unchanged.
   - date: "2026-11-02"
     note: >-
       session_013zxzePhRwXqYLtsycYUhqv (PR #2606) dropped the step-5 sweep
@@ -531,3 +528,44 @@ observations:
       of 23 drafts needing a fix and claims written from titles. Grade routine
       unchanged (scheduled). Role and gist not re-read. Next focus: the red-main path of step 6, whether ordering claims in the Digests hold beyond the
       footers, and whether each run read the glossary before drafting.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of three runs: session_013zxzeTERLiCU7Gzxs92yCL (12-09, PR
+      #4002), session_013zxzeQks5htGTjjgVMTUhM (12-10, PR #4022) and
+      session_013zxzeSxoFGYXmpKLDgQnFE (12-11, PR #4047). The subagent read all
+      three logs and the SKILL.md. Commit a74bc91d7 (merge of #4025, 12-10
+      02:25Z) added a step 3 rule that a who-merged or who-opened claim is
+      settled by the authorship marker (ADR-0017), not the owner login. The
+      12-09 and 12-10 runs used the older text; only 12-11 used the new one, and
+      the 12-10 Digest makes no such claim, so the rule was not exercised. Role
+      and gist (digest.yml:4-9) match the Skill; the role omits the archive
+      sweep, which earlier notes accepted. Watch for. Item 1 (every closed day
+      has a Digest): held. Current pages hold 2026-12-04 to 2026-12-10,
+      digest.ts list printed nothing, and PR #4047 merged 12-11T00:27:03Z with
+      the gate check green on 4eb32e117. Item 2 (counts match a recount): held.
+      Recounting session files by endedAt on 12-10 gives 12 sessions (11
+      completed, 1 in review) and 65 problems (5 moderate, 24 minor, 36 nit);
+      digest.ts gather agrees and the footer reads the same. Item 3 (retention):
+      held. Sessions in current run 12-04 to 12-10 plus the run's own 12-11
+      file, archived digests end at 12-03, and #4047 has 13 files (1 added, 12
+      renamed), matching the log's one Digest and 11 session logs. Delivery. The
+      12-10 prose is 242 words after stripping links, heading and footer, inside
+      the 100 to 250 bound. Both Blog files it cites exist. The #4047 verdict
+      comment carries the Reviewed and Own-read shas, both present in the 14-day
+      log. No Digest deleted in 14 days (the D entries are archive renames) and
+      no revert. Known repeats: the first draft needed a wording fix in every
+      audited run (12-09 a 254-word draft, 12-10 two loose phrases, 12-11 two
+      wrong claims, weekly and third day running, then scheduled and project
+      jargon removed in two more commits; earlier notes count 23 of 23, now 26
+      of 26, unverified). Editing the Digest while the gate ran aborted it on
+      12-11, the second occurrence after 12-08. Git or GitHub docs read late in
+      3 of 3 runs; the dispatch guard blocked the first Agent call on 12-10 and
+      12-11; the verdict-line.ts path was guessed wrong on 12-10 and 12-11. New,
+      n=1: the 12-11 first code-review call was blocked for lacking a head sha.
+      Unverified: the 12-10 Digest's ten pull requests and two sessions claims;
+      gather lists 20 merged PRs that day. No silent failure, no missed
+      invocation. Grade stays routine. Idea, kept: add a short banned word line
+      to step 3 and give digest.ts a --check option that lints those words and
+      prints the prose word count; the evidence is the 26 of 26 first draft
+      fixes. Next focus: whether the 12-10 Digest's pull request and session
+      claims hold, and the red main path of step 6.

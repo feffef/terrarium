@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Files well-formed Seedling issues from the day's ideas each run, with no
-    duplicates found. How honestly it stops, and how much the digest read costs,
-    cannot be confirmed from logs.
+    Files the ideas and learnings still worth acting on as Seedling issues, in
+    good form and without duplicates. A newly landed check now enforces its stop
+    line, and one run formed more clusters than its cap says.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -512,3 +512,46 @@ observations:
       session events), whether the digest went through Read or Bash, bodies of #4019,
       #3998 to #4000 and the 12-06 Seedlings numbered 3943 to 3953, and issues closed as not
       planned.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of session_013zxzeSRqQKBypa3TeRNFYG (12-08),
+      session_013zxzeSsL5jfFiLj8HoFmXk (12-09) and
+      session_013zxzePLf2aREFdFCkCrARH (12-10), all read in full. The 12-08 and
+      12-09 runs used 4bffc2d37 (two stop forms, 12-07); 12-10 ran on the text
+      of 547f9c3eb (PR #4033, merged 12-10T15:42Z), which adds the stopped: list
+      exhausted form, a digest that drops issues closed over 30 days ago, and a
+      --merges-only option, and makes harvest.ts check-clusters verify the stop
+      line (three forms, a 30 clusters stop needs exactly 30 blocks, list
+      exhausted needs every entry in a cluster). Role and gist are current; the
+      role still omits the retro Seedling (nit). Watch for. Item 1 (stop reason
+      stated): held on its face. 12-10 says stopped: list exhausted with 58
+      entries in 38 clusters; 12-08 and 12-09 say stopped: 30 clusters. The
+      checks files are not in the logs, so no stopped line is verified directly,
+      but from 12-10 the script enforces it. Issue #3729, the free text stop
+      form, is closed completed. Item 2 (Seedlings exist and are well formed):
+      held. #3997 to #4001, #4018 to #4021 and #4043 to #4045 are open,
+      with no comments, ready-for-human with an area label, headed with the
+      run's session line and a Seedling: title; the three newest were read in
+      full (Harvested lines, idea, why, source quotes, verified and assumed
+      split, sources, and open questions where visitors would see a change).
+      Item 3 (issue list read whole): couldn't tell, as Read counts cannot show
+      whether the digest went through Read or Bash. Item 4 (no duplicates): held
+      on titles against 1,301 issue titles; #4045's claim that ideas.ts last
+      changed 2026-11-13 is verified by git log. New, minor, n=1: 12-10 formed
+      38 clusters (466 s, 3 passed) although step 2 caps work at 30 clusters.
+      The new check-clusters rule rejects a 30 clusters stop unless it has
+      exactly 30 blocks but puts no upper bound on a list exhausted file, so the
+      text and the script now disagree. Yield was 4 of 30, 5 of 30 and 3 of 38;
+      no retro Seedling on any run, each with a reason. No revert of harvest
+      work in two weeks. Known repeats: git or GitHub docs read after the first
+      command in 3 of 3; list-merges-since output too large (12-10 printed 664
+      lines even with the new option); check-clusters error without entry names
+      (12-08; 12-10 suggests it improved, unverified); the Tenant glossary not
+      read whole before the Unbuilt test and the body check quote rejection, n=2
+      each. No silent failure and no missed invocation. Grade stays routine.
+      Idea, kept: drop the 30 cluster cap and its stop form, leaving quota and
+      list exhausted, which check-clusters already verifies; the evidence is the
+      38 cluster run and step 2's own no budget cap line. It removes one rule
+      and one script branch. Next focus: digest length and Read versus Bash on
+      12-10 after the age cut (needs session events); the bodies of #3998 to
+      #4000 and #4019; issues closed as not planned, body searched.

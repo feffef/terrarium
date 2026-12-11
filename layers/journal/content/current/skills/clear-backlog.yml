@@ -12,15 +12,13 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Triages the backlog, builds the owner's chosen fixes as reviewed PRs and lands
-    them; the one recent run delivered all nine. Its builders cannot be resumed
-    after review, which forces re-reading and has recurred several runs.
+    Works through the open issue list in one run, builds the owner-approved ones
+    and merges them after review, and its PRs stay merged. It does not record
+    owner-approved edits to text under a prune trial, and its resume of failed
+    builders needed a fix.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 10 runs. Verified from logs: close-session re-invoke at §4 replaced by a direct log-session call (session_013zxzeSgD6cuF2mawqY6jWM, session_013zxzeTK9c2HVcabwCx3b18); fix landed in #2707. Hand fixes pushed without re-gate (session_01PdrNTJLJJMKBGGZfsAhL6w, session_013zxzeTK9c2HVcabwCx3b18), CI still gated. Grade/role unchanged.
   - date: "2026-11-02"
     note: >-
       No new failure, 8 runs. Open points: §1 has no "read dispatch-subagents
@@ -543,3 +541,44 @@ observations:
       read the real brief; round-1 resume has failed in at least four consecutive
       runs. No role change. Next focus: the per-issue report lines (absent from every
       log), PR bodies against the owner's picks, and whether the post-#4007 no-text-while-waiting wording removes the status-line friction.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of session_013zxzeNmQGmuDt2U5VQtsqx (12-10 15:48Z) and
+      session_013zxzeP9JQJygLaEvYR28oC (12-10 15:04Z), with
+      session_013zxzeQ6Zz4bpDPTq7eJcTE (12-08) only re-skimmed since earlier
+      notes graded it. Both new runs started after the SKILL.md changes of
+      12-09, so the file on disk applies. The workflow script
+      clear-backlog-build.js changed mid-run in 201369d1c and fe4157dd5 (#4042).
+      Watch for. Item 1 (one report line per issue, matching GitHub): couldn't
+      tell for the fourth audit running, because neither log holds the final
+      report; the states the logs do give match GitHub now (#3729, #3955, #3994,
+      #4005, #4016, #4017 and #4024 closed; #4003 and #3876 open). Item 2 (PRs
+      follow the owner's recorded pick): held as far as checked; #4033's body
+      has a Decisions section, #3729 carries the owner's confirmation comment of
+      12-10T15:13:01Z, and #4003 was held per the owner's pick. Item 3 (no
+      Public-built or round-3 PR merged by the run): held; all 11 source issues
+      are by the owner and round 2 was the maximum. Delivery. P9JQ opened #4033
+      to #4038 at 15:37Z and all merged by 15:42:43Z, each body starting with
+      its session header; NmQG's #4039, #4040, #4042 and #4046 merged likewise.
+      Log before merge held every time (P9JQ first log commit 87b7d1a1e before
+      the 15:40:20Z merge; NmQG logged before #4039 and #4046 merged), so the
+      earlier Q6Zz repeat did not recur. No revert. One build (#3955's explore
+      agent) returned build with no writes and the compare step caught it, which
+      is the Skill working as written. Finding, repeated and escalated:
+      owner-waived edits to text under an open prune trial are not recorded in
+      the trial file. Earlier note: #3892 edited a covered Skill while a trial
+      applied. Now #4042 (dispatch-subagents), #4039 and #4046 (glassbox-curate)
+      did the same with the owner's waiver in chat or the PR body, and grep over
+      .agents/prune-trials finds no mention. Filed as #4048. Other repeats:
+      SendMessage could not resume isolated builders (P9JQ all six, NmQG both;
+      #4042 now persists entry.json, so this should fade); the provenance guard
+      blocked a body from a shell variable in both runs; docs were read after
+      the first git call. New, n=1 each: step 1's idempotency rule left three
+      non-Seedling issues out so the owner had to ask, costing a second explore
+      run; creating #4046 hit HTTP 500 seven times in about four minutes. Role
+      and gist are current. No missed invocation. Grade stays specialist. Idea,
+      kept: have run-summary.ts --state append its per-issue lines to a file the
+      session log's summary embeds, so Watch item 1 becomes checkable. Next
+      focus: per-issue report lines (absent from all logs), whether the
+      persisted entry ends failed builder resumes, and the yield of the round-2
+      rule.

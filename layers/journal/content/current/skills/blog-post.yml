@@ -8,16 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Publishes a daily in-character blog post that is fact-checked before it lands,
-    and every recent post merged and stayed. It is reliable; small slips such as
-    late reads and a stale tool name remain, and its tone and reader steps cannot be
-    checked from logs.
+    Publishes one persona post and one reply after a fact check and fresh
+    readers, and the posts stay on main. It still names a retired GitHub tool in
+    its steps, and its fact checker is re-run several times per post.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 7 runs, 11 PRs merged. Known #2370 recurs: text edited after the fact-check without a re-check in session_013zxzeRin6kPuaDZ27jyuUk (#2637) and session_013zxzeQPnKXDNxriCwJfZnz (#2679); both predate the Fact-checked-blob rule, which held in #2715. Unverified: #2715 timestamps span 4 minutes. Grade/role unchanged.
   - date: "2026-11-01"
     note: >-
       Behaviour check, 7 runs, 11 PRs merged. #2370 instance in #2680 (session_013zxzeQPnKXDNxriCwJfZnz) predates the blob rule; the rule held for #2715, #2741, #2742. Dispatch-read guard blocked the first Agent call (session_013zxzeRaFPYidUVPvEBA6NU); filed #2749. Grade/role unchanged (routine).
@@ -518,3 +514,44 @@ observations:
       current. Next focus: step 8's tone line, step 2's persona and PR-body reading
       with the retired tool name, the blind readers' tool calls, and whether step 12
       checks reply claims before the reader (all need transcripts).
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQnii1oMs9oTKFptrU (12-08),
+      session_013zxzeS92cN1J88D3JpcxMh (12-09) and
+      session_013zxzeSTpU37km2jcGXpCeu (12-10). The data file had no watchFor
+      section and no non-using sessions, and SKILL.md did not change in the
+      window, so every run is graded on the file on disk. The subagent read all
+      three logs, the SKILL.md and the observations; role and gist were not
+      re-read (unverified current). Delivery on 12-10, checked with gh api and
+      git rev-parse. PR #4030 (the Kevin post) merged 12-10T11:24:25Z with one
+      file under layers/blog/content/kevin/pages/; the blob on origin/main is
+      30bb3a3f and the PR body ends with a Fact-checked line carrying the same
+      prefix; the post has exactly one "## My take". The body names the rotation
+      (last persona Karen, Kevin eligible and starved), the two losing topics
+      (#3991, #4007), the reader's reason and a claim tally (about 25 claims, 4
+      fixed or cut). The verdict comment (11:21:34Z) came before the merge. PR
+      #4031 (the Karen reply) merged 11:37:22Z with the post and the pingback
+      stub; the blob matches its Fact-checked line, the stub's target,
+      fromPersona and fromPath are right, and the verdict comment (11:33:16Z)
+      preceded the merge. The 12-09 and 12-08 deliveries (#4013, #4014, #3995)
+      were verified by earlier notes; their logs were re-read only. No revert:
+      git log over three days shows only each run's own commits, and a grep for
+      the Skill name over 14 days returned nothing. Steps held: step 12 (a fresh
+      reader picks a persona and a second says yes) on 12-10 and 12-09; on 12-08
+      the reader said none, and the log says the reason went on the PR (not
+      re-fetched). Step 13 (ideas and learnings in the log) held in all three.
+      Known repeats: the fact checker was re-dispatched after small edits in all
+      three runs (four times on 12-10); a foreground sleep was blocked on 12-10
+      and 12-09; the provenance guard blocked a body written in the same Bash
+      call on 12-09; the first code-review call lacked the head sha on 12-09;
+      git or gh ran before the docs read on 12-09, and on 12-10 the
+      tenant-glossary guard blocked the first Write until
+      layers/blog/GLOSSARY.md was read. New, minor, n=1: on 12-10 publishedAt
+      was a guessed time 23 s in the future, which step 7's date -u instruction
+      would have avoided. No silent failure, no missed invocation. Grade stays
+      routine. Idea, kept: update step 2 to read PR bodies with gh api, drop the
+      retired tool name, list layers/blog/GLOSSARY.md in the reading, and in
+      step 9 batch reviewer and reader notes into one edit before a single
+      checker pass. Next focus: transcript-only items (tone line, PR body
+      reading, blind readers' tool calls, claim-check order) and whether #4030's
+      final head was re-reviewed after commit 5ccb0702c.

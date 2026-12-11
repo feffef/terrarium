@@ -8,15 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Re-pins the Glass Box textbook to current commits and checks its oldest pages
-    daily; recent PRs merged and stayed. The scouting step is shallow and
-    unrecorded, and a few steps leave ordering and pinning to guesswork.
+    Checks the textbook pages against newer commits and fixes false claims with
+    small edits, and its fixes stay on main. Its scout step is shallow and does
+    not record the commit range it searched.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged. Known, tracked on #2472: first-push code-review replaced by a self-read on 31-39-file re-pin diffs (session_01A7PwrNRBtY9LTX6HrttXWW, session_013zxzePLLgArtn1cuyZAmNd, session_013zxzeSJQfnNdJHrSWjVT2x); session_013zxzeRYnqNveUu5w9oJd9q ran full review after #2638. Grade/role unchanged.
   - date: "2026-11-01"
     note: >-
       Behaviour check, 8 runs, all PRs merged, no revert. Verified post-fix repeat of the review skip: session_013zxzeNZn2iJjZrQj2ortVS (PR #2731, 10-31, after #2638) self-read a 113-line diff that also changed prose; filed #2748. session_013zxzeRYnqNveUu5w9oJd9q listed code-review after the fix (no reason given); session_013zxzeTDLMF5mxnvWB4oyWE self-read a content-only diff. Grade/role unchanged (specialist).
@@ -552,3 +549,43 @@ observations:
       failure or missed invocation. Grade routine unchanged. Next focus: the Scout's
       real range and depth from a transcript, a by-concept sample against one prose-flagged page's diff, the page-checks.ts --long output, and the 12-08 and 12-07
       ruleUse blocks.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of session_013zxzeSYSXFJdkLVTNoNYYB (12-10, PR #4028); the
+      12-09 and 12-08 runs were covered by the previous note, so only their
+      heads, frictions and subagent tables were re-read. The Skill is not model
+      invoked, so no missed invocation is possible. SKILL.md was last touched by
+      0abee5197 (12-07), before all three runs, so each is graded on the file on
+      disk. The Too long clause (add it if absent) was exercised for the first
+      time on 12-10. Role and gist are current. Delivery on 12-10, verified. gh
+      api shows PR #4028 merged 07:45:54Z as 3124f3c36 with 88 files; commits
+      1443e1381 (advance pins) and 6c3a300c8 (correct permissions, record
+      checks, ARIA split) are on origin/main and nothing was reverted in 14
+      days. update.yml moves exactly five dates to 2026-12-10 (claude-code 10,
+      20, 30, 40 and hooks 10), matching the log and PR body. The false claim is
+      real in the diff: 40.permissions.md changed the default mode from prompts
+      on first use of each tool to prompts before most actions that edit files,
+      run shell commands or reach the network, the minimal one clause fix step 5
+      asks for; the match to the live docs is unverified. Step 6 delivered for
+      the first time: the memory page's Too long ARIA bullet became a proposal
+      to split a Scrollable regions Lesson, which glassbox-curate then built as
+      draft commit adbb04018; page-checks.ts --long prints nothing on main. The
+      verdict comment carried the provenance header and landed 07:45:48Z after
+      CI went green at 07:45:22Z. The subagent table lists 8 entries matching
+      toolCounts, and the run took 810 s. Known repeats, counts from earlier
+      notes where unverified: the Scout was shallow again (19 s, 7 calls,
+      subjects and stats only, no topics found, admitted in the PR body), about
+      22 sightings including 12-08 and 12-09; the Scout's commit range is
+      unrecorded in all three runs; step 3's by concept read is unconfirmed
+      (summary only, no per page evidence); New, n=1: the ARIA proposer ran 11 s
+      with 3 tool calls and its figure of about 1400 words after the split is
+      unverified (the page is now 1675 words including front matter). The Stop
+      hook forced a mid run pin commit before the step 4 edits existed, so two
+      commits instead of one (nit). No silent failure and no missed invocation.
+      Grade stays routine. Idea, kept: make the Scout return the range and a per
+      commit diff read count, and have step 3 reject a result whose count is
+      below the non log commit count; the evidence is 19 to 32 s Scouts on every
+      run and the admitted stat only reads. Next focus: the Scout's real range
+      and read depth from a transcript, a by concept sample (one prose flagged
+      page's diff against a claim), and whether the permission modes wording of
+      the fix matches the live docs.
