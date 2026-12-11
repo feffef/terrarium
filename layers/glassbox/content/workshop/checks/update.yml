@@ -18,11 +18,11 @@ pages:
   - page: claude-code/40.permissions
     checked: '2026-12-10'
   - page: claude-code/50.mcp-servers
-    checked: '2026-11-23'
+    checked: '2026-12-11'
   - page: deploy/10.continuous-deployment
-    checked: '2026-11-23'
+    checked: '2026-12-11'
   - page: deploy/20.pnpm-lockfile
-    checked: '2026-11-23'
+    checked: '2026-12-11'
   - page: git-github/10.pull-requests
     checked: '2026-11-24'
   - page: git-github/20.author-trust
@@ -126,7 +126,7 @@ pages:
   - page: verification/80.headless-browser-checks
     checked: '2026-12-06'
   - page: verification/85.usability-testing
-    checked: '2026-11-22'
+    checked: '2026-12-11'
   - page: walkthroughs/10.asking-for-a-change
     checked: '2026-12-06'
   - page: walkthroughs/15.a-change-meets-the-gate
@@ -155,6 +155,8 @@ pages:
     checked: '2026-12-08'
   - page: web-standards/30.aria
     checked: '2026-12-08'
+  - page: web-standards/32.scrollable-regions
+    checked: '2026-12-11'
   - page: web-standards/35.web-storage
     checked: '2026-11-25'
   - page: web-standards/40.colour-and-motion-settings
