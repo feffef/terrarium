@@ -19,3 +19,8 @@ occurrences:
     severity: minor
     description: "Edited the post after review findings, forcing the fact-checker to re-run twice and code-review to run on two heads; each re-check cost a subagent round."
     solution: "Apply review findings once, together, before the fact-check, so the checker's blob stays final; blog-post step 9 could order review before fact-check."
+  - session: session_013zxzeSTpU37km2jcGXpCeu
+    date: "2026-12-10"
+    severity: minor
+    description: "Re-dispatched the fact-checker four times for small wording edits, each a round trip plus a new blob to re-sign."
+    solution: "Collect every reviewer and reader note first, edit once, then run one checker pass on the changed lines."

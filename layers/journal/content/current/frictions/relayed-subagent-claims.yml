@@ -93,3 +93,8 @@ occurrences:
     severity: minor
     description: "I relayed subagent counts, PR states and quotes into 14 notes after spot checks only (gh api states via check-states, word counts); most quoted figures were not recounted."
     solution: "Ask subagents for sources per count (the brief already does) and have the note writer re-verify the two or three load-bearing ones per Skill."
+  - session: session_013zxzeNmQGmuDt2U5VQtsqx
+    date: "2026-12-10"
+    severity: minor
+    description: "Q5b asked the owner to confirm a prune-friction-ledger.ts fix whose premise (dangling see: text) the explore agent never verified; the script already clears related items, so a builder ran for nothing."
+    solution: "Verify an agent's unverified premise (open the script) before turning it into an owner question."

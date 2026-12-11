@@ -71,3 +71,8 @@ occurrences:
     severity: minor
     description: "Verdict comment first said 4 confirmed; real tally was 2 confirmed, 7 confirmed-but, 9 wrong. Caught by recounting from the checker replies and corrected before merge."
     solution: "Count verdicts from the checker replies before writing the comment."
+  - session: session_013zxzePLf2aREFdFCkCrARH
+    date: "2026-12-10"
+    severity: nit
+    description: "First check-clusters run failed because I miscounted the distinct sessions behind one cluster; the error named the right count."
+    solution: "None needed; the check worked as designed."

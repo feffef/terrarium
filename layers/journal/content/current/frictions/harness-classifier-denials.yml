@@ -20,3 +20,8 @@ occurrences:
     severity: nit
     description: "Pushing the reset session branch after the first PR merged: the force-with-lease push was denied by the classifier, then the remote branch turned out to be deleted anyway."
     solution: "Fetch the branch first; if it is gone, push plainly instead of forcing."
+  - session: session_013zxzeNmQGmuDt2U5VQtsqx
+    date: "2026-12-10"
+    severity: nit
+    description: "An owner comment on PR #4042 asked for the pointer line in a prune-trial-covered Skill; the auto-mode classifier blocked my edit, so I asked in chat and added it after the owner's confirmation."
+    solution: "Fine as designed; a GitHub comment is not a chat instruction, so confirm in chat first when it touches trial text."

@@ -146,3 +146,8 @@ occurrences:
     severity: minor
     description: "The fact-checker found seven loose claims over three passes, mostly the issue's own wording (one test, cheaper) paraphrased from memory of a PR body."
     solution: "Quote the PR or issue text in the draft notes before paraphrasing counts of tests or fixes."
+  - session: session_013zxzeSkiiLHBcDvEgeXDhV
+    date: "2026-12-10"
+    severity: nit
+    description: "Claim checker found three small errors only after the writer finished; the writer's first source table passed through me unchecked, so one fix round and a re-run of the page tests were needed."
+    solution: "Ask the writer in its first brief to avoid past-tense history in Why bullets and to keep the lede's clauses scoped, the two things the checker flagged."

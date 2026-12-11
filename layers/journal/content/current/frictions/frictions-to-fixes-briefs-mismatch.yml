@@ -117,3 +117,8 @@ occurrences:
     severity: minor
     description: "Survey agent reported that the stale tracked status with no ref (a judged Prune Trial) contradicts SKILL §2.5 'leave alone', and that print-ledger-occurrence gives an unhelpful error on a truncated session id."
     solution: "Say in survey-brief §2.5 that a tracked entry whose trial was judged and deleted is reset; make the occurrence script name the id it could not match."
+  - session: session_013zxzeQjxmYLeMCMmAzFhgM
+    date: "2026-12-10"
+    severity: minor
+    description: "Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents."
+    solution: "Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry."

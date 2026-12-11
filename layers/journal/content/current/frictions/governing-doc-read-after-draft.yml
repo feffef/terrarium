@@ -121,3 +121,8 @@ occurrences:
     severity: minor
     description: "Judged Blog and Atlas clusters Unbuilt from grep and file reads without reading layers/blog/GLOSSARY.md or layers/atlas/GLOSSARY.md whole; the tenant-glossary rule loaded only on later reads."
     solution: "Have harvest step 3 name the Tenant glossary as a read before the Unbuilt test on a Tenant cluster."
+  - session: session_013zxzeSTpU37km2jcGXpCeu
+    date: "2026-12-10"
+    severity: nit
+    description: "The first Write of the post was refused by the tenant-glossary guard until I read the Blog glossary; the rule loaded only on the write."
+    solution: "Have the blog-post Skill list layers/blog/GLOSSARY.md in its step 2 reading, so it is read before drafting."

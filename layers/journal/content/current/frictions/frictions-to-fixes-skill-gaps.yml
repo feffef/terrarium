@@ -1,9 +1,8 @@
 name: frictions-to-fixes-skill-gaps
 summary: "The frictions-to-fixes SKILL.md leaves recurring situations unspecified, so the run asks the owner or improvises."
-cause: "SKILL.md (not the survey or design briefs or the scripts) leaves some recurring situations unspecified: what a skipped cluster needs recorded, how a ledger ref names a PR that does not exist yet, or that the owner's start approves the run's picks; the user is asked or the run improvises. Regression counting, an existing open issue and severity ranking are specified now (#2149, #2197, #2548, #2970). PR #2735 (2026-10-31) moved a not-planned close to accepted and made since count in-horizon occurrences. Signals: 'the Skill says ... but not what to do', 'had to ask the user how many'. On 2026-12-08 (RwLe, after #2970) a 51-file ledger-only PR failed the simple-change test and cost two code-review agents (about 170k tokens, moderate), and §2's top-three regression rule filed issue #3978 though the ledger notes showed an owner decision (#3919, accepted at minor)."
+cause: "SKILL.md (not the survey or design briefs or the scripts) leaves some recurring situations unspecified: what a skipped cluster needs recorded, how a ledger ref names a PR that does not exist yet, or that the owner's start approves the run's picks; the user is asked or the run improvises. Regression counting, an existing open issue and severity ranking are specified now (#2149, #2197, #2548, #2970). PR #2735 (2026-10-31) moved a not-planned close to accepted and made since count in-horizon occurrences. Signals: 'the Skill says ... but not what to do', 'had to ask the user how many'. On 2026-12-08 (RwLe, after #2970) a 51-file ledger-only PR failed the simple-change test and cost two code-review agents (about 170k tokens, moderate), and §2's top-three regression rule filed issue #3978 though the ledger notes showed an owner decision (#3919, accepted at minor). PR #4040 (2026-12-10) made merge-pr.ts's simple-change caps ignore frictions/*.yml edits and deleted prune-trial files, mirrored in pr-workflow.md."
 surface: safe
-status: tracked
-ref: "Regression issue #3977 (after #2970)"
+status: open
 related:
   - entry: frictions-to-fixes-briefs-mismatch
     rule: The defect is in survey-brief.md or design-brief.md.
@@ -31,6 +30,9 @@ fixes:
   - pr: 2970
     date: "2026-11-08"
     summary: "SKILL.md §2 files regression issues only for still-recurring entries at moderate or worse (top three of those); the ledger PR gets the simple-change review."
+  - pr: 4040
+    date: "2026-12-10"
+    summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3977, #3959)"
 occurrences:
   - session: session_013zxzePHUnDuN2sgW4ghamU
     date: "2026-11-26"
@@ -77,3 +79,8 @@ occurrences:
     severity: moderate
     description: "The 57-file script-written ledger PR failed the simple-change test, so it needed a full code-review (two agents, about 150k tokens) for a diff the gate already checks; it found one stale see: text."
     solution: "Let a ledger-only diff written by the ledger scripts count as simple, or let the scripts clear see: text when they delete an entry."
+  - session: session_013zxzeQjxmYLeMCMmAzFhgM
+    date: "2026-12-10"
+    severity: moderate
+    description: "The ledger PR touches 37 files so it fails the simple-change test, costing two code-review subagents (about 180k tokens) on script-written YAML whose own validators already ran in the gate."
+    solution: "pr-workflow.md could treat a ledger-only PR as simple when the gate is green, or the Skill name its own review level."

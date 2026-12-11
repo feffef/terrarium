@@ -30,3 +30,8 @@ occurrences:
     severity: minor
     description: "inspect-session step 2 list_events with kinds result returned pages of tens of thousands of characters into my own context, against the Skill's estimate of about 3k per turn."
     solution: "Have inspect-session's step 2 run in a subagent, or correct the size estimate for turns that carry subagent hand-back bodies."
+  - session: session_013zxzePLf2aREFdFCkCrARH
+    date: "2026-12-10"
+    severity: minor
+    description: "list-merges-since --merges-only printed 664 lines of verbose JSON with no compact format, flooding context for a one-line-per-merge need."
+    solution: "Add a one-line-per-merge output option to scripts/git/list-merges-since.ts."

@@ -2,10 +2,9 @@ name: ledger-yaml-hand-edit-errors
 summary: >-
   Hand or scripted edits to YAML data files (the Friction Ledger, prune trials, Skill Inventory, authored session logs, Tenant content) broke their format, or a missing helper flag forced a hand edit.
 cause: >-
-  YAML data is patched by string replacement, sed, a re-wrapping serializer or by hand: unquoted dates, hashes or colons, a hyphen-split folded scalar, a replaced ref, a match inside a comment, or a parse-and-restringify that rewraps every prose field broke the file or bloated the diff (gate cycle or repair needed). Where a helper lacked a flag or no helper placed blocks under a named entry, the agent hand-edited or scripted its own splitter; since PR #2630 ledger-set.ts sets summary, cause and surface on an existing entry and --move writes block style, and since PR #3513 prune-friction-ledger.ts removes related links to the entries it deletes. Signals: validate-content-schema failure on a YAML file, 'split word', 'unquoted', 'no flag for', a several-thousand-line reformatting diff, a dangling related link after a prune.
+  YAML data is patched by string replacement, sed, a re-wrapping serializer or by hand: unquoted dates, hashes or colons, a hyphen-split folded scalar, a replaced ref, a match inside a comment, or a parse-and-restringify that rewraps every prose field broke the file or bloated the diff (gate cycle or repair needed). Where a helper lacked a flag or no helper placed blocks under a named entry, the agent hand-edited or scripted its own splitter; since PR #2630 ledger-set.ts sets summary, cause and surface on an existing entry and --move writes block style, and since PR #3513 prune-friction-ledger.ts removes related links to the entries it deletes. Signals: validate-content-schema failure on a YAML file, 'split word', 'unquoted', 'no flag for', a several-thousand-line reformatting diff, a dangling related link after a prune. PR #4038 (2026-12-10) added audit-skills append-note.ts, which folds notes without ending a line in a hyphen and edits the Inventory by text.
 surface: safe
-status: tracked
-ref: "#4024 regression issue (hyphen-split re-wrap after #3513)"
+status: open
 related:
   - entry: scripted-text-replace-edits
     rule: A scripted replace broke a file that is not a YAML data file.
@@ -38,6 +37,9 @@ fixes:
   - pr: 3513
     date: "2026-11-20"
     summary: "prune-friction-ledger.ts drops related links that name an entry it deletes, so a prune or move no longer leaves a dangling link for ledger-content.spec to fail on."
+  - pr: 4038
+    date: "2026-12-10"
+    summary: "audit-skills append-note.ts helper appends Skill Inventory notes with no hyphen-split fold"
 occurrences:
   - session: session_013zxzeNXyPEuBn2xVpZT89c
     date: "2026-12-02"

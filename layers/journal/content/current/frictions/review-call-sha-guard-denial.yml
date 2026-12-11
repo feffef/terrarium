@@ -223,3 +223,13 @@ occurrences:
     severity: nit
     description: "First code-review call omitted the head sha from args, so the review-call guard blocked it; had to repeat the call."
     solution: "Paste the verdict-line.ts --review-call output whole."
+  - session: session_013zxzeP3n2eGFkdhKiRsKti
+    date: "2026-12-09"
+    severity: nit
+    description: "verdict-line.ts printed a wrong head warning on my first own-read call because I passed the PR number without --sha; I had to rerun with the full sha."
+    solution: "pr-workflow.md could show the two-line verdict form (Reviewed sha plus Own-read sha) with full shas."
+  - session: session_013zxzeSxoFGYXmpKLDgQnFE
+    date: "2026-12-11"
+    severity: nit
+    description: "First code-review call was blocked by the sha guard because I passed only origin/main; verdict-line.ts is under scripts/github, not scripts/gate, so my first path guess also failed."
+    solution: "The digest Skill should name scripts/github/verdict-line.ts --review-call."

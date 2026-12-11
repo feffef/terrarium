@@ -71,3 +71,8 @@ occurrences:
     severity: minor
     description: "Edited files while pnpm gate:scoped ran in the background; the gate aborted and the rerun cost about two minutes, and the gate-edit guard blocked my commit."
     solution: "Wait for the gate to end before applying review fixes."
+  - session: session_013zxzeSxoFGYXmpKLDgQnFE
+    date: "2026-12-11"
+    severity: minor
+    description: "Edited the Digest while pnpm gate:scoped was running, which aborted the gate; I had to commit and rerun it, costing about two minutes."
+    solution: "Do not touch the tree while a background gate runs; apply review wording fixes before starting it."

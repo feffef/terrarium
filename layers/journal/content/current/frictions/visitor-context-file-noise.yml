@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "The context file's open-issues section came out as bare 'area:blog' lines because list-open-issues prints JSON; I rebuilt it by hand and the editor still found it confusing."
     solution: "Have .agents/skills/visitor-loop/scripts/context.ts print open issues for a focus as number and title."
+  - session: session_013zxzeRqDo7yuLyEi5kShZF
+    date: "2026-12-10"
+    severity: minor
+    description: "context.md carried off-focus ideas (tinkerfund, midden) because ideas.ts --match tests the whole idea text, and the pages list had placeholder rows and a truncated digests entry; the editor had to sort and guess URLs."
+    solution: "Make .agents/skills/visitor-loop/scripts/ideas.ts match on page path and Space only, and context.ts print one real example URL per template."

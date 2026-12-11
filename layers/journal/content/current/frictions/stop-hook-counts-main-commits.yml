@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "Fast-forwarding the session branch to origin/main made the Stop hook report 5 unpushed commits that were not mine, costing an extra check and a push."
     solution: "Make the Stop hook count against origin/main, or document merge --ff-only on a session branch in git-conventions.md."
+  - session: session_013zxzeRqDo7yuLyEi5kShZF
+    date: "2026-12-10"
+    severity: nit
+    description: "The Stop hook flagged two unpushed commits that were only main's own history after my fast-forward to origin/main; I pushed the session branch to clear it."
+    solution: "visitor-loop SKILL.md step 1: say to build in place without moving the branch, or that the pushed fast-forward is expected."

@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "First prune dropped four rule fragments (never the branch name, whatever the brief says, nested dispatch, later fixes); only the code-review round caught them after the probe passed."
     solution: "Diff old and new text for every imperative clause before committing; the probe only tests a situation, not every clause."
+  - session: session_013zxzePRnbCWsqizQ7188xC
+    date: "2026-12-10"
+    severity: minor
+    description: "The first glassbox-curate cut deleted three rule phrases as if they were restatements; only the Spec reviewer caught it, costing a follow-up commit and a second review round."
+    solution: "Before committing a prune, diff old and new text and list each sentence with a must/never/every in it; keep those."

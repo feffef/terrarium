@@ -71,3 +71,8 @@ occurrences:
     severity: nit
     description: "Retro (Both reviewer): the Standards and Spec round found nothing on a one-line prose edit (#3984) and its brief sent the reviewer to a code-review smell baseline it could not use."
     solution: "Let reviewPrompt() merge or skip the round for a diff of one file and about five lines; keep the full round above that (reviews caught real gaps on #3985 and #3990)."
+  - session: session_013zxzeP9JQJygLaEvYR28oC
+    date: "2026-12-10"
+    severity: nit
+    description: "Retro, Spec reviewer: round 1 re-found only small things (a guessed PR number the builder had flagged, a defensive guard); nothing important caught. Brief and picks made checking mechanical (worked well)."
+    solution: "Tell reviewers in reviewPrompt() in clear-backlog-build.js that decisions.md known-guess items are pre-flagged; unverified home."

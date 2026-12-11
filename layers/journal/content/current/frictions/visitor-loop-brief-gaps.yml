@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "Blind visitor spent 11 of 16 crawled pages on ?tag= variants and reached no post; the UI tester lost a run to require/top-level await and never read verifying-ui-changes.md."
     solution: "Add to .agents/skills/visitor-loop/visitor-brief.md a starter playwright script (launchChromium import path, page walk writing text and links) and 'prefer distinct page kinds over query variants'."
+  - session: session_013zxzeRqDo7yuLyEi5kShZF
+    date: "2026-12-10"
+    severity: nit
+    description: "visitor-brief.md has no slot for 'confirmed, already logged', does not say whether the blind visitor must view its screenshots, and does not say scripts import chromium.ts by absolute path."
+    solution: "Add those three lines to .agents/skills/visitor-loop/visitor-brief.md."
