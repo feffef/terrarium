@@ -46,6 +46,12 @@ describe('validatePruneTrialFile()', () => {
     expect(validatePruneTrialFile(NAME, TRIAL)).toEqual({ ok: true })
   })
 
+  it('accepts a trial file with several waivers (ADR-0027)', () => {
+    const items = ['"#1, abc1234, 2026-08-24, a"', '"#2, def5678, 2026-08-25, b"']
+    const waived = `${TRIAL}waived:\n${items.map(i => `  - ${i}`).join('\n')}\n`
+    expect(validatePruneTrialFile(NAME, waived)).toEqual({ ok: true })
+  })
+
   it('rejects a merged, duplicate-keyed trial', () => {
     const result = validatePruneTrialFile(NAME, CORRUPTED)
     expect(result.ok).toBe(false)

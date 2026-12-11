@@ -31,8 +31,12 @@ hit and leave the cut alone until it is judged.
   missing evidence never counts as a pass.
 - **Every other session,** while a trial is open: don't restore or reword text
   in its area. Log the problem as a Friction and work around it. Repointing a
-  reference that an ADR change requires (ADR-0030) is allowed. A `blocker`
-  may still be filed as an issue that names the trial. Before you build an
+  reference that an ADR change requires (ADR-0030) is allowed. With the owner's
+  waiver you may edit covered text; the same PR adds an item `- "<PR or
+  commit>, <date>, <what changed>"` to the `waived:` list in that trial's file
+  (one item per waiver), and the verdict does not blame the cut alone for
+  Frictions in the waived text. A `blocker` may still be filed as an issue that
+  names the trial. Before you build an
   issue, check that it doesn't overlap an open trial.
 - **When one of our instructions causes a problem,** cut or simplify it before
   adding a new one.
