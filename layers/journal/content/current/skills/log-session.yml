@@ -9,11 +9,11 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Gets a complete session log committed for essentially every session, with
-    summaries that name who started the work. One run skipped rating its rule loads
-    by passing an empty list, a loophole the check allows.
+    Writes the authored half of each session log, and all audited logs landed on
+    main with sensible goals, summaries and ratings. A session that waits on a
+    human merge can keep a stale in-review log.
 observations:
   - date: "2026-11-01"
     note: >-
@@ -544,3 +544,50 @@ observations:
       trigger loaded. Grade essential unchanged. Next focus: PR diffs against
       summaries beyond merge presence, kind against transcripts, and how often
       reported: [] is used across the full log history.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of 30 runs (12-08T02:06Z to 12-11T00:15Z) plus one
+      non-using session, by script over every log parsed from origin/main (tip
+      aa7160a39), reading in full only three logs (PLf2aREFdFCkCrARH,
+      SkiiLHBcDvEgeXDhV, RqDo7yuLyEi5kShZF). The data file had no watchFor
+      section. Commit c43d380cc (#4039, 12-10 16:02:59Z) added one SKILL.md
+      bullet: a Skill step you skipped and disclosed is a friction. It applies
+      to two runs (PLf2aREFdFCkCrARH and SxoFGYXmpKLDgQnFE); RqDo7yuLyEi5kShZF
+      started 21 seconds before it landed, and the other 27 runs predate it.
+      4b696e54a touched scripts/session/log-session.ts by +5/-1 lines. Role and
+      gist (log-session.yml:3-10) are current. Delivery held in 30 of 30. All
+      logs exist with status completed (29) or in-review (1) and landedBy Stop,
+      and each lists close-session and log-session in skillsUsed. The 50
+      distinct PR numbers they claim (3979 to 4047) all appear in recent
+      origin/main subjects, and the 12 archive moves claimed by #4047 show as 12
+      renames. 27 runs are autonomous and 3 interactive, checked against
+      summaries only. Goals run 6 to 13 words and summaries 70 to 295 words,
+      with none a delta summary or a mangled goal. Of 430 main agent rule loads
+      23 are unrated, all from harvest session SsL5jfFiLj8HoFmXk (the known
+      reported: [] loophole, 1 of 30; the later harvest run rated 28 entries).
+      Rated values: unrelated 226, steered 107, confirmed 38, in-scope 32,
+      missed 4. No revert or rewrite in two weeks. New, minor, no damage:
+      session_013zxzeSkiiLHBcDvEgeXDhV (12-10) is still in-review with the
+      outcome that PR #4029 waits for the owner's merge, but #4029 merged
+      (7a9a98a11). The session had ended, so nothing could re-invoke the Skill;
+      the instruction to re-invoke when the work merges cannot happen for runs
+      that wait on a human merge. Its summary also discloses late wording fixes
+      applied by hand with no second claim check, a skipped glassbox-curate
+      step, while its friction list names none; the new bullet targets exactly
+      this. The two runs after the change carry no friction naming a skipped and
+      disclosed step (the 12-11 digest run logs that wording rules were not
+      applied, which arguably fits), so the new wording is couldn't tell. Known
+      repeats: the git-conventions, github-integration and head sha guard nits
+      (five code-review omitted head sha frictions by keyword scan, belonging to
+      other Skills); Stop hook versus subagent friction, not rescanned.
+      Non-user, ruled out: session_013zxzePRnbCWsqizQ7188xC (prune-trial, 12-10)
+      lacks log-session in skillsUsed, but its log is completed, landedBy Stop,
+      lists close-session, and its docsRead includes this Skill's SKILL.md; the
+      sixth straight audit with that verdict. No silent failure and no missed
+      invocation. Grade stays essential. Idea, kept: add a Skill line telling a
+      session that opens a PR needing a human merge to log it as in-review, and
+      have the digest or audit flag logs whose in-review PR has merged, so the
+      Journal does not keep a stale waits for owner outcome; evidence is
+      SkiiLHBcDvEgeXDhV against merge commit 7a9a98a11. Next focus: whether the
+      new skipped step friction bullet changes frictions in runs after
+      12-10T16:03Z, PR diffs against summaries, and kind against transcripts.

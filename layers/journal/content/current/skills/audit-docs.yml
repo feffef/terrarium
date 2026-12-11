@@ -12,15 +12,13 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Runs daily and lands small, checked doc fixes without dropping rules. Its newest
-    brief makes reviewers skip files earlier runs read, which narrows coverage of
-    Skills and Inventory entries, and about half its findings still turn out wrong.
+    Reads the repo docs for contradictions and stale claims, and its checker
+    rejects most wrong findings before anything is edited. It now skips pages
+    earlier runs read, so the Skill pages and the Inventory entries get fewer
+    fresh reads.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 7 runs, PRs merged. Repeated, low severity: reviewers covered only part of the docs (session_013zxzeR94ZpyH5mhKXDH22Y, session_013zxzeS5X2KXN7xVdXxNmdN; earlier 10-04); step 1 has no coverage test. Unverified: 10-30 run did not read prune-trials.yml before dispatch; the checker caught the trial finding. Grade/role unchanged.
   - date: "2026-11-02"
     note: >-
       Minor, no damage: 11-01 escalation PR #2758 skipped code-review for its
@@ -527,3 +525,46 @@ observations:
       files unchanged since the last run, as the git log --since exception requires;
       the checker's per-finding reasoning; and the Inventory entries and Skills, which
       are still barely read.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQJqR1GJqa9nmiGriz (12-10),
+      session_013zxzeQXG2XCj3PZVM27zu3 (12-09) and
+      session_013zxzePVve1qL1XHszJFGti (12-08). The subagent read all three logs
+      and the SKILL.md. The 12-09 and 12-10 runs started on the text of
+      8a4d84925; 12-08 ran on the text before 9374b86a6. Commit 4b696e54a (12-10
+      15:42Z) landed after every run and adds one line to step 1.1, so no run
+      saw it. Role and gist (audit-docs.yml:4-9) are current; neither mentions
+      the Covered line or the pasted lists. Watch for. Item 1 (the Covered line
+      lists only areas read in full): couldn't tell for 12-09 and 12-10, because
+      neither summary carries a Covered line, which the current text allows;
+      12-08 carried one and the 12-09 note already graded it as failed in part.
+      The item now checks text that no longer exists, so the subagent suggests
+      retiring it. Item 2 (no merged fix dropped a rule, condition or
+      exception): held. PR #4009 (a34ced601, merged 12-09T04:09:07Z, +3/-2, one
+      file) narrows step 6.2 so digest archive moves do not count as page moves
+      and keeps the escalation rule; 12-10 merged nothing; the earlier note
+      checked #3983. A grep for reverts over 14 days found only 000e74294,
+      unrelated. Item 3 (fixes needing a human merge go in the escalation PR):
+      held vacuously, since no ADR or Human-only path was touched. Delivery.
+      12-10 claimed no edits, no issue and no PR; its one finding, an inline
+      Tenant label list in auto-triage, was marked WRONG by the checker, and the
+      cited lines (.agents/skills/auto-triage/SKILL.md:70 and
+      pr-area-label.yml:1-2 saying "change both") support that verdict. 12-09's
+      PR #4009 matches filesEdited and still stands on main. The skip list in
+      step 1.1 was followed on 12-10: its reviewers' read lists overlap 12-08's
+      in 0 files and 12-09's in 1, and that one file (clear-backlog SKILL.md)
+      changed after 12-09, so the exception applied. The run took 203 s and read
+      24 files. The cost is that Inventory entries and Skill pages now get
+      almost no repeat reads. Known repeats: the checker rejected a large share
+      of findings (12-08 five of seven, 12-09 one of two, 12-10 one of one); the
+      late ADR read after a Skill edit recurs (12-09 logged it, 12-10 edited
+      nothing). Unverified: whether step 1.4 used save-handback.ts, and whether
+      #4009 was merged by the agent, since merged_by is the shared owner login.
+      No silent failure and no missed invocation. Grade stays routine (scheduled
+      sessions run it). Idea, kept: retire watchFor item 1 and replace it with a
+      check that reviewers B and C read none of the pasted files unless changed
+      since; the evidence is the 0 and 1 file overlaps above. This audit's own
+      judgement: feasible with existing data and it removes a stale item, so it
+      passes the filter. Next focus: Inventory entries and the Skill pages under
+      .agents/skills/, which the skip list now starves of re-reads; the
+      checker's per-finding reasoning; first-hand use of save-handback.ts.

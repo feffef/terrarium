@@ -11,12 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Surveys the friction ledger daily and files or fixes its most recurring
-    problems, with fix PRs that stay merged. It skips some unresolved moderate
-    entries for a reason its rules do not list, and ledger-only PRs cost a full
-    review.
+    Turns the friction ledger into fix pull requests and issues, and its fixes
+    stay merged. It has twice skipped unresolved moderate entries for reasons
+    its old rules did not list; a rule update just merged to close that gap.
 observations:
   - date: "2026-11-01"
     note: >-
@@ -554,3 +553,46 @@ observations:
       stated-action-done-not-verified 12-01 occurrence against its dropped-design
       note, 12-07 and 12-08 delivery recounts, and whether 12-10 still has no
       ToolSearch and no mcp__github__ text in the brief.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of session_013zxzeRwLeZjnuvNWDxLW3h (12-08),
+      session_013zxzeP3n2eGFkdhKiRsKti (12-09) and
+      session_013zxzeQjxmYLeMCMmAzFhgM (12-10). All three started before PR
+      #4034 (merge 57ed6ca1c, commits a7f3e4dc9 and f3fdcc518, 12-10 about
+      15:15Z), so they ran on the 65abde23e text, which had no dropped design
+      skip and no prune even with no pick wording. A fix the runs never saw is
+      untested, not broken. The subagent rebuilt the ledger with summarizeLedger
+      at survey commits 461087d91, 69d5922bc and 276b1af22. Role and gist are
+      current; the role omits the regression issue duty (minor). Watch for. Item
+      1 (top three rule followed, skipped only for a reason the rule states):
+      failed in part, a repeat. The regression issue half held in all three
+      runs: 12-08 filed #3977 and #3978, 12-09 filed #4005, 12-10 filed #4024.
+      The never fixed half failed: 12-08 and 12-09 skipped three entries for
+      dated design: dropped notes and left workflow-builder-resume-fails
+      unpicked without a stated reason (it was tracked to #4003 by 12-09); 12-10
+      skipped run-timing-words-in-prose, moderate and open, whose dropped note
+      (11-17) predates its occurrences of 12-03 and 12-10, with no reason in the
+      log. Under the new section 3 text, stated-action-done-not-verified and
+      summary-from-narrow-evidence-span have newer occurrences than their
+      dropped notes, so the picker must take them or state another reason; that
+      edge of #4034 is untested. Earlier threads #3326 and #3955 are closed, and
+      #4034 is the response, so this is an observation, not a new issue. Item 2
+      (designed clusters end fixed, filed or noted): held in all three, via fix
+      PRs #3979, #3980, #4007 and #4025 and their closing ledger PRs; the owner
+      could retire it. Delivery. Ledger PRs #3981, #4006 and #4026 merged; no
+      revert since 12-08. Count gaps: 12-09 added 40 session lines against 44
+      claimed (known) and 12-10 added 47 against 45 in the PR body (unexplained,
+      perhaps move re-clusters). The 12-10 friction says the PR touched 37 files
+      but the merged PR has 49. The survey brief fix holds: survey-brief.md has
+      no retired GitHub tool text and the 12-09 and 12-10 logs show no
+      ToolSearch calls. Known repeats: the first Agent dispatch was denied by a
+      guard in 3 of 3 runs; ledger only PRs paid two review agents in 3 of 3
+      (roughly 150-180k tokens each); the provenance guard blocked a body in 3
+      of 3; the first code-review call lacked a head sha in 2 of 3; the survey
+      agent's required full read of layers/journal/GLOSSARY.md added nothing. No
+      silent failure beyond the above and no missed invocation. Grade stays
+      routine. Idea, kept: have prune-friction-ledger.ts --candidates print a
+      pickable flag computed from the new section 3 rule so skips become
+      mechanical. Next focus: whether the first run on the #4034 text applies
+      the dropped design skip correctly to entries with newer occurrences, and
+      the 12-10 count gap of 47 against 45.

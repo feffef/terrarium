@@ -8,15 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Sends in simulated visitors daily and files real, source-checked bugs that later
-    get fixed. Its context file still garbles the open-issues list, and its crawlers
-    waste effort on repeated page variants.
+    Visits one Tenant as a blind visitor, an editor and a UI tester in rotation,
+    and files the real bugs, which then get fix pull requests within a day. Its
+    context and brief steps are still assembled partly by hand.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged. Repeat: dispatch-read guard blocked visitor dispatch in 6 of 7 runs; step 2 does not name it. Unverified: merged-PR keyword grep missed prior work in session_013zxzeSxgYzYmeAuCzvJdhY. Grade/role unchanged.
   - date: "2026-11-01"
     note: >-
       Behaviour check, 7 runs, all PRs merged. Dispatch-read guard blocked the first Agent call again (verified session_013zxzeRuz3fA1RMj6ygrT9d; 6 of 7 per checker). Same gap hit blog-post; filed #2749 for both. Grade/role unchanged (routine).
@@ -544,3 +541,46 @@ observations:
       (12-13, row 6) uses the eight-path context well, the blind visitor's reach on
       non-focus pages, who set area labels on #3969 and #4016, and the 12-09 retro
       replies.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of session_013zxzeSh7ApzQ1SP21M5Cyx (12-08, atlas),
+      session_013zxzeQgQCiMgJ7c2bLvFSe (12-09, blog) and
+      session_013zxzeRqDo7yuLyEi5kShZF (12-10, journal). The 12-10 log was read
+      in full; the 12-08 and 12-09 logs through their frictions only, so their
+      ideas and learnings were not read. SKILL.md last changed in c317b78e8
+      (12-03), before every run; the one Changes entry (context.ts, 12-08
+      02:xxZ) also predates them, so role and gist (visitor-loop.yml:4-8) needed
+      no recheck and are current. Delivery, all held. The 12-10 run filed #4041
+      (open, needs-triage, header on line one), citing ledger.ts:23 and
+      frictions.vue:37-43, where stateHint returns an empty string for the
+      tracked, on trial and open states; the rendered page was not remeasured.
+      The 12-09 issues #4016 and #4017 were closed completed on 12-10 by fix PRs
+      #4036 and #4037 (closed; merge and diffs not verified), which answers the
+      last note's focus: filings got fix PRs within a day. 12-08 filed nothing
+      and its drops are sourced (#3971, #3848, #3847, #3910, decisions.md),
+      though #3910 was dropped by title only and is still open as a Seedling.
+      All three used close-session and log-session, opened no PR, and logged
+      focus, per lens yield, filter misses and retros (260, 530 and 280 s; 530 s
+      on 12-09 is the outlier). No revert in 14 days. Yield: 12-08 zero bugs
+      (blind 5, editor 7, UI 5 findings); 12-09 two bugs from the UI tester;
+      12-10 one bug from the editor and none from the UI tester across 22 pages.
+      The 12-10 filter dropped a blind same title twice claim as a misread,
+      which shows filtering working. Known repeats: git before
+      git-conventions.md in 3 of 3 windows; the provenance guard blocked a body
+      path passed through a shell variable on 12-09 and 12-10 (12-10 also
+      mistyped the session id); foreground sleep blocked on 12-08 and 12-10; the
+      context file's open issues block prints bare area: lines (12-08, 12-09);
+      triage-labels.md missing from the 12-10 docsRead although it filed #4041
+      with correct labels; the blind crawl wasted 11 of 16 pages on ?tag=
+      variants (12-09). New, n=1 each: ideas.ts --match tests the whole idea
+      text (ideas.ts:139-141), so off focus Tinkerfund and Midden ideas entered
+      the 12-10 context; the 12-10 UI tester brief has no slot for already
+      logged findings or pages measured. No silent failure and no missed
+      invocation. Grade stays routine. Idea, kept: extend context.ts or add
+      fill-brief.ts so it prints open area issues as number and title, writes
+      the three filled briefs, and makes ideas.ts --match test page path and
+      Space only; each of the three runs hand built context or briefs and hit
+      garbled or off focus blocks. Next focus: the 12-08 and 12-09 ideas and
+      learnings tails and their retro replies, the merge state and diffs of
+      #4036 and #4037, whether 12-14 uses the eight path context, and the
+      rendered measurement behind #4041.

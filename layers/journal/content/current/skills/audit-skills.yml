@@ -9,15 +9,13 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Runs daily and lands one data-only Inventory PR with fresh notes for every
-    audited Skill. It keeps relaying subagent figures without recounting and leaves
-    several roles just over the length limit.
+    Reads the week of session logs, grades each Skill, opens issues for real
+    problems and updates the Inventory, and its PRs stay merged. It has cost
+    extra rework on formatting checks, which a new helper script is meant to
+    remove.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged. Known, tracked on #2472: follow-ups over 2 files self-read instead of code-review (session_01WKUyPyRBzirHHAhDr7Y8Ek, session_019g1t4RX7PcR54io7GRdxXK). Minor, self-corrected: orphanScan missing from the log summary on 10-24 and 10-25 (session_013SbWSgqz4tjVcTMz9vF1mu, session_01WKUyPyRBzirHHAhDr7Y8Ek). Grade/role unchanged.
   - date: "2026-11-02"
     note: >-
       Minor: session_013zxzeRkv6UCWJtPmJ68h32 (11-01) posted #2749 without
@@ -523,3 +521,45 @@ observations:
       first Inventory edit (needs session events), the comment on #3955 and #4003's
       evidence sessions, and whether the source-for-every-count brief line improves
       subagent reports.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of this Skill's own two latest runs:
+      session_013zxzeSj1XBdFUyyZJAt1fL (12-10, PR #4023) and
+      session_013zxzeNter5wqDGmhVdEm8z (12-09, PR #4004). The data file had no
+      watchFor section and no non-using sessions. Both runs started before
+      d283fc894 (merged 12-10T15:40:52Z), which added append-note.ts and edited
+      steps 5 and 6, and after brief.md changed on 12-08. They were graded
+      against SKILL.md as of d283fc894^; the append-note step and the
+      validate:content line are untested by these runs. Delivery, checked on
+      GitHub and git. PR #4023 merged as c9b0c9154 with 25 files; a script over
+      that tree found 14 Skills with exactly one 12-10 note, 379-484 words each,
+      all ending Next focus, with auditSummary of 30-45 words. PR #4004 merged
+      as 5bace9fa5 with 25 files, none outside layers/journal/content/current;
+      its 14 notes ran 395-454 words. Issue #4003 (created 12-09T00:51:46Z, with
+      the session header on line one) cites three session logs that all exist,
+      and the comment on #3955 exists. The 12-10 follow-up commit 106ddece7 sits
+      inside #4023. No revert in 14 days. Step 3: the logs record orphanScan
+      scanned true with no orphans on both days (counts not rerun). Known
+      repeats. The dispatch-read guard denied all 15 first Agent calls in both
+      runs, because step 2 does not name dispatch-subagents. Subagent figures
+      were relayed after spot checks only, the twelfth run in a row by earlier
+      counts. Roles at 50-52 words remain (glassbox-curate 51, harvest 51,
+      prune-trial 52, log-session 50). The provenance guard blocked a body
+      passed from a shell variable on 12-09. New, n=1: step 5 had no pre-commit
+      validation. On 12-10 textwrap split hyphenated words,
+      validate-content-schema rejected 11 lines, and seven notes said a cadence
+      word that failed validate-skill-cadence at the gate, costing a follow-up
+      commit and a second code-review. On 12-09 the Stop hook asked eight times
+      for a commit while subagents ran. d283fc894 answers the first, so the next
+      run should show less rework. Possible gap, unverified: the current
+      auditSummary uses cadence wording that the helper does not check. Could
+      not tell: whether the 12-10 run should have commented on #3876, #4003 or
+      #3729 when its summary calls them repeats. Those two issues and the prior
+      one were open when it ran. Role and gist are current. No silent failure,
+      no missed invocation. Grade stays routine. Idea, kept: make
+      prune-observations.ts flag a role over 50 words and an auditSummary over
+      about 40 words or not two sentences; both runs hand counted these and four
+      roles have sat at 50-52 words since early December. The check is feasible
+      and adds no new moving part. Next focus: whether append-note.ts and the
+      validate:content line cut the validator rework in the next run, and
+      per-write glossary order, which needs session events.

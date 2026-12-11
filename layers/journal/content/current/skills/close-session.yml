@@ -8,11 +8,11 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Reliably gets a session log written for every session, including after merges;
-    none needed a human nudge. Whether it runs when a PR opens, and whether its
-    look-back step runs at all, cannot be seen from logs.
+    Writes each session log at the end of the work, and every audited log landed
+    on main and matches its pull requests. Whether its look-back step runs, and
+    whether it runs at pull request open, cannot be told from the logs.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -503,3 +503,44 @@ observations:
       30 runs; this repeats the last five notes. Grade essential unchanged: no new
       evidence. Next focus: transcript-level event order at PR open in the 12 single-turn self-merging runs, and whether step 2 runs at all, both unreadable from
       logs and git alone.
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of 32 runs (12-08T02:06Z to 12-11T00:15Z) plus one
+      non-using session, by script over the logs, git and gh api; no transcripts
+      were read. The data file had no watchFor section. SKILL.md is unchanged
+      since 416f75c0c (12-03), so one text applies to every run; role and gist
+      are current. The 12-06 prune trial was judged hold (96b65d59d) and no open
+      trial covers this Skill. Delivery held in 32 of 32. 31 logs are completed
+      and one is in-review. None carries a HUMAN-PROMPTED marker. Every log has
+      at least one journal commit on origin/main. 31 list both close-session and
+      log-session; session_013zxzePRnbCWsqizQ7188xC lists close-session only,
+      but its log landed with six commits (the known skillsUsed accounting gap).
+      24 runs name PRs, 50 distinct, and gh api shows all 50 merged. In 23 of
+      the 24 the last log commit follows the last merge by 16 to 79 seconds. The
+      exception is session_013zxzeSkiiLHBcDvEgeXDhV: its PR #4029 added a Lesson
+      and waited for the owner; the honest in-review log landed 09:07:58Z, a
+      human merged at 15:18:20Z and nothing re-closed the log to completed. That
+      is true when written, and the Skill's done only at final status cannot be
+      met unprompted after a human merge; I count it as a known pattern, not a
+      failure. Order at PR open: 10 of the 24 PR runs have a log commit between
+      first PR creation and first merge; 14 do not (11 of those single-PR runs).
+      Whether close-session ran at PR open in those 14 cannot be told without
+      transcripts, the same open question as the last four notes. No revert or
+      rewrite: git log over two weeks for the Skill name shows only prune,
+      condense and Stop hook commits and the 12-01 PR open prompt (d95346d93).
+      Missed invocation, ruled out: session_013zxzePNrzLvZfnqNZBTpcr (a
+      visitor-loop run on 12-04) lists log-session without close-session, but
+      the earlier note found its log landed 2 s after endedAt, so the outcome
+      was delivered another way (carried, not rechecked). The fourth
+      visitor-loop run to skip close-session, with no damage. Known repeats:
+      step 2's look-back leaves no mark, so 32 of 32 are untestable and two
+      zero-friction logs look the same as a skip; late docs reads after the hook
+      reminder (the 12-11 run logged git status and commit before
+      git-conventions). Step 3 signals from the scorecard: orphanScan scanned
+      true; orphanedSessions, orphanSuppressionLog, humanPromptedClosures and
+      manuallyRescuedClosures are all empty. No silent failure, no missed
+      invocation. Grade stays essential. Idea, kept: fold step 2 into step 1 as
+      one sentence, since nothing checks it and ADR-0027 favours cutting what
+      nothing checks; this repeats the earlier folding idea. Next focus:
+      transcript-level event order at PR open in the 14 runs with no log between
+      open and merge, and whether step 2 runs at all.

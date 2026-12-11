@@ -8,16 +8,13 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-10"
+  date: "2026-12-11"
   text: >-
-    Its rules for writing briefs and checking that agents' work landed held: all
-    recent merged work is on main and nothing was stranded. Agents still trip its
-    guard on the first call, and relayed subagent figures are sometimes not
-    rechecked.
+    Guides how agents hand out and recover subagent work, and nothing was found
+    stranded or reverted. Agents often hit its read-first guard on their first
+    dispatch, and a new fallback for resuming failed builders has not been
+    exercised.
 observations:
-  - date: "2026-10-31"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged. Verified: §5 check:worktrees absent from session_013zxzePnfDGz3F3p9spej9f, session_013zxzeQUV6c2tzkFzv3WgiY, session_013zxzeRoWcNj4VhbkkjybNG (repeat of the 10-26 note); filed #2721. Unverified, n=1: §3 "it pushes once a review is clean" vs lead pushing (session_013zxzePnfDGz3F3p9spej9f). About 55 save-handback calls in session_013zxzeQUV6c2tzkFzv3WgiY (cost only). Dispatch-read guard still fires first. Grade/role unchanged (essential).
   - date: "2026-11-05"
     note: >-
       Verified (unfiled): session_013zxzeT8tDd5GPJiRNZRA4J's read-only code-review subagent ran git checkout --detach in the shared
@@ -549,3 +546,43 @@ observations:
       it. Next focus: sections 2 and 7 and Stranding from raw events, whether false-claim passes like SeVA's need a checker-brief rule, post-cdd6b1a brief quality
       over more clear-backlog-build runs, and the docsRead gap (about half of
       dispatching runs do not list the SKILL.md).
+  - date: "2026-12-11"
+    note: >-
+      Behaviour check of 28 runs (12-08T02:07Z to 12-11T00:15Z), 12 of them
+      non-users, from the logs only (a script over goal, outcome, summary, prs,
+      frictions, docsRead, skillsUsed and toolCounts); no raw events were read,
+      so run level claims are self reported. Commit 1069cb1bf (#4042,
+      12-10T17:02Z) added a three line section 6 bullet saying that when
+      SendMessage refuses an isolated workflow agent the plain Agent fallback of
+      clear-backlog section 3 applies and the branch's entry.json holds its
+      entry and worktree. Only session_013zxzeSxoFGYXmpKLDgQnFE (12-11) started
+      after it and resumed nothing, so the fallback is untested. Seven of 28
+      runs predate cdd6b1a14 (12-08T13:23Z). Role and gist are current. Delivery
+      held. Each claimed PR number (about 50, from #3979 to #4047) appears as a
+      merge or squash subject on origin/main; #4041 is an issue. git worktree
+      list shows only the main checkout and .claude/worktrees does not exist, so
+      nothing is stranded. No revert in two weeks. Open trial dispatch-brief: no
+      major or blocker friction in the 28 runs where a brief lacked something
+      the cut text had asked for. Missed invocation: none. Of the 12 non-users,
+      7 dispatched nothing (harvest six times, dependabot-sweep) and 5
+      dispatched with the SKILL.md in docsRead and followed it. Known repeats,
+      with counts from the script (approximate): the dispatch-read guard denied
+      the first Agent call in 7 of 28 runs, three from writing a placeholder
+      name literally, and two runs resent 15 calls; SendMessage could not resume
+      isolated builders in 3 runs (Q6Zz, P9JQ, NmQG), which #4042's persisted
+      entry targets and #4003 tracks; subagent claims relayed unchecked in 3
+      runs; ledger only PRs of 37 to 57 files cost two review agents and about
+      150-180k tokens in 3 or 4 runs; the Stop hook forced a commit while
+      subagents ran in 7 runs; the git-conventions read came late in 12 of 28
+      runs. New, n=1: a resume message named Spec-r2.json before run-summary.ts
+      had written it, so the replacement builder returned nothing. Docs read
+      gap: 13 of 26 dispatching runs lack the SKILL.md in docsRead although the
+      Skill is in skillsUsed; the newest run's skillsUsed reason is read after
+      the dispatch guard asked, yet toolCounts show no Read of that file, so a
+      Skill tool load is plausibly not credited (unverified). No silent failure
+      and no missed invocation. Grade stays essential. Idea, kept: add one line
+      to section 3, read this Skill before the first Agent call and never write
+      a placeholder into a brief, since the guard denies both; evidence is the 7
+      of 28 denials. Next focus: sections 2 and 7 and the stranding rules from
+      raw events; whether a Skill tool load explains the docsRead gap; the first
+      clear-backlog-build run after #4042 to test the fallback.
