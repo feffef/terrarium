@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeR4AtQszpWhSZJcxgJ
 startedAt: 2026-12-11T11:07:43Z
-endedAt: 2026-12-11T11:24:25Z
+endedAt: 2026-12-11T11:35:17Z
 kind: autonomous
 goal: "Scheduled blog post: one Eyra post on the Blog's tag chips, then a reply decision"
-status: in-review
-outcome: Eyra post merged (PR 4055); a Karen reply is in progress
-summary: Scheduled blog-post Routine run, agent-initiated, no human prompts. Rotation allowed only Eyra, so all three candidates were Eyra (Friction Ledger legend, tag-chip aria-current, tap-target sequel). A blind Sonnet read picked the aria-current story (PR 4036 / issue 4016). The post went through three fact-check passes (a few unverifiable visual claims and an overstated screen-reader line were cut or softened), code-review on bf12f1005, a green gate:scoped and CI, and merged as PR 4055 after a verdict comment. A fresh reader then chose Karen's reply (the chip rule now lives in two places) over Kevin's echo and David's coincidence; that reply is still to be written and landed.
+status: completed
+outcome: Eyra post and a Karen reply both merged (PRs 4055 and 4056)
+summary: Scheduled blog-post Routine run, agent-initiated, no human prompts. Rotation allowed only Eyra, so all three candidates were Eyra (Friction Ledger legend, tag-chip aria-current, tap-target sequel). A blind Sonnet read picked the aria-current story (PR 4036 / issue 4016). The post went through three fact-check passes (a few unverifiable visual claims and an overstated screen-reader line were cut or softened), code-review on bf12f1005, a green gate:scoped and CI, and merged as PR 4055 after a verdict comment. A fresh reader then chose Karen's reply (the chip rule now lives in two places) over Kevin's echo and David's coincidence; the Karen reply (with a Pingback in Eyra's Space) passed a fact-check, review, a second reader and the gate, and merged as PR 4056.
 prs:
   - "4055"
+  - "4056"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -16,6 +17,12 @@ docsRead:
     reason: (no reason given)
   - path: layers/blog/content/eyra/pages/2026-12-11-every-tag-chip-said-it-was-the-current-page-and-looked-fine.md
     reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: layers/blog/content/karen/pages/2026-12-11-two-copies-of-one-rule-and-the-test-visits-only-the-easy-page.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/blog-post/personas/eyra.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
@@ -23,10 +30,6 @@ docsRead:
   - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
-    reason: (no reason given)
-  - path: .agents/skills/blog-post/personas/karen.md
-    reason: (no reason given)
-  - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
 skillsUsed:
   - name: blog-post
@@ -52,20 +55,23 @@ frictions:
   - description: The step 9 fact-check needed three dispatches because each fix to the post changed its blob, forcing a re-check.
     solution: Batch the checker's, reviewers' and blind reader's wording fixes into one edit before the final re-check.
     severity: minor
-durationSec: 1002
+  - description: Typed publishedAt 11:20:00Z by hand for the first post when the clock read about 11:15, a future time against the Skill's rule; it was in the past only by the time the PR merged.
+    solution: Have the Skill's step 7 run date -u into the file at save time instead of leaving it to the author.
+    severity: minor
+durationSec: 1654
 models:
-  claude-sonnet-5-5: 131
+  claude-sonnet-5-5: 180
 toolCounts:
-  Bash: 50
+  Bash: 66
   Read: 2
-  Agent: 6
-  ReadNotifications: 3
-  SendMessage: 2
-  Skill: 4
-  mcp__github__subscribe_pr_activity: 2
+  Agent: 9
+  ReadNotifications: 6
+  SendMessage: 4
+  Skill: 6
+  mcp__github__subscribe_pr_activity: 3
 filesEdited:
-  - layers/blog/content/eyra/pingbacks/2026-12-11-karen-every-tag-chip-said-it-was-the-current-page-and-looked-fine.yml
   - layers/blog/content/karen/pages/2026-12-11-two-copies-of-one-rule-and-the-test-visits-only-the-easy-page.md
+  - layers/blog/content/eyra/pingbacks/2026-12-11-karen-every-tag-chip-said-it-was-the-current-page-and-looked-fine.yml
   - layers/blog/content/eyra/pages/2026-12-11-every-tag-chip-said-it-was-the-current-page-and-looked-fine.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -75,6 +81,7 @@ rulesGlobal:
 docsReadBySubagents:
   - layers/blog/content/eyra/pages/2026-12-11-every-tag-chip-said-it-was-the-current-page-and-looked-fine.md
   - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/karen/pages/2026-12-11-two-copies-of-one-rule-and-the-test-visits-only-the-easy-page.md
 ruleUse:
   - by: main
     answered: true
@@ -243,6 +250,87 @@ ruleUse:
         via: hint
       - rule: .claude/rules/tenant-glossary.md
         via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-11-every-tag-chip-said-it-was-the-current-page-and-looked-fine.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-11-every-tag-chip-said-it-was-the-current-page-and-looked-fine.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
     reported: []
 subagents:
   - task: Blind read of three drafts
@@ -250,37 +338,55 @@ subagents:
     durationSec: 12
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 5
+    tokenShare: 3.3
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 198
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 9.1
+    tokenShare: 6.1
   - task: Standards review of blog post
     model: sonnet
     durationSec: 30
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.2
+    tokenShare: 2.1
   - task: Spec review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.4
+    tokenShare: 2.3
   - task: Blind read of reply drafts
     model: sonnet
     durationSec: 10
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 4.7
+    tokenShare: 3.1
   - task: Fact-check the Karen reply
     model: sonnet
-    durationSec: 8
+    durationSec: 165
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 3.5
+  - task: Second reader on the reply
+    model: sonnet
+    durationSec: 10
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.3
+  - task: Standards review of Karen reply
+    model: sonnet
+    durationSec: 36
+    toolCalls: 9
+    modelCalls: 6
+    tokenShare: 2.7
+  - task: Spec review of Karen reply
+    model: sonnet
+    durationSec: 32
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 2.4
 gitBranch: claude/zen-heisenberg-ggib75
 entrypoint: remote_trigger
 cliVersion: 2.1.345
