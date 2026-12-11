@@ -1,6 +1,6 @@
 // The Friction Ledger page's ranking (layers/journal/app/utils/ledger.ts).
 import { describe, expect, it } from 'vitest'
-import { ledgerDayStrip, ledgerFixState, ledgerPanels, ledgerWindowStart } from '../../app/utils/ledger.ts'
+import { LEDGER_STATES, ledgerDayStrip, ledgerFixState, ledgerPanels, ledgerStateHint, ledgerWindowStart } from '../../app/utils/ledger.ts'
 import type { FrictionClusterDoc, Severity } from '../../app/types/journal.ts'
 
 function cluster(name: string, severities: Severity[]): FrictionClusterDoc {
@@ -179,5 +179,12 @@ describe('ledgerDayStrip', () => {
 
   it('has one cell per day of the window, the window start included', () => {
     expect(ledgerDayStrip([], [], ledgerWindowStart('2026-10-22', 14), '2026-10-22')).toHaveLength(14)
+  })
+})
+
+describe('the legend', () => {
+  it('lists every state a chip can show, each with a hint', () => {
+    expect(LEDGER_STATES).toEqual(['open', 'tracked', 'on trial', 'fix landed', 'likely fixed', 'still recurring', 'accepted'])
+    for (const state of LEDGER_STATES) expect(ledgerStateHint({ state })).not.toBe('')
   })
 })
