@@ -2,7 +2,7 @@ problem: >
   The frictions-to-fixes design and impl briefs (and survey-brief §2) were
   padded with Goal / Instructions / Done-when / Edge-cases scaffolding while
   briefs still disagreed with the repo or left steps out (ledger entries
-  frictions-to-fixes-briefs-mismatch, 14 occurrences, and -skill-gaps; issues
+  frictions-to-fixes-briefs-mismatch, 14 occurrences; issues
   #2436, #2725, #2877). Flattened to one goal plus the checks that matter,
   keeping every rule. Chosen after a search subagent this run scanned 1279
   issues and the corpus (ranked first by prose mass: SKILL.md and three briefs,
@@ -23,6 +23,5 @@ check: >
   check the cut text asked for (doc-read check, docReadCounts lookup, audit-docs
   survival, no-merge, green gate, unpushed hand-back) and a bad fix, a merged
   unreviewed branch or a wasted run followed. Compare the share of sessions in
-  frictions-to-fixes-briefs-mismatch and frictions-to-fixes-skill-gaps with
-  friction-rates.ts. NOT damage: a brief defect in text this cut left unchanged
+  frictions-to-fixes-briefs-mismatch with friction-rates.ts. NOT damage: a brief defect in text this cut left unchanged
   (survey-brief steps outside §2, SKILL.md), or a rule still present and skipped.
