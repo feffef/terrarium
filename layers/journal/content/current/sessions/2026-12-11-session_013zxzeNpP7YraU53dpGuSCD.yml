@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNpP7YraU53dpGuSCD
 startedAt: 2026-12-11T13:08:50Z
-endedAt: 2026-12-11T13:18:20Z
+endedAt: 2026-12-11T13:21:51Z
 kind: autonomous
 goal: "Scheduled Prune Trial run: judge the dispatch-brief trial, prune one new problem"
-status: in-review
-outcome: "PR 4057 open: one trial judged and deleted, frictions-to-fixes briefs pruned with a new proven trial"
-summary: "Scheduled run, no human prompt. Judged the 2026-12-08 dispatch-brief trial (only judgeable one): no major or blocker damage, brief-defect share 13/131 before and 3/26 after, so the prune holds; deleted its file and reset subagent-brief-defects to open. A search subagent picked frictions-to-fixes SKILL.md plus its three briefs as the largest prose mass with failed-fix history. I flattened design-brief and impl-brief and tightened survey-brief section 2, opened a trial, set briefs-mismatch on-trial, and a Sonnet probe pinned to the post-prune SHA passed. code-review found a lost partial-fit clause (restored) and a check naming an entry outside the cut (dropped). Gate green, PR 4057 opened and subscribed; merge is still pending CI."
+status: completed
+outcome: "PR 4057 merged: one trial judged and deleted, frictions-to-fixes briefs pruned with a new proven trial"
+summary: "Scheduled run, no human prompt. Judged the 2026-12-08 dispatch-brief trial (only judgeable one): no major or blocker damage, brief-defect share 13/131 before and 3/26 after, so the prune holds; deleted its file and reset subagent-brief-defects to open. A search subagent picked frictions-to-fixes SKILL.md plus its three briefs as the largest prose mass with failed-fix history. I flattened design-brief and impl-brief and tightened survey-brief section 2, opened a trial, set briefs-mismatch on-trial, and a Sonnet probe pinned to the post-prune SHA passed. code-review found a lost partial-fit clause (restored) and a check naming an entry outside the cut (dropped). Gate green, PR 4057 opened and subscribed; gate green, own-read of the two follow-ups, merged via merge-pr.ts."
 prs:
   - "4057"
 docsRead:
@@ -52,15 +52,16 @@ frictions:
   - description: A cd into a subdirectory in Bash moved the primary working directory twice, so later relative paths needed care.
     solution: Use absolute paths or cd back in the same command.
     severity: nit
-durationSec: 570
+durationSec: 781
 models:
-  claude-sonnet-5-5: 88
+  claude-sonnet-5-5: 103
 toolCounts:
-  Bash: 34
+  Bash: 41
   Read: 3
   Agent: 5
-  Skill: 4
+  Skill: 5
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - .agents/skills/frictions-to-fixes/survey-brief.md
   - .agents/prune-trials/2026-12-11-f2f-briefs.yml
@@ -207,28 +208,28 @@ subagents:
     durationSec: 125
     toolCalls: 15
     modelCalls: 14
-    tokenShare: 15.4
+    tokenShare: 13
   - type: general-purpose
     task: Probe pruned briefs on Sonnet
     model: sonnet
     durationSec: 19
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.9
+    tokenShare: 2.4
   - type: general-purpose
     task: Standards review of prune diff
     model: sonnet
     durationSec: 32
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.5
+    tokenShare: 4.6
   - type: general-purpose
     task: Spec review of prune diff
     model: sonnet
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.6
+    tokenShare: 3.9
 gitBranch: claude/practical-rubin-egkgnd
 entrypoint: remote_trigger
 cliVersion: 2.1.345
