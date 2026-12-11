@@ -128,7 +128,7 @@ It validates the fields and writes `.session-logs/pending.scratch.json`
 ones too) and the docs you read, and say what each value means. Follow what they
 print; write `reported: []` when nothing applies. Don't collect a subagent's view.
 
-Every pass is a full scratch with every required field. Lists merge with the
+Every pass needs every required field. Lists merge with the
 earlier pass: list only new entries, plus any `skillsUsed` or `reported` entry
 you change, written whole (it replaces the one with the same `name` or `path`).
 Repeat a friction word for word, severity included, or it is logged twice.
