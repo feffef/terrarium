@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeNcnMkgSejraf9DmiH
-    date: "2026-11-26"
-    severity: nit
-    description: "First Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; I read it and retried."
-    solution: "Name the dispatch-subagents read in the glassbox-update step that dispatches the Scout."
   - session: session_013zxzeQivG2v72EMRPiQ5aR
     date: "2026-11-27"
     severity: nit

@@ -31,16 +31,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzePQedy4SaB83pQYkET
-    date: "2026-11-26"
-    severity: nit
-    description: "Two notes ran over the 300-500 word limit and a stale issue state (#3635 closed) went into a note; fixed after prune-observations and check-states flagged them."
-    solution: "Draft notes closer to 450 words and run both scripts before committing."
-  - session: session_013zxzeQ92opecHinpUgHCyA
-    date: "2026-11-26"
-    severity: nit
-    description: "Draft one carried a reference to a PR title that the post never shows; only the blind reader caught it, not my own re-read."
-    solution: "Check each aside names its referent in the text before the blind read."
   - session: session_013zxzeNzjxhJGhG6XbWHDf3
     date: "2026-11-27"
     severity: nit

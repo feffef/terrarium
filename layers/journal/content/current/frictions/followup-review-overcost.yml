@@ -18,11 +18,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeQLTeC8GETW73Aho8C
-    date: "2026-11-26"
-    severity: nit
-    description: "Retro (Both reviewer): for a 2-line diff the reviewer paid three reads and two rule-use echo calls; its single nit was a small re-find. The re-check brief naming the diff range worked well."
-    solution: "Skip the code-review Skill section read and the rule-use echo for a Both reviewer on a diff at or under the simple-change bar."
   - session: session_013zxzeSNzFS3pFsxSWmEuYC
     date: "2026-11-28"
     severity: nit

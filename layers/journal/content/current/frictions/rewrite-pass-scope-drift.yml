@@ -11,6 +11,7 @@ related:
 notes: |-
   2026-10-23 design: a rewrite-discipline line dropped: the two newer sessions were caught by code-review before merge, no session shipped the drift, and the candidate homes sit in open Prune Trial territory.
   2026-11-17: simplify-cut-drops-needed-instruction joined here: a trim that cuts a needed line is the same slip as a rewrite that drops a rule.
+  2026-12-11 design: per-clause diff line in prune-trial §4 dropped: code-review caught all three before merge, none shipped; ADR-0027 says cut before adding
 occurrences:
   - session: session_013zxzePkHqJGTKXkuwtNbvr
     date: "2026-12-03"

@@ -8,6 +8,7 @@ related:
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
 notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
+  2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
 occurrences:
   - session: session_013zxzeSNzFS3pFsxSWmEuYC
     date: "2026-11-28"

@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzeSJY7CjGgJdwhJmTgV
-    date: "2026-11-26"
-    severity: nit
-    description: "harvest check-clusters errors name neither the comma separator for entries nor the computed session count, so two checker reruns were needed."
-    solution: "Print the accepted form and the computed count in the message (retro issue 3704)."
   - session: session_013zxzeT1afmhCEEjW9FRwmP
     date: "2026-11-28"
     severity: minor

@@ -22,11 +22,6 @@ fixes:
     date: "2026-10-28"
     summary: "CLAUDE.md says to read a required doc whole if you can, no longer in one Read call: partial reads are encouraged against, not required."
 occurrences:
-  - session: session_013zxzeSK7bEhaxexffUGupq
-    date: "2026-11-26"
-    severity: nit
-    description: "Read ADR-0010 only through its first 60 lines, not whole as the Skill says; the rest changed nothing."
-    solution: "Read it whole with the Read tool rather than head."
   - session: session_013zxzeRSBie5H3UHjwcfbwR
     date: "2026-11-29"
     severity: minor

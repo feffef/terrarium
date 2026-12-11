@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzeSUNxM2snCnM3Wwi6o
-    date: "2026-11-26"
-    severity: minor
-    description: "Reviewers proposed fixes the checker rejected as not shorter or plainer, or as owner-owned (watchFor, Skill merge policy); all 7 findings were wasted effort."
-    solution: "Put the checker's lose-nothing and shorter bar, and that watchFor and Skill merge policy are owner-owned, in the reviewer brief."
   - session: session_013zxzeQ3rmR3XHfvXpobcpr
     date: "2026-11-27"
     severity: nit

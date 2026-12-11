@@ -15,16 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzePHUnDuN2sgW4ghamU
-    date: "2026-11-26"
-    severity: nit
-    description: "Chained a trailing ampersand onto a run_in_background gate command; the double-background guard refused it and I resent."
-    solution: "Background a gate with the tool flag alone."
-  - session: session_013zxzePo4mtQsMpDHLLDFmb
-    date: "2026-11-26"
-    severity: nit
-    description: "A pnpm gate:scoped call written with a trailing & plus run_in_background was blocked by the double-background guard and had to be resent."
-    solution: "The Bash tool text could say plainly not to add & when run_in_background is set."
   - session: session_013zxzeQivG2v72EMRPiQ5aR
     date: "2026-11-27"
     severity: minor
