@@ -24,3 +24,8 @@ occurrences:
     severity: nit
     description: "check-states flagged three ordinary phrasings as wrong issue states (a number near the word open or fixed); I reworded notes to dodge the checker."
     solution: "Have check-states look only at 'is open'/'was closed' immediately after the number."
+  - session: session_013zxzeSafjMGBKi5C9SRhWj
+    date: "2026-12-11"
+    severity: nit
+    description: "check-states.ts flagged ordinary prose in the issue body (#3892 under an open trial) as a state claim, costing one reword."
+    solution: "Known repeat; state-claim check could skip words that describe a trial or Skill rather than the issue."

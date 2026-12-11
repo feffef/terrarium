@@ -1,9 +1,13 @@
 name: workflow-builder-resume-fails
 surface: outside
 summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
-cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched."
+cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched. PR #4042 (2026-12-10) has the builder write branch entry.json first and its worktree last, and dispatch-subagents §6 points to clear-backlog §3's plain-Agent fallback when SendMessage refuses; #4003 stays open for confirmation."
 status: tracked
 ref: "#4003 (open, needs-triage, filed 2026-12-09 by audit-skills)"
+fixes:
+  - pr: 4042
+    date: "2026-12-10"
+    summary: "clear-backlog-build builders persist entry.json (entry first, worktree last); §6 points to the plain-Agent fallback"
 occurrences:
   - session: session_013zxzeRsfePoV6gfiaYCKze
     date: "2026-12-03"
@@ -20,3 +24,13 @@ occurrences:
     severity: moderate
     description: "SendMessage could not resume the round-1 build agents (worktree not recorded), so eight fresh agents re-read context without the original briefs."
     solution: "Have clear-backlog-build write each branch entry and its worktree into the branch folder so a fallback agent can read the brief."
+  - session: session_013zxzeP9JQJygLaEvYR28oC
+    date: "2026-12-10"
+    severity: moderate
+    description: "SendMessage could not resume any of the six isolated builders (worktree not recorded), the third run in a row; fresh agents lacked the original briefs and I had to restate each entry by hand."
+    solution: "Have clear-backlog-build.js write each branch's entry and the builder's worktree path to its branch folder (the #4003 proposal, owner chose to wait for the trials)."
+  - session: session_013zxzeNmQGmuDt2U5VQtsqx
+    date: "2026-12-10"
+    severity: moderate
+    description: "SendMessage refused to resume both isolated workflow builders (worktree not recorded), so I dispatched plain Agents with the entry; the fourth occurrence of #4003's failure."
+    solution: "Land the #4003 fix (persisted entry plus worktree) and a dispatch-subagents 6 pointer to clear-backlog 3's fallback."

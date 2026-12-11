@@ -20,3 +20,8 @@ occurrences:
     severity: minor
     description: "Computing the eligible issue set meant writing my own script to fetch 43 issues' comments and test authorship markers; auto-triage step 1 names no script."
     solution: "Add a script that lists the eligible set (state, last-comment authorship, wayfinder, Seedling) and name it in auto-triage step 1."
+  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
+    date: "2026-12-09"
+    severity: minor
+    description: "Visitor briefs are long and filled per lens by hand; I wrote a throwaway python filler and passed each visitor a file path instead of pasting the brief."
+    solution: "Ship a fill-brief script in .agents/skills/visitor-loop/scripts/ that writes the three filled briefs."

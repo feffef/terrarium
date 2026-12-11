@@ -1,9 +1,8 @@
 name: followup-review-overcost
 surface: safe
 summary: pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found.
-cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'."
-status: tracked
-ref: "#3959"
+cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps."
+status: open
 related:
   - entry: prepush-gate-review-skipped
     rule: Review was skipped, or the author's own read replaced it on a change that was not simple.
@@ -14,12 +13,11 @@ related:
 notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
+fixes:
+  - pr: 4040
+    date: "2026-12-10"
+    summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeQLTeC8GETW73Aho8C
-    date: "2026-11-26"
-    severity: nit
-    description: "Retro (Both reviewer): for a 2-line diff the reviewer paid three reads and two rule-use echo calls; its single nit was a small re-find. The re-check brief naming the diff range worked well."
-    solution: "Skip the code-review Skill section read and the rule-use echo for a Both reviewer on a diff at or under the simple-change bar."
   - session: session_013zxzeSNzFS3pFsxSWmEuYC
     date: "2026-11-28"
     severity: nit
@@ -60,3 +58,13 @@ occurrences:
     severity: minor
     description: "Three review rounds (two agents each) for a 4-line doc follow-up and a 4-file ledger follow-up; each follow-up fails the simple-change test as a meaning change or over 2 files."
     solution: "A reviewer-dictated rewording could count as simple; see followup-review-overcost, filed as #3959."
+  - session: session_013zxzePRnbCWsqizQ7188xC
+    date: "2026-12-10"
+    severity: minor
+    description: "Two full code-review rounds (four subagents) for a prose prune plus a 5-line follow-up; the second round found nothing beyond a stale line count."
+    solution: "Let a follow-up that only restores text the first review named take the own-read path, or say so in pr-workflow."
+  - session: session_013zxzeP9JQJygLaEvYR28oC
+    date: "2026-12-10"
+    severity: minor
+    description: "Round 2 ran for three branches because fix commits passed 10 lines; it found only nits, one missing test and a temp-dir leak, costing six reviewer agents. Two 4-line fixes were checked by my own diff read, not the named re-check."
+    solution: "Judge whether the 10-line round rule should count only code lines or exclude test-only cleanup; the retro replies carry the evidence."

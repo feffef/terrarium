@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzePQedy4SaB83pQYkET
-    date: "2026-11-26"
-    severity: nit
-    description: "The role trim to 50 words needed a follow-up commit because I counted words wrongly; the follow-up fit the two-file simple-change bar only after reverting a third edit."
-    solution: "Count words with a script (yaml load plus split) when trimming a role."
   - session: session_013zxzeQivG2v72EMRPiQ5aR
     date: "2026-11-27"
     severity: nit
@@ -71,3 +66,8 @@ occurrences:
     severity: minor
     description: "Verdict comment first said 4 confirmed; real tally was 2 confirmed, 7 confirmed-but, 9 wrong. Caught by recounting from the checker replies and corrected before merge."
     solution: "Count verdicts from the checker replies before writing the comment."
+  - session: session_013zxzePLf2aREFdFCkCrARH
+    date: "2026-12-10"
+    severity: nit
+    description: "First check-clusters run failed because I miscounted the distinct sessions behind one cluster; the error named the right count."
+    solution: "None needed; the check worked as designed."

@@ -306,3 +306,23 @@ occurrences:
     severity: nit
     description: "The provenance guard blocked gh api twice: body files were fine but I passed the path via a shell variable. Needed a literal absolute path in the same call."
     solution: "Add 'literal absolute path, no variable' to the -F body=@ line in docs/agents/github-integration.md."
+  - session: session_013zxzeSkiiLHBcDvEgeXDhV
+    date: "2026-12-10"
+    severity: nit
+    description: "First PR-creation call was blocked by the provenance guard because the body file was written in the same command; I had to write it with Write and retry."
+    solution: "The Skill's PR step could say to write the body file in an earlier call before gh api."
+  - session: session_013zxzeP9JQJygLaEvYR28oC
+    date: "2026-12-10"
+    severity: minor
+    description: "The ADR-0017 provenance guard blocked two gh api calls: a body file written in the same command, then a loop that passed the path through a shell variable. Each cost a retry."
+    solution: "State in clear-backlog section 1 that a comment body is written with the Write tool first and posted by one gh api call with a literal path."
+  - session: session_013zxzeNmQGmuDt2U5VQtsqx
+    date: "2026-12-10"
+    severity: nit
+    description: "ADR-0017 guard blocked a gh api comment whose body came from a shell variable; I reissued four calls with the header written inline."
+    solution: "Write bodies inline from the start; clear-backlog could say so in 2's recording step."
+  - session: session_013zxzeRqDo7yuLyEi5kShZF
+    date: "2026-12-10"
+    severity: minor
+    description: "First gh api issue call was blocked by the provenance guard: my session id in the header was mistyped and the body path came from a shell variable. The file was never written, costing two extra calls."
+    solution: "visitor-loop SKILL.md step 4 could say: write the body with the Write tool, copy the id from the system-prompt trailer, pass -F body=@absolute path."

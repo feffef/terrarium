@@ -5,8 +5,6 @@ cause: "CLAUDE.md 'Ask before building' (the grilling Skill: settle what each di
 status: on-trial
 ref: "Prune Trial opened 2026-12-09 (.agents/prune-trials/2026-12-09-ui-sample-first.yml): territory ui-verification rule, verifying-ui-changes.md, clear-backlog Prototypes, CLAUDE.md Ask-before-building"
 related:
-  - entry: grilling-skipped-for-design-settlement
-    rule: Questions were asked ad hoc or settled with the spec session, with the grilling Skill unused.
   - entry: sample-shown-to-owner-incomplete
     rule: A sample existed and reached the owner but was flawed or incomplete; here no sample preceded the build.
 notes: |-

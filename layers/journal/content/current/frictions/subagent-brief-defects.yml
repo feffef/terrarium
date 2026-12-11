@@ -121,3 +121,13 @@ occurrences:
     severity: minor
     description: "First claim-check brief went out with the literal placeholder $PAGES unfilled; the reader stopped and a corrected message crossed its report."
     solution: "Fill briefs from a generated file before dispatch, and re-read the brief for placeholders as dispatch-subagents section 3 says."
+  - session: session_013zxzeQjxmYLeMCMmAzFhgM
+    date: "2026-12-10"
+    severity: nit
+    description: "The dispatch-read guard refused my survey brief while I handed over the raw placeholder; I had to fill a copy and retry. The Skill says 'verbatim' yet also 'filled'."
+    solution: "SKILL.md §1 could say: fill the placeholders into a scratchpad copy, then pass its path."
+  - session: session_013zxzeNmQGmuDt2U5VQtsqx
+    date: "2026-12-10"
+    severity: minor
+    description: "I sent a resume message naming Spec-r2.json before run-summary.ts --build had written it, so the replacement builder came back with nothing and cost an extra turn."
+    solution: "clear-backlog 3 says to run run-summary --build before any resume; follow it literally, or have the workflow write findings files itself."

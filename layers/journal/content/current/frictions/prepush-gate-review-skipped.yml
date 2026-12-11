@@ -70,3 +70,13 @@ occurrences:
     severity: nit
     description: "Marked #3869 small although its edit changes an agent doc's meaning, which pr-workflow.md's simple-change test excludes; the Both reviewer still ran only one round."
     solution: "clear-backlog Skill should state that small requires the pr-workflow simple-change test including no change of meaning, not just size."
+  - session: session_013zxzeS92cN1J88D3JpcxMh
+    date: "2026-12-09"
+    severity: minor
+    description: "blog-post step 9 and pr-workflow's simple-change rule leave open whether a post's follow-up edit needs a fresh code-review; I took the own-read route after counting 9 added lines."
+    solution: "blog-post step 9 could state that gloss fixes under 10 lines take the own-read route."
+  - session: session_013zxzeSkiiLHBcDvEgeXDhV
+    date: "2026-12-10"
+    severity: minor
+    description: "pr-workflow step 4 asks a review of each fix; the last wording fixes (3 files, 6 lines, not a simple change) got only my own read and a green gate, no code-review."
+    solution: "Decide up front whether a multi-file wording fix needs a review round, or let the Skill say a prose-only fix may skip it."

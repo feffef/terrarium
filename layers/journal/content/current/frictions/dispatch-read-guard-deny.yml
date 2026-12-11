@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeNcnMkgSejraf9DmiH
-    date: "2026-11-26"
-    severity: nit
-    description: "First Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; I read it and retried."
-    solution: "Name the dispatch-subagents read in the glassbox-update step that dispatches the Scout."
   - session: session_013zxzeQivG2v72EMRPiQ5aR
     date: "2026-11-27"
     severity: nit
@@ -161,3 +156,8 @@ occurrences:
     severity: minor
     description: "The dispatch-read guard denied all 15 first Agent calls until I read dispatch-subagents; step 2 does not name that Skill. Each brief had to be re-sent."
     solution: "Name dispatch-subagents in audit-skills step 1 and 2, as earlier audits suggested."
+  - session: session_013zxzeSafjMGBKi5C9SRhWj
+    date: "2026-12-11"
+    severity: minor
+    description: "The dispatch-read guard blocked all 15 first Agent calls because I had not read dispatch-subagents SKILL.md; I resent every call after reading it."
+    solution: "Name dispatch-subagents in audit-skills step 1 and 2 so it is read before the first dispatch (same idea as the prior note)."

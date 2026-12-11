@@ -38,3 +38,8 @@ occurrences:
     severity: nit
     description: "Scout subagent admitted reading mostly stat lines, not every commit diff, so its none result is weak coverage of step 3's read every commit."
     solution: "Brief the scout to read each non-journal diff, or say the step accepts stat-level reads."
+  - session: session_013zxzeSYSXFJdkLVTNoNYYB
+    date: "2026-12-10"
+    severity: minor
+    description: "Scout subagent finished in 19s reading only commit subjects and stats, not full diffs; the Skill asks for every commit read, so its zero result is weakly grounded."
+    solution: "glassbox-update step 3 should have the Scout brief name a minimum, e.g. read each non-log commit's diff, and the run should ask for a read-count."

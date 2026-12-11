@@ -1,9 +1,12 @@
 name: prune-ledger-script-default-prunes
 surface: safe
 summary: A frictions-to-fixes agent ran prune-friction-ledger.ts with --help; the script has no help and pruned ledger entries and files by default, until git checkout restored them.
-cause: ".agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts reads only --move, --today, --summary, --candidates and --out; any other call, an unknown flag such as --help included, falls through to pruneLedger() and deletes occurrences and entries older than the horizon (main() in that file). Signals: 'ran --help', 'pruned 8 entries and ~45 files', restored with git checkout. Issue #3955 (open) hypothesises the same: reject unknown flags and answer --help with usage."
-status: tracked
-ref: "issue #3955 (open; one hypothesis: reject unknown flags and answer --help)"
+cause: ".agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts reads only --move, --today, --summary, --candidates and --out; any other call, an unknown flag such as --help included, falls through to pruneLedger() and deletes occurrences and entries older than the horizon (main() in that file). Signals: 'ran --help', 'pruned 8 entries and ~45 files', restored with git checkout. Issue #3955 (open) hypothesises the same: reject unknown flags and answer --help with usage. PR #4034 (2026-12-10) made prune-friction-ledger.ts reject unknown flags and print usage for --help or -h before the default prune."
+status: open
+fixes:
+  - pr: 4034
+    date: "2026-12-10"
+    summary: "prune-friction-ledger.ts rejects unknown flags and answers --help; frictions-to-fixes prunes even with no pick"
 occurrences:
   - session: session_013zxzeSnHizkwLBirjYnGjb
     date: "2026-12-06"

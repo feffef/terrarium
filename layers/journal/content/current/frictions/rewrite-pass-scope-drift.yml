@@ -11,6 +11,7 @@ related:
 notes: |-
   2026-10-23 design: a rewrite-discipline line dropped: the two newer sessions were caught by code-review before merge, no session shipped the drift, and the candidate homes sit in open Prune Trial territory.
   2026-11-17: simplify-cut-drops-needed-instruction joined here: a trim that cuts a needed line is the same slip as a rewrite that drops a rule.
+  2026-12-11 design: per-clause diff line in prune-trial §4 dropped: code-review caught all three before merge, none shipped; ADR-0027 says cut before adding
 occurrences:
   - session: session_013zxzePkHqJGTKXkuwtNbvr
     date: "2026-12-03"
@@ -22,3 +23,8 @@ occurrences:
     severity: minor
     description: "First prune dropped four rule fragments (never the branch name, whatever the brief says, nested dispatch, later fixes); only the code-review round caught them after the probe passed."
     solution: "Diff old and new text for every imperative clause before committing; the probe only tests a situation, not every clause."
+  - session: session_013zxzePRnbCWsqizQ7188xC
+    date: "2026-12-10"
+    severity: minor
+    description: "The first glassbox-curate cut deleted three rule phrases as if they were restatements; only the Spec reviewer caught it, costing a follow-up commit and a second review round."
+    solution: "Before committing a prune, diff old and new text and list each sentence with a must/never/every in it; keep those."

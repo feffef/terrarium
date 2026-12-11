@@ -69,3 +69,13 @@ occurrences:
     severity: nit
     description: "Typed a wrong session id into a commit trailer from memory; the commit-msg hook corrected it, and later I took the id from the trailer."
     solution: "Copy the id from the system-prompt template every time."
+  - session: session_013zxzeQjxmYLeMCMmAzFhgM
+    date: "2026-12-10"
+    severity: nit
+    description: "Typed the session id from memory in the issue-filing gh api body; the provenance guard blocked it and I retyped from the guard's message."
+    solution: "Copy the id from the system-prompt trailer first; the guard already does the right thing."
+  - session: session_013zxzeRqDo7yuLyEi5kShZF
+    date: "2026-12-10"
+    severity: minor
+    description: "First gh api issue call was blocked by the provenance guard: my session id in the header was mistyped and the body path came from a shell variable. The file was never written, costing two extra calls."
+    solution: "visitor-loop SKILL.md step 4 could say: write the body with the Write tool, copy the id from the system-prompt trailer, pass -F body=@absolute path."

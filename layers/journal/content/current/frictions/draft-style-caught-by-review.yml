@@ -39,3 +39,13 @@ occurrences:
     severity: nit
     description: "A note used bare 'closure' twice against the glossary's 'Session closure'; reviewers flagged it as optional wording and I left it."
     solution: "prune-observations.ts could flag bare closure in notes."
+  - session: session_013zxzeSkiiLHBcDvEgeXDhV
+    date: "2026-12-10"
+    severity: nit
+    description: "The Standards review flagged time words in a Lesson and a Why lead-in naming the choice; reading writing-pages Pin and the Lesson contract again before the writer's brief would have caught both."
+    solution: "Put the lead-in-states-the-reason and no-time-words rules in the writer brief the Skill prescribes in step 5."
+  - session: session_013zxzeSxoFGYXmpKLDgQnFE
+    date: "2026-12-11"
+    severity: minor
+    description: "The digest Skill's wording rules (no cadence word, no project names) were not applied in my first draft; the fact-check and Standards review caught \"weekly\", \"scheduled\" and Skill Inventory, costing two extra commits."
+    solution: "Keep a short banned-word checklist next to the template in the digest Skill, or have a script lint the page."
