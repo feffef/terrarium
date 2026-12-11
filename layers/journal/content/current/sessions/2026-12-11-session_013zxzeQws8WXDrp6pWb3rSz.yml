@@ -1,0 +1,202 @@
+schemaVersion: 1
+session: session_013zxzeQws8WXDrp6pWb3rSz
+startedAt: 2026-12-11T16:02:35Z
+endedAt: 2026-12-11T16:08:58Z
+kind: autonomous
+goal: "Visitor-loop run on the Midden: three visitors review the site"
+status: completed
+outcome: One bug issue filed (#4058), one amending comment (#3944), ideas and learnings logged
+summary: "Scheduled visitor-loop run (no human prompt; everything agent-initiated under the Skill). Focus: midden (row 3). Built and served the production preview, dispatched blind, content-editor and UI-tester visitors (sonnet), then verified their findings myself against source and the rendered page at 390px. Bugs: inline links in dig reports and Stores are 13-19px tall on phones, filed as #4058 (the 24px fix #3991 covered only the homepage); the dangling dot in the shared Elsewhere footer on the Midden 404 amended onto #3944. Dropped: Stores doubled season list (the legend is visually hidden above the breakpoint and the visible one is the narrow-screen legend, SceneColumn comment), UI tester's missing aria-current (the active chip is the link with aria-current=true, I read it), skip link (#3888 covers), 9-of-16 count (already built), external-link marking and jargon (ideas). Unknown ?cause= silently showing all 16 filed as an idea, not a bug. Yield per lens: UI tester 2 bugs confirmed (tap sizes, footer dot) and 1 false positive (aria-current); content editor 0 bugs, ~7 wording ideas; blind 0 own bugs, 3 ideas, one duplicate finding (Stores legend) it could not tell from a duplicate. Filter misses: context.md quoted an aria-current note that the UI tester read as false; none let through. Retros: UI tester wanted a shared walker script (its first script failed to parse, visitor-ui/walk.ts:19); editor NOTHING; blind said it opened only ~5 of 16 text dumps and suggested tagging findings \"seen in screenshot\" or \"text only\" (brief home: visitor-brief.md)."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: brief rules before dispatching three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch and log before reading git-conventions.md; a hook reminder arrived only after the first git command.
+    solution: Read the git doc at run start; the Skill's step 1 could name it.
+    severity: nit
+  - description: First gh api issue call was blocked by the provenance guard because body path came from a shell variable; retried with a literal absolute path.
+    solution: visitor-loop SKILL.md step 4 could say to use literal absolute -F body=@path.
+    severity: nit
+  - description: Context file's line about the active cause chip misled the UI tester into a false aria-current finding I had to recheck.
+    solution: In .agents/skills/visitor-loop/scripts/context.ts word the note as "the active chip is the link carrying aria-current, not an extra chip".
+    severity: minor
+  - description: UI tester's first crawl script failed to parse and every visitor rewrites the same crawl and tap-target scan.
+    solution: Add a shared walker to scripts/ui and point visitor-brief.md at it.
+    severity: minor
+durationSec: 382
+models:
+  claude-sonnet-5-5: 64
+toolCounts:
+  Bash: 28
+  Skill: 3
+  Agent: 3
+  Read: 1
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-blind/crawl.ts
+  - .throwaway/visitor-blind/mobile.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/midden/app/components/midden/SectionColumn.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/midden/app/components/midden/SectionColumn.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/midden/app/components/midden/SectionColumn.vue
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on issue and comment
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR; file issues only
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 157
+    toolCalls: 11
+    modelCalls: 9
+    tokenShare: 13.6
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 150
+    toolCalls: 8
+    modelCalls: 8
+    tokenShare: 13.9
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 147
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 13.9
+gitBranch: claude/lucid-heisenberg-fgsxsp
+entrypoint: remote_trigger
+cliVersion: 2.1.345
+trigger: visitor-loop
+learnings:
+  - "Midden Stores has two season legends: the SVG labels plus a legend list that is visually hidden (clip rect) above the breakpoint and visible on phones, so a text dump shows the seasons twice; that is by design (SectionColumn.vue)."
+  - The shared SiteFooter Elsewhere row puts the dot after each item (app/components/SiteFooter.vue:20-23), so a wrapped row can end on a lone dot at 390px in every Tenant.
+ideas:
+  - '[content editor] /t/midden/trench/barely-cold: the intro and trench blurb call its two finds "the freshest at the time of the dig (July)" yet later finds are assessed in November. Reword to "the two finds freshest at the July dig", so the grade Fresh is not read as current.'
+  - "[content editor, blind] /t/midden/trench: reports use ADR, L0, bake-off, pingback stubs and Campaigns unglossed, and Tenant is sometimes lowercase. Gloss each at first use and capitalise Tenant, so a newcomer can follow a find."
+  - "[blind, content editor] /t/midden/stores and trench reports: Remains links go to github.com blobs and commits with no sign they leave the site. Add an opens-GitHub marker, so a visitor is not surprised."
+  - "[UI tester] /t/midden/trench?cause=nonsense: an unknown cause silently shows all 16 sites with no notice. Say there is no such cause and that all 16 are shown, so a stale link is not mistaken for a filter."
+  - '[content editor] /t/midden/trench/the-thirty-day-exception: the header reads "the Wire Cut · 1 find" while sibling reports read "N seasons · N finds". Use one header pattern across reports, so they read as a set.'
+  - "[UI tester, content editor] /t/midden/stores: four of eight seasons say no finds and are full cards. Collapse them into one line (four seasons held nothing), so the page shows finds first."
+landedBy: Stop
