@@ -29,3 +29,4 @@ check: >
   `glassbox-curate-steps-skipped` and `glassbox-curate-read-first-skipped` with
   `friction-rates.ts`. NOT damage: a run that ignored text the cut left intact
   (a "Done when" line, the stop rule), or one that used a lane correctly.
+waived: "#4046, 779aaff80, 2026-12-10, step 7.4 changed.ts pointer"
