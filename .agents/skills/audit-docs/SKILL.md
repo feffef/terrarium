@@ -156,8 +156,9 @@ Goal: every confirmed finding fixed, without asking anyone.
 ### Instructions
 
 1. Fix every surviving finding in place, using only the checker-confirmed
-   text. Decide scope yourself. Don't ask, and don't file an issue for a
-   judgement call.
+   text. Don't ask, and don't file an issue for a judgement call. A
+   CONFIRMED-BUT fix you won't apply goes in the sweep PR body, with the
+   finding's quoted text and the reason; never drop it silently.
 2. Two ADRs that contradict each other: fix it in the escalation PR, keeping
    the more specific ADR unless git history or the code shows it is a
    leftover.
