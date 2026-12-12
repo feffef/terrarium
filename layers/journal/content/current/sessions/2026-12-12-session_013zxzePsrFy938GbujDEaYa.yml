@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePsrFy938GbujDEaYa
 startedAt: 2026-12-12T12:45:17Z
-endedAt: 2026-12-12T13:23:48Z
+endedAt: 2026-12-12T13:26:02Z
 kind: interactive
 goal: "Clear the backlog: triage open issues, grill the owner, build and land fixes"
 status: in-review
-outcome: "Seven issues explored and decided with the owner; five gated PRs, three merged (#4082-#4084), #4081 awaiting CI and #4085 awaiting a human merge"
-summary: "The owner started the clear-backlog run. The sweep (agent-initiated, per the Skill) found 7 eligible needs-triage issues (#4058, #4065-#4068, #4070, #4071); the other 47 open issues were Seedlings or already had an agent comment last. Explore agents triaged them and posted one comment plus labels each (I checked comments and labels against their writes, they matched). Grilling: the owner (human-instructed) answered the numbered questions; two open ones sent me to read-only fact-finding (a Midden sweep for short links on other pages, and a deeper look at the frictions-to-fixes picker); the owner then chose to wait on #4067 and asked me to put a revisit date (2026-12-16) in its title, which I did. The owner approved a built sample of the #4058 look (before/after screenshots at 390px, shot on a fresh dev server after a stale-CSS scare). With the owner's yes I closed Seedling #4062 as not planned (feature already built) and set ready-for-agent on #4058, #4065, #4066, #4068. #4071 stays open as a tracker, #4067 parked. The build workflow made five branches, each with a Standards and a Spec review; all findings were nits, one real small fix in each of midden and blog-post, the rest skipped and logged. Builders could not be resumed (workflow agents' worktree not recorded), so I used the Skill's plain-Agent fallback. Midden got a second review round because its fix touched over 10 lines. Gates: all five exit 0 (harvest needed a rerun after an unrelated load-sensitive timing test failed with five gates running together). PRs: #4083 (audit-docs, closes #4066), #4084 (blog-post, closes #4068) and #4082 (harvest, closes #4065) merged by me through merge-pr.ts after verdict comments; #4081 (Midden tap sizes) waits for CI; #4085 (merge-pr hyphen keyword, closes #4070) touches a Human-only file and waits for the owner's merge. I read the one-clause blog-post and the midden selector-merge fix diffs myself as their re-check. Still to do: merge #4081, the retro, the final report."
+outcome: "Seven issues decided with the owner; four of five PRs merged (#4081-#4084); #4085 waits for a human merge; retro done"
+summary: "The owner started the clear-backlog run. The sweep (agent-initiated, per the Skill) found 7 eligible needs-triage issues (#4058, #4065-#4068, #4070, #4071); the other 47 open issues were Seedlings or already had an agent comment last. Explore agents triaged them and posted one comment plus labels each (I checked comments and labels against their writes, they matched). Grilling: the owner (human-instructed) answered the numbered questions; two open ones sent me to read-only fact-finding (a Midden sweep for short links on other pages, and a deeper look at the frictions-to-fixes picker); the owner then chose to wait on #4067 and asked me to put a revisit date (2026-12-16) in its title, which I did. The owner approved a built sample of the #4058 look (before/after screenshots at 390px, shot on a fresh dev server after a stale-CSS scare). With the owner's yes I closed Seedling #4062 as not planned (feature already built) and set ready-for-agent on #4058, #4065, #4066, #4068. #4071 stays open as a tracker, #4067 parked. The build workflow made five branches, each with a Standards and a Spec review; all findings were nits, one real small fix in each of midden and blog-post, the rest skipped and logged. Builders could not be resumed (workflow agents' worktree not recorded), so I used the Skill's plain-Agent fallback. Midden got a second review round because its fix touched over 10 lines. Gates: all five exit 0 (harvest needed a rerun after an unrelated load-sensitive timing test failed with five gates running together). Merged by me through merge-pr.ts after verdict comments: #4083 (audit-docs, closes #4066), #4084 (blog-post, closes #4068), #4082 (harvest, closes #4065), #4081 (Midden tap sizes, closes #4058). #4085 (merge-pr hyphen keyword, #4070) touches a Human-only file and waits for the owner's merge; I reworded its body so test examples are not read as closing keywords. Seedling #4059 touches the same Midden files (advisory conflict check, matched only on the word remove). Retro: one builder and the Standards and Spec reviewers answered; their findings are in the frictions."
 prs:
   - "4081"
   - "4082"
@@ -110,21 +110,39 @@ frictions:
   - description: The ADR-0017 guard blocked a verdict comment whose body held a shell variable for the sha; I had to fetch the sha in a separate call and paste it inline.
     solution: Document in pr-workflow.md step 4 to get the sha first, then post with a literal body.
     severity: nit
-durationSec: 2310
+  - description: "My first #4085 body quoted test-case phrases that GitHub reads as closing keywords (Closes #42, fix #3897); run-summary --state showed it, I reworded the body."
+    solution: Write PR bodies without literal closing-keyword examples; the pr-workflow.md closing-keyword paragraph could say so.
+    severity: nit
+  - description: "Retro (reviewers): across six review rounds on five small branches, Standards and Spec found only nits; the fixes made were a selector merge, a comment reword and a cut history aside. None found a defect."
+    solution: Weigh using the small flag or a single Both reviewer for CSS-only and prose branches; keep two reviewers for code. Evidence is one run, so no cut yet.
+    severity: minor
+  - description: "Retro (Standards): reviewers cannot check builder-claimed measurements or e2e passes and flag them as unverified every round, since decisions.md recorded no screenshot path for visual claims."
+    solution: In reviewPrompt() and rules() of clear-backlog-build.js, have the builder record a screenshot path or an explicit unverified per visual claim.
+    severity: minor
+  - description: "Retro (builder): the rules() ban on heredocs and chains in a worktree pushed it to a python heredoc for a multi-line edit that the Edit tool needs a prior Read for."
+    solution: Let rules() in clear-backlog-build.js say to Read then Edit for multi-line edits.
+    severity: nit
+  - description: "Retro (reviewers): round-1 findings repeated each other (the focus-ring location and the under-32 bound appeared in both reviews) and re-raised points the brief had settled."
+    solution: In reviewPrompt(), tell reviewers to drop nits that duplicate another finding or that the brief or picks already settle.
+    severity: nit
+  - description: "Retro (Spec reviewer): the brief asked for a structured result while a harness note demanded a hand-off tool, so it answered twice; briefs name no single hand-off channel."
+    solution: State the single hand-off tool in reviewPrompt() in clear-backlog-build.js.
+    severity: nit
+durationSec: 2445
 models:
-  claude-sonnet-5-5: 212
+  claude-sonnet-5-5: 238
 toolCounts:
-  Bash: 74
+  Bash: 81
   Read: 12
   Grep: 2
   Workflow: 3
   ToolSearch: 2
   PushNotification: 3
   Agent: 7
-  SendMessage: 5
+  SendMessage: 8
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  Skill: 3
-  ReadNotifications: 1
+  Skill: 4
+  ReadNotifications: 3
 filesEdited:
   - .agents/skills/harvest/tests/unit/harvest.spec.ts
   - .agents/skills/harvest/scripts/harvest.ts
@@ -194,13 +212,13 @@ docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
   - layers/midden/GLOSSARY.md
   - .agents/skills/audit-docs/SKILL.md
+  - .agents/skills/code-review/SKILL.md
   - .agents/skills/implement/SKILL.md
   - .agents/skills/triage/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
   - .agents/skills/frictions-to-fixes/survey-brief.md
   - docs/agents/triage-labels.md
   - .agents/skills/clear-backlog/SKILL.md
-  - .agents/skills/code-review/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -502,8 +520,21 @@ ruleUse:
         via: native
         trigger: docs/adr/0004-objective-safety-gate.md
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 11
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -533,8 +564,21 @@ ruleUse:
         via: native
         trigger: .agents/skills/audit-docs/SKILL.md
     reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
   - by: workflow-subagent
-    subagent: 11
+    subagent: 13
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -574,7 +618,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 12
+    subagent: 14
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -603,7 +647,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 13
+    subagent: 15
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -644,7 +688,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 14
+    subagent: 16
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -679,7 +723,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 15
+    subagent: 17
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -712,7 +756,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 16
+    subagent: 18
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -745,7 +789,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 17
+    subagent: 19
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -772,7 +816,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 18
+    subagent: 20
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -809,7 +853,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 19
+    subagent: 21
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -828,7 +872,7 @@ ruleUse:
         trigger: .agents/skills/harvest/scripts/harvest.ts
     reported: []
   - by: workflow-subagent
-    subagent: 20
+    subagent: 22
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -848,41 +892,6 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/blog-post/SKILL.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 21
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 22
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: docs/agents/git-conventions.md
-      - rule: .claude/rules/adr-0004-human-merge.md
-        via: native
-        trigger: scripts/github/merge-pr.ts
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: docs/adr/0004-objective-safety-gate.md
     reported: []
   - by: workflow-subagent
     subagent: 23
@@ -909,24 +918,15 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0021.md
-        via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
       - rule: .claude/rules/adr-0027.md
         via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
-      - rule: .claude/rules/adr-0015.md
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0004-human-merge.md
         via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
-      - rule: .claude/rules/adr-0005.md
+        trigger: scripts/github/merge-pr.ts
+      - rule: .claude/rules/adr-0030.md
         via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
-      - rule: .claude/rules/adr-0029.md
-        via: native
-        trigger: .agents/skills/audit-docs/SKILL.md
+        trigger: docs/adr/0004-objective-safety-gate.md
     reported: []
   - by: workflow-subagent
     subagent: 25
@@ -953,13 +953,13 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: docs/agents/git-conventions.md
       - rule: .claude/rules/adr-0021.md
         via: native
         trigger: .agents/skills/audit-docs/SKILL.md
       - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/audit-docs/SKILL.md
       - rule: .claude/rules/adr-0015.md
@@ -997,6 +997,24 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 29
@@ -1036,6 +1054,32 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 32
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 33
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: docs/agents/verifying-ui-changes.md
@@ -1065,32 +1109,6 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 32
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 33
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 34
     answered: false
     loads:
@@ -1116,142 +1134,182 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: workflow-subagent
+    subagent: 36
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 37
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Midden short-link sweep
     durationSec: 208
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: general-purpose
     task: f2f picker evidence dig
     durationSec: 141
     toolCalls: 18
     modelCalls: 16
-    tokenShare: 3.3
+    tokenShare: 2.9
   - task: Fix midden tap findings
-    durationSec: 71
-    toolCalls: 8
-    modelCalls: 7
-    tokenShare: 1.7
+    durationSec: 814
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 2.6
   - task: Fix harvest findings
     durationSec: 13
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 1.2
   - task: Fix audit-docs findings
     durationSec: 12
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 1.2
   - task: Fix blog-post findings
     durationSec: 19
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.5
+    tokenShare: 1.4
   - task: Fix merge-pr findings
     durationSec: 12
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.2
   - type: workflow-subagent
     task: build harvest-unbuilt-4065
     model: claude-sonnet-5-5
     durationSec: 87
     toolCalls: 26
     modelCalls: 11
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: workflow-subagent
     task: build blog-post-publishedat-4068
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 2.1
+    tokenShare: 1.9
   - type: workflow-subagent
     task: build merge-pr-hyphen-keyword-4070
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 23
     modelCalls: 12
-    tokenShare: 2.4
+    tokenShare: 2.2
+  - type: general-purpose
+    task: Spec midden-tap-sizes-4058 r1
+    model: claude-sonnet-5-5
+    durationSec: 871
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.7
   - type: workflow-subagent
     task: build audit-docs-unapplied-fix-4066
     model: claude-sonnet-5-5
     durationSec: 70
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.5
+    tokenShare: 2.3
+  - type: general-purpose
+    task: Standards midden-tap-sizes-4058 r1
+    model: claude-sonnet-5-5
+    durationSec: 872
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.8
   - type: workflow-subagent
     task: build midden-tap-sizes-4058
     model: claude-sonnet-5-5
     durationSec: 214
     toolCalls: 36
     modelCalls: 23
-    tokenShare: 4.2
+    tokenShare: 3.8
   - type: workflow-subagent
     task: "triage #4067"
     model: claude-sonnet-5-5
     durationSec: 129
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 2.7
+    tokenShare: 2.4
   - type: workflow-subagent
     task: "triage #4065"
     model: claude-sonnet-5-5
     durationSec: 147
     toolCalls: 26
     modelCalls: 19
-    tokenShare: 3.6
+    tokenShare: 3.3
   - type: workflow-subagent
     task: "triage #4066"
     model: claude-sonnet-5-5
     durationSec: 106
     toolCalls: 20
     modelCalls: 15
-    tokenShare: 3.6
+    tokenShare: 3.2
   - type: workflow-subagent
     task: "triage #4068"
     model: claude-sonnet-5-5
     durationSec: 101
     toolCalls: 17
     modelCalls: 15
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: "triage #4070"
     model: claude-sonnet-5-5
     durationSec: 48
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: "triage #4071"
     model: claude-sonnet-5-5
     durationSec: 82
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 2.1
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4058"
     model: claude-sonnet-5-5
     durationSec: 102
     toolCalls: 20
     modelCalls: 14
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: workflow-subagent
     task: build harvest-unbuilt-4065
     model: claude-sonnet-5-5
     durationSec: 87
     toolCalls: 26
     modelCalls: 11
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: workflow-subagent
     task: build blog-post-publishedat-4068
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 2.1
+    tokenShare: 1.9
   - type: workflow-subagent
     task: Spec harvest-unbuilt-4065 r1
     model: claude-sonnet-5-5
@@ -1265,21 +1323,21 @@ subagents:
     durationSec: 86
     toolCalls: 23
     modelCalls: 12
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: workflow-subagent
     task: Spec midden-tap-sizes-4058 r1
     model: claude-sonnet-5-5
     durationSec: 18
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards audit-docs-unapplied-fix-4066 r1
     model: claude-sonnet-5-5
     durationSec: 14
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: Standards merge-pr-hyphen-keyword-4070 r1
     model: claude-sonnet-5-5
@@ -1293,42 +1351,42 @@ subagents:
     durationSec: 70
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.5
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Spec blog-post-publishedat-4068 r1
     model: claude-sonnet-5-5
     durationSec: 14
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Standards midden-tap-sizes-4058 r1
     model: claude-sonnet-5-5
     durationSec: 20
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: Spec merge-pr-hyphen-keyword-4070 r1
     model: claude-sonnet-5-5
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Standards blog-post-publishedat-4068 r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: build midden-tap-sizes-4058
     model: claude-sonnet-5-5
     durationSec: 214
     toolCalls: 36
     modelCalls: 23
-    tokenShare: 4.2
+    tokenShare: 3.8
   - type: workflow-subagent
     task: Standards harvest-unbuilt-4065 r1
     model: claude-sonnet-5-5
@@ -1342,14 +1400,14 @@ subagents:
     durationSec: 12
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Standards midden-tap-sizes-4058 r2
     model: claude-sonnet-5-5
     durationSec: 15
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: Spec midden-tap-sizes-4058 r2
     model: claude-sonnet-5-5
@@ -1360,4 +1418,6 @@ subagents:
 gitBranch: claude/blissful-davinci-ty31b9
 entrypoint: remote_mobile
 cliVersion: 2.1.346
+ideas:
+  - Make clear-backlog-build record each agent's worktree so SendMessage can resume workflow builders and reviewers, removing the plain-Agent fallback that cost five hand-written briefs per round.
 landedBy: Stop
