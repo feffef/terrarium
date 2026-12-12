@@ -49,7 +49,7 @@ Document in the `artifacts` data collection of `trench` or `stores` (#518). Name
 thing it was — a PR, a branch, a commit, a file, a dependency, or a Skill —
 with an optional live link and a short `continuityCheck` record of the Gate-B check that ran;
 carries its dig-season, a curator-graded condition, and a curator's-voice
-note, plus a required assessment date, likewise curator-set and never mechanically re-derived (#526).
+note, plus a required assessment date (#526).
 Narrates from inside the `site` that discusses it. May also carry a verbatim
 inscription and preservation links (`remains`) to the artifact's original state — a few
 meaningful views, not a mechanical dump of every touched path — both expected absent on
@@ -57,11 +57,11 @@ a `lost` artifact, since nothing survives to view. The exact shape and its
 rules (SHA-pinned links, when `site` is required): see What lives where below.
 
 ### Condition
-The curator-graded preservation state of an Artifact, one of the grades (order, axes and definitions: `layers/midden/app/utils/condition.ts`). **Curator-authored, never mechanically re-derived**, not from `assessedAt` or any future continuity check (#526). Shown as its word, never a glyph.
+The curator-graded preservation state of an Artifact, one of the grades (order, axes and definitions: `layers/midden/app/utils/condition.ts`). Never re-derived, not from `assessedAt` or any future continuity check (#526). Shown as its word, never a glyph.
 
 ### Cause of death
 Why an Artifact ended, as one curator-chosen cause. Condition says what is left of a thing;
-Cause of death says why it was discarded. **Curator-authored, never derived.**
+Cause of death says why it was discarded.
 "Superseded" is not a cause (it fails Gate B), nor "never used" (Condition's
 `never-activated` says so). The Trench filters its Sites by it. The causes and
 their definitions are single-homed (see What lives where below).
