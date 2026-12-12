@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePsrFy938GbujDEaYa
 startedAt: 2026-12-12T12:45:17Z
-endedAt: 2026-12-12T13:22:08Z
+endedAt: 2026-12-12T13:23:48Z
 kind: interactive
 goal: "Clear the backlog: triage open issues, grill the owner, build and land fixes"
 status: in-review
-outcome: Seven issues explored, six decided with the owner, five gated PRs open (#4081-#4085); merges and retro still to do
-summary: "The owner started the clear-backlog run. The sweep (agent-initiated, per the Skill) found 7 eligible needs-triage issues (#4058, #4065-#4068, #4070, #4071); the other 47 open issues were Seedlings or already had an agent comment last. Explore agents triaged them and posted one comment plus labels each (I checked comments and labels against their writes, they matched). Grilling: the owner (human-instructed) answered 17 numbered questions; two were open questions that sent me to read-only fact-finding, a Midden sweep for short links on other pages and a deeper look at the frictions-to-fixes picker; the owner then chose to wait on #4067 and asked me to put a revisit date (2026-12-16) in its title, which I did. The owner approved a built sample of the #4058 look (before/after screenshots at 390px, shot on a fresh dev server after a stale-CSS scare). With the owner's yes I closed Seedling #4062 as not planned (feature already built) and set ready-for-agent on #4058, #4065, #4066, #4068. #4071 stays open as a tracker, #4067 parked. The build workflow made five branches, each with a Standards and a Spec review; all findings were nits, one real small fix in each of midden and blog-post, the rest skipped and logged. Builders could not be resumed (workflow agents' worktree not recorded), so I used the Skill's plain-Agent fallback. Midden got a second review round because its fix touched over 10 lines. Gates: all five exit 0 (harvest needed a rerun after an unrelated load-sensitive timing test failed with five gates running together). Pushed and opened PRs #4081 (Midden tap sizes), #4082 (harvest), #4083 (audit-docs), #4084 (blog-post), #4085 (merge-pr, Human-only so it waits for the owner). I read the one-clause blog-post and the midden selector-merge fix diffs myself as their re-check. Still open: CI, verdict comments and merges of #4081-#4084, the retro (§5), the final report."
+outcome: "Seven issues explored and decided with the owner; five gated PRs, three merged (#4082-#4084), #4081 awaiting CI and #4085 awaiting a human merge"
+summary: "The owner started the clear-backlog run. The sweep (agent-initiated, per the Skill) found 7 eligible needs-triage issues (#4058, #4065-#4068, #4070, #4071); the other 47 open issues were Seedlings or already had an agent comment last. Explore agents triaged them and posted one comment plus labels each (I checked comments and labels against their writes, they matched). Grilling: the owner (human-instructed) answered the numbered questions; two open ones sent me to read-only fact-finding (a Midden sweep for short links on other pages, and a deeper look at the frictions-to-fixes picker); the owner then chose to wait on #4067 and asked me to put a revisit date (2026-12-16) in its title, which I did. The owner approved a built sample of the #4058 look (before/after screenshots at 390px, shot on a fresh dev server after a stale-CSS scare). With the owner's yes I closed Seedling #4062 as not planned (feature already built) and set ready-for-agent on #4058, #4065, #4066, #4068. #4071 stays open as a tracker, #4067 parked. The build workflow made five branches, each with a Standards and a Spec review; all findings were nits, one real small fix in each of midden and blog-post, the rest skipped and logged. Builders could not be resumed (workflow agents' worktree not recorded), so I used the Skill's plain-Agent fallback. Midden got a second review round because its fix touched over 10 lines. Gates: all five exit 0 (harvest needed a rerun after an unrelated load-sensitive timing test failed with five gates running together). PRs: #4083 (audit-docs, closes #4066), #4084 (blog-post, closes #4068) and #4082 (harvest, closes #4065) merged by me through merge-pr.ts after verdict comments; #4081 (Midden tap sizes) waits for CI; #4085 (merge-pr hyphen keyword, closes #4070) touches a Human-only file and waits for the owner's merge. I read the one-clause blog-post and the midden selector-merge fix diffs myself as their re-check. Still to do: merge #4081, the retro, the final report."
 prs:
   - "4081"
   - "4082"
@@ -107,11 +107,14 @@ frictions:
   - description: Two turns of mine ended with no visible text while agents ran and the harness asked me to say something; the Skill's no-text rule and the harness conflict.
     solution: Let the Skill allow a one-line status when the harness requires visible output.
     severity: nit
-durationSec: 2211
+  - description: The ADR-0017 guard blocked a verdict comment whose body held a shell variable for the sha; I had to fetch the sha in a separate call and paste it inline.
+    solution: Document in pr-workflow.md step 4 to get the sha first, then post with a literal body.
+    severity: nit
+durationSec: 2310
 models:
-  claude-sonnet-5-5: 187
+  claude-sonnet-5-5: 212
 toolCounts:
-  Bash: 63
+  Bash: 74
   Read: 12
   Grep: 2
   Workflow: 3
@@ -120,7 +123,8 @@ toolCounts:
   Agent: 7
   SendMessage: 5
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  Skill: 2
+  Skill: 3
+  ReadNotifications: 1
 filesEdited:
   - .agents/skills/harvest/tests/unit/harvest.spec.ts
   - .agents/skills/harvest/scripts/harvest.ts
@@ -1118,150 +1122,150 @@ subagents:
     durationSec: 208
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: general-purpose
     task: f2f picker evidence dig
     durationSec: 141
     toolCalls: 18
     modelCalls: 16
-    tokenShare: 3.5
+    tokenShare: 3.3
   - task: Fix midden tap findings
     durationSec: 71
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 1.8
+    tokenShare: 1.7
   - task: Fix harvest findings
     durationSec: 13
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - task: Fix audit-docs findings
     durationSec: 12
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - task: Fix blog-post findings
     durationSec: 19
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.6
+    tokenShare: 1.5
   - task: Fix merge-pr findings
     durationSec: 12
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build harvest-unbuilt-4065
     model: claude-sonnet-5-5
     durationSec: 87
     toolCalls: 26
     modelCalls: 11
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: build blog-post-publishedat-4068
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: build merge-pr-hyphen-keyword-4070
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 23
     modelCalls: 12
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: build audit-docs-unapplied-fix-4066
     model: claude-sonnet-5-5
     durationSec: 70
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: workflow-subagent
     task: build midden-tap-sizes-4058
     model: claude-sonnet-5-5
     durationSec: 214
     toolCalls: 36
     modelCalls: 23
-    tokenShare: 4.4
+    tokenShare: 4.2
   - type: workflow-subagent
     task: "triage #4067"
     model: claude-sonnet-5-5
     durationSec: 129
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 2.8
+    tokenShare: 2.7
   - type: workflow-subagent
     task: "triage #4065"
     model: claude-sonnet-5-5
     durationSec: 147
     toolCalls: 26
     modelCalls: 19
-    tokenShare: 3.8
+    tokenShare: 3.6
   - type: workflow-subagent
     task: "triage #4066"
     model: claude-sonnet-5-5
     durationSec: 106
     toolCalls: 20
     modelCalls: 15
-    tokenShare: 3.8
+    tokenShare: 3.6
   - type: workflow-subagent
     task: "triage #4068"
     model: claude-sonnet-5-5
     durationSec: 101
     toolCalls: 17
     modelCalls: 15
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: workflow-subagent
     task: "triage #4070"
     model: claude-sonnet-5-5
     durationSec: 48
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #4071"
     model: claude-sonnet-5-5
     durationSec: 82
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4058"
     model: claude-sonnet-5-5
     durationSec: 102
     toolCalls: 20
     modelCalls: 14
-    tokenShare: 3
+    tokenShare: 2.8
   - type: workflow-subagent
     task: build harvest-unbuilt-4065
     model: claude-sonnet-5-5
     durationSec: 87
     toolCalls: 26
     modelCalls: 11
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: build blog-post-publishedat-4068
     model: claude-sonnet-5-5
     durationSec: 79
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: Spec harvest-unbuilt-4065 r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build merge-pr-hyphen-keyword-4070
     model: claude-sonnet-5-5
     durationSec: 86
     toolCalls: 23
     modelCalls: 12
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: workflow-subagent
     task: Spec midden-tap-sizes-4058 r1
     model: claude-sonnet-5-5
@@ -1275,21 +1279,21 @@ subagents:
     durationSec: 14
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: Standards merge-pr-hyphen-keyword-4070 r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build audit-docs-unapplied-fix-4066
     model: claude-sonnet-5-5
     durationSec: 70
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Spec blog-post-publishedat-4068 r1
     model: claude-sonnet-5-5
@@ -1324,14 +1328,14 @@ subagents:
     durationSec: 214
     toolCalls: 36
     modelCalls: 23
-    tokenShare: 4.4
+    tokenShare: 4.2
   - type: workflow-subagent
     task: Standards harvest-unbuilt-4065 r1
     model: claude-sonnet-5-5
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Spec audit-docs-unapplied-fix-4066 r1
     model: claude-sonnet-5-5
@@ -1345,14 +1349,14 @@ subagents:
     durationSec: 15
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: Spec midden-tap-sizes-4058 r2
     model: claude-sonnet-5-5
     durationSec: 16
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.8
+    tokenShare: 0.7
 gitBranch: claude/blissful-davinci-ty31b9
 entrypoint: remote_mobile
 cliVersion: 2.1.346
