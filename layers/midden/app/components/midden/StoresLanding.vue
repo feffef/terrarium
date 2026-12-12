@@ -280,7 +280,8 @@ useHead({ title: 'The Stores · The Midden' })
      column it must wrap inside itself rather than widen the entry. */
   overflow-wrap: anywhere;
 }
-.midden-entry__facts a {
+.midden-entry__facts a,
+.midden-entry__remains a {
   color: var(--midden-muted);
   padding-block: 0.25rem;
   margin-block: -0.25rem;
@@ -288,7 +289,8 @@ useHead({ title: 'The Stores · The Midden' })
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.midden-entry__facts a:hover {
+.midden-entry__facts a:hover,
+.midden-entry__remains a:hover {
   color: var(--midden-accent);
   text-decoration-color: currentColor;
 }
@@ -347,18 +349,6 @@ useHead({ title: 'The Stores · The Midden' })
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.66rem;
-}
-.midden-entry__remains a {
-  color: var(--midden-muted);
-  padding-block: 0.25rem;
-  margin-block: -0.25rem;
-  text-decoration: underline var(--midden-rule);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-.midden-entry__remains a:hover {
-  color: var(--midden-accent);
-  text-decoration-color: currentColor;
 }
 
 .midden-stores__back {

@@ -143,7 +143,7 @@ describe('midden Tenant', async () => {
     }
   })
 
-  // WCAG 2.5.8 (#4058): short inline links outside the report's own controls.
+  // WCAG 2.5.8 (#4058): the Midden pages' own inline links.
   it('keeps the inline links of the trench, stores, reports and 404 at least 24px tall on a phone', async () => {
     const pages: [string, string[]][] = [
       ['/t/midden/trench', ['.midden-landing__stores a', '.midden-landing__foreword a']],
