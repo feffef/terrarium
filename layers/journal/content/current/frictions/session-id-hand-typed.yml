@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
 occurrences:
-  - session: session_013zxzeSL3eQmU15DFjqDwqw
-    date: "2026-11-27"
-    severity: nit
-    description: "Typed the session id from memory into a commit message and got it wrong; caught by calling get_session before committing."
-    solution: "Have log-session --pending or the commit-msg hook print the id ready to paste, so nobody types it."
   - session: session_013zxzeRuABPzCAHRFWrpMG7
     date: "2026-11-29"
     severity: nit

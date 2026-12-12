@@ -37,11 +37,6 @@ fixes:
     date: "2026-12-10"
     summary: "glassbox-curate gains scripts/changed.ts, which lists each guide line added since the review, and step 7.4 runs it so changed sentences go back through the writer and claim check (relates to #3876)."
 occurrences:
-  - session: session_013zxzeR9wuoRUezpWhAdNaL
-    date: "2026-11-27"
-    severity: minor
-    description: "Skill step 3 asks for every Subject page in full and steps 4 and 6 for a fresh reader and claim checker; I skipped them because only link paths changed, though rule 7 says no step is skipped."
-    solution: "State in the Skill which steps apply to a rename-only run, so a run need not judge it."
   - session: session_013zxzeSYNKHAFBxfHPQi9Qb
     date: "2026-11-28"
     severity: minor

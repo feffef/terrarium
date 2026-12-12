@@ -31,11 +31,6 @@ fixes:
     date: "2026-12-10"
     summary: "harvest step 2 gains the stop form 'list exhausted', checked by check-clusters against the file; digest cut to 30 days"
 occurrences:
-  - session: session_013zxzeP4F3aYSUT97sA7pou
-    date: "2026-11-27"
-    severity: minor
-    description: "Stopped after 8 clusters with the quota unfilled, because the digest and code checks used up the run budget."
-    solution: "Cheaper per-cluster checks, such as a script that greps a cluster's quoted phrases in the repo."
   - session: session_013zxzeRrwVLaM6QKyvtaJUd
     date: "2026-12-01"
     severity: minor

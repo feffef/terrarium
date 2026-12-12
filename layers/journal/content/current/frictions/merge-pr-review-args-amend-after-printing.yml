@@ -13,11 +13,6 @@ related:
 notes: |-
   2026-11-28 design: none dropped: pr-workflow.md already gives the follow-up form (all three sessions opened it) and sits in an open prune trial's territory; a verdict-line flag only saves typing a sha; revisit on a fourth occurrence
 occurrences:
-  - session: session_013zxzeQivG2v72EMRPiQ5aR
-    date: "2026-11-27"
-    severity: nit
-    description: "Read the PR verdict doc and ran verdict-line twice; its Own-read output names the reviewed sha, not the head, so I wrote the follow-up verdict lines by hand."
-    solution: "verdict-line should accept a separate head for Own-read."
   - session: session_013zxzeSUryRaRk8AQfeo2Cf
     date: "2026-12-01"
     severity: minor

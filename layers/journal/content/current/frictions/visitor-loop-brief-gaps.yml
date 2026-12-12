@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRAtiER4WiBiS7UMsb
-    date: "2026-11-27"
-    severity: nit
-    description: "The visitor brief gives no launchChromium sample, so informed visitors spent an extra call reading scripts/lib/chromium.ts; the UI tester also ran two cd commands against the brief's never-cd rule."
-    solution: "Add a ten-line walk.ts example to .agents/skills/visitor-loop/visitor-brief.md and say how to read scratch files without cd."
   - session: session_013zxzeQ2zB3QFao1RiKTUgU
     date: "2026-11-28"
     severity: minor

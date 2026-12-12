@@ -8,11 +8,6 @@ related:
   - entry: merge-pr-review-args-refusal
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
 occurrences:
-  - session: session_013zxzeQUGwaWUa1tvt7hn43
-    date: "2026-11-27"
-    severity: nit
-    description: "The first code-review call was blocked by the sha guard because I typed the args from memory instead of pasting verdict-line --review-call output."
-    solution: "Paste the printed review-call args whole, as the guard says."
   - session: session_013zxzeQi2wG6G8UMWa2bHxB
     date: "2026-11-28"
     severity: nit

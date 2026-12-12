@@ -9,8 +9,6 @@ acceptedSeverity: moderate
 related:
   - entry: rewrite-pass-scope-drift
     rule: A rewrite or trim lost meaning in the text it changed.
-  - entry: rule-path-narrowing-breaks-pinned-test
-    rule: That entry is a scoped gate passing and main going red after a rule-paths change; here an edit left a sibling statement contradicting it.
   - entry: ledger-severe-count-breaks-journal-e2e
     rule: That entry is a journal e2e test pinned to a live ledger count that content changes pushed under its threshold; here an edit left a sibling statement contradicting it.
 notes: |-
