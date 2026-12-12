@@ -234,6 +234,10 @@ describe('parseClosingKeywordIssues()', () => {
     expect(parseClosingKeywordIssues('Closes #5\nFixes #3, #5')).toEqual([3, 5])
   })
 
+  it('ignores a keyword inside a hyphenated word (#4070)', () => {
+    expect(parseClosingKeywordIssues('the frictions-to-fixes, #4068 run')).toEqual([])
+  })
+
   it('ignores a cross-repo owner/repo#N reference', () => {
     expect(parseClosingKeywordIssues('Fixes octo-org/octo-repo#100')).toEqual([])
   })
