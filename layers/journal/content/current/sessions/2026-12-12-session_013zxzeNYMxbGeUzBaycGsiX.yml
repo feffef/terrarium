@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNYMxbGeUzBaycGsiX
 startedAt: 2026-12-12T00:15:35Z
-endedAt: 2026-12-12T00:24:04Z
+endedAt: 2026-12-12T00:27:49Z
 kind: autonomous
 goal: Write the 2026-12-11 Journal Digest and archive old content
-status: in-review
-outcome: PR 4064 open with the 2026-12-11 Digest and 13 archive moves; gate green, awaiting CI and merge
-summary: "Scheduled digest run, no human prompt. One closed day (2026-12-11) was missing a Digest. I wrote it from the gather output, had a fresh read-only subagent fact-check it (3 wrong claims found and fixed: seven ledger states not four, 87 pages re-pinned of which 36 were flagged, proposals reworded), ran the retention sweep (1 digest and 12 session logs moved), ran code-review (Standards and Spec, no hard findings), fixed two soft points (linked issue numbers, plainer wording), passed gate:scoped and opened PR 4064. The merge is still pending."
+status: completed
+outcome: PR 4064 merged with the 2026-12-11 Digest and 13 archive moves; gate green
+summary: "Scheduled digest run, no human prompt. One closed day (2026-12-11) was missing a Digest. I wrote it from the gather output, had a fresh read-only subagent fact-check it (3 wrong claims found and fixed: seven ledger states not four, 87 pages re-pinned of which 36 were flagged, proposals reworded), ran the retention sweep (1 digest and 12 session logs moved), ran code-review (Standards and Spec, no hard findings), fixed two soft points (linked issue numbers, plainer wording), passed gate:scoped, opened PR 4064, posted the verdict and merged it with merge-pr.ts once CI was green."
 prs:
   - "4064"
 docsRead:
@@ -53,18 +53,22 @@ frictions:
   - description: The three claim errors the fact-check caught (seven states, 87 pages, proposals) came from reading PR titles and gather output without opening the PR bodies; I only checked after the fact-check.
     solution: Check each count in the PR body or source while drafting, not only in the fact-check.
     severity: minor
-durationSec: 509
+durationSec: 734
 models:
-  claude-sonnet-5-5: 88
+  claude-sonnet-5-5: 109
 toolCounts:
-  Bash: 26
+  Bash: 32
   Read: 6
-  Write: 7
+  Write: 9
   Edit: 9
   Agent: 3
   mcp__Claude_Code_Remote__get_session: 1
-  Skill: 3
+  Skill: 4
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__send_later: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-11.md
   - layers/journal/content/archived/pages/digests/2026-12-04.md
@@ -241,21 +245,21 @@ subagents:
     durationSec: 63
     toolCalls: 13
     modelCalls: 10
-    tokenShare: 14.8
+    tokenShare: 12.3
   - type: general-purpose
     task: Standards review of Digest PR
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 9.6
+    tokenShare: 8
   - type: general-purpose
     task: Spec review of Digest PR
     model: sonnet
     durationSec: 34
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 11
+    tokenShare: 9.2
 gitBranch: claude/compassionate-lovelace-ak3txr
 entrypoint: remote_trigger
 cliVersion: 2.1.346
