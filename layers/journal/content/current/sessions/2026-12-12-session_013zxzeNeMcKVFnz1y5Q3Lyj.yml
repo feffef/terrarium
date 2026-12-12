@@ -1,0 +1,142 @@
+schemaVersion: 1
+session: session_013zxzeNeMcKVFnz1y5Q3Lyj
+startedAt: 2026-12-12T17:05:54Z
+endedAt: 2026-12-12T17:12:33Z
+kind: autonomous
+goal: Scheduled harvest of unfiled ideas and learnings into Seedlings
+status: completed
+outcome: "36 clusters checked, 3 passed, 33 dropped; Seedlings #4087, #4088 and #4089 filed and verified; retro found nothing to file"
+summary: "Agent-initiated scheduled run of the harvest Skill, no human prompt. Extracted 65 entries (42 ideas, 23 learnings), read the whole list and digest, and clustered every entry because the quota of ten was never reached. Most clusters were dropped as already built (search cards, add-on hint, delegated hint, Skill role text), already filed or closed (#3760, #3758, #3385, #3656, #3959), ruled out (homepage rulings, Glass Box reading order) or owned by the Ledger. Three passed: Tinkerfund Campaign page fixes (#4087), Tinkerfund Inventors links (#4088) and six visitor-loop site facts (#4089, learnings). No workflow idea passed the simplifying test. Retro: every candidate is already held by an open issue or Ledger entry, so no retro Seedling."
+prs: []
+docsRead:
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git log and gh api before reading git-conventions.md and github-integration.md; the hook reminded me only after the first command.
+    solution: Name both docs in harvest step 3, where the first gh and git commands run.
+    severity: moderate
+  - description: Step 3 needs issue bodies but the digest lists titles only, so I fetched 300 issues into a file and grepped it by hand.
+    solution: "Let the digest or a helper search issue bodies by keyword (open #3953 covers a related change)."
+    severity: minor
+  - description: First check-clusters run failed on four sessions-count and label mistakes in my checks file.
+    solution: Let check-clusters print the expected count (it did) or prefill sessions from entries.
+    severity: nit
+durationSec: 399
+models:
+  claude-sonnet-5-5: 83
+toolCounts:
+  Bash: 37
+  Read: 9
+  Skill: 2
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/harvest/body-template.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/body-template.md
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed issues only, no build
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on each issue
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log lands on main"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+gitBranch: claude/eager-cerf-iaj3bu
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: harvest
+landedBy: Stop
