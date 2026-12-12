@@ -280,13 +280,19 @@ useHead({ title: 'The Stores · The Midden' })
      column it must wrap inside itself rather than widen the entry. */
   overflow-wrap: anywhere;
 }
-.midden-entry__facts a {
+.midden-entry__facts a,
+.midden-entry__remains a {
   color: var(--midden-muted);
-  border-bottom: 1px solid var(--midden-rule);
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
+  text-decoration: underline var(--midden-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.midden-entry__facts a:hover {
+.midden-entry__facts a:hover,
+.midden-entry__remains a:hover {
   color: var(--midden-accent);
-  border-bottom-color: currentColor;
+  text-decoration-color: currentColor;
 }
 .midden-entry__dot { opacity: 0.5; }
 .midden-entry__grade {
@@ -344,14 +350,6 @@ useHead({ title: 'The Stores · The Midden' })
   letter-spacing: 0.08em;
   font-size: 0.66rem;
 }
-.midden-entry__remains a {
-  color: var(--midden-muted);
-  border-bottom: 1px solid var(--midden-rule);
-}
-.midden-entry__remains a:hover {
-  color: var(--midden-accent);
-  border-bottom-color: currentColor;
-}
 
 .midden-stores__back {
   margin-top: 3rem;
@@ -360,7 +358,7 @@ useHead({ title: 'The Stores · The Midden' })
   font-family: var(--midden-mono);
   font-size: 0.82rem;
 }
-.midden-stores__back a { color: var(--midden-muted); }
+.midden-stores__back a { color: var(--midden-muted); display: inline-block; padding: 0.25rem 0; margin: -0.25rem 0; }
 .midden-stores__back a:hover { color: var(--midden-accent); }
 
 .midden-empty {

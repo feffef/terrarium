@@ -160,6 +160,17 @@
 .midden a { color: var(--midden-accent); text-decoration: none; }
 .midden a:hover { color: var(--midden-accent-2); }
 .midden :focus-visible { outline: 2px solid var(--midden-accent); outline-offset: 2px; }
+/* Pulls the ring back in over the tap-target padding (#4058). */
+.midden-entry__facts a:focus-visible,
+.midden-entry__remains a:focus-visible,
+.midden-stores__back a:focus-visible,
+.midden-landing__stores a:focus-visible,
+.midden-landing__foreword a:focus-visible,
+.midden-section__label a:focus-visible,
+.midden-report__finds a:focus-visible,
+.midden-report__prose p:not([class]) > a:focus-visible,
+.midden-not-found p a:focus-visible,
+.midden-find__season-link:focus-visible { outline-offset: -2px; }
 
 /* The catalogue leaf — one dig report, centred. */
 .midden-page {

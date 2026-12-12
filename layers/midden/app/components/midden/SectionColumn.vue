@@ -302,6 +302,9 @@ const legend = computed(() => [...bands.value].reverse())
   .midden-section__label a {
     color: inherit;
     text-decoration: none;
+    display: inline-block;
+    padding: 0.4rem 0;
+    margin: -0.4rem 0;
   }
   .midden-section__label a:hover { text-decoration: underline; }
   .midden-section__from { color: var(--midden-faint); }

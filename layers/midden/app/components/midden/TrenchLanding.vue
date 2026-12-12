@@ -376,7 +376,8 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 .midden-landing__stores {
   margin: 1.4rem 0 0;
 }
-.midden-landing__stores a { color: var(--midden-faint); }
+.midden-landing__stores a { color: var(--midden-faint); display: inline-block; padding: 0.25rem 0; margin: -0.25rem 0; }
+.midden-landing__foreword :deep(a) { padding-block: 0.25rem; }
 .midden-landing__stores a:hover { color: var(--midden-accent); }
 
 @media (max-width: 34rem) {

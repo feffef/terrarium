@@ -143,6 +143,60 @@ describe('midden Tenant', async () => {
     }
   })
 
+  // WCAG 2.5.8 (#4058): the Midden pages' own inline links.
+  it('keeps the inline links of the trench, stores, reports and 404 at least 24px tall on a phone', async () => {
+    const pages: [string, string[]][] = [
+      ['/t/midden/trench', ['.midden-landing__stores a', '.midden-landing__foreword a']],
+      [
+        '/t/midden/stores',
+        [
+          '.midden-entry__facts a',
+          '.midden-entry__remains a',
+          '.midden-stores__back a',
+          '.midden-section__label a',
+        ],
+      ],
+      [
+        '/t/midden/trench/toward-the-defaults',
+        ['.midden-report__prose p:not([class]) > a', '.midden-find__season-link'],
+      ],
+      ['/t/midden/trench/the-generated-map', ['.midden-report__finds a']],
+      ['/t/midden/trench/no-such-report', ['.midden-not-found p a']],
+    ]
+    const page = await createPage()
+    try {
+      await page.setViewportSize({ width: 390, height: 844 })
+      for (const [route, selectors] of pages) {
+        await page.goto(url(route), { waitUntil: 'hydration' })
+        for (const selector of selectors) {
+          const heights = await page
+            .locator(selector)
+            .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+          expect(heights.length, `${route} ${selector}`).toBeGreaterThan(0)
+          for (const h of heights) expect(h, `${route} ${selector}`).toBeGreaterThanOrEqual(24)
+        }
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
+  // The report-prose padding must not reach the find's provenance links (#4058).
+  it('leaves the find provenance links at their own height on a phone', async () => {
+    const page = await createPage()
+    try {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(url('/t/midden/trench/toward-the-defaults'), { waitUntil: 'hydration' })
+      const heights = await page
+        .locator('.midden-find__prov a')
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+      expect(heights.length).toBeGreaterThan(0)
+      for (const h of heights) expect(h).toBeLessThan(32)
+    } finally {
+      await page.close()
+    }
+  })
+
   // The fixed key above the cards names the meta line's fields in its order.
   it('keys the latest finds\' meta line, in the faint tech colour', async () => {
     expect(await $fetch<string>('/t/midden')).toContain(
