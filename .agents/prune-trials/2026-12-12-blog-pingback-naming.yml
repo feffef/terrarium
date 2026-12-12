@@ -8,7 +8,7 @@ problem: >
   confusing "date is the day you write it" example to one rule plus one
   example (see `git diff --numstat`). Chosen after a search subagent this run
   searched the instruction corpus and the tracker; ranked first as a rule that
-  failed repeatedly in a 3191-word Skill, with the gate already holding it.
+  failed repeatedly in the largest Skill, with the gate already holding it.
   No ADR touched.
 territory:
   paths:

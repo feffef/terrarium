@@ -183,10 +183,10 @@ Save the post to `layers/blog/content/<persona>/pages/<today-UTC>-<slug>.md`
 than the commit that lands it.
 
 If it is a reaction, also write the pingback stub (format below) into the
-**target** Persona's Space. Name it from the *target's* slug, never your new
-post's: karen answering david's `2026-11-20-the-reviewed-line-now-needs-a-receipt.md`
+**target** Persona's Space. Name it from the *target's* slug without its date
+prefix, never your new post's: karen answering david's `2026-11-20-the-reviewed-line-now-needs-a-receipt.md`
 today writes `layers/blog/content/david/pingbacks/<today-UTC>-karen-the-reviewed-line-now-needs-a-receipt.yml`.
-The gate rejects any other name. Nothing else goes outside your own Space
+The gate rejects a name whose persona or target slug is wrong. Nothing else goes outside your own Space
 (ADR-0012).
 
 Done when: the post (and stub, if any) exist in the tree and nothing else
