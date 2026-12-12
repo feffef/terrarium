@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeNnnNYWYaqAx4vXGzg
 startedAt: 2026-12-12T02:07:00Z
-endedAt: 2026-12-12T02:28:14Z
+endedAt: 2026-12-12T02:36:20Z
 kind: autonomous
 goal: Scheduled run turning recorded session Frictions into fixes
-status: in-review
-outcome: "Ledger PR #4072 merged; one fix PR (#4073) open for a human merge; two issues filed; closing ledger PR still to land"
-summary: "Scheduled frictions-to-fixes run (no human prompt). A survey subagent appended 56 Frictions from 18 window sessions to the Friction Ledger, opened two entries and reset one stale ref. I picked three never-fixed entries and a design subagent found: one false sentence in the clear-backlog-build workflow rules() (dispatched, a Sonnet builder deleted it, PR #4073); a closing-keyword regex false positive in merge-pr.ts (Human-only, so filed as #4070); a new-ledger-file own-read refusal that #4040 left on purpose (design dropped, noted). I also filed regression issue #4071 for subagent-brief-defects, the only still-recurring cluster at moderate severity since its latest fix. The ledger PR #4072 went through code-review (Standards found two dangling see: references to a pruned entry, fixed in a follow-up), gate and merged. I judged PR #4073 meets ADR-0004's untested-behaviour exception (prompt text no test observes), so it stays open for a human; the builder was resumed to merge main and record its fixes entry. All agent-initiated by the schedule; nothing human-directed. Still open: the builder's hand-back, the closing status-only ledger PR and the final log."
+status: completed
+outcome: "Ledger PRs #4072 and #4074 merged; one fix PR (#4073) open for a human merge; issues #4070 and #4071 filed"
+summary: "Scheduled frictions-to-fixes run (no human prompt). A survey subagent appended 56 Frictions from 18 window sessions to the Friction Ledger, opened two entries and reset one stale ref. I picked three never-fixed entries and a design subagent found: one false sentence in the clear-backlog-build workflow rules() (dispatched, a Sonnet builder deleted it, PR #4073); a closing-keyword regex false positive in merge-pr.ts (Human-only, so filed as #4070); a new-ledger-file own-read refusal that #4040 left on purpose (design dropped, noted). I also filed regression issue #4071 for subagent-brief-defects, the only still-recurring cluster at moderate severity since its latest fix. The ledger PR #4072 went through code-review (Standards found two dangling see: references to a pruned entry, fixed in a follow-up), gate and merged. I judged PR #4073 meets ADR-0004's untested-behaviour exception (prompt text no test observes), so it stays open for a human; the builder was resumed to merge main and record its fixes entry. The closing status-only ledger PR #4074 (ref #4073, entry stays tracked) merged after merge-pr.ts refused its first body, which tripped the closing-keyword false positive filed as #4070. All agent-initiated by the schedule; nothing human-directed. Open: #4073 waits for a human merge."
 prs:
   - "4072"
   - "4073"
+  - "4074"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -86,30 +87,30 @@ frictions:
   - description: The close-session Stop hook demanded closure while the run still waited on a builder and the closing ledger PR, forcing an early in-review log.
     solution: Have the Stop hook skip when background agents or an open own-PR remain.
     severity: nit
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a5b492bfe0d7e9374"
-    solution: Push each, or remove it if its work is meant to be dropped.
+  - description: "merge-pr.ts refused the closing ledger PR #4074 because 'fix, #4073' in my body read as a closing keyword, the very false positive I had just filed as #4070; one body rewrite."
+    solution: "Land the regex fix in #4070; until then word ledger PR bodies without 'fix' or 'fixes' before a #N."
     severity: minor
-durationSec: 1274
+durationSec: 1760
 models:
-  claude-sonnet-5-5: 145
+  claude-sonnet-5-5: 186
 toolCounts:
   Read: 2
-  Bash: 43
-  Skill: 6
+  Bash: 55
+  Skill: 7
   Agent: 8
-  Write: 7
+  Write: 11
   mcp__Claude_Code_Remote__get_session: 1
   Monitor: 1
-  mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 4
+  mcp__github__subscribe_pr_activity: 3
+  ReadNotifications: 9
   ToolSearch: 1
   SendMessage: 1
 filesEdited:
   - .claude/workflows/clear-backlog-build.js
+  - layers/journal/content/current/frictions/clear-backlog-workflow-prompt-gaps.yml
   - layers/journal/content/current/frictions/edit-leaves-contradicting-sibling.yml
   - layers/journal/content/current/frictions/ledger-severe-count-breaks-journal-e2e.yml
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
-  - layers/journal/content/current/frictions/clear-backlog-workflow-prompt-gaps.yml
   - layers/journal/content/current/frictions/closing-keyword-in-pr-body.yml
   - layers/journal/content/current/frictions/counts-not-tallied.yml
   - layers/journal/content/current/frictions/diagnosis-from-partial-evidence.yml
@@ -442,44 +443,44 @@ subagents:
     durationSec: 473
     toolCalls: 35
     modelCalls: 29
-    tokenShare: 19.9
+    tokenShare: 15.9
   - type: general-purpose
     task: Design fixes for three picks
     durationSec: 116
     toolCalls: 20
     modelCalls: 19
-    tokenShare: 8.2
+    tokenShare: 6.5
   - type: general-purpose
     task: Build workflow rules() fix
     model: sonnet
-    durationSec: 530
-    toolCalls: 19
-    modelCalls: 15
-    tokenShare: 6.6
+    durationSec: 614
+    toolCalls: 23
+    modelCalls: 19
+    tokenShare: 6.2
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 57
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 3.9
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 33
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 2.6
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of workflow fix
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec review of workflow fix
     durationSec: 18
     toolCalls: 11
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.7
 gitBranch: claude/eager-ptolemy-4kwzng
 entrypoint: remote_trigger
 cliVersion: 2.1.346
