@@ -2,8 +2,8 @@
 title: Glass Box guide
 description: How Terrarium works as a whole, in plain words, with links to the lessons that explain each part in depth.
 teaches: "Who's involved: trusted and public users, sessions, routines; a change: read, work, gate, pull request, session log, merge; who decides: approval, triage labels, clear-backlog, planning big work with wayfinder, human-only merges; improving: frictions, fixes, prune trials, skill inventory, seedlings, Journal; the repo: CLAUDE.md, rules, decision records, skills, hooks, glossaries, tenants, spaces, collections, manifests, build-time decisions; shipping: continuous deployment, hydration; why Nuxt."
-revision: '4bba3886179c1f040425e2df69fb02a428f28f31'
-revisionDate: '2026-12-11'
+revision: 'e7edd67ae373b1a886d3e31eeaba778a8fdfa500'
+revisionDate: '2026-12-12'
 publishedAt: '2026-11-26T07:04:42Z'
 ---
 
