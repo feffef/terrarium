@@ -29,3 +29,8 @@ occurrences:
     severity: nit
     description: "check-states.ts flagged ordinary prose in the issue body (#3892 under an open trial) as a state claim, costing one reword."
     solution: "Known repeat; state-claim check could skip words that describe a trial or Skill rather than the issue."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: nit
+    description: "check-states flagged one of my own note sentences as a wrong issue state (a close of a ticket written next to the word open); I reworded it and re-ran."
+    solution: "Reword the flagged sentence at drafting time; the checker already says to."

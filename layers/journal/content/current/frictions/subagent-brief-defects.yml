@@ -4,7 +4,8 @@ summary: >-
 cause: >-
   Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script.
 surface: safe
-status: open
+status: tracked
+ref: "#4071"
 related:
   - entry: placeholder-guard-denies-quoted-placeholder
     rule: The guard denied a prompt that only quoted the placeholder token while explaining it.
@@ -14,6 +15,8 @@ related:
     rule: The visitor brief left out details its visitors needed.
   - entry: reviewer-return-channel-mixed
     rule: The brief named two different return channels for the same agent.
+  - entry: clear-backlog-workflow-prompt-gaps
+    rule: That entry is the saved clear-backlog-build workflow's rules() and reviewPrompt() text being thin; here the brief the orchestrator wrote held a wrong value or step.
 fixes:
   - pr: 2150
     date: "2026-10-16"
@@ -46,11 +49,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeQ3rmR3XHfvXpobcpr
-    date: "2026-11-27"
-    severity: nit
-    description: "Briefed the step 12 reader with a path to a Kevin-post copy I never created, so it judged the replies without the post; I only saw this in its report and re-judged with a second reader."
-    solution: "Have the blog-post Skill's step 12 brief point at the merged post's repo path, not a scratch copy."
   - session: session_013zxzeNjMkETRciBPKPEja5
     date: "2026-11-28"
     severity: minor

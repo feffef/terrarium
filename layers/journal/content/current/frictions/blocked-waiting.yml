@@ -139,3 +139,8 @@ occurrences:
     severity: nit
     description: "Two Bash calls were blocked by guards: a background call that also used a trailing ampersand, and a foreground sleep to wait on the build."
     solution: "visitor-loop SKILL.md step 1: say to run pnpm build with run_in_background alone and wait with Monitor."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: nit
+    description: "Chained backgrounding with run_in_background and a trailing ampersand, and used a foreground sleep; both guards refused the call."
+    solution: "glassbox-update could say to run long checks with run_in_background alone and end the turn to wait."

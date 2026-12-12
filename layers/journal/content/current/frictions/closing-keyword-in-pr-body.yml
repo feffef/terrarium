@@ -2,7 +2,8 @@ name: closing-keyword-in-pr-body
 surface: safe
 summary: A PR body used a closing keyword in a non-closing sense, so GitHub closed an issue or merge-pr.ts refused the body.
 cause: "A PR body wrote 'does not close #N' or 'Fixes: #N' as a label; GitHub and merge-pr.ts read a negated or labelled keyword as a closing one. Signals: 'Fixes:', 'does not close', merge-pr.ts refusing a closing keyword, an issue closed on merge."
-status: open
+status: tracked
+ref: "#4070"
 related:
   - entry: pr-body-angle-bracket-rejected
     rule: check-body rejected bare angle brackets in the body.
@@ -20,3 +21,8 @@ occurrences:
     severity: nit
     description: "My closing PR body said 'Escalated fix #3897', which matched a closing keyword; merge-pr.ts refused until I reworded it and patched the body."
     solution: "In the frictions-to-fixes Skill, say to write 'PR #N', never 'fix #N', in ledger PR bodies."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: minor
+    description: "merge-pr.ts refused twice: its closing-keyword check read 'frictions-to-fixes, #4068' in the PR body as closing issue 4068; I rewrote the body twice before it passed."
+    solution: "merge-pr.ts should say which phrase matched, and the PR-body advice in pr-workflow should warn that 'fixes' inside a Skill name counts."

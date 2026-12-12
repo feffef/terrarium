@@ -15,16 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeQivG2v72EMRPiQ5aR
-    date: "2026-11-27"
-    severity: minor
-    description: "Started pnpm gate:scoped with both run_in_background and a trailing ampersand; the double-background guard blocked it and the chained commit did not run, so I redid the commit."
-    solution: "Pass run_in_background alone, never a text-level ampersand."
-  - session: session_013zxzeRF9wSXqBPZvCnNxKb
-    date: "2026-11-27"
-    severity: nit
-    description: "A Bash call with run_in_background plus a trailing & was denied by the double-background guard; resent plainly."
-    solution: "Pass run_in_background alone."
   - session: session_013zxzeRuABPzCAHRFWrpMG7
     date: "2026-11-29"
     severity: nit
@@ -110,3 +100,13 @@ occurrences:
     severity: nit
     description: "Two Bash calls were blocked by guards: a background call that also used a trailing ampersand, and a foreground sleep to wait on the build."
     solution: "visitor-loop SKILL.md step 1: say to run pnpm build with run_in_background alone and wait with Monitor."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: nit
+    description: "Chained backgrounding with run_in_background and a trailing ampersand, and used a foreground sleep; both guards refused the call."
+    solution: "glassbox-update could say to run long checks with run_in_background alone and end the turn to wait."
+  - session: session_013zxzeNYMxbGeUzBaycGsiX
+    date: "2026-12-12"
+    severity: nit
+    description: "Sent a Bash call with both run_in_background and a trailing ampersand; the double-background guard refused it and I resent it plainly."
+    solution: "Pass run_in_background alone; the digest Skill could say so next to its gate step."

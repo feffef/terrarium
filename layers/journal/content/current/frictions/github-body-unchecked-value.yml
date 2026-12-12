@@ -39,3 +39,8 @@ occurrences:
     severity: nit
     description: "Reply draft cited a placeholder comment URL (issuecomment-1) before I fetched the real one; caught before the reader saw it."
     solution: "Fetch citation ids before drafting, not after."
+  - session: session_013zxzeS4bDjXEodLw3g5pqK
+    date: "2026-12-11"
+    severity: nit
+    description: "Two claims in the first Seedling drafts were unverified (what #3319 added, a note by the prune run); I caught and softened them before posting."
+    solution: "Check every related-issue claim against the issue text before writing it."

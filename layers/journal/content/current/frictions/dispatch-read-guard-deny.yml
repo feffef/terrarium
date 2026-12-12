@@ -26,26 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeQivG2v72EMRPiQ5aR
-    date: "2026-11-27"
-    severity: nit
-    description: "First Agent call was refused by the dispatch-read guard because I had not read dispatch-subagents; I read it and resent, one wasted call."
-    solution: "Read dispatch-subagents before the first brief, as CLAUDE.md says."
-  - session: session_013zxzeSaCTGsDruHYZ8cVWD
-    date: "2026-11-27"
-    severity: minor
-    description: "Wrote two subagent briefs before reading the dispatch-subagents Skill; the dispatch-read guard blocked both calls and I had to retry."
-    solution: "code-review's SKILL.md step 4 should name dispatch-subagents, so the read happens before the first brief."
-  - session: session_013zxzePYUBsXDVMueBkH5Ax
-    date: "2026-11-27"
-    severity: nit
-    description: "Wrote the Scout subagent brief before reading dispatch-subagents as CLAUDE.md requires; the dispatch-read guard blocked the first Agent call and cost one retry."
-    solution: "Read dispatch-subagents at the start of any run whose Skill dispatches subagents, or name it in the glassbox-update Skill step 3."
-  - session: session_013zxzeQ3rmR3XHfvXpobcpr
-    date: "2026-11-27"
-    severity: nit
-    description: "First dispatch of the blind reader was blocked because I read the dispatch-subagents Skill through the .claude/skills path, not the .agents/skills path the guard checks."
-    solution: "Make the dispatch-read guard accept the .claude/skills symlink path too."
   - session: session_013zxzeSW2vaNGY9ceZ1axaa
     date: "2026-11-28"
     severity: nit
@@ -161,3 +141,13 @@ occurrences:
     severity: minor
     description: "The dispatch-read guard blocked all 15 first Agent calls because I had not read dispatch-subagents SKILL.md; I resent every call after reading it."
     solution: "Name dispatch-subagents in audit-skills step 1 and 2 so it is read before the first dispatch (same idea as the prior note)."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: nit
+    description: "Sent the Scout with no read of dispatch-subagents first; the dispatch-read guard blocked the call and I had to retry."
+    solution: "The glassbox-update skill step 3 could name dispatch-subagents as a read before the Scout, as CLAUDE.md requires."
+  - session: session_013zxzeNpP7YraU53dpGuSCD
+    date: "2026-12-11"
+    severity: nit
+    description: "Sent the first search Agent call before reading dispatch-subagents SKILL.md; the dispatch-read guard denied it and I resent it after reading."
+    solution: "Read the Skill at the start of any run that dispatches; prune-trial section 2 could name it."

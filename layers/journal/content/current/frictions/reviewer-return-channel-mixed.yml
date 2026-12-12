@@ -6,6 +6,8 @@ status: open
 related:
   - entry: subagent-brief-defects
     rule: The brief held a wrong path, value or placeholder, not two return contracts.
+  - entry: clear-backlog-workflow-prompt-gaps
+    rule: That entry is the saved workflow's prompts being thin or repetitive; here the brief gave two contradictory return channels.
 fixes:
   - pr: 3512
     date: "2026-11-20"

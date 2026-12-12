@@ -28,3 +28,8 @@ occurrences:
     severity: nit
     description: "glassbox-update step 2 leaves a page with an edited range wholly unpinned, so its excerpts failed the layer test until pinned by hand."
     solution: "Name in the Skill that unpinned edited pages must be pinned and re-lined before the page test."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: minor
+    description: "The script leaves an edited page untouched, including revision, so excerpts I re-lined failed the page test until I also pinned the page by hand."
+    solution: "Step 4 of glassbox-update could say the pin and revisionDate are set at the same time as re-lining an edited range."

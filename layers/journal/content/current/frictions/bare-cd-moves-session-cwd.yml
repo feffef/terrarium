@@ -31,3 +31,8 @@ occurrences:
     severity: nit
     description: "Ran git worktree remove from a shell whose cwd was that worktree; the call errored on the vanished cwd and the second removal had to be re-issued."
     solution: "dispatch-subagents section 5 could say: cd to the main checkout before removing a worktree you ran commands in (verdict-line.ts and merge-pr.ts need the worktree)."
+  - session: session_013zxzeNpP7YraU53dpGuSCD
+    date: "2026-12-11"
+    severity: nit
+    description: "A cd into a subdirectory in Bash moved the primary working directory twice, so later relative paths needed care."
+    solution: "Use absolute paths or cd back in the same command."

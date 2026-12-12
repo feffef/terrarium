@@ -35,3 +35,8 @@ occurrences:
     severity: minor
     description: "list-merges-since --merges-only printed 664 lines of verbose JSON with no compact format, flooding context for a one-line-per-merge need."
     solution: "Add a one-line-per-merge output option to scripts/git/list-merges-since.ts."
+  - session: session_013zxzeS4bDjXEodLw3g5pqK
+    date: "2026-12-11"
+    severity: minor
+    description: "Two hand-built grep batches printed 43 KB each and my sed-edited Open questions section landed on the wrong lines, so I rewrote it with a script."
+    solution: "body-template could include the three question lines, or harvest check-body could print the section skeleton."

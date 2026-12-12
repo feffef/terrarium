@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRAtiER4WiBiS7UMsb
-    date: "2026-11-27"
-    severity: nit
-    description: "The visitor brief gives no launchChromium sample, so informed visitors spent an extra call reading scripts/lib/chromium.ts; the UI tester also ran two cd commands against the brief's never-cd rule."
-    solution: "Add a ten-line walk.ts example to .agents/skills/visitor-loop/visitor-brief.md and say how to read scratch files without cd."
   - session: session_013zxzeQ2zB3QFao1RiKTUgU
     date: "2026-11-28"
     severity: minor
@@ -98,3 +93,8 @@ occurrences:
     severity: nit
     description: "visitor-brief.md has no slot for 'confirmed, already logged', does not say whether the blind visitor must view its screenshots, and does not say scripts import chromium.ts by absolute path."
     solution: "Add those three lines to .agents/skills/visitor-loop/visitor-brief.md."
+  - session: session_013zxzeQws8WXDrp6pWb3rSz
+    date: "2026-12-11"
+    severity: minor
+    description: "UI tester's first crawl script failed to parse and every visitor rewrites the same crawl and tap-target scan."
+    solution: "Add a shared walker to scripts/ui and point visitor-brief.md at it."

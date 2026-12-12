@@ -2,8 +2,9 @@ name: workflow-builder-resume-fails
 surface: outside
 summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
 cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched. PR #4042 (2026-12-10) has the builder write branch entry.json first and its worktree last, and dispatch-subagents §6 points to clear-backlog §3's plain-Agent fallback when SendMessage refuses; #4003 stays open for confirmation."
-status: tracked
-ref: "#4003 (open, needs-triage, filed 2026-12-09 by audit-skills)"
+status: open
+notes: |-
+  2026-12-12 survey: issue #4003 closed completed 2026-12-11T06:35:21Z; ref cleared. Nv9t (2026-12-11, minor, after #4042) still could not resume either clear-backlog builder with SendMessage and fell back to fresh plain Agents.
 fixes:
   - pr: 4042
     date: "2026-12-10"
@@ -34,3 +35,8 @@ occurrences:
     severity: moderate
     description: "SendMessage refused to resume both isolated workflow builders (worktree not recorded), so I dispatched plain Agents with the entry; the fourth occurrence of #4003's failure."
     solution: "Land the #4003 fix (persisted entry plus worktree) and a dispatch-subagents 6 pointer to clear-backlog 3's fallback."
+  - session: session_013zxzeNv9t6fDBdLPdwV86h
+    date: "2026-12-11"
+    severity: minor
+    description: "Both clear-backlog builders could not be resumed by SendMessage (worktree not recorded), even with entry.json persisted by the #4042 fix, so I fell back to fresh plain Agents."
+    solution: "The refusal says the worktree directory is not covered by the session fences; the fix needs the worktree recorded in a place SendMessage reads, or the fallback made the default for builders."

@@ -13,11 +13,6 @@ fixes:
     date: "2026-11-28"
     summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
-  - session: session_013zxzeR9wuoRUezpWhAdNaL
-    date: "2026-11-27"
-    severity: nit
-    description: "I read about 105 KB of guide index files plus the orient output before choosing a focus; most of it did not bear on a rename."
-    solution: "Let orient.ts print a short per-Subject list for the first pick and the full index only when a page must be read."
   - session: session_013zxzePTqsP1aN1TENBgYHr
     date: "2026-11-29"
     severity: minor
@@ -33,3 +28,8 @@ occurrences:
     severity: minor
     description: "Reading the three guide index files (112 KB) plus the whole Subject (100 KB) was needed for one small focus and cost a lot of context."
     solution: "Let a cut-only or one-section run read the focus page and neighbours only, or have orient.ts print a shorter index."
+  - session: session_013zxzeTHDGXw9P4WMr5JcEN
+    date: "2026-12-11"
+    severity: minor
+    description: "Step 1 requires reading about 115 KB of guide index plus several docs in full, though the memory page held one item needing no guide text."
+    solution: "Let orient.ts print the memory page first so the run can stop before the full index read when nothing is pickable."
