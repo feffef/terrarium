@@ -77,7 +77,7 @@ ${picks.length ? `\n## Owner's agreed picks (binding)\n${picks.map(p => `- ${p}`
 function rules(b) {
   const dir = folder(b)
   return `## Rules
-- One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains. The guard refuses the rest, and a refused chain can drop an edit silently.
+- One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains.
 - Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it. Run pnpm and the preview and screenshot scripts as \`pnpm --dir <worktree> ...\` (the gate command keeps its \`cd\`). After any resume or hand-off, check that each vitest run's RUN line names <worktree>.
 - Run checks in the foreground. Run \`pnpm gate:scoped\` only when the orchestrator asks, as \`cd <worktree> && pnpm gate:scoped > ${dir}/gate.log 2>&1; echo EXIT=$? >> ${dir}/gate.log\` with Bash timeout 600000.
 - Before each commit, check the lines you added against the wrap width the file keeps (\`git -C <worktree> diff -U0 | awk 'length>81 && /^\\+[^+]/'\` for 80 columns); a rewrap that only moves an overrun is not a fix.

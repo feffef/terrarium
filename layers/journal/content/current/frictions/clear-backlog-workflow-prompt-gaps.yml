@@ -9,6 +9,10 @@ related:
     rule: That entry is a brief with a wrong path, value or placeholder; here the saved workflow's own rules() and reviewPrompt() text is thin or unclear.
   - entry: reviewer-return-channel-mixed
     rule: That entry is two contradictory return channels; here the prompt names none or repeats itself.
+fixes:
+  - pr: 4073
+    date: "2026-12-12"
+    summary: "rules() in clear-backlog-build.js no longer claims a guard refuses chained Bash calls (no such guard exists)"
 occurrences:
   - session: session_013zxzeNmQGmuDt2U5VQtsqx
     date: "2026-12-10"
