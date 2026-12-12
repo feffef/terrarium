@@ -429,8 +429,9 @@ export function factCheckedBlobRefusal(body: string, files: PrFile[]): string | 
  *  `#N` right after the keyword is), but which this reconciliation step
  *  treats as the same intent and closes in full (see header comment). A bare
  *  `owner/repo#N` cross-repo reference is deliberately not matched — this
- *  reconciliation only ever targets this repo's own issues. */
-const CLOSING_KEYWORD_RE = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b:?((?:\s+#\d+|\s*,\s*(?:and\s+)?#\d+)+)/gi
+ *  reconciliation only ever targets this repo's own issues. A keyword inside
+ *  a hyphenated word (`frictions-to-fixes`) is not one (#4070). */
+const CLOSING_KEYWORD_RE = /(?<![\w-])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b:?((?:\s+#\d+|\s*,\s*(?:and\s+)?#\d+)+)/gi
 
 /** Every issue number named by a closing keyword anywhere in `body`,
  *  deduplicated and ascending. Pure and independently testable — the actual
