@@ -1,5 +1,5 @@
 ---
-adr: 1a20a4f00a50
+adr: 1cc5e4000311
 paths:
   - "content.config.ts"
   - "nuxt.config.ts"
