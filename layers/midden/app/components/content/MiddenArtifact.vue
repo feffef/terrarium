@@ -140,7 +140,7 @@ const stampStyle = computed(() => {
   padding-right: 9.5rem;
 }
 
-.midden-find__season-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.18em; }
+.midden-find__season-link { padding-block: 0.25rem; color: inherit; text-decoration: underline dotted; text-underline-offset: 0.18em; }
 .midden-find__season {
   margin: 0;
   font-family: var(--midden-mono);

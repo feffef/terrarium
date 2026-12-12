@@ -238,7 +238,7 @@ useHead({ title: () => `${site.value?.title.replaceAll('`', '') ?? 'Not found'} 
 .midden-report__finds summary { cursor: pointer; color: var(--midden-faint); padding: 0.25rem 0; margin: -0.25rem 0; }
 .midden-report__finds ol { margin: 0.5rem 0 0; padding-left: 1.4rem; font-family: var(--midden-serif); }
 .midden-report__finds li { margin: 0.2rem 0; }
-.midden-report__finds a { color: var(--midden-ink); }
+.midden-report__finds a { color: var(--midden-ink); display: inline-block; padding: 0.25rem 0; margin: -0.25rem 0; }
 .midden-report__find-grade { margin-left: 0.5rem; color: var(--midden-faint); }
 
 /* The report body is the curator speaking — the serif register; ids, dates and
@@ -254,6 +254,8 @@ useHead({ title: () => `${site.value?.title.replaceAll('`', '') ?? 'Not found'} 
   margin: 1.25rem 0 0;
 }
 .midden-report__prose :deep(em) { font-style: italic; }
+.midden-report__prose :deep(p:not([class]) > a) { padding-block: 0.25rem; }
+.midden-not-found p a { padding-block: 0.25rem; }
 .midden-report__prose :deep(code) {
   font-family: var(--midden-mono);
   font-size: 0.88em;
