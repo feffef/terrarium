@@ -161,3 +161,13 @@ occurrences:
     severity: minor
     description: "The dispatch-read guard blocked all 15 first Agent calls because I had not read dispatch-subagents SKILL.md; I resent every call after reading it."
     solution: "Name dispatch-subagents in audit-skills step 1 and 2 so it is read before the first dispatch (same idea as the prior note)."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: nit
+    description: "Sent the Scout with no read of dispatch-subagents first; the dispatch-read guard blocked the call and I had to retry."
+    solution: "The glassbox-update skill step 3 could name dispatch-subagents as a read before the Scout, as CLAUDE.md requires."
+  - session: session_013zxzeNpP7YraU53dpGuSCD
+    date: "2026-12-11"
+    severity: nit
+    description: "Sent the first search Agent call before reading dispatch-subagents SKILL.md; the dispatch-read guard denied it and I resent it after reading."
+    solution: "Read the Skill at the start of any run that dispatches; prune-trial section 2 could name it."

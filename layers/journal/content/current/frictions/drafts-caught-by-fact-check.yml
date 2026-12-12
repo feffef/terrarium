@@ -141,3 +141,8 @@ occurrences:
     severity: nit
     description: "Claim checker found three small errors only after the writer finished; the writer's first source table passed through me unchecked, so one fix round and a re-run of the page tests were needed."
     solution: "Ask the writer in its first brief to avoid past-tense history in Why bullets and to keep the lede's clauses scoped, the two things the checker flagged."
+  - session: session_013zxzeNYMxbGeUzBaycGsiX
+    date: "2026-12-12"
+    severity: minor
+    description: "The three claim errors the fact-check caught (seven states, 87 pages, proposals) came from reading PR titles and gather output without opening the PR bodies; I only checked after the fact-check."
+    solution: "Check each count in the PR body or source while drafting, not only in the fact-check."

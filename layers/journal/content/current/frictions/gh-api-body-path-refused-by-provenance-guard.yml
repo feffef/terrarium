@@ -326,3 +326,18 @@ occurrences:
     severity: minor
     description: "First gh api issue call was blocked by the provenance guard: my session id in the header was mistyped and the body path came from a shell variable. The file was never written, costing two extra calls."
     solution: "visitor-loop SKILL.md step 4 could say: write the body with the Write tool, copy the id from the system-prompt trailer, pass -F body=@absolute path."
+  - session: session_013zxzeNv9t6fDBdLPdwV86h
+    date: "2026-12-11"
+    severity: nit
+    description: "The provenance guard blocked `gh api -F body=@$S/pr1.md` because the path came from a shell variable; I had to retype the literal path."
+    solution: "Document in github-integration.md that the body path must be a literal, not a variable."
+  - session: session_013zxzeQws8WXDrp6pWb3rSz
+    date: "2026-12-11"
+    severity: nit
+    description: "First gh api issue call was blocked by the provenance guard because body path came from a shell variable; retried with a literal absolute path."
+    solution: "visitor-loop SKILL.md step 4 could say to use literal absolute -F body=@path."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: nit
+    description: "A gh api call with a body file given by a shell variable was blocked by the provenance guard; I retried with literal paths, one call per issue."
+    solution: "The Skill's issue step could show the literal-path form of the call."

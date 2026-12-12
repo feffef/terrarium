@@ -25,3 +25,8 @@ occurrences:
     severity: minor
     description: "Re-dispatched the fact-checker four times for small wording edits, each a round trip plus a new blob to re-sign."
     solution: "Collect every reviewer and reader note first, edit once, then run one checker pass on the changed lines."
+  - session: session_013zxzeR4AtQszpWhSZJcxgJ
+    date: "2026-12-11"
+    severity: minor
+    description: "The step 9 fact-check needed three dispatches because each fix to the post changed its blob, forcing a re-check."
+    solution: "Batch the checker's, reviewers' and blind reader's wording fixes into one edit before the final re-check."

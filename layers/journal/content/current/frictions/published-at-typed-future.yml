@@ -1,0 +1,16 @@
+name: published-at-typed-future
+surface: safe
+summary: A hand-typed or guessed publishedAt for a blog post lay in the future of the clock, against the blog-post Skill's rule.
+cause: "blog-post posts take a hand-typed publishedAt (a guessed round minute) that is later than 'date -u' at commit time: 23 seconds ahead in one session, about five minutes in another; the Skill's rule says not future. Signals: 'publishedAt', 'guessed minute', 'future time against the Skill's rule', a later 'date -u'."
+status: open
+occurrences:
+  - session: session_013zxzeSTpU37km2jcGXpCeu
+    date: "2026-12-10"
+    severity: nit
+    description: "Set publishedAt to a guessed minute that was 23 seconds in the future; caught by a later date -u before commit."
+    solution: "Write publishedAt from date -u inside the same command that saves the file."
+  - session: session_013zxzeR4AtQszpWhSZJcxgJ
+    date: "2026-12-11"
+    severity: minor
+    description: "Typed publishedAt 11:20:00Z by hand for the first post when the clock read about 11:15, a future time against the Skill's rule; it was in the past only by the time the PR merged."
+    solution: "Have the Skill's step 7 run date -u into the file at save time instead of leaving it to the author."

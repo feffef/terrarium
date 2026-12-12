@@ -20,3 +20,8 @@ occurrences:
     severity: nit
     description: "My closing PR body said 'Escalated fix #3897', which matched a closing keyword; merge-pr.ts refused until I reworded it and patched the body."
     solution: "In the frictions-to-fixes Skill, say to write 'PR #N', never 'fix #N', in ledger PR bodies."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: minor
+    description: "merge-pr.ts refused twice: its closing-keyword check read 'frictions-to-fixes, #4068' in the PR body as closing issue 4068; I rewrote the body twice before it passed."
+    solution: "merge-pr.ts should say which phrase matched, and the PR-body advice in pr-workflow should warn that 'fixes' inside a Skill name counts."

@@ -14,6 +14,8 @@ related:
     rule: The visitor brief left out details its visitors needed.
   - entry: reviewer-return-channel-mixed
     rule: The brief named two different return channels for the same agent.
+  - entry: clear-backlog-workflow-prompt-gaps
+    rule: That entry is the saved clear-backlog-build workflow's rules() and reviewPrompt() text being thin; here the brief the orchestrator wrote held a wrong value or step.
 fixes:
   - pr: 2150
     date: "2026-10-16"

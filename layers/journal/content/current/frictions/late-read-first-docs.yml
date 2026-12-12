@@ -445,3 +445,38 @@ occurrences:
     severity: nit
     description: "Ran gh api and git checkout before reading github-integration.md and git-conventions.md; both hook reminders arrived only after the command."
     solution: "Read the two docs at session start in a Routine run; the hook reminds after the act, not before."
+  - session: session_013zxzeRXoJR1DNok39rhb8G
+    date: "2026-12-11"
+    severity: nit
+    description: "I ran git log and status before reading git-conventions.md, and a hook reminded me afterwards; the doc showed the calls were harmless."
+    solution: "Read git-conventions.md at session start in scheduled runs."
+  - session: session_013zxzeNv9t6fDBdLPdwV86h
+    date: "2026-12-11"
+    severity: nit
+    description: "I ran `git checkout` on one file, a state-changing git command, before reading docs/agents/git-conventions.md; a hook flagged it afterwards. The command was safe and compliant."
+    solution: "Have the hook fire before the first state-changing git command, or let the preview step avoid git in the main checkout."
+  - session: session_013zxzeR4AtQszpWhSZJcxgJ
+    date: "2026-12-11"
+    severity: nit
+    description: "Ran gh api reads before reading docs/agents/github-integration.md, which CLAUDE.md requires before the first GitHub operation."
+    solution: "Have the blog-post Skill's step 2 name that doc, since it opens with GitHub reads."
+  - session: session_013zxzeQws8WXDrp6pWb3rSz
+    date: "2026-12-11"
+    severity: nit
+    description: "Ran git fetch and log before reading git-conventions.md; a hook reminder arrived only after the first git command."
+    solution: "Read the git doc at run start; the Skill's step 1 could name it."
+  - session: session_013zxzeS4bDjXEodLw3g5pqK
+    date: "2026-12-11"
+    severity: nit
+    description: "Ran git show, git diff and git log (to read merges) without reading docs/agents/git-conventions.md; the hook pointed to it only afterwards."
+    solution: "harvest step 3 could name git-conventions.md, since it has the agent run list-merges-since and git reads."
+  - session: session_013zxzeNYMxbGeUzBaycGsiX
+    date: "2026-12-12"
+    severity: nit
+    description: "Ran git status and a gh api call before reading git-conventions.md and github-integration.md; hooks pointed to them only afterwards and showed no harm."
+    solution: "Read the named docs at the start of a scheduled run; no repo change helps."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: nit
+    description: "Ran a gh api issue search while checking earlier observations, before reading github-integration.md, though CLAUDE.md asks for it before the first GitHub operation."
+    solution: "A hook that names the doc on the first gh api call, as it already does for git."

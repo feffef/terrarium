@@ -32,3 +32,8 @@ occurrences:
     severity: minor
     description: "A verdict naming the full-diff review head, then an Own-read verdict, were each refused by merge-pr.ts; the follow-up touched 3 files, over the 2-file own-read limit."
     solution: "Run the review call for the final head, or keep post-review follow-ups to 2 files, before posting the verdict."
+  - session: session_013zxzeRXoJR1DNok39rhb8G
+    date: "2026-12-11"
+    severity: minor
+    description: "The survey added a new ledger entry file, so merge-pr.ts refused my own-read verdict as not simple; I deleted the weak entry, pushed and re-posted, costing about four calls."
+    solution: "Say in the survey brief that a new entry file makes the ledger PR non-simple, so open one only when worth a code-review."

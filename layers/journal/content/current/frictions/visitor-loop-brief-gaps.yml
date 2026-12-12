@@ -98,3 +98,8 @@ occurrences:
     severity: nit
     description: "visitor-brief.md has no slot for 'confirmed, already logged', does not say whether the blind visitor must view its screenshots, and does not say scripts import chromium.ts by absolute path."
     solution: "Add those three lines to .agents/skills/visitor-loop/visitor-brief.md."
+  - session: session_013zxzeQws8WXDrp6pWb3rSz
+    date: "2026-12-11"
+    severity: minor
+    description: "UI tester's first crawl script failed to parse and every visitor rewrites the same crawl and tap-target scan."
+    solution: "Add a shared walker to scripts/ui and point visitor-brief.md at it."

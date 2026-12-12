@@ -118,3 +118,8 @@ occurrences:
     severity: minor
     description: "Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents."
     solution: "Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry."
+  - session: session_013zxzeRXoJR1DNok39rhb8G
+    date: "2026-12-11"
+    severity: nit
+    description: "Survey brief makes me read layers/journal/GLOSSARY.md (website text) in full before any ledger write; it added nothing to the survey, and the survey agent hit the same cost."
+    solution: "Drop the glossary read from the survey step of frictions-to-fixes, or name the one term it needs."

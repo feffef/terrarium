@@ -79,3 +79,23 @@ occurrences:
     severity: minor
     description: "First gh api issue call was blocked by the provenance guard: my session id in the header was mistyped and the body path came from a shell variable. The file was never written, costing two extra calls."
     solution: "visitor-loop SKILL.md step 4 could say: write the body with the Write tool, copy the id from the system-prompt trailer, pass -F body=@absolute path."
+  - session: session_013zxzeRXoJR1DNok39rhb8G
+    date: "2026-12-11"
+    severity: nit
+    description: "I typed the session id from memory into a commit message file and got one letter wrong; I caught it before committing by comparing against the system reminder."
+    solution: "Copy the Claude-Session line from the attribution reminder verbatim."
+  - session: session_013zxzeS7yN2WgTfVpQANPH4
+    date: "2026-12-11"
+    severity: nit
+    description: "Hand-typed the Claude-Session trailer first with a typo, caught only because I re-read the message before the next commit."
+    solution: "Copy the trailer from the template, or let the commit-msg hook add it, which it does."
+  - session: session_013zxzeNYMxbGeUzBaycGsiX
+    date: "2026-12-12"
+    severity: nit
+    description: "Typed the session id from memory into a commit message with a wrong letter, and caught it only by calling get_session before committing."
+    solution: "Copy the id from the Claude-Session line in the system reminder, or have the commit template fill it."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: minor
+    description: "I drafted 14 notes by hand; two drafts had garbled lead sentences (a placeholder session id and a truncated id) that I only caught on a re-read before appending."
+    solution: "append-note.ts could reject a note whose text carries an ellipsis inside a session id, and enforce the 300 to 500 word limit as the audit-skills run itself recommends."

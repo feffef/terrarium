@@ -40,3 +40,8 @@ occurrences:
     severity: minor
     description: "Five of seven pooled findings were WRONG and the cost of checking them was most of the run. Two came from reviewers judging a rewrite as equivalent when it was not shorter."
     solution: "Tell reviewers in the brief to report only findings where the replacement is strictly shorter or removes a contradiction."
+  - session: session_013zxzeR4AtQszpWhSZJcxgJ
+    date: "2026-12-11"
+    severity: nit
+    description: "The Spec reviewer wrongly called a correct line range one line short, and the Standards reviewer repeated a point already settled; both needed checking by hand."
+    solution: "Brief reviewers to verify line anchors with git show before reporting them."
