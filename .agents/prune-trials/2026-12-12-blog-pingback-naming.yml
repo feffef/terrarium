@@ -18,7 +18,7 @@ territory:
     - pingbacks
     - blog-post step 7
 opened: 2026-12-12
-proven: false
+proven: true
 check: >
   Damage is a blog-post run whose stub name was wrong and reached a PR or
   main (the gate should block it, so this means the gate check failed too),
