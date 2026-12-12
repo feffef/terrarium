@@ -12,12 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Cuts one rule down to its goal and judges the cut by later friction rates,
-    and its trials were judged on time with the right evidence. Review often
-    restores phrases after the probe, and edits to trial text are not always
-    recorded.
+    Trials are opened, judged and removed on time and the delivered PRs match
+    their descriptions. The check after a review restores text is thin, and what
+    counts as a clear rise in friction is still a judgement call.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -581,3 +580,43 @@ observations:
       and the PR names the restored phrases. Next focus: keyword overlap between
       trial territories, and whether the dispatch-brief verdict, judgeable
       12-11T12:23Z, uses friction-rates.ts correctly.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQw13KevejLbyS2zfa (12-09),
+      session_013zxzePRnbCWsqizQ7188xC (12-10) and
+      session_013zxzeNpP7YraU53dpGuSCD (12-11), logs and the 210-line SKILL.md
+      read in full. SKILL.md at 3a84b65ba predates all three runs; #4053
+      (25bc1731a, 12-11 07:07Z) added five lines about the trial file's waived
+      list and applies to 12-11 only. Watch for: 1 no open trial left unjudged
+      past its window, held in all three: 12-10 judged simple-change in
+      664cda522 and 12-11 judged dispatch-brief in 4baf9787d, both about 13:10Z;
+      the three open trials are not yet judgeable (ui-sample-first from
+      12-12T13:36Z, glassbox-curate 12-13, f2f-briefs 12-14). 2 prune probed on
+      its pinned post-prune SHA or proven false, held with a caveat: the #4057
+      body quotes probe sha 874846473, matching the prune commit with proven
+      false, and ff0cc9648 set it true 32 seconds later, plausible against a
+      19-second probe but unprovable; every run restored text after the probe (4
+      of 4 runs), so the probed text differs from the shipped text, and §4 says
+      nothing about re-probing after a restore. 3 no new trial overlapping one
+      open, held: trial-territory.ts on each brief names only the new trial.
+      Delivery of 12-11 verified: #4057 merged 13:21:32Z with +123/-240 across 7
+      files, matching its body; the dispatch-brief trial file is gone,
+      f2f-briefs is present, and the ledger entry is on-trial with a ref. The
+      12-10 glassbox trial now carries waived: #4046, closing the earlier
+      unrecorded-edit finding. No revert. New observation, judgement call, not a
+      failure: the dispatch-brief verdict gave subagent-brief-defects as 13 of
+      131 (9.9%) before and 3 of 26 (11.5%) after and filed no issue; my rerun
+      of friction-rates.ts gives 10 of 115 (8.7%) before and 3 of 26 after, so
+      the share rose either way, and §1 says to file an issue when a share
+      "clearly rose"; two points on three events is arguably not clear, so I
+      mark it unresolved, and the PR's "33 sessions since" differs from the 26
+      in the rate, unchecked. Repeats: review catches clauses the prune dropped,
+      4 of 4 runs; the first code-review call lacked the head sha twice; one
+      dispatch-read guard denial. Role and gist are current. No silent failure
+      or missed invocation. Grade stays routine. Idea, kept: add one line to §4
+      saying a review-driven restore after a passing probe needs no re-probe and
+      the PR names the restored phrases, and diff the old and new imperative
+      clauses before committing, which was missed in 3 of 3 runs that opened a
+      trial. Next focus: the f2f-briefs, glassbox-curate and ui-sample-first
+      verdicts (judgeable 12-12 to 12-14), rerunning friction-rates.ts for
+      those, and whether "clearly rose" has a consistent threshold.

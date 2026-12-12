@@ -12,12 +12,11 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Works through the open issue list in one run, builds the owner-approved ones
-    and merges them after review, and its PRs stay merged. It does not record
-    owner-approved edits to text under a prune trial, and its resume of failed
-    builders needed a fix.
+    It clears owner-approved issues into merged PRs and respects what the owner
+    picked. Its helper builders still cannot be resumed, so a fallback carries
+    the work, and its final report is not kept anywhere an audit can grade.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -582,3 +581,39 @@ observations:
       focus: per-issue report lines (absent from all logs), whether the
       persisted entry ends failed builder resumes, and the yield of the round-2
       rule.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs: session_013zxzeP9JQJygLaEvYR28oC (12-10
+      15:04Z, PRs #4033 to #4038), session_013zxzeNmQGmuDt2U5VQtsqx (12-10
+      15:48Z, #4039, #4040, #4042, #4046) and session_013zxzeNv9t6fDBdLPdwV86h
+      (12-11, interactive, PRs #4052 and #4053). The subagent read each log's
+      header, summary, frictions and PR list. All three started after the last
+      SKILL.md change (12-09), so the file on disk applies; the build workflow
+      script changed mid-window in #4042. Watch for item 1 (the report has one
+      line per issue, matching GitHub) could not be told for the fifth audit
+      running, because no log holds the report text; the states the logs give do
+      match GitHub now (#4003, #4041 and #4048 closed completed, #4044 open
+      ready-for-human). Item 2 (each PR follows the owner's recorded pick) held:
+      #4052's body lists "Decisions (owner-confirmed)" Q1a to Q6a, matching the
+      owner's comment on #4041 at 06:55Z. Item 3 (no Public-built or round-3 PR
+      merged by the run) held: #4003, #4041 and #4048 are owner-authored, and
+      #4053, which is Human-only, was merged by the owner at 07:07Z. Delivery
+      held; #4052 and #4053 are on main and no clear-backlog output was
+      reverted. Minor, n=1: the 12-11 run closed #4003 as already shipped
+      by #4042, though an earlier run had left it unclosed on purpose, and its own close comment
+      says a real run is still needed to confirm resuming; the allowed
+      already-done close is within section 1, but I found no owner confirmation.
+      Known repeat, now six build runs in a row: SendMessage refuses to resume
+      isolated builders (worktree not recorded) even with entry.json persisted
+      by #4042, so the plain-Agent fallback carries the work; the fallback
+      works, but dispatch-subagents section 6's "never re-dispatch" now
+      contradicts the usual case. Other repeats: the provenance guard blocked a
+      shell-variable body path in 3 of 3 runs; git-conventions was read after
+      the first git call in 3 of 3; HTTP 500 seven times on PR creation (12-10
+      only). Role and gist were not re-opened; the earlier note called them
+      current. Grade stays routine. Idea, kept: have run-summary.ts --state
+      write its per-issue report lines to a file under the run's directory and
+      have the log summary embed them, so Watch item 1 and an already-done close
+      can be graded. Next focus: whether any builder actually read entry.json in
+      a fallback run (the real test of #4042), and the final per-issue report
+      text.

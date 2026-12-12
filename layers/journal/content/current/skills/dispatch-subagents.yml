@@ -8,12 +8,11 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Guides how agents hand out and recover subagent work, and nothing was found
-    stranded or reverted. Agents often hit its read-first guard on their first
-    dispatch, and a new fallback for resuming failed builders has not been
-    exercised.
+    Dispatched work lands and nothing is left stranded, and the plain-agent
+    fallback now gets used. Its resume guidance contradicts the usual case for
+    isolated builders, and a read-first guard still blocks first dispatches.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -586,3 +585,41 @@ observations:
       of 28 denials. Next focus: sections 2 and 7 and the stranding rules from
       raw events; whether a Skill tool load explains the docsRead gap; the first
       clear-backlog-build run after #4042 to test the fallback.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check from log fields and git (no raw events), covering 27 runs
+      from 12-09T02:07Z to 12-12T00:15Z and 12 sessions that did not use the
+      Skill. SKILL.md changed in the window in cdd6b1a14 (12-08) and 018fb9db6
+      (12-10 16:56Z, the section 6 text); eleven runs started after the latter,
+      the other 16 are graded on the older text. Delivery held: 39 PR numbers
+      claimed by the runs were all found in origin/main subjects (#4029 may
+      still await the owner, but matched a commit subject); git worktree list
+      shows only the main checkout and no .claude/worktrees directory, so
+      nothing is stranded; no revert in 14 days. New and worth recording:
+      section 6's fallback was exercised. Session
+      session_013zxzeNv9t6fDBdLPdwV86h (12-11) logged that both clear-backlog
+      builders could not be resumed by SendMessage (worktree not recorded) even
+      with entry.json persisted by #4042, so it fell back to fresh plain Agents;
+      PRs #4052 and #4053 landed. The refusal now stands for three build
+      sessions in the window, so the first bullet of section 6, "never
+      re-dispatch", contradicts the usual case for isolated builders. The 12
+      non-using sessions are all ruled out: eight dispatched no agents, and four
+      show the SKILL.md in docsRead with the work delivered another way. No
+      silent failure and no missed invocation. Known repeats: the dispatch-read
+      guard denied the first Agent call in 8 of 27 runs (the 12-10 and 12-11
+      audit-skills runs had all 15 first calls blocked); 10 of 27 runs lack the
+      SKILL.md in docsRead although the Skill is in skillsUsed, of which 9
+      dispatched, cause unverified and possibly a Skill-tool load not being
+      credited; subagent claims passed unchecked in three runs; ledger-only PRs
+      of 37 to 57 files cost two review agents in two runs; the Stop hook forced
+      a commit while subagents ran in two runs. Role and gist are current;
+      sections 2 and 7 cannot be graded from logs, and no run exercised 7. Grade
+      stays essential, no new evidence to move it. Idea, kept: in section 6, say
+      SendMessage has refused every isolated clear-backlog-build builder in the
+      last three build sessions, so for those go straight to clear-backlog
+      section 3's plain-Agent fallback and keep "never re-dispatch" for ordinary
+      agents; a secondary idea is to name dispatch-subagents in audit-skills
+      steps 1 and 2 because the guard fires every run. Next focus: sections 2
+      and 7 from raw events, whether a Skill-tool load explains the docsRead gap
+      in the nine dispatching runs, and whether the fallback briefs of session
+      ending Nv9t lost anything the original builders held.

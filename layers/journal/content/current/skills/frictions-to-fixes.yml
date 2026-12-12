@@ -11,15 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Turns the friction ledger into fix pull requests and issues, and its fixes
-    stay merged. It has twice skipped unresolved moderate entries for reasons
-    its old rules did not list; a rule update just merged to close that gap.
+    The friction ledger is surveyed, pruned and merged every run, and the
+    retired-tool fix held. Its rule for which entries may be skipped is still
+    overridden by judgement, even after the rewording.
 observations:
-  - date: "2026-11-01"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged. Top-three regression rule overridden in session_013zxzeRnPtjPsVQM71SzX63, session_013zxzePnfDGz3F3p9spej9f, session_013zxzeSiq7TZmfmF5D5Rbwt; #2724 was closed by #2735 on 10-31, so later runs show whether it holds. Grade/role unchanged (routine).
   - date: "2026-11-02"
     note: >-
       Verified silent failure, repeated: the §2 top-three regression rule is
@@ -596,3 +593,43 @@ observations:
       mechanical. Next focus: whether the first run on the #4034 text applies
       the dropped design skip correctly to entries with newer occurrences, and
       the 12-10 count gap of 47 against 45.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs: session_013zxzeP3n2eGFkdhKiRsKti (12-09),
+      session_013zxzeQjxmYLeMCMmAzFhgM (12-10) and
+      session_013zxzeRXoJR1DNok39rhb8G (12-11). The 12-11 run is the first on
+      the #4034 text (57ed6ca1c, merged 12-10 16:40), so it tests the top-three
+      skip rule's new wording; the brief prune 9f4717571 landed after all three.
+      Delivery held: ledger PR #4050 merged 12-11T02:24Z with three commits
+      (survey 9eed1f746, prune 16460f7df, and f8b671419 deleting
+      github-api-transient-5xx); the no-pick run still pruned the ledger, so the
+      new section 5 text works; no fix PRs, no revert, and no ToolSearch calls
+      in the 12-11 log, so the retired-tool fix holds. Watch for item 1
+      (top-three rule followed): regression-issue half held, since I recomputed
+      highest severity since the latest fix over the survey tree and "no
+      regression issues" was right. Never-fixed half failed on 12-11, a repeat:
+      the run picked 2 of up to 10 and gave only "picks of minor recurring
+      entries with a dropped design rarely yield a fix". I verified in the
+      ledger that stated-action-done-not-verified has a dropped-design note of
+      11-27 but a newer occurrence on 12-01, so §3 does not let it be skipped;
+      summary-from-narrow-evidence-span (note 11-29, occurrence 12-09) and
+      run-timing-words-in-prose (no dropped-design note, newest 12-10) are in
+      the same position. Filed as issue #4067, naming closed #3955. Item 2
+      (designed clusters end fixed, filed or noted) held in every exercisable
+      run, so the owner may retire it. Count check: 54 appended against 55 added
+      lines is explained by the deleted entry; the 12-10 gap (45 against 47
+      lines) and the 12-09 gap (44 against 40) stay unexplained. Stale phrase:
+      §1 still says the survey needs the GitHub MCP tools. Known repeats: the
+      first Agent dispatch was denied by the dispatch-read guard in 4 of 4 runs
+      counting 12-08; the survey's mandatory full read of the Journal glossary
+      added nothing in two runs; the git-conventions late read and the
+      provenance guard on a hand-typed session id recurred; two review agents
+      cost about 180k tokens on a 37-file ledger-only PR on 12-10 but not on
+      12-11. New minor: merge-pr.ts refused the own-read verdict until a weak
+      new ledger entry was deleted. No missed invocation. Role and gist current;
+      the role omits the regression-issue duty. Grade stays routine. Idea, kept
+      for the fourth audit: make prune-friction-ledger.ts --candidates print a
+      pickable flag computed from the §3 rule, so a picker must state a reason
+      to skip a flagged row. Next focus: the 12-11 survey report's ranking (not
+      in the log), whether the survey labelled the three moderates drop, and the
+      first run on the 9f4717 brief text.

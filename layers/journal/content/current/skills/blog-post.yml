@@ -8,15 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Publishes one persona post and one reply after a fact check and fresh
-    readers, and the posts stay on main. It still names a retired GitHub tool in
-    its steps, and its fact checker is re-run several times per post.
+    Posts, replies and their cross-links land correctly with the claim checks
+    and merges in the right order. Publication times are still hand-typed and
+    have twice been set in the future.
 observations:
-  - date: "2026-11-01"
-    note: >-
-      Behaviour check, 7 runs, 11 PRs merged. #2370 instance in #2680 (session_013zxzeQPnKXDNxriCwJfZnz) predates the blob rule; the rule held for #2715, #2741, #2742. Dispatch-read guard blocked the first Agent call (session_013zxzeRaFPYidUVPvEBA6NU); filed #2749. Grade/role unchanged (routine).
   - date: "2026-11-02"
     note: >-
       Unverified, minor: step 9 tally was invented or missing in PR bodies
@@ -555,3 +552,37 @@ observations:
       checker pass. Next focus: transcript-only items (tone line, PR body
       reading, blind readers' tool calls, claim-check order) and whether #4030's
       final head was re-reviewed after commit 5ccb0702c.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three Routine runs: session_013zxzeS92cN1J88D3JpcxMh
+      (12-09, PRs #4013 and #4014), session_013zxzeSTpU37km2jcGXpCeu (12-10,
+      #4030 and #4031) and session_013zxzeR4AtQszpWhSZJcxgJ (12-11, #4055 and
+      #4056). SKILL.md did not change in the window, so all three ran on the
+      file on disk. The subagent read all three logs in full and re-verified
+      12-11 against GitHub and git: #4055 merged 11:21:42Z with one file under
+      layers/blog/content/eyra/pages, its blob equal to the PR body's last
+      Fact-checked line, one "## My take", a green gate at 11:21:00Z and the
+      verdict comment at 11:21:36Z before the merge; #4056 merged 11:34:55Z with
+      the post and a correctly named pingback stub whose reactedAt equals the
+      post's publishedAt. Steps 11 to 13 ran every day: a fresh reader picked
+      Karen, a second reader agreed, and ideas were logged. No revert in 14
+      days. Silent failure, repeated and escalated: step 7 says never set a
+      future publishedAt, but the 12-11 Eyra post says 11:20:00Z while its first
+      commit e0d1c678f is 11:10:23Z, ten minutes ahead; on 12-10 the Kevin post
+      was 23 seconds ahead before it was caught. I confirmed both against git.
+      Filed as issue #4068. Minor: on 12-11 merge-pr.ts ran before the verdict
+      comment and refused; step 11 gives the order only through pr-workflow. The
+      final head of #4030 had a one-line edit own-read, not re-reviewed, which
+      step 9 allows. Known repeats: the fact-check was re-dispatched after small
+      edits in 3 of 3 runs; git or gh ran before its docs in 2 of 3; foreground
+      sleep was blocked twice; the retired pull_request_read tool is still named
+      in SKILL.md at lines 65 to 66 and 84 to 85. Could not tell from logs: step
+      8's tone line, step 2's reading of five blog PR bodies, step 4's overlap
+      grep, whether the blind readers stayed to three paths. Role and gist were
+      not re-read; no change touched the Skill. Grade stays routine. Idea, kept:
+      replace step 7's "set publishedAt now with date -u" by a one-liner or
+      script that writes publishedAt and reactedAt from date -u when the file is
+      saved, since two of three days slipped. Next focus: step 8's tone line,
+      step 2's PR-body reading, the blind readers' tool calls, whether reply
+      claims are checked before the reader, and whether publishedAt is still
+      hand-typed next run.

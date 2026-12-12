@@ -8,15 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Checks the textbook pages against newer commits and fixes false claims with
-    small edits, and its fixes stay on main. Its scout step is shallow and does
-    not record the commit range it searched.
+    Guide pages are kept pinned to the code with accurate prose and a correct
+    rotation. Its first look at what changed is shallow and its helper dispatch
+    is blocked at the start.
 observations:
-  - date: "2026-11-01"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged, no revert. Verified post-fix repeat of the review skip: session_013zxzeNZn2iJjZrQj2ortVS (PR #2731, 10-31, after #2638) self-read a 113-line diff that also changed prose; filed #2748. session_013zxzeRYnqNveUu5w9oJd9q listed code-review after the fix (no reason given); session_013zxzeTDLMF5mxnvWB4oyWE self-read a content-only diff. Grade/role unchanged (specialist).
   - date: "2026-11-02"
     note: >-
       Verified: 5 of 7 runs read the diff themselves on 27-39-file re-pins
@@ -589,3 +586,42 @@ observations:
       and read depth from a transcript, a by concept sample (one prose flagged
       page's diff against a claim), and whether the permission modes wording of
       the fix matches the live docs.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three scheduled runs: session_013zxzeS7yN2WgTfVpQANPH4
+      (12-11, PR #4054), session_013zxzeSYSXFJdkLVTNoNYYB (12-10, #4028) and
+      session_013zxzeRXkq3ETgbUJeYmYeP (12-09, #4010). The only change in the
+      window is 91cd58c6b (12-07), which added "(add it if absent; ...)" to step
+      6 and predates every run, so the file on disk applies. The Skill is
+      disable-model-invocation, so a missed invocation is not possible. I read
+      all three logs and verified 12-11 against GitHub and git: #4054 merged
+      12-11T07:47Z as 71c8b875d with 88 files, 87 guide pages plus update.yml;
+      update.yml moved exactly five rotation entries to 2026-12-11 (five checked
+      rows on the merge commit), picking the undated page, the 11-22 page and
+      the first three 11-23 pages by path, which matches the tie rule; the
+      prose-only diff shows no wording change, matching "no false claims". The
+      hand re-line of two clear-backlog-build.js excerpts lands on axesOf,
+      reviewBranch and buildBranch at 4bba38861. The verdict comment (07:47:14Z)
+      followed the green gate (07:46:55Z). The subagent table matches the log's
+      tool counts. No revert. Unverified: the 39 selected pages against 36
+      flagged in the PR body, and page-checks.ts --long was not re-run. No
+      silent failure, no missed invocation. Known repeats: the dispatch-read
+      guard denied the first Scout call in 2 of 3 runs (12-11 and 12-09; the
+      12-11 friction claims dispatch-subagents was unread though docsRead lists
+      it second, unverified); the Scout was shallow again, 23, 19 and 22 seconds
+      and 6 to 7 calls, with its range and orient output unrecorded, about 23
+      sightings by earlier notes; step 3's by-concept per-page read is
+      unconfirmed in all three logs; an edited-range page is left unpinned so
+      excerpts failed the page test until pinned by hand (12-11 and 12-09).
+      Nits: a foreground sleep and an ampersand background call were refused on
+      12-11, a hand-typed Claude-Session trailer typo was caught on re-read, and
+      five claim batches cost about 0.7M subagent tokens to confirm no false
+      claims. Role and gist are current; the role does not mention the rotation
+      or the Too long step, a minor gap. Grade stays routine since these are
+      scheduled runs. Idea, kept: put "read dispatch-subagents first; readers
+      notify on completion, so never sleep or wait" at the head of step 3, and
+      add to step 4 "pin an edited-range page and set revision and revisionDate
+      while re-lining it", as each friction hit two of three runs. Next focus:
+      the Scout's real commit range and read depth from a transcript, a
+      by-concept sample (one prose-flagged page's diff against a claim), and the
+      page-checks.ts --long output.
