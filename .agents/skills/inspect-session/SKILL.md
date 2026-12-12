@@ -135,7 +135,7 @@ only short hand-backs reach you. Make a directory `{Out}` = `{scratchpad}/inspec
    If a first_id repeats one already there, leave it out and call once more
    with the same before_id. Stop after a call whose has_more is false or
    absent. On a list_events error, never retry: reply with the before_id and
-   error. Reply only: the file's path and its line count. Write every file
+   error. Reply only: the file's path and its line count (`wc -l`). Write every file
    you create, scripts included, under {Out}.
    ```
 
@@ -158,7 +158,7 @@ only short hand-backs reach you. Make a directory `{Out}` = `{scratchpad}/inspec
    and, unless the line's before_id is "none", call once more if it is not
    the line's first_id. Append the saved path to {Out}/manifest-{k}.txt.
    On a list_events error, never retry: reply with the before_id and error.
-   Reply only: the manifest's path, the pages saved,
+   Reply only: the manifest's path, the pages saved (`wc -l` of the manifest),
    and any first_id still wrong. Write every file you create,
    scripts included, under {Out}.
    ```
