@@ -12,12 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Reads the repo docs for contradictions and stale claims, and its checker
-    rejects most wrong findings before anything is edited. It now skips pages
-    earlier runs read, so the Skill pages and the Inventory entries get fewer
-    fresh reads.
+    Its documentation sweeps land cleanly and stay landed, though most of what
+    its reviewers propose is rejected. One confirmed fix was again left out with
+    no record anywhere, and the coverage claim is often looser than what was
+    actually read.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -568,3 +568,40 @@ observations:
       passes the filter. Next focus: Inventory entries and the Skill pages under
       .agents/skills/, which the skip list now starves of re-reads; the
       checker's per-finding reasoning; first-hand use of save-handback.ts.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs in the window:
+      session_013zxzeQXG2XCj3PZVM27zu3 (12-09, PR #4009),
+      session_013zxzeQJqR1GJqa9nmiGriz (12-10, no PR) and
+      session_013zxzeQLimocxtVF6X386Ub (12-11, PR #4051). The subagent read all
+      three logs in full plus SKILL.md, and confirmed #4051 on GitHub (head
+      5116c4b14, merged 12-11T04:10Z, two files, verdict comment "0 CONFIRMED, 3
+      CONFIRMED-BUT (2 applied), 5 WRONG" with an Own-read line); #4009 stands
+      and no audit-docs commit was reverted in 14 days. Watch for: item 1
+      (Covered line lists only areas read in full) could not be told, because
+      the current text no longer asks for that line and neither new log carries
+      one, so the item checks text that is gone and may be retired; item 2 (no
+      merged fix dropped a rule, condition or exception) held for #4051, whose
+      glossary and log-session edits kept every rule; item 3 (escalation fixes
+      go in the escalation PR) held vacuously, as no ADR was edited. Verified
+      silent failure, repeated (11-19 was the first sighting, recorded as an
+      observation only): the 12-11 summary says it "left the audit-skills
+      orphan-filing wording alone because the checker's fix changes whether
+      every orphan gets an issue, a policy call for a human... no issue filed".
+      Step 4.1 says to fix every surviving finding and not to file an issue for
+      a judgement call, and step 4.3 allows an issue only for conflicting facts,
+      so a confirmed fix was dropped with no trace in the PR or an issue. Filed
+      as issue #4066. Minor: the 12-11 subagent file list overlaps the 12-10
+      list on one file, clear-backlog SKILL.md, that had no change since; the
+      skip list otherwise works. Known repeats: the checker rejected 5 of 8
+      findings on 12-11, 1 of 1 on 12-10 and 1 of 2 on 12-09; hook-demanded ADR
+      reads came after the edit on 12-11; reviewer coverage was thin (many
+      Skills and research docs unread); reviewers returned 9 findings against 8
+      verdicts. No missed invocation. Role and gist are current. Grade stays
+      routine: all three are scheduled Routine runs. Idea, kept: add one line to
+      step 4.1 saying a CONFIRMED-BUT you will not apply goes into the sweep PR
+      body with the reason, or into an issue, and is never dropped silently; the
+      11-19 and 12-11 runs are the evidence, and it adds one clause and no
+      moving part. Next focus: the checkers' per-finding reasoning (never
+      logged), the Inventory entries and Skill pages the skip list starves, and
+      whether reviewers B and C, not A, caused the clear-backlog re-read.

@@ -9,15 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Writes the authored half of each session log, and all audited logs landed on
-    main with sensible goals, summaries and ratings. A session that waits on a
-    human merge can keep a stale in-review log.
+    Every session in the window got a complete log on main, with no mangled
+    fields and every claimed PR present. A session that waits on a human merge
+    leaves its log marked in review.
 observations:
-  - date: "2026-11-01"
-    note: >-
-      Behaviour check, 10 runs, all logs landed. ruleVerdicts incomplete again in 3 of 10 (session_013zxzeScPetuchKVyaP1PDZ: all 7 subagent-loaded rules; session_013zxzeRaFPYidUVPvEBA6NU; session_013zxzeStBRUtsbccz5kMYNU), after 1 of 10 on 10-30. Unverified whether --pending listed them. No new issue (#2645 is the fix). Grade/role unchanged (essential).
   - date: "2026-11-02"
     note: >-
       Verified silent failure, fifth window: ruleVerdicts incomplete in 3 of 10
@@ -591,3 +588,42 @@ observations:
       SkiiLHBcDvEgeXDhV against merge commit 7a9a98a11. Next focus: whether the
       new skipped step friction bullet changes frictions in runs after
       12-10T16:03Z, PR diffs against summaries, and kind against transcripts.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of all 31 logs in the window, 12-09T02:07Z to
+      12-12T00:15Z, plus one non-using session, read through git show of
+      origin/main at bc8b382a5 and three parsing scripts; no log was read end to
+      end, and I read two logs' heads and every friction text by keyword scan.
+      SKILL.md changed in the window in 7157aeb75 (12-11, step 3 "Every pass is
+      a full scratch with every required field" became "Every pass needs every
+      required field"; only the 12-12 run started after it, and no leftover
+      "full scratch" phrase exists in .agents, rules, docs or scripts) and
+      c43d380cc (12-10 16:02Z, the "Skill step you skipped and disclosed is a
+      friction" bullet, governing 13 runs). Delivery held in 31 of 31: every log
+      is on main landed by Stop, 30 are completed and one is in-review; all list
+      close-session and log-session in skillsUsed except the non-user; goals of
+      7 to 15 words and summaries of 70 to 295 words show no delta or mangled
+      scalar; the 41 PR numbers the logs claim all appear as #N in the 213
+      origin/main subjects since 12-09. No revert in two weeks. The Next-focus
+      question, whether the new bullet changes frictions after 12-10T16:03Z,
+      could not be told, leaning no effect: no skipped-and-disclosed Skill step
+      turns up without a matching friction, and the one loosely fitting case (a
+      digest run's wording rules "not applied in my first draft") was logged
+      anyway. Known and repeated: one stale in-review log, the 12-10
+      glassbox-curate run, whose PR #4029 merged later (1 of 76 current logs); a
+      session waiting on a human merge cannot be re-invoked. Rule use: one run,
+      the 12-09 harvest, has 23 loads with reported: [], the known loophole,
+      unrepeated. Non-user session_013zxzePRnbCWsqizQ7188xC (prune-trial, 12-10)
+      lists close-session only, but its log is completed and its docsRead
+      includes the log-session SKILL.md, so it is ruled out, the seventh audit
+      in a row. Not log-session's: five code-review "omitted head sha" nits
+      (four seen, the fifth unverified). Six runs carry moderate frictions; none
+      by keyword concerns log-session and I did not read them in full. Role and
+      gist are current and the audit summary of 12-11 still fits. No silent
+      failure, no missed invocation. Grade stays essential, no new evidence.
+      Idea, kept: in step 3, tell a session that opens a PR needing a human
+      merge to log it as in-review, and have the digest or audit flag logs whose
+      in-review PR has merged; the only stale case among 76 makes this low-cost.
+      Next focus: PR diffs against summaries (including the 13 archive moves in
+      #4064), kind against the human prompts in transcripts, and the
+      moderate-friction texts read in full.

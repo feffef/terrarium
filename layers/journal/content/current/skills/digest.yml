@@ -12,11 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Writes one short catch-up page for each finished UTC day and archives old
-    ones, and every closed day has its page with counts that recount correctly.
-    The first draft needs a wording fix in nearly every run.
+    Each day's Digest lands on time with counts that match a recount and a
+    sensible retention sweep. The first draft still needs wording or claim fixes
+    every time.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -569,3 +569,41 @@ observations:
       prints the prose word count; the evidence is the 26 of 26 first draft
       fixes. Next focus: whether the 12-10 Digest's pull request and session
       claims hold, and the red main path of step 6.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three Routine runs: session_013zxzeQks5htGTjjgVMTUhM
+      (12-10, PR #4022), session_013zxzeSxoFGYXmpKLDgQnFE (12-11, PR #4047) and
+      session_013zxzeNYMxbGeUzBaycGsiX (12-12, PR #4064). The only change in the
+      window is a74bc91d7 (12-10), which adds the rule that who merged or opened
+      something is settled by the authorship marker; the 12-10 run predates it,
+      and neither later Digest names who merged, so the rule was not exercised.
+      The subagent recounted from the session files with its own script and
+      checked GitHub. Watch for item 1 (every closed day has a Digest on main)
+      held: current holds 12-05 to 12-11, and #4064 merged at 00:27Z on 12-12
+      with a green gate and a verdict comment carrying Reviewed and Own-read
+      shas. Item 2 (counts match a recount by endedAt) held exactly: 12-09 is 10
+      sessions and 50 problems, 12-10 is 12 and 65, 12-11 is 11 and 46, all
+      matching the footers; the 12-11 "worst" line traces to a logged friction.
+      Item 3 (retention) held: seven current Digests match the seven-day
+      retention constant, and #4064's 14 files are one added Digest page and 13
+      renames. Prose lengths of 170, 242 and 185 words are inside the 100 to 250
+      limit. No Digest was deleted or rewritten later, and no revert exists. The
+      earlier unverified claim in the 12-10 Digest, two interactive sessions and
+      ten pull requests, now holds (4 plus 6 PRs); its "86 guide pages
+      re-pinned" figure is still unverified. Red-main path of step 6: no case
+      again. No missed invocation. Known repeat: the first draft needed a fix in
+      every one of 27 runs by the notes' count; the 12-12 draft had three wrong
+      claims written from titles without opening PR bodies, and 12-10 and 12-11
+      needed loosened or removed wording ("weekly", "scheduled"). Other repeats:
+      git and GitHub docs read after the first command; the first Agent call
+      denied by the dispatch-read guard on 12-10; a file edit during a running
+      gate aborted it on 12-11 (third time); a session id typed from memory into
+      a commit message with a wrong letter on 12-12, caught before commit. Role
+      and gist are current; the role omits the archive sweep, which earlier
+      notes accepted. Grade stays routine. Idea, kept: add a digest.ts check
+      command that prints the prose word count and flags the banned words, plus
+      a per-PR merged-at, files and net-lines table in gather, since step 3
+      already requires both and 27 of 27 first drafts needed wording or claim
+      fixes. Next focus: the 86-page claim in the 12-10 Digest, whether the
+      fact-check brief passes the authorship-marker rule when a Digest does name
+      who merged, and the red-main path of step 6.

@@ -9,12 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Reads the week of session logs, grades each Skill, opens issues for real
-    problems and updates the Inventory, and its PRs stay merged. It has cost
-    extra rework on formatting checks, which a new helper script is meant to
-    remove.
+    It keeps the Skill Inventory in step with real runs, and its validator
+    rework has dropped since the note-writing script arrived. It still ignores
+    its own length limits, and its first helper dispatches are blocked every
+    run.
 observations:
   - date: "2026-11-02"
     note: >-
@@ -563,3 +563,38 @@ observations:
       and adds no new moving part. Next focus: whether append-note.ts and the
       validate:content line cut the validator rework in the next run, and
       per-write glossary order, which needs session events.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of the previous two runs, session_013zxzeSj1XBdFUyyZJAt1fL
+      (12-10, PR #4023) and session_013zxzeSafjMGBKi5C9SRhWj (12-11, PR #4049).
+      The 12-10 run started before d283fc894 (12-10 15:40Z, which added the
+      append-note step and the validate:content line) and is graded on the text
+      before it; the 12-11 run is the first to see it. Delivery held: #4049
+      merged as 556f2ae92 with 25 files, all under
+      layers/journal/content/current, one commit; 14 Skills have exactly one
+      12-11 note of 433 to 495 words ending in Next focus, and summaries of 34
+      to 44 words. #4023 merged as c9b0c9154, also 25 files, needing the
+      follow-up commit 106ddece7. Issue #4048 was filed with verifiable evidence
+      and later closed. No revert in 14 days. The Next-focus question was
+      whether append-note.ts and the validate:content line cut validator rework:
+      yes. On 12-10 the hyphen-split lines, 11 failed schema lines and seven
+      notes saying "daily" cost a follow-up commit, a second gate and a second
+      review; on 12-11 the log has no validator friction and the PR has one
+      commit. New residual friction: append-note.ts does not enforce 300 to 500
+      words, so four 12-11 notes ran over 500 and were restored from git,
+      trimmed and re-appended. Known repeats: the dispatch-read guard denied the
+      first Agent calls on both runs (15 denied entries on 12-11) while SKILL.md
+      never names dispatch-subagents; subagent figures were relayed after spot
+      checks only; check-states flagged ordinary prose; git docs were read after
+      the first command. Four roles sit at 50 to 52 words and nothing enforces
+      the limit. Role and gist are current. This run itself repeated three of
+      these: the first Agent dispatch went out after reading dispatch-subagents,
+      the git docs were read after a git call, and the usage subagent plus 14
+      checks all ran in one message. Ideas, kept: make append-note.ts reject a
+      note outside 300 to 500 words, a role over 50 words or a summary over
+      about 40 words, printing the counts, which removes the restore step; and
+      name dispatch-subagents in steps 1 and 2. Both are simple and use the
+      script step 5 already runs. Grade stays routine. Next focus: per-write
+      order of the glossary read against the first Inventory edit (needs session
+      events), whether validate:content actually ran before the 12-11 commit,
+      and whether note trimming recurs after any word-limit fix.

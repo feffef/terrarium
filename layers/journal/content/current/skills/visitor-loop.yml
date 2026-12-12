@@ -8,15 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Visits one Tenant as a blind visitor, an editor and a UI tester in rotation,
-    and files the real bugs, which then get fix pull requests within a day. Its
-    context and brief steps are still assembled partly by hand.
+    Each run files a real, verifiable finding in the right Tenant and the filter
+    keeps false alarms out. Runs decide some accessibility questions from memory
+    because the shared decisions file is silent on them.
 observations:
-  - date: "2026-11-01"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged. Dispatch-read guard blocked the first Agent call again (verified session_013zxzeRuz3fA1RMj6ygrT9d; 6 of 7 per checker). Same gap hit blog-post; filed #2749 for both. Grade/role unchanged (routine).
   - date: "2026-11-02"
     note: >-
       Dispatch-read guard blocked the first Agent call in all 6 runs; 9d85a5c5c
@@ -584,3 +581,41 @@ observations:
       learnings tails and their retro replies, the merge state and diffs of
       #4036 and #4037, whether 12-14 uses the eight path context, and the
       rendered measurement behind #4041.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs: session_013zxzeQgQCiMgJ7c2bLvFSe (12-09,
+      Blog), session_013zxzeRqDo7yuLyEi5kShZF (12-10, Journal) and
+      session_013zxzeQws8WXDrp6pWb3rSz (12-11, Midden). The subagent read all
+      three logs through the frictions and the 12-11 log in full; it did not
+      read the 12-09 and 12-10 ideas tails or their rule-use blocks. No SKILL.md
+      commit landed after c317b78e8 (12-03) and the newest script change,
+      9b1c310b4, predates every run; the context.ts change (4dab43dc3) does not
+      touch SKILL.md. The data file has no watchFor items. Delivery held: on
+      12-11 issue #4058 was filed (open, needs-triage, area:midden) with the
+      header on line one, a URL, measured sizes at 390px, the source rule in the
+      Midden stylesheet (I grepped the cited .midden a rule at line 160: it sets
+      no padding) and a fix; the amending comment on #3944 landed. 12-10's #4041
+      is closed as completed and its timeline links to #4052, the Friction
+      Ledger legend fix; 12-09's #4016 and #4017 are closed as completed, with
+      #4055 matching #4016. All three runs used close-session and log-session,
+      opened no PR, and logged focus, yield per lens, filter misses and retros;
+      rotation was correct (Midden row 3, Journal row 2, Blog row 1). No revert
+      in 14 days. Yield: 2 bugs, 1 bug and 1 filed plus 1 amend, nearly all from
+      the UI tester. The filter worked: it dropped a blind misread on 12-10 and
+      the Stores doubled season list on 12-11. New, n=1, minor: inline-link tap
+      targets were dropped as WCAG-exempt on 12-04 and 12-05, yet #4058 files
+      inline links under 24px as a bug, in line with #3969, #3991 and #3971;
+      decisions.md carries no tap-target line, so runs decide from memory. New,
+      n=1: context.ts line 31 says the Midden Trench's active cause chip is a
+      link marked aria-current, which misled the UI tester into a false finding
+      that the run's own recheck caught. Known repeats: git before
+      git-conventions in 3 of 3 runs; the provenance guard blocked a body path
+      through a shell variable in 3 of 3; triage-labels.md was absent from
+      docsRead on 12-10 and 12-11 though labels were right; every visitor
+      rewrites the same crawl and tap-target scan (12-09, 12-11). No silent
+      failure and no missed invocation. Role and gist are current. Grade stays
+      routine. Idea, kept: add one line to decisions.md ruling whether the
+      sub-24px rule applies to inline links, citing #3991 and #3951, since runs
+      now decide inconsistently. Next focus: the 12-09 and 12-10 ideas and
+      learnings tails, the diffs of #4052 and #4055, and the 12-14 homepage
+      run's use of the eight-path context.

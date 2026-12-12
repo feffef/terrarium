@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Files the ideas and learnings still worth acting on as Seedling issues, in
-    good form and without duplicates. A newly landed check now enforces its stop
-    line, and one run formed more clusters than its cap says.
+    It files well-formed ideas for owner approval and keeps the issue list read
+    cheap. Its check that an idea is not already built can miss a feature that
+    works a different way, and it has re-filed one already dropped.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -555,3 +555,39 @@ observations:
       and one script branch. Next focus: digest length and Read versus Bash on
       12-10 after the age cut (needs session events); the bodies of #3998 to
       #4000 and #4019; issues closed as not planned, body searched.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of three runs: session_013zxzeSsL5jfFiLj8HoFmXk (12-09),
+      session_013zxzePLf2aREFdFCkCrARH (12-10) and
+      session_013zxzeS4bDjXEodLw3g5pqK (12-11), all read in full. No harvest
+      commit landed after 547f9c3eb (12-10 15:42Z), so 12-10 and 12-11 ran on
+      the current text and 12-09 on 4bffc2d37; no revert in two weeks. Watch
+      for: 1 stop reason, held on its face for 12-09 ("stopped: 30 clusters; 24
+      entries past the 30th were not checked") and 12-10 ("list exhausted"),
+      unclear for 12-11 whose outcome line is garbled ("36 of 37 clusters
+      dropped or passed checks"); and 12-10 and 12-11 clustered 38 and 37
+      entries, past the 30-cluster stop step 2 names, so text and check-clusters
+      still disagree (n=2). 2 Seedlings exist and are well formed: held; I read
+      all 12 (#4018 to #4021, #4043 to #4045, #4059 to #4063) and each is open,
+      ready-for-human with an area label, with the session header on line one
+      and a Seedling title. 3 no whole issue-list read: could not tell; the age
+      cut halved the digest, 685 lines against 1,593 on 12-09. 4 no duplicates:
+      held on titles. Silent failure, repeated and escalated: #4062 ("A Blog
+      index that starts with the latest posts") is already built; I confirmed
+      POSTS_VISIBLE = 20 at line 83 of layers/blog/app/pages/t/blog/index.vue, a
+      v-show list and a "Show all" button, and the 12-09 run had already dropped
+      the same idea as built. Its Unbuilt grep for slice and older missed
+      v-show. Earlier notes record the same shape in #3464 and #3598. Filed as
+      issue #4065. Probable second (unverified): #4059's cited StoresLanding.vue
+      lines do not match the file at origin/main, and a visible arrow cue may
+      already exist at line 230. Frictions: 12-11 piped check output through
+      head against step 3; two 43 KB grep batches and a mangled Open questions
+      section; git or GitHub docs read late in 3 of 3 runs; the Tenant glossary
+      was not read before the Unbuilt test (n=3). Yield was 4 of 30, 3 of 38 and
+      5 of 37; no retro Seedling any run. Role and gist are current; the role
+      omits the retro Seedling and the stop-line check. Grade stays routine.
+      Idea, kept: require the Unbuilt grep to look for the visible behaviour,
+      such as newest N, show all and the button text, and to read the component,
+      and drop or enforce the 30-cluster stop. Next focus: the bodies of #4018
+      to #4021 and #4043 to #4045 against the code, whether #4059 renders a
+      visible cue, and issues closed as not planned searched by body.

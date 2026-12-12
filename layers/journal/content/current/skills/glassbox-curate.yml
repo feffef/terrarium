@@ -16,11 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-11"
+  date: "2026-12-12"
   text: >-
-    Picks one topic, drafts and fact checks a textbook page or Lesson, and
-    merges on green unless a rule holds it for the owner. It keeps skipping the
-    second claim check after review fixes, which is tracked on one issue.
+    It makes sound choices about when to write and when to stop, and past
+    deliveries still stand. An item only the owner can settle is never moved
+    aside, so every run would repeat the same check, and edits after review
+    sometimes skip a second claim check.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -572,3 +573,42 @@ observations:
       4 here and three repeated Standards findings across the 12-09 and 12-10
       runs. Next focus: whether runs stop while their PR's gate is still running
       (step 8 To stop), and item counts per run by heading.
+  - date: "2026-12-12"
+    note: >-
+      Behaviour check of session_013zxzeTHDGXw9P4WMr5JcEN (12-11, 69 seconds, no
+      PR), re-reading session_013zxzeSkiiLHBcDvEgeXDhV (12-10) and
+      session_013zxzeSeVAoqqs6YoWVyhXk (12-09) from logs and earlier notes. The
+      three SKILL.md landings (a74bc91d7, 56a35fbdf, d400070bf) all precede the
+      12-11 run, and the current file is byte-identical to d400070bf's. The
+      12-11 summary says the memory page's only item was the ARIA weak spot (why
+      the Journal row is a div role=button) and "no source states the reason, so
+      only the owner can settle it"; I confirmed the page at 8b2dd85bf has
+      exactly one Weak spots item and Disclosure.vue never says why, so stopping
+      was legitimate and no branch or PR was opened. Silent failure, minor, n=1:
+      step 2.2 says an owner-only item is noted and step 7 deletes or moves it
+      to Waiting for owner decision, but step 7 never ran because no run
+      started; git show origin/main of the Glass Box workshop index still
+      carries the ARIA bullet at line 39, so every later run will repeat the
+      same 70-second check and stop again. Not escalated: first sighting, no
+      damage. Watch for: 1 merge after review and gate, held vacuously (12-10's
+      #4029 waited for the owner); 2 writer, claim checker and fresh reader with
+      no step skipped, could not tell for 12-11, and failed for 12-10, where the
+      log says late wording fixes were "applied by hand with no second claim
+      check" (repeat of #3825, the nine-run count is carried from earlier notes
+      and unverified; that review ran before changed.ts landed in #4046 at
+      17:09Z, so it is not new evidence for open #3876); 3 subject read through
+      parts files, held vacuously; 4 continue until nothing left, held, the 69
+      seconds being allowed by step 8; 5 names its item and leaves the page with
+      fewer items, failed for 12-11 for the reason above; 6 instruction mode,
+      could not tell (no run had an argument); 7 conventions read before the
+      first draft, held for 12-11 (the glassbox-content rule came by read, not
+      hint, the first break in a streak of about 12), while 12-10's Standards
+      review still found time words and a lead-in problem. Known repeats: step
+      1's full guide-index read is costly on a no-pick run; a provenance guard
+      block on 12-10; writer briefs that repeat Standards findings. The 12-10
+      and 12-09 deliveries still stand and no revert exists. No missed
+      invocation. Role and gist are current. Grade stays routine. Idea, kept: in
+      step 2.3, when only owner-answer items remain, move each to Waiting for
+      owner decision with a one-line page commit before stopping. Next focus:
+      whether the next scheduled runs re-spend time on the unmoved ARIA item or
+      move it, and whether runs after #4046 used changed.ts at step 7.4.
