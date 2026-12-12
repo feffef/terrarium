@@ -178,9 +178,9 @@ and the reviewer's one-line reason noted for the PR body.
 Follow CLAUDE.md's "Stay on the branch your session started on" rule (a session branch that is `main` needs a new branch). A reply (step 12) gets a new branch from a fresh `origin/main`, since the first post's branch has merged.
 
 Save the post to `layers/blog/content/<persona>/pages/<today-UTC>-<slug>.md`
-(format in the reference below). Set `publishedAt` now, with
-`date -u +%Y-%m-%dT%H:%M:%SZ` — never a future time, never noticeably earlier
-than the commit that lands it.
+(format in the reference below). Run `date -u +%Y-%m-%dT%H:%M:%SZ` as you
+write the file and paste its output as `publishedAt`; never type a time (a
+guess landed in the future).
 
 If it is a reaction, also write the pingback stub into the **target**
 Persona's Space at
@@ -357,7 +357,7 @@ fromPersona: karen                        # you, the reacting Persona
 fromPath: /2026-07-05-here-we-go-again    # your new post's path
 fromTitle: "Here We Go Again"             # your new post's title; keep the quotes: a colon in unquoted text breaks the YAML
 blurb: "One line, in-voice, gist of your reaction."   # shown under the backlink
-reactedAt: 2026-07-05T11:30:00Z           # == your post's publishedAt
+reactedAt: 2026-07-05T11:30:00Z           # == your post's publishedAt (same `date -u` output)
 ```
 
 ## Reference: citing facts
