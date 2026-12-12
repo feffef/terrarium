@@ -82,7 +82,7 @@ blindness matters, so a person reads them before they land.
   recognising them, including any other PR built from a Public request: it
   looks Trusted because an agent opens it. The script also refuses some merges
   no exception covers; the script's header lists every refusal
-  (`docs/agents/pr-workflow.md` step 5 names the main ones).
+  (`docs/agents/pr-workflow.md`, recipe step 5, names the main ones).
 
 ## See
 
