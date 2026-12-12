@@ -3,6 +3,7 @@ surface: safe
 summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed."
 cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'."
 status: tracked
+ref: "#4073"
 related:
   - entry: subagent-brief-defects
     rule: That entry is a brief with a wrong path, value or placeholder; here the saved workflow's own rules() and reviewPrompt() text is thin or unclear.
