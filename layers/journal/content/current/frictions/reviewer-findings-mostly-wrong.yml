@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzeQ3rmR3XHfvXpobcpr
-    date: "2026-11-27"
-    severity: nit
-    description: "code-review's Spec subagent claimed a quote of Kevin's own earlier post was invented after a grep that missed it; I had to re-grep to refute it."
-    solution: "Tell review briefs to confirm a quote's absence with a fixed-string grep before calling it invented."
   - session: session_013zxzeNzLeQdsKe3HzHxV8r
     date: "2026-12-01"
     severity: nit
@@ -40,3 +35,8 @@ occurrences:
     severity: minor
     description: "Five of seven pooled findings were WRONG and the cost of checking them was most of the run. Two came from reviewers judging a rewrite as equivalent when it was not shorter."
     solution: "Tell reviewers in the brief to report only findings where the replacement is strictly shorter or removes a contradiction."
+  - session: session_013zxzeR4AtQszpWhSZJcxgJ
+    date: "2026-12-11"
+    severity: nit
+    description: "The Spec reviewer wrongly called a correct line range one line short, and the Standards reviewer repeated a point already settled; both needed checking by hand."
+    solution: "Brief reviewers to verify line anchors with git show before reporting them."

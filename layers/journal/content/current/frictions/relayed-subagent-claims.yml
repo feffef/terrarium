@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "Q5b asked the owner to confirm a prune-friction-ledger.ts fix whose premise (dangling see: text) the explore agent never verified; the script already clears related items, so a builder ran for nothing."
     solution: "Verify an agent's unverified premise (open the script) before turning it into an owner question."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: minor
+    description: "Most counts in the 14 notes are subagent figures I carried over; I spot-checked the ones that drive issues and the Standards reviewer checked 25 numbers, but I did not recount the rest."
+    solution: "Keep marking carried figures as unverified in the note, or give the brief a count script like the digest recount."

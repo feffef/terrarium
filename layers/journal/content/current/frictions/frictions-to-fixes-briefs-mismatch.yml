@@ -48,11 +48,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeRF9wSXqBPZvCnNxKb
-    date: "2026-11-27"
-    severity: minor
-    description: "survey-brief step 3 asks to confirm every never-fixed or regression label, impossible for about 85 candidates; the survey agent confirmed only the top ones and said so."
-    solution: "Ask for confirmation of the top-ranked candidates only."
   - session: session_013zxzeS5JPDcuvZ32fZbjTL
     date: "2026-11-28"
     severity: minor
@@ -118,3 +113,8 @@ occurrences:
     severity: minor
     description: "Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents."
     solution: "Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry."
+  - session: session_013zxzeRXoJR1DNok39rhb8G
+    date: "2026-12-11"
+    severity: nit
+    description: "Survey brief makes me read layers/journal/GLOSSARY.md (website text) in full before any ledger write; it added nothing to the survey, and the survey agent hit the same cost."
+    solution: "Drop the glossary read from the survey step of frictions-to-fixes, or name the one term it needs."

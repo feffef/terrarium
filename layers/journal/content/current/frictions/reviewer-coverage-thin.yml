@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzePiPyk1zG2CKhVGEzg
-    date: "2026-11-27"
-    severity: minor
-    description: "Reviewers B and C ran out of budget before most Skills and Skill Inventory entries; Agent B had to guess which Skills were uncovered."
-    solution: "Give the audit a per-run coverage list of unread Skills and entries to hand each reviewer."
   - session: session_013zxzePb2iHVgvh4p9Sa7hk
     date: "2026-11-28"
     severity: minor
@@ -43,3 +38,8 @@ occurrences:
     severity: minor
     description: "Scout subagent finished in 19s reading only commit subjects and stats, not full diffs; the Skill asks for every commit read, so its zero result is weakly grounded."
     solution: "glassbox-update step 3 should have the Scout brief name a minimum, e.g. read each non-log commit's diff, and the run should ask for a read-count."
+  - session: session_013zxzeQLimocxtVF6X386Ub
+    date: "2026-12-11"
+    severity: minor
+    description: "Reviewers B and C each left large parts of the Live docs unread (many Skills, research docs), so coverage per run is thin and checkers cut most B findings."
+    solution: "Split each lens by file group across more reviewers, or give each an explicit file list rather than a skip list."

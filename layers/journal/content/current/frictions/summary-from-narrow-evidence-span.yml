@@ -5,9 +5,6 @@ cause: >-
   A summary or draft is built from a slice of the evidence (the latest span, or an issue's body without its comments) without asking what it must cover, and is redone over the whole. Signals: summary redone over the whole history; a draft from an issue body whose owner comment held the real story.
 surface: safe
 status: open
-related:
-  - entry: diagnosis-from-partial-evidence
-    rule: A cause or attribution was settled from one test or a commit list.
 notes: |-
   2026-11-17 survey: issue #3363 closed completed 2026-11-16 by PR #3376, a ledger-only split (not a fix); status reset from tracked.
   2026-11-29 design: ask-what-it-must-cover instruction or a Glass Box rule path for subjects.ts dropped: three occurrences have three different sources (Skill history, issue comments, Tenant structure), a generic line is what #3363 never built, and the Glass Box rule edit fixes one of three

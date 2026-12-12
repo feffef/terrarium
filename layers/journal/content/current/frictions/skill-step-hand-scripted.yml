@@ -25,3 +25,8 @@ occurrences:
     severity: minor
     description: "Visitor briefs are long and filled per lens by hand; I wrote a throwaway python filler and passed each visitor a file path instead of pasting the brief."
     solution: "Ship a fill-brief script in .agents/skills/visitor-loop/scripts/ that writes the three filled briefs."
+  - session: session_013zxzeS4bDjXEodLw3g5pqK
+    date: "2026-12-11"
+    severity: minor
+    description: "Evidence for unbuilt tests needed many hand-written greps across Tenant code; no script answers whether a symbol or sentence exists."
+    solution: "Already tracked as skill-step-hand-scripted in the Friction Ledger."

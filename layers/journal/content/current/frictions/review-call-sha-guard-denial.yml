@@ -8,11 +8,6 @@ related:
   - entry: merge-pr-review-args-refusal
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
 occurrences:
-  - session: session_013zxzeQUGwaWUa1tvt7hn43
-    date: "2026-11-27"
-    severity: nit
-    description: "The first code-review call was blocked by the sha guard because I typed the args from memory instead of pasting verdict-line --review-call output."
-    solution: "Paste the printed review-call args whole, as the guard says."
   - session: session_013zxzeQi2wG6G8UMWa2bHxB
     date: "2026-11-28"
     severity: nit
@@ -218,3 +213,13 @@ occurrences:
     severity: nit
     description: "First code-review call was blocked by the sha guard because I passed only origin/main; verdict-line.ts is under scripts/github, not scripts/gate, so my first path guess also failed."
     solution: "The digest Skill should name scripts/github/verdict-line.ts --review-call."
+  - session: session_013zxzeNpP7YraU53dpGuSCD
+    date: "2026-12-11"
+    severity: nit
+    description: "First code-review call used args without the head sha; the review-call sha guard denied it and I re-ran verdict-line --review-call."
+    solution: "Run verdict-line.ts --review-call before invoking code-review, as pr-workflow step 3 says."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: nit
+    description: "First code-review Skill call omitted the head sha and was blocked by the guard; I had to repeat it with the printed args."
+    solution: "audit-skills step 6 or pr-workflow could say to paste the verdict-line --review-call output verbatim into the first call."

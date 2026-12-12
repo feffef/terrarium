@@ -8,11 +8,6 @@ notes: |-
   2026-11-20 design: guard or CLAUDE.md line dropped: a guard is Human-only and cannot judge a free-text claim; the rule is already in CLAUDE.md and two of three occurrences were self-corrected nits; reopen on a moderate+ recurrence
   2026-11-27 design: none dropped: the rule already sits in CLAUDE.md and the newest case ignored an exit-1 refusal (log-session.ts fail() writes stderr and exits 1), so no tool change makes the signal clearer; reopen on a recurrence with a quiet failure.
 occurrences:
-  - session: session_013zxzeSL3eQmU15DFjqDwqw
-    date: "2026-11-27"
-    severity: nit
-    description: "Wrote 'no findings' in the PR body for code-review, though the Standards reviewer listed one low judgement note about the exemption list living in two places."
-    solution: "Quote each reviewer's verdict line when summarizing a review in a PR body."
   - session: session_013zxzeP9AyLQdLhZJMnide5
     date: "2026-12-01"
     severity: minor

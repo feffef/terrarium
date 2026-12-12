@@ -1,6 +1,6 @@
 name: edit-leaves-contradicting-sibling
 summary: >-
-  An edit to a doc, Skill or rule left other statements or references that contradicted it or pointed at removed text, caught only by review; see: rule-path-narrowing-breaks-pinned-test, rewrite-pass-scope-drift, ledger-severe-count-breaks-journal-e2e.
+  An edit to a doc, Skill or rule left other statements or references that contradicted it or pointed at removed text, caught only by review; see: rewrite-pass-scope-drift, ledger-severe-count-breaks-journal-e2e.
 cause: >-
   After adding, changing, moving or cutting a section, rule, field or test, the author did not grep the same file and its consumers (docs, Skills, scripts, tests, typechecked callers, code comments, cross-references) for statements it overrides or references it breaks. Signals: a leftover line contradicting a new section, a dangling section reference, callers pointing at a removed section, a required field breaking another spec's typecheck, a test assertion built on a matcher or order the suite lacks; caught by code-review or the gate.
 surface: safe
@@ -9,8 +9,6 @@ acceptedSeverity: moderate
 related:
   - entry: rewrite-pass-scope-drift
     rule: A rewrite or trim lost meaning in the text it changed.
-  - entry: rule-path-narrowing-breaks-pinned-test
-    rule: That entry is a scoped gate passing and main going red after a rule-paths change; here an edit left a sibling statement contradicting it.
   - entry: ledger-severe-count-breaks-journal-e2e
     rule: That entry is a journal e2e test pinned to a live ledger count that content changes pushed under its threshold; here an edit left a sibling statement contradicting it.
 notes: |-

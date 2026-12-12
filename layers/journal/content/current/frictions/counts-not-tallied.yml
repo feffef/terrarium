@@ -26,16 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzeQivG2v72EMRPiQ5aR
-    date: "2026-11-27"
-    severity: nit
-    description: "A subagent's trial-entry word count (1,112) was copied into the Digest; the fact-check caught that a later commit made it 1,120. I should have run wc on the merged file."
-    solution: "Take counts from the merged file, not a PR's own notes."
-  - session: session_013zxzeR9wuoRUezpWhAdNaL
-    date: "2026-11-27"
-    severity: nit
-    description: "My first run-entry counts (44 files) and its 'no text change' claim were wrong; I wrote them before counting with git diff."
-    solution: "Count with git diff --name-status before writing numbers into a run entry, as CLAUDE.md's verify-before-you-state says."
   - session: session_013zxzePtpYfD71WKEC9Henf
     date: "2026-11-28"
     severity: nit

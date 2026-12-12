@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-16"
     summary: "survey-brief §3: check direct commits on a named doc path before never-fixed; confirm only likely picks."
 occurrences:
-  - session: session_013zxzeRF9wSXqBPZvCnNxKb
-    date: "2026-11-27"
-    severity: nit
-    description: "The survey agent's commit message miscounted its appends (68 and 44 against 65 and 39 plus 3 new entries), and the Standards reviewer wrongly reported an unchanged status; I verified both against the diff."
-    solution: "Have the survey cite counts from git diff, not from its own tally."
   - session: session_013zxzePjvFxfGrKYd7QrqGc
     date: "2026-12-04"
     severity: minor

@@ -97,3 +97,8 @@ occurrences:
     severity: nit
     description: "Stop hook asked to commit and push mid-run, before step 4 edits existed, forcing an extra intermediate pin commit."
     solution: "Hook could skip when the Skill's own steps are still pending, or the Skill could say to commit pins after step 2."
+  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
+    date: "2026-12-12"
+    severity: nit
+    description: "The Stop hook demanded about fifteen times that I commit an untracked .throwaway_dummy, an empty file created at 00:48 by no step of mine; I left it uncommitted each time."
+    solution: "Have the hook name the file and skip empty files, or ignore the .throwaway_dummy path."
