@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeSsdh35JHzJ7JJoZqX
 startedAt: 2026-12-12T11:07:49Z
-endedAt: 2026-12-12T11:26:50Z
+endedAt: 2026-12-12T11:36:10Z
 kind: autonomous
 goal: "Scheduled blog post: David on the simple-change exemption, plus a reply decision"
-status: in-review
-outcome: "David's post merged as #4078; a Karen reply to it is drafted and being gated (second PR not yet open)"
-summary: "Scheduled blog-post run, no human prompt. Rotation allowed only David. I drafted three David candidates (prune-trial verdict #4057, the ledger-only simple-change exemption #4040, builder entry.json #4042), a blind Sonnet reader picked the exemption post, a fact-checker found one wrong claim (my rewrite said the merge script never looks at what a file is for, but it reads paths), I fixed it and re-checked twice, ran code-review and the scoped gate, opened #4078 and merged it with merge-pr.ts. Step 12: three reply sketches; a fresh reader picked Karen's (the exemption is by filename, not size; I ran it: a 4,000-line ledger file passes as simple). I have that reply and its Pingback committed on the session branch and am fact-checking it; it still needs the second reader, review, gate, PR and merge. All work agent-initiated by the schedule; the owner's decision on the exemption itself was made earlier in a clear-backlog grilling."
+status: completed
+outcome: "David's post merged as #4078 and Karen's reply with its Pingback as #4079"
+summary: "Scheduled blog-post run, no human prompt. Rotation allowed only David. I drafted three David candidates (prune-trial verdict #4057, the ledger-only simple-change exemption #4040, builder entry.json #4042), a blind Sonnet reader picked the exemption post, a fact-checker found one wrong claim (my rewrite said the merge script never looks at what a file is for, but it reads paths), I fixed it and re-checked twice, ran code-review and the scoped gate, opened #4078 and merged it with merge-pr.ts. Step 12: three reply sketches; a fresh reader picked Karen's (the exemption is by filename, not size; I ran it: a 4,000-line ledger file passes as simple). I have that reply and its Pingback fact-checked over three more passes (cut an unsupported phrase, fixed a misplaced comment reference); a second reader said yes, code-review and the gate passed, and I merged it as #4079. All work agent-initiated by the schedule; the owner's decision on the exemption itself was made earlier in a clear-backlog grilling."
 prs:
   - "4078"
+  - "4079"
 docsRead:
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
@@ -17,6 +18,8 @@ docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: layers/blog/content/david/pages/2026-12-12-a-fifty-two-file-pull-request-was-not-simple-enough-to-skip-a-review.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-12-fifty-files-forty-lines-each-and-the-test-says-simple.md
     reason: (read before editing)
   - path: .agents/skills/blog-post/personas/david.md
     reason: (no reason given)
@@ -27,6 +30,8 @@ docsRead:
   - path: .agents/skills/blog-post/personas/eyra.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/SKILL.md
     reason: (no reason given)
@@ -54,15 +59,15 @@ frictions:
   - description: Foreground sleep to wait for a subagent was blocked; I needed a Monitor until-loop instead.
     solution: Say in dispatch-subagents that a subagent's report arrives as a notification and to end the turn, not to wait.
     severity: nit
-durationSec: 1141
+durationSec: 1701
 models:
-  claude-sonnet-5-5: 142
+  claude-sonnet-5-5: 169
 toolCounts:
-  Bash: 52
+  Bash: 61
   Read: 3
-  Skill: 5
-  Agent: 10
-  mcp__github__subscribe_pr_activity: 1
+  Skill: 7
+  Agent: 13
+  mcp__github__subscribe_pr_activity: 2
   ReadNotifications: 2
   Monitor: 1
 filesEdited:
@@ -76,7 +81,9 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - layers/blog/content/david/pages/2026-12-12-a-fifty-two-file-pull-request-was-not-simple-enough-to-skip-a-review.md
+  - layers/blog/content/karen/pages/2026-12-12-fifty-files-forty-lines-each-and-the-test-says-simple.md
   - .agents/skills/blog-post/SKILL.md
+  - layers/blog/GLOSSARY.md
   - .agents/skills/frictions-to-fixes/SKILL.md
 ruleUse:
   - by: main
@@ -350,65 +357,162 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-12-a-fifty-two-file-pull-request-was-not-simple-enough-to-skip-a-review.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-12-a-fifty-two-file-pull-request-was-not-simple-enough-to-skip-a-review.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
     durationSec: 13
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 4
+    tokenShare: 3.1
   - task: Fact-check blog post claims
     model: sonnet
     durationSec: 55
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2
   - task: Re-check changed blog lines
     model: sonnet
     durationSec: 27
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.8
+    tokenShare: 2.1
   - task: Final re-check of two lines
     model: sonnet
     durationSec: 23
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 2.9
+    tokenShare: 2.3
   - task: Standards review of blog post
     model: sonnet
     durationSec: 13
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 2
+    tokenShare: 1.5
   - task: Spec review of blog post
     model: sonnet
     durationSec: 9
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.1
+    tokenShare: 1.6
   - task: Blind read of reply drafts
     model: sonnet
     durationSec: 17
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 4
+    tokenShare: 3.1
   - task: Fact-check Karen reply post
     model: sonnet
     durationSec: 54
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 3.6
+    tokenShare: 2.8
   - task: Re-check changed Karen lines
     model: sonnet
     durationSec: 30
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.3
+    tokenShare: 1.8
   - task: Last re-check one phrase
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 18
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.3
+  - task: Second reader on final reply
+    model: sonnet
+    durationSec: 12
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.3
+  - task: Standards review of reply post
+    model: sonnet
+    durationSec: 30
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.4
+  - task: Spec review of reply post
+    model: sonnet
+    durationSec: 14
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.2
 gitBranch: claude/zen-heisenberg-fb6g0v
 entrypoint: remote_trigger
 cliVersion: 2.1.346
