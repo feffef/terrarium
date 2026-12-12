@@ -26,10 +26,10 @@ none, both.
    list, each labelled **product** (what a visitor or the owner sees or uses: a
    Tenant, its content, the UI) or **workflow** (how agents are instructed,
    fenced or equipped: `CLAUDE.md`, rules, ADRs, Skills, guards, hooks, the
-   gate, scripts agents run). Keep going until step 4's quota is filled, 30
-   clusters are checked or every entry is in a cluster. The run has no budget
-   cap, so never stop for cost or time. Start step 3's file with exactly
-   `stopped: quota`, `stopped: 30 clusters` or `stopped: list exhausted`.
+   gate, scripts agents run). Keep going until step 4's quota is filled or
+   every entry is in a cluster. The run has no budget cap, so never stop for
+   cost or time. Start step 3's file with exactly `stopped: quota` or
+   `stopped: list exhausted`.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
    cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
    (comma-separated numbers), `sessions:` (a count), one `field: evidence` line
@@ -46,7 +46,8 @@ none, both.
    starts only when `harvest check-clusters <that file> --extract
    <extract.json>` passes.
    A cluster is open when all of these hold:
-   - **Unbuilt.** Name the file or symbol it would change and read it now. Run
+   - **Unbuilt.** Search the code for the visible behaviour the idea
+     describes and read the whole component it would change. Run
      `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only` from its
      session's `started` time. For a learning, grep `CLAUDE.md`,
      `.claude/rules/`, `docs/agents/` and the Skills for the fact itself.

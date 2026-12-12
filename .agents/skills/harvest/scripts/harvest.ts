@@ -304,8 +304,8 @@ export function loadIssues<T>(extract: string | undefined, fetch: () => T[]): T[
 /** The tests of step 3, and the fields a cluster record carries. */
 const TESTS = ['unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifying', 'unacted'] as const
 
-/** The stop reasons step 2 allows; the last two are checked against the file. */
-const STOPS = ['quota', '30 clusters', 'list exhausted']
+/** The stop reasons step 2 allows; "list exhausted" is checked against the file. */
+const STOPS = ['quota', 'list exhausted']
 
 /** What is wrong with the per-cluster record (empty: fine). A cluster is a `## ` block of
  *  `field: value` lines. An open one holds evidence for every test (`simplifying` only
@@ -318,7 +318,6 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
   const stop = /^stopped:[ \t]*(.*\S)[ \t]*$/m.exec(preamble!)?.[1]
   if (stop === undefined) problems.push('no "stopped:" reason line before the first cluster')
   else if (!STOPS.includes(stop)) problems.push(`stopped: must be one of ${STOPS.join(' | ')}`)
-  else if (stop === '30 clusters' && blocks.length !== 30) problems.push(`stopped: 30 clusters, but the file has ${blocks.length} "## " blocks`)
   const covered = new Set<number>()
   blocks.forEach((block, i) => {
     const f = new Map<string, string>()
