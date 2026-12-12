@@ -182,13 +182,11 @@ Save the post to `layers/blog/content/<persona>/pages/<today-UTC>-<slug>.md`
 `date -u +%Y-%m-%dT%H:%M:%SZ` — never a future time, never noticeably earlier
 than the commit that lands it.
 
-If it is a reaction, also write the pingback stub into the **target**
-Persona's Space at
-`layers/blog/content/<target>/pingbacks/<today-UTC>-<persona>-<target post's slug, without its date prefix>.yml`
-(format in the reference below). Example: karen reacting to david's
-`2026-11-20-the-reviewed-line-now-needs-a-receipt.md` writes
-`.../david/pingbacks/2026-11-20-karen-the-reviewed-line-now-needs-a-receipt.yml`
-(the date is the day you write it). Nothing else goes outside your own Space
+If it is a reaction, also write the pingback stub (format below) into the
+**target** Persona's Space. Name it from the *target's* slug, never your new
+post's: karen answering david's `2026-11-20-the-reviewed-line-now-needs-a-receipt.md`
+today writes `layers/blog/content/david/pingbacks/<today-UTC>-karen-the-reviewed-line-now-needs-a-receipt.yml`.
+The gate rejects any other name. Nothing else goes outside your own Space
 (ADR-0012).
 
 Done when: the post (and stub, if any) exist in the tree and nothing else

@@ -1,0 +1,28 @@
+problem: >
+  Blog pingback stubs misnamed with the new post's slug instead of the
+  target's (#3541, #3611, #3635: the step 7 fix and the #3558 fix did not
+  hold). The gate now rejects a wrong name (`pingbackName()` in
+  `scripts/gate/validate-content-schema.ts`, test in
+  `tests/unit/validate-content-schema.spec.ts`), so the prose only needs the
+  rule and one example. Cut step 7's placeholder-heavy path and its
+  confusing "date is the day you write it" example to one rule plus one
+  example (see `git diff --numstat`). Chosen after a search subagent this run
+  searched the instruction corpus and the tracker; ranked first as a rule that
+  failed repeatedly in a 3191-word Skill, with the gate already holding it.
+  No ADR touched.
+territory:
+  paths:
+    - .agents/skills/blog-post/SKILL.md
+  keywords:
+    - pingback stub
+    - pingbacks
+    - blog-post step 7
+opened: 2026-12-12
+proven: false
+check: >
+  Damage is a blog-post run whose stub name was wrong and reached a PR or
+  main (the gate should block it, so this means the gate check failed too),
+  or a Friction or audit-skills idea of a misnamed stub that traces to the
+  shortened step 7 text. NOT damage: a stub the gate rejected and the session
+  then fixed from the gate's message, or a stub naming problem in text this
+  cut left unchanged (the Reference: the pingback stub block).
