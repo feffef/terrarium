@@ -1,0 +1,192 @@
+schemaVersion: 1
+session: session_013zxzePRCsM2AbasUFMRhW5
+startedAt: 2026-12-12T16:02:39Z
+endedAt: 2026-12-12T16:06:54Z
+kind: autonomous
+goal: Visitor loop on the Tinkerfund shop
+status: completed
+outcome: Three visitors reviewed Tinkerfund; no new bugs confirmed, ideas and learnings logged
+summary: "Scheduled visitor-loop run (agent-initiated, no human prompt). Focus: tinkerfund (row 4). Built origin/main (271e14a), served the production preview and sent a blind first-time visitor, an informed content editor and an informed UI tester through /t/tinkerfund. Yield: blind 9 findings and 3 ideas, editor 7 findings and 3 ideas, UI tester 5 findings and 3 ideas. No bug was filed: art-text-leak findings did not reproduce (the figure thumbnails' svgs are aria-hidden, and the card link text held only the title); tap-target sizes, empty cart and search dead ends, and the footer line were already logged or in open issues #3927 to #3950; the sticky Back bar covering FIG. 7 is normal sticky behaviour at the first scroll position; the Inventors count line differs by design (breakdown only once a Campaign has ended), so it is an idea. Filter misses: none noticed, but the UI tester and blind visitor each re-found logged items despite the context file, and the blind visitor spent its crawl budget on category pages. Retros: content editor: the brief supplies no page-text walker so it wrote one (home: docs/agents/verifying-ui-changes.md), the context page list ends '(+19 more pages)', and the screenshot/390px guidance did not apply to a text-only visit; UI tester: NOTHING, only that the context file could mark ideas already built (it found the logged Jump to Rewards idea stale); blind visitor: answered with its site report again instead of a retro, so no retro from it (its own note: a breadth-first crawl spent its budget on category pages)."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled run itself
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: The open-issues step prints numbers and labels as JSON, so extracting area:tinkerfund issues needed an ad hoc grep, then a Python parse.
+    solution: Let list-open-issues.ts take --label area:<focus> and print one line per issue (scripts/github/list-open-issues.ts).
+    severity: minor
+  - description: Skill says context merged-PR section is empty as 'none', but the command gave nothing; I patched the file by hand.
+    solution: Add a context-file builder script to .agents/skills/visitor-loop/scripts/ that writes all four sections with none filled in.
+    severity: nit
+  - description: I forgot step 5's retro until after sorting and invoked close-session first; the Stop hook then refused a missing log.
+    solution: In .agents/skills/visitor-loop/SKILL.md, put the retro request in step 3 right after the reports arrive.
+    severity: minor
+  - description: A foreground sleep to wait for visitors was blocked, and the Monitor schema had to be loaded first; reports arrived by notification anyway.
+    solution: Say in SKILL.md step 2 that visitor reports arrive as messages, so no waiting command is needed.
+    severity: nit
+  - description: I read git-conventions.md only after the first fetch and rev-parse; the shell-read detector did not count my later read as a doc read.
+    solution: Read docs/agents/git-conventions.md before the first fetch; the Skill's step 1 could name it.
+    severity: nit
+  - description: Informed visitors each wrote their own page-text walker script, and the context file's page list is truncated at '(+19 more pages)'.
+    solution: Ship a text-walker script in .agents/skills/visitor-loop/scripts/ and make context.ts print the full page list.
+    severity: minor
+  - description: A logged idea (Jump to Rewards) was already built, which the UI tester had to spend a check to discover; context file does not mark built ideas.
+    solution: Have .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 3 drop ideas whose issue or page shows them built.
+    severity: nit
+durationSec: 256
+models:
+  claude-sonnet-5-5: 53
+toolCounts:
+  Bash: 16
+  Skill: 3
+  Read: 2
+  Agent: 3
+  Monitor: 1
+  ToolSearch: 1
+  SendMessage: 3
+  ReadNotifications: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: filed nothing, no branch"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes via close-session
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 129
+    toolCalls: 11
+    modelCalls: 10
+    tokenShare: 16.4
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 120
+    toolCalls: 10
+    modelCalls: 10
+    tokenShare: 17.4
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 126
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 14
+gitBranch: claude/lucid-heisenberg-tv8i76
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: visitor-loop
+learnings:
+  - "Tinkerfund campaign pages now have sticky Story/Rewards/Updates/Comments tabs and a persistent Back this Campaign bar (layers/tinkerfund), so the logged 'Jump to Rewards' idea and issue #3950's first half may be stale."
+  - Radio inputs inside Tinkerfund's styled variant pills measure 13px but their wrapping label is larger; a tap-target scan must measure the label box, not the input.
+  - Tinkerfund cart state lives per browser tab, so a visitor script must add to cart and read the cart in one page session.
+  - Campaign cards' figure thumbnails already set aria-hidden on their svgs; art text appearing in a text dump comes from the page text extraction, not an exposed label.
+ideas:
+  - "[content editor] /t/tinkerfund/prod/inventors: each of 19 entries describes the person but never names their Campaign; add 'Campaigns: Backup Suitcase (Live)' with links to each entry, so a reader who likes an inventor's voice reaches the product directly."
+  - "[content editor] /t/tinkerfund/prod/inventors: the count line varies ('1 CAMPAIGN', '1 CAMPAIGN · 1 FUNDED, 0 UNFUNDED', '0 FUNDED, 1 UNFUNDED') and a Live Campaign counts nowhere; show only non-zero buckets and add a Live bucket so the line reads consistently."
+  - "[content editor + blind] /t/tinkerfund/prod/how-it-works: it explains FIG., TF, Ending soon and Upcoming but not the Goal reached badge, or the cart's 'Add a Reward from 1 more Campaign to save 10%' discount; add two lines so a first-timer can read both."
+  - "[content editor] /t/tinkerfund/prod/how-it-works: 'Every invention on Tinkerfund is original, and every one of them was built to solve a problem its inventor considered important' is the one marketing-voiced line on a deadpan page; reword it as 'Every invention on Tinkerfund is original. Whether anyone had the problem is a separate matter.'"
+  - "[content editor] /t/tinkerfund/prod/campaigns/jet-lag-rehearsal-lamp: Stretch goals mixes 'was unlocked' and 'will ship in a padded case' for the unreached 45,000 euro goal; mark it '(not yet reached)' as other pages do, so the tense matches state."
+  - "[content editor] /t/tinkerfund/prod/campaigns/counterclockwise-mug: the unlocked saucer stretch goal is absent from Specifications and Rewards; add a Saucer row or tag it as a delivered extra, as with the logged pocket-sundial case."
+  - "[blind + content editor] /t/tinkerfund/prod/discover: a Hall of failure view for the 5 Unfunded Campaigns that shows their closing Updates, or a 'Read a failed Campaign' pointer on how-it-works, because the honest post-mortems are the best-written content and are buried in prose."
+  - "[blind] /t/tinkerfund/prod/campaigns/<slug>: add an 'Inventor's other work' strip linking the inventor's other Campaigns and profile, since profiles are reached only through the byline."
+  - "[UI tester] /t/tinkerfund/prod/search: results show titles only; add each hit's one-line hook and funded percent, as Discover cards do, so near-identical hits like Cat Flap Decision Timer can be told apart."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/canned-silence: the add-on rewards 'Spare lid and gasket' and 'Shelf card' show a disabled Add with no reason; add a line such as 'Add a Reward first' so the control does not look broken."
+  - "[blind] /t/tinkerfund/prod/campaigns/counterclockwise-mug at 390px: the seven figure thumbnails wrap into three rows and push the title and price down; make them one horizontal scroller so the buy area is nearer the top on phones."
+landedBy: Stop
