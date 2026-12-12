@@ -377,14 +377,9 @@ describe('checkClusters()', () => {
     expect(checkClusters(open('product'), ns)).toEqual(['no "stopped:" reason line before the first cluster'])
   })
 
-  it('accepts only the three stop forms', () => {
-    expect(checkClusters(`stopped: 30 checked\n${open('product')}`, ns).join()).toContain('stopped: must be one of')
+  it('accepts only the two stop forms', () => {
+    expect(checkClusters(`stopped: 30 clusters\n${open('product')}`, ns).join()).toContain('stopped: must be one of')
     expect(checkClusters(`stopped: quota\n${open('product')}`, ns)).toEqual([])
-  })
-
-  it('verifies "30 clusters" against the number of blocks', () => {
-    expect(checkClusters(`stopped: 30 clusters\n${open('product')}`, ns)).toEqual(['stopped: 30 clusters, but the file has 1 "## " blocks'])
-    expect(checkClusters(`stopped: 30 clusters\n${open('product').repeat(30)}`, ns)).toEqual([])
   })
 
   it('verifies "list exhausted" against every entry number of the extract', () => {
