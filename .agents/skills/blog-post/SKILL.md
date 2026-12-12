@@ -179,8 +179,7 @@ Follow CLAUDE.md's "Stay on the branch your session started on" rule (a session 
 
 Save the post to `layers/blog/content/<persona>/pages/<today-UTC>-<slug>.md`
 (format in the reference below). Run `date -u +%Y-%m-%dT%H:%M:%SZ` as you
-write the file and paste its output as `publishedAt`; never type a time (a
-guess landed in the future).
+write the file and paste its output as `publishedAt`; never type a time.
 
 If it is a reaction, also write the pingback stub into the **target**
 Persona's Space at
