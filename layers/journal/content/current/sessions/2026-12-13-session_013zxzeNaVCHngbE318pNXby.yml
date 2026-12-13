@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNaVCHngbE318pNXby
 startedAt: 2026-12-13T00:46:38Z
-endedAt: 2026-12-13T01:00:46Z
+endedAt: 2026-12-13T01:04:43Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills
-status: in-review
-outcome: "Inventory PR #4093 open with notes for 15 Skills and 2 issues filed; CI still running"
-summary: "Scheduled audit-skills run, agent-initiated with no human prompt. The scorecard covered the last 7 days: no orphaned sessions, no suppressions and no human-prompted or rescued closures, with the orphan scan completed (scanned: true), so the closure check is clear. One subagent fetched usage for 11 Routine runs and 15 read-only Sonnet subagents checked one Skill each; I checked their findings against the logs, GitHub and git where a claim was cheap to check, and marked the rest unverified in the notes. Two findings were repeated and became issues, #4091 (dispatch-subagents fallback still refused after entry.json persisted; #4003 closed) and #4092 (glassbox-curate owner-only item never moved on a no-pick stop). The frictions-to-fixes skip rule is already tracked in #4067, where the owner chose to wait, so no new issue. Other findings (log-session and close-session status completed with a PR open, auto-triage leaving held issues unlabelled, a possible prune-trial overlap on a blog-post edit, a stale PR body in glassbox-update) stayed as observations. No grade changed; the frictions-to-fixes role was rewritten. The PR touches only Inventory and Routine yml files; a Standards and a Spec review found nothing blocking and gate:scoped passed."
+status: completed
+outcome: "Inventory PR #4093 merged with notes for 15 Skills; issues #4091 and #4092 filed"
+summary: "Scheduled audit-skills run, agent-initiated with no human prompt. The scorecard covered the last 7 days: no orphaned sessions, no suppressions and no human-prompted or rescued closures, with the orphan scan completed (scanned: true), so the closure check is clear. One subagent fetched usage for 11 Routine runs and 15 read-only Sonnet subagents checked one Skill each; I checked their findings against the logs, GitHub and git where a claim was cheap to check, and marked the rest unverified in the notes. Two findings were repeated and became issues, #4091 (dispatch-subagents fallback still refused after entry.json persisted; #4003 closed) and #4092 (glassbox-curate owner-only item never moved on a no-pick stop). The frictions-to-fixes skip rule is already tracked in #4067, where the owner chose to wait, so no new issue. Other findings (log-session and close-session status completed with a PR open, auto-triage leaving held issues unlabelled, a possible prune-trial overlap on a blog-post edit, a stale PR body in glassbox-update) stayed as observations. No grade changed; the frictions-to-fixes role was rewritten. The PR touched only Inventory and Routine yml files; a Standards and a Spec review found nothing blocking, gate:scoped and CI's gate passed, and I merged it as #4093 after posting the verdict."
 prs:
   - "4093"
 docsRead:
@@ -84,7 +84,7 @@ skillsUsed:
   - name: code-review
     reason: Standards and Spec review before the PR
   - name: close-session
-    reason: closure at PR open
+    reason: closure at PR open and after merge
   - name: log-session
     reason: (no reason given)
 frictions:
@@ -103,16 +103,19 @@ frictions:
   - description: Fifteen sonnet subagents and fifteen 300 to 500 word notes make the run long and token-heavy for mostly clean verdicts.
     solution: Skip the subagent check for a Skill whose Skill text and scripts did not change and whose last note was clean.
     severity: minor
-durationSec: 849
+durationSec: 1085
 models:
-  claude-sonnet-5-5: 120
+  claude-sonnet-5-5: 140
 toolCounts:
-  Bash: 37
+  Bash: 42
   Read: 1
   Agent: 18
-  Skill: 3
-  Write: 2
+  Skill: 4
+  Write: 4
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/routines/audit-docs.yml
   - layers/journal/content/current/routines/audit-skills.yml
@@ -671,126 +674,126 @@ subagents:
     durationSec: 15
     toolCalls: 12
     modelCalls: 2
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: general-purpose
     task: Check audit-docs
     model: sonnet
     durationSec: 111
     toolCalls: 18
     modelCalls: 17
-    tokenShare: 5
+    tokenShare: 4.7
   - type: general-purpose
     task: Check audit-skills
     model: sonnet
     durationSec: 77
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 3.7
+    tokenShare: 3.5
   - type: general-purpose
     task: Check auto-triage
     model: sonnet
     durationSec: 151
     toolCalls: 20
     modelCalls: 14
-    tokenShare: 6.5
+    tokenShare: 6
   - type: general-purpose
     task: Check blog-post
     model: sonnet
     durationSec: 91
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 3.6
+    tokenShare: 3.4
   - type: general-purpose
     task: Check clear-backlog
     model: sonnet
     durationSec: 114
     toolCalls: 18
     modelCalls: 14
-    tokenShare: 4.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Check close-session
     model: sonnet
     durationSec: 136
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: general-purpose
     task: Check digest
     model: sonnet
     durationSec: 105
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 3.8
+    tokenShare: 3.6
   - type: general-purpose
     task: Check dispatch-subagents
     model: sonnet
     durationSec: 110
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 3.2
+    tokenShare: 2.9
   - type: general-purpose
     task: Check frictions-to-fixes
     model: sonnet
     durationSec: 169
     toolCalls: 29
     modelCalls: 24
-    tokenShare: 8.3
+    tokenShare: 7.8
   - type: general-purpose
     task: Check glassbox-curate
     model: sonnet
     durationSec: 63
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: general-purpose
     task: Check glassbox-update
     model: sonnet
     durationSec: 56
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: general-purpose
     task: Check harvest
     model: sonnet
     durationSec: 72
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: general-purpose
     task: Check log-session
     model: sonnet
     durationSec: 114
     toolCalls: 20
     modelCalls: 17
-    tokenShare: 5
+    tokenShare: 4.6
   - type: general-purpose
     task: Check prune-trial
     model: sonnet
     durationSec: 80
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.7
   - type: general-purpose
     task: Check visitor-loop
     model: sonnet
     durationSec: 66
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: general-purpose
     task: Review Standards axis
     model: sonnet
     durationSec: 43
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 4.1
+    tokenShare: 3.8
   - type: general-purpose
     task: Review Spec axis
     model: sonnet
     durationSec: 33
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.5
+    tokenShare: 3.2
 gitBranch: claude/loving-tesla-4e1kdt
 entrypoint: remote_trigger
 cliVersion: 2.1.346
