@@ -1,0 +1,220 @@
+schemaVersion: 1
+session: session_013zxzeQQcRpRzknNcsrywJ5
+startedAt: 2026-12-13T16:02:23Z
+endedAt: 2026-12-13T16:07:54Z
+kind: autonomous
+goal: "Visitor loop on the Glass Box guide: three visitors tour it and report"
+status: completed
+outcome: "Three visitors reported; one bug group filed as #4100; ideas and learnings logged"
+summary: 'Scheduled visitor-loop run, focus glassbox (row 5; entry /t/glassbox/guide, drafts Space left alone). Agent-initiated by the Routine, no human prompt. Built and served the production preview, wrote a context file (pages, 7-day merged PRs, ideas logged, five open area:glassbox issues), then dispatched a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet, one message). Tally. Yield: blind 8 findings and 3 ideas, 0 confirmed bugs; editor 10 findings and 3 ideas, 0 bugs, 8 of the 10 repeats of ideas already logged 12-06; UI tester 8 findings and 3 ideas, 1 bug group (2 faults). Bugs: (a) the mobile menu button keeps aria-label "Open menu" while expanded (source [...slug].vue:109, rendered outerHTML after click), and (b) the header a.gb-home link measures 60x23px, under 24px; both confirmed against source and the rendered page, filed together as #4100 (needs-triage, area:glassbox). Not amended into #3798 or #3951, which cover other targets. Dropped: start-here path and reading-path ideas (decisions.md, #2171/#2176); footer "Elsewhere" omitting Marquee and Commons (decisions.md, #1624, the footer links five sites); thin subject hubs, 404 path, step-number bar, stop-hooks orphan sentence, "Claude Code hooks" lesson name, GitHub-and-server chip, deploy rollback lesson, wayfinder gloss, session-logs sentence, a-change-meets-the-gate terms (all already logged in the last 7 days); empty brand square (intentional, Brand.vue:9 says the square is the logo); mermaid lesson "0 svg" and the path-specific-rules "<!-- … -->" line (not bugs: the lesson renders figures, and the marker is the excerpt gap line, Excerpt.vue:36; neither visually screenshotted). Filter misses: the editor reported 8 repeats because the ideas list in the context file has no status; no wrong drops found. Retros: UI tester NOTHING (its slow click was its own selector); editor said launchChromium has no usage example in the brief and the ideas list has no "still live" status; blind visitor said the :details and color(srgb) hints did not apply and asked for a crawler helper that saves main-content text and unique links only. Build of the sidebar-free dedupe helper and a context-file generator are not done; the run changed nothing but #4100 and this log.'
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: visitor-loop
+    reason: the run's own Skill
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: I ran git fetch before reading git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the doc showed the call was fine.
+    solution: No change; a late read of a doc that confirms the call is no cost.
+    severity: nit
+  - description: Assembling the context file and filling the brief's placeholders took hand-written Python (four sources, two JSON and text formats, three lens variants), about eight tool calls.
+    solution: ".agents/skills/visitor-loop/scripts/: add a script that writes the context file and the three filled briefs from a focus."
+    severity: minor
+  - description: The provenance guard blocked my first gh api call because the body file was written in the same Bash command; github-integration.md says to write it first, which I had skipped.
+    solution: Write the body file with the Write tool before the gh api call; visitor-loop SKILL.md step 4 could name the gh api -F body=@path recipe.
+    severity: nit
+  - description: The context file's ideas list has no status, so the editor re-checked eight repeats against live pages and reported them anyway.
+    solution: ".agents/skills/visitor-loop/scripts/ideas.ts: print the merged-PR or issue that fixed an idea, if any, so informed visitors skip fixed or logged ones."
+    severity: minor
+  - description: The brief gives no launchChromium usage example, so the editor guessed the import path and call shape.
+    solution: ".agents/skills/visitor-loop/visitor-brief.md: add a three-line launchChromium example."
+    severity: nit
+durationSec: 331
+models:
+  claude-sonnet-5-5: 78
+toolCounts:
+  Bash: 33
+  Skill: 3
+  Read: 1
+  Monitor: 1
+  Agent: 3
+  Write: 2
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR; only issue and log
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes straight to main
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: issue body header; guard blocked a same-command file
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 174
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 12.3
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 167
+    toolCalls: 9
+    modelCalls: 9
+    tokenShare: 12.7
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 164
+    toolCalls: 11
+    modelCalls: 9
+    tokenShare: 10.7
+gitBranch: claude/lucid-heisenberg-qludia
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: visitor-loop
+learnings:
+  - Glass Box excerpts render a source line that is only <!-- … --> as a gap row (⋯ line number plus the literal marker text, Excerpt.vue:36); that is by design, not a rendering fault.
+  - At 390px Glass Box renders the menu button twice, one hidden; a bare button selector clicks the hidden twin and times out, so use button.gb-menu:visible.
+ideas:
+  - "[content editor] /t/glassbox/guide/skill-pack/installed-skills: the subject is Installed skills and its lesson is Installing external skills, so the sidebar, chips and eyebrow blur. Rename the subject to Skill pack (the folder already says skill-pack) or the lesson to Installed-skill basics, so a reader can tell the two apart."
+  - "[content editor] /t/glassbox/guide/deploy/continuous-deployment: the first three sections define image, container, Docker Compose, reverse proxy, Corepack, volume and GIT_ASKPASS before the build-then-swap idea. Move the Docker vocabulary into one short Words you need aside, so a newcomer reaches the idea first."
+  - "[blind] /t/glassbox/guide: the landing leans on terms such as seedling, wayfinder and clear-backlog that it does not explain inline. Add hover definitions like the walkthroughs use, or a six-term glossary strip, so a first-timer is not lost in the landing prose."
+  - "[blind] every Glass Box lesson: the header shows Last updated but no reading time, though lessons run 1400 to 1900 words. Add a reading-time estimate beside Last updated, so a visitor can judge the cost before starting."
+  - "[UI tester] /t/glassbox/guide/walkthroughs/*: a walkthrough opens with no sense of length. Show the step count and a rough time at the top (for example 9 steps, about 5 min), so a phone reader knows the cost before following it."
+  - "[content editor, UI tester] /t/glassbox/workshop: about 100k characters of run diary with no summary, and entries that open with long run-on sentences. Add a short what changed this week digest at the top and a one-line lead per entry, so a returning reader sees what moved without reading the prose."
+  - "[blind] /t/glassbox/guide lesson pages: excerpts say as of 13 Dec 2026 but give no sign when the source has since moved. Add a diff since this snapshot chip linking to GitHub when the pinned file has changed, so a reader can tell whether the page is still accurate."
+landedBy: Stop
