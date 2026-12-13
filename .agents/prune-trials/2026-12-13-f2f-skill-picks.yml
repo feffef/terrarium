@@ -1,0 +1,26 @@
+problem: >
+  The frictions-to-fixes run overrides its own pick rule (§3): it skips
+  entries by judgement instead of by the stated skip conditions (issues #3955,
+  closed; #4067, open; ledger entry `frictions-to-fixes-skill-gaps`). Nothing
+  in code enforces the pick. Restated rules and review recipes in SKILL.md were
+  cut to a pointer (pr-workflow.md); the skip rule now says
+  outright that any other candidate is picked until the cap. Chosen after a
+  search subagent this run read the tracker (315 issues, #3103 to #4092; older
+  ones unscanned) and the corpus; ranked first as a failed rule with no guard.
+  ADRs, the briefs (f2f-briefs trial) and CLAUDE.md untouched.
+territory:
+  paths:
+    - .agents/skills/frictions-to-fixes/SKILL.md
+  keywords:
+    - Pick up to 10
+    - skip rule
+opened: 2026-12-13
+proven: true
+check: >
+  Damage is a major or blocker Friction from a frictions-to-fixes run that
+  skipped a candidate §3 does not allow it to skip, or botched a §5-§8 step
+  (ledger PR, review, verdict, closing PR) because the shortened text, not a
+  session ignoring it, left it out. Compare the share of sessions in
+  `frictions-to-fixes-skill-gaps` with friction-rates.ts. NOT damage: a run
+  that ignored the skip rule's new sentence, or a gap in text this cut left
+  unchanged (the briefs, scripts).
