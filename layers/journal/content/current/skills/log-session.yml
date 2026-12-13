@@ -9,21 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Every session in the window got a complete log on main, with no mangled
-    fields and every claimed PR present. A session that waits on a human merge
-    leaves its log marked in review.
+    Every session gets a complete log, and archive counts and PR numbers check
+    out. A log can say completed while its pull request still waits for a human,
+    leaving its status or text out of date.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Verified silent failure, fifth window: ruleVerdicts incomplete in 3 of 10
-      logs (session_013zxzeRkv6UCWJtPmJ68h32 7/18,
-      session_013zxzeSgWhesrfA7R1JBnhE 14/27, both subagent-loaded;
-      session_013zxzeSvdGhiM7SLEUgzvmF 1/29, guards.md, main session). All
-      started after #2645 and #2687; no friction logged. Rates 3,1,1,3,3 of 10.
-      Commented on #2607 (owner chose "make it visible", so may be accepted).
-      Grade unchanged.
   - date: "2026-11-03"
     note: >-
       Verified silent failure, sixth window: ruleVerdicts incomplete in
@@ -627,3 +618,45 @@ observations:
       Next focus: PR diffs against summaries (including the 13 archive moves in
       #4064), kind against the human prompts in transcripts, and the
       moderate-friction texts read in full.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of 33 runs (12-10T02:07Z to 12-13T00:15Z) plus one
+      non-user, session_013zxzePRnbCWsqizQ7188xC (prune-trial, 12-10), ruled out
+      for the eighth audit running: its log is completed, landed by Stop, lists
+      close-session, and its docsRead includes this SKILL.md. A script parsed
+      all 34 logs from origin/main (tip 8cf117ab6); I read every moderate
+      friction in full (four, all about other Skills) and keyword-scanned the
+      rest, but read no log end to end. The edit c43d380cc (12-10T16:02Z, "a
+      Skill step you skipped and disclosed") governs 25 runs and 5116c4b14
+      (12-11, "every pass needs every required field") governs 20; no leftover
+      "full scratch" wording shows in later logs. Role and gist are current.
+      Delivery held in 32 of 33: all 34 logs exist on main (33 completed, one
+      in-review, all landedBy Stop); every run lists both close-session and
+      log-session; goals are 5 to 15 words and summaries 57 to 295 words with no
+      delta summary or mangled scalar; every PR number claimed appears in 353
+      origin/main subjects since 12-08; no main-agent ruleUse entry has an empty
+      reported field, so the known empty-list loophole did not recur; archive
+      counts match their PRs (#4064 claims 13 moves and git shows 13 renames;
+      #4090 claims 11 and shows 11 R plus 1 A); no revert. Finding, minor and
+      unlogged: session_013zxzeNnnNYWYaqAx4vXGzg (12-12 frictions-to-fixes) is
+      status completed while its summary ends "Open: #4073 waits for a human
+      merge", although SKILL.md says in-review while a PR is open and never
+      completed then. Its own friction says the Stop hook forced an early
+      in-review log and the final pass wrote completed; #4073 merged 12:43:59Z,
+      so the status now reads right but the outcome text is stale. Known repeat:
+      session_013zxzeSkiiLHBcDvEgeXDhV (12-10) is still in-review although #4029
+      merged, so two of 78 current logs; a session waiting on a human merge
+      cannot re-log. Skipped-step bullet: two later runs logged
+      skipped-and-disclosed steps (session_013zxzePsrFy938GbujDEaYa skipped
+      verifying each pick's claim, session_013zxzeRNgNaERtTDVnsJG1s skipped the
+      whole-guide index read), so it held weakly, as I cannot show they would
+      not have been logged without it. Kind against summaries: the four
+      interactive logs all say the owner started or re-prompted, and the other
+      29 say schedule or no human prompt, not checked against transcripts. Not
+      log-session's: late git or GitHub doc reads in five logs and the
+      code-review omitted-head-sha nit in two. Idea: make
+      scripts/session/log-session.ts --author refuse status completed when a
+      listed PR is still open, printing a message to log in-review or drop that
+      PR. No missed invocation; grade stays essential. Next focus: kind against
+      transcript human prompts (summaries only so far), and the minor and nit
+      frictions of runs with five or more frictions, read in full.

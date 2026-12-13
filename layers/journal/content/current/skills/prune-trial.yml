@@ -12,11 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Trials are opened, judged and removed on time and the delivered PRs match
-    their descriptions. The check after a review restores text is thin, and what
-    counts as a clear rise in friction is still a judgement call.
+    Opens and judges trials correctly and keeps their territory from
+    overlapping, with merged cuts intact. Review keeps restoring text the quick
+    test missed, so shipped wording differs from what was tested.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -620,3 +620,51 @@ observations:
       trial. Next focus: the f2f-briefs, glassbox-curate and ui-sample-first
       verdicts (judgeable 12-12 to 12-14), rerunning friction-rates.ts for
       those, and whether "clearly rose" has a consistent threshold.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of session_013zxzeQbaVUGoYEz1G3rTm7 (12-12, PR #4080),
+      session_013zxzeNpP7YraU53dpGuSCD (12-11, #4057) and
+      session_013zxzePRnbCWsqizQ7188xC (12-10), read in full with the 210-line
+      SKILL.md. 3a84b65ba (12-08) predates all runs and 25bc1731a (12-11, #4053)
+      added the waived paragraph to section 1 for the last two; role and gist
+      are current. Watch for: item 1 (no open trial left unjudged) held. On
+      12-12 (13:08Z start) all three open trials were inside their windows, and
+      the PR said ui-sample-first is judgeable from 12-12T13:36Z;
+      find-trial-window.ts now shows it judgeable and still open,
+      glassbox-curate at 12-13T12:22Z, f2f-briefs at 12-14 and blog-pingback at
+      12-15, so the next run (due 12-13T13:08Z) must judge ui-sample-first.
+      12-11 judged dispatch-brief and 12-10 simple-change (earlier notes; both
+      files are gone). Item 2 (probe on the pinned post-prune commit, or proven
+      false) held with the known caveat. #4080's body quotes probe SHA
+      f4755d8f9, which is the prune commit with proven: false; 7559081b2 set
+      proven: true 27 seconds later, plausible against an 11-second probe, but
+      the log cannot show the probe ran inside the window. The caveat repeats:
+      65f826917 restored the date-prefix wording and made the gate claim exact
+      after review, so shipped text differs from probed text, five of five runs,
+      and the PR admits those words were not re-probed. Item 3 (no new trial
+      overlaps an open one) held: the territory is
+      .agents/skills/blog-post/SKILL.md only and shares no path with the other
+      three trials. Side note: #4084 from another session edited the same
+      SKILL.md at 13:08Z and 13:11Z and merged a minute after #4080; the trial
+      file has no waived entry, which ADR-0027 does not require since the trial
+      opened after those edits, but attribution of blog-post frictions to the
+      cut is slightly muddied; clear-backlog's note records the same overlap.
+      Delivery of 12-12: gh api shows #4080 merged 13:21:19Z (merge 661a9cdff,
+      +33/-7 across two files, matching git show), the trial file exists,
+      validate-prune-trials.ts prints PASS, and no revert touched prune-trial in
+      14 days. #4057 still stands (f2f-briefs present, dispatch-brief gone) and
+      glassbox-curate's trial has its waived entry for #4046. Repeats: review
+      catches or restores text the prune dropped, five of five; the
+      github-integration and governing ADR reads came after the first edit; the
+      first code-review call lacked the head sha in three of three; a
+      double-background guard block; 12-11 pruned without diffing imperative
+      clauses, as 12-10 did. New, n=1, minor and outside this Skill's text:
+      pr-workflow.md line 74 asks for both a Reviewed and an Own-read line for a
+      follow-up, while verdict-line.ts prints one line per call; I did not test
+      it. Idea: add to section 4 that a review-driven restore after a passing
+      probe needs no re-probe but lists the restored phrases in the PR, and that
+      old and new imperative clauses are diffed before committing. No silent
+      failure and no missed invocation; grade stays routine. Next focus: the
+      ui-sample-first and glassbox-curate verdicts (check friction-rates.ts
+      reruns and the "clearly rose" threshold) and whether the 12-13T13:08Z run
+      judges ui-sample-first.

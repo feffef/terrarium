@@ -3,28 +3,20 @@ category: platform-operation
 importance: routine
 gist: Turns agents' logged annoyances into filed and fixed bugs.
 role: >-
-  The consuming half of the loop `log-session` feeds. Keeps the Friction
-  Ledger, takes up to 10 frictions, has a design agent risk-rate each fix,
-  files risky ones as issues, has impl agents build the rest and merges those
-  PRs, escalating high-risk ones.
+  The consuming half of the loop `log-session` feeds. Prunes the Friction
+  Ledger, files regression issues for recurring frictions, has a design agent
+  risk-rate each fix, files risky ones as issues, has impl agents build the
+  rest, and merges those PRs, escalating high-risk ones.
 watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    The friction ledger is surveyed, pruned and merged every run, and the
-    retired-tool fix held. Its rule for which entries may be skipped is still
-    overridden by judgement, even after the rewording.
+    Designs, builds and merges fixes for recurring frictions without reversals,
+    and its designed fixes always end filed or noted. It still skips unfixed
+    entries that its rule says to pick, which the owner has put on hold.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Verified silent failure, repeated: the §2 top-three regression rule is
-      overridden by every run since 10-24; session_013zxzeNxm9jTD6DwkDXzzG8
-      (11-01), the only run after #2735, still skipped two entries whose use
-      case was removed. #2735 changed scripts, not §2. Commented on #2724.
-      Closed: #2691 (session_013zxzeRnPtjPsVQM71SzX63) not seen again. Grade
-      unchanged.
   - date: "2026-11-03"
     note: >-
       Behaviour check, 8 runs delivered, no revert. Top-three regression
@@ -633,3 +625,44 @@ observations:
       to skip a flagged row. Next focus: the 12-11 survey report's ranking (not
       in the log), whether the survey labelled the three moderates drop, and the
       first run on the 9f4717 brief text.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeQjxmYLeMCMmAzFhgM
+      (12-10), session_013zxzeRXoJR1DNok39rhb8G (12-11) and
+      session_013zxzeNnnNYWYaqAx4vXGzg (12-12), read in full; the ledger at the
+      12-12 survey commit 528f443d4 was rebuilt in a scratch folder and run
+      through prune-friction-ledger.ts --summary and --candidates. The 12-10 run
+      used the pre-#4034 text, 12-11 the #4034 text, and 12-12 also the pruned
+      briefs of 9f4717571, its first run on them; the brief prune showed no
+      damage in these logs. Watch for: item 1 (top-three rule) failed in part, a
+      repeat. The regression half held: the only still-recurring moderate entry
+      that is untracked, subagent-brief-defects, got issue #4071. The
+      never-fixed half failed again: 29 never-fixed candidates existed and the
+      run picked three, leaving run-timing-words-in-prose,
+      summary-from-narrow-evidence-span and stated-action-done-not-verified,
+      none of which has a newer occurrence licensing a skip, and the log gives
+      no reason for stopping at three; 12-11 did the same, so two of two runs on
+      the #4034 text. This is tracked in #4067, where the owner decided to wait
+      and revisit 2026-12-16, so no new issue is filed. Item 2 (designed
+      clusters end fixed, filed or noted) held in every exercisable run: 12-12's
+      three became PR #4073 (merged 12:43Z), #4070 (closed completed with
+      c0728f71c on main) and a dated dropped note; 12-11's two have notes;
+      12-10's became PR #4025. The owner may retire it. Delivery clean: PRs
+      #4050, #4072, #4074, #4026 and #4027 merged, no revert since 11-29. New,
+      unexplained: the 12-12 log says it appended 56 frictions but the survey
+      commit adds 47 session lines. The role is stale: it omits the
+      regression-issue duty and the ledger prune, so it is rewritten. SKILL.md
+      line 26 still says the survey needs the GitHub MCP tools although the
+      brief no longer mentions them. Repeats: the first Agent call was denied by
+      the dispatch-read guard in three of three runs; the late git-conventions
+      read and a hand-typed session id each three of three; the merge-pr
+      own-read refusal for a new ledger entry file in two of three; a
+      ledger-only PR paying two review agents in two; the survey's full read of
+      the Journal glossary in three of three; the first code-review call lacked
+      a head sha on 12-12. New minor: 12-12 opened a cluster on unverified retro
+      claims that the design agent found mostly stale, and the closing-keyword
+      false positive hit its own PR body. Idea: make --candidates print a
+      pickable column from section 3's rule so that a skip needs a stated
+      reason; the owner's "wait" on #4067 defers this. Grade stays routine. Next
+      focus: the 12-12 survey report's ranking and its parts (b) and (e), which
+      the logs do not show, and which agent made the ToolSearch call.

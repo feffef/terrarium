@@ -12,18 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Each day's Digest lands on time with counts that match a recount and a
-    sensible retention sweep. The first draft still needs wording or claim fixes
-    every time.
+    Daily digests land on time with counts that match a recount and old content
+    archived correctly. First drafts almost always need wording fixes, and
+    nothing fixes how prose length is counted.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      session_013zxzePhRwXqYLtsycYUhqv (PR #2606) dropped the step-5 sweep
-      (disclosed, status partial) and records no code-review or self-read before
-      push (unverified; #2472 family). First draft carried wrong claims in 6 of
-      7 runs, all caught by the fact-check.
   - date: "2026-11-04"
     note: >-
       Behaviour check, 7 runs, all PRs merged, no revert. Verified (self-disclosed, same family as #2472): code-review skipped on session_013zxzePsSguQyDiqnq52irG's diff (adds a file, so not simple); the other six ran it. Fact-check caught wrong claims in every first draft, so it works. No new issue. Grade unchanged.
@@ -607,3 +601,44 @@ observations:
       fixes. Next focus: the 86-page claim in the 12-10 Digest, whether the
       fact-check brief passes the authorship-marker rule when a Digest does name
       who merged, and the red-main path of step 6.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of the Routine runs that wrote the Digests for 12-10,
+      12-11 and 12-12 (PRs #4047, #4064 and #4090, merged 00:27:03Z on 12-11,
+      00:27:28Z on 12-12 and 00:26:46Z on 12-13), from logs, git and gh api.
+      SKILL.md was last changed in a74bc91d7 on 12-10, before all three runs, so
+      the disk text applies and no role check was owed. Watch for: item 1 (every
+      closed UTC day with activity has a Digest on main) held; digest.ts list
+      printed nothing, and 12-13 is not closed so none is owed. Item 2 (counts
+      match a recount) held: I ran digest.ts gather for each day on origin/main
+      and compared with the footers, giving 12 sessions and 65 problems (5
+      moderate, 24 minor, 36 nit) for 12-10, 11 and 46 (20 minor, 26 nit) for
+      12-11, and 12 and 68 (1 moderate, 26 minor, 41 nit) for 12-12, all exact.
+      Item 3 (retention) held: current Digests span 12-06 to 12-12, seven,
+      matching RETAIN_DATES=7 in archive-journal-content.ts, and #4090 changed
+      12 files, one Digest added plus 11 renames, matching its log; #4047 (13
+      files) and #4064 (14) are consistent too. Prose lengths after stripping
+      links were 242, 180 and 245 words, inside the 100 to 250 limit, though the
+      Skill gives no counting rule and the 12-13 run's three subagents counted
+      245, 289 and 250. I spot-checked 12-12 claims against #4081, #4085, #4082,
+      #4084, #4083, #4073, #4080, #4078 and #4079 and against the sessions
+      behind "owner decided seven issues" and "36 groups, three issues"; all
+      fit. The earlier unverified "86 guide pages re-pinned" in the 12-10 Digest
+      is now confirmed: #4028's body says so and its diff has 86 guide page
+      files. The 12-12 Digest names no merger, so the authorship-marker rule was
+      not exercised. The #4090 verdict comment carries Reviewed: 26716c203,
+      equal to the final head after a second full review forced by a prose-only
+      follow-up. No Digest was deleted or rewritten after merge and no revert
+      mentions digest. Known repeats: the first draft needed wording fixes in
+      three of three runs (about 30 of 30 across notes, partly unverified); git
+      and GitHub docs read after the first command in three of three; an edit
+      during a running gate aborted it on 12-11; the first code-review call
+      lacked the head sha on 12-11 and 12-13. New, nit, n=1: the 12-12 run made
+      a double-background Bash call that was refused and two bad Edits. Idea:
+      add digest.ts check <date> that prints the prose word count by one fixed
+      rule, flags cadence and project words, and checks the footer against
+      gather. No silent failure and no missed invocation; grade stays routine.
+      Next focus: whether the fact-check brief passes the authorship-marker rule
+      when a Digest names who merged or opened something, the red-main path of
+      step 6, and the "worst" lines on 12-10 and 12-12 traced to logged
+      frictions.

@@ -8,11 +8,11 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Dispatched work lands and nothing is left stranded, and the plain-agent
-    fallback now gets used. Its resume guidance contradicts the usual case for
-    isolated builders, and a read-first guard still blocks first dispatches.
+    Keeps helper work from being lost: nothing was stranded and every claimed PR
+    landed. Its fallback for builders that cannot be resumed has not worked in
+    practice, so briefs are still written by hand.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -623,3 +623,49 @@ observations:
       and 7 from raw events, whether a Skill-tool load explains the docsRead gap
       in the nine dispatching runs, and whether the fallback briefs of session
       ending Nv9t lost anything the original builders held.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of 30 runs (12-10T02:07Z to 12-13T00:15Z) plus 10 sessions
+      that did not use the Skill, from log fields, git and gh api; no raw
+      events, so run-level claims are self-reported. The actual SKILL.md edit is
+      018fb9db6 (12-10T16:56Z, the section 6 fallback bullet; the data file
+      named the merge 1069cb1bf), so about twelve early runs are graded on older
+      text. Delivery held: all 45 PR numbers the runs claim (#4025 to #4090)
+      appear as subjects on origin/main, git worktree list shows only the main
+      checkout, so nothing is stranded, and no revert hit dispatch-delivered
+      work. All ten non-users are ruled out: eight dispatched nothing (six
+      harvest runs and the dependabot sweep), and the two that dispatched had
+      the SKILL.md in docsRead and their PRs landed. New, silent failure, minor
+      but repeated: section 6 says that when SendMessage refuses an isolated
+      workflow agent, the plain-Agent fallback applies and entry.json holds the
+      entry and worktree. #4042 persisted entry.json and #4003 was closed on
+      12-11T06:35Z, yet session_013zxzeNv9t6fDBdLPdwV86h (12-11) logged that
+      builders could not be resumed "even with entry.json persisted", and
+      session_013zxzePsrFy938GbujDEaYa (12-12) hand-wrote five plain-Agent
+      briefs because "SendMessage could not resume any of the five". With the
+      12-10 and 12-09 refusals that is five of five isolated clear-backlog-build
+      runs. The work landed every time; the cost is hand-written briefs, and one
+      retro says a replacement builder got no copy of the original brief. This
+      repeats the 12-12 note, so it is filed as #4091, naming closed #4003.
+      Hypothesis: the refusal is a harness property of workflow-spawned agents.
+      The same section's "never re-dispatch" contradicts the usual case. New,
+      n=1: the 12-12 PsrF log says a brief asked for a structured final result
+      while a harness note demanded a hand-off tool, so the agent answered
+      twice; section 3 names no single hand-off channel. Known repeats: the
+      dispatch-read guard denied the first Agent call in 7 of 30 runs (two wrote
+      the scratch placeholder literally), but not in the newest runs; docsRead
+      lacks the SKILL.md in 12 of 30 runs although the Skill is in skillsUsed,
+      cause unverified (a Skill-tool load may not be credited); subagent claims
+      relayed unchecked in three runs; ledger-only PRs of 37 files cost two
+      review agents about 180k tokens in two runs; the Stop hook demanded
+      closure mid-run in four to five of seven matching runs. Section 5: nothing
+      stranded in any run. Sections 2 and 7 cannot be graded from logs; section
+      7 was not exercised. Prior next-focus answers: the docsRead gap is still
+      unsettled from logs, and whether fallback builders lost the original brief
+      is unverified. Idea: say in section 6 that SendMessage has refused every
+      isolated clear-backlog-build builder, so go straight to the clear-backlog
+      section 3 fallback, or add a script that prints each fallback brief from
+      entry.json. Grade stays essential; no new evidence moves it. Next focus:
+      sections 2 and 7 from raw events, whether fallback builders lost the
+      original brief, and whether the SubagentHandback hand-off clashes with
+      section 3's "final message".

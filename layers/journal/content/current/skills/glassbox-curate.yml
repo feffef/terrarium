@@ -16,12 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    It makes sound choices about when to write and when to stop, and past
-    deliveries still stand. An item only the owner can settle is never moved
-    aside, so every run would repeat the same check, and edits after review
-    sometimes skip a second claim check.
+    Delivers reviewed, gated guide improvements and stops cleanly when nothing
+    is left to do. A leftover question for the owner is never moved aside, so
+    later runs re-read it, and one step is skipped on quiet runs.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -612,3 +611,44 @@ observations:
       owner decision with a one-line page commit before stopping. Next focus:
       whether the next scheduled runs re-spend time on the unmoved ARIA item or
       move it, and whether runs after #4046 used changed.ts at step 7.4.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of session_013zxzeSkiiLHBcDvEgeXDhV (12-10, PR #4029),
+      session_013zxzeTHDGXw9P4WMr5JcEN (12-11) and
+      session_013zxzeRNgNaERtTDVnsJG1s (12-12), read in full. SKILL.md on
+      origin/main is byte-identical to d400070bf; the 12-10 run started on the
+      pre-prune text and before changed.ts (#4046), the other two on the current
+      text. Role and gist are current. Delivery held: #4029 merged
+      12-10T15:18:20Z by the owner, as rule 6 requires, with commits 2419db663
+      and 351de039f on main and 32.scrollable-regions.md present; its comment
+      reads "safety-gate green on 351de039f" and the gate check-run succeeded.
+      The 12-11 and 12-12 runs opened no PR and edited nothing (the memory page
+      was last touched by 351de039f on 12-10). No later commit reverted the
+      page. Watch for: item 1 (second claim check or code-review before merging)
+      held vacuously, as the owner merged and the Standards and Spec reviews
+      ran. Item 2 failed for 12-10, a repeat of #3876: the summary says "late
+      wording fixes were applied by hand with no second claim check" and the
+      last three files, six lines got only an own read; undeterminable for the
+      other runs. Item 3 held. Item 4 held with a caveat: 12-10 stopped after
+      1333 s on "no other item left" though its own new weak-spot bullet
+      remained. Item 5 failed for 12-11 and 12-12, the second sighting: neither
+      run moved the one remaining item, the ARIA weak spot at index.md line 39,
+      although step 2.2 says step 7 deletes or moves an owner-only item and step
+      7 never runs on a no-pick stop; each run spent about a minute re-reading
+      it. This is filed as #4092. Item 6 could not be told (no run had an
+      argument). Item 7 held: glassbox-content.md was read on 12-11 and 12-12
+      and arrived by hint on 12-10, and the 12-10 Standards review still caught
+      time words. New silent failure, minor: the 12-12 run knowingly skipped
+      step 1's whole-guide index read, which says "Never skip or shorten", and
+      logged it as a nit; the 12-11 run read everything and logged the cost, so
+      runs diverge on this step (the same skip was recorded on 12-08). Repeats:
+      the step 7.4 post-review recheck skipped on 12-10 (#3876), the provenance
+      guard blocking a body written in the same call, and writer-brief findings
+      repeating Standards findings (with a logged idea for a checked-in writer
+      brief). Prior next-focus answers: the unmoved ARIA item was re-spent on
+      12-12 (57 s); no run since #4046 has had a PR, so changed.ts is still
+      untested. Idea: in step 2.3, when only owner-answer items remain, move
+      them to Waiting for owner decision with a one-line commit before stopping,
+      and defer step 1's index read until step 2 finds a pickable item. Grade
+      stays routine. Next focus: whether any run after #4046 used changed.ts at
+      step 7.4, and whether the ARIA item has been moved or answered.

@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    It files well-formed ideas for owner approval and keeps the issue list read
-    cheap. Its check that an idea is not already built can miss a feature that
-    works a different way, and it has re-filed one already dropped.
+    Files well-formed, still-unbuilt ideas as Seedlings with accurate claims and
+    no duplicates. The newest stop and search rules look right on one run, and
+    agents still read the git and GitHub docs late.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -591,3 +591,46 @@ observations:
       and drop or enforce the 30-cluster stop. Next focus: the bodies of #4018
       to #4021 and #4043 to #4045 against the code, whether #4059 renders a
       visible cue, and issues closed as not planned searched by body.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of session_013zxzePLf2aREFdFCkCrARH (12-10, 38 clusters, 3
+      Seedlings), session_013zxzeS4bDjXEodLw3g5pqK (12-11, 37 clusters, 5) and
+      session_013zxzeNeMcKVFnz1y5Q3Lyj (12-12, 36 clusters, 3). The 12-10 and
+      12-11 runs used 547f9c3eb; the 12-12 run is the first on 0e9e93ebc, whose
+      merge 544b51173 (#4082) searches for the visible behaviour in Unbuilt and
+      drops the 30-cluster stop, leaving only quota or list exhausted. No revert
+      since 11-29. Watch for: item 1 (stop reason) held with a caveat: 12-10
+      says "stopped: list exhausted", 12-12 never writes the form but says the
+      quota of ten was never reached, 12-11's outcome line is garbled and names
+      none, and the checks files are not in the logs, so no stop line is
+      directly verified. The item still lists "30 clusters checked", which the
+      text no longer says; the owner may update it. Item 2 (Seedlings exist and
+      are well formed) held: gh api on all eleven (#4043 to #4045, #4059 to
+      #4063, #4087 to #4089) shows the session header on line one,
+      ready-for-human and an area label, a Seedling: title; I read #4087 to
+      #4089 in full and spot-checked claims against origin/main (how-it-works.md
+      has no "Goal reached", FigureGallery.vue line 52 has minmax(84px, 1fr),
+      the Inventors index builds its line from funded and unfunded only). #4062
+      is closed not_planned (the Blog index feature already exists, the one
+      built-feature miss, already fixed) and #4065 is closed completed. Item 3
+      (no whole issue-list read) could not be told: the 12-12 friction says the
+      digest lists titles only, so 300 issues were fetched into a file and
+      grepped, with 9 Read calls against 37 Bash calls; whether the 685-line
+      digest went through Read needs session events. Item 4 (no duplicates) held
+      on titles; not-planned issues were still not searched by body, and #4089
+      correctly extends the open #3931. Yield was 3 of 36, 5 of 37 and 3 of 38
+      with no retro Seedling, each with a stated reason. The first run on the
+      new Unbuilt wording filed three Seedlings and no already-built idea turned
+      up, so the test is plausibly working (n=1). Role and gist: SKILL.md
+      changed in the window; the gist and role still match step 4, with the nit
+      that the role omits the retro Seedling. Repeats: GitHub or git docs read
+      after the first command in three of three runs (the third consecutive
+      audit), the 12-11 run piped check output through head against step 3
+      (n=1), hand-built greps printed 43 KB on 12-11, a merges listing printed
+      664 lines on 12-10, and check-clusters count errors. Unverified, carried:
+      #4059's cited StoresLanding.vue lines. Idea: name git-conventions.md and
+      github-integration.md in step 3's first gh and git line, since the hook
+      only nudges afterwards. No silent failure and no missed invocation; grade
+      stays routine. Next focus: whether the digest went through Read or Bash
+      (session events), the bodies of #4018 to #4021 and #4059 to #4061 against
+      code, and not-planned issues searched by body.

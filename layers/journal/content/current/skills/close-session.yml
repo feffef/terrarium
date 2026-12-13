@@ -8,19 +8,12 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Every session in the window logged its work and finished, with the log
-    landing shortly after the last merge. Whether it also runs a look-back at PR
-    open cannot be checked from logs.
+    Sessions reliably end with a log on main shortly after the last merge. Its
+    look-back step leaves no trace to check, and a session waiting on a human
+    merge can log itself complete too early.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Human-prompted closure repeated (session_013zxzeRkv6UCWJtPmJ68h32: PR
-      #2750 merged 01:01Z, log completed 07:15Z after a nudge; also 10-04,
-      10-12, 10-13, 10-23). Contract held (friction recorded, final status
-      right). No orphaned sessions: both candidates resolved (#736, #1063).
-      Grade unchanged.
   - date: "2026-11-07"
     note: >-
       Behaviour check, 10 sessions delivered, no orphan. Human-prompted closure: session_013zxzeQDfNNTXpQYQtt9saY (frictions-to-fixes 2026-11-06) ignored three close-session hints until the owner prompted; PRs unaffected. Earlier one is session_013zxzeRkv6UCWJtPmJ68h32 (#2772). Grade unchanged.
@@ -578,3 +571,46 @@ observations:
       which fits ADR-0027. Next focus: transcript-level event order at PR open
       in the 16 runs with no log between PR creation and first merge, and
       whether step 2 runs at all.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of all 34 runs in the Runs list (12-10T02:07Z to
+      12-13T00:15Z; the audit counted 34, not 32), from logs, git and gh api,
+      with no transcripts. SKILL.md was last changed in 416f75c0c on 12-03,
+      before every run, and the Changes list does not touch it, so role and gist
+      were not re-read. Delivery held in 34 of 34: every log has at least one
+      journal(sessions) commit on origin/main, 33 are completed and one
+      (session_013zxzeSkiiLHBcDvEgeXDhV, glassbox-curate, 12-10) is in-review.
+      None carries a human-prompted marker and none has a blocker or major
+      friction; the four moderate frictions concern late docs reads, builders
+      that SendMessage could not resume and a 37-file ledger PR's review cost,
+      not closure. All 34 list close-session in skillsUsed and 33 also list
+      log-session; session_013zxzePRnbCWsqizQ7188xC lists only close-session
+      although its log landed with six commits, the known skillsUsed accounting
+      gap. Twenty-five runs name PRs, 46 distinct, and gh api shows all 46
+      merged. In 23 of those 25 the last log commit follows the last merge by 16
+      to 80 seconds (for example #4090 merged 00:26:46Z, log 00:27:13Z). Twelve
+      of the 25 have a log commit between first PR creation and first merge; for
+      the other 13 whether close-session ran at PR open needs transcripts, the
+      same open question as the last six notes. No revert or rewrite in two
+      weeks beyond prune commits of 12-03. Step 3's scorecard signals: this
+      run's own scorecard shows no orphaned sessions (orphan scan ran, 161
+      sessions with a session id against 98 merged PRs and 64 issues), no
+      suppressions and no human-prompted or rescued closures. New finding,
+      minor: session_013zxzeNnnNYWYaqAx4vXGzg (12-12 frictions-to-fixes) is
+      logged completed while its summary ends "Open: #4073 waits for a human
+      merge"; SKILL.md says completed once the PR merged, and the same situation
+      in the glassbox-curate run used in-review correctly. #4073 merged
+      12-12T12:43:59Z, so the log is honest but stale, and the Skill does not
+      say which status fits "my work is done, a human merge remains";
+      log-session's note records the same case. Known repeats: step 2's
+      look-back leaves no mark, so 34 of 34 runs are untestable on it and a
+      zero-friction log looks like a skipped one; late git-conventions or
+      github-integration reads in two runs; builder resume failures belong to
+      clear-backlog and dispatch-subagents. No missed invocation: the
+      did-not-use-it list was empty. Idea kept: fold step 2 into step 1 as one
+      sentence and cut its bullet list, since nothing records or checks it
+      (ADR-0027), and optionally add to step 3 that a PR awaiting a human merge
+      means status in-review. Grade stays essential. Next focus:
+      transcript-level event order at PR open in the 13 PR runs with no log
+      between creation and first merge, whether step 2 runs at all, and whether
+      the step 3 signals still hold.
