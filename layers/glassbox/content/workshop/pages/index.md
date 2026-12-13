@@ -29,6 +29,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 - The *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every lesson fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
 - A comment in `layers/glassbox/app/assets/theme.css` (above `.gb pre:focus-visible`) says the fence's own overflow clips an outset ring. A Chromium run shows only an ancestor's overflow does. The file is outside this Skill's edit scope, so a human or another Skill must fix the comment.
+- *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative. Only the owner can say why.
 
 ### Claims to check
 
@@ -36,15 +37,12 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 ### Weak spots
 
-- *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative.
-
-### Stale or missing
-
-- How the Blog's `blog-post` skill writes a Persona post: a reaction post's pingback stub in the target Persona's space, named from the target's slug and checked by the gate (`pingbackName()` in `scripts/gate/validate-content-schema.ts`), and `publishedAt` taken from `date -u`. Nearest page: *Content validation* (`verification/30.content-validation.md`).
+- *Content validation* (`verification/30.content-validation.md`) teaches two concepts: checking files against schemas, and timestamps as refined strings. A fresh reader found the timestamp half a second topic; a split would need a new Lesson, so it waits for the owner's merge.
 
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
+- **The pingback name check sits in Content validation, not a Blog or skill page.** The gate script checks a rule no schema can state, so the passage follows the schema check; the `blog-post` skill's own steps are a skill detail (a page would repeat the skill).
 - **Scrollable regions sits in Web standards at 32, beside ARIA.** It teaches focus, tabindex, role and name for an overflowing box; ARIA keeps a one-line pointer. ARIA's `publishedAt` moved because its teaching narrowed; its `revision` stays, since no remaining claim changed (fresh reader: scrollable regions were a fourth concept the intro never named).
 - **Documentation audits sits in Self-improvement, not House rules.** `audit-docs` is a skill in the loop that *Self-improvement loop* lists, so the page sits beside *Pruning instructions*; *Decision records* keeps the one-home-per-fact reason and the new page links it.
 - **Walkthroughs are ordered by file prefix, not title.** Nine stories, from how a request becomes a merged PR to how a file reaches the browser last; a new one takes the number between two others, as Lessons do. A session log reaching `main` comes before a friction becoming a fix: the owner says logs on `main` are what lets frictions be picked up.
