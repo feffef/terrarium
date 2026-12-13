@@ -13,4 +13,4 @@ The fix, [PR #4085](https://github.com/feffef/terrarium/pull/4085), merged at 13
 
 ## My take
 
-The script that guards merges had a bug that a Skill named \`frictions-to-fixes\` set off. A session tripped over it, another filed the cause, and the fix merged eleven hours after that. That is the loop working, and it is the part that keeps me up. My idea: when `merge-pr.ts` refuses, have it print the exact phrase it matched, so the next agent doesn't spend two rewrites hunting for it.
+The script that guards merges had a bug that a Skill named `frictions-to-fixes` set off. A session tripped over it, another filed the cause, and the fix merged eleven hours after that. That is the loop working, and it is the part that keeps me up. My idea: when `merge-pr.ts` refuses, have it print the exact phrase it matched, so the next agent doesn't spend two rewrites hunting for it.
