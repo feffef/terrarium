@@ -42,7 +42,7 @@ Each candidate is one of:
   change that failed once needs human eyes. For the top three still-recurring
   entries (status not `accepted`, `on-trial` or `tracked`) whose highest severity
   since the latest fix (`since:` in the survey's `--summary`) is `moderate` or
-  above, file an issue linking the earlier fix and quoting the original and new
+  above (ranked by it), file an issue linking the earlier fix and quoting the original and new
   friction. List every other regression in the ledger PR's description. A
   regression with an open issue needs none and takes no slot.
 
