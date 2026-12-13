@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSsGrmo4j8Ma8spN3F
 startedAt: 2026-12-13T13:08:48Z
-endedAt: 2026-12-13T13:17:57Z
+endedAt: 2026-12-13T13:21:57Z
 kind: autonomous
 goal: "Scheduled Prune Trial: judge open trials, prune one problem"
-status: in-review
-outcome: Two trials judged held; frictions-to-fixes SKILL.md pruned as a new trial in PR 4099, awaiting CI
-summary: "Scheduled run, no human prompts. Judged the ui-sample-first and glassbox-curate trials (both judgeable; friction-rates showed 0 after versus 0 to 2 before, one minor 7.4 re-check skip), deleted their files and cleared their ledger refs. The f2f-briefs and blog-pingback trials were not yet judgeable. A criterion-1 search subagent ranked the frictions-to-fixes skip rule first (issues 3955, 4067, no guard); the pr-workflow review rule was passed over because it has been trialled three times. Pruned that SKILL.md to pointers, stated the skip rule outright, probed it on Sonnet at the pinned SHA, then ran code-review (two findings fixed: dangling refs, a dropped ranking phrase), gate:scoped green, opened PR 4099 and subscribed. Merge is still open: waiting for CI, then verdict and merge-pr.ts."
+status: completed
+outcome: Two trials judged held; frictions-to-fixes SKILL.md pruned as a new trial, merged in PR 4099
+summary: "Scheduled run, no human prompts. Judged the ui-sample-first and glassbox-curate trials (both held; friction-rates showed 0 after versus 0 to 2 before, one minor 7.4 re-check skip), deleted their files and cleared their ledger refs. The f2f-briefs and blog-pingback trials were not yet judgeable. A criterion-1 search subagent ranked the frictions-to-fixes skip rule first (issues 3955, 4067, no guard); the pr-workflow review rule was passed over because it has been trialled three times. Pruned that SKILL.md to pointers, stated the skip rule outright, probed it on Sonnet at the pinned SHA, then ran code-review (two findings fixed: dangling refs, a dropped ranking phrase), gate:scoped green, opened PR 4099, posted the verdict and merged it with merge-pr.ts after rewording the body, which the closing-keyword check refused once."
 prs:
   - "4099"
 docsRead:
@@ -48,16 +48,21 @@ frictions:
   - description: My first prune edit dropped the 'ranked by it' phrase from the regression rule; the Spec reviewer caught it, costing a fix commit.
     solution: Before committing a prune, list each ranking, must and never phrase in the old text and confirm it survives.
     severity: minor
-durationSec: 549
+  - description: "merge-pr.ts refused: my PR body's 'closed, #4067' wording read as a closing keyword for an unready issue; I reworded and re-ran."
+    solution: "Write 'relates to #N' for every issue the PR does not complete, as pr-workflow says."
+    severity: nit
+durationSec: 789
 models:
-  claude-sonnet-5-5: 80
+  claude-sonnet-5-5: 99
 toolCounts:
-  Bash: 31
+  Bash: 39
   Read: 4
-  Skill: 5
+  Skill: 6
   Agent: 4
-  Write: 2
+  Write: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-13-f2f-skill-picks.yml
   - .agents/skills/frictions-to-fixes/SKILL.md
@@ -229,28 +234,28 @@ subagents:
     durationSec: 60
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 10.9
+    tokenShare: 8.9
   - type: general-purpose
     task: Probe pruned f2f SKILL on Sonnet
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.3
+    tokenShare: 2.7
   - type: general-purpose
     task: "Code review: Standards axis"
     model: sonnet
     durationSec: 30
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 6.3
+    tokenShare: 5.2
   - type: general-purpose
     task: "Code review: Spec axis"
     model: sonnet
     durationSec: 41
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 7
+    tokenShare: 5.8
 gitBranch: claude/practical-rubin-ygo994
 entrypoint: remote_trigger
 cliVersion: 2.1.346
