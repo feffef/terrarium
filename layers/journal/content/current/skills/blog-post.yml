@@ -8,19 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Posts, replies and their cross-links land correctly with the claim checks
-    and merges in the right order. Publication times are still hand-typed and
-    have twice been set in the future.
+    Writes and merges one fact-checked, in-character post a day with the review
+    trail intact. Fact-check rounds repeat after small edits, and publication
+    times were hand-typed until a recent fix that is not yet proven.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Unverified, minor: step 9 tally was invented or missing in PR bodies
-      (session_013zxzeQV6Jcqg4jYk2tkwBq 10-27 "54" vs 49;
-      session_013zxzeQFGrFi821yVm6n746 11-01), disclosed both times.
-      Dispatch-read guard blocked the first Agent call in 6 of 7 runs; d1d302476
-      now names dispatch-subagents in step 6, untested.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 13 PRs merged. session_013zxzePitVv4rX66ZhZa4kw (PR #3004) skipped code-review on a reply diff with two added files, disclosed in the PR body only. Single instance, not issued. Grade unchanged.
@@ -586,3 +579,46 @@ observations:
       step 2's PR-body reading, the blind readers' tool calls, whether reply
       claims are checked before the reader, and whether publishedAt is still
       hand-typed next run.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeSTpU37km2jcGXpCeu
+      (12-10), session_013zxzeR4AtQszpWhSZJcxgJ (12-11) and
+      session_013zxzeSsdh35JHzJ7JJoZqX (12-12), read in full from logs, git and
+      gh api; no raw events. All three started before the SKILL.md edits that
+      merged 12-12 (661a9cdff at 13:21Z and d75b4577e at 13:22Z, touching step 7
+      and condensing the pingback-stub naming rule), so all were graded on the
+      earlier text; step 7 now says to run date -u as you write the file and
+      paste its output, never type a time, and that fix is untested. There was
+      no Watch for section and no non-using session. Delivery held. The 12-12
+      David post (#4078, merged 11:21:57Z) and Karen reply with its pingback
+      stub (#4079, merged 11:35:40Z) each have one file or two as expected, a
+      blob equal to the last Fact-checked line, one "My take" heading, a verdict
+      comment before the merge and green gate. Step 12 (fresh reader plus a
+      second reader) and step 13 (learnings and ideas in the log) held. Files
+      from #4030, #4031, #4055 and #4056 (12-10, 12-11) still exist on
+      origin/main and no revert touched layers/blog in 14 days. New observation:
+      on 12-12 both publishedAt values were slightly before the first commit
+      (David 28 s, Karen 45 s), within "never noticeably earlier", while the
+      12-10 and 12-11 runs hand-typed times that landed in the future (23 s and
+      a guessed 11:20:00Z), so two of three runs slipped before the fix. Known
+      repeats: the fact-check was re-dispatched after small edits in all three
+      runs (four dispatches on 12-10, three on 12-11, two extra rounds on
+      12-12); the first code-review call lacked the head sha on 12-12;
+      foreground sleep was blocked on 12-12 and 12-10; merge-pr ran before the
+      verdict comment and refused on 12-11; the retired pull_request_read tool
+      is still named at SKILL.md lines 65 and 84, which no run needed. New,
+      minor, n=1: on 12-12 a fix to a flagged claim was itself equally absolute
+      ("merge script never looks at what a file is for"), costing two extra
+      checker rounds; the Stop hook demanded close-session mid-run while a
+      reader was pending, a hook issue and not the Skill's. Could not tell from
+      logs: step 8's tone line, step 2's reading of five blog PR bodies, step
+      4's overlap grep, whether blind readers stayed to three paths (subagent
+      tool calls of 4 to 5 hint at extras) and whether reply claims were checked
+      before the reader. Role and gist are current: the change was only step 7
+      wording. Idea: step 9 should say to copy the checker's suggested
+      replacement or the original's hedge, and to batch reviewer, reader and
+      checker edits into one commit before a single re-check. No silent failure
+      and no missed invocation; grade stays routine. Next focus: whether the new
+      date -u step 7 is followed on the first run after 2026-12-12T13:22Z, plus
+      the transcript-only items above (tone line, PR-body reading, blind
+      readers' tool calls, claim check before the reader).

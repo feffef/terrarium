@@ -9,19 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    It keeps the Skill Inventory in step with real runs, and its validator
-    rework has dropped since the note-writing script arrived. It still ignores
-    its own length limits, and its first helper dispatches are blocked every
-    run.
+    Produces a clean Inventory update each day, with notes within length and
+    issues filed for repeated problems. It still leans on spot checks of helper
+    reports, and a few role texts run slightly long.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Minor: session_013zxzeRkv6UCWJtPmJ68h32 (11-01) posted #2749 without
-      check-states.ts --text and its summary gives no orphanScan counts (also
-      10-24, 10-25); closure was human-prompted. Runs otherwise delivered (PRs
-      #2555-#2750 merged).
   - date: "2026-11-04"
     note: >-
       Behaviour check, 3 newest runs delivered. Unverified: run of 11-03 (PR #2803) inventoried glassbox-walkthrough, implement-spec and wait-what with zero uses, which earlier runs left out; step 5 is ambiguous about on-disk-only Skills. orphanScan counts missing from the 11-01 summary (repeat). No issue.
@@ -598,3 +591,47 @@ observations:
       order of the glossary read against the first Inventory edit (needs session
       events), whether validate:content actually ran before the 12-11 commit,
       and whether note trimming recurs after any word-limit fix.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeSafjMGBKi5C9SRhWj
+      (12-11, PR #4049) and session_013zxzeSAfMDBJ7SSXKp5uBG (12-12, PR #4069),
+      by a read-only subagent from logs, git and gh api, with no raw events.
+      SKILL.md last changed in d283fc894 (12-10T15:40Z), before both runs, so
+      the file on disk applies. Role and gist are current: the role is 47 words
+      with no ids. Delivery held. #4069 merged as d85770af1 in one commit
+      (3cbfe82fe) touching 10 routine files and 14 Skill entries, all under
+      layers/journal/content/current. A script over that commit found 14 Skills
+      with exactly one 12-12 note, lengths 377 to 444 words, each ending in Next
+      focus, and each auditSummary dated 12-12 and 28 to 46 words. #4049 merged
+      as 556f2ae92 with 14 notes of 433 to 495 words; the log says it trimmed
+      and re-appended four notes over 500, which the final tree cannot show.
+      Issues #4065 to #4068 (12-12) and #4048 (12-11) exist with the right
+      session header on line one; #4067 is still open and ready-for-human, the
+      others are closed, and who closed them is unverified. No revert in the
+      window beyond ordinary Inventory merges. Next-focus results: per-write
+      glossary order and whether validate:content ran before the 12-11 commit
+      both could not be told from logs (the glossary is first in docsRead for
+      both runs; 12-12's summary says validate:content passed, 12-11's log never
+      mentions it). Word-limit trimming did not recur: no 12-12 note exceeded
+      500 and no trim friction appears, though append-note.ts still has no
+      word-count check, so one clean week is not enough to drop the enforcement
+      idea. Known repeats: the dispatch-read guard denied all 15 first Agent
+      calls on 12-11 but nothing on 12-12, where dispatch-subagents was loaded
+      before the briefs, the first clean run after a long streak; SKILL.md still
+      does not name that Skill. Subagent figures were relayed after spot checks
+      only (12-12 friction: "I did not recount the rest"). check-states flagged
+      ordinary prose on both runs. Four roles still exceed 50 words
+      (glassbox-curate 51, harvest 51, prune-trial 52; log-session sits at
+      exactly 50), and nothing enforces the limit. New, from the 12-12 log only
+      and unverified: merge-pr.ts refused twice because its closing-keyword
+      check read "frictions-to-fixes, #4068" as closing an issue; the first
+      code-review call omitted the head sha and was blocked; the Stop hook asked
+      about 15 times to commit an empty stray file; two drafts opened with a
+      placeholder or truncated session id, caught on re-read. Idea kept: extend
+      prune-observations.ts, which already flags notes outside 300 to 500 words,
+      to also flag a role over 50 words and an auditSummary over about 45. No
+      silent failure and no missed invocation; grade stays routine. Next focus:
+      per-write order of the glossary read against the first Inventory edit,
+      whether validate:content ran before the 12-11 commit, whether guard-free
+      dispatch holds on 12-13 and whether note length stays under 500 without a
+      check.

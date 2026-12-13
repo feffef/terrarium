@@ -12,18 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    It clears owner-approved issues into merged PRs and respects what the owner
-    picked. Its helper builders still cannot be resumed, so a fallback carries
-    the work, and its final report is not kept anywhere an audit can grade.
+    Turns approved issues into merged PRs that follow the owner's choices, with
+    logs written before merging. Resuming builders still fails and is worked
+    around by hand, and the final report lacks per-issue lines.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      No new failure, 8 runs. Open points: §1 has no "read dispatch-subagents
-      first" line (guard blocked the first Agent call in
-      session_013zxzeTLLY3FmiXzuBKgc2o); stranded worktrees at close in that
-      run; hand edits after the review cap not re-gated (10-30, 10-31).
   - date: "2026-11-03"
     note: >-
       Behaviour check, 7 runs, 42 of 42 PRs on main, no revert. Read-first
@@ -617,3 +611,46 @@ observations:
       can be graded. Next focus: whether any builder actually read entry.json in
       a fallback run (the real test of #4042), and the final per-issue report
       text.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of session_013zxzePsrFy938GbujDEaYa (12-12), read in full
+      with GitHub and git, plus session_013zxzeP9JQJygLaEvYR28oC,
+      session_013zxzeNmQGmuDt2U5VQtsqx and session_013zxzeNv9t6fDBdLPdwV86h,
+      which the 12-12 note had graded and which were re-read to their headers
+      only. The last SKILL.md commits (dd307ab25, 47a5e9bf3, both 12-09) precede
+      all four runs, so the disk text applies; the only mid-window change is
+      clear-backlog-build.js (#4042). Role and gist are current. Delivery held
+      for the 12-12 run: PRs #4081 to #4085 were created 13:20:59Z to 13:21:06Z
+      with the session header in every body, #4085 (merge-pr.ts, Human-only) was
+      merged by the owner at 13:25:11Z, and the agent merged #4081 to #4084
+      after verdict comments between 13:22:43Z and 13:24:36Z. The first log
+      commit (f7b686799, 13:22:11Z) landed before the first merge, unlike the
+      12-08 run. All eight source issues are by the owner, round 2 was the
+      maximum, and no revert appears since 11-29. Watch for: item 1 (report line
+      per issue matches GitHub) could not be told for the sixth audit running,
+      because the log summary is prose with no per-issue lines, though the
+      states it names match GitHub (#4058, #4065, #4066, #4068 and #4070 closed
+      completed, #4062 closed not_planned, #4067 and #4071 open and
+      ready-for-human). Item 2 (each PR follows the owner's pick) held: #4082
+      cites "Owner picks: Q6a, Q8a", #4081 the approved before and after sample,
+      #4067 the owner's "wait" comment. Item 3 (no Public-built or round-3 PR
+      merged by the run) held. New finding, n=1 and partly unverified: PR #4084
+      edited .agents/skills/blog-post/SKILL.md step 7 while the open trial
+      .agents/prune-trials/2026-12-12-blog-pingback-naming.yml covers that whole
+      file in its territory; the cut commit f4755d8f9 and #4084's builder commit
+      f127510f7 landed in the same minute, the PR body never mentions the trial
+      and the trial has no waived list; the log's ruleUse says "prune trials
+      checked" without a conclusion, and whether the publishedAt sentence counts
+      as covered text is unverified. Repeats: SendMessage could not resume any
+      of five builders, so five plain-Agent briefs were hand-written, the
+      seventh consecutive build run, with no mention of entry.json, so #4042's
+      effect on the fallback is untested here; the ADR-0017 guard blocked a
+      shell-variable body in four of four runs; relayed unverified explore
+      claims (a 20px chip was really 25.6px) forced re-asked questions Q5 to
+      Q16; six review rounds on five small branches found only nits; five
+      parallel gates made shell-reads.spec.ts fail once, passing alone. Idea:
+      have run-summary.ts --state write the per-issue "#N | outcome | PR |
+      merged" lines to a file that close-session's summary embeds. No missed
+      invocation. Grade stays routine. Next focus: the final per-issue report
+      text, whether a builder read entry.json in a fallback run, and the trial
+      territory check on #4084's blog-post edit.

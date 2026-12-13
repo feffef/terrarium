@@ -12,19 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Its documentation sweeps land cleanly and stay landed, though most of what
-    its reviewers propose is rejected. One confirmed fix was again left out with
-    no record anywhere, and the coverage claim is often looser than what was
-    actually read.
+    Finds and fixes stale or wrong docs through gated PRs, and sends rule-file
+    fixes to a human. Fixes have held up, but findings sometimes get miscounted
+    in comments and helper agents re-read unchanged files.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Minor, no damage: 11-01 escalation PR #2758 skipped code-review for its
-      own read of a one-line diff (self-logged); reviewer coverage thin on
-      10-29/10-30 (fixed by #2726; the 11-01 Covered line is unverified).
-      session_01BgQzSd9CmFPiugdXAQh6HW (10-26) not checked.
   - date: "2026-11-09"
     note: >-
       Behaviour check, 7 runs delivered. Unverified: session_013zxzeRYiNjyrjrq8JVWSuu (11-07) log read in-review after its PR merged, so the re-close on merge did not happen; the Stop-hook stale-log flag (797a8a599) landed that day. Grade unchanged.
@@ -605,3 +598,44 @@ observations:
       moving part. Next focus: the checkers' per-finding reasoning (never
       logged), the Inventory entries and Skill pages the skip list starves, and
       whether reviewers B and C, not A, caused the clear-backlog re-read.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeQJqR1GJqa9nmiGriz
+      (12-10, no PR, no edits), session_013zxzeQLimocxtVF6X386Ub (12-11, #4051)
+      and session_013zxzeNbg9EsVpfUMQ1eJnR (12-12, #4075 and #4076). The 12-11
+      and 12-10 runs were re-read from their logs after the earlier note had
+      graded them. All three started before a76baece8 (merged 12-12 13:22Z),
+      which added step 4.1's clause that a CONFIRMED-BUT fix you will not apply
+      goes in the sweep PR body, so that clause is untested; issue #4066 was
+      closed by it. Role and gist are current. Delivery held. #4075 merged
+      12-12T04:16Z with a verdict comment ending "Reviewed: b3bd2e27" and a
+      green gate; #4076 (the only PR on Human-only paths: the ADR-0004 rule
+      files and ADR) waited about 8.5 hours and merged 12:44Z, as step 6.2
+      requires. merged_by is the shared owner login, so a human merge is
+      unverified. No revert in 14 days. Watch for: item 1 (Covered line lists
+      only areas read in full) could not be told and is dead, since no log
+      carries a Covered line and the text no longer asks for one; this is the
+      fourth note saying so, so retire it. Item 2 (no merged fix dropped a rule,
+      condition or exception) held: the midden glossary cut in #4075 kept the
+      curator-authored fact at layers/midden/GLOSSARY.md lines 105 to 107, the
+      guards.md cell now names the script header that holds the placeholder
+      denial, and #4076 only changed "step 5" to "recipe step 5", which resolved
+      a real ambiguity. Item 3 (human-merge fixes go in the escalation PR) held.
+      New, verified, minor: the #4075 verdict comment says "8 findings
+      fact-checked: 5 CONFIRMED, 2 CONFIRMED-BUT, 3 WRONG", which sums to 10;
+      the log summary has the right counts (3/2/3), so step 6.3 was met but the
+      comment was never edited. Cause: findings were merged by edit rather than
+      recounted. New, partly verified, first sighting: the 12-12 subagents
+      re-read five files the previous two runs' skip lists covered with no
+      SKILL.md change since (audit-docs, audit-skills, frictions-to-fixes,
+      harvest and auto-triage SKILL.md); earlier runs overlapped zero or one
+      file. Whether the checker or a reviewer read them is unknown. Repeats:
+      hook-demanded ADR reads came after the edit (12-12: five hints, all read
+      after; 12-11: four, never read); checker WRONG share 3 of 8, 5 of 8 and 1
+      of 1; reviewer coverage thin on 12-11. Idea kept: make the step 1.1 skip
+      list mechanical with a script that prints the last two runs' read lists
+      minus files changed since. The watchFor Covered item is the owner's to
+      retire. No silent failure and no missed invocation. Next focus: the
+      checker's per-finding reasoning (never logged), whether the 12-13 run
+      handles a CONFIRMED-BUT it won't apply under the new step 4.1 clause, and
+      the Inventory entries and Skill pages the skip list starves.

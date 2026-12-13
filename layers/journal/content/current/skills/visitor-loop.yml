@@ -8,17 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-12"
+  date: "2026-12-13"
   text: >-
-    Each run files a real, verifiable finding in the right Tenant and the filter
-    keeps false alarms out. Runs decide some accessibility questions from memory
-    because the shared decisions file is silent on them.
+    Rotates through the sites correctly and files only checked bugs, some of
+    which later got fixed. Each visitor rebuilds the same crawl scripts, and a
+    stale hint in the shared context can still mislead the UI tester.
 observations:
-  - date: "2026-11-02"
-    note: >-
-      Dispatch-read guard blocked the first Agent call in all 6 runs; 9d85a5c5c
-      ("Read first") is untested. Unverified: #2745 dismissed a 16-candidate
-      owner-corrections list in one line.
   - date: "2026-11-05"
     note: >-
       Dispatch-read guard no longer blocked the 11-02 and 11-03 runs after 9d85a5c5c (2 of 2). Minor repeat: step 3's duplicate check is keyword-based
@@ -619,3 +614,48 @@ observations:
       now decide inconsistently. Next focus: the 12-09 and 12-10 ideas and
       learnings tails, the diffs of #4052 and #4055, and the 12-14 homepage
       run's use of the eight-path context.
+  - date: "2026-12-13"
+    note: >-
+      Behaviour check of session_013zxzeRqDo7yuLyEi5kShZF (12-10, journal),
+      session_013zxzeQws8WXDrp6pWb3rSz (12-11, midden) and
+      session_013zxzePRCsM2AbasUFMRhW5 (12-12, tinkerfund), read in full.
+      SKILL.md was last changed in 12-03 (cf6a0d526); the only listed change,
+      context.ts (4dab43dc3, 12-08), predates all runs and does not touch it, so
+      role and gist are current (three sentences, no ids). Rotation was right by
+      date arithmetic: rows 2, 3 and 4 on 12-10, 12-11 and 12-12; 12-13 is the
+      glassbox row. No revert of the Skill in 14 days. Delivery held. #4041
+      (12-10, editor) was fixed by #4052 (merged 12-11T06:58Z, "Explain every
+      Friction Ledger state in the legend"; the diff was not opened and the
+      title fits); #4058 (12-11, UI tester) was closed completed 12-12T13:24Z by
+      #4081 (24px tap area on Midden inline links), which the earlier note had
+      as open; the #3944 amending comment has the header; #3944 and #3950 are
+      still open; the 12-12 run filed nothing and every drop cites a source. All
+      three used close-session and log-session, opened no PR, and logged focus,
+      per-lens yield, filter misses and retros; durations were 280, 382 and 256
+      s. Yield: 12-10 one bug and none from the UI tester across 22 pages; 12-11
+      one filed bug plus one amend, with the Stores doubled-season false
+      positive and the UI tester's aria-current false positive both dropped
+      correctly; 12-12 no bugs from 9, 7 and 5 findings, and the art-text-leak
+      claim dropped after checking the aria-hidden svgs. Findings, all n=1 and
+      minor: the 12-12 run forgot the step 5 retro until after sorting,
+      close-session ran first, the Stop hook refused for a missing log, and the
+      blind visitor then returned its site report instead of a retro (the log
+      suggests asking in step 3); the context file's "merged PRs: none" section
+      came out empty and was hand-patched (friction 2, the same family as
+      hand-built context files); context.ts line 31 still tells visitors the
+      Midden Trench's active chip is a link marked aria-current, which misled
+      the 12-11 UI tester (second sighting of the earlier n=1); decisions.md has
+      no tap-target line, and #4081 has now shipped the 24px rule for Midden
+      inline links so a ruling can be written. Repeats: git before
+      git-conventions.md in three of three (the 12-10 log says the call was
+      right); provenance guard blocking a body path via a shell variable in
+      12-10 and 12-11; foreground sleep blocked in 12-10 and 12-12; every
+      visitor rewrites the same crawl and tap-target scan (12-09, 12-11, 12-12);
+      the open-issues block printed as JSON needing a parse; ideas.ts --match
+      matching whole idea text; briefs lacking a confirmed-already-logged slot.
+      Idea: add scripts/context-file.ts that writes all four context sections
+      with "none" filled in, prints open area issues as "#N title", and makes
+      ideas.ts --match test path and Space only. No silent failure and no missed
+      invocation; grade stays routine. Next focus: the 12-14 homepage run's
+      eight-path context and whether #3950 or #3944 get fix PRs; no bug was
+      measured on a rendered page this window.
