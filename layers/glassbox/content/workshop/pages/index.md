@@ -38,6 +38,10 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 - *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative.
 
+### Stale or missing
+
+- How the Blog's `blog-post` skill writes a Persona post: a reaction post's pingback stub in the target Persona's space, named from the target's slug and checked by the gate (`pingbackName()` in `scripts/gate/validate-content-schema.ts`), and `publishedAt` taken from `date -u`. Nearest page: *Content validation* (`verification/30.content-validation.md`).
+
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
