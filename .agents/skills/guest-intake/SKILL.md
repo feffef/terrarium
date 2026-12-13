@@ -135,7 +135,7 @@ through a series of issues, each escalated or declined in turn (issue #604).
 
 ## Concurrency — the `guest-in-flight` marker
 
-Same marker and rationale as `guest-build`'s "Concurrency" section (issue #570, the near-miss it fixes); read it for the story and the staleness handling. `scripts/github/guest-label.ts` is the single home for the label name and window. `guest-intake`'s claim/release timing is narrower than `guest-build`'s, since intake acts per bounded step, not per whole issue:
+Same marker, rationale and staleness handling as `guest-build`'s "Concurrency" section (issue #570); the label name and window live in `scripts/github/guest-label.ts`. Intake's claim/release timing is narrower, since it acts per bounded step, not per whole issue:
 
 - **Claim it before acting.** The moment you're about to take the one bounded
   step for an issue (post the next question round, the reframe proposals, the
@@ -163,8 +163,7 @@ Same marker and rationale as `guest-build`'s "Concurrency" section (issue #570, 
    issue only surfaces when a guest has written since the last intake action).
    Each issue is at exactly one stage: ask the next round, post the reframe
    proposals, post the confirmation summary, green-light, or escalate. Claim
-   `guest-in-flight` first (see above), post **one** comment (ADR-0017 header
-   only), then apply the resulting label set — including dropping the
+   `guest-in-flight` first (see above), post **one** comment, then apply the resulting label set — including dropping the
    marker — in one `issue_write` call.
 3. **Report** a one-line-per-issue roll-up (`#N | stage | action`).
 
