@@ -1,6 +1,6 @@
 ---
 name: frictions-to-fixes
-description: Mine the Journal's session-log frictions and ship fixes autonomously — keep the Friction Ledger and merge it to main in its own PR every run, pick up to 10 per run, have a design agent design each fix and assess its risk, dispatch the safe ones to Sonnet impl agents as gated PRs and file the rest as issues, then review-and-merge the PRs yourself, escalating only genuinely high-risk changes to humans.
+description: Mine the Journal's session-log frictions and ship fixes autonomously — update the Friction Ledger, pick up to 10 frictions, have a design agent design each fix, dispatch the safe ones to Sonnet impl agents as gated PRs, file the rest as issues, then review and merge the PRs yourself, escalating only genuinely high-risk changes to humans.
 disable-model-invocation: true
 ---
 
@@ -8,13 +8,11 @@ disable-model-invocation: true
 
 Sessions log the **frictions** they hit (ADR-0009). This run retires the worth-fixing
 ones without a human: subagents survey, design and build; you decide, review and
-merge. Escalate only a genuinely high-risk change. Prefer a fix that deletes
-something over one that adds a mechanism (CLAUDE.md, "Keep it short").
+merge. Prefer a fix that deletes something over one that adds a mechanism.
 
-Three kinds of PR: the **ledger PR** (§5, every run), **fix PRs** (§6–§7: one per
-code fix, one for all doc fixes) and the **closing ledger PR** (§8). Work on the
-session's branch until §6. A brief goes to its agent verbatim (pasted or by
-path) with its `{…}` values filled.
+PRs: the **ledger PR** (§5, every run), **fix PRs** (§6–§7: one per code fix, one
+for all doc fixes) and the **closing ledger PR** (§8). Work on the session's
+branch until §6. A brief goes to its agent verbatim with its `{…}` values filled.
 
 ## 1. Survey
 
@@ -41,22 +39,25 @@ Each candidate is one of:
   `LEDGER_HORIZON_DAYS`, `layers/journal/app/utils/ledger.ts`), pick it up in §3
   or escalate.
 - **regression** (its fix merged, then the friction came back): never pick it; a
-  change that failed once needs human eyes. File an issue linking the earlier fix
-  and quoting the original and new friction, for the top three still-recurring
+  change that failed once needs human eyes. For the top three still-recurring
   entries (status not `accepted`, `on-trial` or `tracked`) whose highest severity
   since the latest fix (`since:` in the survey's `--summary`) is `moderate` or
-  above, ranked by it. List every other regression in the ledger PR's
-  description. A regression with an open issue needs none and takes no slot.
+  above, file an issue linking the earlier fix and quoting the original and new
+  friction. List every other regression in the ledger PR's description. A
+  regression with an open issue needs none and takes no slot.
 
 ## 3. Pick up to 10
 
 Take the survey's ranking and grouping (adjust a grouping, don't re-rank). Pick
 from never-fixed candidates and idle open-already ones you take on, up to 10 or
-the Skill argument's lower count, preferring entries with a `major` or `blocker` occurrence.
-Skip a lone low-severity one-off, anything an ADR defers, and an entry whose
+the Skill argument's lower count, preferring entries with a `major` or `blocker`
+occurrence.
+
+Skip only a lone low-severity one-off, anything an ADR defers, or an entry whose
 latest ledger note is a `design: … dropped` (or no-change) note with no
-occurrence newer than it. Each pick names its
-ledger entry (or window friction), its sessions and one line on why it earns a fix.
+occurrence newer than it. Any other candidate is picked until the cap: "rarely
+yields a fix" is not a reason to skip. Each pick names its ledger entry (or
+window friction), its sessions and one line on why it earns a fix.
 
 ## 4. Design the picks
 
@@ -91,9 +92,9 @@ was picked.
    for a filed one); for a dropped fix, `--note "<date> design: <solution>
    dropped: <reason>"` with the status unchanged; then run
    `pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts`.
-4. **Open the ledger PR**: review by `docs/agents/pr-workflow.md`'s simple-change
-   test, `pnpm gate:scoped` on the final head, push, open, land by that doc's
-   recipe once CI is green. §6 does not wait for it.
+4. **Open the ledger PR** by `docs/agents/pr-workflow.md` (its review and
+   simple-change test, `pnpm gate:scoped`, then the recipe once CI is green).
+   §6 does not wait for it.
 
 A dispatched fix gets no issue (its merged PR is the record): carry its problem,
 evidence and design into §6's brief and the PR description.
@@ -116,15 +117,12 @@ You are the reviewer: every fix PR ends merged, escalated or abandoned, never
 just pushed (ADR-0003). For each branch handed back:
 
 1. A red gate is never mergeable: resume the agent to fix it.
-2. Review the diff before opening the PR (`dispatch-subagents` §3, "Scope and
-   trust"): it implements the §4 design, follows conventions and stays on a safe
-   surface. Run `code-review` with the call `verdict-line.ts --review-call`
-   prints, unless it is a simple change (`pr-workflow.md`). A doc branch must
+2. Review the diff before opening the PR, by `pr-workflow.md`: it implements the
+   §4 design, follows conventions and stays on a safe surface. A doc branch must
    also survive `audit-docs`; a fix that would be its next finding goes back.
 3. Push and open the PR yourself, with problem, evidence and design in the
    description; `Closes` the issue if the fix came from one.
-4. Post your review as a PR comment before any merge (`pr-workflow.md`, recipe
-   step 4).
+4. Post your verdict before any merge (`pr-workflow.md`, recipe step 4).
 5. Decide: **merge** a clean low-risk change by the recipe; **send it back**
    (resume the agent, review the new commits, push, decide again) when the agent
    can fix the findings; **escalate** only when the diff meets an ADR-0004
@@ -149,6 +147,6 @@ the ledger PR, through `ledger-set.ts`:
 
 With no fix PR, skip this PR and still log.
 
-Then invoke `close-session`. Among the frictions, include the subagents' own, and
-name each place this Skill or its briefs were confusing or contradicted
-themselves, and each step hard to follow with this run's data.
+Then invoke `close-session`. Log the subagents' frictions too, and each place
+this Skill or its briefs were confusing, contradicted themselves or were hard to
+follow with this run's data.

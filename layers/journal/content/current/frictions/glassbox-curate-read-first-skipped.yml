@@ -2,7 +2,7 @@ name: glassbox-curate-read-first-skipped
 surface: safe
 summary: Glass Box curate runs edited or dispatched before reading the Skill's required first reads (glossary, QUALITY.md, the Subject's pages), and the Spec reviewer found the gap.
 cause: "The glassbox-curate Skill lists the Glass Box GLOSSARY, QUALITY.md (Lenses) and the Subject's pages to read first; runs skip or truncate them, leave pagesRead short, and a reviewer names the unread pages. Signals: 'never opened QUALITY.md', 'pagesRead was short', 'skipped the curate Read step', 'short of the Skill's read-the-Subject step'. Since PRs #2929 and #2944 (2026-11-07) the Skill reads the Subject first, in full, with orient.ts --subject printing its pages and the pagesRead lines. Since PR #3001 (2026-11-09) SKILL.md states the Subject read as a Done-when."
-status: on-trial
+status: open
 ref: "Prune Trial opened 2026-12-10 (.agents/prune-trials/2026-12-10-glassbox-curate.yml): territory .agents/skills/glassbox-curate/SKILL.md"
 related:
   - entry: governing-doc-read-after-draft
@@ -11,6 +11,7 @@ related:
     rule: The skipped steps are the build, check or loop steps, not the required first reads.
 notes: |-
   2026-11-14 survey: issue #3226 closed not planned 2026-11-13: owner decision (clear-backlog): leave the Skill as is; one post-#3001 skip, caught by the Spec review; no mechanical pagesRead check. Reopen on another skip with a single-Subject focus.
+  2026-12-13: glassbox-curate prune trial judged and held: before 1/122 and 2/122, after 0/17; only a minor 7.4 re-check skip (2026-12-13).
 fixes:
   - pr: 2929
     date: "2026-11-07"
