@@ -69,5 +69,4 @@ transition) needs its timeout raised per-call —
   everything. A narrowed run never shows that a
   failure is pre-existing: `docs/agents/verifying-ui-changes.md`.
 
-Both are part of the safety gate (ADR-0004); the steps live in `package.json`'s `gate`,
-`scripts/gate/gate.ts` and the CI action, which must agree (ADR-0026).
+Both are part of the safety gate (ADR-0004; its steps and where they live: ADR-0026).
