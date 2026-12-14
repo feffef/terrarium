@@ -13,16 +13,6 @@ fixes:
     date: "2026-10-25"
     summary: "Its git-conventions section now also covers a git add of an ignored path and a commit given both -m and -F, and says to read git log -1 before the gate."
 occurrences:
-  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
-    date: "2026-11-28"
-    severity: nit
-    description: "I chained git add -A, git status and a file write in one Bash call, against git-conventions (each state-changing git command in its own call). Nothing broke."
-    solution: "Run git add in its own call."
-  - session: session_013zxzeSjSaBBU2LWJNdDRS2
-    date: "2026-11-28"
-    severity: minor
-    description: "Chained git add, diff, checkout and rm in one Bash call before reading git-conventions.md, against its own one-state-changing-command-per-call rule."
-    solution: "Read git-conventions.md before the first git write; the late hint arrived after the chain ran. Outcome was fine."
   - session: session_013zxzeQM191CgBMhHnXaje8
     date: "2026-12-03"
     severity: nit

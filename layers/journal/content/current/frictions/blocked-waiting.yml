@@ -9,8 +9,6 @@ ref: "issue #1499 closed 2026-10-12 by PR #1825, but #1499 is the worktree-isola
 related:
   - entry: double-background
     rule: "The call is run_in_background: true plus a trailing & or nohup."
-  - entry: subagent-background-guard-refuses-wait
-    rule: A subagent's background or Monitor call was refused by the subagent guard, with a long gate to outlast.
 notes: |-
   2026-10-20 design: a CLAUDE.md clause (end your turn; the notification wakes you) dropped: the guard denials already name the alternative, each occurrence costs a call or two, and the clause would cost words in every session.
   2026-10-25 design: no change: the five later occurrences are all nits that cost one denied call each and recovered by the denial's own message, no guard changed since 10-20, ScheduleWakeup is a harness tool we cannot hide, and the CLAUDE.md clause would still cost words in every session.
@@ -19,16 +17,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeQi2wG6G8UMWa2bHxB
-    date: "2026-11-28"
-    severity: nit
-    description: "Filed issues and read triage-labels.md only after the first issue_write; a foreground sleep was also blocked."
-    solution: "Read triage-labels.md before filing; use Monitor, not sleep, to wait."
-  - session: session_013zxzeRKc5RLgPopxbSw2BT
-    date: "2026-11-29"
-    severity: nit
-    description: "A foreground sleep to wait for the build was blocked, costing a retry and a Monitor setup."
-    solution: "In .claude/skills/visitor-loop/SKILL.md step 1 say to run pnpm build in the background with a log and wait with Monitor."
   - session: session_013zxzeSBrXPCYmTQHuvpY5i
     date: "2026-11-30"
     severity: nit
@@ -144,3 +132,28 @@ occurrences:
     severity: nit
     description: "Chained backgrounding with run_in_background and a trailing ampersand, and used a foreground sleep; both guards refused the call."
     solution: "glassbox-update could say to run long checks with run_in_background alone and end the turn to wait."
+  - session: session_013zxzeNbg9EsVpfUMQ1eJnR
+    date: "2026-12-12"
+    severity: nit
+    description: "Wrote the PR verdict file in the same Bash call as gh api, and chained sleep with a check; the provenance guard and the sleep block each refused once."
+    solution: "audit-docs could point to github-integration.md's rule that the body file is written in an earlier call."
+  - session: session_013zxzeSsdh35JHzJ7JJoZqX
+    date: "2026-12-12"
+    severity: nit
+    description: "Foreground sleep to wait for a subagent was blocked; I needed a Monitor until-loop instead."
+    solution: "Say in dispatch-subagents that a subagent's report arrives as a notification and to end the turn, not to wait."
+  - session: session_013zxzePRCsM2AbasUFMRhW5
+    date: "2026-12-12"
+    severity: nit
+    description: "A foreground sleep to wait for visitors was blocked, and the Monitor schema had to be loaded first; reports arrived by notification anyway."
+    solution: "Say in SKILL.md step 2 that visitor reports arrive as messages, so no waiting command is needed."
+  - session: session_013zxzePvje6ugATK3aGdv44
+    date: "2026-12-13"
+    severity: nit
+    description: "ScheduleWakeup to wait on subagents was blocked by the /loop-only guard; the Skill and my habit offered no hint to simply end the turn."
+    solution: "Say in dispatch-subagents that subagent completions self-notify, so no wait tool is needed."
+  - session: session_013zxzeQBpz4yooES6A5WcmA
+    date: "2026-12-13"
+    severity: nit
+    description: "A foreground sleep and a background command with a trailing ampersand were each blocked by guards; I had to resend them as plain commands or a Monitor-style wait."
+    solution: "None needed; the guards' messages named the fix."

@@ -30,3 +30,18 @@ occurrences:
     severity: minor
     description: "Evidence for unbuilt tests needed many hand-written greps across Tenant code; no script answers whether a symbol or sentence exists."
     solution: "Already tracked as skill-step-hand-scripted in the Friction Ledger."
+  - session: session_013zxzePRCsM2AbasUFMRhW5
+    date: "2026-12-12"
+    severity: minor
+    description: "The open-issues step prints numbers and labels as JSON, so extracting area:tinkerfund issues needed an ad hoc grep, then a Python parse."
+    solution: "Let list-open-issues.ts take --label area:<focus> and print one line per issue (scripts/github/list-open-issues.ts)."
+  - session: session_013zxzeNeMcKVFnz1y5Q3Lyj
+    date: "2026-12-12"
+    severity: minor
+    description: "Step 3 needs issue bodies but the digest lists titles only, so I fetched 300 issues into a file and grepped it by hand."
+    solution: "Let the digest or a helper search issue bodies by keyword (open #3953 covers a related change)."
+  - session: session_013zxzeQQcRpRzknNcsrywJ5
+    date: "2026-12-13"
+    severity: minor
+    description: "Assembling the context file and filling the brief's placeholders took hand-written Python (four sources, two JSON and text formats, three lens variants), about eight tool calls."
+    solution: ".agents/skills/visitor-loop/scripts/: add a script that writes the context file and the three filled briefs from a focus."

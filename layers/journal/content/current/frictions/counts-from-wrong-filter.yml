@@ -17,11 +17,6 @@ fixes:
     date: "2026-11-13"
     summary: "midden-survey lists closed-unmerged PRs with a script that pages completely, replacing the search call and hand paging."
 occurrences:
-  - session: session_013zxzeRqFJ5BGDzBLZemPrH
-    date: "2026-11-28"
-    severity: minor
-    description: "Told the owner subjects.ts was not Human-only after grepping the human-merge rule for the word glassbox, though its paths are globs; also miscounted two positions as 6 and 7 instead of 5 and 6."
-    solution: "Run the list-human-only-paths.ts script instead of grepping the rule, and count items from the file before stating a position; both claims were corrected before the PR."
   - session: session_013zxzeQw13KevejLbyS2zfa
     date: "2026-12-09"
     severity: minor

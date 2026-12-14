@@ -13,16 +13,6 @@ fixes:
     date: "2026-11-20"
     summary: "clear-backlog-build common(b): one sentence says the first turn ends with the structured result and a resume message names the whole hand-off."
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: nit
-    description: "Retro, Spec reviewer: the first review turn returned a structured schema and every resume asked for a JSON file plus one line, so two hand-off formats in one run cost turns."
-    solution: "Use the findings-file format from the first round on, in reviewPrompt() of .claude/workflows/clear-backlog-build.js."
-  - session: session_013zxzeS4TXVZHAe2sotVqf4
-    date: "2026-11-29"
-    severity: minor
-    description: "Retro, reviewers: the findings-file path and shape were given only in the resume message, and the brief names a StructuredOutput tool a reviewer lacked (their claim, unverified)."
-    solution: "Name the findings file path and shape in reviewPrompt() and match its hand-off wording to the reviewer's tools."
   - session: session_013zxzeRUba9NPHECxHvDkdf
     date: "2026-11-30"
     severity: minor
@@ -53,3 +43,8 @@ occurrences:
     severity: minor
     description: "Retro (Spec and Standards reviewers): the first-turn tool list lacked SubagentHandback and the brief's 'return nothing structured again' conflicted with the later re-check's findings-file request (reviewers' reports, unverified in the workflow file)."
     solution: "State the hand-off path once in reviewPrompt() in clear-backlog-build.js."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: nit
+    description: "Retro (Spec reviewer): the brief asked for a structured result while a harness note demanded a hand-off tool, so it answered twice; briefs name no single hand-off channel."
+    solution: "State the single hand-off tool in reviewPrompt() in clear-backlog-build.js."

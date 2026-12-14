@@ -10,11 +10,6 @@ fixes:
     date: "2026-11-11"
     summary: "git-conventions.md: amend covers an unpushed tip commit only, and a stale index is cleared with git restore instead of git reset --hard HEAD."
 occurrences:
-  - session: session_013zxzeTESLEzqQdzHHV4gJj
-    date: "2026-11-29"
-    severity: nit
-    description: "The Spec reviewer's archive dry run was denied by the classifier, so it could not confirm the sweep result independently."
-    solution: "Give a reviewer the sweep output pasted in the brief rather than asking it to re-run the script."
   - session: session_013zxzeSwmim5g8JDGfx85zS
     date: "2026-12-01"
     severity: nit

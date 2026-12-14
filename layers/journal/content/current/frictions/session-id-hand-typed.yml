@@ -8,12 +8,8 @@ related:
     rule: The unchecked value is a path, commit or phrase, not the session id.
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
+  2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
 occurrences:
-  - session: session_013zxzeRuABPzCAHRFWrpMG7
-    date: "2026-11-29"
-    severity: nit
-    description: "Drafted the orphan issue with a made-up session id in the header; caught when I re-read the file before posting, then replaced with the id from the commit template."
-    solution: "The skill could say to read the id from the Claude-Session trailer first, before drafting any GitHub body."
   - session: session_013zxzeQsyEFhvsmncJ9JjnA
     date: "2026-11-30"
     severity: nit
@@ -94,3 +90,18 @@ occurrences:
     severity: minor
     description: "I drafted 14 notes by hand; two drafts had garbled lead sentences (a placeholder session id and a truncated id) that I only caught on a re-read before appending."
     solution: "append-note.ts could reject a note whose text carries an ellipsis inside a session id, and enforce the 300 to 500 word limit as the audit-skills run itself recommends."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: nit
+    description: "First draft of an issue body carried a hand-typed, wrong session id; I caught it on re-reading and replaced it from get_session."
+    solution: "Print the session id in the Skill's own checklist or give a helper that fills the header."
+  - session: session_013zxzeNaVCHngbE318pNXby
+    date: "2026-12-13"
+    severity: nit
+    description: "My first draft of issue #4091 cited a session id I had made up; a grep against the sessions folder caught it before posting."
+    solution: "Have the draft step copy ids from the scorecard, never from memory; check-states could also check ids against the sessions folder."
+  - session: session_013zxzeRM1RNLs9iEVxQMLzd
+    date: "2026-12-14"
+    severity: nit
+    description: "Mistyped this session's id from memory in a commit message and the PR body; the commit hook and the provenance guard each corrected or blocked it."
+    solution: "Copy the id from the guard or trailer text, never retype it."

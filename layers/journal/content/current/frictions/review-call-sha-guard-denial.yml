@@ -7,42 +7,9 @@ ref: "merge-pr-review-args-refusal, fix PR #3591 (the guard that denies the call
 related:
   - entry: merge-pr-review-args-refusal
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
+notes: |-
+  2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
 occurrences:
-  - session: session_013zxzeQi2wG6G8UMWa2bHxB
-    date: "2026-11-28"
-    severity: nit
-    description: "First code-review call omitted the head sha and the guard blocked it; I reran verdict-line --review-call and pasted its args."
-    solution: "Paste the review-call args whole the first time."
-  - session: session_013zxzeSW2vaNGY9ceZ1axaa
-    date: "2026-11-28"
-    severity: nit
-    description: "First code-review call omitted the head sha the guard demands; the Skill text and the update skill do not mention it, only verdict-line --review-call does."
-    solution: "Run verdict-line.ts --review-call before invoking code-review, as pr-workflow step 3 says."
-  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
-    date: "2026-11-28"
-    severity: nit
-    description: "I called code-review with bare origin/main args and the sha guard blocked it, costing one extra call."
-    solution: "Paste the whole verdict-line.ts --review-call output as args the first time."
-  - session: session_013zxzeSjSaBBU2LWJNdDRS2
-    date: "2026-11-28"
-    severity: nit
-    description: "My first code-review call on the merged head omitted the head sha from its args, so the Review-call sha guard blocked it and I repeated the call."
-    solution: "Copy the args that verdict-line --review-call prints whole into the first call, as its own output tells you."
-  - session: session_013zxzeSyRhEu66j1BWWBMGF
-    date: "2026-11-29"
-    severity: nit
-    description: "First code-review call used args origin/main; a guard refused it for naming no head sha, costing one retry."
-    solution: "The Skill's section 7 and pr-workflow could say to paste the verdict-line --review-call output whole."
-  - session: session_013zxzeQopSDyuMpDYX34WH5
-    date: "2026-11-29"
-    severity: nit
-    description: "First code-review call lacked the head sha and the review-call sha guard blocked it; I had to re-run verdict-line --review-call."
-    solution: "Paste the args from verdict-line.ts --review-call whole the first time."
-  - session: session_013zxzeTBTk6VzRUkZr3FP9c
-    date: "2026-11-29"
-    severity: nit
-    description: "First code-review call used args without the head sha and the Review-call sha guard rejected it; I should have pasted the printed args whole."
-    solution: "pr-workflow step 3 could stress pasting the printed args verbatim."
   - session: session_013zxzeR6LrotJhTCAjSLHo5
     date: "2026-11-30"
     severity: nit
@@ -223,3 +190,28 @@ occurrences:
     severity: nit
     description: "First code-review Skill call omitted the head sha and was blocked by the guard; I had to repeat it with the printed args."
     solution: "audit-skills step 6 or pr-workflow could say to paste the verdict-line --review-call output verbatim into the first call."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: nit
+    description: "The review-call sha guard denied my first code-review call, and the provenance guard denied a $VAR body path; each cost one retry."
+    solution: "Paste verdict-line --review-call output whole, and write body paths literally; both are in docs but easy to skip."
+  - session: session_013zxzeSsdh35JHzJ7JJoZqX
+    date: "2026-12-12"
+    severity: nit
+    description: "A code-review Skill call without the head sha in its args was blocked by a guard and had to be redone."
+    solution: "Print the full args line in blog-post step 9/10 (point at verdict-line.ts --review-call) so it is copied first time."
+  - session: session_013zxzeQbaVUGoYEz1G3rTm7
+    date: "2026-12-12"
+    severity: nit
+    description: "code-review call without the head sha was blocked, then a gh api body file written in the same command was blocked."
+    solution: "Paste verdict-line --review-call args whole; write body files in an earlier call."
+  - session: session_013zxzeRSbmc3gvgSSqquLPW
+    date: "2026-12-13"
+    severity: minor
+    description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
+    solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: nit
+    description: "My first code-review call lacked the head sha and the guard blocked it; a heredoc via python also left stray backslashes in the post, found only at a later look."
+    solution: "Run verdict-line --review-call first, and write posts with the Write tool, not shell heredocs with escaped backticks."

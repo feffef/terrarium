@@ -37,13 +37,13 @@ fixes:
     date: "2026-12-10"
     summary: "glassbox-curate gains scripts/changed.ts, which lists each guide line added since the review, and step 7.4 runs it so changed sentences go back through the writer and claim check (relates to #3876)."
 occurrences:
-  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
-    date: "2026-11-28"
-    severity: minor
-    description: "After the claim check I edited several sentences myself (front-door wording, Why bullet) and ran no second claim check on them, which step 6 asks for."
-    solution: "Send fixes through the writer, or run the claim checker again on the changed sentences only."
   - session: session_013zxzeQJ913NvLjmZvyN34w
     date: "2026-12-07"
     severity: minor
     description: "Reworded four sentences after the claim check and dropped prose counts after review without a second claim check, though step 7.4 sends review-driven changes back through 5 and 6.1."
     solution: "The skill could say whether pure deletions or the checker's own smallest corrections skip a second check."
+  - session: session_013zxzeQBpz4yooES6A5WcmA
+    date: "2026-12-13"
+    severity: minor
+    description: "I skipped the second claim check and fresh-reader re-read after review-driven edits at first, as glassbox-curate step 7.4 requires; the Spec reviewer flagged it and I ran a last claim check, but the reader re-read stayed on the first draft."
+    solution: "Make step 7.4's re-check one explicit line in the run-entry skeleton so a fix round cannot skip it."

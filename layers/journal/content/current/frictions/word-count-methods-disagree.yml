@@ -1,0 +1,19 @@
+name: word-count-methods-disagree
+surface: safe
+summary: "Agents counted a text's words differently from the checker or from each other, so text near a word cap was rewritten after the check disagreed. see: counts-not-tallied (a number written from an estimate)."
+cause: "A Skill sets a word cap (Digest prose, audit-skills notes) but names no counting method; the agent, its subagents and the checker (prune-observations, append-note.ts) each count differently, so a text that passes the author's count fails the checker's (245 vs 289 vs 250; seven of 15 notes over 500 by the checker's count) and is rewritten and re-appended. Signals: 'disagreed on prose word count', 'my own word count disagreed with the checker's', 'ran over 500 words by' the checker. see: counts-not-tallied."
+status: open
+related:
+  - entry: counts-not-tallied
+    rule: That entry is a number written from an estimate or memory; here the counting method differs between agents and the checker.
+occurrences:
+  - session: session_013zxzeRSbmc3gvgSSqquLPW
+    date: "2026-12-13"
+    severity: nit
+    description: "Subagents disagreed on prose word count (245 vs 289 vs my 250); the Skill gives no counting method near the cap."
+    solution: "State in the digest Skill how to count words (links stripped) or give a script."
+  - session: session_013zxzeS2RzxKUDtLif6Ctn8
+    date: "2026-12-14"
+    severity: minor
+    description: "Seven of the 15 notes I wrote ran over 500 words by prune-observations' count; append-note.ts accepted them, so I rewrote and re-appended each, and my own word count disagreed with the checker's."
+    solution: "Have append-note.ts reject a note outside 300-500 words by the same count prune-observations uses."

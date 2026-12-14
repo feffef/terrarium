@@ -11,16 +11,6 @@ fixes:
     date: "2026-10-25"
     summary: "dispatch-subagents §3 and clear-backlog-build.js now say run git as git -C <worktree-root>, never cd: the Bash tool keeps its cwd and parallel calls share it."
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: nit
-    description: "A bare cd into a worktree in one Bash call moved the session's working directory there until I cd'd back."
-    solution: "Use git -C and absolute paths for worktree commands, as the Skill says."
-  - session: session_013zxzeRuABPzCAHRFWrpMG7
-    date: "2026-11-29"
-    severity: nit
-    description: "The shell's working directory kept resetting between calls, so several commands ran from a wrong folder or needed absolute paths."
-    solution: "Use absolute paths from the start."
   - session: session_013zxzeNXyPEuBn2xVpZT89c
     date: "2026-12-02"
     severity: minor
@@ -36,3 +26,8 @@ occurrences:
     severity: nit
     description: "A cd into a subdirectory in Bash moved the primary working directory twice, so later relative paths needed care."
     solution: "Use absolute paths or cd back in the same command."
+  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
+    date: "2026-12-13"
+    severity: nit
+    description: "A Bash cd into a content folder carried to later calls, changing the working directory until the harness reset it."
+    solution: "Use absolute paths and git -C instead of cd."

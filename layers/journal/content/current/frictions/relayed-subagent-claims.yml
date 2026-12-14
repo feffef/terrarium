@@ -33,16 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeQi2wG6G8UMWa2bHxB
-    date: "2026-11-28"
-    severity: minor
-    description: "Copied a harvest commit sha (2dc4441d7) from a subagent report into a note without checking it; the Spec reviewer found it wrong and I had to fix and re-gate."
-    solution: "Check each commit id a subagent cites against git before writing it into a note."
-  - session: session_013zxzeRuABPzCAHRFWrpMG7
-    date: "2026-11-29"
-    severity: minor
-    description: "A Spec reviewer found one landing misattributed in the frictions-to-fixes note (a later fix cited as the run's own); I had copied it from a checker report without opening the commit."
-    solution: "Open the commit named for any landing a note cites, before writing it in."
   - session: session_013zxzePYFYFXbny7PXn4DET
     date: "2026-12-02"
     severity: moderate
@@ -103,3 +93,18 @@ occurrences:
     severity: minor
     description: "Most counts in the 14 notes are subagent figures I carried over; I spot-checked the ones that drive issues and the Standards reviewer checked 25 numbers, but I did not recount the rest."
     solution: "Keep marking carried figures as unverified in the note, or give the brief a count script like the digest recount."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: minor
+    description: "The survey's candidate for clear-backlog-workflow-prompt-gaps rested on unverified agent retro claims; the design agent found most stale, so the new entry holds mostly false evidence."
+    solution: "Survey brief step 2.2 should require checking a retro claim against source before opening an entry."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Explore's #4058 question assumed the cause chips were 20px, unverified; the fact-finder measured 25.6px, so the owner answered Q5 on a false premise and I re-asked it as Q16."
+    solution: "Explore should measure or mark a UI size claim unverified in the question itself, and I should check such a claim before asking."
+  - session: session_013zxzeNaVCHngbE318pNXby
+    date: "2026-12-13"
+    severity: minor
+    description: "Subagent claims were relayed after spot checks only (about a dozen of several hundred), so the notes carry many unverified markers."
+    solution: "Ask each subagent in brief.md for a short list of the three claims the parent should verify first."

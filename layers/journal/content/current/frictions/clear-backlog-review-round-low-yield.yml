@@ -11,36 +11,6 @@ notes: |-
   2026-11-23 design: widen small bar / narrow Spec prompt / drop round-1 Spec axis dropped: two sessions with mixed evidence (round 1 found real defects on four branches in NisE); a review-cost policy call for the owner, not a deletion
   2026-11-30 survey: issue #3774 closed not planned 2026-11-29: the owner keeps the current small: true rule; the Standards and Spec pair also helps for instructions, so the cost is accepted.
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: nit
-    description: "Retro on review value: round 1 caught a defect in 2 of 7 branches (journal glossary line read by the wrong agent; --dry-run false positive in the new hook) and only nits elsewhere; the Spec and Standards reviewers of a 25-line gate change re-found two small nits."
-    solution: "Keep the review loop; the evidence shows it catches real defects on logic and Skill-structure changes. A skip for tiny diffs is unproven."
-  - session: session_013zxzePWGjCPCYSLJmPMmmJ
-    date: "2026-11-28"
-    severity: minor
-    description: "Retro, evidence on review value: in this run both review rounds (6 agents, about 510k tokens) found only nits and no defect or spec mismatch on two small, owner-settled changes."
-    solution: "Consider small: true for a change whose brief settles every choice; weigh against the review as a safety net before cutting it."
-  - session: session_013zxzeSjSaBBU2LWJNdDRS2
-    date: "2026-11-28"
-    severity: nit
-    description: "Retro (builder): round-2 reviewers re-raised nits already skipped with reasons in triage.md, such as ideaRows bookkeeping and the hidden single chip."
-    solution: "reviewPrompt() in .claude/workflows/clear-backlog-build.js should tell fresh-round reviewers to skip nits triage.md already refused with a reason (unverified against the file)."
-  - session: session_013zxzeS4TXVZHAe2sotVqf4
-    date: "2026-11-29"
-    severity: nit
-    description: "Retro, round-2 Standards reviewer: round 1 caught real issues (vacuous test, restated constant, listing-only heuristic); round 2 only re-found small nits, one skipped. Spec reviewer: the same for round 2."
-    solution: "Evidence for letting a clean-recheck round 1 with small fix commits skip round 2; see the round-rule friction above."
-  - session: session_013zxzeStBRt2KjgPqdvQfSn
-    date: "2026-11-29"
-    severity: nit
-    description: "Review value, my own assessment: across 5 branches the review round found one real defect (the homepage link reusing find-title broke the smoke selector, found by both reviewers) and otherwise only nits; the doc-only Glass Box branches cost a re-check each for a wording nit."
-    solution: "Keep the loop, since the one defect would have reached CI; let a doc-only branch under 10 lines skip the re-check of nits the builder fixes, via small: true."
-  - session: session_013zxzeNcuZCqA6JsRvGJND1
-    date: "2026-11-29"
-    severity: nit
-    description: "Retro (all three reviewers): on diffs of 1 to 22 lines, a review round found only nits and nothing that mattered; its use was confirming the diff matched the brief."
-    solution: "Weigh keeping the round for small content-only diffs; evidence here is one run, so keep the safety net until more runs agree."
   - session: session_013zxzeSUryRaRk8AQfeo2Cf
     date: "2026-12-01"
     severity: nit
@@ -71,3 +41,8 @@ occurrences:
     severity: nit
     description: "Retro, Spec reviewer: round 1 re-found only small things (a guessed PR number the builder had flagged, a defensive guard); nothing important caught. Brief and picks made checking mechanical (worked well)."
     solution: "Tell reviewers in reviewPrompt() in clear-backlog-build.js that decisions.md known-guess items are pre-flagged; unverified home."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Retro (reviewers): across six review rounds on five small branches, Standards and Spec found only nits; the fixes made were a selector merge, a comment reword and a cut history aside. None found a defect."
+    solution: "Weigh using the small flag or a single Both reviewer for CSS-only and prose branches; keep two reviewers for code. Evidence is one run, so no cut yet."

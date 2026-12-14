@@ -49,21 +49,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: minor
-    description: "Retro from the Spec, Standards and builder agents: the owner's relayed answers ('4c ... 3a') were pasted into every later brief and the agents had to work out they did not apply."
-    solution: "In .claude/workflows/clear-backlog-build.js, send a relayed owner reply only to the branch it names, not to every brief."
-  - session: session_013zxzeSjSaBBU2LWJNdDRS2
-    date: "2026-11-28"
-    severity: minor
-    description: "Retro (builder, Spec reviewer): my brief said a grep found no trigger declaration, but shared/schemas/session.ts:175 declares it; the builder and reviewer each re-searched and a stale comment became an owner question."
-    solution: "clear-backlog-explore should record the file:line of any schema field it reports as missing, so briefs carry the verified location."
-  - session: session_013zxzeSYNKHAFBxfHPQi9Qb
-    date: "2026-11-28"
-    severity: nit
-    description: "My writer brief pinned the page to my own run-entry commit, which is not on main, so the page test failed until the writer re-pinned."
-    solution: "Tell the writer to pin to origin/main's tip (git rev-parse origin/main), never HEAD of the run branch."
   - session: session_013zxzeRUba9NPHECxHvDkdf
     date: "2026-11-30"
     severity: minor
@@ -74,11 +59,6 @@ occurrences:
     severity: minor
     description: "Retro (builder): the workflow's rules() never name the Tenant glossary, so the builder lost one blocked parallel edit and a 203-line read to the guard; the implement SKILL.md also contradicts the brief on skipping code-review."
     solution: "Have rules() say to read layers/<tenant>/GLOSSARY.md before the first edit when files sit under a layer. The builder's claim, unverified by me."
-  - session: session_013zxzeS4TXVZHAe2sotVqf4
-    date: "2026-11-29"
-    severity: nit
-    description: "Retro, builder: the build brief names scripts/gate/list-human-only-paths.ts, which does not exist (real one is under .agents/skills/clear-backlog/scripts); builder skipped it. Builder's claim, brief text unverified."
-    solution: "Correct the path in the build brief in .claude/workflows/clear-backlog-build.js."
   - session: session_013zxzeNz81BcbXf2owP8Uiy
     date: "2026-11-30"
     severity: nit
@@ -129,3 +109,8 @@ occurrences:
     severity: minor
     description: "I sent a resume message naming Spec-r2.json before run-summary.ts --build had written it, so the replacement builder came back with nothing and cost an extra turn."
     solution: "clear-backlog 3 says to run run-summary --build before any resume; follow it literally, or have the workflow write findings files itself."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: nit
+    description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
+    solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."

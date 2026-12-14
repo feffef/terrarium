@@ -10,6 +10,8 @@ related:
     rule: Most findings were WRONG per the checkers, a quality problem not a re-run cost.
   - entry: clear-backlog-review-round-low-yield
     rule: That entry is a normal first review round on several clear-backlog branches finding little; here the change was a tiny push or small follow-up.
+  - entry: reviewer-wording-nit-extra-rounds
+    rule: That entry is reviewers disagreeing on wording so each fix drew another round; here the review cost far more than it found on a small push.
 notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
@@ -18,21 +20,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeSNzFS3pFsxSWmEuYC
-    date: "2026-11-28"
-    severity: nit
-    description: "Code-review's Spec agent flagged nits already known from the fact-check; running it after the checker duplicated work on a one-file diff."
-    solution: "For a one-file post, step 9 could say code-review is the fact-check, or name which of the two a content-only diff needs."
-  - session: session_013zxzeQXqFgSJQrDyLQLxJW
-    date: "2026-11-28"
-    severity: minor
-    description: "Fixing first-review findings made a 12-line follow-up, over the simple-change bar, so a second full code-review round was needed."
-    solution: "Fold review fixes into one commit, and count the follow-up's lines before choosing own-read."
-  - session: session_013zxzeS4TXVZHAe2sotVqf4
-    date: "2026-11-29"
-    severity: minor
-    description: "Round 3 was forced by the mechanical 10-line rule after a small refactor; it found only nits and cost two more reviewer agents."
-    solution: "Let the orchestrator skip round N+1 when all re-checks are clean and the fix commits add no logic."
   - session: session_013zxzeRFQoxg8jrLEQazuFF
     date: "2026-11-30"
     severity: nit
@@ -68,3 +55,8 @@ occurrences:
     severity: minor
     description: "Round 2 ran for three branches because fix commits passed 10 lines; it found only nits, one missing test and a temp-dir leak, costing six reviewer agents. Two 4-line fixes were checked by my own diff read, not the named re-check."
     solution: "Judge whether the 10-line round rule should count only code lines or exclude test-only cleanup; the retro replies carry the evidence."
+  - session: session_013zxzeRM1RNLs9iEVxQMLzd
+    date: "2026-12-14"
+    severity: minor
+    description: "Each prose fix after review changed the head, so code-review ran three times (six subagents), and verdict-line.ts --review-call on verdict-line.ts path was first tried at scripts/gate/ and failed."
+    solution: "Fix known wording problems from the fact-check and a first standards pass before the first review, and name scripts/github/verdict-line.ts in the digest Skill."

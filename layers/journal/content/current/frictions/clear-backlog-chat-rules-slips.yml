@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-09"
     summary: "clear-backlog SKILL.md scopes \"no tool calls\" to the grilling-only wait and ends a turn that only waits on agents with no text."
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: minor
-    description: "Wrote per-agent status lines to the owner (gates passed, re-checks clean) though the Skill says to write none while agents work."
-    solution: "End the turn without text on routine progress; write only for questions, needs-owner, failures and the report."
   - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
     date: "2026-12-08"
     severity: minor

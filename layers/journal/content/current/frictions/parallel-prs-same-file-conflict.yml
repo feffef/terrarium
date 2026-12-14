@@ -9,11 +9,6 @@ related:
 notes: |-
   2026-12-01 design: dropped: clear-backlog's grouping rule is right (the split was a merge-routing choice); sequencing glassbox-curate runs trades throughput for conflicts, a human's choice; cost is one extra gate or review
 occurrences:
-  - session: session_013zxzeSjSaBBU2LWJNdDRS2
-    date: "2026-11-28"
-    severity: minor
-    description: "PR 3771 went conflicting after PRs 3769 and 3770 merged, though the overlap was predicted; it cost a hand-resolved merge, a typecheck, e2e and a second full gate."
-    solution: "When grouping branches that share a file, build them in sequence or merge the sibling first, instead of gating both from the same base."
   - session: session_013zxzeSBrXPCYmTQHuvpY5i
     date: "2026-11-30"
     severity: minor
