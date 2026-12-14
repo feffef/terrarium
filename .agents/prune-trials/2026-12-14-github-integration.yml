@@ -1,0 +1,26 @@
+problem: >
+  docs/agents/github-integration.md was long and kept incident detail while
+  sessions still lost turns on it (ledger entries github-mcp-tools-retired,
+  gh-api-body-path-refused-by-provenance-guard, deferred-tool-name-guessed).
+  Rewritten plainly: same rules and section headings, restatements and
+  asides cut. Chosen after a search subagent this run ranked failed-prose
+  candidates (glassbox-curate, dispatch-subagents, pr-workflow, harvest and
+  log-session were already pruned or enforced); clear-backlog SKILL.md was read
+  and left, as nearly every line is a load-bearing step.
+territory:
+  paths:
+    - docs/agents/github-integration.md
+  keywords:
+    - gh api body forms
+    - deferred tool names
+    - mcp__github__ tool surface
+opened: 2026-12-14
+proven: false
+check: >
+  Damage is a major or blocker Friction where a session lost work or a turn-long
+  detour because a rule this rewrite cut or blurred was gone (a body form the
+  provenance guard refused that the doc no longer spelled out, a deferred tool
+  not resolved, a search or log read that overflowed context, a pending review
+  deleted). Compare the share of sessions in the three ledger entries with
+  friction-rates.ts. NOT damage: a session that used the doc's rules correctly
+  and tripped a guard anyway, or a defect in text this rewrite left unchanged.
