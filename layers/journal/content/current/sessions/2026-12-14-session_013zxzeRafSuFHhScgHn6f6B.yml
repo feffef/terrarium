@@ -1,0 +1,322 @@
+schemaVersion: 1
+session: session_013zxzeRafSuFHhScgHn6f6B
+startedAt: 2026-12-14T13:08:53Z
+endedAt: 2026-12-14T13:24:04Z
+kind: autonomous
+goal: "Scheduled Prune Trial run: judge the f2f-briefs trial, prune one new problem"
+status: in-review
+outcome: "PR 4112 open: one trial judged and deleted, github-integration.md rewritten plainly with a new proven trial"
+summary: "Scheduled run, no human prompt. Only the 2026-12-11 frictions-to-fixes briefs trial was judgeable (find-trial-window.ts). It held: 0/25 sessions logged the covered ledger entry after landing vs 11/121 before (friction-rates.ts), so its file was deleted and the entry reset to open. For the new problem a search subagent ranked failed-prose candidates; four of its five (glassbox-curate, harvest, pr-workflow, dispatch brief) already had trials, and log-session was already lean. I drafted a clear-backlog SKILL.md rewrite, saw it cut only 87 of 2931 words (nearly every line is a load-bearing step), and reverted it. I pruned docs/agents/github-integration.md instead (1503 to 1382 words, same headings), which carries three failing ledger entries and a guard that already enforces its body forms. A Sonnet probe pinned to the post-prune sha passed. code-review found five weakened rules; I restored them and reviewed that follow-up. gate:scoped passed. PR 4112 is open and subscribed; the trial's window starts when it merges."
+prs:
+  - "4112"
+docsRead:
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/prune-trials/2026-12-11-f2f-briefs.yml
+    reason: (read before editing)
+  - path: docs/agents/github-integration.md
+    reason: (read before editing)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: prune-trial
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: brief rules for the search, probe and review agents
+  - name: code-review
+    reason: pre-PR review of the full diff and of the follow-up
+  - name: close-session
+    reason: Session closure
+  - name: log-session
+    reason: this log
+frictions:
+  - description: Ran git status/log and a first Agent call before reading git-conventions.md and dispatch-subagents SKILL.md; the read-first hook and dispatch-read guard denied or reminded me, costing a retry.
+    solution: Read the two CLAUDE.md-named docs at the start of any scheduled run that dispatches agents and uses git.
+    severity: nit
+  - description: Called ScheduleWakeup to wait on a subagent; the loop-only guard blocked it, since a subagent self-notifies.
+    solution: The prune-trial Skill could say once that waiting on a subagent means ending the turn.
+    severity: nit
+  - description: Wrote the PR body file in the same Bash command as gh api; the provenance guard refused it, the exact case github-integration.md warns about, so I wrote it with Write and re-ran.
+    solution: Write the body file with the Write tool before any gh api call.
+    severity: nit
+  - description: First code-review call used bare origin/main as args; the review-call sha guard denied it until I pasted the printed args with the head sha.
+    solution: Paste verdict-line.ts --review-call output whole, without trimming it.
+    severity: nit
+  - description: Drafted a whole clear-backlog SKILL.md rewrite before checking it would cut meaningfully; it saved 87 of 2931 words and was reverted, wasting a long write.
+    solution: Estimate the cut on one section before rewriting a Skill; a step-by-step Skill with a Done-when per step rarely has fat to prune.
+    severity: minor
+  - description: The search subagent ranked glassbox-curate first as 'no enforcement', but the ledger showed it was pruned twice and judged held; I only caught this by reading the ledger and the trial history myself.
+    solution: Give the search subagent the list of past trial territories (git log of .agents/prune-trials) so it skips them.
+    severity: minor
+  - description: The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round.
+    solution: When rewriting plainly, keep each rule's one-clause reason; cut only restatements.
+    severity: minor
+durationSec: 911
+models:
+  claude-sonnet-5-5: 126
+toolCounts:
+  Bash: 47
+  Read: 8
+  Agent: 7
+  ScheduleWakeup: 1
+  Skill: 4
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - docs/agents/github-integration.md
+  - .agents/prune-trials/2026-12-14-github-integration.yml
+  - layers/journal/content/current/frictions/deferred-tool-name-guessed.yml
+  - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
+  - layers/journal/content/current/frictions/github-mcp-tools-retired.yml
+  - .agents/prune-trials/2026-12-11-f2f-briefs.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - docs/adr/0027-prune-trials.md
+  - .agents/skills/prune-trial/SKILL.md
+  - .agents/skills/writing-for-agents/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
+      - rule: .claude/rules/guards.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR, subscribed to it
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran review and gate before the PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session, off the branch
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on the PR body
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: checked territory; judged trial
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Find failed-prose prune candidates
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Find failed-prose prune candidates
+    model: sonnet
+    durationSec: 86
+    toolCalls: 11
+    modelCalls: 8
+    tokenShare: 6.4
+  - type: general-purpose
+    task: Probe pruned github-integration doc
+    model: sonnet
+    durationSec: 12
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Review standards axis
+    model: sonnet
+    durationSec: 41
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 5.3
+  - type: general-purpose
+    task: Review spec axis
+    model: sonnet
+    durationSec: 42
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 5.1
+  - type: general-purpose
+    task: Follow-up review standards
+    model: sonnet
+    durationSec: 20
+    toolCalls: 2
+    modelCalls: 3
+    tokenShare: 2.7
+  - type: general-purpose
+    task: Follow-up review spec
+    model: sonnet
+    durationSec: 11
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.3
+gitBranch: claude/practical-rubin-rv2ntm
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: prune-trial
+ideas:
+  - Make the prune-trial search step read a generated list of every territory ever trialed (path, opened date, verdict) so criterion 1 starts from unpruned prose instead of rediscovering that the top candidates were already pruned.
+landedBy: Stop
