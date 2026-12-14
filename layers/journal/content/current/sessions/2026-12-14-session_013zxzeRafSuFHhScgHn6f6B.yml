@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRafSuFHhScgHn6f6B
 startedAt: 2026-12-14T13:08:53Z
-endedAt: 2026-12-14T13:24:04Z
+endedAt: 2026-12-14T13:28:03Z
 kind: autonomous
 goal: "Scheduled Prune Trial run: judge the f2f-briefs trial, prune one new problem"
-status: in-review
-outcome: "PR 4112 open: one trial judged and deleted, github-integration.md rewritten plainly with a new proven trial"
-summary: "Scheduled run, no human prompt. Only the 2026-12-11 frictions-to-fixes briefs trial was judgeable (find-trial-window.ts). It held: 0/25 sessions logged the covered ledger entry after landing vs 11/121 before (friction-rates.ts), so its file was deleted and the entry reset to open. For the new problem a search subagent ranked failed-prose candidates; four of its five (glassbox-curate, harvest, pr-workflow, dispatch brief) already had trials, and log-session was already lean. I drafted a clear-backlog SKILL.md rewrite, saw it cut only 87 of 2931 words (nearly every line is a load-bearing step), and reverted it. I pruned docs/agents/github-integration.md instead (1503 to 1382 words, same headings), which carries three failing ledger entries and a guard that already enforces its body forms. A Sonnet probe pinned to the post-prune sha passed. code-review found five weakened rules; I restored them and reviewed that follow-up. gate:scoped passed. PR 4112 is open and subscribed; the trial's window starts when it merges."
+status: completed
+outcome: "PR 4112 merged: one trial judged and deleted, github-integration.md rewritten plainly with a new proven trial"
+summary: "Scheduled run, no human prompt. Only the 2026-12-11 frictions-to-fixes briefs trial was judgeable (find-trial-window.ts). It held: 0/25 sessions logged the covered ledger entry after landing vs 11/121 before (friction-rates.ts), so its file was deleted and the entry reset to open. For the new problem a search subagent ranked failed-prose candidates; four of its five (glassbox-curate, harvest, pr-workflow, dispatch brief) already had trials, and log-session was already lean. I drafted a clear-backlog SKILL.md rewrite, saw it cut only 87 of 2931 words (nearly every line is a load-bearing step), and reverted it. I pruned docs/agents/github-integration.md instead (1503 to 1382 words, same headings), which carries three failing ledger entries and a guard that already enforces its body forms. A Sonnet probe pinned to the post-prune sha passed. code-review found five weakened rules; I restored them and reviewed that follow-up. gate:scoped and CI passed; I posted the verdict and merged PR 4112 with merge-pr.ts. The new trial's window starts from that merge; the two other open trials were not yet judgeable."
 prs:
   - "4112"
 docsRead:
@@ -65,17 +65,18 @@ frictions:
   - description: The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round.
     solution: When rewriting plainly, keep each rule's one-clause reason; cut only restatements.
     severity: minor
-durationSec: 911
+durationSec: 1150
 models:
-  claude-sonnet-5-5: 126
+  claude-sonnet-5-5: 143
 toolCounts:
-  Bash: 47
+  Bash: 52
   Read: 8
   Agent: 7
   ScheduleWakeup: 1
-  Skill: 4
-  Write: 2
+  Skill: 5
+  Write: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - docs/agents/github-integration.md
   - .agents/prune-trials/2026-12-14-github-integration.yml
@@ -277,42 +278,42 @@ subagents:
     durationSec: 86
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 6.4
+    tokenShare: 5.6
   - type: general-purpose
     task: Probe pruned github-integration doc
     model: sonnet
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.1
+    tokenShare: 1.8
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 41
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 5.3
+    tokenShare: 4.6
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 42
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 5.1
+    tokenShare: 4.5
   - type: general-purpose
     task: Follow-up review standards
     model: sonnet
     durationSec: 20
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 2.7
+    tokenShare: 2.3
   - type: general-purpose
     task: Follow-up review spec
     model: sonnet
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.3
+    tokenShare: 2
 gitBranch: claude/practical-rubin-rv2ntm
 entrypoint: remote_trigger
 cliVersion: 2.1.346
