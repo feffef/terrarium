@@ -80,3 +80,8 @@ occurrences:
     severity: moderate
     description: "The ledger PR touches 37 files so it fails the simple-change test, costing two code-review subagents (about 180k tokens) on script-written YAML whose own validators already ran in the gate."
     solution: "pr-workflow.md could treat a ledger-only PR as simple when the gate is green, or the Skill name its own review level."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: minor
+    description: "Skill step 7.5 says escalate only on an ADR-0004 exception; whether a deleted prompt sentence counts as untested behaviour is not stated, so I judged it myself and sent a one-line PR to a human."
+    solution: "Say in frictions-to-fixes 7.5 whether a workflow-prompt text edit counts as untested behaviour."

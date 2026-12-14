@@ -32,3 +32,8 @@ occurrences:
     severity: minor
     description: "Edited Glass Box content without reading layers/glassbox/GLOSSARY.md, which the tenant-glossary rule and glassbox-curate step 1 both require."
     solution: "Read the Tenant glossary at the start of any work under layers/<tenant>/."
+  - session: session_013zxzeRNgNaERtTDVnsJG1s
+    date: "2026-12-12"
+    severity: nit
+    description: "Skipped step 1's whole-guide index read and the Lenses section when the memory page showed only one unfixable item."
+    solution: "Have the Skill say step 1's index read may wait until step 2 finds an item, so an empty backlog costs less."

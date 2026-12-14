@@ -41,3 +41,8 @@ occurrences:
     severity: minor
     description: "Pick 11a (add a move option to ledger-set.ts) assumed none existed; prune-friction-ledger.ts --move did, costing a build start and an extra owner question."
     solution: "The investigator brief for a pick that adds tooling must first grep the scripts for an existing one."
+  - session: session_013zxzeQ2NxVUMSmQtY936zE
+    date: "2026-12-12"
+    severity: minor
+    description: "My first fix of the false blocking-hooks claim ('usually', 'Most') came from a crude grep and was still false (5 of 13 guards); only the Spec reviewer caught it, costing a second commit."
+    solution: "Count the guards with exported registries (git grep at the commit) before choosing the quantifier."

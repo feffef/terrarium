@@ -34,3 +34,8 @@ occurrences:
     severity: nit
     description: "check-states flagged one of my own note sentences as a wrong issue state (a close of a ticket written next to the word open); I reworded it and re-ran."
     solution: "Reword the flagged sentence at drafting time; the checker already says to."
+  - session: session_013zxzeS2RzxKUDtLif6Ctn8
+    date: "2026-12-14"
+    severity: nit
+    description: "check-states.ts flagged two ordinary phrases (a closed issue cited near an open one) as state mismatches; I reworded both."
+    solution: "Known: make check-states skip a state word that is not adjacent to the number it names."

@@ -103,3 +103,18 @@ occurrences:
     severity: minor
     description: "Most counts in the 14 notes are subagent figures I carried over; I spot-checked the ones that drive issues and the Standards reviewer checked 25 numbers, but I did not recount the rest."
     solution: "Keep marking carried figures as unverified in the note, or give the brief a count script like the digest recount."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: minor
+    description: "The survey's candidate for clear-backlog-workflow-prompt-gaps rested on unverified agent retro claims; the design agent found most stale, so the new entry holds mostly false evidence."
+    solution: "Survey brief step 2.2 should require checking a retro claim against source before opening an entry."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Explore's #4058 question assumed the cause chips were 20px, unverified; the fact-finder measured 25.6px, so the owner answered Q5 on a false premise and I re-asked it as Q16."
+    solution: "Explore should measure or mark a UI size claim unverified in the question itself, and I should check such a claim before asking."
+  - session: session_013zxzeNaVCHngbE318pNXby
+    date: "2026-12-13"
+    severity: minor
+    description: "Subagent claims were relayed after spot checks only (about a dozen of several hundred), so the notes carry many unverified markers."
+    solution: "Ask each subagent in brief.md for a short list of the three claims the parent should verify first."

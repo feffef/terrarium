@@ -129,3 +129,8 @@ occurrences:
     severity: minor
     description: "I sent a resume message naming Spec-r2.json before run-summary.ts --build had written it, so the replacement builder came back with nothing and cost an extra turn."
     solution: "clear-backlog 3 says to run run-summary --build before any resume; follow it literally, or have the workflow write findings files itself."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: nit
+    description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
+    solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."

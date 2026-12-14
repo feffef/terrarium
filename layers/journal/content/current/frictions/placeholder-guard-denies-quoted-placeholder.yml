@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "The first Agent dispatch was blocked by the dispatch-read guard because my prompt named the brief's unfilled placeholder in prose; I reworded and resent."
     solution: "Brief wording: pass a brief by path and say 'its scratch-directory placeholder', never the token."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: nit
+    description: "The dispatch-read guard denied my first survey brief because the prose named the brief's own scratch-dir placeholder; reworded and resent."
+    solution: "Let the Skill's dispatch text say 'wherever it names its scratch placeholder' so the guard is not tripped."

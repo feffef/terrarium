@@ -151,3 +151,23 @@ occurrences:
     severity: nit
     description: "Sent the first search Agent call before reading dispatch-subagents SKILL.md; the dispatch-read guard denied it and I resent it after reading."
     solution: "Read the Skill at the start of any run that dispatches; prune-trial section 2 could name it."
+  - session: session_013zxzeQ2NxVUMSmQtY936zE
+    date: "2026-12-12"
+    severity: nit
+    description: "First Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents SKILL.md yet."
+    solution: "The glassbox-update Skill names dispatch-subagents at the Scout step; reading it before the step would avoid the retry."
+  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
+    date: "2026-12-13"
+    severity: nit
+    description: "First Agent call was blocked by the dispatch-read guard because I had not yet read dispatch-subagents; CLAUDE.md names that trigger and I skipped it."
+    solution: "Read the Skill when the step list says to dispatch a subagent, before writing the brief."
+  - session: session_013zxzeRM1RNLs9iEVxQMLzd
+    date: "2026-12-14"
+    severity: nit
+    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; CLAUDE.md names that trigger and I skipped it."
+    solution: "List the dispatch-subagents read in the digest Skill's step 3, where it dispatches the fact-check."
+  - session: session_013zxzeS2RzxKUDtLif6Ctn8
+    date: "2026-12-14"
+    severity: minor
+    description: "First Workflow call was blocked by the dispatch-read guard until I read dispatch-subagents; I also had no explicit opt-in for Workflow, so I fell back to 16 Agent calls."
+    solution: "Name dispatch-subagents in audit-skills step 1 or 2 (the same guard fires on most runs), and say Agent, not Workflow, is the dispatch tool."

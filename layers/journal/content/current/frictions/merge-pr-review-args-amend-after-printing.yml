@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "I posted a verdict naming the post-fix head; merge-pr.ts refused because code-review ran on the earlier commit, so I had to post a second verdict with Reviewed and Own-read lines."
     solution: "State in digest SKILL step 6 that a follow-up commit after review needs the Reviewed plus Own-read verdict form."
+  - session: session_013zxzeRSbmc3gvgSSqquLPW
+    date: "2026-12-13"
+    severity: minor
+    description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
+    solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."

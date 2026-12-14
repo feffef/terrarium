@@ -98,3 +98,13 @@ occurrences:
     severity: minor
     description: "UI tester's first crawl script failed to parse and every visitor rewrites the same crawl and tap-target scan."
     solution: "Add a shared walker to scripts/ui and point visitor-brief.md at it."
+  - session: session_013zxzePRCsM2AbasUFMRhW5
+    date: "2026-12-12"
+    severity: minor
+    description: "Informed visitors each wrote their own page-text walker script, and the context file's page list is truncated at '(+19 more pages)'."
+    solution: "Ship a text-walker script in .agents/skills/visitor-loop/scripts/ and make context.ts print the full page list."
+  - session: session_013zxzeQQcRpRzknNcsrywJ5
+    date: "2026-12-13"
+    severity: nit
+    description: "The brief gives no launchChromium usage example, so the editor guessed the import path and call shape."
+    solution: ".agents/skills/visitor-loop/visitor-brief.md: add a three-line launchChromium example."

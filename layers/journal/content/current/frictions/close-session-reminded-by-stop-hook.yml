@@ -4,6 +4,9 @@ cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hoo
 surface: guard-or-hook
 status: open
 ref: "Comes from close-session-bypassed-by-hand-log, fix PR #2937"
+related:
+  - entry: stop-hook-demands-premature-action
+    rule: That entry is the hook firing before the run could close; here the session forgot to invoke close-session after a merge.
 notes: |-
   2026-12-02 survey: issue #3824 closed completed 2026-12-01T10:30:24Z after PRs #3837 and #3836 (recorded in fixes); status reset from tracked.
 fixes:

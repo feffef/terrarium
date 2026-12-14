@@ -91,3 +91,8 @@ occurrences:
     severity: nit
     description: "The first Write of the post was refused by the tenant-glossary guard until I read the Blog glossary; the rule loaded only on the write."
     solution: "Have the blog-post Skill list layers/blog/GLOSSARY.md in its step 2 reading, so it is read before drafting."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: nit
+    description: "I edited the Midden sample in layers/midden without reading layers/midden/GLOSSARY.md, which the tenant-glossary rule asks for."
+    solution: "Read the Tenant glossary when starting a sample in a layer."

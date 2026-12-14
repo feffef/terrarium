@@ -48,3 +48,13 @@ occurrences:
     severity: minor
     description: "context.md carried off-focus ideas (tinkerfund, midden) because ideas.ts --match tests the whole idea text, and the pages list had placeholder rows and a truncated digests entry; the editor had to sort and guess URLs."
     solution: "Make .agents/skills/visitor-loop/scripts/ideas.ts match on page path and Space only, and context.ts print one real example URL per template."
+  - session: session_013zxzePRCsM2AbasUFMRhW5
+    date: "2026-12-12"
+    severity: nit
+    description: "A logged idea (Jump to Rewards) was already built, which the UI tester had to spend a check to discover; context file does not mark built ideas."
+    solution: "Have .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 3 drop ideas whose issue or page shows them built."
+  - session: session_013zxzeQQcRpRzknNcsrywJ5
+    date: "2026-12-13"
+    severity: minor
+    description: "The context file's ideas list has no status, so the editor re-checked eight repeats against live pages and reported them anyway."
+    solution: ".agents/skills/visitor-loop/scripts/ideas.ts: print the merged-PR or issue that fixed an idea, if any, so informed visitors skip fixed or logged ones."

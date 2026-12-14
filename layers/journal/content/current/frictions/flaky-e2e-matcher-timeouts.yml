@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The first journal-qa-space gate failed on the timing test shell-reads.spec 'stays linear on heredocs' and passed on rerun, with five gates queued in parallel."
     solution: "Loosen or de-flake that timing assertion; limit parallel gate agents to two."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Five gate:scoped runs at once made the load-sensitive heredoc linear-time test in shell-reads.spec.ts fail on the harvest branch; I reran it alone."
+    solution: "Launch gates two at a time as dispatch-subagents says, or make that timing assertion robust under load."

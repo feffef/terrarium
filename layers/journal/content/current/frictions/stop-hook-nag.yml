@@ -9,6 +9,8 @@ ref: "issue #2233: the owner accepts the cost, since the nag comes from the harn
 related:
   - entry: stop-hook-counts-main-commits
     rule: The hook counted commits inherited from main as unpushed.
+  - entry: stop-hook-demands-premature-action
+    rule: That entry is a repo Stop hook demanding close-session or a subscription too early; here the harness nag asks to commit and push while checks run.
 notes: |-
   2026-11-04 reopened: fix #2828 (2026-11-04) merged after the owner accepted it on 2026-10-19; ref's condition (pr-workflow.md prune trial judged) is the owner's call to confirm.
 fixes:
@@ -102,3 +104,8 @@ occurrences:
     severity: nit
     description: "The Stop hook demanded about fifteen times that I commit an untracked .throwaway_dummy, an empty file created at 00:48 by no step of mine; I left it uncommitted each time."
     solution: "Have the hook name the file and skip empty files, or ignore the .throwaway_dummy path."
+  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
+    date: "2026-12-13"
+    severity: minor
+    description: "The Stop hook demanded a push mid-run while claim-check agents were still running, so I committed a work-in-progress commit that later sat in the PR history."
+    solution: "Let the hook skip while background subagents are pending, or say a scheduled run may commit WIP."

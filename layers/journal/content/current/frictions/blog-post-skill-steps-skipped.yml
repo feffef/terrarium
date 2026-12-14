@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "I skipped the step 8 tone re-read line the blog-post Skill requires in the reply naming what changed in opening, closer and structure."
     solution: "Write that one line right after the file is saved, before committing."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: minor
+    description: "Step 6 says re-run the step 4 overlap grep on the revised winner; I ran it only before drafting and never again on the revised text."
+    solution: "Make step 6's done-line name the grep output, so a skip shows."

@@ -71,3 +71,8 @@ occurrences:
     severity: nit
     description: "Retro, Spec reviewer: round 1 re-found only small things (a guessed PR number the builder had flagged, a defensive guard); nothing important caught. Brief and picks made checking mechanical (worked well)."
     solution: "Tell reviewers in reviewPrompt() in clear-backlog-build.js that decisions.md known-guess items are pre-flagged; unverified home."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Retro (reviewers): across six review rounds on five small branches, Standards and Spec found only nits; the fixes made were a selector merge, a comment reword and a cut history aside. None found a defect."
+    solution: "Weigh using the small flag or a single Both reviewer for CSS-only and prose branches; keep two reviewers for code. Evidence is one run, so no cut yet."

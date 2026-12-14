@@ -6,6 +6,8 @@ status: open
 related:
   - entry: drafts-caught-by-fact-check
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
+  - entry: reviewer-wording-nit-extra-rounds
+    rule: That entry is reviewers contradicting each other on wording; here the cost is only re-signing the blob after each fix.
 notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
@@ -30,3 +32,8 @@ occurrences:
     severity: minor
     description: "The step 9 fact-check needed three dispatches because each fix to the post changed its blob, forcing a re-check."
     solution: "Batch the checker's, reviewers' and blind reader's wording fixes into one edit before the final re-check."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: minor
+    description: "Each wording fix after fact-check needed a fresh checker dispatch to keep the Fact-checked blob equal to the final file; five checker runs for the Kevin post alone."
+    solution: "Batch all fact-check fixes into one edit, then dispatch once; list every glossing and linking fix before the first edit."

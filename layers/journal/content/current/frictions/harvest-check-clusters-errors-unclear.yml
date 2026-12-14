@@ -38,3 +38,13 @@ occurrences:
     severity: nit
     description: "Hand-written harvest block output needed a rewrite twice: check-body rejected a session id inside a pasted quote and a bare angle-bracket span; both were caught before posting."
     solution: "Mention in body-template.md that quotes with ids or angle brackets need rewording or fencing."
+  - session: session_013zxzeNeMcKVFnz1y5Q3Lyj
+    date: "2026-12-12"
+    severity: nit
+    description: "First check-clusters run failed on four sessions-count and label mistakes in my checks file."
+    solution: "Let check-clusters print the expected count (it did) or prefill sessions from entries."
+  - session: session_013zxzeT4czDWs8QJwB5Q76J
+    date: "2026-12-13"
+    severity: nit
+    description: "check-clusters allows one failing test per dropped cluster, so I split the Midden cluster in two and re-sorted entries by which test they failed."
+    solution: "harvest SKILL.md step 3 could say to group dropped entries by failing test from the start."

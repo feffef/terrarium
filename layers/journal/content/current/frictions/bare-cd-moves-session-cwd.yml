@@ -36,3 +36,8 @@ occurrences:
     severity: nit
     description: "A cd into a subdirectory in Bash moved the primary working directory twice, so later relative paths needed care."
     solution: "Use absolute paths or cd back in the same command."
+  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
+    date: "2026-12-13"
+    severity: nit
+    description: "A Bash cd into a content folder carried to later calls, changing the working directory until the harness reset it."
+    solution: "Use absolute paths and git -C instead of cd."

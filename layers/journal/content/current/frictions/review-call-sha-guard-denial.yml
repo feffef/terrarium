@@ -223,3 +223,28 @@ occurrences:
     severity: nit
     description: "First code-review Skill call omitted the head sha and was blocked by the guard; I had to repeat it with the printed args."
     solution: "audit-skills step 6 or pr-workflow could say to paste the verdict-line --review-call output verbatim into the first call."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: nit
+    description: "The review-call sha guard denied my first code-review call, and the provenance guard denied a $VAR body path; each cost one retry."
+    solution: "Paste verdict-line --review-call output whole, and write body paths literally; both are in docs but easy to skip."
+  - session: session_013zxzeSsdh35JHzJ7JJoZqX
+    date: "2026-12-12"
+    severity: nit
+    description: "A code-review Skill call without the head sha in its args was blocked by a guard and had to be redone."
+    solution: "Print the full args line in blog-post step 9/10 (point at verdict-line.ts --review-call) so it is copied first time."
+  - session: session_013zxzeQbaVUGoYEz1G3rTm7
+    date: "2026-12-12"
+    severity: nit
+    description: "code-review call without the head sha was blocked, then a gh api body file written in the same command was blocked."
+    solution: "Paste verdict-line --review-call args whole; write body files in an earlier call."
+  - session: session_013zxzeRSbmc3gvgSSqquLPW
+    date: "2026-12-13"
+    severity: minor
+    description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
+    solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: nit
+    description: "My first code-review call lacked the head sha and the guard blocked it; a heredoc via python also left stray backslashes in the post, found only at a later look."
+    solution: "Run verdict-line --review-call first, and write posts with the Write tool, not shell heredocs with escaped backticks."

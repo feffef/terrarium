@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "Reviewers B and C each left large parts of the Live docs unread (many Skills, research docs), so coverage per run is thin and checkers cut most B findings."
     solution: "Split each lens by file group across more reviewers, or give each an explicit file list rather than a skip list."
+  - session: session_013zxzePvje6ugATK3aGdv44
+    date: "2026-12-13"
+    severity: minor
+    description: "All three reviewers left much of the Live set unread (research notes, most ADRs, many Skills); coverage per run is thin."
+    solution: "Have the brief hand each reviewer a disjoint file list drawn from the prior runs' unread lists."

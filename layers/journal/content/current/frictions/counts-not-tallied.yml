@@ -12,6 +12,8 @@ related:
     rule: A script, window or eligibility filter computed the count and the filter was wrong.
   - entry: github-body-unchecked-value
     rule: A path, commit, branch or phrase in a GitHub post came from memory.
+  - entry: word-count-methods-disagree
+    rule: That entry is two counting methods disagreeing near a cap; here the number was written from an estimate, memory or an unfinished report.
 fixes:
   - pr: 2336
     date: "2026-10-20"
@@ -61,3 +63,8 @@ occurrences:
     severity: nit
     description: "First check-clusters run failed because I miscounted the distinct sessions behind one cluster; the error named the right count."
     solution: "None needed; the check worked as designed."
+  - session: session_013zxzeNbg9EsVpfUMQ1eJnR
+    date: "2026-12-12"
+    severity: minor
+    description: "My verdict comment on PR 4075 counted 5 CONFIRMED where the checker's verdicts per finding were 3; I merged findings by edit instead of counting findings."
+    solution: "Say in audit-docs step 6 that verdict counts are per finding, as the checker returned them."

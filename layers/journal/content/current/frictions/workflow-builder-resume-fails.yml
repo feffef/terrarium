@@ -40,3 +40,8 @@ occurrences:
     severity: minor
     description: "Both clear-backlog builders could not be resumed by SendMessage (worktree not recorded), even with entry.json persisted by the #4042 fix, so I fell back to fresh plain Agents."
     solution: "The refusal says the worktree directory is not covered by the session fences; the fix needs the worktree recorded in a place SendMessage reads, or the fallback made the default for builders."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "SendMessage could not resume any of the five workflow builder agents (worktree not recorded); I wrote five plain-Agent fallback briefs by hand."
+    solution: "Have clear-backlog-build record the worktree for the agent so SendMessage works, or make the plain-Agent fallback the documented first path."

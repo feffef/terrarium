@@ -1,0 +1,21 @@
+name: reviewer-wording-nit-extra-rounds
+surface: safe
+summary: "Reviewers disagreed on small wording points, so each prose fix drew another review round. see: followup-review-overcost (small-push review cost), fact-check-blob-resign-rounds (re-signing after each fix)."
+cause: "Standards, Spec and claim-check reviewers of one prose draft flip-flop on a clause or term (a clause kept as supported by the claim check then flagged as diary style; 'gate' as jargon against 'section' versus 'passage') and the Skill gives no tolerance for such nits, so the author spends two or more extra rounds. Signals: 'flip-flopped', 'disagreed on small wording', 'two extra rounds'. see: followup-review-overcost, fact-check-blob-resign-rounds."
+status: open
+related:
+  - entry: followup-review-overcost
+    rule: That entry is a review round on a tiny push costing more than it found; here reviewers disagreed on wording and each fix drew a new round.
+  - entry: fact-check-blob-resign-rounds
+    rule: That entry is re-signing the fact-check blob after each fix; here reviewers contradicted each other on wording.
+occurrences:
+  - session: session_013zxzeQBpz4yooES6A5WcmA
+    date: "2026-12-13"
+    severity: minor
+    description: "Reviewers flip-flopped on one clause ('even after that step was reworded'): the claim check kept it as supported, the Standards round called it diary style, costing two extra rounds."
+    solution: "State in glassbox-curate that a clause resting on one dated case is cut up front, not kept on a claim check's say-so."
+  - session: session_013zxzeRM1RNLs9iEVxQMLzd
+    date: "2026-12-14"
+    severity: minor
+    description: "Subagent reviewers disagreed on small wording, with one flagging jargon (gate) and another flagging 'section' versus 'passage'; the Skill gives no tolerance for such nits, so I spent two extra rounds."
+    solution: "Let the Skill say that a wording nit that is not factually wrong needs no re-review."

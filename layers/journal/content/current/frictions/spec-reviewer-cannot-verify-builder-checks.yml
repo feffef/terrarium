@@ -38,3 +38,8 @@ occurrences:
     severity: minor
     description: "Retro, Spec reviewer: full diff output truncated at 41.9KB; told not to run validate:content so check results stayed unverified claims."
     solution: "reviewPrompt() in clear-backlog-build.js: pre-list changed files so reviewers slice the diff."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "Retro (Standards): reviewers cannot check builder-claimed measurements or e2e passes and flag them as unverified every round, since decisions.md recorded no screenshot path for visual claims."
+    solution: "In reviewPrompt() and rules() of clear-backlog-build.js, have the builder record a screenshot path or an explicit unverified per visual claim."

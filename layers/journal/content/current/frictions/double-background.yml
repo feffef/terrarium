@@ -110,3 +110,13 @@ occurrences:
     severity: nit
     description: "Sent a Bash call with both run_in_background and a trailing ampersand; the double-background guard refused it and I resent it plainly."
     solution: "Pass run_in_background alone; the digest Skill could say so next to its gate step."
+  - session: session_013zxzeQbaVUGoYEz1G3rTm7
+    date: "2026-12-12"
+    severity: nit
+    description: "Backgrounding a command with run_in_background plus a trailing & was blocked by the double-background guard."
+    solution: "Pass run_in_background alone with a plain command."
+  - session: session_013zxzeQBpz4yooES6A5WcmA
+    date: "2026-12-13"
+    severity: nit
+    description: "A foreground sleep and a background command with a trailing ampersand were each blocked by guards; I had to resend them as plain commands or a Monitor-style wait."
+    solution: "None needed; the guards' messages named the fix."

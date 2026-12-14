@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "The survey added a new ledger entry file, so merge-pr.ts refused my own-read verdict as not simple; I deleted the weak entry, pushed and re-posted, costing about four calls."
     solution: "Say in the survey brief that a new entry file makes the ledger PR non-simple, so open one only when worth a code-review."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: minor
+    description: "The survey's new ledger entry file made the ledger PR non-simple under merge-pr.ts, so it needed full code-review with two agents; this is the merge-pr-own-read-refusal friction, hit again."
+    solution: "Decide on the open merge-pr-own-read-refusal question: exempt added ledger files, or tell the survey to avoid new files."

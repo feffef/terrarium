@@ -76,3 +76,8 @@ occurrences:
     severity: moderate
     description: "My note-appending script wrapped text with textwrap, splitting hyphenated words across folded lines; validate-content-schema failed 11 lines on gate:scoped."
     solution: "audit-skills step 5 should tell the run to run pnpm validate:content before committing, or ship an append-note script that wraps safely."
+  - session: session_013zxzeNnnNYWYaqAx4vXGzg
+    date: "2026-12-12"
+    severity: minor
+    description: "prune-friction-ledger deleted three entries but left their names in two other entries' see: summaries, found only by the Standards reviewer; one extra commit."
+    solution: "Have prune-friction-ledger.ts repoint or refuse leftover see: references to a deleted entry."

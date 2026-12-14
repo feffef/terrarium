@@ -115,3 +115,23 @@ occurrences:
     severity: nit
     description: "Edited the Skill, then read ADR-0005 and ADR-0027 only when the post-edit hook asked, although the ADR-0027 summary was already loaded."
     solution: "Read the ADRs a hook names before the first edit of a governed file."
+  - session: session_013zxzeNbg9EsVpfUMQ1eJnR
+    date: "2026-12-12"
+    severity: nit
+    description: "ADR-0005 and ADR-0027 reads were demanded by a hook only after I had edited inspect-session SKILL.md; the edit was a two-word hint and the ADRs changed nothing."
+    solution: "None needed; the hook's own note says a late read of an already-right edit is no Friction."
+  - session: session_013zxzeQbaVUGoYEz1G3rTm7
+    date: "2026-12-12"
+    severity: nit
+    description: "Edited blog-post SKILL.md before reading ADR-0005, 0012 and 0027 in full; the post-edit hook asked for them."
+    solution: "Read the governing ADRs before editing a Skill."
+  - session: session_013zxzePvje6ugATK3aGdv44
+    date: "2026-12-13"
+    severity: nit
+    description: "The post-edit hook demanded reading ADRs 0001, 0005, 0020 and 0027 in full for a two-line Skill edit; I read only 0023 and 0017."
+    solution: "Scope the ADR read hint to ADRs whose decision the edit touches, not every rule whose paths match a Skill."
+  - session: session_013zxzeS2RzxKUDtLif6Ctn8
+    date: "2026-12-14"
+    severity: nit
+    description: "I edited audit-skills.yml before reading ADR-0015, which the post-edit hook then asked for; the edit proved right."
+    solution: "The adr-0015 rule loads at the first Inventory edit; read the ADR in step 5 when starting to write notes."

@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "Committed the prune without diffing old and new imperative clauses; the code-review round found a dropped partial-fit trigger and a trial check naming an entry outside the cut."
     solution: "Diff every imperative clause old vs new and match the check to the entries actually on-trial before committing, as an earlier prune run also noted."
+  - session: session_013zxzeSsGrmo4j8Ma8spN3F
+    date: "2026-12-13"
+    severity: minor
+    description: "My first prune edit dropped the 'ranked by it' phrase from the regression rule; the Spec reviewer caught it, costing a fix commit."
+    solution: "Before committing a prune, list each ranking, must and never phrase in the old text and confirm it survives."

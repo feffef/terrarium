@@ -131,3 +131,8 @@ occurrences:
     severity: minor
     description: "The three claim errors the fact-check caught (seven states, 87 pages, proposals) came from reading PR titles and gather output without opening the PR bodies; I only checked after the fact-check."
     solution: "Check each count in the PR body or source while drafting, not only in the fact-check."
+  - session: session_013zxzeSsdh35JHzJ7JJoZqX
+    date: "2026-12-12"
+    severity: minor
+    description: "I fixed one fact-check finding by writing a new, equally absolute claim (merge script never looks at what a file is for), which the next checker also flagged; two extra checker rounds."
+    solution: "blog-post step 9: say a rewrite of a flagged claim should copy the original's hedged wording or the checker's suggested text."

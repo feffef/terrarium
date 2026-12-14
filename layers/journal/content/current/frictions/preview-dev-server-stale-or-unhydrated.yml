@@ -22,3 +22,8 @@ occurrences:
     severity: nit
     description: "A first dev-server start discarded its output to an unset variable; a second start hit the nuxt lock, costing two slow calls before I found the first server's port."
     solution: "preview.ts start should print URL and PID to stdout and say how to reuse a running server."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: minor
+    description: "The dev server served stale CSS; my first after-sample showed find provenance links 8px taller, which sent me chasing a rule I had already fixed before a restart showed it was stale."
+    solution: "verifying-ui-changes.md should say to restart the dev server before measuring after any CSS edit, not only to expect stale layer CSS."

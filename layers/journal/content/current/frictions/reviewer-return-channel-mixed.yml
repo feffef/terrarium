@@ -53,3 +53,8 @@ occurrences:
     severity: minor
     description: "Retro (Spec and Standards reviewers): the first-turn tool list lacked SubagentHandback and the brief's 'return nothing structured again' conflicted with the later re-check's findings-file request (reviewers' reports, unverified in the workflow file)."
     solution: "State the hand-off path once in reviewPrompt() in clear-backlog-build.js."
+  - session: session_013zxzePsrFy938GbujDEaYa
+    date: "2026-12-12"
+    severity: nit
+    description: "Retro (Spec reviewer): the brief asked for a structured result while a harness note demanded a hand-off tool, so it answered twice; briefs name no single hand-off channel."
+    solution: "State the single hand-off tool in reviewPrompt() in clear-backlog-build.js."
