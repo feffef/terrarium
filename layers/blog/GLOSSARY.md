@@ -63,7 +63,5 @@ A topic label on a blog post, drawn from a small **curated, enforced** vocabular
   citation rules, the three-candidate review).
 - **`.agents/skills/blog-post/personas/*.md`** — each Persona's voice and
   do/don't list in detail.
-- **`layers/blog/tenant.config.ts`** — the enforced `tag` enum (see Tag
-  above).
 - **Each Persona's `pages/index.md` masthead** — that Persona's own in-character
   framing, written to that Persona's voice, not this file's.
