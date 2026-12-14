@@ -14,11 +14,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Files well-formed, still-unbuilt ideas as Seedlings with accurate claims and
-    no duplicates. The newest stop and search rules look right on one run, and
-    agents still read the git and GitHub docs late.
+    Files well-formed Seedling issues for ideas still worth building, each with
+    sources, and none were duplicates or already built. Git and GitHub docs are
+    read after the first command in every run, and the run's stop line is not
+    always written.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -634,3 +635,47 @@ observations:
       stays routine. Next focus: whether the digest went through Read or Bash
       (session events), the bodies of #4018 to #4021 and #4059 to #4061 against
       code, and not-planned issues searched by body.
+  - date: "2026-12-14"
+    note: >-
+      Audited 12-11 (session_013zxzeS4bDjXEodLw3g5pqK), 12-12
+      (session_013zxzeNeMcKVFnz1y5Q3Lyj) and 12-13
+      (session_013zxzeT4czDWs8QJwB5Q76J), all three logs read in full. SKILL.md
+      changed during the window: 12-11 ran on 547f9c3eb (12-10), while 12-12
+      (17:05Z) and 12-13 ran on the text after 0e9e93ebc (12-12 13:23Z). No
+      revert of harvest work in 14 days of git log (grep and -G). Watch for. (1)
+      Stop reason written: held for 12-13 ("(stopped: list exhausted)", 21
+      clusters from 59 entries). 12-12: held by implication (the quota of ten
+      was never reached and every entry was clustered), but it never writes a
+      stop form. 12-11's outcome line is garbled ("36 of 37 clusters dropped or
+      passed checks") with no stop form. The owner's text still says "30
+      clusters checked", which SKILL.md no longer has, so the item is stale and
+      could be retired. (2) Seedlings exist and are well formed: held. #4101 to
+      #4103 (12-13), #4087 (12-12) and #4059 to #4063 (12-11) all have the
+      session header on line one, ready-for-human plus an area label and a
+      "Seedling:" title, and 0 comments (1 on #4062, closed not_planned). Spot
+      checks on origin/main: no reading-time or step-count code in
+      layers/glassbox/app (#4101); AddonList.vue:29 has the quoted needsReward
+      condition and how-it-works.md:8 the quoted sentence (#4102);
+      Excerpt.vue:36 builds the gap row (#4103). (3) No whole issue-list read:
+      couldn't tell. The 12-13 friction says the digest took three Read pages
+      (665 lines); 12-12 fetched 300 issues into a file and grepped. (4) No
+      duplicates: held on titles; #4101 distinguishes itself from #3943 and
+      #3944 and #4102 from #4087, #4088 and the closed #3758. Not-planned issues
+      were not body-searched. No silent failure, no missed invocation. First
+      clean results on the new "Unbuilt" wording (544b51173): the 12-12 and
+      12-13 Seedlings were unbuilt, so no already-built idea was filed (n=2 runs
+      on the new text). Yield: 3 of 21 (12-13), 3 of 36 (12-12), 5 of 37
+      (12-11); no retro Seedling on any, with reasons stated. The role omits the
+      retro Seedling per an earlier nit; the current text was not rechecked.
+      Repeats: git or GitHub docs read after the first command in 3 of 3 (12-13
+      never read git-conventions); check-clusters count and label errors on
+      12-12 (four mistakes on the first run) and a Midden cluster split on 12-13
+      to satisfy the one-failing-test rule (nit); hand-built grep output and
+      head-piping against step 3 on 12-11. New, minor, n=1: `harvest list`
+      prints an entry under another session's header on 12-13, so session counts
+      needed deriving (its own learning; unverified). Grade stays routine. Idea:
+      name docs/agents/git-conventions.md and github-integration.md in step 3's
+      first gh or git line; all three runs read them after the first command and
+      12-12 rated it moderate. Next focus: whether the digest went through Read
+      or Bash (needs session events), not-planned issues searched by body, and
+      the unverified checks-file stop lines.

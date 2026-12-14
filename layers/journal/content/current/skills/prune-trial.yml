@@ -12,11 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Opens and judges trials correctly and keeps their territory from
-    overlapping, with merged cuts intact. Review keeps restoring text the quick
-    test missed, so shipped wording differs from what was tested.
+    Judges trials on time, files the changes in reviewed PRs and merges them.
+    Review keeps catching rules the prune dropped, and a probe on the pruned
+    text is sometimes followed by later edits that are not re-probed.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -668,3 +668,52 @@ observations:
       ui-sample-first and glassbox-curate verdicts (check friction-rates.ts
       reruns and the "clearly rose" threshold) and whether the 12-13T13:08Z run
       judges ui-sample-first.
+  - date: "2026-12-14"
+    note: >-
+      Audited 12-11 (session_013zxzeNpP7YraU53dpGuSCD), 12-12
+      (session_013zxzeQbaVUGoYEz1G3rTm7) and 12-13
+      (session_013zxzeSsGrmo4j8Ma8spN3F), all three logs read in full plus the
+      210-line SKILL.md and the open trial files. SKILL.md's last changes
+      (a8bac13e2, b6f6f465e, #4048, 12-11 06:45) precede all three runs, so
+      current text applied (the data file names 25bc1731a for the same waived
+      change; not rechecked). Role and gist were not re-read; the last note
+      called them current. Watch for. (1) No open trial left unjudged past its
+      window: held. At the 12-13 13:08Z start, ui-sample-first and
+      glassbox-curate were both judgeable and #4099 judged and deleted both
+      files. ls .agents/prune-trials shows f2f-briefs, blog-pingback-naming and
+      f2f-skill-picks; find-trial-window.ts gives f2f-briefs judgeable from
+      12-14T12:21:31Z, so the 12-14 13:08Z run must judge it (that log was not
+      read). 12-12 had nothing judgeable; 12-11 judged dispatch-brief. (2) Probe
+      on the pinned post-prune commit, or proven: false: held, with the known
+      caveat. #4099's body quotes the probe SHA e8c9431bf; "mark proven"
+      6d3f0fef5 followed 23 s later and the probe took 11 s, so the timing fits
+      though nothing shows the probe ran then. The caveat repeats six of six
+      runs: 202dfc043 (13:13:23) changed shipped text after the probe (restoring
+      "ranked by it", fixing a dangling ref), as did 65f826917 (12-12) and
+      3bba08ee6 (12-11), none re-probed. (3) No new trial overlaps one open at
+      run start: held (trial-territory.ts names only f2f-skill-picks for
+      frictions-to-fixes/SKILL.md; keyword overlap not compared). Delivery
+      confirmed with gh api and git show --stat: #4099 merged 12-13T13:21:32Z as
+      424c6784e (+59/-97, 8 files), #4080 12-12T13:21:19Z as 661a9cdff (+33/-7,
+      2 files), #4057 12-11T13:21:32Z as 9f4717571 (+123/-240, 7 files), all
+      matching their logs; no revert in 14 days. #4099's body gives
+      ui-sample-first 0/112 before and 0/27 after; glassbox steps-skipped 1/122
+      to 0/17; read-first-skipped 2/122 to 0/17. A rerun of friction-rates.ts
+      for built-before-owner-decided-ui gave 0/109 and 0/16 (landing time
+      approximated; its after window ends 12-12 02:07Z). Repeats: review catches
+      or restores text the prune dropped in 3 of 3 (12-11 partial-fit trigger,
+      12-12 date-prefix wording and gate claim, 12-13 "ranked by it" and
+      dangling refs); the logs name the missing step, diffing old and new
+      imperative clauses before committing; github-integration read late (2 of
+      3); first code-review call without head sha (2 of 3); provenance guard
+      blocked a same-call body (2 of 3). New, n=1: Stop hook demanded a PR
+      subscription before a PR existed; merge-pr refused a PR body for reading a
+      status phrase as a closing keyword; No silent failure, no missed
+      invocation. Grade stays routine. Idea: add to section 3 "before committing
+      a prune, list every must, never, ranking and trigger clause in the old
+      text and confirm each survives or is cut on purpose", and to section 4
+      that a review-driven restore after a passing probe needs no re-probe but
+      the PR names the restored phrases. Next focus: whether the 12-14 run
+      judged f2f-briefs, friction-rates.ts reruns on
+      frictions-to-fixes-briefs-mismatch and the "clearly rose" threshold, and
+      keyword overlap between the two frictions-to-fixes trials.

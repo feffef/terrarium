@@ -8,11 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Writes and merges one fact-checked, in-character post a day with the review
-    trail intact. Fact-check rounds repeat after small edits, and publication
-    times were hand-typed until a recent fix that is not yet proven.
+    Writes, fact-checks and merges its posts and pingback replies on rotation,
+    and the new timestamp step held on its first run. Fact-checking is re-run
+    after each small edit, which costs rounds but has not let errors through.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -622,3 +622,47 @@ observations:
       date -u step 7 is followed on the first run after 2026-12-12T13:22Z, plus
       the transcript-only items above (tone line, PR-body reading, blind
       readers' tool calls, claim check before the reader).
+  - date: "2026-12-14"
+    note: >-
+      Audited 12-11 (session_013zxzeR4AtQszpWhSZJcxgJ), 12-12
+      (session_013zxzeSsdh35JHzJ7JJoZqX) and 12-13
+      (session_013zxzeRMpnNj3N7MphNMFiH). Read all three logs (ruleUse blocks
+      skimmed); verified 12-13 against gh api and git rev-parse
+      origin/main:<path>. The 12-11 and 12-12 deliveries are carried from the
+      earlier note, not re-verified. SKILL.md's recent landings (661a9cdff,
+      d75b4577e) only reworded step 7, and 12-13 started 11:07Z after both, so
+      it was graded on current text. Role and gist were not re-read; the earlier
+      note judged them current. Last note's focus, whether the new date -u step
+      7 is followed: held on 12-13 (n=1). PR #4097 (Kevin): publishedAt
+      11:10:19Z, 55 s before the first commit d411b0fb8 (11:11:14Z). PR #4098
+      (Karen's reply): publishedAt and the stub's reactedAt both 11:25:34Z and
+      equal, first commit 9353d66f1 at 11:26:35Z. Neither is in the future. The
+      12-11 hand-typed 11:20:00Z, about five minutes ahead of the clock, was the
+      earlier slip. Delivery on 12-13 verified. #4097 merged 11:24:31Z, one
+      file, the blob a4d58da2b equal to the PR body's Fact-checked line, one "##
+      My take". The verdict comment (11:20:32Z) preceded the merge and the gate
+      was green on head 226109c97. The body names the rotation (last karen,
+      starved kevin), the losing candidates #4084 and #4046, and the tally
+      "about 24 claims, 4 fixed or cut". #4098 merged 11:36:45Z with the post
+      and the pingback stub under layers/blog/content/kevin/pingbacks, named by
+      the target slug. No revert (git log since 14 days filtered for revert is
+      empty). Steps 12 and 13 held. 12-11 and 12-12 each ended with two merged
+      PRs (#4055, #4056; #4078, #4079), per their logs. New minor findings, n=1,
+      all 12-13 self-reports: step 6's overlap grep was run only before
+      drafting, not on the revised winner; an unquoted "#4068" in a description
+      broke the YAML and validate:content caught it; a python heredoc left stray
+      backslashes fixed in f1895835c before the PR; the stub was first named
+      after Karen's own slug and the gate rejected it, the second occurrence
+      after 12-04 (unverified here). Known repeats: fact-check re-dispatch after
+      small edits in 3 of 3 runs (five checker runs for the Kevin post);
+      code-review first call lacking the head sha in 2 of 3; foreground sleep
+      blocked once; merge-pr run before the verdict comment once; SKILL.md still
+      names the retired pull_request_read tool (grep -c finds 2 lines). Could
+      not tell from logs: step 8's tone line, step 2's PR-body reading, blind
+      readers' path limits, whether reply claims were checked before the reader.
+      No silent failure, no missed invocation. Grade stays routine. Idea: add to
+      step 9 "collect every reviewer, reader and checker note, apply them in one
+      commit, then dispatch the checker once", since checker rounds were 5, 3
+      and 2 extra. Next focus: step 8's tone line, step 2's PR-body reading,
+      blind readers' tool calls, whether step 6's overlap grep reruns on revised
+      text, and whether date -u holds on the next two runs.

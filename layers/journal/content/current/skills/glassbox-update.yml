@@ -8,21 +8,13 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Keeps guide pages pinned and rotates through the oldest ones correctly,
-    catching false claims along the way. Its pull request text can go stale
-    after review fixes, and the helper that scouts changes stays shallow.
+    Re-pins the textbook to current code each day and merges the PR, and the
+    pins and rotation checked out against the diff. Its first scout call is
+    blocked by a guard in every run, and many page readers find only pin
+    changes.
 observations:
-  - date: "2026-11-03"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged, no revert. Known, no new
-      issue (#2748 closed not planned): code-review skipped for a 58-file
-      re-pin diff in session_013zxzeQBuD3C4A1V2DpoHYu. Step 3 'every commit
-      read' was met by cited-path diffs, not commit by commit, at 91 and 174
-      commits (session_013zxzeRpGWPCotTQup1ui46,
-      session_013zxzeSJQfnNdJHrSWjVT2x); the logs disclose it. Unverified:
-      step 5 screenshots, no log mentions one. Grade unchanged.
   - date: "2026-11-04"
     note: >-
       Behaviour check, 7 runs, all PRs merged, no revert. Verified (self-disclosed, tracked in #2472; #2748 closed not planned): code-review replaced by a self-read or thinned in 5 of 7 (session_013zxzeSJQfnNdJHrSWjVT2x, session_013zxzeQBuD3C4A1V2DpoHYu, session_013zxzeNZn2iJjZrQj2ortVS, session_013zxzePhrV1oZiDPfSuW2Hm, session_013zxzeRpGWPCotTQup1ui46). Unverified idea: step 3 'every commit read' is unmeetable at 91 to 174 commits. No new issue. Grade unchanged.
@@ -659,3 +651,48 @@ observations:
       transcript, one prose-flagged page's diff against its claim, the
       page-checks.ts --long output, and whether teaches on
       hooks/20.blocking-hooks still overclaims.
+  - date: "2026-12-14"
+    note: >-
+      Audited 12-13 (session_013zxzeQzfYVvY8ZpY6SwgJ3, PR #4095), 12-12
+      (session_013zxzeQ2NxVUMSmQtY936zE, #4077) and 12-11
+      (session_013zxzeS7yN2WgTfVpQANPH4, #4054). Read the 12-13 log in full and
+      the other two from the head to the subagents table. The Skill is
+      disable-model-invocation, so a missed invocation is impossible. The data
+      file lists no Changes, SKILL.md is unchanged, role and gist were not
+      re-read. No Watch for section. 12-13 verified against GitHub and git.
+      #4095 merged 2026-12-13T07:45:05Z as 70542ab0a (89 files, +184/-180),
+      titled "glassbox-update: 2026-12-13". Commits 5ace56981 (advance pins,
+      WIP) and 594504421 (rotation) are on origin/main. The verdict comment
+      (07:41:36Z) carries the provenance header and the gate-green comment is
+      07:44:43Z. The PR body lists flagged pages, scoped changes, the five
+      rotation pages, the Scout topic and a Checks section, as step 8 asks. In
+      update.yml exactly five dates moved to 2026-12-13, the oldest five by date
+      with ties broken by path (11-24 for dependabot-grouping and
+      path-based-labels, 11-25 for git-worktrees, attribution and
+      issue-triage-labels); the ranking covers only pages with a row, so an
+      undated page is unchecked. The guide diff, ignoring revision, revisionDate
+      and lines, shows only the merge-pr.ts excerpt range 573-580,679-684 moving
+      to 574-581,680-685, matching the log, so "no false claim, no prose
+      changed" is consistent (readers' verdicts themselves unverified). The PR
+      body honestly discloses two claims "Not verified by a reader". New
+      findings, minor. The claim at hooks/20.blocking-hooks.md:67 that most
+      guards' Usage headers show the --dry-run command holds (11 of 13 guards
+      mention --dry-run); the registry claim now reads "Some guards" (line 72),
+      and how many guards export an array was not counted. n=1: the WIP commit
+      5ace56981 forced by the Stop hook sits in the PR history (the known
+      Stop-hook friction, self-graded minor). n=1: the 12-13 friction says the
+      27 scoped readers were mostly pin-only no-ops, about 600k subagent tokens
+      (the log's own figure, unverified). Known repeats: the dispatch-read guard
+      denied the first Scout call on all three runs (about 4 of the last 5); the
+      Scout stayed shallow (40 s and 8 calls, 23 s and 8, 23 s and 6) with its
+      range and orient output unrecorded; step 3's by-concept per-page read
+      unconfirmed in all three logs; provenance guard blocked a same-command
+      body (12-13, 12-12); github-integration read late on 12-12; pages in an
+      edited range need a hand pin in 3 of 3 runs (agents/20.workflow-scripts on
+      12-13); . No silent failure. Grade is specialist and stays. Idea: make
+      needsReader false when a page's only changed cited files are lockfile or
+      package.json bumps or ADR-pointer rewording, and add to step 3 "read
+      dispatch-subagents before the Scout". Next focus: the Scout's real range
+      and depth from a transcript, one prose-flagged page's diff against a
+      claim, whether readers' "no false claim" verdicts held, and the
+      page-checks.ts --long output.

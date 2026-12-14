@@ -8,11 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Rotates through the sites correctly and files only checked bugs, some of
-    which later got fixed. Each visitor rebuilds the same crawl scripts, and a
-    stale hint in the shared context can still mislead the UI tester.
+    Rotates through the Tenants, finds real faults with several visitor lenses
+    and files sourced bugs or amendments. Its context file is still built by
+    hand each run, and the ideas list does not show which ideas are built.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -659,3 +659,48 @@ observations:
       invocation; grade stays routine. Next focus: the 12-14 homepage run's
       eight-path context and whether #3950 or #3944 get fix PRs; no bug was
       measured on a rendered page this window.
+  - date: "2026-12-14"
+    note: >-
+      Audited the 12-11 midden run (session_013zxzeQws8WXDrp6pWb3rSz), the 12-12
+      tinkerfund run (session_013zxzePRCsM2AbasUFMRhW5) and the 12-13 glassbox
+      run (session_013zxzeQQcRpRzknNcsrywJ5). Read each log's summary,
+      frictions, ideas and learnings tails and the subagent blocks; ruleUse
+      blocks skimmed. No Watch for section and no non-users. The only change is
+      context.ts (4dab43dc3, 12-08), before all three runs; SKILL.md was last
+      touched 12-03 (c317b78e8, cf6a0d526), and git log since 14 days shows no
+      revert, so role and gist are current (not re-read). Delivery held in all
+      three. Rotation by the SKILL.md formula gives rows 3, 4 and 5 on 12-11,
+      12-12 and 12-13, matching midden, tinkerfund and glassbox. All used
+      close-session, log-session and dispatch-subagents, opened no PR (prs [])
+      and ran 382, 256 and 331 s. 12-13 filed #4100 (open, needs-triage,
+      area:glassbox, session header, source, rendered measurement and a fix per
+      fault); [...slug].vue:109 still has the constant aria-label="Open menu"
+      beside :aria-expanded at line 108 (the 60x23 px link was not re-measured).
+      12-11's #4058 is closed completed (2026-12-12T13:24Z) and its #3944
+      amending comment exists. 12-12 filed nothing and its drops cite sources
+      (#3927 to #3950, aria-hidden svgs, sticky behaviour). 12-13's drops are
+      sourced (decisions.md line 20, #1624, Brand.vue:9, Excerpt.vue:36); the
+      twelve "already logged in the last 7 days" drops are unverified. Yield:
+      12-11 one bug filed, one amend, one UI-tester false positive, six ideas;
+      12-12 zero bugs from 9, 7 and 5 findings and 11 ideas; 12-13 one filed
+      group of two faults and seven ideas. All three bug yields came from the
+      UI-tester lens. No silent failure or missed invocation. Repeats: git
+      before git-conventions.md (3 of 3, nit); provenance guard blocking a body
+      file written in the same command or passed by variable (12-11 and 12-13, 2
+      of 2 filing runs); hand-built context file or brief (12-12 patched an
+      empty "merged PRs" section; 12-13 about eight calls of hand-written
+      Python); open-issues JSON needing ad hoc parsing (12-12); every visitor
+      rewriting the crawl or tap-target scan (12-11, 12-12; 12-13's blind
+      visitor asked for a crawler helper); the ideas list carries no built or
+      stale status (12-12 "Jump to Rewards" already built; 12-13 editor
+      re-checked eight repeats). New, n=1: 12-12 forgot the step 5 retro until
+      after sorting and invoking close-session, so the Stop hook refused a
+      missing log, and the blind visitor then replied with its site report
+      instead of a retro; 12-13's editor found eight of ten findings were
+      repeats of 12-06 ideas, which makes the stale-idea friction 2 of 3 runs.
+      Grade stays routine. Idea: add scripts/context-file.ts that writes all
+      four context sections with "none" filled in, prints open area issues, and
+      marks each logged idea built, open #N or logged using ideas.ts. Next
+      focus: the 12-14 homepage run's use of the eight-path context, the
+      rendered re-measurement of #4100's 60x23 px link, and whether the ideas
+      filter let wrong drops through.

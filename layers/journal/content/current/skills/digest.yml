@@ -12,11 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Daily digests land on time with counts that match a recount and old content
-    archived correctly. First drafts almost always need wording fixes, and
-    nothing fixes how prose length is counted.
+    Writes each finished day's Digest on time, with counts and links that check
+    out, and archives aged-out content correctly. The first draft almost always
+    needs a wording fix, and prose-only fixes cost extra review rounds.
 observations:
   - date: "2026-11-04"
     note: >-
@@ -642,3 +642,43 @@ observations:
       when a Digest names who merged or opened something, the red-main path of
       step 6, and the "worst" lines on 12-10 and 12-12 traced to logged
       frictions.
+  - date: "2026-12-14"
+    note: >-
+      Audited the 12-14 run (session_013zxzeRM1RNLs9iEVxQMLzd, PR #4104, the
+      12-13 Digest), 12-13 (session_013zxzeRSbmc3gvgSSqquLPW, #4090) and 12-12
+      (session_013zxzeNYMxbGeUzBaycGsiX, #4064). SKILL.md last changed in
+      a74bc91d7 (12-10), before all three, so the disk text applied; earlier
+      notes already covered that change, so role and gist were not re-read. No
+      revert of digest work in two weeks of git log. Watch for. (1) Every closed
+      UTC day with activity has a Digest on main: held. digest.ts list printed
+      nothing, and git ls-tree origin/main shows Digests for 12-07 to 12-13.
+      #4104 was merged by feffef at 2026-12-14T00:26:07Z (13 files, +18 -0),
+      merge commit gate green. 12-14 is not closed, so none is owed. (2) Counts
+      match a recount: held for 12-13. digest.ts gather 2026-12-13 gives 9
+      sessions, 26 nit and 15 minor frictions, so 41 problems, and the footer
+      reads "Sessions: 9 (all completed) · Problems noted: 41 (15 minor, 26
+      nit)". Gather's eight merged PRs (4090, 4093 to 4099) are all linked.
+      12-12 and 12-11 were recounted in the previous note, not redone. (3)
+      Retention: held. Current Digests are 12-07 to 12-13 (seven), session logs
+      cover 12-07 to 12-13 plus this run's own, and #4104's 13 files are one
+      added Digest and 12 renames, matching the log's "12 archive moves".
+      Delivery of #4104: the prose is 174 words after stripping links, headings
+      and footer, inside the 100 to 250 limit. The verdict comment's Reviewed
+      line equals the final commit f64163441. No merged Digest 12-10 to 12-13
+      was modified afterwards except in-PR fixes. Unverified: the "21 groups"
+      claim, the "worst" line (the textbook re-sync burning subagent work) and
+      the 12-13 Blog links. The Digest names no merger, so the authorship-marker
+      rule was not exercised. Known repeats: the first draft needed a wording
+      fix in 3 of 3 runs (12-14 a garbled sentence and "section" against
+      "passage"; 12-13 three loose phrasings; 12-12 three wrong claims from
+      reading titles, with the notes' running count at about 33 of 33,
+      unverified); git and GitHub docs read after the first command in 3 of 3; a
+      review round forced by a prose-only follow-up (12-13 merge-pr refused it;
+      12-14 three rounds and six subagents); the dispatch-read guard denied the
+      first Agent call on 12-14; a session id mistyped from memory (12-12,
+      12-14). No silent failure, no missed invocation. Grade stays routine.
+      Idea: cap review rounds in step 6: fix known wording problems before the
+      first code-review call, and a wording nit that is not factually wrong
+      needs no re-review. Next focus: the red-main path of step 6 (no case yet),
+      whether the fact-check brief passes the authorship-marker rule when a
+      Digest names who merged, and tracing the 12-13 "worst" line.
