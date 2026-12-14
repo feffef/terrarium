@@ -1,0 +1,427 @@
+schemaVersion: 1
+session: session_013zxzeRwMA8hThnVq3L7RwZ
+startedAt: 2026-12-14T04:02:44Z
+endedAt: 2026-12-14T04:16:07Z
+kind: autonomous
+goal: Daily audit of the Platform's docs for drift, duplication and contradiction
+status: completed
+outcome: Sweep PR 4107 merged with 3 docs fixes; no escalation PR, no issue filed
+summary: "Scheduled audit-docs run, agent-initiated by the Routine; no human directed any step. Three reviewers (Freshness, Single-home, Coherence) returned 8 findings: A 1 (a watchFor item, which the run may not edit, so dropped unchecked), B 7, C none. One checker returned 3 CONFIRMED (tests/README ADR-0026 pointer, a redundant blog glossary bullet, a gate.ts sentence in git-conventions), 0 CONFIRMED-BUT and 6 WRONG (the rest of B's, mostly because a cut would lose a pointer or rule). Applied the 3, ran code-review (Standards and Spec clean) and gate:scoped (green), opened PR 4107 and merged it on a green CI gate. No Human-only path or ADR was touched, so no escalation PR. Reviewer coverage was thin: no reviewer read docs/research or most Skills, which the next run covers."
+prs:
+  - "4107"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (read before editing)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/adr/0004-objective-safety-gate.md
+    reason: (no reason given)
+  - path: docs/adr/0026-gate-workflow-thin-shell.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: deploy/README.md
+    reason: (no reason given)
+  - path: docs/agents/guest-contributions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/environment-caveats.md
+    reason: (no reason given)
+  - path: docs/agents/tenant-layers.md
+    reason: (no reason given)
+  - path: docs/proposals/README.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/commons/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/guest-intake/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: audit-docs
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran my first gh api call (PR-exists check) before reading github-integration.md; a hook only asked for it afterwards.
+    solution: Have the audit-docs Skill list github-integration.md beside its pr-workflow.md pointer, or accept the hook's late read.
+    severity: nit
+  - description: Stop hook said I had opened a PR without subscribing three times, before any PR existed, only because I had pushed the branch.
+    solution: Make the Stop hook check for an open PR on the branch, not just a pushed branch.
+    severity: minor
+  - description: "First code-review call was blocked: I typed bare origin/main, but the guard wants the whole --review-call args with the sha."
+    solution: Say in pr-workflow.md step 3 to paste the printed args whole, sha included.
+    severity: nit
+  - description: ADR-0004, ADR-0026 and ADR-0027 were pointed to only after my edit named them, so I read them late; they confirmed the edits.
+    solution: None needed; the late read was harmless here.
+    severity: nit
+durationSec: 803
+models:
+  claude-sonnet-5-5: 81
+toolCounts:
+  Read: 6
+  Skill: 5
+  Bash: 19
+  Agent: 6
+  ReadNotifications: 3
+  Edit: 3
+  mcp__github__subscribe_pr_activity: 1
+  mcp__github__unsubscribe_pr_activity: 1
+filesEdited:
+  - tests/README.md
+  - layers/blog/GLOSSARY.md
+  - docs/agents/git-conventions.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0026.md
+adrHints:
+  - adr: 4
+    via: text
+    readAfter: true
+    by: main
+  - adr: 26
+    via: text
+    readAfter: true
+    by: main
+  - adr: 27
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - docs/agents/guest-contributions.md
+  - docs/agents/issue-tracker.md
+  - layers/blog/GLOSSARY.md
+  - .agents/skills/blog-post/SKILL.md
+  - docs/agents/environment-caveats.md
+  - docs/agents/tenant-layers.md
+  - docs/proposals/README.md
+  - .agents/skills/clear-backlog/SKILL.md
+  - .agents/skills/dispatch-subagents/SKILL.md
+  - layers/journal/GLOSSARY.md
+  - layers/commons/GLOSSARY.md
+  - .agents/skills/guest-intake/SKILL.md
+  - .agents/skills/digest/SKILL.md
+  - .agents/skills/harvest/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0004-objective-safety-gate.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: pushed early, PR after gate
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR and comment
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: no open trial covers edits"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: no edit on its paths"
+      - path: .claude/rules/adr-0021.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: native
+        trigger: deploy/README.md
+      - rule: .claude/rules/adr-0011.md
+        via: native
+        trigger: deploy/README.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: "Reviewer A: freshness"
+    durationSec: 40
+    toolCalls: 8
+    modelCalls: 8
+    tokenShare: 10.1
+  - type: general-purpose
+    task: "Reviewer B: single-home"
+    durationSec: 78
+    toolCalls: 14
+    modelCalls: 11
+    tokenShare: 14.5
+  - type: general-purpose
+    task: "Reviewer C: coherence"
+    durationSec: 48
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 10.3
+  - type: general-purpose
+    task: Fact-check B findings
+    durationSec: 114
+    toolCalls: 22
+    modelCalls: 21
+    tokenShare: 15
+  - type: general-purpose
+    task: "Review: Standards axis"
+    durationSec: 22
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.8
+  - type: general-purpose
+    task: "Review: Spec axis"
+    durationSec: 8
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 2.3
+gitBranch: claude/festive-mayer-klp1qi
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: audit-docs
+landedBy: Stop
