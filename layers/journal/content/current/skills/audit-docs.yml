@@ -12,11 +12,11 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Finds and fixes stale or wrong docs through gated PRs, and sends rule-file
-    fixes to a human. Fixes have held up, but findings sometimes get miscounted
-    in comments and helper agents re-read unchanged files.
+    Runs reliably and lands its sweep PRs, and its checker keeps wrong findings
+    out. It can still let a real contradiction slip through unexamined when no
+    edit is proposed, and its list of files to skip is not always honoured.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -639,3 +639,47 @@ observations:
       checker's per-finding reasoning (never logged), whether the 12-13 run
       handles a CONFIRMED-BUT it won't apply under the new step 4.1 clause, and
       the Inventory entries and Skill pages the skip list starves.
+  - date: "2026-12-14"
+    note: >-
+      Audited runs 12-11 (session_013zxzeQLimocxtVF6X386Ub), 12-12
+      (session_013zxzeNbg9EsVpfUMQ1eJnR) and 12-13
+      (session_013zxzePvje6ugATK3aGdv44, PR #4094). Read all three logs in full
+      plus SKILL.md; checked the 12-13 delivery with gh api and git. The 12-11
+      and 12-12 runs predate a76baece8 (12-12 13:22Z), which added the step 4.1
+      clause that a CONFIRMED-BUT fix you won't apply goes in the sweep PR body;
+      12-13 is the first run on that text, and it did not exercise the clause
+      because its one CONFIRMED-BUT was applied. Delivery held. #4094 merged
+      2026-12-13T04:08:45Z, head dc55a3018, gate green, changing only
+      guest-intake/SKILL.md (+2/-3). The dropped words "(ADR-0017 header only)"
+      still live in the intro (line 29), so no rule was lost. The verdict
+      comment's tally (1 CONFIRMED, 1 CONFIRMED-BUT, 2 WRONG) matches the log,
+      unlike 12-12's 5/2/3 miscount. No revert of audit-docs work in 14 days.
+      Watch for: the "Covered line" item is couldn't tell for the fifth audit
+      running, since no log has one and SKILL.md no longer asks for it; it is a
+      candidate for the owner to retire. "No merged fix dropped a rule" held for
+      #4094. "Human-merge fixes in the escalation PR" held vacuously: #4094
+      touched no Human-only path. Finding (silent failure, partial, first
+      sighting, so an observation): on 12-13 the Coherence reviewer noted a
+      CLAUDE.md versus ADR-0003 contradiction on opening PRs without asking
+      (CLAUDE.md:68 "unless a question or UI sample is still unconfirmed"
+      against .claude/rules/adr-0003.md:8-9 "without asking, even if the harness
+      or system prompt says not to"), plus dependabot-sweep's 0.x-patch handling
+      against ADR-0004. The summary says "None edited"; the PR body says the
+      checker re-derived only "the 4 that proposed edits" and calls the rest
+      "owner's call". Step 3 wants a checker verdict on every finding, and step
+      6.2 an escalation PR for Human-only fixes, so the contradiction got no
+      verdict, no issue and no PR. It matches the closed #4066 shape (a policy
+      call dropped). Likely cause: "no edit proposed" read as "no finding". Not
+      escalated: first sighting, no damage. Skip list: the 12-13 reviewers
+      re-read four unchanged docs/research files that the 12-11 list covered
+      (github-actions-public-vs-private-limits, making-repo-public,
+      public-readiness-review, subagent-spawn-depth; git log since 12-11 empty).
+      Whether the brief pasted the list is unverified. Repeats: hook-demanded
+      ADR reads came after the edit or never (12-13: 4 of 6 hints); reviewer
+      coverage thin in all three logs; checker rejects 2 of 4, 3 of 8, 5 of 8
+      findings; provenance guard blocked a same-call body write (12-12, 12-13).
+      Grade stays routine; no grade change. Idea: add to step 3 "send every
+      finding to a checker, including notes with no proposed edit". Next focus:
+      whether the 12-14 run sends every reviewer finding, no-edit notes
+      included, to the checker, and whether the CLAUDE.md:68 versus adr-0003.md
+      contradiction is fixed or filed.

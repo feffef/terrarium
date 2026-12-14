@@ -8,11 +8,11 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Keeps helper work from being lost: nothing was stranded and every claimed PR
-    landed. Its fallback for builders that cannot be resumed has not worked in
-    practice, so briefs are still written by hand.
+    Dispatched work landed in all 26 runs, with nothing stranded or reverted. A
+    guard still blocks the first dispatch in about a quarter of runs, and
+    resuming isolated builders keeps failing despite the documented fallback.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -669,3 +669,49 @@ observations:
       sections 2 and 7 from raw events, whether fallback builders lost the
       original brief, and whether the SubagentHandback hand-off clashes with
       section 3's "final message".
+  - date: "2026-12-14"
+    note: >-
+      Audited 26 dispatching-window runs (2026-12-11T02:07Z to 12-14T00:15Z) and
+      11 non-users, from log fields, git and worktree state; no raw events were
+      read, so run-level claims are self-reported. A python pass over the logs
+      (scratch sum.py) plus git commands. SKILL.md last changed in 018fb9db6
+      (12-10T16:55Z, the section 6 fallback bullet; the data file cites
+      1069cb1bf, #4042, for the same change). All 26 runs started after it, so
+      current text applied. Role and gist were not re-read; the last note called
+      them current and the text has not changed. Delivery held. The runs claim
+      32 distinct PRs (#4009 to #4104); each appears as #N in git log
+      origin/main --since=2026-12-01, with an empty missing list. git worktree
+      list shows only the main checkout and .claude/worktrees does not exist, so
+      nothing is stranded. No revert (git log since 11-30 -i --grep=revert
+      printed nothing). Seven runs are new since the previous note (RM1RNLs9,
+      QQcRpRzk, SsGrmo4j, RMpnNj3N, QBpz4yoo, QzfYVvY8, Pvje6ugA), all clean.
+      Non-users ruled out: eight dispatched nothing; three dispatched with
+      SKILL.md in docsRead (NaVCHngb, Qw13KevejL, QXG2XCj3). Known repeats: the
+      dispatch-read guard denied the first Agent call in 7 of 26 (NpP7, RXoJ,
+      S7yN, NnnN, Q2Nx, QzfY, RM1R); SKILL.md missing from docsRead in 10 of 24
+      dispatching runs though in skillsUsed for all (a Skill-tool load may go
+      uncredited, unverified); SendMessage resume refused for isolated builders
+      in 2 sessions (Nv9t, PsrF; five hand-written fallback briefs on 12-12),
+      all PRs landing, with the refusal persisting despite #4042's entry.json,
+      so section 6's "never re-dispatch" contradicts the usual case; subagent
+      claims relayed unchecked in 4 runs (SAfM carried 14 counts over, PsrF
+      relayed explore's "20 of 26" and 20px, Nbg9 counted 5 CONFIRMED against
+      the checker's 3, NYMx's fact-check caught three claim errors from unopened
+      PR bodies); ledger-only or mechanical PRs paying full two-agent review in
+      3 (Q2Nx, NnnN, QLim); the Stop hook demanding closure or a push mid-run in
+      4 (SAfM about 15 times, NnnN, Ssdh, QzfY, the last leaving a WIP commit in
+      PR history); reviewer hand-off channel confusion, n=1 (PsrF); late
+      git-conventions read in about half the runs. Observed in this window: each
+      prose fix changed the head and forced a fresh review or fact-check (RM1R
+      three rounds and six subagents, RSbm, Ssdh, RMpn five checker runs); RSbm
+      was refused by merge-pr after a prose-only follow-up. One single sighting
+      of a promise skipped: RMpn's briefs omitted CLAUDE.md's
+      scratchpad-subfolder ask, with no harm. Sections 1, 2, 4, 5 and 7 are not
+      observable from logs; section 7 is unexercised again. No silent failure,
+      no missed invocation. Grade stays essential; no new evidence moves it.
+      Idea: add to section 6 "SendMessage has refused every isolated workflow
+      builder; go straight to clear-backlog section 3's plain-Agent fallback",
+      or print each fallback brief from entry.json by script. Next focus:
+      sections 2 and 7 and the stranding rules from raw events, whether fallback
+      builders lost the original brief (Nv9t, PsrF), and whether a Skill-tool
+      load explains the ten runs with no SKILL.md in docsRead.

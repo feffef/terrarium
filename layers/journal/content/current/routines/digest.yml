@@ -1,13 +1,5 @@
 name: digest
 runs:
-  - session: session_013zxzeSQbFaEpMZykiSinsq
-    startedAt: 2026-11-14T00:16:25Z
-    durationSeconds: 732
-    inputTokens: 183
-    outputTokens: 28128
-    cacheReadTokens: 8506653
-    cacheWriteTokens: 255582
-    costUsd: 1.9160868
   - session: session_013zxzeQeBzhDzmSvD9thT22
     startedAt: 2026-11-15T00:15:22Z
     durationSeconds: 803
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 9608707
     cacheWriteTokens: 428267
     costUsd: 2.5371037
+  - session: session_013zxzeRM1RNLs9iEVxQMLzd
+    startedAt: 2026-12-14T00:15:38Z
+    durationSeconds: 665
+    inputTokens: 212
+    outputTokens: 32533
+    cacheReadTokens: 9798754
+    cacheWriteTokens: 368121
+    costUsd: 2.3948244

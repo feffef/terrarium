@@ -12,21 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Turns approved issues into merged PRs that follow the owner's choices, with
-    logs written before merging. Resuming builders still fails and is worked
-    around by hand, and the final report lacks per-issue lines.
+    Turns owner-picked issues into reviewed, merged PRs and logs before merging.
+    Its final per-issue report is not recorded anywhere, so it cannot be graded,
+    and one builder may have edited text covered by an open prune trial.
 observations:
-  - date: "2026-11-03"
-    note: >-
-      Behaviour check, 7 runs, 42 of 42 PRs on main, no revert. Read-first
-      gap now 7 of 7 runs (dispatch-subagents guard blocks the first
-      Workflow call; accepted in #2580). Section 4 re-invoke skipped again
-      after #2707 in session_013zxzeSuucewJSDd3eyaNnh; worktrees flagged at
-      close there and in session_013zxzeTLLY3FmiXzuBKgc2o. The skipped
-      inspect-session check in section 2 was disclosed as unverified, which
-      the step allows: not a failure.
   - date: "2026-11-04"
     note: >-
       Behaviour check, 8 runs, 44 PRs merged, no revert. Partial, repeated: worktrees left with unpushed work at close in the 11-02 (SuucE) and 11-01 (TLLY) runs (check:worktrees exit 0 criterion; nudge fires before merges). Unverified exit status. Known slip: log-session --author used instead of re-invoking close-session (fixed in #2798). Grade unchanged.
@@ -654,3 +645,51 @@ observations:
       invocation. Grade stays routine. Next focus: the final per-issue report
       text, whether a builder read entry.json in a fallback run, and the trial
       territory check on #4084's blog-post edit.
+  - date: "2026-12-14"
+    note: >-
+      Audited the 12-12 run (session_013zxzePsrFy938GbujDEaYa) and the 12-11 run
+      (session_013zxzeNv9t6fDBdLPdwV86h), both logs read in full except repeated
+      ruleUse blocks. SKILL.md's last commits (dd307ab25, 47a5e9bf3, 12-09)
+      precede both runs, so disk text applies; the workflow script changed
+      during the window (#4042 on 12-10; 8bcdc6fa1 on 12-12 02:21Z, before the
+      12-12 run). Role and gist carried over as current from the previous note,
+      unverified. Watch for. (1) Report line per issue matching GitHub: couldn't
+      tell, the seventh audit running, since neither log holds the final report.
+      States named in the prose match GitHub now: #4058, #4065, #4066, #4068 and
+      #4070 closed completed; #4062 closed not_planned; #4067 and #4071 open
+      ready-for-human. (2) PRs follow the owner's pick: held as far as checked
+      (summary: the owner chose to wait on #4067 and approved a built sample of
+      the #4058 look); PR bodies not re-read. (3) No Public-built or round-3 PR
+      merged: held. All eight 12-12 source issues are authored by feffef; round
+      2 was the maximum; #4085 touches the Human-only merge-pr.ts and the owner
+      merged it at 13:25:11Z. Delivery 12-12: PRs #4081 to #4085 created
+      13:20:59Z to 13:21:06Z, bodies start with the session header; merged
+      13:22:43Z to 13:25:11Z. The first log commit f7b686799 landed at
+      13:22:11Z, before the first merge. Five subscribe_pr_activity calls
+      logged. No revert in 14 days. New finding (silent failure, n=1, unverified
+      in part, so an observation): PR #4084's builder commit f127510f7 edited
+      .agents/skills/blog-post/SKILL.md, cutting ", a guess landed in the
+      future" from the publishedAt sentence. The open trial
+      .agents/prune-trials/2026-12-12-blog-pingback-naming.yml lists that whole
+      file in territory.paths, with no waived item; its cut commit f4755d8f9
+      landed the same second. ADR-0027 bars rewording covered text without a
+      waiver. The sentence sits in the "Save the post" step, not the step 7 text
+      the trial cut, so it may not count as covered (unverified). The log's
+      ruleUse says only "prune trials checked for touched Skills", with no
+      conclusion or friction. Probable cause: the build brief names no trial
+      check for the builder. Known repeats: SendMessage could not resume
+      isolated builders, so a plain-Agent fallback ran (12-12 all five builders,
+      12-11 both), the sixth and seventh consecutive build runs, despite
+      entry.json from #4042; provenance guard blocked a shell-variable body
+      (both runs); git-conventions read late (both); explore claims relayed
+      unverified (12-12: Q5 re-asked as Q16 gave 25.6px not 20px; #4067 counts
+      15 to 17, not about 20 of 26), skipping the verify-each-pick step; six
+      review rounds on five small branches found only nits, and the small flag
+      went unused; five parallel gates made shell-reads.spec.ts fail once. Not
+      covered: PR bodies against owner picks, the journal.jsonl of either run,
+      #3729's state. Grade stays routine. No missed invocation. Idea: have
+      run-summary.ts --state write its per-issue lines to a report file that the
+      close-session summary embeds, since seven audits could not grade Watch
+      item 1. Next focus: the final per-issue report text, whether a fallback
+      builder read entry.json, PR bodies against owner picks, and the exact
+      status of the blog-post publishedAt edit against the trial territory.

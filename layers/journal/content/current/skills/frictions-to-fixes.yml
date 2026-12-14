@@ -11,20 +11,13 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Designs, builds and merges fixes for recurring frictions without reversals,
-    and its designed fixes always end filed or noted. It still skips unfixed
-    entries that its rule says to pick, which the owner has put on hold.
+    Picks recurring friction clusters and lands fixes or dated notes, and files
+    regression issues for the worst. It still skips never-fixed candidates by
+    judgement, which the owner is tracking, and its ledger counts are sometimes
+    hard to reconcile.
 observations:
-  - date: "2026-11-03"
-    note: >-
-      Behaviour check, 8 runs delivered, no revert. Top-three regression
-      rule overridden in 7 of 8 runs (verified from logs);
-      session_013zxzeQqRBLg9tUfsbNCCz8 (11-02) filed the plain top three,
-      the first run to do so since 10-24. No new issue; #2724 already
-      carries the thread. Unverified: #2661 closing #2660 (filed as #2691)
-      did not recur. Grade unchanged.
   - date: "2026-11-04"
     note: >-
       Behaviour check, 8 runs, all PRs merged. Repeat: section 2 'top three' rule overridden by judgement in 6 of 8 logs (e.g. session_013zxzeQvE9RNYoZRiZEEKBG, session_013zxzeRnPtjPsVQM71SzX63); the two latest runs filed three. Low harm, no regression unfiled. Rule has no exclusion for owner-declined entries. No new issue. Grade unchanged.
@@ -666,3 +659,48 @@ observations:
       reason; the owner's "wait" on #4067 defers this. Grade stays routine. Next
       focus: the 12-12 survey report's ranking and its parts (b) and (e), which
       the logs do not show, and which agent made the ToolSearch call.
+  - date: "2026-12-14"
+    note: >-
+      Audited the 12-12 run (session_013zxzeNnnNYWYaqAx4vXGzg) and the 12-11 run
+      (session_013zxzeRXoJR1DNok39rhb8G), both read in full (frictions, outcome,
+      summary, toolCounts). They are the runs the previous note covered, so this
+      audit mostly re-verified on GitHub and git and added one new landing. No
+      non-Skill sessions were given. New fact: SKILL.md changed after both runs.
+      PR #4099 (merge 424c6784e, 12-13T13:21Z, commit e8c9431bf) rewrote section
+      3: "Skip only ... Any other candidate is picked until the cap: 'rarely
+      yields a fix' is not a reason to skip." Both runs used the older text
+      (identical at 57ed6ca1c and 9f4717571). The sentence rejects the 12-11
+      skip reason almost verbatim. It is untested until a run on 12-14 or later.
+      #4067 (open, revisit 2026-12-16) had the owner's "wait" comment at
+      12-13T13:01Z, 20 minutes before #4099 landed; whether #4099 answered it is
+      unknown. Watch for. (1) Top-three rule: failed in part, repeat. The
+      regression half held on 12-12: #4071 filed for subagent-brief-defects
+      (open), the only still-recurring cluster at moderate. 12-11 filed none
+      because every recurring cluster peaked at minor (not recomputed). The
+      never-fixed half failed on both runs: 12-11 picked two and wrote "picks of
+      minor recurring entries with a dropped design rarely yield a fix"; 12-12
+      picked three with no stated skip reason, and the 12-12 audit counted 29
+      candidates with three unpicked entries newer than their dropped notes (not
+      recounted). Tracked in #4067, so no new issue. (2) Designed clusters end
+      fixed, filed or noted: held, 2 of 2. 12-12's three picks: PR #4073 merged
+      12-12T12:43:59Z, #4070 closed completed (c0728f71c), and
+      merge-pr-own-read-refusal got a dated dropped note (#4072). 12-11's two
+      picks both got dropped notes. The owner may retire this item. Delivery:
+      #4050, #4072, #4073 and #4074 all merged; #4073's deleted sentence is
+      still gone (git grep guard in clear-backlog-build.js returns nothing); no
+      revert in 14 days. Repeats: first Agent dispatch denied by the
+      dispatch-read guard (2 of 2); hand-typed session id (2 of 2);
+      git-conventions read late (2 of 2); merge-pr own-read refusal over a new
+      ledger entry file (2 of 2: 12-11 deleted the weak entry, 12-12 paid two
+      review agents); stale text at SKILL.md:24 saying the survey "needs tsx and
+      the GitHub MCP tools" although the tools are retired. New or minor: 12-12
+      claims 56 Frictions appended from 18 sessions in both log and #4072 body,
+      but survey commit 528f443d4 adds 47 session lines across 14 ids (the third
+      unexplained gap; held or dropped occurrences under --skip-held may explain
+      it); a new cluster, clear-backlog-workflow-prompt-gaps, opened on retro
+      claims the design agent found mostly stale, so survey-brief step 2.2 lacks
+      a claim check. No silent failure, no missed invocation. Grade stays
+      routine. Idea: have prune-friction-ledger.ts --candidates print a pickable
+      column from section 3's rule with the reason when false. Next focus: the
+      first run on the post-#4099 section 3 text, the survey report's parts (b)
+      and (e), and what explains 56 against 47 appended.

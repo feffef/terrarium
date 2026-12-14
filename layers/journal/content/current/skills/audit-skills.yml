@@ -9,11 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Produces a clean Inventory update each day, with notes within length and
-    issues filed for repeated problems. It still leans on spot checks of helper
-    reports, and a few role texts run slightly long.
+    Produces complete, correctly sized notes and a clean Inventory PR each run,
+    and files issues only with evidence. Costs are high for mostly clean
+    verdicts, and note and role length limits are only checked by hand.
 observations:
   - date: "2026-11-04"
     note: >-
@@ -635,3 +635,46 @@ observations:
       whether validate:content ran before the 12-11 commit, whether guard-free
       dispatch holds on 12-13 and whether note length stays under 500 without a
       check.
+  - date: "2026-12-14"
+    note: >-
+      Audited runs 12-12 (session_013zxzeSAfMDBJ7SSXKp5uBG, PR #4069) and 12-13
+      (session_013zxzeNaVCHngbE318pNXby, PR #4093). Read both logs in full,
+      SKILL.md, and checked GitHub and git. SKILL.md last changed in d283fc894
+      (12-10), before both runs, so the disk text applied; role and gist are
+      current (47 words, no ids). Delivery held. #4093 merged as a2ea7ee42 with
+      27 files, all under layers/journal/content/current (11 routine files, 16
+      skill files), nothing else. A script over the merged tree found 15 skills
+      each with exactly one 12-13 note of 438 to 496 words (dispatch-subagents
+      closest to the 500 limit), each ending in "Next focus:", and every
+      auditSummary dated 12-13 and 31 to 37 words. inspect-session had no run in
+      the window and was correctly left alone. Issues #4091 (dispatch-subagents)
+      and #4092 (glassbox-curate) are open, needs-triage, carry the session
+      header on line one, and all eight session ids they cite exist in the
+      sessions folder. The ids they cite resolve. #4069 was
+      verified last time. No revert: git log since 11-30 shows only Inventory
+      merges. Step 3: the 12-13 summary claims a completed orphan scan with no
+      orphans or human-nudged closures. That is the run's own claim, not
+      rechecked. This window's own scorecard likewise showed scanned true, 97
+      merged PRs, 58 issues, 154 sessions, no orphans, no suppressions, no
+      human-prompted or rescued closures. Known repeats: subagent figures
+      relayed after spot checks only (at least the 14th run in a row; the notes
+      carry unverified markers); late reads of git-conventions and
+      github-integration (both runs); the provenance guard blocked a body path
+      in a shell variable (both); hand-drafted notes caught by re-read (an
+      invented id on 12-13, placeholders on 12-12). Roles above 50 words exist:
+      glassbox-curate 51, harvest 51, prune-trial 52, log-session 50,
+      auto-triage 53 (script count; nothing enforces the limit, and
+      append-note.ts has no word-count check). New, unverified from logs: the
+      12-13 friction says fifteen Sonnet subagents and fifteen notes are
+      token-heavy for mostly clean verdicts (18 Agent calls) and proposes
+      skipping a Skill with no text change and a clean last note. On 12-12,
+      merge-pr.ts read "frictions-to-fixes, #4068" as a closing keyword and
+      refused twice, and the Stop hook asked about fifteen times to commit an
+      empty .throwaway_dummy. The Skill still does not name dispatch-subagents,
+      yet neither run logged a guard denial, so guard-free dispatch held. No
+      silent failure, no missed invocation. Grade stays routine (a scheduled
+      routine driving whole sessions). Idea: extend append-note.ts or
+      prune-observations.ts to reject a note outside 300 to 500 words, a role
+      over 50 words, and a summary over about 45 words. Next focus: per-write
+      order of the glossary read against the first Inventory edit, and whether
+      validate:content ran before the commit, both needing session events.

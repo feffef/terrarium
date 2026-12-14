@@ -9,19 +9,13 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Every session gets a complete log, and archive counts and PR numbers check
-    out. A log can say completed while its pull request still waits for a human,
-    leaving its status or text out of date.
+    Every session's log reached main and the PR numbers and counts in them
+    checked out, with no mangled or invented fields in what was read. One log
+    was left marked completed while its PR still awaited a human merge, and
+    another stays in-review.
 observations:
-  - date: "2026-11-03"
-    note: >-
-      Verified silent failure, sixth window: ruleVerdicts incomplete in
-      session_013zxzeQ61FGG5kRKhi89YE9 (20 of 26; adr-0014 main session,
-      five subagent-only), the other nine complete. Rates 3,1,1,3,3,1 of 10.
-      No friction logged. Not re-commented on #2607 (owner chose
-      make-it-visible). Grade unchanged.
   - date: "2026-11-04"
     note: >-
       Behaviour check, 10 runs, all logs landed, no revert. Verified silent failure, seventh window: ruleVerdicts incomplete in session_013zxzeQrhKwVsWaJZV8Bs7y (2 of 16) and session_013zxzeSAtjCQiatdUuuFCRJ (2 of 17); rates now 3,1,1,3,3,1,2 of 10. No friction logged; not re-commented on #2607 (owner chose make-it-visible). Grade unchanged.
@@ -660,3 +654,49 @@ observations:
       PR. No missed invocation; grade stays essential. Next focus: kind against
       transcript human prompts (summaries only so far), and the minor and nit
       frictions of runs with five or more frictions, read in full.
+  - date: "2026-12-14"
+    note: >-
+      Audited the 31 runs of 2026-12-11T02:07Z to 12-14T00:15Z plus one non-user
+      session, all read through git show origin/main:<path> at tip 6880bc703, by
+      script (scan.py, fr.py, kw.py). Two logs' summaries and friction lists
+      were read in full (session ids ending bujDEaYa and Ax4vXGzg); the rest
+      were keyword-scanned; no transcripts. No Watch for section. SKILL.md and
+      log-session.ts are unchanged since the last audit except 5116c4b14 (12-11
+      04:08Z, the audit-docs sweep edit "every pass needs every required
+      field"); the run ending RXoJR1DNok39rhb8G started after it, the 02:07Z run
+      before. No revert touches the Skill. Role and gist are current
+      (log-session.yml:3-10). Delivery held in 31 of 31. All logs are on
+      origin/main with status completed, none in-review; each lists
+      close-session and log-session in skillsUsed. Every PR number claimed (27
+      numbers, 4050 to 4104) appears as #N in origin/main subjects since 12-05.
+      #4104's claim of 12 archive moves matches git show --summary -M d7b74b07a
+      (12 renames), and merge commits exist for #4104, #4099, #4098, #4097,
+      #4096 and #4093. Non-user session_013zxzePRnbCWsqizQ7188xC (prune-trial,
+      12-10): ruled out for the ninth audit running; its log is completed, with
+      close-session and log-session SKILL.md in docsRead and close-session in
+      skillsUsed; PR #4032 merged as 56a35fbdf. Known repeats: the Stop hook
+      demanding closure or a push while subagents or PRs are pending, in five
+      logs (Ax4vXGzg forced an early in-review log; J7JJoZqX logged mid-run with
+      no authored file; pY6SwgJ3 and Ma8spN3F; SXKp5uBG saw the hook ask about
+      fifteen times to commit an empty .throwaway_dummy), all about the hook,
+      not the Skill text; a stale status: Ax4vXGzg (12-12) is still completed
+      with a summary ending "Open: #4073 waits for a human merge", and
+      SkiiLHBcDvEgeXDhV (12-10) is still in-review, 2 of 76 current logs, no new
+      instance. Next-focus items. Kind against human prompts, checked on
+      summaries only: 29 autonomous logs say scheduled or no human prompt; two
+      are interactive (bujDEaYa, where the owner started clear-backlog, answered
+      grilling questions and approved a sample; LPdwV86h, "owner started
+      /clear-backlog"), both consistent with the kind definition. Frictions of
+      runs with five or more: read in full for bujDEaYa (16) and Ax4vXGzg (10),
+      keyword-scanned for four others. None of 26 is a log-session defect (no
+      delta summary, mangled scalar, dropped friction, hand-written derived
+      field or id from git log). One touches the Skill: bujDEaYa's nit that it
+      skipped clear-backlog's verify-each-pick step and disclosed it, which is
+      the "skipped step is a friction" bullet from c43d380cc in a third run,
+      though it cannot show the bullet changed behaviour. No silent failure, no
+      missed invocation. Grade stays essential. Idea: make log-session.ts
+      --author refuse status completed while a listed PR is still open, telling
+      the session to log in-review or drop the PR (evidence Ax4vXGzg and the
+      Stop-hook early logs). Next focus: kind against transcript human prompts,
+      whether reported: [] recurred this window, and the frictions of SXKp5uBG,
+      sUFMRhW5 and MphNMFiH read in full.

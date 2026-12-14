@@ -8,11 +8,12 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Sessions reliably end with a log on main shortly after the last merge. Its
-    look-back step leaves no trace to check, and a session waiting on a human
-    merge can log itself complete too early.
+    Every session in the window logged itself and the log reached main, and
+    re-closing after a merge works. A session can still be logged as completed
+    while its PR waits for a human merge, because the Skill does not say which
+    status fits.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -614,3 +615,48 @@ observations:
       transcript-level event order at PR open in the 13 PR runs with no log
       between creation and first merge, whether step 2 runs at all, and whether
       the step 3 signals still hold.
+  - date: "2026-12-14"
+    note: >-
+      Audited all 31 runs in the window (2026-12-11T02:07Z to 12-14T00:15Z),
+      from log fields by script, git log origin/main --grep=<session id> and gh
+      api pulls. One log read in full (session_013zxzeRM1RNLs9iEVxQMLzd); the
+      rest at field level. No transcripts, no Watch for section, no sessions
+      given as non-users. SKILL.md is unchanged since 2c930e994 (12-03), so role
+      and gist were not re-read. Delivery held, 31 of 31. All logs are status
+      completed (29 autonomous, 2 interactive: session ids ending jDEaYa and
+      dwV86h). None carries HUMAN-PROMPTED-CLOSURE. Every log has between one
+      and eleven journal commits on origin/main, and all list close-session and
+      log-session in skillsUsed. The only friction above minor is one moderate
+      in session_013zxzeNeMcKVFnz1y5Q3Lyj (harvest, 12-12): docs read after the
+      first gh and git commands, a hook and read-order matter, not closure.
+      Twenty-three runs name PRs, 34 distinct (4050 to 4057, 4064, 4069, 4072 to
+      4086, 4090, 4093 to 4099, 4104); gh api shows all 34 merged. The last log
+      commit follows the last merge by 20 to 80 s in 22 of 23 (for example #4090
+      merged 00:26:46Z, last log 00:27:13Z). The exception is
+      session_013zxzePXuTRXJbnFN7wYduC, whose only log (17:07:15Z) follows its
+      merge at 17:06:46Z. No revert or rewrite: git log since 14 days with
+      --grep=close-session shows nothing after 12-09. Order at PR open: in 9 of
+      23 PR runs a log commit falls between first PR creation and first merge
+      (session_013zxzeSsGrmo4j8Ma8spN3F: PR 13:17:21Z, merged 13:21:32Z, logs
+      13:11:57Z to 13:21:58Z). For the other 14, git cannot show whether
+      close-session ran at PR open; most are single-turn self-merges of 1 to 5
+      minutes. Re-close after a human merge works:
+      session_013zxzeNbg9EsVpfUMQ1eJnR logged at 04:08Z and again at 12:44:54Z,
+      24 s after the human merged #4076. Step 3 signals from the scorecard this
+      window: orphanScan scanned true (97 merged PRs, 58 issues, 154 sessions
+      with a log), orphanedSessions [], orphanSuppressionLog [],
+      humanPromptedClosures [], manuallyRescuedClosures []. Cleared. Known
+      repeat (count 1, minor): session_013zxzeNnnNYWYaqAx4vXGzg
+      (frictions-to-fixes, 12-12) is logged completed with a summary ending
+      "Open: #4073 waits for a human merge"; its last log commit is 02:36:21Z
+      and #4073 merged 12:43:59Z, about ten hours later, without a re-close. The
+      log was honest when written, but in-review fit better, and the Skill does
+      not say which status applies when only a human merge remains. Step 2's
+      look-back leaves no mark, so it is untestable in 31 of 31 runs. Late
+      git-conventions or github-integration reads in at least two logs are
+      hook-order issues. No silent failure and no missed invocation. Grade stays
+      essential. Idea: add one sentence to step 3, "If a PR still awaits a human
+      merge, status is in-review, and re-close after it merges", and cut step
+      2's bullet list, which nothing checks (ADR-0027). Next focus:
+      transcript-level event order at PR open in the 14 PR runs with no log
+      between creation and first merge, and whether step 2 runs at all.

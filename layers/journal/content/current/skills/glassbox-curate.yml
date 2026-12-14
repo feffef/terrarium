@@ -16,11 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-13"
+  date: "2026-12-14"
   text: >-
-    Delivers reviewed, gated guide improvements and stops cleanly when nothing
-    is left to do. A leftover question for the owner is never moved aside, so
-    later runs re-read it, and one step is skipped on quiet runs.
+    Finds real gaps in the textbook, fixes them through reviewed PRs and stops
+    cleanly when only owner decisions remain. After review edits it sometimes
+    skips the second fact check, and runs with nothing to pick could not move
+    owner-only items.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -652,3 +653,47 @@ observations:
       and defer step 1's index read until step 2 finds a pickable item. Grade
       stays routine. Next focus: whether any run after #4046 used changed.ts at
       step 7.4, and whether the ARIA item has been moved or answered.
+  - date: "2026-12-14"
+    note: >-
+      Audited 12-13 (session_013zxzeQBpz4yooES6A5WcmA, PR #4096), 12-12
+      (session_013zxzeRNgNaERtTDVnsJG1s) and 12-11
+      (session_013zxzeTHDGXw9P4WMr5JcEN), all read in full. SKILL.md was last
+      changed by d400070bf (12-10T17:20Z), before all three runs, and git log
+      since three days ago on the Skill printed nothing, so role and gist were
+      not re-checked. Delivery. #4096 merged 2026-12-13T09:03:11Z by feffef at
+      head d53806637, gate green (09:02:27Z). The verdict comment carries
+      "Reviewed: 7317d8a4a" and "Own-read: d53806637"; the head moved two
+      commits after the review (5ada67a48, d53806637), described as a clause
+      drop, two lead-in renames and a run-entry extension, "3 lines in 2 files",
+      which the Own-read covers. Whether the run's own gate:scoped ran on the
+      final head is unverified. The new passage is still on main, with no later
+      glassbox commit touching it. 12-11 and 12-12 opened no PR and edited
+      nothing (prs []). Watch for. (1) Verification of review and gate: held,
+      vacuously as to the head. (2) Step 7.4 and 6.3 rechecks after review
+      edits: failed for 12-13, minor and disclosed, a repeat of #3876. The log
+      says "I skipped the second claim check and fresh-reader re-read after
+      review-driven edits at first ... the reader re-read stayed on the first
+      draft"; the Spec reviewer flagged it and a final claim check then ran (32
+      s). 12-11 and 12-12 made no change, so couldn't tell. (4) Stop rule: held.
+      12-13 stopped at 1076 s with only an owner-only item left and the merge
+      came 14 s before the session ended. (5) Owner-only items moved: held for
+      12-13 (the ARIA item moved to "Waiting for owner decision", index.md:32)
+      but failed on 12-11 and 12-12, already filed as #4092; a no-pick run still
+      cannot move it because step 7 never runs then. (7) Convention reading:
+      held in part: glassbox-content.md arrived only by hint, and the Standards
+      review still found a narrative clause and two lead-ins that did not stand
+      alone. Repeats: step 7.4 recheck skipped or partial (another sighting
+      under #3876); step 1's full index read skipped on 12-12 and logged as a
+      nit (12-11 read all three guide-pages files and logged the cost as minor);
+      foreground sleep and trailing ampersand guard blocks on 12-13 (nit); the
+      claim check kept a clause the Standards round called "diary style". New,
+      n=1: 12-13's friction suggests putting the 7.4 recheck in the run-entry
+      skeleton that orient.ts prints (not verified whether it already has one).
+      Whether changed.ts, first used on PR #4046's text, was run at 7.4 is not
+      visible in logs (Bash count 51 only). No silent failure, no missed
+      invocation. Grade is specialist and stays. Idea: in step 2.3 (no pick),
+      have the run move owner-only items to "Waiting for owner decision" and
+      read the guide index only once a focus is chosen; 12-11 and 12-12 each
+      spent 57 to 69 s rechecking the same ARIA item. Next focus: whether the
+      12-13 run or a later one used changed.ts at 7.4 (check session events),
+      and whether the memory page item counts hold.

@@ -7,9 +7,4 @@ role: >-
   the Lessons holding each mechanism, pinned to a revision and checked against
   the code. Dispatched per story, not model-invoked
   (disable-model-invocation: true).
-observations:
-  - date: "2026-11-03"
-    note: >-
-      Coverage gap: on disk, no Inventory entry, no recorded use
-      (allTimeUses 0). Graded specialist on its structure, like
-      glassbox-lesson: needed whenever a Walkthrough is written, which is rare.
+observations: []
