@@ -1,0 +1,169 @@
+schemaVersion: 1
+session: session_013zxzeQnLe3WPU1gofEEFEP
+startedAt: 2026-12-14T17:05:37Z
+endedAt: 2026-12-14T17:12:56Z
+kind: autonomous
+goal: Harvest the last week of session ideas and learnings into Seedling issues
+status: completed
+outcome: "Five Seedlings filed (#4115 to #4119); 22 other clusters dropped with evidence; retro found nothing new to file"
+summary: "Scheduled harvest run, no human prompt; every step agent-initiated under the harvest Skill. Extracted 57 entries (41 ideas, 16 learnings) from 24 sessions, read the whole list and the 651-line digest, and sorted them into 27 clusters. Five passed all tests and became Seedlings: Marquee chapter links and film facts (#4115), tab titles and focus rings across Tenants beyond the Journal (#4116), two Glass Box naming and aside fixes (#4117), Midden header and Barely Cold wording (#4118), and one workflow Seedling for prune-friction-ledger keeping accepted entries (#4119). The other 22 were dropped as already filed or built (for example the Journal, Blog, Tinkerfund, Atlas items), rejected by owner decisions, covered by the Friction Ledger, or failing the simplifying test. check-clusters first rejected four session counts I had miscounted; check-body rejected one bare angle-bracket span; both fixed once. All five bodies passed check-posted. Retro on this run's steps found no candidate that an open issue or ledger entry did not already hold (digest size #4005, check-clusters error text, harvest-list-read-cost), so no retro Seedling."
+prs: []
+docsRead:
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the run's Skill
+  - name: retro
+    reason: step 5 read-through
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git and gh commands before reading git-conventions.md and github-integration.md; hooks reminded me afterwards. The late read changed nothing.
+    solution: None needed; accept late reads that confirm the call.
+    severity: nit
+  - description: Miscounted distinct sessions in four cluster blocks of harvest-checks.md, so check-clusters failed once and I repaired the file with a script.
+    solution: Tally sessions from the block output before writing, or let check-clusters fill the count.
+    severity: nit
+  - description: Skipped retro step 1 (calling writing-for-agents), since the retro wrote no Skill or doc text, only Seedling bodies.
+    solution: Harvest step 5 could say the style Skill applies only when the retro files a Seedling.
+    severity: nit
+  - description: Verifying cluster tests by grep and file reads for 57 entries took many tool calls; the digest's rulings section prints whole out-of-scope files and 50 lines of a Glass Box glossary.
+    solution: Have harvest digest print rulings as one line each, skipping glossary prose.
+    severity: minor
+durationSec: 440
+models:
+  claude-sonnet-5-5: 81
+toolCounts:
+  Bash: 38
+  Read: 6
+  Write: 5
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed Seedlings only, built nothing
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: ADR-0017 header on every body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: in-scope
+        why: checked trial territory
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: in-scope
+      - path: .claude/rules/adr-0016.md
+        value: in-scope
+      - path: .claude/rules/data-shapes.md
+        value: in-scope
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0001.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0012.md
+        value: in-scope
+      - path: .claude/rules/adr-0028.md
+        value: in-scope
+      - path: .claude/rules/glassbox-content.md
+        value: in-scope
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-m3gtpj
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: harvest
+landedBy: Stop
