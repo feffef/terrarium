@@ -12,8 +12,8 @@ auditSummary:
   date: "2026-12-14"
   text: >-
     Produces complete, correctly sized notes and a clean Inventory PR each run,
-    and files issues only with evidence. Costs are high for mostly clean
-    verdicts, and note and role length limits are only checked by hand.
+    and files issues only with evidence. The role length limit is not checked
+    by any script, and several roles run a few words over it.
 observations:
   - date: "2026-11-04"
     note: >-
