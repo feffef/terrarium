@@ -17,11 +17,6 @@ fixes:
     date: "2026-11-18"
     summary: "nuxt.config.ts turns off the two Platform page-cache rules in dev, so a dev preview no longer serves 60-second-old HTML."
 occurrences:
-  - session: session_013zxzePWGjCPCYSLJmPMmmJ
-    date: "2026-11-28"
-    severity: nit
-    description: "A first dev-server start discarded its output to an unset variable; a second start hit the nuxt lock, costing two slow calls before I found the first server's port."
-    solution: "preview.ts start should print URL and PID to stdout and say how to reuse a running server."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: minor

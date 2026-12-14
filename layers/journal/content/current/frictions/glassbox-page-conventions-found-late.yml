@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-04"
     summary: "builder rules() forbid editing pinned Glass Box pages"
 occurrences:
-  - session: session_013zxzeStBRt2KjgPqdvQfSn
-    date: "2026-11-29"
-    severity: minor
-    description: "A builder edited a Glass Box page pinned to a revision, which failed the gate, and reverted it after review; HEAD moved after review and the re-check had to be run by me, with the reviewer raising a false defect."
-    solution: "Say in the build brief or the glassbox-lesson Skill that a pinned page is never edited to follow a code change, and have rules() ask a builder to name any file outside the brief before the first commit."
   - session: session_013zxzeSUryRaRk8AQfeo2Cf
     date: "2026-12-01"
     severity: minor

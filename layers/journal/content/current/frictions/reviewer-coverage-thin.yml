@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzePb2iHVgvh4p9Sa7hk
-    date: "2026-11-28"
-    severity: minor
-    description: "Reviewer agents covered only a fraction of their assigned files, so most Live docs went unaudited this run."
-    solution: "Split each lens into several narrower reviewers by file area."
   - session: session_013zxzePPFJPXnYYrzMk2QFb
     date: "2026-12-02"
     severity: minor

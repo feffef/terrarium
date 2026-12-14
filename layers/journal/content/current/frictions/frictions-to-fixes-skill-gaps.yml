@@ -35,11 +35,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3977, #3959)"
 occurrences:
-  - session: session_013zxzeS5JPDcuvZ32fZbjTL
-    date: "2026-11-28"
-    severity: minor
-    description: "Most never-fixed ledger entries already carried a design-dropped note, so picking them spent a design agent on dropped solutions; the survey does not flag a prior drop."
-    solution: "Have the survey's ranked list show each candidate's latest design-dropped note date, so picks skip repeats."
   - session: session_013zxzeQb7xFFrwo8mv7gizz
     date: "2026-12-01"
     severity: minor

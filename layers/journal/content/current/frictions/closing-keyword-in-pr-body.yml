@@ -3,9 +3,6 @@ surface: safe
 summary: A PR body used a closing keyword in a non-closing sense, so GitHub closed an issue or merge-pr.ts refused the body.
 cause: "A PR body wrote 'does not close #N' or 'Fixes: #N' as a label; GitHub and merge-pr.ts read a negated or labelled keyword as a closing one. Signals: 'Fixes:', 'does not close', merge-pr.ts refusing a closing keyword, an issue closed on merge. PR #4085 (2026-12-12) made the keyword pattern skip a keyword inside a hyphenated word; a standalone keyword used as a label ('closed, #4067') still matches (session 8spN3F, 2026-12-13)."
 status: open
-related:
-  - entry: pr-body-angle-bracket-rejected
-    rule: check-body rejected bare angle brackets in the body.
 notes: |-
   2026-11-08 design: a PreToolUse guard denying negated or labelled closing keywords in PR bodies dropped: it needs a Human-only guard (.claude/settings.json, scripts/hooks/**) for two low-severity events, pr-workflow.md:74 already warns and both sessions read it, and merge-pr.ts already refuses the labelled form.
   2026-11-19 design: no change dropped: merge-pr.ts already refuses the keyword on a non-ready-for-agent issue; a guard is Human-only; one self-recovering body edit.
@@ -14,11 +11,6 @@ fixes:
     date: "2026-12-12"
     summary: "merge-pr.ts's closing-keyword pattern no longer matches a keyword inside a hyphenated word (a Skill name such as frictions-to-fixes followed by ', #N')."
 occurrences:
-  - session: session_013zxzeNjMkETRciBPKPEja5
-    date: "2026-11-28"
-    severity: nit
-    description: "PR 3754 said 'Closes #3728 and #3714'; GitHub closed only the first, so #3714 stayed open after the merge until I closed it by hand."
-    solution: "Give each issue its own keyword in a PR body, 'Closes #a, closes #b', or check each closed issue after a merge, as pr-workflow.md says."
   - session: session_013zxzePjvFxfGrKYd7QrqGc
     date: "2026-12-04"
     severity: nit

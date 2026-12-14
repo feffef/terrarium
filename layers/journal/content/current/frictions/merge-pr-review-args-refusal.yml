@@ -19,11 +19,6 @@ fixes:
     date: "2026-11-22"
     summary: "Adds a PreToolUse guard that denies a code-review Skill call whose args hold no head sha and names verdict-line.ts --review-call; it checks only that a sha is present."
 occurrences:
-  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
-    date: "2026-11-28"
-    severity: nit
-    description: "I made the code-review call by hand (merge-base args plus an amendment) instead of the call verdict-line.ts --review-call prints; the printed one names origin/main and the head sha."
-    solution: "Print the review call first and add amendments after it."
   - session: session_013zxzeSwmim5g8JDGfx85zS
     date: "2026-12-01"
     severity: minor

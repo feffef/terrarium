@@ -43,11 +43,6 @@ fixes:
     date: "2026-12-10"
     summary: "harvest digest prints issues closed completed only from the last 30 days (--all for the rest), step 3 runs list-merges-since with --merges-only, and check-clusters accepts only three verified stop forms."
 occurrences:
-  - session: session_013zxzePtYAwKa616ChAQJrN
-    date: "2026-11-29"
-    severity: minor
-    description: "The harvest digest was about 1,500 lines and took eight reads, though only a few lines fed the checks. Same cause as the Ledger's harvest-list-read-cost."
-    solution: "Print only tracker titles near the clusters' topics."
   - session: session_013zxzeRrwVLaM6QKyvtaJUd
     date: "2026-12-01"
     severity: minor

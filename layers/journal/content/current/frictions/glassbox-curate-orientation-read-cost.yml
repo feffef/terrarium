@@ -13,11 +13,6 @@ fixes:
     date: "2026-11-28"
     summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
-  - session: session_013zxzePTqsP1aN1TENBgYHr
-    date: "2026-11-29"
-    severity: minor
-    description: "The mandatory whole-guide index read (about 100 KB over three files) and a full Subject read cost far more than the one-bullet change they led to."
-    solution: "Let a run that picks a single-page gap skip the full index read, or print a shorter index for it."
   - session: session_013zxzeRQ5htUSNxAUVQBh3u
     date: "2026-12-01"
     severity: minor

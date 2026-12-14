@@ -8,16 +8,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzeT1afmhCEEjW9FRwmP
-    date: "2026-11-28"
-    severity: minor
-    description: "check-clusters rejected the sessions count twice without saying which count was right, and a cluster overlap I made had to be found by hand."
-    solution: "Print the expected count in the error (already filed as issue 3704)."
-  - session: session_013zxzePtYAwKa616ChAQJrN
-    date: "2026-11-29"
-    severity: nit
-    description: "The first check-clusters run rejected five clusters for wrong session counts; the errors gave no counts to copy."
-    solution: "Have the helper print the expected count per cluster."
   - session: session_013zxzeTApoFRwkhLAXexCgp
     date: "2026-12-03"
     severity: minor

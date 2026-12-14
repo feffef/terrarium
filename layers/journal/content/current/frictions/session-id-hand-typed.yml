@@ -8,12 +8,8 @@ related:
     rule: The unchecked value is a path, commit or phrase, not the session id.
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
+  2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
 occurrences:
-  - session: session_013zxzeRuABPzCAHRFWrpMG7
-    date: "2026-11-29"
-    severity: nit
-    description: "Drafted the orphan issue with a made-up session id in the header; caught when I re-read the file before posting, then replaced with the id from the commit template."
-    solution: "The skill could say to read the id from the Claude-Session trailer first, before drafting any GitHub body."
   - session: session_013zxzeQsyEFhvsmncJ9JjnA
     date: "2026-11-30"
     severity: nit

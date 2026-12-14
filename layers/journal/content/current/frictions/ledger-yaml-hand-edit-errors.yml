@@ -6,8 +6,6 @@ cause: >-
 surface: safe
 status: open
 related:
-  - entry: scripted-text-replace-edits
-    rule: A scripted replace broke a file that is not a YAML data file.
   - entry: ledger-append-refuses-held-session
     rule: print-ledger-occurrence --append refused a whole call over one held session.
 notes: |-

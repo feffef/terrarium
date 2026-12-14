@@ -12,18 +12,9 @@ related:
     rule: The session id in a GitHub post was typed or guessed wrong.
 notes: |-
   2026-10-23 design: a rule or guard on checking body values dropped: each of the four slips was fixed at once, Verify before you state already covers checking a value against its source, and none involves verdict SHAs or merge-pr.ts (the note copied from verdict-comment-hand-typed at the split did not apply).
+  2026-12-14 design: no change dropped: each slip caught before posting and CLAUDE.md's verify-before-state covers it
 fixes: []
 occurrences:
-  - session: session_013zxzeNtPTv4E3Fzp2mGqW3
-    date: "2026-11-28"
-    severity: nit
-    description: "In my #3713 comment I said a second copy of the governsLine assertion at line 300 was gone, reading two grep outputs as two hits; there was one assertion, moved from 300 to 192. I corrected the posted comment right away."
-    solution: "Label each grep output with its ref and check the count before putting a claim on a public issue."
-  - session: session_013zxzeQrvxyVqdhbC4sZmQq
-    date: "2026-11-29"
-    severity: nit
-    description: "I wrote an unchecked claim (a gate roster check fails on regression) in the PR body and fixed it after a grep found no such test."
-    solution: "Check a claim before writing it into a PR body; the verify-before-you-state rule already says so."
   - session: session_013zxzeNz81BcbXf2owP8Uiy
     date: "2026-11-30"
     severity: nit
