@@ -35,13 +35,10 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
-### Weak spots
-
-- *Content validation* (`verification/30.content-validation.md`) teaches two concepts: checking files against schemas, and timestamps as refined strings. A fresh reader found the timestamp half a second topic; a split would need a new Lesson, so it waits for the owner's merge.
-
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
+- **UTC timestamps sits in Verification at 65, after Zod refinements.** It builds on a refinement and the gate checks it; Nuxt Content is the other fair Subject, since the column types live there. A fresh reader found the timestamp half of Content validation a second topic. The pingback name rule stays there, since the gate script checks it beside the schemas. Content validation keeps one pointer to the new page.
 - **The pingback name check sits in Content validation, not a Blog or skill page.** The gate script checks a rule no schema can state, so the passage follows the schema check; the `blog-post` skill's own steps are a skill detail (a page would repeat the skill).
 - **Scrollable regions sits in Web standards at 32, beside ARIA.** It teaches focus, tabindex, role and name for an overflowing box; ARIA keeps a one-line pointer. ARIA's `publishedAt` moved because its teaching narrowed; its `revision` stays, since no remaining claim changed (fresh reader: scrollable regions were a fourth concept the intro never named).
 - **Documentation audits sits in Self-improvement, not House rules.** `audit-docs` is a skill in the loop that *Self-improvement loop* lists, so the page sits beside *Pruning instructions*; *Decision records* keeps the one-home-per-fact reason and the new page links it.

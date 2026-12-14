@@ -2,5 +2,18 @@ session: session_013zxzeReJUcNF8awrDktEhr
 mode: autonomous
 focus: "Weak spots, Content validation (verification/30.content-validation): it teaches two concepts, checking files against schemas and timestamps as refined strings. A fresh reader found the timestamp half a second topic. It is the only item on the memory page and no open PR touches Glass Box. The split needs a new Lesson, so its PR waits for the owner (rule 6)."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "verification/65.utc-timestamps | New Lesson: a timestamp as text in one fixed UTC form (Date.parse reads a zone-less time as local time, text order is time order only in one form), what Nuxt Content's date and datetime columns keep (read from the installed package and run), when a real timestamp type is the better choice (PostgreSQL), utcTimestamp, where it is used and sorted, toISOString milliseconds, Date.parse leniency in Node, Tinkerfund's zone-less datetime read back with T and Z, and that the build never runs the refinement. Try it commands were run. Placed in Verification at 65 (waits for the owner, rule 6). The claim check found three small points (Date.parse leniency stated as universal, the T that tinkerfundNow also restores, the example's cutoff), fixed by the smallest correction with no second claim check. The fresh reader's wishes not done: moving the Nuxt Content column paragraph out of The concept, cutting the SQLite sentence, an alternative on the Why bullets (no source states one) | the memory page's weak spot: Content validation taught two concepts"
+  - "verification/30.content-validation | The timestamp paragraph, excerpt, Why bullet, two Watch bullets and the date-column Try it moved to the new Lesson; one pointer left. Also: the lede and concept define strict, enum and refine before use; the personas and pingback stub are explained; a made-up example name shows the stub rule; the concept now says defineCollection keeps only the JSON Schema (read from node_modules); the excerpt shows where the data comes from; Where next swaps the SVG row for the new Lesson. publishedAt moved because the teaching narrowed; revision kept, every cited file is the same. Not done: a 'when the check is the wrong choice' line and a Why alternative (no source), moving the pingback rule to its own page (it is a short example of a rule a schema can't state) | split, reader findings"
+  - "verification/70.schema-evolution | Where next lists the new Lesson | the schema's timestamp fields are the neighbour"
+  - "workshop/pages/index | The Content validation weak spot and its heading deleted; a soft decision on the new Lesson's place added | solved"
+pagesRead:
+  - verification/10.merge-gate
+  - verification/20.type-checking
+  - verification/30.content-validation
+  - verification/40.testing
+  - verification/50.linting
+  - verification/60.zod-refinements
+  - verification/70.schema-evolution
+  - verification/80.headless-browser-checks
+  - verification/85.usability-testing
