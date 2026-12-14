@@ -48,8 +48,8 @@ With the MCP tools, map the workflow docs' `gh` recipes like this:
 
 - **Create / edit / label / close an issue** → `issue_write`.
   - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
-    number space). Closing or reopening a PR does not: use
-    `update_pull_request`. A PR that needs both takes two calls.
+    number space). Closing or reopening a PR does not (`issue_write` rejects
+    `state` / `state_reason` on a PR number): use `update_pull_request`. A PR that needs both takes two calls.
   - A label update **replaces** the whole set: pass every label the issue should
     end with.
 - **Comment on an issue or PR** → `add_issue_comment`. Never use `issue_write`
@@ -65,7 +65,8 @@ With the MCP tools, map the workflow docs' `gh` recipes like this:
 ## Write traps
 
 **On a "you already have a pending review" error, stop and ask the user; don't
-`delete_pending` and retry.** Agent calls run under the human owner's connection
+`delete_pending` and retry.** It can come from `pull_request_review_write` (or
+the raw review API) mid-triage. Agent calls run under the human owner's connection
 (ADR-0017), so you can't tell your leftover from the maintainer's own
 unsubmitted draft, and deleting the wrong one erases the draft for good.
 
@@ -78,7 +79,7 @@ Large results overflow your context. Keep them small and read every hit.
   `pnpm exec tsx scripts/github/list-open-issues.ts` and filter locally. If you
   must search, scope it (a quoted identifier), run it alone, retry a 403 once
   after a minute, and give `search_pull_requests` an explicit `owner` and `repo`.
-- **Keep list and search results small.** Pass `fields` that omit `body` (a guard
+- **Keep list and search results small.** None has `minimal_output`: pass `fields` that omit `body` (a guard
   demands `fields` on search; on `list_issues` also omit `field_values` and
   `labels`), use `perPage` 5-10, and page through open and closed/merged.
 - **A search result is not proof.** Matching is fuzzy even for a quoted phrase,
@@ -110,11 +111,11 @@ Large results overflow your context. Keep them small and read every hit.
 
 - **Check a PR's gate with `pull_request_read` method `get_check_runs`, not
   `get_status`.** The combined-status API reports `total_count: 0` / pending for
-  Actions-based gates.
+  Actions-based gates, which wrongly suggests the gate has not run.
 - **Read a red check's annotations before its log:**
   `gh api repos/{owner}/{repo}/check-runs/{id}/annotations`, filtered to
-  `annotation_level: failure`. The REST job-log download 403s in the cloud; for
-  `get_job_logs`, see "Some calls return huge output" above.
+  `annotation_level: failure`. The REST job-log download 403s in the cloud (its blob redirect is
+  blocked); for `get_job_logs`, see "Some calls return huge output" above.
 - **CI success is not delivered natively.** A green gate wakes a subscribed
   session only through the comment the gate action posts on green (its
   "doorbell", `.github/actions/gate/action.yml`; none on a fork PR). A new PR
@@ -125,11 +126,13 @@ Large results overflow your context. Keep them small and read every hit.
 - **A conflicted PR gets no check runs.** If none appear, check the merge first
   (`git merge-tree`), not the gate.
 - **Re-running an old workflow run does not recompute the merge ref;** it can
-  stay red after the fix merged. Only a fresh push or branch update re-checks.
-- **This covers state webhooks don't deliver, like CI, not a dispatched
-  Agent-tool subagent.** Polling relies on remote-session MCP and
-  `AskUserQuestion` calls, which can fail transiently: see the "permission stream
-  closed" caveat in [`environment-caveats.md`](./environment-caveats.md).
+  stay red after the fix merged: it re-checks-out that run's original
+  `refs/pull/N/merge` snapshot. Only a fresh push or branch update re-checks.
+- **This polling advice covers state webhooks don't deliver, like CI, not a
+  dispatched Agent-tool subagent.**
+- **Polling relies on remote-session MCP and `AskUserQuestion` calls, which can
+  fail transiently:** see the "permission stream closed"
+  caveat in [`environment-caveats.md`](./environment-caveats.md).
 
 ## Resolving deferred tool names
 
@@ -153,6 +156,6 @@ recipe in [`issue-tracker.md`](./issue-tracker.md)'s **Blocking** bullet (the
 proxy answers 415 without its `Content-Type` header). A summary read right after
 a write can be stale (issue #1373).
 
-**Known gap:** no GitHub API attaches a file or image to an issue or comment.
+**Known gap:** no GitHub API (REST or GraphQL) attaches a file or image to an issue or comment.
 Options: (a) the web UI (needs a human), (b) commit the image and hotlink it,
 (c) attach it as a release asset (issue #872).
