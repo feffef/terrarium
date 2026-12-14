@@ -49,7 +49,8 @@ With the MCP tools, map the workflow docs' `gh` recipes like this:
 - **Create / edit / label / close an issue** → `issue_write`.
   - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
     number space). Closing or reopening a PR does not (`issue_write` rejects
-    `state` / `state_reason` on a PR number): use `update_pull_request`. A PR that needs both takes two calls.
+    `state` / `state_reason` on a PR number): use `update_pull_request`. A PR
+    that needs both takes two calls.
   - A label update **replaces** the whole set: pass every label the issue should
     end with.
 - **Comment on an issue or PR** → `add_issue_comment`. Never use `issue_write`
