@@ -1,0 +1,196 @@
+schemaVersion: 1
+session: session_013zxzeT9zSMqC27A6M3A28H
+startedAt: 2026-12-14T16:02:31Z
+endedAt: 2026-12-14T16:08:50Z
+kind: autonomous
+goal: "Visitor loop on the homepage focus: three visitors tour the site and report"
+status: completed
+outcome: "Two bugs filed (#4113, #4114), one amending comment on #3971, ideas and a learning logged"
+summary: "Scheduled visitor-loop run (no human prompt). Focus row 6, the homepage, with the tenants it links. Built origin/main (5613b11ed), served the production preview, wrote a context file, and dispatched blind, content-editor and UI-tester visitors (sonnet) in one message. Reports: blind 9 findings, mostly taste (page titles, jargon, Journal stats first); editor 8 findings, of which the false \"first in the timeline\" in Marquee's Captain Marvel was a real bug (verified at captain-marvel.md:236 and in the served page; Chapter 1 is Captain America); UI tester found no breakage, only tap targets under 24px, which I re-measured (Tinkerfund See all 55x23, Henrik Aalto 90x23, Journal chips 22 and 18px wide, Atlas Show all 24 sightings 150x20). Filed #4113 (Marquee wording) and #4114 (Tinkerfund and Journal tap targets), and commented on #3971 for the Atlas button. Dropped by decisions.md: the homepage \"pick a door\" strip (hero ruling, #1416) and linking Marquee/Commons from the homepage (#1316); the unverified overflow items were dropped as not reproduced as bugs (page scrollWidth was 390 everywhere). Yield per lens: blind 0 bugs, editor 1, UI 1 (the tap targets); filter misses: none seen. Retros: blind NOTHING; editor says a crawl that starts from the homepage misses tenant pages, so seed it from the context file's pages list; UI says the brief does not say launchChromium returns a Playwright Browser and gives no screenshot budget for verifying overflow. All three file-wide suggestions target visitor-brief.md."
+prs: []
+docsRead:
+  - path: .claude/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .claude/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch and git log before reading git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the hook reminded me afterwards. No harm.
+    solution: The visitor-loop Skill's step 1 could name git-conventions.md, since its first command is a fetch.
+    severity: nit
+  - description: Wrote issue body files and ran gh api in one Bash call; the provenance guard blocked it, so I re-wrote the files with Write and retried.
+    solution: docs/agents/github-integration.md could say once, near the gh api recipe, to write body files with Write first and pass a literal path.
+    severity: minor
+  - description: The open-issues script prints JSON, so the context file's open-issues section needed manual reshaping; my first grep gave only a label line.
+    solution: Let list-open-issues.ts take an --area label filter and print one line per issue; the visitor-loop Skill step 2 would call it.
+    severity: minor
+  - description: Called Monitor by name through ToolSearch-less misfire, which errored; wasted a call.
+    solution: None needed beyond loading deferred tools first.
+    severity: nit
+  - description: Visitor brief omits that launchChromium returns a Playwright Browser and that crawls should be seeded from the context file's pages list; two visitors guessed or hand-added URLs.
+    solution: Add both lines to .claude/skills/visitor-loop/visitor-brief.md (seed the crawl from the pages list for the informed lenses).
+    severity: nit
+durationSec: 379
+models:
+  claude-sonnet-5-5: 64
+toolCounts:
+  Bash: 20
+  Read: 3
+  Skill: 3
+  Monitor: 1
+  Agent: 3
+  Write: 4
+  ToolSearch: 1
+  SendMessage: 3
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-blind/crawl.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/visitor-loop/decisions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/visitor-loop/decisions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: put header on issue bodies
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR; issues only
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session"
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 210
+    toolCalls: 18
+    modelCalls: 14
+    tokenShare: 17.7
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 211
+    toolCalls: 12
+    modelCalls: 12
+    tokenShare: 16.6
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 212
+    toolCalls: 12
+    modelCalls: 9
+    tokenShare: 11.8
+gitBranch: claude/lucid-heisenberg-on8yai
+entrypoint: remote_trigger
+cliVersion: 2.1.346
+trigger: visitor-loop
+learnings:
+  - A crawl that follows only links found on the homepage never reaches Atlas, Marquee, Commons or Tinkerfund pages unless their URLs are added by hand; context.ts pages lists them.
+  - On the production preview /t/glassbox and /t/tinkerfund answer 302 while /t/midden and /t/atlas answer 200; a visitor flagged it, but it is by design of the tenant entries.
+ideas:
+  - "[content editor] /t/marquee/reel/*: chapter pages have no previous or next link and no film facts. Add 'Chapter 1 / Chapter 3' links, a link back to the reel, and a 'Set in 1995, released 2019' line, since the reel's premise is story order against release order, which no chapter shows."
+  - "[content editor] /t/marquee/reel: every chapter says 'Posted Jul 17, 2026' and the intro says 'more will be added', yet nothing has been added in five months. Add chapters six to ten or word the intro as a paused run, so a visitor does not wait for more."
+  - "[content editor] /: the Journal card's digests say 'the textbook site was re-synced' and 'backlog run merged nine fixes'. Reword as 'refreshed to match the code' and 'agents cleared nine small fixes', since a first-time reader does not know these terms."
+  - "[blind visitor] /t/glassbox, /t/journal/current, /t/blog/karen: tab titles end in a lowercase slug ('Glass Box guide · glassbox', 'journal/current'), and /t/glassbox shares its title with /t/glassbox/guide. Use display names and distinct titles so tabs and shares read well."
+  - "[blind visitor, content editor] /t/blog: posts and titles read as insider test reports ('PR #4052', 'the gate'). Add a one-line plain summary under each title, or gloss main and the gate on first use as Eyra's post does, so an outsider can follow."
+  - "[blind visitor] /t/journal/current: the first screen is totals (83 sessions, 420 frictions) with no cue what a friction is. Put the latest digest or one orienting sentence above the counts so a newcomer reads a story first."
+  - "[UI tester] /t/atlas, /t/commons/search, /t/midden: keyboard focus uses the browser default 1px ring on Atlas and Commons but a 2px solid outline on the homepage and Tinkerfund. Share one 2px focus-visible outline, and add a skip link to the other tenants (first Tab lands on the breadcrumb)."
+landedBy: Stop
