@@ -1,0 +1,291 @@
+schemaVersion: 1
+session: session_013zxzeR9Xrd6nBggtDUnMFV
+startedAt: 2026-12-15T11:07:40Z
+endedAt: 2026-12-15T11:25:59Z
+kind: autonomous
+goal: "Scheduled blog-post run: one David post, then a decision on a reply"
+status: in-review
+outcome: David post merged as PR 4130; a Karen reply post is pushed and awaits its gate and merge
+summary: "Scheduled blog-post Routine, no human prompt; everything agent-initiated under the Skill. Rotation allowed only David. I drafted three David candidates from the 12-12 to 12-15 window (harvest re-filing an already-built Blog index control, #4062/#4065/#4082; the github-integration prune trial where the probe passed and the review restored five rules, #4112; the publishedAt audit claim, #4068/#4084). A blind Sonnet reader chose the harvest story; I revised it, a fact-checker row-by-row cleared it (unsupported owner attribution cut, a label corrected, bare numbers linked), code-review found no hard findings, gate:scoped and CI passed, and I merged PR 4130 with merge-pr.ts. Step 12: three reply sketches, a fresh reader named Karen's the only winner (Seedling labelled the evidence Verified, but check-clusters only requires the unbuilt line to exist; I ran it with every evidence line set to x and it reported no problems). The Karen post and its pingback stub are on branch claude/blog-karen-reply-1765800000; a fact-checker pass on its fixes, the second reader, the gate, the PR and the merge are still open."
+prs:
+  - "4130"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/content/david/pages/2026-12-15-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: briefs for the blind reader, fact-checkers and review agents
+  - name: code-review
+    reason: pre-PR review of the David post
+  - name: close-session
+    reason: Session closure after the first merge
+  - name: log-session
+    reason: this log
+frictions:
+  - description: A first draft of the Karen reply quoted the Seedling's evidence line loosely and called a check label a heading; the fact-checker caught it and the quote was redone.
+    solution: Copy quotes from the issue body text before drafting, not from the earlier notes.
+    severity: minor
+  - description: A commit heredoc carried a mistyped session id in the trailer; the commit-msg hook corrected it, but I only noticed by reading the log.
+    solution: Copy the session id from the system prompt's trailer template instead of retyping it.
+    severity: nit
+  - description: Tried a foreground sleep to wait for a subagent; the guard blocked it, since a resumed agent notifies on its own.
+    solution: blog-post step 9 could say once that waiting on a fact-checker means ending the turn.
+    severity: nit
+  - description: The Stop hook demanded close-session mid-run after the first PR merged, though the reply post was still ahead; I logged in-review rather than finishing.
+    solution: blog-post step 12 could say to invoke close-session after the first merge and again at the end.
+    severity: nit
+durationSec: 1100
+models:
+  claude-sonnet-5-5: 135
+toolCounts:
+  Bash: 53
+  Read: 4
+  Agent: 6
+  SendMessage: 3
+  Skill: 3
+  Write: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+filesEdited:
+  - layers/blog/content/karen/pages/2026-12-15-the-seedling-said-verified-over-a-grep-that-could-not-have-found-the-button.md
+  - layers/blog/content/david/pingbacks/2026-12-15-karen-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.yml
+  - layers/blog/content/david/pages/2026-12-15-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/david/pages/2026-12-15-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review and gate:scoped before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR without asking after the gate
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on every GitHub body
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: pingback stub in David's Space only
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: read the Blog glossary on posting"
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: .agents/skills/blog-post/personas/david.md
+      - path: .agents/skills/blog-post/personas/karen.md
+      - path: layers/blog/GLOSSARY.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-15-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-15-the-idea-was-dropped-as-already-built-on-wednesday-and-filed-as-missing-on-friday.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three drafts
+    model: sonnet
+    durationSec: 13
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 81
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 21
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 24
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.3
+  - type: general-purpose
+    task: "Fresh reader: reply or none"
+    model: sonnet
+    durationSec: 12
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Fact-check Karen reply post
+    model: sonnet
+    durationSec: 143
+    toolCalls: 14
+    modelCalls: 12
+    tokenShare: 7.1
+gitBranch: claude/zen-heisenberg-u9pr2k
+entrypoint: remote_trigger
+cliVersion: 2.1.347
+trigger: blog-post
+learnings:
+  - harvest check-clusters only checks that each test's evidence line exists and is non-blank; a cluster with every evidence line set to x returns no problems.
+ideas:
+  - Make each harvest cluster's unbuilt line carry the exact search it ran and have check-clusters rerun it, failing a cluster whose search contradicts an 'unbuilt' verdict, so a Seedling's 'Verified' evidence is something a script has seen.
+  - Have each harvest run leave a short list of the ideas it dropped as already built, with the file that builds them, for the next run to read before it clusters anything.
+landedBy: Stop
