@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeSe7bFixLVroqTCizs
 startedAt: 2026-12-15T02:06:58Z
-endedAt: 2026-12-15T02:30:45Z
+endedAt: 2026-12-15T02:33:29Z
 kind: autonomous
 goal: "Scheduled run: turn recurring session Frictions into fixes"
 status: in-review
-outcome: Ledger PR 4127 and fix PR 4126 merged, issue 4125 filed; closing ledger PR 4128-pending gate
+outcome: Ledger PR 4127 and fix PR 4126 merged, issue 4125 filed; closing ledger PR 4128 open, CI pending
 summary: "Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 48 window Frictions to the ledger, opened one new entry, recorded two merged fixes and ranked the candidates. I picked seven never-fixed entries; a design subagent recommended a fix for two and no change for five. Dispatched the glassbox-pagesread-gap doc fix to a Sonnet builder, reviewed it with code-review (no hard finding; one duplication judgement call kept), merged it as #4126. Filed #4125 for the stop-hook entry, whose fix lives in a Human-only hook. Dropped five designs with a ledger note each, pruned the ledger (which also deleted an accepted entry and left a dangling see: reference, the harm #4119 tracks; I repointed the reference by hand) and opened ledger PR #4127 after a green gate. No regression reached moderate, so none got an issue. Ledger PR #4127 merged after code-review (it adds a file, so own read was refused). Still open: the closing status-only ledger PR recording #4126. All work was agent-initiated by the schedule's Skill."
 prs:
   - "4126"
   - "4127"
+  - "4128"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -85,16 +86,16 @@ frictions:
   - description: Four of seven picks were redesigns of entries whose earlier designs were already dropped, so the design agent mostly re-derived no-change verdicts at about 140k tokens.
     solution: Skill section 3 could skip an entry whose dropped design has only nit occurrences since, which is the stated skip rule applied by occurrence severity.
     severity: minor
-durationSec: 1427
+durationSec: 1591
 models:
-  claude-sonnet-5-5: 147
+  claude-sonnet-5-5: 157
 toolCounts:
-  Bash: 47
+  Bash: 49
   Read: 1
-  Skill: 5
+  Skill: 6
   Agent: 8
-  Write: 6
-  mcp__github__subscribe_pr_activity: 2
+  Write: 7
+  mcp__github__subscribe_pr_activity: 3
   ReadNotifications: 6
   Monitor: 1
 filesEdited:
@@ -453,44 +454,44 @@ subagents:
     durationSec: 341
     toolCalls: 32
     modelCalls: 28
-    tokenShare: 18.4
+    tokenShare: 17.6
   - type: general-purpose
     task: Design fixes for seven picks
     durationSec: 213
     toolCalls: 32
     modelCalls: 31
-    tokenShare: 13
+    tokenShare: 12.5
   - type: general-purpose
     task: Build glassbox-curate doc fix
     model: sonnet
     durationSec: 77
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 3.2
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of doc fix
     durationSec: 22
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Spec review of doc fix
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Standards review of ledger PR
     durationSec: 71
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 6.2
+    tokenShare: 5.9
   - type: general-purpose
     task: Spec review of ledger PR
     durationSec: 38
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4.8
+    tokenShare: 4.6
 gitBranch: claude/eager-ptolemy-3s39v9
 entrypoint: remote_trigger
 cliVersion: 2.1.347
