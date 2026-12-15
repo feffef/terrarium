@@ -1,0 +1,182 @@
+schemaVersion: 1
+session: session_013zxzeSesUkYXFXCBAgF6Am
+startedAt: 2026-12-15T16:02:42Z
+endedAt: 2026-12-15T16:06:41Z
+kind: autonomous
+goal: "Visitor loop: three visitors walk the Atlas"
+status: completed
+outcome: No confirmed bugs; 8 ideas and 1 learning logged, nothing filed
+summary: "Scheduled visitor-loop run, focus atlas (row 0), agent-initiated by the Routine. Served the production preview of fresh origin/main, built the context file, dispatched blind, content-editor and UI-tester visitors (sonnet) in one message; all three walked 14-20 pages and reported. Sorting: no bug survived. Blind finding \"stray LATEST label\" is the real heading \"Latest sightings, across all wings\" (uppercased by CSS); \"Plate I\" in textor-absens.md:97 is correct (formica-textrix is plate I); the textor-absens \"orphan line\" is a ::sighting block by design; duplicate neighbour links, 15-19px tap targets, 404 dead end, missing dial hint and End key, raw day numbers and \"what is Terrarium\" are already issues #3998, #3971, #4021, #3997, #4000 or logged ideas. Ideas dropped by decisions.md/GLOSSARY ruling: random creature, whole-Atlas food-web page and a mythic-plates strip (no cross-Biome root pages, #1984). Yield: blind 7 findings 0 new bugs 2 ideas kept; editor 7 findings 6 ideas kept; UI 0 findings, 1 idea kept. Filter misses: none known. Retros: blind - brief's measurement caveats unused, wrote its own crawl script each time; editor - skipped screenshots, matching 16 logged ideas by eye was slow, no sample import path for launchChromium from .throwaway; UI tester - its retro reply was a re-delivery of its site report, so no retro received."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch and reset before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the doc's hook hint arrived afterwards.
+    solution: The visitor-loop Skill step 1 could name git-conventions.md, or CLAUDE.md trigger be restated beside "fresh origin/main".
+    severity: nit
+  - description: The Skill's open-issues step pipes list-open-issues.ts, which prints JSON; grep for area:atlas matched label lines, not titles, so I re-parsed with node.
+    solution: Add an `--area <name>` filter or a one-line jq/node recipe in visitor-loop SKILL.md step 2.
+    severity: minor
+  - description: A foreground sleep to wait for visitors was blocked by the harness; waiting needed ending the turn instead.
+    solution: State in visitor-loop SKILL.md step 2 that completion notifications wake the run, so no waiting command is needed.
+    severity: nit
+  - description: Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report.
+    solution: Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md.
+    severity: minor
+durationSec: 239
+models:
+  claude-sonnet-5-5: 47
+toolCounts:
+  Bash: 16
+  Skill: 2
+  Agent: 3
+  Monitor: 1
+  ToolSearch: 1
+  SendMessage: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: no branch or PR on a visitor run
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log only, nothing else committed
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 79
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 14.9
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 81
+    toolCalls: 7
+    modelCalls: 8
+    tokenShare: 16.2
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 83
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 12.9
+gitBranch: claude/lucid-heisenberg-ssvvku
+entrypoint: remote_trigger
+cliVersion: 2.1.347
+trigger: visitor-loop
+learnings:
+  - The Atlas landing's 'LATEST' text is the CSS-uppercased heading 'Latest sightings, across all wings' (a blind visitor read it as a stray label); check rendered HTML before calling it stray.
+ideas:
+  - "[content editor] /t/atlas/canopy/umbra-vacans: the 'accounted months' phase is one semicolon-chained paragraph opening 'The rest of the year the audit balances' and ending with a redundant 'Even as the keepers...' sentence (layers/atlas/content/canopy/pages/umbra-vacans.md:120). Cut the opening clause, keep one sentence per season, drop the closer, so the longest phase reads cleanly."
+  - "[content editor] /t/atlas/canopy/aranea-patiens: 'supremely well' and 'livelihood of waiting' each appear twice (body and closing phase). End the phase with a fresh line such as 'and waits, with no visible sign of hardship', so the page stops repeating its own jokes."
+  - "[content editor] /t/atlas: the landing's Latest sightings stop at 2026-10-19 while the dial sits in the radiator months and today is 2026-12-15, so the guide reads stale. Add a fresh dated sighting in the radiator-months voice (dates on or before today), so the landing shows a living guide."
+  - "[content editor] /t/atlas/pool: the 'Keeping quiet' list gives bare Latin names (Echo cantans, Geminella sequax...) while rosters elsewhere use nicknames. Add the nickname after each, e.g. 'Echo cantans (the call-mimic)', so an empty wing is readable at a glance."
+  - "[content editor, blind] /t/atlas/pool, /canopy, /floor: catalogue entries show only nickname and rarity dots. Add a one-line 'when to look' from the creature's current phase (e.g. 'at its still water until day 154'), so a wing page answers who can be seen today without opening each plate."
+  - "[content editor, blind] /t/atlas: the landing lists abroad creatures only. Add a 'Sighting of the season' card matched to the dial's current season, linking its plate, so the dial's seasons get a visible reason to matter and a returning visitor sees something new."
+  - "[UI tester] /t/atlas/<wing>/<plate>: the phase dial shows only the current phase. Add a 'next phase begins in N days' line under it, so a visitor knows when the plate will change and when to return."
+  - "[blind] /t/atlas/<wing>/<plate>: plates end with no onward link. Add prev/next plate links inside the wing and a 'next wing' link at the wing's last plate, so a visitor keeps reading instead of returning to the index."
+landedBy: Stop
