@@ -1,0 +1,25 @@
+problem: >
+  The review-before-PR rule failed repeatedly (#2748, #3407, #3483, #3395,
+  recurring `prepush-gate-review-skipped`). `merge-pr.ts` now enforces the
+  simple-change caps, paths and file-add rule (`simpleChangeRefusal`), so
+  pr-workflow.md's restated counts and the cap-exemption detail were cut to
+  a pointer plus the judged part (no code, hook, frontmatter or meaning
+  change). See `git diff --numstat`. Chosen after a search subagent this run
+  searched the instruction corpus and the tracker; ranked first as a rule
+  that failed repeatedly and is partly held by guards. No ADR touched.
+territory:
+  paths:
+    - docs/agents/pr-workflow.md
+  keywords:
+    - A simple change
+    - Review before opening the PR
+opened: 2026-12-15
+proven: false
+check: >
+  Damage is a major or blocker Friction, or a PR that merged on an own-read
+  verdict although its diff was not simple, because the shortened text
+  (not the session ignoring it) left out a cap or path it needed. Compare
+  the share of sessions in `prepush-gate-review-skipped` and
+  `merge-pr-own-read-refusal` with friction-rates.ts. NOT damage: a
+  `merge-pr.ts` refusal the session then fixed from the refusal message, or
+  a gap in text this cut left unchanged.
