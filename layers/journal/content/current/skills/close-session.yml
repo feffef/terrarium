@@ -8,12 +8,10 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Every session in the window logged itself and the log reached main, and
-    re-closing after a merge works. A session can still be logged as completed
-    while its PR waits for a human merge, because the Skill does not say which
-    status fits.
+    Every run in the window logged on time and again after its merge. Whether
+    its look-back step runs at all cannot be seen from the logs.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -660,3 +658,46 @@ observations:
       2's bullet list, which nothing checks (ADR-0027). Next focus:
       transcript-level event order at PR open in the 14 PR runs with no log
       between creation and first merge, and whether step 2 runs at all.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of 29 runs from 12-12T02:07Z to 12-15T00:15Z, read at
+      field level from the session logs with a script, plus the newest run
+      (session_013zxzeQcU5DNZ2WP8QbfpNK, the 12-15 digest) read in full;
+      SKILL.md has not changed since 12-03, so one text applies throughout. No
+      Watch for list and no non-using sessions. No transcripts were read.
+      Delivery held in 29 of 29. Every log is `completed`, lists both
+      close-session and log-session in skillsUsed, and none carries the
+      human-prompted marker. Each has between one and eleven commits on
+      origin/main; the no-PR runs each landed a single commit about two seconds
+      after endedAt. The 23 runs that name PRs name 33 distinct ones (4072 to
+      4086, 4090, 4093 to 4099, 4104 to 4112, 4120), and `gh api` shows all 33
+      merged. In 22 of those 23 runs the last log commit follows the last merge
+      by 23 to 80 seconds, including the glassbox-curate run that waited about
+      five hours for the owner's merge (#4109 merged 14:27:54Z, re-close
+      14:28:24Z). In 8 of 23 a log commit falls between PR creation and the
+      first merge; in the other 15 git cannot show whether close-session ran at
+      PR open, because most were single-turn self-merges of one to five minutes,
+      so that question stays open. No friction in the window concerns Session
+      closure itself; the three moderate ones are about blog fact-checks, a
+      ledger prune that deleted accepted entries, and late reads of git docs.
+      Step 3 signals (orphans, suppressions, human-nudged and rescued Session
+      closures): this audit's own scorecard shows the orphan scan ran (`scanned:
+      true`, 95 merged PRs, 64 issues and 158 session ids scanned since 12-08),
+      with zero orphans, an empty suppression log and no human-prompted or
+      rescued Session closures, so the Session closure signals are cleared.
+      Known repeats. One stale log: session_013zxzeNnnNYWYaqAx4vXGzg (12-12)
+      stayed `completed` with its summary ending "Open: #4073 waits for a human
+      merge"; the PR merged at 12:43:59Z with no re-close, so status should have
+      been in-review in the meantime. No new instance in this window. The Stop
+      hook demanding Session closure while a builder still ran appeared once and
+      is already in the ledger. Step 2's look-back leaves no mark in the log, so
+      it is untestable in 29 of 29 runs (every log has at least one friction, so
+      a skipped look-back cannot be told from a zero-friction one). Role and
+      gist: not re-checked, as no change touches the Skill. Grade unchanged.
+      Idea (kept; removes text nothing records, adds one line): in step 3 say
+      "if only a human merge remains, status is in-review; re-close after it
+      merges", and fold step 2's bullet list into one sentence in step 1.
+      Evidence: the 12-12 stale log and the unverifiable step 2. Next focus:
+      transcript-level event order at PR open in the 15 PR runs with no log
+      commit between PR creation and first merge, and whether step 2 runs at
+      all.

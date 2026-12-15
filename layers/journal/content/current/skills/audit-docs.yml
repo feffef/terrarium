@@ -12,11 +12,11 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Runs reliably and lands its sweep PRs, and its checker keeps wrong findings
-    out. It can still let a real contradiction slip through unexamined when no
-    edit is proposed, and its list of files to skip is not always honoured.
+    Runs reliably and lands its sweeps, and its checker keeps wrong findings
+    out. It still drops findings it may not edit without a verdict or a note to
+    the owner, so a real contradiction can stay unexamined.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -683,3 +683,49 @@ observations:
       whether the 12-14 run sends every reviewer finding, no-edit notes
       included, to the checker, and whether the CLAUDE.md:68 versus adr-0003.md
       contradiction is fixed or filed.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeNbg9EsVpfUMQ1eJnR
+      (12-12), session_013zxzePvje6ugATK3aGdv44 (12-13) and
+      session_013zxzeRwMA8hThnVq3L7RwZ (12-14), audited by a subagent that read
+      all three logs against the SKILL.md in effect (12-14 is the second run on
+      the newest text, a76baece8). Delivery held: PR #4107 (12-14, "audit-docs:
+      2026-12-14 sweep") merged 2026-12-14T04:15:29Z with gate and label checks
+      green and a verdict comment tallying 3 CONFIRMED, 0 CONFIRMED-BUT, 6 WRONG
+      that matches the log summary; the 12-12 and 12-13 sweeps (#4075, #4076,
+      #4094) are on main and nothing was reverted (`git log origin/main
+      --since=14.days --grep=revert` shows only an unrelated watchFor trim).
+      Watch for, graded: (1) "Covered line lists only areas read in full":
+      couldn't tell, for the sixth audit running. No log has a Covered line and
+      SKILL.md no longer asks for one, so the owner may retire the item. (2) "No
+      merged fix dropped a rule, condition or exception": held for 12-14.
+      #4107's three fixes each left the rule a home (tests/README.md now points
+      to ADR-0026, which holds the parity rule; the blog GLOSSARY bullet
+      duplicated the Tag entry; the git-conventions sentence on gate.ts
+      unshallowing survives as a comment in scripts/gate/gate.ts:78-85). Only
+      the issue pointer was lost, which the audit could not confirm matters. (3)
+      "Every fix needing a human merge went into the escalation PR": held
+      vacuously, since #4107 touched no Human-only path. Silent failure, filed
+      as an issue (second sighting): step 3 requires a checker verdict on every
+      finding, but the 12-14 run dropped Reviewer A's single finding, about an
+      Inventory watchFor item, as "unchecked" and its PR body gives no quote.
+      That is defensible, because the brief forbids editing watchFor (ADR-0015),
+      but the owner never learns what it said. It has the same shape as the
+      12-13 drop of the CLAUDE.md:68 versus adr-0003.md:9 contradiction, which
+      is still unfixed and unfiled. The earlier fix (#4083) covered only
+      unapplied CONFIRMED-BUT fixes, not findings the run may not edit.
+      Hypothesis: step 3 has no path for a finding the run may not edit. Filed
+      as #4122 and names the closed #4066. Repeats, one line each: hook-demanded
+      ADR reads after the edit, about the eighth run in a row; provenance guard
+      blocking a same-call body file on 12-12 and 12-13; late github-integration
+      read; checker reject share high (6 of 9 verdicts WRONG on 12-14, 2 of 4 on
+      12-13, 3 of 8 on 12-12); reviewer coverage thin by their own summary;
+      subagent rule loads unreported. Role and gist: not re-read against the
+      entry this audit; the last note called them current. Idea (kept; feasible
+      with existing prose, removes a silent gap): in step 3 or 4, send every
+      finding to a checker, including ones the run may not edit, and list each
+      unapplied finding, quoted, in the sweep PR body. Evidence: the 12-13
+      contradiction and the 12-14 watchFor finding. Grade stays routine. Next
+      focus: Inventory entry role/gist currency; the pool files and checker
+      reasoning (the 9-verdicts-for-7-findings arithmetic on 12-14); 12-12
+      reviewer read lists.

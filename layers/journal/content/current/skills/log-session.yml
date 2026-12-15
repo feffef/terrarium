@@ -9,16 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Every session's log reached main and the PR numbers and counts in them
-    checked out, with no mangled or invented fields in what was read. One log
-    was left marked completed while its PR still awaited a human merge, and
-    another stays in-review.
+    Every session in the window has a log that landed on main with the right
+    fields. Its status can still read completed while a change awaits a human
+    merge.
 observations:
-  - date: "2026-11-04"
-    note: >-
-      Behaviour check, 10 runs, all logs landed, no revert. Verified silent failure, seventh window: ruleVerdicts incomplete in session_013zxzeQrhKwVsWaJZV8Bs7y (2 of 16) and session_013zxzeSAtjCQiatdUuuFCRJ (2 of 17); rates now 3,1,1,3,3,1,2 of 10. No friction logged; not re-commented on #2607 (owner chose make-it-visible). Grade unchanged.
   - date: "2026-11-05"
     note: >-
       ruleVerdicts incomplete in 4 of 10 newest logs (rates now 3,1,1,3,3,1,2,4; counts below are rules missing a verdict): session_013zxzeT8tDd5GPJiRNZRA4J 21 of 34,
@@ -700,3 +696,47 @@ observations:
       Stop-hook early logs). Next focus: kind against transcript human prompts,
       whether reported: [] recurred this window, and the frictions of SXKp5uBG,
       sUFMRhW5 and MphNMFiH read in full.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of 30 runs plus one non-user session (the 12-10
+      prune-trial run) in the window 12-12T02:07Z to 12-15T00:15Z. A subagent
+      parsed all 31 logs from `git show origin/main:<path>` at the tip with a
+      script, read two logs' summaries and friction lists in full and every
+      moderate friction, and keyword-scanned the rest; no transcripts were read.
+      The only Skill commits in the window are 5116c4b14 (12-11) and fb80556e4
+      (12-10), both before every run, so one text applies and role and gist are
+      current (`log-session.yml`, SKILL.md lines 16 and 17). Delivery held in 31
+      of 31. Every log is on origin/main with status completed, `landedBy: Stop`
+      and both close-session and log-session in skillsUsed (the non-user lists
+      close-session only, as before). Goals run 5 to 13 words, summaries 57 to
+      346 words, each starting with who initiated the run; none is a delta
+      summary. All 34 claimed PR numbers (4032 and 4072 to 4120) appear as `#N`
+      in the 600 origin/main subjects since 12-05, with merges spot-checked
+      (#4073, #4112, #4120, #4086). Archive counts match the diffs: #4120 claims
+      11 moved (one Digest and ten logs) and `git diff -M` shows 11 renames plus
+      one add; #4090 matches; #4104 claims 12 and shows 12. No main-agent
+      ruleUse entry has an empty `reported`, so the known loophole did not
+      recur. Kind matches the entrypoint in all 31 (30 autonomous with
+      `remote_trigger`, one interactive with `remote_mobile`), checked
+      structurally, not against human prompts in transcripts. No friction I read
+      is a log-session defect: no hand-written derived field, mangled scalar,
+      dropped friction on re-invoke or id taken from git log. Known repeats. One
+      stale status: session_013zxzeNnnNYWYaqAx4vXGzg (12-12) is still
+      `completed` with an outcome saying a fix PR waits for a human merge,
+      though SKILL.md line 16 says in-review while a PR is open; its own
+      friction says the Stop hook forced an early log, the PR has since merged
+      so the text reads right now, and no new instance appeared (one of 31). The
+      Stop hook demanded Session closure or a push before any PR existed in five
+      logs by keyword scan (six counting a request to subscribe to an already
+      merged PR); that is about the hook, not this Skill. Late reads of
+      git-conventions or github-integration appear in six logs and belong to
+      CLAUDE.md and hooks. Grade stays essential: the log is the signal every
+      other self-improvement Skill reads, and nothing in the window argues
+      otherwise. Idea (kept for the fifth note running; one guard in an existing
+      script): make `scripts/session/log-session.ts --author` refuse `status:
+      completed` when a listed PR is open and unmerged, printing "log in-review,
+      or drop the PR". Evidence: the 12-12 completed log that listed an open PR
+      for ten hours. Next focus: kind against actual human prompts in
+      transcripts (only checked structurally via entrypoint and trigger), and
+      whether a late merge leaves other in-review or stale-outcome logs among
+      the older logs, which this audit did not scan.

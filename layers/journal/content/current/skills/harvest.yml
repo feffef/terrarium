@@ -3,23 +3,22 @@ category: platform-operation
 importance: routine
 gist: Turns recent sessions' ideas and learnings into proposals to green-light.
 role: >-
-  Reads the last week of session logs' ideas and learnings and files up to ten
-  Seedlings: self-contained issues that wait for a Trusted user's green
-  light, preferring Tenant, content and UI ideas and leaving Frictions to
-  `frictions-to-fixes`. Files issues only; fired by a Routine, or invoked by a
-  person (disable-model-invocation: true).
+  Reads the last week's session-log ideas and learnings and files up to ten
+  Seedlings (self-contained issues awaiting a Trusted user's green light),
+  favouring Tenant, content and UI ideas; Frictions go to `frictions-to-fixes`.
+  May add one retro Seedling on itself. Routine-fired or invoked by hand; files
+  issues only.
 watchFor:
   - "The session log gives the stop reason: Seedling quota filled, 30 clusters checked or list exhausted."
   - "Every Seedling the run filed exists on GitHub with a well-formed body."
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Files well-formed Seedling issues for ideas still worth building, each with
-    sources, and none were duplicates or already built. Git and GitHub docs are
-    read after the first command in every run, and the run's stop line is not
-    always written.
+    Files well-formed, source-checked ideas as issues for the owner to approve,
+    without duplicates. It reads git and GitHub docs late in every run and
+    sometimes miscounts its clusters.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -679,3 +678,49 @@ observations:
       12-12 rated it moderate. Next focus: whether the digest went through Read
       or Bash (needs session events), not-planned issues searched by body, and
       the unverified checks-file stop lines.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of session_013zxzeNeMcKVFnz1y5Q3Lyj (12-12),
+      session_013zxzeT4czDWs8QJwB5Q76J (12-13) and
+      session_013zxzeQnLe3WPU1gofEEFEP (12-14), all read in full. The newest
+      SKILL.md commit (12-12 13:08Z, 544b51173) precedes all three runs (17:05Z
+      each); in that text the stop forms are `stopped: quota` and `stopped: list
+      exhausted` and the 30-cluster stop is gone. No revert or harvest commit
+      after 12-12; no non-using sessions were given. Watch for, graded: (1)
+      "Stop reason": failed on the logs but stale; the item still says "30
+      clusters checked", which SKILL.md no longer has. The 12-13 summary says
+      "(stopped: list exhausted)" for 21 clusters (three filed, 18 dropped); the
+      12-12 log says the quota of ten was never reached after 36 clusters; the
+      12-14 log names 27 clusters and no stop reason. The checks files are not
+      in the logs, so no `stopped:` line is verified. (2) "Seedlings exist and
+      are well formed": held; #4115 to #4119, #4101 to #4103 and #4087 to #4089
+      are all open, uncommented, labelled ready-for-human plus an area, titled
+      "Seedling:", and headed with the right session (checked with `gh api`).
+      The five newest were read in full and their code claims spot-checked on
+      main (for example #4115: the Marquee chapter page has no prev/next code;
+      #4118: `seasonSummary` at lines 46 to 49 of the slug page; #4119:
+      `accepted` used only as a label at `prune-friction-ledger.ts:205`); one
+      assumption the body flags (a ring in #4116) was not checked. (3) "No whole
+      issue-list read": couldn't tell; logs show only counts, and the 12-12 run
+      fetched 300 issues into a file and grepped. (4) "No duplicates": held; 96
+      not-planned issues were searched for each new topic with no hit, and open
+      neighbours are distinguished in the bodies. Findings: no new silent
+      failure. Minor, single: the 12-14 friction says the digest's rulings
+      section prints whole out-of-scope files, making verification of 57 entries
+      expensive, a known digest cost already tracked. Repeats: git and GitHub
+      docs read after the first command in three of three runs (moderate on
+      12-12, nit on the others); count errors in check-clusters output in two
+      runs; a cluster split to satisfy the one-failing-test rule. Yield was
+      three of 36, three of 21 and five of 27 clusters filed. No built idea was
+      filed in any run, so the "Unbuilt" wording is clean for three runs. Role
+      and gist: current, except the role omits the once-per-run retro Seedling,
+      which the glossary and SKILL.md state; this audit added it and kept the
+      role within the word limit. Grade stays routine. Idea (kept; either one
+      named doc pair or one reworded checklist item): name
+      `docs/agents/git-conventions.md` and `github-integration.md` in step 3's
+      first `gh` or `git` line, since three of three runs here and three earlier
+      audits show a late read; alternatively drop "30 clusters" from the
+      watchFor item and require a `stopped:` line in the outcome. Next focus:
+      whether the digest went through Read or Bash (needs session events), the
+      checks files' `stopped:` lines, and the bodies of #4087 to #4089 and #4101
+      to #4103 against code.

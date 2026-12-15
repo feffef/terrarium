@@ -8,11 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Rotates through the Tenants, finds real faults with several visitor lenses
-    and files sourced bugs or amendments. Its context file is still built by
-    hand each run, and the ideas list does not show which ideas are built.
+    Rotates through the sites correctly and files only real, source-backed
+    problems. Every bug it found came from its UI and editor reviewers, and it
+    still rebuilds its context file by hand each run.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -704,3 +704,48 @@ observations:
       focus: the 12-14 homepage run's use of the eight-path context, the
       rendered re-measurement of #4100's 60x23 px link, and whether the ideas
       filter let wrong drops through.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of session_013zxzePRCsM2AbasUFMRhW5 (12-12, tinkerfund),
+      session_013zxzeQQcRpRzknNcsrywJ5 (12-13, glassbox) and
+      session_013zxzeT9zSMqC27A6M3A28H (12-14, homepage). The subagent read
+      SKILL.md in full and the 12-14 log in full; for the other two it read the
+      logs through summary, frictions, ideas and learnings, skipping ruleUse and
+      subagent blocks. No Watch for list, no non-using sessions, and SKILL.md is
+      unchanged in the window (last touched 12-03, from the earlier note).
+      Rotation held: the SKILL.md formula (days since 2026-09-29, modulo seven)
+      gives 4, 5 and 6 on the three days, matching tinkerfund, glassbox and
+      homepage; the arithmetic is the subagent's, and the logs' own focus fields
+      agree. Delivery, checked with `gh api`. The 12-14 run filed #4113 and
+      #4114, both open and `needs-triage`, created 16:07:43Z and 16:07:44Z with
+      the session header on line one. #4113 ("Marquee: Captain Marvel calls
+      itself 'first in the timeline' but is Chapter 2") cites text still at
+      `layers/marquee/content/reel/pages/captain-marvel.md:236`, so the claim is
+      real; the chapter-one claim was not checked. #4114 (Tinkerfund and Journal
+      controls under 24px on phones) was not re-measured. Neither carries an
+      `area:` label, and the Skill does not say which label a homepage-wide bug
+      takes (a repeat of the known question). The 12-13 run filed #4100 (open,
+      `needs-triage,area:glassbox`, header on line one, 16:06:33Z); its source
+      and measurement were not rechecked. The 12-12 run filed nothing, and its
+      drops cite sources. All three used close-session, log-session and
+      dispatch-subagents, opened no PR. Yield: 12-12 found no bugs from 9, 7 and
+      5 findings; 12-13 found one group of two faults (from the UI tester; the
+      editor reported 8 of its 10 as repeats); 12-14 found one wording bug
+      (editor) and one tap-target bug (UI tester) with the blind read finding
+      nothing. Every bug filed across the three runs came from a UI-tester or
+      editor lens, never the blind one. Known repeats, counted from the logs'
+      frictions: git before git-conventions in three of three (nit); the
+      provenance guard blocking a body file written in the same command in both
+      filing runs; the open-issues JSON needing hand parsing in two of three; a
+      hand-built context file or brief in all three; ideas carrying no built or
+      logged status (12-12 and 12-13); the 12-12 retro forgotten until after
+      close-session (single). New and single, unverified: the 12-14 learning
+      that two tenant entry routes answer 302 and two answer 200, called "by
+      design". Idea (kept for the fifth run running; one new script): add
+      `scripts/context-file.ts` that writes all four context sections with
+      "none" filled in, prints open `area:<focus>` issues as "#N title", and
+      tags each logged idea as built, open or logged. Evidence: all three runs
+      hand-built or patched the context file or brief. Grade stays routine. Next
+      focus: whether #4100, #4113 and #4114 get fix PRs; a rendered re-measure
+      of #4100 and #4114; whether the next Atlas run hits the open Atlas issue
+      and a context file with no truncation.

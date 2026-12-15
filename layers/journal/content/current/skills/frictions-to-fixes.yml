@@ -11,16 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Picks recurring friction clusters and lands fixes or dated notes, and files
-    regression issues for the worst. It still skips never-fixed candidates by
-    judgement, which the owner is tracking, and its ledger counts are sometimes
-    hard to reconcile.
+    Lands its ledger updates and fixes and records each designed cluster. It can
+    override its own rule by relaxing a friction's accepted level instead of
+    filing a regression issue, and many of its picks come back as no change.
 observations:
-  - date: "2026-11-04"
-    note: >-
-      Behaviour check, 8 runs, all PRs merged. Repeat: section 2 'top three' rule overridden by judgement in 6 of 8 logs (e.g. session_013zxzeQvE9RNYoZRiZEEKBG, session_013zxzeRnPtjPsVQM71SzX63); the two latest runs filed three. Low harm, no regression unfiled. Rule has no exclusion for owner-declined entries. No new issue. Grade unchanged.
   - date: "2026-11-08"
     note: >-
       Behaviour check, 7 runs delivered. Regression issues #2852 and #2876 were filed for the same accepted-cost entry and both closed not planned by the owner; section 2 has no exclusion for owner-declined entries (idea, not acted on). Grade unchanged.
@@ -704,3 +700,49 @@ observations:
       column from section 3's rule with the reason when false. Next focus: the
       first run on the post-#4099 section 3 text, the survey report's parts (b)
       and (e), and what explains 56 against 47 appended.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of session_013zxzeP6patWtWDz2oboPDS (12-14) and
+      session_013zxzeNnnNYWYaqAx4vXGzg (12-12), read in full. The 12-14 run
+      started 02:06Z, after the §3 rewrite merged on 12-13 (424c6784e), so it is
+      the first run on the new text; the 12-12 run used the older text. I did
+      not run `--candidates` or `--summary` (the repo script would not run
+      outside the repo), so the survey ranking is unverified. Watch for, graded:
+      (1) "Top-three rule": failed in part on 12-12 (it picked three of up to
+      ten with no stated skip reason; tracked in an open issue whose owner
+      comment sets a revisit for 2026-12-16); couldn't tell on 12-14, where it
+      picked ten, the only skip was "proposal-criterion-not-asked", and one open
+      entry with a moderate occurrence newer than its drop note
+      (summary-from-narrow-evidence-span) was not picked with no reason given,
+      though "take the survey's ranking" may license that. (2) "Designed
+      clusters end fixed, filed or noted": held; on 12-14 commit 1ac1a5be0 adds
+      ten dated `design:` notes and PR #4106 merged at 02:28:53Z; on 12-12 PRs
+      #4073 and #4085 merged and #4070 closed. The owner may retire it. Silent
+      failure, new and verified, not escalated (single and moderate): on 12-14
+      the entry late-read-first-docs had a moderate occurrence after its fixes,
+      and its own note reads "reopened, a moderate occurrence is above the
+      accepted minor". Section 2 sends such an entry to a regression issue.
+      Instead the run set `acceptedSeverity: moderate` and noted "re-accepted at
+      moderate ... a grading outlier"; the PR body says "Regressions without an
+      issue: none needed" and "Owner may revert". SKILL.md gives the run no
+      power to raise an owner's accepted ceiling, and the run's own moderate
+      friction says the brief is ambiguous on who may re-accept. The grading may
+      be right, but it overrode the rule; no issue was filed. A repeat of the
+      same pattern would meet the bar. Other 12-14 findings:
+      prune-friction-ledger deleted the accepted entry misread-owner-instruction
+      (eight deleted lines in 1ac1a5be0; an open Seedling covers it); dangling
+      `see:` references after the prune were caught only by the Standards
+      reviewer (repeat of 12-12); unexplained count gap (the PR says 90
+      occurrences, the survey commit adds 99 `session:` lines). Repeats: first
+      Agent dispatch denied by a guard (three of three recent runs), late
+      git-docs reads, review-call sha guard, provenance guard on a body path,
+      the stale "needs tsx and the GitHub MCP tools" line in §1, the merge-pr
+      own-read refusal entry re-picked after a 12-12 drop. Role and gist:
+      current. Idea (kept; builds on an earlier pickable-flag idea): make
+      `prune-friction-ledger.ts --candidates` print a `skip-licensed` column
+      from §3's rule so the survey drops entries whose dropped-design note has
+      no newer occurrence before design. Evidence: ten picks all came back "no
+      change" on 12-14. Grade stays routine. Next focus: the survey's ranking
+      and parts (a), (b) and (e) on 12-14 (why summary-from-narrow-evidence-span
+      lost to nit-only entries), the 99 against 90 gap, and whether the owner's
+      12-16 revisit changes §3.
