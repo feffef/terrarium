@@ -10,9 +10,9 @@ role: >-
 auditSummary:
   date: "2026-12-15"
   text: >-
-    Advances the page pins and rotation correctly, and its pull requests merge
-    cleanly. The review it claims for a large pin-only PR was not run, because
-    no rule says what such a PR needs.
+    Advances the guide's page dates and rotation correctly, and its changes
+    merge cleanly. The review it claims for a large dates-only change was not
+    run, because no rule says what such a change needs.
 observations:
   - date: "2026-11-05"
     note: >-

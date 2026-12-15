@@ -12,7 +12,8 @@ auditSummary:
   date: "2026-12-15"
   text: >-
     Every session in the window has a log that landed on main with the right
-    fields. Its status can still read completed while a PR awaits a human merge.
+    fields. Its status can still read completed while a change awaits a human
+    merge.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -725,17 +726,17 @@ observations:
       though SKILL.md line 16 says in-review while a PR is open; its own
       friction says the Stop hook forced an early log, the PR has since merged
       so the text reads right now, and no new instance appeared (one of 31). The
-      Stop hook demanded closure or a push before any PR existed in five logs by
-      keyword scan (six counting a request to subscribe to an already merged
-      PR); that is about the hook, not this Skill. Late reads of git-conventions
-      or github-integration appear in six logs and belong to CLAUDE.md and
-      hooks. Grade stays essential: the log is the signal every other
-      self-improvement Skill reads, and nothing in the window argues otherwise.
-      Idea (kept for the fifth note running; one guard in an existing script):
-      make `scripts/session/log-session.ts --author` refuse `status: completed`
-      when a listed PR is open and unmerged, printing "log in-review, or drop
-      the PR". Evidence: the 12-12 completed log that listed an open PR for ten
-      hours. Next focus: kind against actual human prompts in transcripts (only
-      checked structurally via entrypoint and trigger), and whether a late merge
-      leaves other in-review or stale-outcome logs among the older logs, which
-      this audit did not scan.
+      Stop hook demanded Session closure or a push before any PR existed in five
+      logs by keyword scan (six counting a request to subscribe to an already
+      merged PR); that is about the hook, not this Skill. Late reads of
+      git-conventions or github-integration appear in six logs and belong to
+      CLAUDE.md and hooks. Grade stays essential: the log is the signal every
+      other self-improvement Skill reads, and nothing in the window argues
+      otherwise. Idea (kept for the fifth note running; one guard in an existing
+      script): make `scripts/session/log-session.ts --author` refuse `status:
+      completed` when a listed PR is open and unmerged, printing "log in-review,
+      or drop the PR". Evidence: the 12-12 completed log that listed an open PR
+      for ten hours. Next focus: kind against actual human prompts in
+      transcripts (only checked structurally via entrypoint and trigger), and
+      whether a late merge leaves other in-review or stale-outcome logs among
+      the older logs, which this audit did not scan.

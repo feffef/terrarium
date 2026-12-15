@@ -738,12 +738,12 @@ observations:
       isolated builders on 12-12 (five plain-Agent fallbacks by hand); subagent
       claims relayed unchecked in three runs (a "20 of 26" and a 20px figure
       both wrong, 5 CONFIRMED against the checker's 3, survey evidence mostly
-      stale); the Stop hook demanding closure or a push mid-run in 7 of 24; each
-      prose fix after review forcing a fresh check or review (four extra passes
-      in one run, five checker runs in another, three review rounds with six
-      subagents in a third); ledger-only or mechanical PRs paying two review
-      agents in two runs, against one run that skipped review subagents on an
-      87-file diff and read it itself, disclosed. New and unverified: one
+      stale); the Stop hook demanding Session closure or a push mid-run in 7 of
+      24; each prose fix after review forcing a fresh check or review (four
+      extra passes in one run, five checker runs in another, three review rounds
+      with six subagents in a third); ledger-only or mechanical PRs paying two
+      review agents in two runs, against one run that skipped review subagents
+      on an 87-file diff and read it itself, disclosed. New and unverified: one
       session (Ax4vXGzg) resumed a builder with SendMessage and logged no
       refusal. It is a counterexample to "SendMessage refuses every isolated
       builder", but how that builder was spawned is unknown, so the open issue

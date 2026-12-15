@@ -14,7 +14,7 @@ watchFor:
 auditSummary:
   date: "2026-12-15"
   text: >-
-    Runs reliably and lands its sweep PRs, and its checker keeps wrong findings
+    Runs reliably and lands its sweeps, and its checker keeps wrong findings
     out. It still drops findings it may not edit without a verdict or a note to
     the owner, so a real contradiction can stay unexamined.
 observations:
