@@ -3,10 +3,10 @@ category: platform-operation
 importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
-  Improves the Glass Box guide from its memory page's backlog. With no argument
-  it loops, one reviewed gated PR per item, until nothing is left or 30 minutes
-  pass; with an instruction it researches the topic and builds it. Merges on
-  green, bar PRs its rule 6 holds for the owner.
+  Improves the Glass Box guide from its memory page's backlog: one reviewed,
+  gated PR per item until nothing is left or 30 minutes pass, waiting on any PR
+  its rule 6 holds for the owner. With an instruction it researches the topic
+  and builds it. Merges on green otherwise.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
@@ -16,12 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Finds real gaps in the textbook, fixes them through reviewed PRs and stops
-    cleanly when only owner decisions remain. After review edits it sometimes
-    skips the second fact check, and runs with nothing to pick could not move
-    owner-only items.
+    Ships reviewed, gated lessons and stops cleanly when the backlog is empty.
+    It keeps skipping the second claim check after review edits and can stay
+    open for hours waiting for the owner's merge.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -697,3 +696,46 @@ observations:
       spent 57 to 69 s rechecking the same ARIA item. Next focus: whether the
       12-13 run or a later one used changed.ts at 7.4 (check session events),
       and whether the memory page item counts hold.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of session_013zxzeReJUcNF8awrDktEhr (12-14, PR #4109),
+      session_013zxzeQBpz4yooES6A5WcmA (12-13, PR #4096) and
+      session_013zxzeRNgNaERtTDVnsJG1s (12-12, no PR), read in full. SKILL.md
+      has not changed since 12-10, so one text applies. No non-using sessions.
+      Delivery of 12-14 held: PR #4109 merged 14:27:54Z by the owner's login at
+      head d4a090ed5 with a green safety gate (09:09:54Z); the new Lesson
+      `65.utc-timestamps.md` is on origin/main, the memory page now has no open
+      items, and no revert followed. #4096 still stands on main. Watch for,
+      graded: (1) "Merge after review and gate": held; #4109 waited for the
+      owner under rule 6, and its gate was green on the merged head. (2)
+      "Writer, claim checker and fresh reader on every run": failed again on
+      12-14, a repeat; the run says the review's edits "only widen, restate or
+      restore a sourced claim, so they got no second claim check", although step
+      7.4 sends changed sentences back through 6.1 (the friction quotes this);
+      12-13 failed the same way and 12-12 made no change, so couldn't tell.
+      Whether `changed.ts` ran at 7.4 is not visible, so the helper is still
+      untested; this was added to the existing thread on the 7.4 rule. (3)
+      "Subject read through parts files": held on 12-13 and 12-14 (subject and
+      guide parts files in docsRead); 12-12 picked nothing. (4) "No-argument
+      continuation": held; each run stopped with its reason stated, though the
+      12-14 run stayed open 20,543 seconds only because it waited for the
+      owner's merge, the third such five-to-eight-hour wait; SKILL.md says a PR
+      waiting for the owner is not a reason to stop, and why it stayed open
+      after the 09:09Z green gate is unverified. (5) "Run entry names its item
+      and the page ends with fewer items": held for 12-14 (one item to none) and
+      12-13. (7) "Conventions read before the first draft": failed in part, a
+      repeat; `glassbox-content.md` is on step 1's read list, yet 12-13 and
+      12-14 show it only as a hint, and the 12-14 writer used a real dated
+      filename against that rule. New and single: the 12-14 writer was told to
+      give a real example and used a real dated stub name; step 5's brief list
+      does not say that examples are made up when the real name holds a date. No
+      silent failure beyond the repeats above and no missed invocation. Role:
+      the 30-minute claim does not cover owner-held waits, so this audit rewrote
+      it to say a held PR keeps the run waiting; the gist is current. Idea
+      (kept; small helper change): make `orient.ts --subject` print, for the
+      focus page's rows, each linked page and whether it is in pagesRead, and
+      end the run-entry skeleton with "7.4: changed.ts list, claim check done:
+      yes/no". Evidence: the pagesRead gap on 12-14 and the 7.4 skips on 12-13
+      and 12-14. Grade stays specialist. Next focus: whether `changed.ts`
+      actually ran at 7.4 (check the session events of the next PR-opening run),
+      and why a PR waiting for the owner keeps the session open for hours.

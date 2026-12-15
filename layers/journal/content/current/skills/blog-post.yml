@@ -8,11 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Writes, fact-checks and merges its posts and pingback replies on rotation,
-    and the new timestamp step held on its first run. Fact-checking is re-run
-    after each small edit, which costs rounds but has not let errors through.
+    Delivers fact-checked posts and replies with correct dates, run after run.
+    Small edits after review keep triggering extra fact-check passes, which is
+    its main cost.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -666,3 +666,44 @@ observations:
       and 2 extra. Next focus: step 8's tone line, step 2's PR-body reading,
       blind readers' tool calls, whether step 6's overlap grep reruns on revised
       text, and whether date -u holds on the next two runs.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeSsdh35JHzJ7JJoZqX
+      (12-12), session_013zxzeRMpnNj3N7MphNMFiH (12-13) and
+      session_013zxzePqY6gEkSrLsuu53XD (12-14), read in full apart from rule-use
+      blocks. The 12-12 run started at 11:07Z, before step 7 was rewritten
+      (661a9cdff and d75b4577e, 13:21 and 13:22Z that day), so it was graded on
+      the older text; the other two ran on the current text. Delivery held,
+      checked with `gh api` and `git rev-parse origin/main:<path>`. On 12-14, PR
+      #4110 (the Eyra post) merged at 11:22:48Z as one file whose blob equals
+      the `Fact-checked:` line in the PR body, with exactly one `## My take`;
+      the verdict comment (11:19:31Z) and a green gate (11:22:37Z on head
+      73cea77fc) both precede the merge, and the body names the rotation (last
+      karen, starved eyra) and the losing candidates. PR #4111 (the Karen reply)
+      merged at 11:33:41Z with the post and a pingback stub under eyra/pingbacks
+      named from the target slug, again with matching blobs. No revert, and the
+      only deletions in the window are slug renames inside a run's own commits.
+      Steps 12 and 13 held on all three runs. The `date -u` step held again on
+      12-14 (publishedAt 11:10:00Z against a first commit at 11:10:09Z;
+      11:23:56Z against 11:24:04Z), the second clean run after 12-13, though
+      whether the Eyra value was typed or pasted cannot be told. Findings, all
+      minor and single. The first dispatch of the blind read on 12-14 was denied
+      by the dispatch-read guard before the Skill was read, although step 6 says
+      to read dispatch-subagents first; the text is right and the run ignored
+      it. Step 9's own-read route was stretched: the #4110 body says "two later
+      one-line fixes", but commit a17ee46c4 changed two lines in the take; the
+      checker re-ran, so the blob match stands. Could not tell from the logs:
+      step 6's overlap grep on the revised text (12-13 admitted skipping it),
+      step 8's tone line, step 2's reading of five blog PR bodies (docsRead
+      shows persona files only),. Repeats: extra fact-check passes after small
+      edits in all three runs (four on 12-14, five on 12-13, three on 12-12);
+      code-review first call lacking the head sha in all three; the 12-13 stub
+      named after the wrong slug, caught by the gate and fixed. Role and gist:
+      current. Idea (kept; a wording fix that removes a repeated cost): step 9
+      should say to collect every reviewer, reader and checker note, apply them
+      in one commit, dispatch the checker once, and let gloss-only edits be
+      source-read by the author and named in the PR body. Evidence: extra
+      checker passes in the last six runs. Grade stays routine. Next focus:
+      whether step 6's overlap grep reruns on the revised text, the blind
+      readers' tool calls, step 8's tone line, step 2's PR-body reading, and
+      whether `date -u` still holds on the next two runs.

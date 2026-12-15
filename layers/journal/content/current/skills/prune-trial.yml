@@ -4,19 +4,19 @@ importance: routine
 gist: Tries cutting a rule to see whether anyone actually needed it.
 role: >-
   Subtraction as a scheduled Routine: each run cuts one problem's instructions
-  to their goal and leaves the cut as a trial; later frictions decide whether
-  the prose was load-bearing. Merges like any agent's PR, except a trial
-  changing an ADR or its summary rule needs a Trusted user and a human merge.
+  to their goal and leaves the cut as a trial; later frictions show whether the
+  prose was load-bearing. Merges as any PR, except a trial changing an ADR or
+  its summary rule needs a Trusted user and a human merge.
 watchFor:
   - "No open trial is left unjudged once its window has passed."
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Judges trials on time, files the changes in reviewed PRs and merges them.
-    Review keeps catching rules the prune dropped, and a probe on the pruned
-    text is sometimes followed by later edits that are not re-probed.
+    Cuts one problem's instructions each day, tests the cut, and judges earlier
+    trials on time. Its first review pass keeps finding rules the cut weakened,
+    and the tested text can differ from the shipped wording.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -717,3 +717,50 @@ observations:
       judged f2f-briefs, friction-rates.ts reruns on
       frictions-to-fixes-briefs-mismatch and the "clearly rose" threshold, and
       keyword overlap between the two frictions-to-fixes trials.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of session_013zxzeQbaVUGoYEz1G3rTm7 (12-12),
+      session_013zxzeSsGrmo4j8Ma8spN3F (12-13) and
+      session_013zxzeRafSuFHhScgHn6f6B (12-14). The 12-12 and 12-13 runs were
+      covered in the previous note, so the new run is 12-14; the subagent read
+      all three logs (the first two to line 70 plus summaries), the 210-line
+      SKILL.md and the open trial files. SKILL.md's newest commit (25bc1731a,
+      12-11 07:07Z) precedes all three runs. Watch for, graded: (1) "No open
+      trial left unjudged past its window": held. The 12-14 run started at
+      13:08:53Z; the frictions-to-fixes briefs trial became judgeable at
+      12:21:31Z and commit 973dfca04 (13:10:14Z) judged and deleted it (0
+      additions, 27 deletions). Open now: one trial judgeable on 12-15T12:21Z,
+      one on 12-16 and one on 12-17, none past its floor. (2) "Probe on the
+      pinned post-prune commit, or proven: false": held, with the known caveat,
+      now seven of seven runs. The PR body reports the probe read 9194f11ac,
+      which is the prune commit (13:16:00Z), and the proven commit 2a757f697
+      (13:16:26Z) names that SHA; the probe ran 12 seconds. But shipped text
+      differs from probed text: later commits 8b3521cce (restored reasons) and
+      4710efef0 (rewrap) came after, and the doc grew from 1333 to 1382 words
+      with nothing re-probed. (3) "No new trial overlaps one open at run start":
+      held; the new trial's territory is `docs/agents/github-integration.md`
+      only, and the others cover the blog-post and frictions-to-fixes Skills.
+      Delivery of 12-14: PR #4112 merged 13:27:42Z as 8b2ac1c2f (+122/-133,
+      seven files; the doc +87/-104 and the trial file +26). Three ledger
+      entries are `on-trial` with a ref to the new file, and
+      `validate-prune-trials.ts` prints PASS. Verdict figures are partly
+      unverified: the PR gives 11 of 121 sessions before and 0 of 25 after,
+      while a rerun of `friction-rates.ts` gives 10 of 108 before (9.3%) and 0
+      of 25 after (the window start is 12-02); the share fell either way, so
+      "held" stands. Repeats: the first review pass after the probe finds
+      restorable text in three of three runs (five weakened rules on 12-14); the
+      first code-review call lacked a head sha in two of three; the provenance
+      guard blocked a same-call body file in all three; a late read of
+      github-integration or git-conventions in all three. New and single: the
+      12-14 run drafted a full clear-backlog rewrite that cut only 87 of 2931
+      words, then reverted it; the search subagent ranked glassbox-curate first
+      although it had been pruned twice and judged held. Role and gist: not
+      re-read, carried from the last note as current; this audit shortened the
+      role to the word limit without changing its meaning. Grade stays routine.
+      Idea (kept; one added input): step 2 criterion 1 should include `git log
+      --format=%s -- .agents/prune-trials` in the search brief so it skips
+      already-trialed territories. Evidence: on 12-14 the top candidate and four
+      of five were already trialed. Next focus: the 12-15 run must judge the
+      blog-pingback trial (judgeable 12-15T12:21Z), so check that first; whether
+      judge-time `friction-rates.ts` windows match the PR's figures; keyword
+      overlap between the two trials touching frictions-to-fixes.

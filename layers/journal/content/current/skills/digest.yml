@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Writes each finished day's Digest on time, with counts and links that check
-    out, and archives aged-out content correctly. The first draft almost always
-    needs a wording fix, and prose-only fixes cost extra review rounds.
+    Produces each day's Digest on time, with counts that match a recount and
+    clean archive moves. First drafts still need fixes after fact-checking, and
+    small wording edits cost extra review rounds.
 observations:
-  - date: "2026-11-04"
-    note: >-
-      Behaviour check, 7 runs, all PRs merged, no revert. Verified (self-disclosed, same family as #2472): code-review skipped on session_013zxzePsSguQyDiqnq52irG's diff (adds a file, so not simple); the other six ran it. Fact-check caught wrong claims in every first draft, so it works. No new issue. Grade unchanged.
   - date: "2026-11-05"
     note: >-
       All 7 delivered, 7-date retention holds. code-review skipped on session_013zxzePsSguQyDiqnq52irG's diff (adds a file); #2472 family, step 6
@@ -682,3 +679,46 @@ observations:
       needs no re-review. Next focus: the red-main path of step 6 (no case yet),
       whether the fact-check brief passes the authorship-marker rule when a
       Digest names who merged, and tracing the 12-13 "worst" line.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of the Routine runs of 12-13 (PR #4090), 12-14 (PR #4104)
+      and 12-15 (PR #4120, session_013zxzeQcU5DNZ2WP8QbfpNK). SKILL.md's last
+      change (12-10, 7665025d0) precedes all three runs, so the disk text
+      applied; role and gist were not re-read. No missed invocations: all three
+      runs are the Skill itself. Watch for, graded: (1) "Every closed UTC day
+      with activity has a Digest on main": held. `digest.ts list` printed
+      nothing, and `git ls-tree origin/main` shows Digests 12-03 to 12-07
+      archived and 12-08 to 12-14 in current; 12-15 is not closed, so none is
+      owed. (2) "Counts match a recount": held for 12-14, where `digest.ts
+      gather 2026-12-14` gives 10 sessions, 9 merged PRs and 34 nit, 22 minor
+      and 2 moderate frictions, which equals the footer's "Problems noted: 58";
+      12-13 was recounted in the last note. (3) "Retention": held. Current holds
+      seven Digests and session logs from 12-08; each PR is one added Digest
+      plus pure renames (#4120: 12 files, +18/-0; #4104: 13 files, +18/-0;
+      #4090: 12 files, +18/-0). Delivery of the 12-15 run was fully verified.
+      The prose is 164 words after stripping links, headings and footer, inside
+      the 100 to 250 limit. Both blog-line files exist on main. Spot-checked
+      claims hold: the 9.1% and 25-session figures match PR #4112's body (11 of
+      121 before, 0 of 25 after), the "about 120 words shorter" claim matches
+      1503 to 1382, and the "worst" line (a clean-up script deleting accepted
+      entries) matches a moderate friction in the gather output. The verdict
+      comment carries `Reviewed:` with the final commit, merged as d52d8766b
+      after the Digest commit and a wording-fix commit. Unverified: "each small
+      blog edit forced another fact-check pass" and the "25 claims, 1 wrong"
+      tally, which exist only in the PR body. The 12-14 Digest is unchanged
+      since merge and no later commit rewrites any of the three. Repeats: the
+      first draft needed a fix in three of three runs (the 12-15 checker found a
+      trial verdict attached to the wrong file; the 12-13 run fixed three loose
+      phrasings); git and GitHub docs read after the first command in three of
+      three; a session id typed from memory in two of three (the hooks corrected
+      or blocked it); `verdict-line.ts` tried at the wrong path (`scripts/gate/`
+      instead of `scripts/github/`) in two of three; a wording-only follow-up
+      forcing a review round in two of three (the 12-14 run took three rounds
+      and six subagents); the dispatch-read guard blocking the first Agent call
+      on 12-14;. Grade stays routine. Idea (kept; two short phrases): step 6
+      should name the full path `scripts/github/verdict-line.ts` and say a
+      wording nit that is not factually wrong needs no re-review. Evidence: the
+      wrong path in two logs and three review rounds on 12-14. Next focus:
+      whether the fact-check brief passes the authorship-marker rule when a
+      Digest names a merger; the red-main path of step 6; the 12-13 and 12-14
+      "worst" lines traced to logged frictions.

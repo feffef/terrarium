@@ -8,11 +8,11 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Dispatched work landed in all 26 runs, with nothing stranded or reverted. A
-    guard still blocks the first dispatch in about a quarter of runs, and
-    resuming isolated builders keeps failing despite the documented fallback.
+    Nothing it covers was left stranded and all delivered work stands. Agents
+    often start dispatching before reading it, which a guard catches, and
+    subagent claims are sometimes relayed unchecked.
 observations:
   - date: "2026-11-05"
     note: >-
@@ -715,3 +715,48 @@ observations:
       sections 2 and 7 and the stranding rules from raw events, whether fallback
       builders lost the original brief (Nv9t, PsrF), and whether a Skill-tool
       load explains the ten runs with no SKILL.md in docsRead.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of 24 runs from 12-12T02:07Z to 12-14T16:02Z and 12
+      non-using sessions, from log fields, git and `gh api`; no raw events were
+      read, so run-level claims are self-reported. SKILL.md last changed on
+      12-10 (018fb9db6), before every run, so the disk text applied; role and
+      gist were not re-read (unchanged since the last note, which called them
+      current). No Watch for list. Delivery held. The runs claim 30 distinct PRs
+      (#4072 to #4112), and a grep loop found all 30 as `#N` in the two-week
+      subject log on origin/main. `git worktree list` shows only the main
+      checkout and `.claude/worktrees` is absent, so nothing is stranded
+      (section 5). The non-users were ruled out: eight dispatched nothing (seven
+      harvest runs and the Dependabot sweep), and the other four dispatched with
+      this Skill's SKILL.md in docsRead and delivered their outcomes (#4120,
+      #4093, #4015, #4009, all on main). No new silent failure and no missed
+      invocation. Known repeats, counted by keyword scan so approximate: the
+      dispatch-read guard denied a first Agent or Workflow call in 8 of 24 runs;
+      SKILL.md is missing from docsRead in 12 of 24 runs though the Skill is in
+      skillsUsed for all, cause unverified (logged reasons read like briefs for
+      survey and design agents, with no Skill-tool load); SendMessage refused
+      isolated builders on 12-12 (five plain-Agent fallbacks by hand); subagent
+      claims relayed unchecked in three runs (a "20 of 26" and a 20px figure
+      both wrong, 5 CONFIRMED against the checker's 3, survey evidence mostly
+      stale); the Stop hook demanding closure or a push mid-run in 7 of 24; each
+      prose fix after review forcing a fresh check or review (four extra passes
+      in one run, five checker runs in another, three review rounds with six
+      subagents in a third); ledger-only or mechanical PRs paying two review
+      agents in two runs, against one run that skipped review subagents on an
+      87-file diff and read it itself, disclosed. New and unverified: one
+      session (Ax4vXGzg) resumed a builder with SendMessage and logged no
+      refusal. It is a counterexample to "SendMessage refuses every isolated
+      builder", but how that builder was spawned is unknown, so the open issue
+      about SendMessage refusals was not commented on. Sections 1, 2 and 7 are
+      not observable from logs; section 7 was likely exercised by the three
+      visitor-loop runs (three SendMessage each) and the 12-12 interactive run
+      (eight), whose exchanges were not read. Idea (kept; one line, uses
+      existing guard output): add the SKILL.md read as a first step in the entry
+      points that dispatch (audit-skills steps 1 and 2, the glassbox Skills,
+      digest, blog-post, visitor-loop), or have the guard's denial message print
+      the path. Section 6 should also say "SendMessage worked once and was
+      refused once; try it once, then fall back". Evidence: 8 of 24 denials and
+      the Ax4vXGzg counterexample. Grade unchanged. Next focus: raw events for
+      sections 2 and 7 (the visitor-loop SendMessage exchanges and the 12-12
+      session's eight), and whether the Ax4vXGzg builder was isolated and why
+      its resume worked.

@@ -12,15 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Turns owner-picked issues into reviewed, merged PRs and logs before merging.
-    Its final per-issue report is not recorded anywhere, so it cannot be graded,
-    and one builder may have edited text covered by an open prune trial.
+    Turns the owner's picks into merged, reviewed changes and holds what the
+    owner wants held. It can edit text an open prune trial is testing without
+    recording a waiver, and its builders cannot always be resumed.
 observations:
-  - date: "2026-11-04"
-    note: >-
-      Behaviour check, 8 runs, 44 PRs merged, no revert. Partial, repeated: worktrees left with unpushed work at close in the 11-02 (SuucE) and 11-01 (TLLY) runs (check:worktrees exit 0 criterion; nudge fires before merges). Unverified exit status. Known slip: log-session --author used instead of re-invoking close-session (fixed in #2798). Grade unchanged.
   - date: "2026-11-05"
     note: >-
       All 3 newest runs delivered (PRs #2809-#2811, #2826-#2827, #2840-#2841). Spec conflict: the system prompt pins a branch and bars PRs, while
@@ -693,3 +690,50 @@ observations:
       item 1. Next focus: the final per-issue report text, whether a fallback
       builder read entry.json, PR bodies against owner picks, and the exact
       status of the blog-post publishedAt edit against the trial territory.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of one run, session_013zxzePsrFy938GbujDEaYa (12-12,
+      interactive, PRs #4081 to #4085), read in full except repeated rule-use
+      blocks and checked with `gh api` and git. SKILL.md's last commits (12-09)
+      precede the run, so the disk text applied; the workflow script changed at
+      02:21Z that day, also before it, and merge-pr.ts changed twice in the
+      window (12-10, and with the #4085 merge on 12-12, a Human-only file the
+      owner merged at 13:25:11Z). Watch for, graded: (1) "One report line per
+      issue matching GitHub": couldn't tell, for the eighth audit running; the
+      final report is not in the log and the summary is prose, though every
+      state it names matches GitHub now (#4058, #4065, #4066, #4068 and #4070
+      closed as completed, #4062 closed not planned, #4067 and #4071 open with
+      ready-for-human). (2) "PRs follow the owner's pick": held; the #4084 body
+      says "Owner pick: Q11a (reword; no script, no gate check)", the #4081 body
+      says "Owner-approved look", and #4067 was held per the owner's wait. Not
+      every pick was checked against the grilling text. (3) "No Public-built or
+      round-3 PR merged": held; all eight source issues are authored by the
+      owner's login, the longest review was round 2, and #4081 to #4084 merged
+      at 13:22 to 13:24Z after verdict comments. Delivery held: all five PRs
+      merged with the session header on line one, the first log commit
+      (13:22:11Z) preceded the first merge (#4083 at 13:22:43Z), five subscribe
+      calls are logged, and no revert shows in a two-week search by name or
+      content. Silent failure, repeated and filed as #4121 (naming the closed
+      #4048): commit f127510f7 (PR #4084, 13:11:58Z) edited
+      `.agents/skills/blog-post/SKILL.md`, cutting a clause from the publishedAt
+      step. The open trial
+      `.agents/prune-trials/2026-12-12-blog-pingback-naming.yml` lists that file
+      as its whole territory and has no `waived:` key; the PR body does not
+      mention the trial and the log's rule-use note says only "prune trials
+      checked for touched Skills". The sentence is outside the trial's keyword
+      step (step 7), so whether it counts as covered is arguable; earlier runs
+      (#4039, #4042, #4046) did the same, per the earlier note. Likely cause:
+      the builder brief has no trial check. Repeats: SendMessage could not
+      resume the five isolated builders (worktree not recorded) so plain-Agent
+      fallbacks ran, the seventh consecutive build run, though a later session
+      (12-14, Ax4vXGzg) resumed a builder successfully, a counterexample to
+      "always refused"; late git-conventions read; provenance guard blocking a
+      shell-variable body; relayed explore claims that proved wrong (a 20px
+      figure against a measured 25.6px, issue counts of about 20 against 15 to
+      17); six review rounds on five small branches finding only nits; the
+      tenant-glossary rule marked missed. Role and gist: carried over as
+      current, unverified. Idea (kept; one sentence in two places): before
+      editing a Skill, list `.agents/prune-trials/` and either stay outside its
+      territory or add a `waived:` item in the same PR. Next focus: the final
+      per-issue report text, the PR bodies of #4082 and #4083 against the
+      owner's picks, and whether a fallback builder read its entry.json.

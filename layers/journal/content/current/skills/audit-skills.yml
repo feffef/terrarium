@@ -9,15 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-14"
+  date: "2026-12-15"
   text: >-
-    Produces complete, correctly sized notes and a clean Inventory PR each run,
-    and files issues only with evidence. The role length limit is not checked
-    by any script, and several roles run a few words over it.
+    Reliably delivers its weekly Inventory update, with every Skill's note in
+    place. Over-long notes still need rewriting by hand, because its tool does
+    not enforce the word limit.
 observations:
-  - date: "2026-11-04"
-    note: >-
-      Behaviour check, 3 newest runs delivered. Unverified: run of 11-03 (PR #2803) inventoried glassbox-walkthrough, implement-spec and wait-what with zero uses, which earlier runs left out; step 5 is ambiguous about on-disk-only Skills. orphanScan counts missing from the 11-01 summary (repeat). No issue.
   - date: "2026-11-05"
     note: >-
       Run session_013zxzeRkv6UCWJtPmJ68h32 took 23358s: audit done in 15 min, PR #2750 merged 01:01Z, log completed 07:15Z after a human nudge (also
@@ -678,3 +675,46 @@ observations:
       over 50 words, and a summary over about 45 words. Next focus: per-write
       order of the glossary read against the first Inventory edit, and whether
       validate:content ran before the commit, both needing session events.
+  - date: "2026-12-15"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeNaVCHngbE318pNXby
+      (12-13, PR #4093) and session_013zxzeS2RzxKUDtLif6Ctn8 (12-14, PR #4105);
+      the audited SKILL.md last changed on 12-10, before both runs, so the disk
+      text applied. Delivery held for both: #4105 merged as e0c40acf7 with 28
+      changed files, all under layers/journal/content/current/{skills,routines};
+      a script over the merged tree found 15 skills each carrying exactly one
+      12-14 note of 439 to 497 words, each ending in "Next focus:", and each
+      auditSummary dated 12-14 at 35 to 43 words. #4093 merged as a2ea7ee42 (27
+      files, covered in the previous audit). No issue was filed on 12-14,
+      matching the log, and no revert followed; the later Friction Ledger commit
+      that restored the audit-skills-run-cost cluster as accepted is unrelated
+      to Inventory content. Silent failure or missed invocation: none. The
+      previous note's focus (per-write glossary order, whether validate:content
+      ran before the commit) could be checked only at log level: the journal
+      glossary is first in docsRead in both logs and the 12-14 summary says
+      validate:content and gate:scoped ran green; event order is unverified.
+      Repeats and new items. Roles over about 50 words remain: counts per file
+      at the merge were auto-triage 53, glassbox-curate 51, harvest 51,
+      prune-trial 52 and log-session 50, nothing enforces the limit, and this
+      audit rewrote the four of ours that were over (see this run's role edits).
+      Seven of 15 notes on 12-14 had to be rewritten for exceeding 500 words,
+      because append-note and prune-observations count words about 15% apart
+      (12-14 learning); the 12-13 run had none, so the pattern recurs on days
+      with many notes. The skip-the-subagent-check proposal appeared in two
+      consecutive runs. New and single: on 12-14 the dispatch-read guard denied
+      the first Workflow call, so the run fell back to 16 Agent calls; the 12-13
+      note had said this had not recurred, and SKILL.md still does not name
+      dispatch-subagents. adr-0015 loaded late after the first edit (nit, the
+      edit was right). A clear-backlog builder's edit to the blog-post Skill
+      sits inside an open prune trial's whole-file territory; that is not this
+      Skill's finding, so it went to #4121 and the blog-post entry. Unverified:
+      the run's own claim that all step 3 signals were clear, and the 62%
+      subagent token share. Role and gist: current (the previous audit verified
+      them; no later change). Idea (kept; small, removes a recurring cost): make
+      append-note.ts reject a note outside 300-500 words using
+      prune-observations' own counter and print both counts. Evidence: seven
+      rewritten notes on 12-14 and the recorded 15% counter gap. Grade stays
+      routine. Next focus: per-write glossary order against the first Inventory
+      edit, and whether validate:content ran before the commit (needs session
+      events); whether the dispatch-read denial on 12-14 recurs; whether
+      prune-observations catches over-500 notes before commit.
