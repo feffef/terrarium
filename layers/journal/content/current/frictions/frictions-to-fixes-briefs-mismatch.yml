@@ -108,3 +108,8 @@ occurrences:
     severity: nit
     description: "Survey brief makes me read layers/journal/GLOSSARY.md (website text) in full before any ledger write; it added nothing to the survey, and the survey agent hit the same cost."
     solution: "Drop the glossary read from the survey step of frictions-to-fixes, or name the one term it needs."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: minor
+    description: "Survey brief step 2.2 says seen twice, once at moderate or above, which is ambiguous; append auto-reopened an accepted entry on a single graded-moderate outlier with no brief guidance on re-accepting."
+    solution: "State in the brief whether one moderate opens an entry and who may re-accept a ceiling."

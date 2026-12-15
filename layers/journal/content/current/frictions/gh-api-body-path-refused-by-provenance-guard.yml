@@ -402,3 +402,38 @@ occurrences:
     severity: nit
     description: "Wrote a GitHub body file and ran gh api in one command; the provenance guard blocked it and I redid it in two calls."
     solution: "Have the digest Skill's step 6 say to write the body first, then call gh api alone."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: nit
+    description: "Wrote the verdict file and ran gh api in the same Bash call; the provenance guard blocked it, so I wrote the file first and retried."
+    solution: "Write the body with the Write tool before the gh api call."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: minor
+    description: "Two gh api PR-create calls were blocked by the provenance guard: the body file was written in the same command, then a shell variable built the path."
+    solution: "glassbox-update or pr-workflow could say to write the PR body with Write first and pass a literal absolute path."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "The first gh api PR call wrote its body file in the same command, and the provenance guard blocked it until I wrote the file first."
+    solution: "pr-workflow.md could say once that the body file is written in an earlier call."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: nit
+    description: "Guards blocked three calls first try: Agent before reading dispatch-subagents, code-review args without the head sha, and a gh api body file written in the same command."
+    solution: "State these preconditions in blog-post step text where they bite."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: nit
+    description: "Wrote the PR body file in the same Bash command as gh api; the provenance guard refused it, the exact case github-integration.md warns about, so I wrote it with Write and re-ran."
+    solution: "Write the body file with the Write tool before any gh api call."
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: minor
+    description: "Wrote issue body files and ran gh api in one Bash call; the provenance guard blocked it, so I re-wrote the files with Write and retried."
+    solution: "docs/agents/github-integration.md could say once, near the gh api recipe, to write body files with Write first and pass a literal path."
+  - session: session_013zxzeQE3vkH6hmhf9NTFxs
+    date: "2026-12-15"
+    severity: nit
+    description: "The provenance guard blocked my first four gh api writes because the body path used a shell variable; retried with literal paths."
+    solution: "audit-skills step 4 could say to write issue bodies and call gh api with literal absolute paths, never a variable."

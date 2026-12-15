@@ -215,3 +215,33 @@ occurrences:
     severity: nit
     description: "My first code-review call lacked the head sha and the guard blocked it; a heredoc via python also left stray backslashes in the post, found only at a later look."
     solution: "Run verdict-line --review-call first, and write posts with the Write tool, not shell heredocs with escaped backticks."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: nit
+    description: "Pasted only part of the printed review-call args into the code-review call, without the head-sha suffix; the sha guard denied it and I retried."
+    solution: "Paste the printed line whole, including the reviewing-head parenthesis."
+  - session: session_013zxzeRwMA8hThnVq3L7RwZ
+    date: "2026-12-14"
+    severity: nit
+    description: "First code-review call was blocked: I typed bare origin/main, but the guard wants the whole --review-call args with the sha."
+    solution: "Say in pr-workflow.md step 3 to paste the printed args whole, sha included."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: nit
+    description: "The first code-review call lacked a head sha in its args and was blocked by the review-call guard; I reran it with the printed args."
+    solution: "Step 4's reminder to run verdict-line.ts --review-call before the code-review call would save the retry."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "The first code-review call named no head sha, so the Review-call sha guard blocked it and I reran verdict-line.ts."
+    solution: "Print the sha in the Skill step that tells me to run code-review, or have the guard say so earlier."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: nit
+    description: "Guards blocked three calls first try: Agent before reading dispatch-subagents, code-review args without the head sha, and a gh api body file written in the same command."
+    solution: "State these preconditions in blog-post step text where they bite."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: nit
+    description: "First code-review call used bare origin/main as args; the review-call sha guard denied it until I pasted the printed args with the head sha."
+    solution: "Paste verdict-line.ts --review-call output whole, without trimming it."

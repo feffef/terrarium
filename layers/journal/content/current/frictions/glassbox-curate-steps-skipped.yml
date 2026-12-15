@@ -47,3 +47,8 @@ occurrences:
     severity: minor
     description: "I skipped the second claim check and fresh-reader re-read after review-driven edits at first, as glassbox-curate step 7.4 requires; the Spec reviewer flagged it and I ran a last claim check, but the reader re-read stayed on the first draft."
     solution: "Make step 7.4's re-check one explicit line in the run-entry skeleton so a fix round cannot skip it."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: minor
+    description: "The review's wording fixes got no second claim check, though step 7.4 sends changed sentences back through 6.1; I disclosed it in the run entry."
+    solution: "Run the claim checker on the changed.ts list when fixes touch sentences, not only on cuts."

@@ -66,3 +66,8 @@ occurrences:
     severity: minor
     description: "Edited the Digest while pnpm gate:scoped was running, which aborted the gate; I had to commit and rerun it, costing about two minutes."
     solution: "Do not touch the tree while a background gate runs; apply review wording fixes before starting it."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: minor
+    description: "Edited a ledger file while gate:scoped was running; the gate aborted before e2e and I reran it, costing about two extra minutes and a second gate."
+    solution: "Wait for the gate to finish before any edit; make review-driven edits before starting the gate."

@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "The ledger entry visitor-context-file-noise carried a ~1,400 Digest URL count that the design agent could not reproduce (146 in the journal focus); the survey wrote it from the Friction text as fact."
     solution: "Survey brief: mark any count taken from Friction text as unverified until a command reproduces it."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: minor
+    description: "The survey labelled run-timing-words-in-prose never-fixed, but #4024 (append-note.ts refuses cadence words) had already retired it; only the design agent found that."
+    solution: "Survey brief step 3: check the mechanism with git log -S against the occurrence dates, not only titles and issues."

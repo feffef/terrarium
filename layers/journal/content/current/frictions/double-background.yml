@@ -100,3 +100,13 @@ occurrences:
     severity: nit
     description: "A foreground sleep and a background command with a trailing ampersand were each blocked by guards; I had to resend them as plain commands or a Monitor-style wait."
     solution: "None needed; the guards' messages named the fix."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: nit
+    description: "Set run_in_background and also appended a trailing ampersand, so the double-background guard blocked the whole call and I resent it."
+    solution: "Pass run_in_background alone with a plain foreground command."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "I started the gate with a trailing & and run_in_background together, so the double-background guard blocked it; I reran it plain."
+    solution: "CLAUDE.md already says use run_in_background alone; a habit slip, no change needed."

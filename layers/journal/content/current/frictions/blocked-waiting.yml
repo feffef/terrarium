@@ -157,3 +157,8 @@ occurrences:
     severity: nit
     description: "A foreground sleep and a background command with a trailing ampersand were each blocked by guards; I had to resend them as plain commands or a Monitor-style wait."
     solution: "None needed; the guards' messages named the fix."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: nit
+    description: "Called ScheduleWakeup to wait on a subagent; the loop-only guard blocked it, since a subagent self-notifies."
+    solution: "The prune-trial Skill could say once that waiting on a subagent means ending the turn."

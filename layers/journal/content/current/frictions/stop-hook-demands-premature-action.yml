@@ -24,3 +24,13 @@ occurrences:
     severity: nit
     description: "Stop hook asked me to subscribe to a PR before any PR existed, wasting a turn explaining."
     solution: "Make the hook check that a PR for the branch exists before it demands a subscription."
+  - session: session_013zxzeRwMA8hThnVq3L7RwZ
+    date: "2026-12-14"
+    severity: minor
+    description: "Stop hook said I had opened a PR without subscribing three times, before any PR existed, only because I had pushed the branch."
+    solution: "Make the Stop hook check for an open PR on the branch, not just a pushed branch."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: nit
+    description: "The Stop hook asked to subscribe to a PR that had already merged."
+    solution: "Skip the subscribe reminder once the PR is merged."

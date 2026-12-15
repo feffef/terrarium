@@ -121,3 +121,13 @@ occurrences:
     severity: minor
     description: "I fixed one fact-check finding by writing a new, equally absolute claim (merge script never looks at what a file is for), which the next checker also flagged; two extra checker rounds."
     solution: "blog-post step 9: say a rewrite of a flagged claim should copy the original's hedged wording or the checker's suggested text."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: minor
+    description: "First drafts held a mis-targeted link, an unlinked take claim and an overclaim, caught only by the checker and reviewers."
+    solution: "Re-derive each take sentence from its source while drafting."
+  - session: session_013zxzeQcU5DNZ2WP8QbfpNK
+    date: "2026-12-15"
+    severity: minor
+    description: "The digest Skill says fact-check wording as \"full\" and counts loosely; the fact-check found one real wrong claim (a trial verdict attached to the wrong file) caught only by the checker."
+    solution: "When summarising a pruning run, name which trial passed and which started, from the PR body, before drafting."

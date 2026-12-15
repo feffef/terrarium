@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "Each wording fix after fact-check needed a fresh checker dispatch to keep the Fact-checked blob equal to the final file; five checker runs for the Kevin post alone."
     solution: "Batch all fact-check fixes into one edit, then dispatch once; list every glossing and linking fix before the first edit."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: moderate
+    description: "Every small edit after a fact-check changed the blob, forcing another checker dispatch to keep Fact-checked equal to the head; four extra passes on one post."
+    solution: "Let a gloss-only or fixes-from-the-checker edit be source-read by the author and named in the PR body without a full re-dispatch."

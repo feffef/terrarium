@@ -98,3 +98,8 @@ occurrences:
     severity: nit
     description: "The brief gives no launchChromium usage example, so the editor guessed the import path and call shape."
     solution: ".agents/skills/visitor-loop/visitor-brief.md: add a three-line launchChromium example."
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: nit
+    description: "Visitor brief omits that launchChromium returns a Playwright Browser and that crawls should be seeded from the context file's pages list; two visitors guessed or hand-added URLs."
+    solution: "Add both lines to .claude/skills/visitor-loop/visitor-brief.md (seed the crawl from the pages list for the informed lenses)."

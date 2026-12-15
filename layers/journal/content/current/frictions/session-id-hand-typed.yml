@@ -105,3 +105,8 @@ occurrences:
     severity: nit
     description: "Mistyped this session's id from memory in a commit message and the PR body; the commit hook and the provenance guard each corrected or blocked it."
     solution: "Copy the id from the guard or trailer text, never retype it."
+  - session: session_013zxzeQcU5DNZ2WP8QbfpNK
+    date: "2026-12-15"
+    severity: nit
+    description: "Wrote a commit-message file with a session id typed from memory; it was wrong, so I removed the trailer lines and let the commit hook add the correct one."
+    solution: "Never hand-type the trailer; let the commit-msg hook add it."

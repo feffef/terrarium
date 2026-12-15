@@ -18,3 +18,8 @@ occurrences:
     severity: nit
     description: "Chained git add with commit and git mv with a script in single Bash calls, against the one-state-changing-git-command-per-call rule; nothing went wrong."
     solution: "One git command per call, checking git log between; the rule was read first but not applied while moving fast."
+  - session: session_013zxzeRSbmc3gvgSSqquLPW
+    date: "2026-12-13"
+    severity: nit
+    description: "Committed with both -m and -F; git failed, and I redid it. Cost one retry."
+    solution: "Use only -F, as git-conventions says."

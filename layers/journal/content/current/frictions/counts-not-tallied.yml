@@ -58,3 +58,13 @@ occurrences:
     severity: minor
     description: "My verdict comment on PR 4075 counted 5 CONFIRMED where the checker's verdicts per finding were 3; I merged findings by edit instead of counting findings."
     solution: "Say in audit-docs step 6 that verdict counts are per finding, as the checker returned them."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: nit
+    description: "I first wrote 83 pages in the verdict draft; a count of the diff gave 87, corrected before posting."
+    solution: "Count with the command before drafting."
+  - session: session_013zxzeQnLe3WPU1gofEEFEP
+    date: "2026-12-14"
+    severity: nit
+    description: "Miscounted distinct sessions in four cluster blocks of harvest-checks.md, so check-clusters failed once and I repaired the file with a script."
+    solution: "Tally sessions from the block output before writing, or let check-clusters fill the count."

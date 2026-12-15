@@ -76,3 +76,8 @@ occurrences:
     severity: nit
     description: "I edited the Midden sample in layers/midden without reading layers/midden/GLOSSARY.md, which the tenant-glossary rule asks for."
     solution: "Read the Tenant glossary when starting a sample in a layer."
+  - session: session_013zxzeQE3vkH6hmhf9NTFxs
+    date: "2026-12-15"
+    severity: minor
+    description: "My first notes used bare 'closure' against GLOSSARY.md; only the review caught it, which cost a follow-up commit, a re-append of six entries and a second review round."
+    solution: "Add 'say Session closure, never bare closure' to audit-skills step 5's note guidance, where the notes are written."

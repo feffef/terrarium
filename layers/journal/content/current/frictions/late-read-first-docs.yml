@@ -433,3 +433,33 @@ occurrences:
     severity: nit
     description: "Ran git and gh commands before reading git-conventions.md and github-integration.md; hooks pointed to them only afterwards. I only grepped github-integration.md, not read it whole."
     solution: "Read both docs at start of a scheduled run, or have the SessionStart hook name them."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: nit
+    description: "Ran git fetch and log commands before reading git-conventions.md; the post-tool hint reminded me after the first command."
+    solution: "Read the doc named by CLAUDE.md before the first git command, or accept late reads as the owner decided."
+  - session: session_013zxzeRwMA8hThnVq3L7RwZ
+    date: "2026-12-14"
+    severity: nit
+    description: "Ran my first gh api call (PR-exists check) before reading github-integration.md; a hook only asked for it afterwards."
+    solution: "Have the audit-docs Skill list github-integration.md beside its pr-workflow.md pointer, or accept the hook's late read."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: nit
+    description: "Ran git status/log and a first Agent call before reading git-conventions.md and dispatch-subagents SKILL.md; the read-first hook and dispatch-read guard denied or reminded me, costing a retry."
+    solution: "Read the two CLAUDE.md-named docs at the start of any scheduled run that dispatches agents and uses git."
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: nit
+    description: "Ran git fetch and git log before reading git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the hook reminded me afterwards. No harm."
+    solution: "The visitor-loop Skill's step 1 could name git-conventions.md, since its first command is a fetch."
+  - session: session_013zxzeQnLe3WPU1gofEEFEP
+    date: "2026-12-14"
+    severity: nit
+    description: "Ran git and gh commands before reading git-conventions.md and github-integration.md; hooks reminded me afterwards. The late read changed nothing."
+    solution: "None needed; accept late reads that confirm the call."
+  - session: session_013zxzeQcU5DNZ2WP8QbfpNK
+    date: "2026-12-15"
+    severity: nit
+    description: "Ran git status and a gh api read before reading git-conventions.md and github-integration.md, which CLAUDE.md requires first; hooks reminded me afterwards."
+    solution: "Read both docs before the first git or gh call in a scheduled run's opening steps."

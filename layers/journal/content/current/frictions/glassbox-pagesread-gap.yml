@@ -17,3 +17,8 @@ occurrences:
     severity: minor
     description: "The first run entry's pagesRead omitted three linked pages until the Spec review named them; I then read them in full and added them."
     solution: "List every linked or overlapping page read in full before the review."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: minor
+    description: "The Spec reviewer found pagesRead missing linked pages (two Nuxt Content lessons, others); I had not read pages the new Lesson links, and read two afterwards."
+    solution: "When the writer adds Where next rows, list its linked pages in the next brief step and read them before the review."

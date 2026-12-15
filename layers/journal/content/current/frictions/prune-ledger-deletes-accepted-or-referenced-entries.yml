@@ -1,0 +1,15 @@
+name: prune-ledger-deletes-accepted-or-referenced-entries
+surface: safe
+summary: "The ledger prune deleted entries the owner had accepted, or that other entries' text pointed to, with no warning; see: prune-ledger-script-default-prunes."
+cause: "prune-friction-ledger.ts pruneLedger() (the default run) deletes every entry with no occurrence inside the horizon whatever its status, so an accepted entry (the owner's ceiling) vanishes, and it removes only related links to a deleted entry, not a 'see:' left in another entry's summary. Signals: 'deleted accepted entries with no horizon occurrence', 'dangling see: to a deleted entry', a restored entry by hand. Distinct from the --help fall-through fixed in #4034: this is the intended default run."
+status: tracked
+ref: "#4119 (open Seedling: prune-friction-ledger keeps accepted entries; waits for a Trusted user's green light)"
+related:
+  - entry: prune-ledger-script-default-prunes
+    rule: That entry is a flagless or unknown-flag call falling into the default prune; here the intended default prune itself deleted an accepted or referenced entry.
+occurrences:
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: moderate
+    description: "prune-friction-ledger.ts deleted accepted entries with no horizon occurrence (misread-owner-instruction, earlier audit-skills-run-cost), losing the owner's acceptance; the survey restored one by hand and I left the other."
+    solution: "Make the prune script keep accepted entries, or have the brief say whether accepted entries may be pruned."

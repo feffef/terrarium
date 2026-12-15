@@ -39,3 +39,8 @@ occurrences:
     severity: minor
     description: "My first prune edit dropped the 'ranked by it' phrase from the regression rule; the Spec reviewer caught it, costing a fix commit."
     solution: "Before committing a prune, list each ranking, must and never phrase in the old text and confirm it survives."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: minor
+    description: "The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round."
+    solution: "When rewriting plainly, keep each rule's one-clause reason; cut only restatements."

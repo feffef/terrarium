@@ -75,3 +75,8 @@ occurrences:
     severity: minor
     description: "pr-workflow step 4 asks a review of each fix; the last wording fixes (3 files, 6 lines, not a simple change) got only my own read and a green gate, no code-review."
     solution: "Decide up front whether a multi-file wording fix needs a review round, or let the Skill say a prose-only fix may skip it."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: minor
+    description: "I skipped the code-review review subagents on an 87-file pin-bump diff (not a simple change by the file count) and read the diff myself, a disclosed shortcut."
+    solution: "pr-workflow's simple-change test could name a pin-only glassbox-update diff so scheduled runs know the allowed review."
