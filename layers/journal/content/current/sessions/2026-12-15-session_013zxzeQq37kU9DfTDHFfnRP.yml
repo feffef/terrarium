@@ -1,0 +1,177 @@
+schemaVersion: 1
+session: session_013zxzeQq37kU9DfTDHFfnRP
+startedAt: 2026-12-15T17:05:31Z
+endedAt: 2026-12-15T17:12:52Z
+kind: autonomous
+goal: Scheduled harvest of the last week's ideas and learnings into Seedlings
+status: completed
+outcome: "53 entries in 26 clusters: 5 filed as Seedlings (#4133 to #4137), 21 dropped; retro found nothing to file"
+summary: "Scheduled harvest run, no human prompt; all work agent-initiated under the harvest Skill. Extracted 53 entries (37 ideas, 16 learnings), read the list and the 648-line digest, and checked each cluster against code, issues and the Ledger. Most clusters were already built, filed, rejected or held by the Ledger. Five passed: two Atlas ideas, a merge-pr ledger-exemption size bound, a guards.md correction and visitor-loop false-finding notes. Each body passed check-body and check-posted. Retro: the only candidates were held by the Ledger or failed the simplifying test, so no retro Seedling."
+prs: []
+docsRead:
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled task
+  - name: close-session
+    reason: Session closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran gh api before reading docs/agents/github-integration.md, against CLAUDE.md's read-first rule; the doc showed the call was right.
+    solution: Read the doc at the first GitHub operation.
+    severity: nit
+  - description: First check-clusters run rejected four clusters for a sessions count I guessed instead of computing from the extract, costing one rerun.
+    solution: harvest-check-clusters-errors-unclear already holds it; compute the count from the extract.
+    severity: minor
+  - description: I filled dropped clusters with not-checked evidence lines the checker does not require but accepts, wasting tokens.
+    solution: Skill step 3 already says a dropped cluster needs only the failed test's evidence; write only that.
+    severity: nit
+durationSec: 441
+models:
+  claude-sonnet-5-5: 102
+toolCounts:
+  Bash: 51
+  Read: 4
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: scripts/github/merge-pr.ts
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed issues only, no build
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on each issue
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: .agents/skills/retro/SKILL.md
+gitBranch: claude/eager-cerf-4pjr4l
+entrypoint: remote_trigger
+cliVersion: 2.1.347
+trigger: harvest
+landedBy: Stop
