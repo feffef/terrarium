@@ -12,6 +12,7 @@ notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
   2026-12-14 design: one sentence in blog-post step 9 dropped: blog-post SKILL.md is open Prune Trial territory (2026-12-12-blog-pingback-naming.yml); revisit when it closes
+  2026-12-15 design: relax merge-pr blob re-sign or edit blog-post step 9 dropped: merge-pr.ts is Human-only and guards #2370; blog-post SKILL.md is open trial territory; rounds are cheap
 occurrences:
   - session: session_013zxzeQMbMxiQqL7Dd64Mqr
     date: "2026-12-05"

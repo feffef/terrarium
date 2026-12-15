@@ -17,16 +17,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeSBrXPCYmTQHuvpY5i
-    date: "2026-11-30"
-    severity: nit
-    description: "ScheduleWakeup was blocked by the loop-only guard because this was a scheduled run, not a /loop session; the skill's wait advice assumes it."
-    solution: "Say in glassbox-curate that a scheduled run waits by ending its turn for subagent notifications."
-  - session: session_013zxzeQsyEFhvsmncJ9JjnA
-    date: "2026-11-30"
-    severity: nit
-    description: "Waited for the fact-check subagent by spawning a dummy agent and by repeated end-of-turn messages instead of just ending the turn once."
-    solution: "End the turn and let the completion notification wake the session."
   - session: session_013zxzeQdkDRJ3skr3JajYc3
     date: "2026-12-01"
     severity: nit

@@ -9,22 +9,8 @@ related:
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
 notes: |-
   2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
+  2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
 occurrences:
-  - session: session_013zxzeR6LrotJhTCAjSLHo5
-    date: "2026-11-30"
-    severity: nit
-    description: "First code-review call omitted the head sha and the guard blocked it; I had printed it but pasted only part."
-    solution: "audit-docs and pr-workflow should say to paste the printed args whole."
-  - session: session_013zxzeQiHZqbKT2G45BUAda
-    date: "2026-11-30"
-    severity: nit
-    description: "First code-review call was blocked because I omitted the head sha from args, costing one retry."
-    solution: "The pr-workflow doc could repeat that the printed args are pasted whole."
-  - session: session_013zxzePibdNp9Caw9qUc7h2
-    date: "2026-11-30"
-    severity: nit
-    description: "First Agent call was blocked by the dispatch-read guard for a literal placeholder name in the brief, and the first code-review call by the review-call sha guard; one retry each."
-    solution: "None needed beyond the guards' own messages; both worked as designed."
   - session: session_013zxzeQdkDRJ3skr3JajYc3
     date: "2026-12-01"
     severity: nit

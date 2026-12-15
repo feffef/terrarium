@@ -9,17 +9,8 @@ related:
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
+  2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
 occurrences:
-  - session: session_013zxzeQsyEFhvsmncJ9JjnA
-    date: "2026-11-30"
-    severity: nit
-    description: "Mistyped the session id while building the commit message file, fixed by re-checking before committing."
-    solution: "Copy the trailer from the system reminder verbatim."
-  - session: session_013zxzeNz81BcbXf2owP8Uiy
-    date: "2026-11-30"
-    severity: minor
-    description: "Drafted notes with shortened or partly invented session ids, from subagent shorthand; I caught it by checking the scorecard before committing."
-    solution: "Have audit-skills subagents report full session ids, or have the append step reject ids not found in the sessions folder."
   - session: session_013zxzeRxqwdGXYmSEKezZ5X
     date: "2026-12-02"
     severity: nit
