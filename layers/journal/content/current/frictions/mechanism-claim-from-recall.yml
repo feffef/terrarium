@@ -31,11 +31,6 @@ occurrences:
     severity: minor
     description: "Wrote an inspect-session claim (\"SKILL.md has no changes in the window\") from the scorecard without checking git, and skipped that Skill's note entirely on the first pass; the Spec review caught both."
     solution: "Step 5 should say every Skill in the scorecard with windowed uses gets a note, behaviour-checked or not."
-  - session: session_013zxzeSabG3FmkKE5wKkn5B
-    date: "2026-11-30"
-    severity: nit
-    description: "Reported the glassbox session's log claim of a mid-run MCP retirement as a timeline before checking its events; the events later showed no MCP error in that session."
-    solution: "Check a session log's claim against its events before building on it."
   - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
     date: "2026-12-08"
     severity: minor

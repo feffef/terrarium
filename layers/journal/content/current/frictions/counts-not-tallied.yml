@@ -28,16 +28,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzeNz81BcbXf2owP8Uiy
-    date: "2026-11-30"
-    severity: minor
-    description: "Copied many subagent counts and attributions into notes without recounting them; I marked the key ones unverified but did not recheck each against its source."
-    solution: "Have subagents give a command per count, and recount only the ones a note's verdict rests on."
-  - session: session_013zxzePKUaYV51pcSWHiRHj
-    date: "2026-11-30"
-    severity: minor
-    description: "I wrote -155 words in the trial entry by hand; wc -w gave -234 (1172 to 938). Both reviewers caught it."
-    solution: "Compute the delta with a command before writing it, as the Skill says for the line delta."
   - session: session_013zxzePYFYFXbny7PXn4DET
     date: "2026-12-02"
     severity: nit
@@ -58,3 +48,13 @@ occurrences:
     severity: minor
     description: "My verdict comment on PR 4075 counted 5 CONFIRMED where the checker's verdicts per finding were 3; I merged findings by edit instead of counting findings."
     solution: "Say in audit-docs step 6 that verdict counts are per finding, as the checker returned them."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: nit
+    description: "I first wrote 83 pages in the verdict draft; a count of the diff gave 87, corrected before posting."
+    solution: "Count with the command before drafting."
+  - session: session_013zxzeQnLe3WPU1gofEEFEP
+    date: "2026-12-14"
+    severity: nit
+    description: "Miscounted distinct sessions in four cluster blocks of harvest-checks.md, so check-clusters failed once and I repaired the file with a script."
+    solution: "Tally sessions from the block output before writing, or let check-clusters fill the count."

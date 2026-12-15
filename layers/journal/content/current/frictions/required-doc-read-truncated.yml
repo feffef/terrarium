@@ -8,8 +8,6 @@ status: accepted
 acceptedSeverity: minor
 ref: "#2633: the owner accepted partial reads of required docs on 2026-10-28 (clear-backlog session_013zxzeTK9c2HVcabwCx3b18); an agent that has read enough to judge relevance may decide."
 related:
-  - entry: output-trim-drops-needed-line
-    rule: A command's output was piped through head, tail or grep and lost the line needed.
   - entry: reviewer-coverage-thin
     rule: A reviewer or audit agent was handed more files than it could read.
   - entry: shell-read-detection

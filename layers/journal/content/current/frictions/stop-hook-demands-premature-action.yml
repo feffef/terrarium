@@ -2,7 +2,8 @@ name: stop-hook-demands-premature-action
 surface: safe
 summary: "A repo Stop hook demanded close-session or a PR subscription before the run could do either, costing an early log or a wasted turn. see: stop-hook-nag (commit-and-push nag), close-session-reminded-by-stop-hook (the session forgot)."
 cause: "The close-session and subscribe Stop hooks fire at the end of any turn, including one where the run still waits on a builder, reader or checker agent or no PR exists yet, so the session logs mid-run (no authored file ready, the next Stop reports no log written) or spends a turn explaining why it will not subscribe. Not the harness-side commit-and-push nag (stop-hook-nag). Signals: 'Stop hook demanded closure while', 'logged mid-run', 'asked me to subscribe to a PR before any PR existed'. see: stop-hook-nag, close-session-reminded-by-stop-hook."
-status: open
+status: tracked
+ref: "#4125"
 related:
   - entry: stop-hook-nag
     rule: That entry is the harness commit-and-push nag while a gate runs; here a repo hook demands closure or a subscription the run cannot give yet.
@@ -24,3 +25,13 @@ occurrences:
     severity: nit
     description: "Stop hook asked me to subscribe to a PR before any PR existed, wasting a turn explaining."
     solution: "Make the hook check that a PR for the branch exists before it demands a subscription."
+  - session: session_013zxzeRwMA8hThnVq3L7RwZ
+    date: "2026-12-14"
+    severity: minor
+    description: "Stop hook said I had opened a PR without subscribing three times, before any PR existed, only because I had pushed the branch."
+    solution: "Make the Stop hook check for an open PR on the branch, not just a pushed branch."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: nit
+    description: "The Stop hook asked to subscribe to a PR that had already merged."
+    solution: "Skip the subscribe reminder once the PR is merged."

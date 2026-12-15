@@ -9,22 +9,8 @@ related:
     rule: That entry is the original harm, a bare-args review refused at merge or re-run after it; here the guard caught the slip first and the cost was one retry.
 notes: |-
   2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
+  2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
 occurrences:
-  - session: session_013zxzeR6LrotJhTCAjSLHo5
-    date: "2026-11-30"
-    severity: nit
-    description: "First code-review call omitted the head sha and the guard blocked it; I had printed it but pasted only part."
-    solution: "audit-docs and pr-workflow should say to paste the printed args whole."
-  - session: session_013zxzeQiHZqbKT2G45BUAda
-    date: "2026-11-30"
-    severity: nit
-    description: "First code-review call was blocked because I omitted the head sha from args, costing one retry."
-    solution: "The pr-workflow doc could repeat that the printed args are pasted whole."
-  - session: session_013zxzePibdNp9Caw9qUc7h2
-    date: "2026-11-30"
-    severity: nit
-    description: "First Agent call was blocked by the dispatch-read guard for a literal placeholder name in the brief, and the first code-review call by the review-call sha guard; one retry each."
-    solution: "None needed beyond the guards' own messages; both worked as designed."
   - session: session_013zxzeQdkDRJ3skr3JajYc3
     date: "2026-12-01"
     severity: nit
@@ -215,3 +201,33 @@ occurrences:
     severity: nit
     description: "My first code-review call lacked the head sha and the guard blocked it; a heredoc via python also left stray backslashes in the post, found only at a later look."
     solution: "Run verdict-line --review-call first, and write posts with the Write tool, not shell heredocs with escaped backticks."
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: nit
+    description: "Pasted only part of the printed review-call args into the code-review call, without the head-sha suffix; the sha guard denied it and I retried."
+    solution: "Paste the printed line whole, including the reviewing-head parenthesis."
+  - session: session_013zxzeRwMA8hThnVq3L7RwZ
+    date: "2026-12-14"
+    severity: nit
+    description: "First code-review call was blocked: I typed bare origin/main, but the guard wants the whole --review-call args with the sha."
+    solution: "Say in pr-workflow.md step 3 to paste the printed args whole, sha included."
+  - session: session_013zxzeQGpdDPunzR7Yg9diM
+    date: "2026-12-14"
+    severity: nit
+    description: "The first code-review call lacked a head sha in its args and was blocked by the review-call guard; I reran it with the printed args."
+    solution: "Step 4's reminder to run verdict-line.ts --review-call before the code-review call would save the retry."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "The first code-review call named no head sha, so the Review-call sha guard blocked it and I reran verdict-line.ts."
+    solution: "Print the sha in the Skill step that tells me to run code-review, or have the guard say so earlier."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: nit
+    description: "Guards blocked three calls first try: Agent before reading dispatch-subagents, code-review args without the head sha, and a gh api body file written in the same command."
+    solution: "State these preconditions in blog-post step text where they bite."
+  - session: session_013zxzeRafSuFHhScgHn6f6B
+    date: "2026-12-14"
+    severity: nit
+    description: "First code-review call used bare origin/main as args; the review-call sha guard denied it until I pasted the printed args with the head sha."
+    solution: "Paste verdict-line.ts --review-call output whole, without trimming it."

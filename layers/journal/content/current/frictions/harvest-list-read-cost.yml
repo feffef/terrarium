@@ -78,3 +78,8 @@ occurrences:
     severity: nit
     description: "The digest alone took three Read pages and the evidence greps about ten Bash calls; checking about 25 product ideas against code was the bulk of the run."
     solution: "None needed; the cost matches the Skill's no-budget-cap rule."
+  - session: session_013zxzeQnLe3WPU1gofEEFEP
+    date: "2026-12-14"
+    severity: minor
+    description: "Verifying cluster tests by grep and file reads for 57 entries took many tool calls; the digest's rulings section prints whole out-of-scope files and 50 lines of a Glass Box glossary."
+    solution: "Have harvest digest print rulings as one line each, skipping glossary prose."

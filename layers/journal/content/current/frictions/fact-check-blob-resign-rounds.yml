@@ -12,6 +12,7 @@ notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
   2026-12-14 design: one sentence in blog-post step 9 dropped: blog-post SKILL.md is open Prune Trial territory (2026-12-12-blog-pingback-naming.yml); revisit when it closes
+  2026-12-15 design: relax merge-pr blob re-sign or edit blog-post step 9 dropped: merge-pr.ts is Human-only and guards #2370; blog-post SKILL.md is open trial territory; rounds are cheap
 occurrences:
   - session: session_013zxzeQMbMxiQqL7Dd64Mqr
     date: "2026-12-05"
@@ -33,3 +34,8 @@ occurrences:
     severity: minor
     description: "Each wording fix after fact-check needed a fresh checker dispatch to keep the Fact-checked blob equal to the final file; five checker runs for the Kevin post alone."
     solution: "Batch all fact-check fixes into one edit, then dispatch once; list every glossing and linking fix before the first edit."
+  - session: session_013zxzePqY6gEkSrLsuu53XD
+    date: "2026-12-14"
+    severity: moderate
+    description: "Every small edit after a fact-check changed the blob, forcing another checker dispatch to keep Fact-checked equal to the head; four extra passes on one post."
+    solution: "Let a gloss-only or fixes-from-the-checker edit be source-read by the author and named in the PR body without a full re-dispatch."

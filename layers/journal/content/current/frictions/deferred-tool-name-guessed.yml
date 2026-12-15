@@ -10,3 +10,8 @@ occurrences:
     severity: nit
     description: "The first PushNotification call omitted the message because the deferred tool's schema was not loaded, and failed validation."
     solution: "Load the schema with ToolSearch before the first deferred-tool call."
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: nit
+    description: "Called Monitor by name through ToolSearch-less misfire, which errored; wasted a call."
+    solution: "None needed beyond loading deferred tools first."

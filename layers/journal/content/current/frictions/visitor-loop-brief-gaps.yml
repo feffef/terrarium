@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRnaomkhThVSvNrsX8
-    date: "2026-11-30"
-    severity: minor
-    description: "The brief gives visitors no crawl or tap-target script; each wrote its own, and a breadth-first crawl printed about 70 repeated sidebar links per page."
-    solution: "Add a shared crawl-and-measure script under .agents/skills/visitor-loop/scripts/ that dedupes nav links, and name it in visitor-brief.md."
   - session: session_013zxzeQATdWheSdokB6rMnV
     date: "2026-12-01"
     severity: nit
@@ -98,3 +93,8 @@ occurrences:
     severity: nit
     description: "The brief gives no launchChromium usage example, so the editor guessed the import path and call shape."
     solution: ".agents/skills/visitor-loop/visitor-brief.md: add a three-line launchChromium example."
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: nit
+    description: "Visitor brief omits that launchChromium returns a Playwright Browser and that crawls should be seeded from the context file's pages list; two visitors guessed or hand-added URLs."
+    solution: "Add both lines to .claude/skills/visitor-loop/visitor-brief.md (seed the crawl from the pages list for the informed lenses)."

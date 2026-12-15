@@ -6,11 +6,6 @@ status: open
 notes: |-
   2026-11-23 design: lettered-options/scope line dropped: clear-backlog §2 already says label options a), b), c) and one line per issue; grilling is installed (ADR-0015); slips, not a missing rule
 occurrences:
-  - session: session_013zxzeNXzdg9JZSjxMAvVCz
-    date: "2026-11-30"
-    severity: nit
-    description: "I read the owner's reply '1a ... a 6a' as 5a and left Q7 unanswered, so one extra confirmation round was needed before the build."
-    solution: "Number every option line in the grilling format and ask Q7-style catch-alls as a separate final message."
   - session: session_013zxzePwjv3XdSkJk234ciJ
     date: "2026-12-02"
     severity: nit
