@@ -2,10 +2,14 @@ name: glassbox-pagesread-gap
 surface: safe
 summary: A Glass Box run listed fewer pages as read than it edited or linked, and the Spec reviewer found the gap.
 cause: "The run edits or links a guide page after only grepping it or never opening it, then builds its pagesRead list from the pages it read in full, leaving out pages it touched. Found at review, not by a check. Signals: 'pagesRead', 'left out', 'Testing', 'Headless browser checks', 'Spec reviewer caught'."
-status: tracked
+status: open
 notes: |-
   2026-12-04 design: a test that each changes[].page is in pagesRead dropped: the owner closed #3226 (no mechanical pagesRead check), the Skill text is in an open prune trial's territory (.agents/prune-trials/2026-12-02-glassbox-curate.yml); revisit after the trial verdict
   2026-12-09 survey: the glassbox-curate Prune Trial named in the 2026-12-04 note was judged and deleted 2026-12-06; no open trial covers the Skill text now, so the 'revisit after the verdict' condition holds.
+fixes:
+  - pr: 4126
+    date: "2026-12-15"
+    summary: "glassbox-curate step 7.3: read newly linked guide pages before completing pagesRead"
 occurrences:
   - session: session_013zxzeRxqwdGXYmSEKezZ5X
     date: "2026-12-02"
