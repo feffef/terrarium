@@ -213,7 +213,8 @@ every changed page.
    found no longer stands, and move the rest step 2 noted to *Waiting for
    owner decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
-   `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML).
+   `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML). First
+   read in full any guide page the change now links that `pagesRead` lacks, and add it.
 4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening the PR", always
    with the `code-review` call, never the own read of a simple change. Its
    standards are the Lesson contract, writing-pages.md, owner-decisions.md and
