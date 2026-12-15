@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRegYFWpMZktYgL9Bb
 startedAt: 2026-12-15T13:08:53Z
-endedAt: 2026-12-15T13:18:53Z
+endedAt: 2026-12-15T13:22:42Z
 kind: autonomous
 goal: "Scheduled prune trial: judge the blog-pingback trial, open a pr-workflow trial"
-status: in-review
-outcome: Judged and deleted one trial; PR 4132 prunes the simple-change text in pr-workflow.md, awaiting CI
-summary: Scheduled prune-trial run, no human prompts; everything was agent-initiated under the Skill. Of three open trials only blog-pingback-naming was judgeable (find-trial-window.ts); one nit-level hit (a stub the gate rejected and the session fixed), no ledger entry named it, so it held on severity alone and its file was deleted. A criterion-1 search subagent ranked the review-before-PR rule first (repeated failures, partly guard-held); I read pr-workflow.md and merge-pr.ts myself and cut the restated simple-change caps and exemptions to a pointer at simpleChangeRefusal (+11 -16), kept the judged part, opened a trial and set two ledger entries on-trial. A Sonnet probe pinned to the post-prune SHA answered three cases correctly; code-review found no hard violations; gate:scoped passed. PR 4132 opened with a verdict comment; merging waits for CI.
+status: completed
+outcome: Judged and deleted one trial; PR 4132 merged, pruning the simple-change text in pr-workflow.md
+summary: Scheduled prune-trial run, no human prompts; everything was agent-initiated under the Skill. Of three open trials only blog-pingback-naming was judgeable (find-trial-window.ts); one nit-level hit (a stub the gate rejected and the session fixed), no ledger entry named it, so it held on severity alone and its file was deleted. A criterion-1 search subagent ranked the review-before-PR rule first (repeated failures, partly guard-held); I read pr-workflow.md and merge-pr.ts myself and cut the restated simple-change caps and exemptions to a pointer at simpleChangeRefusal (+11 -16), kept the judged part, opened a trial and set two ledger entries on-trial. A Sonnet probe pinned to the post-prune SHA answered three cases correctly; code-review found no hard violations; gate:scoped passed. PR 4132 opened with a verdict comment, CI went green and merge-pr.ts merged it.
 prs:
   - "4132"
 docsRead:
@@ -51,16 +51,18 @@ frictions:
   - description: The first gh api call used a body file written in the same command and the provenance guard blocked it; I wrote the file first.
     solution: None needed; the guard's message named the fix.
     severity: nit
-durationSec: 600
+durationSec: 830
 models:
-  claude-sonnet-5-5: 87
+  claude-sonnet-5-5: 100
 toolCounts:
-  Bash: 31
+  Bash: 35
   Read: 4
   Skill: 5
   Agent: 4
   Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-15-pr-workflow-simple-change.yml
   - .agents/prune-trials/2026-12-12-blog-pingback-naming.yml
@@ -238,28 +240,28 @@ subagents:
     durationSec: 122
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 13.1
+    tokenShare: 11.7
   - type: general-purpose
     task: Probe pruned pr-workflow text
     model: sonnet
     durationSec: 10
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.3
+    tokenShare: 3.9
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 29
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 9.1
+    tokenShare: 8.1
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 20
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 8.4
+    tokenShare: 7.5
 gitBranch: claude/practical-rubin-wphpbm
 entrypoint: remote_trigger
 cliVersion: 2.1.347
