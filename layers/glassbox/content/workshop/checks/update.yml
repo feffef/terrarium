@@ -50,9 +50,9 @@ pages:
   - page: hooks/40.session-transcripts
     checked: '2026-12-14'
   - page: index
-    checked: '2026-11-26'
+    checked: '2026-12-15'
   - page: nuxt-content/10.content-collections
-    checked: '2026-11-26'
+    checked: '2026-12-15'
   - page: nuxt-content/20.multi-tenant-isolation
     checked: '2026-11-27'
   - page: nuxt-content/30.content-database
@@ -121,6 +121,8 @@ pages:
     checked: '2026-12-05'
   - page: verification/60.zod-refinements
     checked: '2026-12-05'
+  - page: verification/65.utc-timestamps
+    checked: '2026-12-15'
   - page: verification/70.schema-evolution
     checked: '2026-12-05'
   - page: verification/80.headless-browser-checks
@@ -166,9 +168,9 @@ pages:
   - page: hooks/25.stop-hooks
     checked: '2026-12-14'
   - page: agents/45.session-timers
-    checked: '2026-11-27'
+    checked: '2026-12-15'
   - page: hooks/22.hook-failure-modes
-    checked: '2026-11-27'
+    checked: '2026-12-15'
   - page: web-standards/55.minimum-target-size
     checked: '2026-11-27'
   - page: self-improvement/45.documentation-audits
