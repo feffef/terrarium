@@ -734,9 +734,7 @@ observations:
       owner's picks, and whether a fallback builder read its entry.json.
   - date: "2026-12-16"
     note: >-
-      No run in the window: the data file lists none, and the last audited run
-      is session_013zxzePsrFy938GbujDEaYa (12-12). Nothing could be graded, and
-      no session was given that missed the Skill. The Skill is not a Routine;
+      No run in the last three days, the behaviour-check window. The Skill was used in four sessions earlier in the seven-day scorecard window, the latest session_013zxzePsrFy938GbujDEaYa (12-12), which earlier notes audited. Nothing new could be graded, and no session was given that missed the Skill. The Skill is not a Routine;
       owner-driven runs come and go, so an empty window is not a failure. What
       changed. Two commits touch only `scripts/github/merge-pr.ts` (921ea377 on
       12-12 and b27b60f7 on 12-10), and the workflow script

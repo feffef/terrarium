@@ -736,8 +736,7 @@ observations:
       the older logs, which this audit did not scan.
   - date: "2026-12-16"
     note: >-
-      Behaviour check of 27 Routine runs from session_013zxzePvje6ugATK3aGdv44
-      back to session_013zxzeT7W88mWnJwHeqgYVe's day, plus two sessions that did
+      Behaviour check of 27 Routine runs from session_013zxzePvje6ugATK3aGdv44 (12-13) to session_013zxzeT7W88mWnJwHeqgYVe (12-16), plus two sessions that did
       not use the Skill. The subagent parsed 29 logs from `git show
       origin/main:<path>` at tip 63d8cc756 by script and read frictions by
       keyword, not transcripts and not any log end to end. The last commit to
