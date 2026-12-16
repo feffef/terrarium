@@ -118,9 +118,9 @@ the memory page's items.
    `glassbox-update` PR (it touches every page), subscribe to its activity and
    end your turn: this is a pause, not a stop. Its activity wakes you; start
    this step again. Otherwise stop (step 8) and say in your final message which
-   items are left and which PR blocks each. If every item left only waits for
-   an owner answer, first move them to *Waiting for owner decision* in a small
-   PR (never straight to `main`), then stop.
+   items are left and which PR blocks each. If items left only wait for an
+   owner answer, first move them to *Waiting for owner decision* in a small PR
+   from a fresh branch (never straight to `main`), then stop.
 
 **Done when** you hold one focus.
 
