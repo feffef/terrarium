@@ -1,0 +1,176 @@
+schemaVersion: 1
+session: session_013zxzePJSLALVFRGTgnRMv3
+startedAt: 2026-12-16T13:08:57Z
+endedAt: 2026-12-16T13:15:25Z
+kind: autonomous
+goal: "Scheduled Prune Trial run: judge open trials, prune one problem"
+status: in-review
+outcome: f2f-skill-picks trial judged as held in PR 4155; no new trial opened because no candidate was a safe prune
+summary: Scheduled run, no human prompts. Of three open trials only f2f-skill-picks was judgeable. Frictions from the three frictions-to-fixes runs since it landed were nit or minor, and the covered entry's share fell from 6.8% to 4.2%, so the prune held; I deleted its trial file and cleared the ledger ref (PR 4155, agent-initiated as the Skill directs). A criterion-1 search subagent ranked three candidates; the top one (read-dispatch-subagents lines) had already been cut in a 2026-11-14 trial and restored by the owner (#3425) after the denial share rose, and the other two were a few lines each already held by wired guards. I opened no new trial and ran no probe, since nothing was pruned. Gate passed; merge waits for CI.
+prs:
+  - "4155"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: prune-trial
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: brief for the criterion-1 search
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git commands before reading git-conventions.md; a hook reminded me after the first one.
+    solution: Read the doc named by CLAUDE.md before the first git command.
+    severity: nit
+  - description: Read github-integration.md in full only because a hook demanded it, though a trial covers it and I only needed the gh api body form.
+    solution: The Skill could say the late read is fine when the run only needs one gh api write.
+    severity: nit
+  - description: Wrote the PR body with a heredoc and ran gh api in the same Bash call; the provenance guard blocked it and I rewrote with Write.
+    solution: pr-workflow.md could say to write the body with Write before the gh api call.
+    severity: nit
+  - description: The search subagent's top candidate repeated a cut the owner had reversed in 2026-11-14; only the ledger notes showed it, costing a detour of several reads.
+    solution: Brief the criterion-1 search to exclude ledger entries whose notes record a restored prune.
+    severity: minor
+  - description: Both usable candidates were a few lines already held by guards, so the run opened no trial after a full search; the criterion-1 order rewards prose that is already minimal.
+    solution: Let the Skill name a no-trial outcome when guard-held candidates have under about 300 words of prose.
+    severity: minor
+durationSec: 388
+models:
+  claude-sonnet-5-5: 61
+toolCounts:
+  Bash: 23
+  Read: 3
+  Skill: 3
+  Agent: 1
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/prune-trials/2026-12-13-f2f-skill-picks.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-skill-gaps.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: kept clear of open trial territory
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate then own-read of simple diff
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR, subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on PR body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log goes to main"
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Search for failed rule prose
+    model: sonnet
+    durationSec: 66
+    toolCalls: 13
+    modelCalls: 11
+    tokenShare: 20.4
+gitBranch: claude/practical-rubin-5v9n6a
+entrypoint: remote_trigger
+cliVersion: 2.1.348
+trigger: prune-trial
+landedBy: Stop
