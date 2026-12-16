@@ -68,10 +68,9 @@ Repo-specific priorities:
 - Re-enable push rulesets (the flip auto-disables them) and branch protection on
   `main` (require PR + green gate, block force-push) — this is the RCE
   boundary. **Caveat:** classic branch protection would block ADR-0009's direct-to-`main`
-  session-log commits, so `main` has used a ruleset with a Repository-admin bypass
-  since 2026-10-08 (`main` had no protection from 2026-07-11 until then);
+  session-log commits;
   [`github-branch-protection-vs-autonomous-log-commits.md`](./github-branch-protection-vs-autonomous-log-commits.md)
-  holds the reasoning and what `main` enforces now.
+  holds the reasoning, the dates and what `main` enforces now.
 - Enable **secret scanning + push protection** (free on public repos, off by
   default).
 - Set Actions fork-PR approval to **require approval for all external

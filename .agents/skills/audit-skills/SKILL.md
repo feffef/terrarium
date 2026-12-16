@@ -35,7 +35,7 @@ The `Scorecard` type in `scripts/session/audit-skills.ts` documents every
 field.
 
 Then dispatch one Sonnet subagent to call `get_session` (claude-code-remote
-MCP) on every `routineRuns` session its Routine file (step 5) doesn't list
+MCP) on every `routineRuns` session its Routine file (`layers/journal/content/current/routines/<skill>.yml`, step 5) doesn't list
 yet, so the raw responses stay out of your context. It writes
 `<dir>/usage.jsonl`, one JSON line per run: `session`, `input_tokens`,
 `output_tokens`, `cache_read_tokens`, `cache_write_tokens` and `cost_usd` as

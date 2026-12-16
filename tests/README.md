@@ -43,9 +43,7 @@ into several (`tinkerfund-flows.spec.ts`) so its parts run in parallel.
 
 ## Playwright scroll/visibility gotchas
 
-Single-homed in `docs/agents/verifying-ui-changes.md`'s "The sharp edges" section
-("Visibility is not in-viewport" and "`locator.click()` scrolls the element
-into view first") — read that doc, not a copy here.
+See `docs/agents/verifying-ui-changes.md`, "The sharp edges".
 
 ## vitest `expect.poll` defaults
 
