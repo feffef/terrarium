@@ -65,8 +65,8 @@ button {
   align-items: center;
   gap: 0.3rem;
   /* Padding makes a 24px tap target; the negative margin keeps the layout. */
-  padding: 0.275rem;
-  margin: -0.275rem;
+  padding: 0.28rem;
+  margin: -0.28rem;
   background: none;
   border: none;
   color: var(--jd-faint);
@@ -81,7 +81,7 @@ button:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 3px;
    positions this control out of the head's flow for the same reason. */
 .flash {
   position: absolute;
-  right: 100%;
+  right: calc(100% - 0.28rem);
   margin-right: 0.3rem;
   font-family: var(--jd-mono);
   font-size: 0.66rem;
