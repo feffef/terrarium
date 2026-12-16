@@ -6,6 +6,8 @@ status: open
 related:
   - entry: frictions-to-fixes-briefs-mismatch
     rule: That entry is a survey or design brief that is wrong or out of date; here the brief is followed and the pass re-derives dropped designs.
+notes: |-
+  2026-12-16 design: skip dropped-design picks before the design pass dropped: the skip rule already exists in frictions-to-fixes SKILL.md section 3 and sits inside open trial 2026-12-13-f2f-skill-picks; a new design-brief line adds instructions
 occurrences:
   - session: session_013zxzeP6patWtWDz2oboPDS
     date: "2026-12-14"

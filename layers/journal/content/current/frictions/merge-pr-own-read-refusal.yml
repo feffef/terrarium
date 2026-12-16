@@ -5,8 +5,6 @@ cause: "merge-pr.ts accepts an Own-read verdict only for a diff that passes pr-w
 status: on-trial
 ref: "Prune Trial opened 2026-12-15 (.agents/prune-trials/2026-12-15-pr-workflow-simple-change.yml): territory docs/agents/pr-workflow.md simple-change text"
 related:
-  - entry: merge-pr-review-args-refusal
-    rule: That entry is a code-review call whose args named no head sha; here the verdict's Own-read line was refused.
   - entry: merge-pr-review-args-amend-after-printing
     rule: That entry is a head that changed after the review call was printed; here the verdict's Own-read line was refused.
 notes: |-

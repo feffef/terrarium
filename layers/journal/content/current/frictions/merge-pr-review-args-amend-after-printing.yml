@@ -4,8 +4,6 @@ summary: "A session amended its work after the code-review call was printed, so 
 cause: "verdict-line.ts --review-call prints the head sha at that moment; a later amend or rename changes the head, so the sha in the review call no longer matches and merge-pr.ts's reviewed-head check fails until review reruns on the final head. Signals: 'printed sha no longer existed', 'amended after', 'rename', 're-ran code-review on the final head'."
 status: open
 related:
-  - entry: merge-pr-review-args-refusal
-    rule: That entry is a review call whose args named no sha at all; here they named a sha the head later moved past.
   - entry: merge-pr-own-read-refusal
     rule: That entry is a verdict's Own-read line refused on a diff that was not simple; here the review call's sha went stale.
   - entry: main-moved-while-pr-open
@@ -14,11 +12,6 @@ notes: |-
   2026-11-28 design: none dropped: pr-workflow.md already gives the follow-up form (all three sessions opened it) and sits in an open prune trial's territory; a verdict-line flag only saves typing a sha; revisit on a fourth occurrence
   2026-12-14 design: hint on git commit after review dropped: new Human-only hook for a rule pr-workflow.md already states; refusal message names the next step
 occurrences:
-  - session: session_013zxzeSUryRaRk8AQfeo2Cf
-    date: "2026-12-01"
-    severity: minor
-    description: "merge-pr.ts refused PR 3838: its final head (a one-nit trim commit) was never shown to a reviewer, since the builder reported recheck none. Needed a SendMessage review."
-    solution: "The builder rules could require a reviewer re-check whenever any commit follows the reviewed sha, even a one-word fix."
   - session: session_013zxzeQM191CgBMhHnXaje8
     date: "2026-12-03"
     severity: minor

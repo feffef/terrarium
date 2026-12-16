@@ -2,7 +2,7 @@ name: open-issues-json-grepped
 surface: safe
 summary: The open-issues script prints JSON, so a grep or context-file step on it returned label lines or needed reshaping.
 cause: "scripts/github/list-open-issues.ts prints a JSON array, but Skill steps and sessions pipe it to grep as if it were one line per issue; a grep for a label name matches label lines, not titles, and the run re-parses with node or jq. Signals: 'open-issues script prints JSON', 'grep gave only a label line', 'matched label lines, not titles'."
-status: open
+status: tracked
 occurrences:
   - session: session_013zxzeT9zSMqC27A6M3A28H
     date: "2026-12-14"

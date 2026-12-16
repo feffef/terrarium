@@ -9,24 +9,12 @@ related:
     rule: The late read is a Tenant GLOSSARY, a Skill's voice rule or the overview, found after text was drafted.
   - entry: late-read-first-docs
     rule: The late read is git-conventions, github-integration, issue-tracker, triage-labels or verifying-ui-changes.
-  - entry: constraint-unread-before-build
-    rule: The unread rule was broken by the design or build and a reviewer or check found it.
 notes: |-
   2026-10-28 design: another digest Skill line dropped: it already says to read ADR-0010 before the first Digest; the hint is the designed backstop and the late read changed nothing. dropped: a guard would be Human-only.
   2026-10-30 design: change the hint or its rules' paths (issue #2575's candidates) dropped: all Human-only files; 85 of 86 late reads changed nothing, 0 'no' verdicts, so the cost is one call
   2026-12-14 design: no change dropped: hint is PostToolUse by design; sessions read the ADRs once hinted and the edit proved right; guard or rule-path change is Human-only
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
 occurrences:
-  - session: session_013zxzeNzLeQdsKe3HzHxV8r
-    date: "2026-12-01"
-    severity: nit
-    description: "A hook said to read the full ADRs for edited files; I ran cat piped to wc -w, which counted words and read nothing. The edits were small and unaffected."
-    solution: "Read the named ADRs, or log that the edit made them moot; a word count is not a read."
-  - session: session_013zxzeSBkpqj3pRx9JcX5mF
-    date: "2026-12-01"
-    severity: nit
-    description: "Rewrote the harvest SKILL.md, which ADR-0005 governs, before reading its ADR; a post-edit hook then asked for it. The edit was already right, so no cost."
-    solution: "Read the ADR for a Skill before the edit, not after the hook asks."
   - session: session_013zxzePpGCnGwprqKNaWNzt
     date: "2026-12-02"
     severity: nit

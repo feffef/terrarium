@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-28"
     summary: "glassbox-improve's lead proposes only facts and wording found in the source (an absence claim most of all), and its researcher checks an absence claim against every code location."
 occurrences:
-  - session: session_013zxzeRrUhtJkaURo2wiDGL
-    date: "2026-12-01"
-    severity: minor
-    description: "Wrote an inspect-session claim (\"SKILL.md has no changes in the window\") from the scorecard without checking git, and skipped that Skill's note entirely on the first pass; the Spec review caught both."
-    solution: "Step 5 should say every Skill in the scorecard with windowed uses gets a note, behaviour-checked or not."
   - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
     date: "2026-12-08"
     severity: minor

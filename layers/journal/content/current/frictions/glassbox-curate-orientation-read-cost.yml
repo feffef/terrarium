@@ -13,11 +13,6 @@ fixes:
     date: "2026-11-28"
     summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
-  - session: session_013zxzeRQ5htUSNxAUVQBh3u
-    date: "2026-12-01"
-    severity: minor
-    description: "Orientation output was 22 KB plus 108 KB of guide index; most of it was not used for a small wording run."
-    solution: "A compact orient mode that lists only the focus Subject's pages would spare about 100 KB of reads for a wording-only focus."
   - session: session_013zxzeSeVAoqqs6YoWVyhXk
     date: "2026-12-09"
     severity: minor
