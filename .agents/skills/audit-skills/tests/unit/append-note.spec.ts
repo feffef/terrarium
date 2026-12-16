@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseDocument } from 'yaml'
-import { appendNote, fold } from '../../scripts/append-note.ts'
+import { appendNote, checkNoteLength, fold } from '../../scripts/append-note.ts'
 
 const entry = `name: x
 category: platform-operation
@@ -92,5 +92,13 @@ observations:
   it('refuses wording that restates a Routine schedule', () => {
     expect(() => appendNote(entry, { today, note: 'The Routine runs daily.' })).toThrow(/daily/)
     expect(() => appendNote(entry, { today, note: 'n', role: 'A weekly Routine.' })).toThrow(/weekly/)
+  })
+})
+
+describe('checkNoteLength', () => {
+  it('accepts 300-500 words and rejects outside', () => {
+    expect(() => checkNoteLength('w '.repeat(300))).not.toThrow()
+    expect(() => checkNoteLength('w '.repeat(299))).toThrow('299 words')
+    expect(() => checkNoteLength('w '.repeat(501))).toThrow('501 words')
   })
 })

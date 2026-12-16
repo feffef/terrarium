@@ -49,14 +49,17 @@ export function pruneObservations(text: string, cutoff: string): Pruned {
   return result
 }
 
+export const NOTE_WORDS = { min: 300, max: 500 }
+export const wordCount = (note: string): number => (note.match(/\S+/g) ?? []).length
+
 /** Today's notes outside the 300-500 word range the Skill asks for; print-only. */
 export function shortNotes(text: string, today: string): number[] {
   const obs = parseDocument(text).get('observations')
   if (!isSeq(obs)) return []
   return obs.items
     .filter((i) => isMap(i) && String(i.get('date')) === today)
-    .map((i) => (String((i as { get(k: string): unknown }).get('note') ?? '').match(/\S+/g) ?? []).length)
-    .filter((n) => n < 300 || n > 500)
+    .map((i) => wordCount(String((i as { get(k: string): unknown }).get('note') ?? '')))
+    .filter((n) => n < NOTE_WORDS.min || n > NOTE_WORDS.max)
 }
 
 export function pruneInventory(today: string, cwd = root): string[] {
