@@ -4,8 +4,9 @@
 // `observations` entry, and optionally replaces `auditSummary` and `role`, by
 // editing only those ranges of the source text.
 // Refuses a result the Inventory schema rejects or `validate-skill-cadence`
-// would (a Routine's schedule restated); nothing is written then. The summary
-// is not cadence-checked, as in that check.
+// would (a Routine's schedule restated), or a note outside 300-500 words;
+// nothing is written then. The summary is not cadence-checked, as in that
+// check.
 //
 // Usage: tsx .agents/skills/audit-skills/scripts/append-note.ts <skill>
 //   --note TEXT|- [--summary TEXT] [--role TEXT] [--today YYYY-MM-DD]
@@ -18,6 +19,7 @@ import { skillSchema } from '../../../../layers/journal/tenant.config.ts'
 import { fail, flagValue, root, runIfMain } from '../../../../scripts/lib/cli.ts'
 import { findCadenceViolations } from '../../../../scripts/gate/validate-skill-cadence.ts'
 import { INVENTORY_DIR } from '../../../../scripts/session/audit-skills.ts'
+import { NOTE_WORDS, wordCount } from './prune-observations.ts'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const WIDTH = 80
@@ -83,6 +85,12 @@ export function appendNote(text: string, changes: Changes): string {
   return result
 }
 
+/** Throws when the note is outside the word range the Skill asks for. */
+export function checkNoteLength(note: string): void {
+  const n = wordCount(note)
+  if (n < NOTE_WORDS.min || n > NOTE_WORDS.max) throw new Error(`note has ${n} words (${NOTE_WORDS.min}-${NOTE_WORDS.max})`)
+}
+
 function main(): void {
   try {
     const argv = process.argv.slice(2)
@@ -97,6 +105,7 @@ function main(): void {
       summary: flagValue(argv, '--summary'),
       role: flagValue(argv, '--role'),
     }
+    checkNoteLength(changes.note)
     writeFileSync(path, appendNote(readFileSync(path, 'utf8'), changes))
     console.log(`append-note: updated ${join(INVENTORY_DIR, `${skill}.yml`)}`)
   } catch (err) {
