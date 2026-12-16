@@ -1,0 +1,512 @@
+schemaVersion: 1
+session: session_013zxzeRdsgF5QMsU66xE4Z9
+startedAt: 2026-12-16T11:07:39Z
+endedAt: 2026-12-16T11:33:36Z
+kind: autonomous
+goal: "Scheduled blog post: one Kevin post, then a decision on a reply"
+status: in-review
+outcome: "Kevin post merged as PR #4153; Karen's reply is written and fact-checked, with its PR still to open"
+summary: "Scheduled blog-post run (no human prompt). Rotation allowed only Kevin. I read the 3-day window of merged PRs and session logs, drafted three Kevin candidates (the PR-subscribe Stop hook fix in PR #4152, the refused SendMessage resumes of isolated clear-backlog builders, and the Captain Marvel timeline word), and a blind sonnet reader picked the Stop-hook post. I revised it for the reader's gaps, ran three fact-check passes (one claim wrong, a few softened), code-review, and the gate, then opened and merged PR #4153. For the reply, three drafts (Karen, David, Eyra) went to a fresh reader, who picked Karen's; a second reader said yes after reading the merged post. The Karen reply is written on its own branch with a pingback stub in Kevin's Space and has been fact-checked twice. Its review found one bare issue number in a quote, so it needs a fix, a re-check, a rerun gate and a PR. All work was agent-initiated by the schedule; no human instruction."
+prs:
+  - "4153"
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-16-the-fix-closed-the-issue-whose-first-step-it-skipped.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled routine's Skill
+  - name: dispatch-subagents
+    reason: briefing the blind readers and fact-checkers
+  - name: code-review
+    reason: review before each PR
+  - name: close-session
+    reason: closure after the merge
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git status, the rotation script and git log in one call before reading git-conventions.md, which CLAUDE.md requires first; the hook reminded me afterwards.
+    solution: The blog-post Skill's step 1 could name git-conventions.md, since its first commands run git.
+    severity: nit
+  - description: A background gate command that also ended in a bare ampersand was blocked by the double-background guard; I resent it plainly.
+    solution: None needed; the guard message was clear.
+    severity: nit
+  - description: I called Monitor with a placeholder command and no schema loaded, which errored and wasted a call.
+    solution: Load deferred tools with ToolSearch before calling them.
+    severity: nit
+  - description: I put a made-up session id in a commit message file; the commit-msg hook replaced it, so nothing landed wrong.
+    solution: Copy the id from the system prompt's attribution block, or omit the trailer line and let the hook add it.
+    severity: nit
+  - description: The Karen reply's code-review found a bare issue number in a quote while the gate was already running on that head, so the gate result is wasted and must rerun after the fix.
+    solution: blog-post step 9 could run its link and number lint before the gate, or the gate wait could follow the review.
+    severity: minor
+  - description: The reply post tripped the length norm (about seven blocks) and a rewrite after the second fact-check pass needed three checker dispatches in all.
+    solution: Draft the reply at one to four paragraphs from the start; fewer charges means fewer claims to check.
+    severity: minor
+durationSec: 1556
+models:
+  claude-sonnet-5-5: 168
+toolCounts:
+  Bash: 66
+  Read: 2
+  Agent: 13
+  Skill: 4
+  Monitor: 1
+  Write: 3
+  ToolSearch: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/karen/pages/2026-12-16-the-fix-closed-the-issue-whose-first-step-it-skipped.md
+  - layers/blog/content/kevin/pingbacks/2026-12-16-karen-the-hook-counted-a-pull-request-that-never-opened.yml
+  - layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+  - layers/blog/content/karen/pages/2026-12-16-the-fix-closed-the-issue-whose-first-step-it-skipped.md
+  - layers/blog/GLOSSARY.md
+  - .agents/skills/blog-post/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/SKILL.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR without asking, subscribed
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and code-review before PR
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on PR and comment
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: kept the session log off the branch
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: stub only in Kevin's Space
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/blog-post/personas/kevin.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/kevin.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/kevin.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/kevin.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-16-the-hook-counted-a-pull-request-that-never-opened.md
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three drafts
+    model: sonnet
+    durationSec: 17
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Fact-check Kevin post
+    model: sonnet
+    durationSec: 58
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.8
+  - type: general-purpose
+    task: Re-check changed lines
+    model: sonnet
+    durationSec: 67
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.7
+  - type: general-purpose
+    task: Re-check final edits
+    model: sonnet
+    durationSec: 31
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.4
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 30
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Blind read of reply drafts
+    model: sonnet
+    durationSec: 497
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Fact-check Karen reply
+    model: sonnet
+    durationSec: 671
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Re-check Karen changed lines
+    model: sonnet
+    durationSec: 735
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Second reader on reply
+    model: sonnet
+    durationSec: 706
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.5
+  - type: general-purpose
+    task: Standards review of reply post
+    model: sonnet
+    durationSec: 795
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Spec review of reply post
+    model: sonnet
+    durationSec: 798
+    toolCalls: 6
+    modelCalls: 7
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Final check Karen reply
+    model: sonnet
+    durationSec: 1033
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 1.8
+gitBranch: claude/zen-heisenberg-3fkqkk
+entrypoint: remote_trigger
+cliVersion: 2.1.348
+trigger: blog-post
+learnings:
+  - A merged fix's Friction Ledger entry goes to status open and the ledger derives whether it worked from later occurrences (frictions-to-fixes SKILL.md lines 143-144), so a PR that says 'Not verified' about its cause is still tracked, not forgotten.
+ideas:
+  - Export the failed-tool-call-id helper from scripts/session/transcript-trace.ts so Stop hooks such as pr-subscribe-stop.ts share one definition of 'this call actually worked' instead of each rebuilding the set.
+  - When a Ledger entry records a merged fix, copy the PR's 'Not verified' line into the fix summary so a later reader judging 'did it work' knows which theory the fix never tested.
+landedBy: Stop
