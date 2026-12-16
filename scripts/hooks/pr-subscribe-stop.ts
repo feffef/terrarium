@@ -19,9 +19,9 @@ const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
 const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
 
-// One `gh api` call, up to the next and-and, semicolon, pipe or newline (a
-// backslash-newline continues it, a lone ampersand does not end it), so a flag
-// of a chained command (`git push -f`) is not read as the call's.
+// One `gh api` call, up to the next `&&`, `;`, `|` or newline (a
+// backslash-newline continues it; a single `&` in a URL does not end it), so a
+// flag of a chained command (`git push -f`) is not read as the call's.
 const GH_API = /\bgh api\b(?:\\\n|[^\n;&|]|&(?!&))*/g
 
 function opensPrViaGh(cmd: string): boolean {
