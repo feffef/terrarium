@@ -1,0 +1,166 @@
+schemaVersion: 1
+session: session_013zxzeSGXZuW1UVhuGV3z2a
+startedAt: 2026-12-16T17:05:43Z
+endedAt: 2026-12-16T17:12:03Z
+kind: autonomous
+goal: Weekly harvest of unfiled ideas and learnings into Seedlings
+status: completed
+outcome: Six Seedlings filed (#4157-#4162) from 47 entries; 32 clusters dropped; retro had nothing to file
+summary: "Scheduled harvest run, no human prompt. Extracted 47 entries (39 ideas, 8 learnings), clustered them, and checked each cluster against the code, the tracker digest, rulings and the Ledger. Six clusters passed (four product, two workflow): Blog thread box on phones, Blog 404 headline, David's first-light pointer, Journal Skill page description, one failed-tool-call helper, glassbox-update reader flag. Filed each as a Seedling with area labels via gh api, since no GitHub MCP tools were present, and check-posted confirmed all keys. No learning passed because every one was built, filed or already documented. Retro found only candidates already held by open Ledger entries. All work agent-initiated under the harvest Skill."
+prs: []
+docsRead:
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran gh api calls before reading docs/agents/github-integration.md, which CLAUDE.md requires first; the hook reminded me afterwards.
+    solution: Name github-integration.md in harvest step 4 where it says to post.
+    severity: minor
+  - description: First harvest-checks.md was rejected by check-clusters on one wrong sessions count, costing a rerun.
+    solution: Have check-clusters print the expected count and the entries' sessions.
+    severity: minor
+  - description: Provenance guard blocked gh api whose body path came through a shell variable; redone with literal absolute paths in separate calls.
+    solution: harvest step 4 could say each gh api call needs a literal path.
+    severity: minor
+  - description: No harvest helper assembles a Seedling body, so I hand-wrote a generator script in .throwaway to join header, block and sources.
+    solution: Add a harvest body subcommand that builds the fixed parts from entry numbers.
+    severity: minor
+  - description: check-body rejected a bare angle-bracket span inside a quoted entry, so I edited the quote.
+    solution: Let harvest block or check-body say how to fence a quoted entry that holds angle brackets.
+    severity: nit
+durationSec: 380
+models:
+  claude-sonnet-5-5: 82
+toolCounts:
+  Bash: 41
+  Read: 6
+  Skill: 2
+  Write: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/issue-tracker.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: filed issues only, no build"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every Seedling body
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/github-integration.md
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+gitBranch: claude/eager-cerf-dd8vzi
+entrypoint: remote_trigger
+cliVersion: 2.1.348
+trigger: harvest
+ideas:
+  - Add a harvest body subcommand that writes the ADR-0017 header, banner, block output and Sources for given entry numbers, so a run writes only the prose sections.
+landedBy: Stop
