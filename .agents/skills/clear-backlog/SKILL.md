@@ -166,9 +166,9 @@ agent replies with one line; check what it claims with
 `git -C <worktree> log --oneline -3` before you go on. `SendMessage` usually
 refuses an isolated agent (its worktree isn't recorded), and a session restart
 may lose one: then dispatch a plain `Agent` with the same message, the entry
-from `<dir>/<slug>/entry.json` (the builder writes it first and adds its
-`worktree` last), plus any `answer`, the run's `dir`, this session's id, and,
-for a reviewer, its findings file. Tell it to read
+from `entry.json` in the branch's folder under `<dir>` (the builder writes it
+first and adds its `worktree` last), plus any later `answer`, the run's `dir`,
+this session's id, and, for a reviewer, its findings file. Tell it to read
 `.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
 `reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes
 that role from then on.
