@@ -49,6 +49,24 @@ describe('the PR-subscribe Stop hook', () => {
       expect(run(false, [bash(command)])).toBe('')
     },
   )
+  it('passes a gh api call chained with a git -f flag', () => {
+    expect(run(false, [bash(`${gh}?head=b && git push -f origin b`)])).toBe('')
+    expect(run(false, [bash(`${gh}?head=b; git fetch -f`)])).toBe('')
+  })
+  describe('pairs an opener with its result', () => {
+    const opener = (id: string) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name: 'mcp__github__create_pull_request', input: {} }] } })
+    const result = (id: string, isError: boolean) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: isError, content: 'x' }] } })
+    it('passes an opener whose call errored', () => {
+      expect(run(false, [opener('a'), result('a', true)])).toBe('')
+    })
+    it('blocks an opener whose call succeeded, or has no result yet', () => {
+      expect(JSON.parse(run(false, [opener('a'), result('a', false)])).decision).toBe('block')
+      expect(JSON.parse(run(false, [opener('a')])).decision).toBe('block')
+    })
+    it('blocks when an errored attempt is followed by a successful one', () => {
+      expect(JSON.parse(run(false, [opener('a'), result('a', true), opener('b'), result('b', false)])).decision).toBe('block')
+    })
+  })
   it('passes a re-entered stop', () => {
     expect(run(true)).toBe('')
   })

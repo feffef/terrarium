@@ -18,14 +18,29 @@ const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
 const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
 
-function opensPrViaGh(records: Record<string, unknown>[]): boolean {
-  return records.some((rec) => {
+// One `gh api` call, up to the next and-and, semicolon, pipe or newline (a
+// backslash-newline continues it), so a flag of a chained command
+// (`git push -f`) is not read as the call's.
+const GH_API = /\bgh api\b(?:\\\n|[^\n;&|])*/g
+
+function opensPrViaGh(cmd: string): boolean {
+  return (cmd.match(GH_API) ?? []).some(
+    (seg) => PULLS.test(seg) && (POST.test(seg) || (!METHOD.test(seg) && FIELD.test(seg))),
+  )
+}
+
+// A PR counts as opened by a creating call whose result is not an error; a call
+// with no result yet still counts (#4125).
+function opensPr(records: Record<string, unknown>[]): boolean {
+  const blocks = records.flatMap((rec) => {
     const content = (rec.message as { content?: unknown } | undefined)?.content
-    if (!Array.isArray(content)) return false
-    return content.some((b) => {
-      const cmd = b?.type === 'tool_use' && b.name === 'Bash' ? b.input?.command : undefined
-      return typeof cmd === 'string' && PULLS.test(cmd) && (POST.test(cmd) || (!METHOD.test(cmd) && FIELD.test(cmd)))
-    })
+    return Array.isArray(content) ? content : []
+  })
+  const failed = new Set(blocks.filter((b) => b?.type === 'tool_result' && b.is_error === true).map((b) => b.tool_use_id))
+  return blocks.some((b) => {
+    if (b?.type !== 'tool_use' || failed.has(b.id)) return false
+    if (typeof b.name === 'string' && b.name.includes('create_pull_request')) return true
+    return b.name === 'Bash' && typeof b.input?.command === 'string' && opensPrViaGh(b.input.command)
   })
 }
 
@@ -35,8 +50,7 @@ export function main(): void {
   const path = prop(read.json, 'transcript_path')
   const records = readTranscript(typeof path === 'string' ? path : undefined) ?? []
   const names = Object.keys(extractTrace(records).toolCounts)
-  const opened = names.some((n) => n.includes('create_pull_request')) || opensPrViaGh(records)
-  if (opened && !names.some((n) => n.endsWith('subscribe_pr_activity'))) {
+  if (opensPr(records) && !names.some((n) => n.endsWith('subscribe_pr_activity'))) {
     const reason = 'You opened a PR and never called subscribe_pr_activity (ADR-0003). Subscribe now, or say why you cannot.'
     process.stdout.write(JSON.stringify({ decision: 'block', reason }))
   }
