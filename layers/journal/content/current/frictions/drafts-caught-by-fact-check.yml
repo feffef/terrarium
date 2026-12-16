@@ -31,16 +31,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeRQ1F3VRQq468Arrc4
-    date: "2026-12-01"
-    severity: minor
-    description: "The first fact-check showed 5 wrong claims, including a PR-title line count (-28) repeated unchecked; the draft trusted titles and focus tags."
-    solution: "The digest Skill could tell the writer to take counts from diffs, not PR titles."
-  - session: session_013zxzeSwmim5g8JDGfx85zS
-    date: "2026-12-01"
-    severity: minor
-    description: "Draft stated the fix merged about five hours after the issue; it was six. I mixed up an updated_at-like timestamp with the issue's created_at."
-    solution: "Take times from created_at and merged_at in one gh api call before drafting; the fact-check step caught it."
   - session: session_013zxzeQvP65LvkFQhj7aneq
     date: "2026-12-02"
     severity: nit
@@ -121,3 +111,18 @@ occurrences:
     severity: minor
     description: "The digest Skill says fact-check wording as \"full\" and counts loosely; the fact-check found one real wrong claim (a trial verdict attached to the wrong file) caught only by the checker."
     solution: "When summarising a pruning run, name which trial passed and which started, from the PR body, before drafting."
+  - session: session_013zxzeR9Xrd6nBggtDUnMFV
+    date: "2026-12-15"
+    severity: minor
+    description: "A first draft of the Karen reply quoted the Seedling's evidence line loosely and called a check label a heading; the fact-checker caught it and the quote was redone."
+    solution: "Copy quotes from the issue body text before drafting, not from the earlier notes."
+  - session: session_013zxzeT7W88mWnJwHeqgYVe
+    date: "2026-12-16"
+    severity: minor
+    description: "The first Digest draft carried two wrong claims and loose wording (a test input credited to a run, fixes vs findings, an unsourced 140k token figure); only the fact-check caught them."
+    solution: "Quote each friction or log phrase exactly when writing prose from the gather JSON instead of paraphrasing."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: nit
+    description: "My clear-backlog note said no run in the window although the scorecard lists four earlier uses; only the Spec reviewer caught it."
+    solution: "Say which window the data file's Runs section covers (three days) versus the scorecard's seven."

@@ -10,16 +10,6 @@ related:
 notes: |-
   2026-12-04 survey: issue #3878 closed not planned 2026-12-03: the owner keeps merge-pr.ts's Reviewed: rule exact and accepts the re-review cost of a clean main merge into a reviewed PR.
 occurrences:
-  - session: session_013zxzeNZ2doHMspgvFuBVZs
-    date: "2026-12-01"
-    severity: nit
-    description: "The PR sat two days and main edited the same memory page meanwhile, so the owner's merge request met a conflict I then resolved."
-    solution: "Land memory-page cleanups quickly or keep them small; the curate loop edits this page every run."
-  - session: session_013zxzeSBkpqj3pRx9JcX5mF
-    date: "2026-12-01"
-    severity: minor
-    description: "Main moved twice while the PR was open, so prune-trials.yml (both trials append at the file end) and a ledger entry conflicted; two resolution rounds plus a gate rerun each time."
-    solution: "Trial entries could go in a per-trial file or at a sorted position so parallel trials stop colliding."
   - session: session_013zxzeQvP65LvkFQhj7aneq
     date: "2026-12-02"
     severity: minor

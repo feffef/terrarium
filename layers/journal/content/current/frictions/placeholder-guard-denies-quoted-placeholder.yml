@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "The dispatch-read guard's deny message now says to reword the text if it only names the placeholder; the regex is unchanged."
 occurrences:
-  - session: session_013zxzeQb7xFFrwo8mv7gizz
-    date: "2026-12-01"
-    severity: nit
-    description: "The dispatch-read guard denied my first survey dispatch because the brief text still held the placeholder name; I had to reword the instruction."
-    solution: "Briefs that merely name a placeholder should not trip the guard, or the Skill should say to paste values rather than name placeholders."
   - session: session_013zxzeS1PyY9Ju1nDwDDYVi
     date: "2026-12-03"
     severity: nit
@@ -56,3 +51,8 @@ occurrences:
     severity: nit
     description: "The dispatch-read guard denied my first survey brief because the prose named the brief's own scratch-dir placeholder; reworded and resent."
     solution: "Let the Skill's dispatch text say 'wherever it names its scratch placeholder' so the guard is not tripped."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "dispatch-read-guard blocked my first survey dispatch because the prompt named the unfilled-placeholder text while explaining the brief was filled."
+    solution: "Skill could say to pass the filled brief file path without mentioning the placeholder name."

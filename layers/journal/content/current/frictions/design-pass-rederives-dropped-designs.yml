@@ -1,0 +1,21 @@
+name: design-pass-rederives-dropped-designs
+surface: safe
+summary: "A frictions-to-fixes design pass spent a long run re-deriving no-change verdicts for picks whose earlier designs were already dropped; see: frictions-to-fixes-briefs-mismatch."
+cause: "The design step is given every pick, including entries whose ledger notes already record a dropped design, and the design agent re-derives each from the ADRs and logs (about 140k tokens in one run, a whole pass of ten no-change picks in another) instead of reading the stored note; design-brief.md also asks for full ADR reads per pick, which an agent skips as too heavy. Signals: 'all ten picks came back no change', 'redesigns of entries whose earlier designs were already dropped'. Distinct from a wrong brief: the brief is followed and the work is wasted."
+status: open
+related:
+  - entry: frictions-to-fixes-briefs-mismatch
+    rule: That entry is a survey or design brief that is wrong or out of date; here the brief is followed and the pass re-derives dropped designs.
+notes: |-
+  2026-12-16 design: skip dropped-design picks before the design pass dropped: the skip rule already exists in frictions-to-fixes SKILL.md section 3 and sits inside open trial 2026-12-13-f2f-skill-picks; a new design-brief line adds instructions
+occurrences:
+  - session: session_013zxzeP6patWtWDz2oboPDS
+    date: "2026-12-14"
+    severity: minor
+    description: "All ten picks came back no change; the design brief asks for full ADR reads per pick, which the agent skipped as too heavy, so a whole design pass produced only notes."
+    solution: "Let the skip rule drop picks whose latest note already dropped a design with no newer occurrence, before the design pass."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: minor
+    description: "Four of seven picks were redesigns of entries whose earlier designs were already dropped, so the design agent mostly re-derived no-change verdicts at about 140k tokens."
+    solution: "Skill section 3 could skip an entry whose dropped design has only nit occurrences since, which is the stated skip rule applied by occurrence severity."

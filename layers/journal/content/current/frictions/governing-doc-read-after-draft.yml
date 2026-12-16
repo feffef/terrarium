@@ -10,8 +10,6 @@ related:
     rule: The post-edit hook named a governing ADR after the first edit and the late read changed nothing.
   - entry: late-read-first-docs
     rule: The doc is git, GitHub, issue or screenshot guidance and the hint fired after the call.
-  - entry: constraint-unread-before-build
-    rule: The unread doc was a rule or ADR the design or build went against, not drafted text.
   - entry: glassbox-curate-read-first-skipped
     rule: The glassbox-curate Skill's own first reads (glossary, QUALITY.md, the Subject's pages) were skipped.
 notes: |-
@@ -36,11 +34,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeSUryRaRk8AQfeo2Cf
-    date: "2026-12-01"
-    severity: nit
-    description: "Retro, hook builder: hooks demanded late reads (tenant-glossary guard blocked the Glass Box edit until the GLOSSARY was read; ADR-reading prompts after edits)."
-    solution: "The brief could name the likely reads up front; small cost."
   - session: session_013zxzeSrUF17nKdKuTzrifi
     date: "2026-12-06"
     severity: minor

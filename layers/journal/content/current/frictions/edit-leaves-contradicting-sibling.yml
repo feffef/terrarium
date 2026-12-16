@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-01"
     summary: "CLAUDE.md Self-verification: after changing a type or a test, run pnpm typecheck and the touched spec before gate:scoped."
 occurrences:
-  - session: session_013zxzeRQ5htUSNxAUVQBh3u
-    date: "2026-12-01"
-    severity: minor
-    description: "A page cut left another guide page citing it for the cut fact; found only by the Spec reviewer, because no step greps inbound citations before the review."
-    solution: "Step 6.4 of glassbox-curate should name a grep of the guide for the page's slug and title before the review, for every cut fact."
   - session: session_013zxzePkHqJGTKXkuwtNbvr
     date: "2026-12-03"
     severity: minor

@@ -5,6 +5,9 @@ cause: "audit-skills dispatches one subagent per Skill (15 to 18 per run, about 
 status: accepted
 acceptedSeverity: moderate
 ref: "Issue #3637: the owner accepts the cost (2026-11-24); the entry was pruned on 2026-12-10 and refiled for two window occurrences."
+related:
+  - entry: append-note-length-unchecked
+    rule: That entry is note length the script does not check; here the cost is the number and size of per-Skill reports.
 fixes:
   - pr: 3377
     date: "2026-11-16"
@@ -23,3 +26,13 @@ occurrences:
     severity: minor
     description: "Fifteen subagent reports each ran 600-900 words and mostly repeated known observations, so writing 15 notes of 300-500 words cost a large share of the session."
     solution: "Skip the behaviour check for a Skill with no text change and a clean last note, as the previous run also proposed."
+  - session: session_013zxzeQE3vkH6hmhf9NTFxs
+    date: "2026-12-15"
+    severity: minor
+    description: "Sixteen subagent hand-backs arrived as long messages in my context (about 7000 words), and I rewrote their findings into notes by hand."
+    solution: "Let behaviour subagents write their report to a scratchpad file and return a short summary, as the data-file pattern already does."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: minor
+    description: "Fourteen hand-backs of 600 to 900 words landed in main context, roughly 7000 words, a known cost of step 2."
+    solution: "Have behaviour subagents return a short structured report with the detail in a scratchpad file."

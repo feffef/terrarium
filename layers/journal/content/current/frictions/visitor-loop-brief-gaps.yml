@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeQATdWheSdokB6rMnV
-    date: "2026-12-01"
-    severity: nit
-    description: "The context file's ideas section listed ideas that are already built (landing sentence, now-marker), so the informed visitor spent a check on them."
-    solution: "ideas.ts (or the context step in .agents/skills/visitor-loop/SKILL.md) should skip an idea whose page a merged PR in the last 7 days names."
   - session: session_013zxzeRvus1zEAfrkw12ymR
     date: "2026-12-02"
     severity: minor
@@ -98,3 +93,8 @@ occurrences:
     severity: nit
     description: "Visitor brief omits that launchChromium returns a Playwright Browser and that crawls should be seeded from the context file's pages list; two visitors guessed or hand-added URLs."
     solution: "Add both lines to .claude/skills/visitor-loop/visitor-brief.md (seed the crawl from the pages list for the informed lenses)."
+  - session: session_013zxzeSesUkYXFXCBAgF6Am
+    date: "2026-12-15"
+    severity: minor
+    description: "Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report."
+    solution: "Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md."

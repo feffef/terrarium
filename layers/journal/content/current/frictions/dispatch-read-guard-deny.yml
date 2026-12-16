@@ -26,21 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeRQ1F3VRQq468Arrc4
-    date: "2026-12-01"
-    severity: nit
-    description: "Spawned the fact-check subagent before reading dispatch-subagents; the guard blocked the call, costing one retry."
-    solution: "Read dispatch-subagents before the first brief in any Skill that dispatches."
-  - session: session_013zxzeQdkDRJ3skr3JajYc3
-    date: "2026-12-01"
-    severity: nit
-    description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents; the Scout brief was written before that."
-    solution: "Read dispatch-subagents at step 3 of glassbox-update before writing any brief; name it in the step."
-  - session: session_013zxzeNZ2doHMspgvFuBVZs
-    date: "2026-12-01"
-    severity: minor
-    description: "Wrote a subagent brief before reading dispatch-subagents; the dispatch-read guard blocked both Agent calls and I retried after reading."
-    solution: "Read the dispatch-subagents Skill before drafting the first brief."
   - session: session_013zxzeQvP65LvkFQhj7aneq
     date: "2026-12-02"
     severity: minor
@@ -171,3 +156,13 @@ occurrences:
     severity: nit
     description: "Ran git status/log and a first Agent call before reading git-conventions.md and dispatch-subagents SKILL.md; the read-first hook and dispatch-read guard denied or reminded me, costing a retry."
     solution: "Read the two CLAUDE.md-named docs at the start of any scheduled run that dispatches agents and uses git."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "First Agent call blocked by the dispatch-read guard because I had not yet read dispatch-subagents; CLAUDE.md requires it before any brief."
+    solution: "Read dispatch-subagents right after the Skill step that says to dispatch; the guard caught it at once."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: minor
+    description: "All 15 first subagent calls were denied by the dispatch-read guard because audit-skills SKILL.md does not name dispatch-subagents; one round trip lost."
+    solution: "Name dispatch-subagents in audit-skills step 1 and 2, as the dispatch-subagents audit also proposes."

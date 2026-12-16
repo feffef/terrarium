@@ -49,11 +49,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeSUryRaRk8AQfeo2Cf
-    date: "2026-12-01"
-    severity: nit
-    description: "Retro, Spec reviewer: brief told it to read the layer GLOSSARY and open screenshots, useless on a diff with neither; it could not check the real gh api command shape (unverified)."
-    solution: "Have the builder paste one real gh api PR-open command into decisions.md, or say none exists; make glossary and screenshot steps conditional."
   - session: session_013zxzePwjv3XdSkJk234ciJ
     date: "2026-12-02"
     severity: minor
@@ -99,3 +94,8 @@ occurrences:
     severity: nit
     description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
     solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "The writer used a real dated stub filename in prose, against the no-dates rule, because my brief asked for a real example; I replaced it with a made-up name."
+    solution: "Curate step 5 could tell the writer that examples in prose are made up when the real name holds a date."

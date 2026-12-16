@@ -10,11 +10,6 @@ fixes:
     date: "2026-11-11"
     summary: "git-conventions.md: amend covers an unpushed tip commit only, and a stale index is cleared with git restore instead of git reset --hard HEAD."
 occurrences:
-  - session: session_013zxzeSwmim5g8JDGfx85zS
-    date: "2026-12-01"
-    severity: nit
-    description: "Pushing the reset session branch after the first PR merged: the force-with-lease push was denied by the classifier, then the remote branch turned out to be deleted anyway."
-    solution: "Fetch the branch first; if it is gone, push plainly instead of forcing."
   - session: session_013zxzeNmQGmuDt2U5VQtsqx
     date: "2026-12-10"
     severity: nit

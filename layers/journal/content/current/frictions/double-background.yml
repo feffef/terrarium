@@ -15,21 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeRQ5htUSNxAUVQBh3u
-    date: "2026-12-01"
-    severity: nit
-    description: "A PR body file written in the same Bash call as gh api was refused by the provenance guard, and a double-background Bash call was refused."
-    solution: "Write the body file in an earlier call; run background commands without a trailing ampersand. Both are in the docs; I had not applied them."
-  - session: session_013zxzeNZ2doHMspgvFuBVZs
-    date: "2026-12-01"
-    severity: nit
-    description: "A Bash call combined run_in_background with a trailing ampersand and the double-background guard blocked it."
-    solution: "Pass run_in_background alone with a plain foreground command."
-  - session: session_013zxzeP9AyLQdLhZJMnide5
-    date: "2026-12-01"
-    severity: nit
-    description: "A sleep wait, a double-background Bash call and a code-review call without the head sha were each blocked by guards; one retry each."
-    solution: "None needed; the guards' messages were enough."
   - session: session_013zxzePpGCnGwprqKNaWNzt
     date: "2026-12-02"
     severity: nit
@@ -105,3 +90,13 @@ occurrences:
     severity: nit
     description: "I started the gate with a trailing & and run_in_background together, so the double-background guard blocked it; I reran it plain."
     solution: "CLAUDE.md already says use run_in_background alone; a habit slip, no change needed."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "double-background guard blocked a command that set run_in_background and also ended in an ampersand; I wrote both from habit."
+    solution: "Nothing new; the guard message is clear."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "Chained a background gate with a text-level ampersand and run_in_background, then a foreground sleep; both guards blocked."
+    solution: "Use run_in_background alone and end the turn; the guard messages were clear."

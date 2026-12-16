@@ -1,0 +1,16 @@
+name: open-issues-json-grepped
+surface: safe
+summary: The open-issues script prints JSON, so a grep or context-file step on it returned label lines or needed reshaping.
+cause: "scripts/github/list-open-issues.ts prints a JSON array, but Skill steps and sessions pipe it to grep as if it were one line per issue; a grep for a label name matches label lines, not titles, and the run re-parses with node or jq. Signals: 'open-issues script prints JSON', 'grep gave only a label line', 'matched label lines, not titles'."
+status: tracked
+occurrences:
+  - session: session_013zxzeT9zSMqC27A6M3A28H
+    date: "2026-12-14"
+    severity: minor
+    description: "The open-issues script prints JSON, so the context file's open-issues section needed manual reshaping; my first grep gave only a label line."
+    solution: "Let list-open-issues.ts take an --area label filter and print one line per issue; the visitor-loop Skill step 2 would call it."
+  - session: session_013zxzeSesUkYXFXCBAgF6Am
+    date: "2026-12-15"
+    severity: minor
+    description: "The Skill's open-issues step pipes list-open-issues.ts, which prints JSON; grep for area:atlas matched label lines, not titles, so I re-parsed with node."
+    solution: "Add an `--area <name>` filter or a one-line jq/node recipe in visitor-loop SKILL.md step 2."

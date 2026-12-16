@@ -113,3 +113,8 @@ occurrences:
     severity: minor
     description: "The search subagent ranked glassbox-curate first as 'no enforcement', but the ledger showed it was pruned twice and judged held; I only caught this by reading the ledger and the trial history myself."
     solution: "Give the search subagent the list of past trial territories (git log of .agents/prune-trials) so it skips them."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "The design agent cited step 8.3 of glassbox-curate for the edit where the real step is 7.3; I had to read the file to place it before briefing the builder."
+    solution: "design-brief could ask for the heading text as well as the step number when naming an edit site."

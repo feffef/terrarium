@@ -25,3 +25,8 @@ occurrences:
     severity: nit
     description: "I chained a git commit with a backgrounded gate run in one Bash call, against git-conventions; the commit landed and nothing broke."
     solution: "Commit in its own call and check it before starting the gate."
+  - session: session_013zxzeRegYFWpMZktYgL9Bb
+    date: "2026-12-15"
+    severity: nit
+    description: "I chained git commit and gate:scoped in one Bash call, which git-conventions.md says never to do; the commit landed first, so no harm."
+    solution: "Run the commit alone and check it, then start the gate in its own call."

@@ -35,11 +35,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3977, #3959)"
 occurrences:
-  - session: session_013zxzeQb7xFFrwo8mv7gizz
-    date: "2026-12-01"
-    severity: minor
-    description: "code-review on the 80-file data-only ledger PR cost two subagents (about 190k tokens) and found only wording points; the simple-change test cannot apply to ledger PRs."
-    solution: "Let a ledger-only PR that passes the ledger content spec take an own-read verdict, as frictions-to-fixes step 5.4 already implies."
   - session: session_013zxzeS1PyY9Ju1nDwDDYVi
     date: "2026-12-03"
     severity: nit
@@ -80,3 +75,8 @@ occurrences:
     severity: minor
     description: "Skill step 7.5 says escalate only on an ADR-0004 exception; whether a deleted prompt sentence counts as untested behaviour is not stated, so I judged it myself and sent a one-line PR to a human."
     solution: "Say in frictions-to-fixes 7.5 whether a workflow-prompt text edit counts as untested behaviour."
+  - session: session_013zxzeRbiT7PqydESTgbQvo
+    date: "2026-12-15"
+    severity: minor
+    description: "frictions-to-fixes SKILL.md section 5 contradicts sections 3 and 7 on whether a dispatched fix has an issue, but an open prune trial covers the text, so the audit cannot fix it."
+    solution: "Let the f2f-skill-picks trial's next verdict or the owner resolve it; the Skill's own run should reword section 5 when the trial closes."
