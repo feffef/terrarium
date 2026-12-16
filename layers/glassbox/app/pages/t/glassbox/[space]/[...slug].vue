@@ -106,7 +106,7 @@ useSeoMeta({ description: () => page.value?.description })
           class="gb-menu"
           aria-controls="gb-nav"
           :aria-expanded="menuOpen"
-          aria-label="Open menu"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
           @click="openMenu"
         >≡</button>
       </header>

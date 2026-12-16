@@ -153,6 +153,22 @@ describe('glassbox Tenant', async () => {
     })
   })
 
+  // The menu button names its action, and the home link is a 24px touch target (#4100).
+  it('names the menu button by its state and sizes the home link at 390px', async () => {
+    await withRendered('/t/glassbox/guide/web-standards/responsive-layout', async (page) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      const menu = page.locator('button.gb-menu')
+      await expect.poll(() => menu.getAttribute('aria-label')).toBe('Open menu')
+      await menu.click()
+      await expect.poll(() => menu.getAttribute('aria-label')).toBe('Close menu')
+      await expect.poll(() => menu.getAttribute('aria-expanded')).toBe('true')
+      await page.locator('#gb-nav .close').click()
+      await expect.poll(() => menu.getAttribute('aria-label')).toBe('Open menu')
+      const box = await page.locator('.gb-home').first().boundingBox()
+      expect(box?.height).toBeGreaterThanOrEqual(24)
+    })
+  })
+
   // Only guide lessons get it; a draft's fences stay plain.
   it('leaves a draft page code fence unfocusable', async () => {
     await withRendered('/t/glassbox/drafts/web-standards/horizontal-overflow', async (page) => {
