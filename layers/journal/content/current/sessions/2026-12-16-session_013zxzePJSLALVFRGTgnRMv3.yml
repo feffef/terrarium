@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePJSLALVFRGTgnRMv3
 startedAt: 2026-12-16T13:08:57Z
-endedAt: 2026-12-16T13:15:25Z
+endedAt: 2026-12-16T13:19:37Z
 kind: autonomous
 goal: "Scheduled Prune Trial run: judge open trials, prune one problem"
-status: in-review
-outcome: f2f-skill-picks trial judged as held in PR 4155; no new trial opened because no candidate was a safe prune
-summary: Scheduled run, no human prompts. Of three open trials only f2f-skill-picks was judgeable. Frictions from the three frictions-to-fixes runs since it landed were nit or minor, and the covered entry's share fell from 6.8% to 4.2%, so the prune held; I deleted its trial file and cleared the ledger ref (PR 4155, agent-initiated as the Skill directs). A criterion-1 search subagent ranked three candidates; the top one (read-dispatch-subagents lines) had already been cut in a 2026-11-14 trial and restored by the owner (#3425) after the denial share rose, and the other two were a few lines each already held by wired guards. I opened no new trial and ran no probe, since nothing was pruned. Gate passed; merge waits for CI.
+status: completed
+outcome: f2f-skill-picks trial judged as held and merged in PR 4155; no new trial opened because no candidate was a safe prune
+summary: Scheduled run, no human prompts. Of three open trials only f2f-skill-picks was judgeable. Frictions from the three frictions-to-fixes runs since it landed were nit or minor, and the covered entry's share fell from 6.8% to 4.2%, so the prune held; I deleted its trial file and cleared the ledger ref (PR 4155, agent-initiated as the Skill directs). A criterion-1 search subagent ranked three candidates; the top one (read-dispatch-subagents lines) had already been cut in a 2026-11-14 trial and restored by the owner (#3425) after the denial share rose, and the other two were a few lines each already held by wired guards. I opened no new trial and ran no probe, since nothing was pruned. Gate and CI passed; merged on an own-read verdict.
 prs:
   - "4155"
 docsRead:
@@ -45,16 +45,18 @@ frictions:
   - description: Both usable candidates were a few lines already held by guards, so the run opened no trial after a full search; the criterion-1 order rewards prose that is already minimal.
     solution: Let the Skill name a no-trial outcome when guard-held candidates have under about 300 words of prose.
     severity: minor
-durationSec: 388
+durationSec: 639
 models:
-  claude-sonnet-5-5: 61
+  claude-sonnet-5-5: 78
 toolCounts:
-  Bash: 23
+  Bash: 29
   Read: 3
-  Skill: 3
+  Skill: 4
   Agent: 1
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-13-f2f-skill-picks.yml
   - layers/journal/content/current/frictions/frictions-to-fixes-skill-gaps.yml
@@ -168,7 +170,7 @@ subagents:
     durationSec: 66
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 20.4
+    tokenShare: 16.1
 gitBranch: claude/practical-rubin-5v9n6a
 entrypoint: remote_trigger
 cliVersion: 2.1.348
