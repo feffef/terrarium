@@ -1,6 +1,6 @@
 ---
 name: dependabot-sweep
-description: Review every open Dependabot PR — merge the safe minor/patch bumps, leave the rest for a human with a written reason, and turn each major into a risk/benefit issue. User-invoked.
+description: Review every open Dependabot PR — merge the safe minor/patch bumps, leave the rest for a human with a written reason, and turn each major into a risk/benefit issue. Run by a Routine or by hand.
 disable-model-invocation: true
 ---
 

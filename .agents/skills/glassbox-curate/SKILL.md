@@ -334,8 +334,8 @@ plain words. State a count only after counting its items in their source.
   evidence, or when changed content makes it obsolete. Never put one in
   `owner-decisions.md`.
 
-**`../glassbox-lesson/owner-decisions.md`** holds the owner's hard rules. Add a
-line only when the owner says so. If your change
+**`../glassbox-lesson/owner-decisions.md`** holds the owner's hard rules; its
+"Adding" says who may add one. If your change
 would go against a line, don't make it: log a Friction if that seriously hurts
 the outcome, or an idea if you have a good proposal that clashes with it.
 
