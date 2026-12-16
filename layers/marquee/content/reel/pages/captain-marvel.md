@@ -233,6 +233,6 @@ friend, dropped into a nineties strip mall with a photon deck stuck in a Radio
 Shack — light on its feet in exactly the moments the stakes could have made it
 grim.
 
-Watched here, first in the timeline but for a story that starts with someone
+Watched here, second in the timeline but for a story that starts with someone
 already fully formed, it reads less like an origin and more like a long-overdue
 correction to one.
