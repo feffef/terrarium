@@ -8,7 +8,7 @@ pages:
   - page: agents/40.scheduled-tasks
     checked: '2026-12-09'
   - page: agents/50.inspecting-past-sessions
-    checked: '2026-11-28'
+    checked: '2026-12-16'
   - page: claude-code/10.claude-md
     checked: '2026-12-10'
   - page: claude-code/20.path-specific-rules
@@ -54,11 +54,11 @@ pages:
   - page: nuxt-content/10.content-collections
     checked: '2026-12-15'
   - page: nuxt-content/20.multi-tenant-isolation
-    checked: '2026-11-27'
+    checked: '2026-12-16'
   - page: nuxt-content/30.content-database
-    checked: '2026-11-27'
+    checked: '2026-12-16'
   - page: nuxt-content/40.query-collection
-    checked: '2026-11-28'
+    checked: '2026-12-16'
   - page: nuxt-content/50.mdc-components
     checked: '2026-11-28'
   - page: nuxt-content/60.mermaid-pre-rendering
@@ -172,6 +172,6 @@ pages:
   - page: hooks/22.hook-failure-modes
     checked: '2026-12-15'
   - page: web-standards/55.minimum-target-size
-    checked: '2026-11-27'
+    checked: '2026-12-16'
   - page: self-improvement/45.documentation-audits
     checked: '2026-12-08'
