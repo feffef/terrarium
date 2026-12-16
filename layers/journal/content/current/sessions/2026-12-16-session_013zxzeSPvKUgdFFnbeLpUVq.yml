@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeSPvKUgdFFnbeLpUVq
 startedAt: 2026-12-16T02:06:54Z
-endedAt: 2026-12-16T02:32:18Z
+endedAt: 2026-12-16T02:41:15Z
 kind: autonomous
 goal: Scheduled run turning recorded session frictions into fixes
-status: in-review
-outcome: Ledger PR and one fix PR merged; one fix PR still open, closing ledger PR not yet landed
-summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 44 occurrences from 18 sessions, opened three new ledger entries and committed; a design subagent judged three picks: two small fixes, one no change (the skip rule already exists in SKILL.md, inside an open prune trial). I opened and merged the ledger PR 4140 (after code-review and a green gate), dispatched two Sonnet builders, merged 4141 (a jq hint in the visitor-loop Skill, own-read) and opened 4142 (append-note.ts refuses notes outside 300-500 words, with two review nits fixed in a follow-up). 4142 waits for a code-review of its final head before merge; the closing status-only ledger PR is still to do. All of it was agent-initiated under the scheduled Skill; no human directed anything."
+status: completed
+outcome: Ledger PR, two fix PRs and the closing ledger PR all merged
+summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 44 occurrences from 18 sessions, opened three new ledger entries and committed; a design subagent judged three picks: two small fixes, one no change (the skip rule already exists in SKILL.md, inside an open prune trial). I opened and merged the ledger PR 4140 (after code-review and a green gate), dispatched two Sonnet builders, merged 4141 (a jq hint in the visitor-loop Skill, own-read) and merged 4142 (append-note.ts refuses notes outside 300-500 words, with two review nits fixed in a follow-up and a second code-review on the final head), then merged the status-only closing ledger PR 4143. No fix was escalated and no regression issue was needed (the only moderate one already has open issue 4071). All of it was agent-initiated under the scheduled Skill; no human directed anything."
 prs:
   - "4140"
   - "4141"
   - "4142"
+  - "4143"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -82,19 +83,21 @@ frictions:
   - description: The append-note builder's review nits (a hardcoded 300-500, a stale comment) were found after its gate; the final comment rewrap came after the last gate run.
     solution: Tell builders to fix code-review nits before rerunning the gate.
     severity: nit
-durationSec: 1524
+durationSec: 2061
 models:
-  claude-sonnet-5-5: 149
+  claude-sonnet-5-5: 172
 toolCounts:
   Read: 5
-  Bash: 49
-  Skill: 7
+  Bash: 57
+  Skill: 8
   Agent: 10
-  Write: 8
-  mcp__github__subscribe_pr_activity: 3
-  ReadNotifications: 3
+  Write: 10
+  mcp__github__subscribe_pr_activity: 4
+  ReadNotifications: 4
   ToolSearch: 1
   SendMessage: 1
+  Edit: 2
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/frictions/append-note-length-unchecked.yml
   - layers/journal/content/current/frictions/open-issues-json-grepped.yml
@@ -439,57 +442,57 @@ subagents:
     durationSec: 311
     toolCalls: 25
     modelCalls: 21
-    tokenShare: 14.5
+    tokenShare: 13
   - type: general-purpose
     task: Design fixes for three picks
     durationSec: 66
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 3.3
+    tokenShare: 2.9
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 37
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 42
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 4.1
+    tokenShare: 3.6
   - type: general-purpose
     task: Build append-note length check
     model: sonnet
     durationSec: 296
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 4.5
+    tokenShare: 4
   - type: general-purpose
     task: Build visitor-loop jq recipe
     model: sonnet
     durationSec: 79
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.1
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of append-note fix
     durationSec: 16
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review of append-note fix
     durationSec: 14
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: general-purpose
     task: Review final append-note head
     durationSec: 19
     toolCalls: 2
     modelCalls: 3
-    tokenShare: 3.7
+    tokenShare: 3.3
 gitBranch: claude/eager-ptolemy-vmpf7y
 entrypoint: remote_trigger
 cliVersion: 2.1.348
