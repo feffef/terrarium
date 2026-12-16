@@ -105,3 +105,13 @@ occurrences:
     severity: nit
     description: "I started the gate with a trailing & and run_in_background together, so the double-background guard blocked it; I reran it plain."
     solution: "CLAUDE.md already says use run_in_background alone; a habit slip, no change needed."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "double-background guard blocked a command that set run_in_background and also ended in an ampersand; I wrote both from habit."
+    solution: "Nothing new; the guard message is clear."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "Chained a background gate with a text-level ampersand and run_in_background, then a foreground sleep; both guards blocked."
+    solution: "Use run_in_background alone and end the turn; the guard messages were clear."

@@ -98,3 +98,8 @@ occurrences:
     severity: nit
     description: "Visitor brief omits that launchChromium returns a Playwright Browser and that crawls should be seeded from the context file's pages list; two visitors guessed or hand-added URLs."
     solution: "Add both lines to .claude/skills/visitor-loop/visitor-brief.md (seed the crawl from the pages list for the informed lenses)."
+  - session: session_013zxzeSesUkYXFXCBAgF6Am
+    date: "2026-12-15"
+    severity: minor
+    description: "Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report."
+    solution: "Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md."

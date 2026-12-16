@@ -99,3 +99,8 @@ occurrences:
     severity: nit
     description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
     solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."
+  - session: session_013zxzeReJUcNF8awrDktEhr
+    date: "2026-12-14"
+    severity: nit
+    description: "The writer used a real dated stub filename in prose, against the no-dates rule, because my brief asked for a real example; I replaced it with a made-up name."
+    solution: "Curate step 5 could tell the writer that examples in prose are made up when the real name holds a date."

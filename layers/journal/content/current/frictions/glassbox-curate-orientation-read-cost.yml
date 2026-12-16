@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Step 1 requires reading about 115 KB of guide index plus several docs in full, though the memory page held one item needing no guide text."
     solution: "Let orient.ts print the memory page first so the run can stop before the full index read when nothing is pickable."
+  - session: session_013zxzeSc6JFMFsvBYAoqtMz
+    date: "2026-12-15"
+    severity: nit
+    description: "Skill step 1 says never skip the guide index read, but with an empty backlog that 116KB read is wasted; I skipped it, so step 1's Done-when was not met."
+    solution: "Let glassbox-curate step 1 check the memory page for items before the index read, and stop early when there are none."

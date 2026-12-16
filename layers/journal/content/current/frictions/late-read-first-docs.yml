@@ -428,3 +428,33 @@ occurrences:
     severity: nit
     description: "Ran git status and a gh api read before reading git-conventions.md and github-integration.md, which CLAUDE.md requires first; hooks reminded me afterwards."
     solution: "Read both docs before the first git or gh call in a scheduled run's opening steps."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "Ran git status, log and fetch before reading git-conventions.md, and gh calls before github-integration.md; the hook reminded me after the first command."
+    solution: "The Skill's step 1 could name both docs, or the hook could fire on the first git or gh call."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "Ran git fetch in the same call as reading git-conventions.md, and a claim-check subagent ran git log before reading it."
+    solution: "Read git-conventions.md before the first state-touching git command; add it to the glassbox-update subagent brief text."
+  - session: session_013zxzeSesUkYXFXCBAgF6Am
+    date: "2026-12-15"
+    severity: nit
+    description: "Ran git fetch and reset before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command; the doc's hook hint arrived afterwards."
+    solution: "The visitor-loop Skill step 1 could name git-conventions.md, or CLAUDE.md trigger be restated beside \"fresh origin/main\"."
+  - session: session_013zxzeQq37kU9DfTDHFfnRP
+    date: "2026-12-15"
+    severity: nit
+    description: "Ran gh api before reading docs/agents/github-integration.md, against CLAUDE.md's read-first rule; the doc showed the call was right."
+    solution: "Read the doc at the first GitHub operation."
+  - session: session_013zxzeT7W88mWnJwHeqgYVe
+    date: "2026-12-16"
+    severity: nit
+    description: "Ran git status and several gh api reads before reading git-conventions.md and github-integration.md, which CLAUDE.md requires first; hooks reminded me afterwards."
+    solution: "Read both docs as the first step of any scheduled run that touches git or GitHub."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: nit
+    description: "Ran gh api searches before reading github-integration.md; the hook reminded me afterwards."
+    solution: "Read the GitHub and git docs at the start of any scheduled run that will touch GitHub."

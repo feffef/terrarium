@@ -171,3 +171,13 @@ occurrences:
     severity: nit
     description: "Ran git status/log and a first Agent call before reading git-conventions.md and dispatch-subagents SKILL.md; the read-first hook and dispatch-read guard denied or reminded me, costing a retry."
     solution: "Read the two CLAUDE.md-named docs at the start of any scheduled run that dispatches agents and uses git."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "First Agent call blocked by the dispatch-read guard because I had not yet read dispatch-subagents; CLAUDE.md requires it before any brief."
+    solution: "Read dispatch-subagents right after the Skill step that says to dispatch; the guard caught it at once."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: minor
+    description: "All 15 first subagent calls were denied by the dispatch-read guard because audit-skills SKILL.md does not name dispatch-subagents; one round trip lost."
+    solution: "Name dispatch-subagents in audit-skills step 1 and 2, as the dispatch-subagents audit also proposes."

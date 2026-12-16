@@ -80,3 +80,8 @@ occurrences:
     severity: minor
     description: "Skill step 7.5 says escalate only on an ADR-0004 exception; whether a deleted prompt sentence counts as untested behaviour is not stated, so I judged it myself and sent a one-line PR to a human."
     solution: "Say in frictions-to-fixes 7.5 whether a workflow-prompt text edit counts as untested behaviour."
+  - session: session_013zxzeRbiT7PqydESTgbQvo
+    date: "2026-12-15"
+    severity: minor
+    description: "frictions-to-fixes SKILL.md section 5 contradicts sections 3 and 7 on whether a dispatched fix has an issue, but an open prune trial covers the text, so the audit cannot fix it."
+    solution: "Let the f2f-skill-picks trial's next verdict or the owner resolve it; the Skill's own run should reword section 5 when the trial closes."

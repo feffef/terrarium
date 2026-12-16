@@ -397,3 +397,13 @@ occurrences:
     severity: nit
     description: "The provenance guard blocked my first four gh api writes because the body path used a shell variable; retried with literal paths."
     solution: "audit-skills step 4 could say to write issue bodies and call gh api with literal absolute paths, never a variable."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "provenance guard blocked a PR body written in the same Bash call as the gh api that read it; had to write the file first."
+    solution: "pr-workflow could say to write the body with Write before the gh call."
+  - session: session_013zxzeRegYFWpMZktYgL9Bb
+    date: "2026-12-15"
+    severity: nit
+    description: "The first gh api call used a body file written in the same command and the provenance guard blocked it; I wrote the file first."
+    solution: "None needed; the guard's message named the fix."

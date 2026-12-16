@@ -35,3 +35,8 @@ occurrences:
     severity: nit
     description: "The Stop hook asked to subscribe to a PR that had already merged."
     solution: "Skip the subscribe reminder once the PR is merged."
+  - session: session_013zxzeR9Xrd6nBggtDUnMFV
+    date: "2026-12-15"
+    severity: nit
+    description: "The Stop hook demanded close-session mid-run after the first PR merged, though the reply post was still ahead; I logged in-review rather than finishing."
+    solution: "blog-post step 12 could say to invoke close-session after the first merge and again at the end."

@@ -13,3 +13,8 @@ occurrences:
     severity: moderate
     description: "prune-friction-ledger.ts deleted accepted entries with no horizon occurrence (misread-owner-instruction, earlier audit-skills-run-cost), losing the owner's acceptance; the survey restored one by hand and I left the other."
     solution: "Make the prune script keep accepted entries, or have the brief say whether accepted entries may be pruned."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: minor
+    description: "The prune script step deleted six entries including the accepted owner-pick-applied-too-broadly and left a dangling see: in main-moved-while-pr-open, which I repaired by hand."
+    solution: "Fix prune-friction-ledger.ts to keep accepted and referenced entries (issue 4119)."

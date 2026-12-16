@@ -152,3 +152,18 @@ occurrences:
     severity: nit
     description: "Called ScheduleWakeup to wait on a subagent; the loop-only guard blocked it, since a subagent self-notifies."
     solution: "The prune-trial Skill could say once that waiting on a subagent means ending the turn."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "Chained a background gate with a text-level ampersand and run_in_background, then a foreground sleep; both guards blocked."
+    solution: "Use run_in_background alone and end the turn; the guard messages were clear."
+  - session: session_013zxzeR9Xrd6nBggtDUnMFV
+    date: "2026-12-15"
+    severity: nit
+    description: "Tried a foreground sleep to wait for a subagent; the guard blocked it, since a resumed agent notifies on its own."
+    solution: "blog-post step 9 could say once that waiting on a fact-checker means ending the turn."
+  - session: session_013zxzeSesUkYXFXCBAgF6Am
+    date: "2026-12-15"
+    severity: nit
+    description: "A foreground sleep to wait for visitors was blocked by the harness; waiting needed ending the turn instead."
+    solution: "State in visitor-loop SKILL.md step 2 that completion notifications wake the run, so no waiting command is needed."

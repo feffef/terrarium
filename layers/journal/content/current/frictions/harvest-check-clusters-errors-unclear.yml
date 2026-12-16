@@ -38,3 +38,8 @@ occurrences:
     severity: nit
     description: "check-clusters allows one failing test per dropped cluster, so I split the Midden cluster in two and re-sorted entries by which test they failed."
     solution: "harvest SKILL.md step 3 could say to group dropped entries by failing test from the start."
+  - session: session_013zxzeQq37kU9DfTDHFfnRP
+    date: "2026-12-15"
+    severity: minor
+    description: "First check-clusters run rejected four clusters for a sessions count I guessed instead of computing from the extract, costing one rerun."
+    solution: "harvest-check-clusters-errors-unclear already holds it; compute the count from the extract."

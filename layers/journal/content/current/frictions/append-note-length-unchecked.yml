@@ -1,0 +1,19 @@
+name: append-note-length-unchecked
+surface: safe
+summary: "audit-skills notes came out over the 500-word limit because append-note.ts does not check length, so they were trimmed by hand; see: audit-skills-run-cost."
+cause: "The audit-skills run asks for 300 to 500 word notes, but append-note.ts checks neither limit, so first drafts of 450 to 570 words pass the script and only a manual count catches them (14 of 15 notes, then 6 of 14 over 500). Signals: 'append-note.ts does not check the 300-500 limit', 'notes exceeded 500 words', 'trimmed by hand'."
+status: open
+related:
+  - entry: audit-skills-run-cost
+    rule: That entry is the cost of per-Skill reports and notes; here the harm is note length the script does not check.
+occurrences:
+  - session: session_013zxzeQE3vkH6hmhf9NTFxs
+    date: "2026-12-15"
+    severity: minor
+    description: "All 15 notes came out 450-570 words on the first draft, so 14 needed a second trimming pass; append-note.ts does not check the 300-500 limit."
+    solution: "Make append-note.ts reject a note outside 300-500 words using prune-observations' own counter."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: minor
+    description: "Six of 14 first-draft notes exceeded 500 words and append-note.ts does not check length, so I trimmed by hand; one note with a truncated session id was rejected."
+    solution: "Make append-note.ts reject notes outside 300 to 500 words, as five earlier notes proposed."

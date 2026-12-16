@@ -121,3 +121,18 @@ occurrences:
     severity: minor
     description: "The digest Skill says fact-check wording as \"full\" and counts loosely; the fact-check found one real wrong claim (a trial verdict attached to the wrong file) caught only by the checker."
     solution: "When summarising a pruning run, name which trial passed and which started, from the PR body, before drafting."
+  - session: session_013zxzeR9Xrd6nBggtDUnMFV
+    date: "2026-12-15"
+    severity: minor
+    description: "A first draft of the Karen reply quoted the Seedling's evidence line loosely and called a check label a heading; the fact-checker caught it and the quote was redone."
+    solution: "Copy quotes from the issue body text before drafting, not from the earlier notes."
+  - session: session_013zxzeT7W88mWnJwHeqgYVe
+    date: "2026-12-16"
+    severity: minor
+    description: "The first Digest draft carried two wrong claims and loose wording (a test input credited to a run, fixes vs findings, an unsourced 140k token figure); only the fact-check caught them."
+    solution: "Quote each friction or log phrase exactly when writing prose from the gather JSON instead of paraphrasing."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: nit
+    description: "My clear-backlog note said no run in the window although the scorecard lists four earlier uses; only the Spec reviewer caught it."
+    solution: "Say which window the data file's Runs section covers (three days) versus the scorecard's seven."

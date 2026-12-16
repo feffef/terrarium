@@ -56,3 +56,8 @@ occurrences:
     severity: nit
     description: "The dispatch-read guard denied my first survey brief because the prose named the brief's own scratch-dir placeholder; reworded and resent."
     solution: "Let the Skill's dispatch text say 'wherever it names its scratch placeholder' so the guard is not tripped."
+  - session: session_013zxzeSe7bFixLVroqTCizs
+    date: "2026-12-15"
+    severity: nit
+    description: "dispatch-read-guard blocked my first survey dispatch because the prompt named the unfilled-placeholder text while explaining the brief was filled."
+    solution: "Skill could say to pass the filled brief file path without mentioning the placeholder name."

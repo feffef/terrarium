@@ -40,3 +40,8 @@ occurrences:
     severity: nit
     description: "The Spec reviewer wrongly called a correct line range one line short, and the Standards reviewer repeated a point already settled; both needed checking by hand."
     solution: "Brief reviewers to verify line anchors with git show before reporting them."
+  - session: session_013zxzeRbiT7PqydESTgbQvo
+    date: "2026-12-15"
+    severity: minor
+    description: "Reviewers proposed six findings and the checker rejected every one; two were judgement calls (an exact threshold, an owner-level display decision) the reviewers should not have raised."
+    solution: "Tell reviewers in the audit-docs brief to drop findings that need an owner decision or tighten a deliberate approximate number."

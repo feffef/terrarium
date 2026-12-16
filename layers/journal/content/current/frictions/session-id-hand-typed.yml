@@ -101,3 +101,13 @@ occurrences:
     severity: nit
     description: "Wrote a commit-message file with a session id typed from memory; it was wrong, so I removed the trailer lines and let the commit hook add the correct one."
     solution: "Never hand-type the trailer; let the commit-msg hook add it."
+  - session: session_013zxzeR9Xrd6nBggtDUnMFV
+    date: "2026-12-15"
+    severity: nit
+    description: "A commit heredoc carried a mistyped session id in the trailer; the commit-msg hook corrected it, but I only noticed by reading the log."
+    solution: "Copy the session id from the system prompt's trailer template instead of retyping it."
+  - session: session_013zxzeQqF23sVhxze5jBbkq
+    date: "2026-12-16"
+    severity: nit
+    description: "Typed another session's id into a draft issue comment header from memory; caught before posting and fixed through get_session."
+    solution: "Copy the id from the Claude-Session trailer or get_session, never from an audit report."

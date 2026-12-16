@@ -231,3 +231,13 @@ occurrences:
     severity: nit
     description: "First code-review call used bare origin/main as args; the review-call sha guard denied it until I pasted the printed args with the head sha."
     solution: "Paste verdict-line.ts --review-call output whole, without trimming it."
+  - session: session_013zxzeQP1wYvSazvsooqfoe
+    date: "2026-12-15"
+    severity: nit
+    description: "The first code-review call omitted the head sha and the guard blocked it; I had printed the args but not pasted them whole."
+    solution: "Paste the verdict-line --review-call output verbatim as the Skill args."
+  - session: session_013zxzeRegYFWpMZktYgL9Bb
+    date: "2026-12-15"
+    severity: nit
+    description: "The first code-review call omitted the head sha and the review-call sha guard denied it; the second call, with the printed args, passed."
+    solution: "None needed; the guard's message named the fix."
