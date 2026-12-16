@@ -59,6 +59,7 @@ sections on today's focus, each "none" when empty:
   (`--match midden,trench,stores`);
 - open issues: those labelled `area:<focus>` (the focus's name in the table) in
   `pnpm exec tsx scripts/github/list-open-issues.ts 5000`, with their numbers.
+  It prints a JSON array; filter with `| jq -r '.[] | select(.labels|index("area:<focus>")) | "#\(.number) \(.title)"'`.
 
 Then dispatch three read-only subagents **in one message**, all with
 `model: sonnet`, one per lens:
@@ -88,7 +89,7 @@ once, keeping every lens that raised each item, then mark each item:
   it yourself against the source and the rendered page before you mark it; a
   visitor can misread. Mark one you can't reproduce *dropped (not reproduced)*.
   Then match it against every open issue
-  (`pnpm exec tsx scripts/github/list-open-issues.ts 5000`): mark it *dropped (#N)*
+  (the same command, jq without `select`): mark it *dropped (#N)*
   if an issue already states it, or *amend #N* if it fits one and adds a new
   page, symptom or evidence.
 - **idea**: anything else worth doing, wording and taste included.
