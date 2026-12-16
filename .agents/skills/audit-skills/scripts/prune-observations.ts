@@ -52,7 +52,7 @@ export function pruneObservations(text: string, cutoff: string): Pruned {
 export const NOTE_WORDS = { min: 300, max: 500 }
 export const wordCount = (note: string): number => (note.match(/\S+/g) ?? []).length
 
-/** Today's notes outside the 300-500 word range the Skill asks for; print-only. */
+/** Today's notes outside NOTE_WORDS; print-only, a backstop to append-note's refusal. */
 export function shortNotes(text: string, today: string): number[] {
   const obs = parseDocument(text).get('observations')
   if (!isSeq(obs)) return []
@@ -71,7 +71,7 @@ export function pruneInventory(today: string, cwd = root): string[] {
     const { text, removed, unreadable } = pruneObservations(readFileSync(path, 'utf8'), cutoff)
     if (removed.length) writeFileSync(path, text)
     for (const r of removed) report.push(`${f}  ${r.date}  ${r.note.slice(0, 60)}`)
-    for (const w of shortNotes(text, today)) report.push(`${f}  note of ${today} has ${w} words (300-500)`)
+    for (const w of shortNotes(text, today)) report.push(`${f}  note of ${today} has ${w} words (${NOTE_WORDS.min}-${NOTE_WORDS.max})`)
     for (const n of unreadable) report.push(`${f}  kept, no readable date: ${n.slice(0, 60)}`)
   }
   return report

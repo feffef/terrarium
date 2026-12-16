@@ -5,8 +5,8 @@
 // editing only those ranges of the source text.
 // Refuses a result the Inventory schema rejects or `validate-skill-cadence`
 // would (a Routine's schedule restated), or a note outside 300-500 words;
-// nothing is written then. The summary
-// is not cadence-checked, as in that check.
+// nothing is written then. The summary is not cadence-checked, as in that
+// check.
 //
 // Usage: tsx .agents/skills/audit-skills/scripts/append-note.ts <skill>
 //   --note TEXT|- [--summary TEXT] [--role TEXT] [--today YYYY-MM-DD]
