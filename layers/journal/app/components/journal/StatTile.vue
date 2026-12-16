@@ -102,6 +102,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 24px;
   padding: 0;
   font: inherit;
   color: inherit;
