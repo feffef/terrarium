@@ -133,6 +133,7 @@ Full pass:
 GitHub writes:
 - Comment only on a label change, a fact that changes the outcome, or an issue with no comments yet; at most one comment.${issue.uncommented ? ' This issue has no comments: post exactly one, whatever the outcome.' : ''} Every GitHub body starts with this exact first line: ${HEADER}
 - A label update replaces the set: pass the complete final set and keep every wayfinder:* label.
+- A result of grill sets ready-for-human and removes needs-triage in that final set.
 - Return side findings (bugs or gaps outside this issue) in sideFindings instead of filing them, each with the primary source you checked or the word unverified plus what would verify it.
 
 The run's issue set is ${list}. In relatedTo, name only issues from that set that clearly belong in the same change as this one.
