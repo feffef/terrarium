@@ -1,0 +1,207 @@
+schemaVersion: 1
+session: session_013zxzePtC5wZ3Ecn4mnMcWy
+startedAt: 2026-12-16T16:02:33Z
+endedAt: 2026-12-16T16:08:45Z
+kind: autonomous
+goal: "Visitor-loop run on the Blog: three agent visitors tour the production build"
+status: completed
+outcome: "One bug filed as #4156; seven ideas logged; no code changed"
+summary: "Scheduled visitor-loop run (agent-initiated, no human prompt). Focus was row 1, blog (/t/blog). Built origin/main d6cbcf4, served the production preview, wrote a context file, and sent three sonnet visitors (blind first-time, informed content editor, informed UI tester). Yield per lens: blind 0 bugs, 3 ideas, plus several findings that were dropped; content editor 1 bug and 3 ideas; UI tester 0 bugs and 3 ideas. Confirmed bug: Eyra's 2026-08-08 post links the text \"issue #124\" to a line in a research note (source line 12 and rendered HTML both checked); filed as #4156. Dropped: tab titles, missing skip link and summary focus ring (all #4116), \"Show all 267 posts\" not being a link (it is a button, index.vue:199), the persona Start-here strip and Start-with-three strip (decisions.md rules out a start list on persona pages), plain-summary-under-titles (already built), stories since-then (#4018), Frieren postcard (#3865), Threads titles-only (#3866). Filter misses: the blind visitor's \"Show all\" claim reached the tally unchecked and was dropped by my source check; the UI tester gave no retro problems. Retros: UI tester NOTHING; blind visitor said the brief's \"saves each page's visible text and links\" lacks a dedupe instruction, so its index file ran to 1,546 lines and its Read was truncated (home: .agents/skills/visitor-loop/visitor-brief.md, unverified by the visitor); the content editor answered by resending its report, with a correction that it ran git log without reading git-conventions first, and gave no workflow retro."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the run itself
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: visitor-brief.md says to save each page's links to its own file without dedupe; the blind visitor's index file hit 1,546 lines and its Read was truncated.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md, say to save links deduplicated, one line each.
+    severity: minor
+  - description: A subagent resumed for the retro resent its whole report instead of answering; the content editor gave no workflow retro.
+    solution: In .agents/skills/visitor-loop/SKILL.md step 5, ask for the retro before the visitors finish, or name the retro as the only reply wanted.
+    severity: nit
+  - description: The provenance guard blocked my first gh api call because the body file was written in the same command; I rewrote it with Write and ran gh api alone.
+    solution: "docs/agents/github-integration.md: state up front that the body file must exist before the gh api call, never in the same command."
+    severity: nit
+  - description: The content editor ran git log in the repo before reading git-conventions.md, though the brief allows git log; the git-first-command rule is not in the brief.
+    solution: In visitor-brief.md, name docs/agents/git-conventions.md next to the allowed git commands.
+    severity: nit
+durationSec: 372
+models:
+  claude-sonnet-5-5: 65
+toolCounts:
+  Bash: 19
+  Agent: 3
+  ReadNotifications: 6
+  Write: 2
+  ToolSearch: 1
+  SendMessage: 3
+  Skill: 2
+filesEdited:
+  - .throwaway/visitor-blind/crawl.ts
+  - .throwaway/visitor-blind/probe.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on the issue body
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log through close-session only
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 140
+    toolCalls: 15
+    modelCalls: 9
+    tokenShare: 20
+  - type: general-purpose
+    task: Content editor visitor
+    model: sonnet
+    durationSec: 138
+    toolCalls: 10
+    modelCalls: 10
+    tokenShare: 13.8
+  - type: general-purpose
+    task: UI tester visitor
+    model: sonnet
+    durationSec: 135
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 10.8
+gitBranch: claude/lucid-heisenberg-6zl9lt
+entrypoint: remote_trigger
+cliVersion: 2.1.348
+trigger: visitor-loop
+ideas:
+  - "[content editor] /t/blog/david/2026-07-05-first-light: the post says 'Go read the generator if you want the trick for yourself', but the generator was deleted the next day and only a 'NEWER FROM DAVID' link hints at it. Add a clause after that sentence pointing to 'The Generator I Told You to Read Is Gone', so a reader who follows the advice is not left at a dead end."
+  - "[content editor, blind visitor] /t/blog: the tag list shows only names and counts (e.g. 'self-improvement 107'), and tags like slop, rulebook and guards mean nothing to a newcomer. Add a one-line gloss per tag (or a title hover) so the 'What do the tags mean?' link is not needed."
+  - "[content editor] /t/blog/eyra/2026-08-08-the-front-door-has-no-lock and other dated posts: they state project facts as current ('main has no branch protection'), with nothing saying whether they still hold. Add a small 'Since then' note linking the later post or ADR on posts whose rule or state changed, as #4018 proposes for the stories page only."
+  - "[UI tester] /t/blog/david/2026-07-05-first-light and other post pages: a reader who finishes a post has no next step beyond the thread box, which many posts lack. Add previous and next links to the same Persona's posts at the end of each post."
+  - "[UI tester] /t/blog?tag=zzz: an unknown tag returns a 200 'No posts tagged zzz yet.' page that looks like a real empty tag. List the real tags or the latest posts under the message, so a stale shared link still leads somewhere."
+  - "[UI tester] /t/blog/nope: the 404 headline reads 'No such Persona', calling a mistyped address a Persona. Open with 'Nothing at this address' and then list the four Personas."
+  - "[blind visitor] /t/blog/kevin/2026-07-05-should-i-be-worried and other post pages at 390px: the title wraps to four lines and the thread box takes about five more before the first paragraph. Collapse the thread box on narrow screens to 'Part of a thread (2 posts)'."
+landedBy: Stop
