@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Files well-formed, source-checked ideas as issues for the owner to approve,
-    without duplicates. It reads git and GitHub docs late in every run and
-    sometimes miscounts its clusters.
+    without duplicates. It reads git and GitHub docs late in every run, and two
+    of its three recent runs did not state why they stopped.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -724,3 +724,48 @@ observations:
       whether the digest went through Read or Bash (needs session events), the
       checks files' `stopped:` lines, and the bodies of #4087 to #4089 and #4101
       to #4103 against code.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeT4czDWs8QJwB5Q76J (12-13),
+      session_013zxzeQnLe3WPU1gofEEFEP (12-14) and
+      session_013zxzeQq37kU9DfTDHFfnRP (12-15). SKILL.md last changed in
+      544b51173 (12-12 13:08Z), before all three runs (each started 17:05Z), so
+      one text applies; its stop forms are `stopped: quota` and `stopped: list
+      exhausted`. The subagent read all three logs in full and found no new
+      silent failure or missed invocation. Role and gist are current (the role
+      includes the one retro Seedling). Grade unchanged: routine. Delivery.
+      Seedlings #4133 to #4137 (12-15), #4115 to #4119 (12-14) and #4101 to
+      #4103 (12-13) are all open with 0 comments, labelled `ready-for-human`
+      plus an `area:*` label, titled "Seedling:", with the right session header
+      and a `Harvested:` key. The cluster arithmetic matches (5+21=26, 5+22=27,
+      3+18=21). Five were read in full or in part and each has the idea, why,
+      source quotes, a verified and assumed split, and sources. Spot checks on
+      main held: #4133 (nothing in layers/atlas/app matches "next phase"; #4000
+      is open), #4135 (`exemptFromCaps` and `LEDGER_FILE_RE` at merge-pr.ts
+      lines 172 to 184), #4136 (guards.md line 79; 13 guard files, 5 with an
+      exported array) and #4134 (the "Keeping quiet:" label at the Atlas index
+      page line 126). No duplicate found against open neighbours, with only a
+      partial not-planned title search. No revert since 12-02, and the "Unbuilt"
+      wording from 544b51173 has stayed clean for 5 runs. watchFor. (1) Stop
+      reason: failed on the logs. Only the 12-13 summary states one ("stopped:
+      list exhausted"); 12-14 and 12-15 name none, though both fit list
+      exhausted, and the checks files are in no log. The item still says "30
+      clusters checked", which the Skill no longer has, so it is stale. (2)
+      Seedlings exist and are well formed: held. (3) No whole issue-list read:
+      couldn't tell; the logs show counts only (the digest took 3 Read pages on
+      12-13, 6 Read and 38 Bash calls on 12-14, 4 Read and 51 Bash on 12-15).
+      (4) No duplicates: held on titles and neighbours. Repeats. Git and GitHub
+      docs read late or never in 3 of 3 runs (the hooks reminded afterwards).
+      `check-clusters` rejected session counts in 2 of 3 runs (4 clusters each).
+      The digest's rulings section printing whole out-of-scope files cost a
+      minor friction on 12-14 (tracked as #4005). Single nits: 12-13 split a
+      Midden cluster to satisfy the one-failing-test rule, 12-15 filled dropped
+      clusters with "not-checked" lines that step 3 says are unneeded, and 12-14
+      skipped retro step 1 as irrelevant. No retro Seedling was filed in any
+      run. Idea (kept; a wording fix): replace watchFor line 1 with "outcome
+      states `stopped: quota` or `stopped: list exhausted`", and add that line
+      to step 6's summary rule, since 12-14, 12-15 and 12-12 omit it and
+      `check-clusters` verifies it only in a file the logs never carry. Next
+      focus: whether the digest went through Read or Bash, the checks files'
+      `stopped:` lines, the bodies of #4101 to #4103 and #4115 to #4119 against
+      code, and a not-planned body search.

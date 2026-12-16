@@ -18,11 +18,6 @@ auditSummary:
     owner wants held. It can edit text an open prune trial is testing without
     recording a waiver, and its builders cannot always be resumed.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      All 3 newest runs delivered (PRs #2809-#2811, #2826-#2827, #2840-#2841). Spec conflict: the system prompt pins a branch and bars PRs, while
-      section 4 and ADR-0003 say push and open; session_013zxzeQbPLMkHvh94sawgDU pushed to the designated branch. check:worktrees exit 0 is claimed
-      only by the 11-04 run. Grade unchanged.
   - date: "2026-11-06"
     note: >-
       Behaviour check, 8 runs, 33 PRs merged. Verified from mechanical frictions: stranded wf_* worktrees at close in session_013zxzeSbd2LJtWWawqrWBJD, session_013zxzeSuucewJSDd3eyaNnh, session_013zxzeTLLY3FmiXzuBKgc2o, so §4 check:worktrees exit 0 is not reached; no log records a clean run (unverified why). Unverified: list-human-only-paths.ts printed empty in session_013zxzeSbd2LJtWWawqrWBJD. Not issued (no damage); a repeat would be. Grade unchanged.
@@ -737,3 +732,42 @@ observations:
       territory or add a `waived:` item in the same PR. Next focus: the final
       per-issue report text, the PR bodies of #4082 and #4083 against the
       owner's picks, and whether a fallback builder read its entry.json.
+  - date: "2026-12-16"
+    note: >-
+      No run in the window: the data file lists none, and the last audited run
+      is session_013zxzePsrFy938GbujDEaYa (12-12). Nothing could be graded, and
+      no session was given that missed the Skill. The Skill is not a Routine;
+      owner-driven runs come and go, so an empty window is not a failure. What
+      changed. Two commits touch only `scripts/github/merge-pr.ts` (921ea377 on
+      12-12 and b27b60f7 on 12-10), and the workflow script
+      clear-backlog-build.js changed in 8bcdc6fa1 (12-12 02:21Z). SKILL.md is
+      untouched since dd307ab25 and 47a5e9bf3 (12-09), so role and gist were not
+      re-checked. A search of origin/main for the Skill's name found one commit
+      in 3 days, 55564307a, a Friction Ledger update and not a run. No revert or
+      rewrite of clear-backlog output turned up; the content search was not run,
+      so a quiet rewrite is not fully ruled out. watchFor verdicts, all couldn't
+      tell for lack of a run: (1) the final report line per issue matches
+      GitHub, which has been ungradable for about nine audits because no log
+      keeps the final report text; (2) PRs follow the owner's pick; (3) no
+      Public-built or round-3 PR merged (earlier notes found no violation).
+      Known items, unchanged and with no new evidence: the prune-trial territory
+      edit in #4084, filed as #4121; SendMessage cannot resume isolated
+      builders; and the late git-conventions read, which recurred in the
+      subagent's own audit when the hook told it to read the doc after its first
+      git log. Idea (kept; small and feasible): have `run-summary.ts --state`
+      write its per-issue lines (`#N | outcome | PR | merged`) to a file that
+      the Session closure summary embeds, so watch item 1 becomes gradable and a
+      no-run audit can confirm quickly that a late run left nothing behind.
+      Evidence: item 1 has been ungradable for about nine audits. Grade.
+      specialist stays: no windowed session offers evidence either way, and a
+      grade change needs at least two sessions. The role still reads as current;
+      I did not change it. The first run after the 8bcdc6fa1 script edit and the
+      921ea377 merge-pr.ts change will be the real test of those edits, and the
+      next audit should pull that run's log first if one exists. Observation to
+      keep: window checked on 12-16, Skill text and scripts stable since 12-12;
+      an empty window with earlier runs on file is a possible stop of owner
+      activity, not evidence of breakage, so no issue is filed. The auditSummary
+      is left unchanged so its date ages and the Skills page dims it, as the
+      Skill specifies for a Skill with no run in the window. Next focus: the
+      final per-issue report text, whether a fallback builder reads
+      `entry.json`, and PR bodies against the owner's recorded picks.

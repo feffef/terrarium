@@ -12,11 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Runs reliably and lands its sweeps, and its checker keeps wrong findings
-    out. It still drops findings it may not edit without a verdict or a note to
-    the owner, so a real contradiction can stay unexamined.
+    Runs reliably and its checker keeps wrong findings out of the docs. It still
+    leaves findings it may not edit without a verdict or a note to the owner, so
+    a real contradiction can go unexamined, and one watch item no longer fits
+    the text.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -729,3 +730,49 @@ observations:
       focus: Inventory entry role/gist currency; the pool files and checker
       reasoning (the 9-verdicts-for-7-findings arithmetic on 12-14); 12-12
       reviewer read lists.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzePvje6ugATK3aGdv44
+      (12-13), session_013zxzeRwMA8hThnVq3L7RwZ (12-14) and
+      session_013zxzeRbiT7PqydESTgbQvo (12-15), all started after the last
+      SKILL.md change (a76baece8, 12-12), so the text on disk applied. The
+      subagent read all three logs in full and confirmed delivery on GitHub and
+      in git. Role and gist are current. Grade unchanged: routine, since
+      scheduled sessions run it. Delivery. #4094 (12-13) and #4107 (12-14) are
+      merged and still on main; a search of the last 14 days for reverts found
+      only an unrelated watchFor trim. The 12-15 run merged nothing: its log
+      reports six findings, all judged WRONG by the checker, so `prs: []`
+      matches main. That is the first all-rejected run in the window, and the
+      reject share stays high (6 of 6 on 12-15, 6 of 9 on 12-14, 2 of 4 on
+      12-13). watchFor verdicts. (1) The Covered line lists only areas read in
+      full: couldn't tell, for the seventh audit running. None of the three
+      summaries has a Covered line and SKILL.md no longer asks for one, so the
+      item is stale and the owner may want to retire it. (2) No merged fix
+      dropped a rule or exception: held; #4107 and #4094 were the only merged
+      fixes. (3) Human-merge fixes go in the escalation PR: held vacuously,
+      since no run touched a Human-only path. Verified finding, a repeat. A
+      silent failure of the shape already on issue #4122: step 3 requires a
+      checker verdict on every finding, but a finding the run may not edit gets
+      none. On 12-15 the summary says "Real tension left alone:
+      frictions-to-fixes section 5 says a dispatched fix gets no issue while
+      sections 3 and 7 let an existing entry's issue be closed; the text sits in
+      an open prune trial (f2f-skill-picks)". The trial file
+      `.agents/prune-trials/2026-12-13-f2f-skill-picks.yml` exists, so leaving
+      the text alone was right under ADR-0027, but the tension was logged only
+      as a minor Friction, with no issue and no PR note. Earlier cases were
+      12-13 (CLAUDE.md:68 against adr-0003.md:9) and 12-14 (a watchFor item,
+      dropped unchecked). I commented on #4122 with the 12-15 evidence. A second
+      item, an error message in shared/schemas/session.ts that omits `backed`, I
+      checked and dismissed: `backed` is a legacy value no agent is offered, so
+      it is not drift. Minor. The skip list was not honoured once:
+      `.agents/skills/guest-intake/SKILL.md` was re-read on 12-15 although
+      unchanged since 12-14 (docsReadBySubagents overlap computed by the
+      subagent); overlap is otherwise low. Hook-demanded reads came after the
+      edit in 3 of 3 runs on 12-14, and a Stop hook false positive (pushed
+      branch, no PR yet) appeared once. Idea (kept; feasible and a
+      simplification of step 3): send every finding to a checker, including
+      those the run may not edit, and quote each unapplied one with its verdict
+      in the sweep PR body, or in a needs-triage issue when confirmed. Evidence:
+      12-13, 12-14 and 12-15 above. Next focus: the checker's reasoning behind
+      the all-WRONG verdicts, and whether the pasted-list brief really reaches
+      reviewers B and C (the guest-intake re-read on 12-15).

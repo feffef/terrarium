@@ -8,19 +8,12 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Nothing it covers was left stranded and all delivered work stands. Agents
     often start dispatching before reading it, which a guard catches, and
-    subagent claims are sometimes relayed unchecked.
+    entry-point Skills do not point to it first.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      Verified (unfiled): session_013zxzeT8tDd5GPJiRNZRA4J's read-only code-review subagent ran git checkout --detach in the shared
-      checkout; the lead's merges landed on a detached HEAD until check:worktrees flagged it. No lasting damage. SKILL says only that a read-only
-      agent copies the file aside or uses its own worktree; a one-line 'no checkout, switch or reset in the shared tree' is the candidate fix.
-      Same shape in session_013zxzeRDagsHLSNJ939gcWK (10-30, workflow run). Escalate on a third. Same run skipped section 4 (16 writers, 4 hand-resolved
-      conflicts). Grade unchanged.
   - date: "2026-11-06"
     note: >-
       Behaviour check, 10 runs, all PRs merged. Third session with a read-only review subagent running git checkout --detach in the lead's checkout (session_013zxzeTJp1jinYqgNJRczgA, after the 11-05 §3 reword; earlier session_013zxzeT8tDd5GPJiRNZRA4J, session_013zxzeRDagsHLSNJ939gcWK): filed #2874. Verified: session_013zxzeT8tDd5GPJiRNZRA4J skipped scratchpad subfolders and §4 same-file check (4 hand-resolved conflicts). Grade unchanged.
@@ -760,3 +753,47 @@ observations:
       sections 2 and 7 (the visitor-loop SendMessage exchanges and the 12-12
       session's eight), and whether the Ax4vXGzg builder was isolated and why
       its resume worked.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of 24 runs between 12-13T04:02Z and 12-16T00:15Z and 12
+      non-using sessions, from a Python summary over log fields (goal, outcome,
+      prs, docsRead, skillsUsed, toolCounts, frictions, subagents) plus git; no
+      raw events were read, so run-level claims are self-reported. SKILL.md last
+      changed in 018fb9db6 (12-10, the section 6 fallback bullet), before every
+      run, so the disk text applied. Role and gist are current: the role covers
+      isolation, briefs, stranding, resume and talking to another session. Grade
+      unchanged: essential. Delivery held. The 24 runs claim 24 distinct PRs
+      (#4094 to #4138), and each appears as `#N` in the subject lines of `git
+      log origin/main --since=2026-12-10`. `git worktree list` shows only the
+      main checkout and `.claude/worktrees` is absent, so nothing is stranded.
+      No revert of dispatch-delivered work since 12-02; the commits naming the
+      Skill are prune-trial or audit work. Non-users, all ruled out. Eight
+      dispatched nothing: seven harvest runs and the Dependabot sweep, each with
+      zero agents. Four dispatched with SKILL.md in docsRead and delivered
+      (#4120, #4093, #4015, #4009), all on main. No missed invocation. Repeats,
+      counted by keyword over frictions and so approximate. The dispatch-read
+      guard denied or flagged the first dispatch in about 9 of 24 runs; several
+      are entry-point Skills (glassbox-update, audit-skills, blog-post) that do
+      not name this Skill first. SKILL.md is missing from docsRead in 13 of 24
+      runs although skillsUsed lists the Skill in all 24; a Skill-tool load may
+      go uncredited (unverified). Each prose fix after review forced a fresh
+      check or review in four runs (four, five, three and two extra rounds).
+      Subagent claims were relayed unchecked or wrong in a few runs (a search
+      agent's ranking contradicted by the ledger, a survey that could not
+      confirm about 100 labels). The Stop hook demanded Session closure or a
+      push mid-run about 5 times, leaving a work-in-progress commit in one PR's
+      history. Fifteen or sixteen hand-backs of 600 to 900 words flooded context
+      in two audit-skills runs, self-reported at about 7000 words. An own-read
+      in place of code review on an 87-file pin bump on 12-14 was disclosed and
+      repeats an earlier note; no new case. SendMessage never refused in these
+      runs (the visitor-loop and blog-post runs used it 3 times each), but none
+      spawned an isolated clear-backlog builder, so that refusal is untested
+      here, and the section 6 fallback, used only on 12-11 and 12-12, was not
+      needed. Idea (kept; it relocates a rule to where the denial happens): put
+      "Read dispatch-subagents SKILL.md" as step 0 of each entry-point Skill
+      that dispatches (glassbox-update, glassbox-curate, audit-skills,
+      blog-post, digest, visitor-loop). Evidence: about 9 of 24 first-dispatch
+      denials and 13 of 24 runs with no SKILL.md read. Next focus: sections 2
+      and 7 from raw events (the visitor-loop SendMessage exchanges), whether a
+      Skill-tool load explains the 13 docsRead gaps, and how an isolated
+      clear-backlog-build builder resumes now.

@@ -12,16 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Produces each day's Digest on time, with counts that match a recount and
     clean archive moves. First drafts still need fixes after fact-checking, and
     small wording edits cost extra review rounds.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      All 7 delivered, 7-date retention holds. code-review skipped on session_013zxzePsSguQyDiqnq52irG's diff (adds a file); #2472 family, step 6
-      does not name code-review. Dispatch-read guard blocked the first Agent call in 4 of 7 runs. Grade unchanged.
   - date: "2026-11-06"
     note: >-
       All 7 runs delivered. session_013zxzePsSguQyDiqnq52irG (11-04) skipped code-review again (#2472 family; step 6 still does not name it). Dispatch-read guard blocked the first Agent call in 2 of 7 logs. Grade unchanged.
@@ -722,3 +718,44 @@ observations:
       whether the fact-check brief passes the authorship-marker rule when a
       Digest names a merger; the red-main path of step 6; the 12-13 and 12-14
       "worst" lines traced to logged frictions.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeT7W88mWnJwHeqgYVe (12-16, PR #4138, the
+      12-15 Digest), session_013zxzeQcU5DNZ2WP8QbfpNK (12-15, #4120) and
+      session_013zxzeRM1RNLs9iEVxQMLzd (12-14, #4104). SKILL.md last changed in
+      a74bc91d7 on 12-10, before all three runs, so the disk text applied. Only
+      the 12-16 run was newly verified in full; the other two were verified in
+      earlier notes. No silent failure, no missed invocation. Role and gist were
+      not re-read: earlier notes covered that change. Grade unchanged: routine.
+      watchFor, graded on the 12-16 run. (1) Every closed day has a Digest on
+      main: held. `digest.ts list` printed nothing, and `git ls-tree
+      origin/main` shows Digests 12-09 to 12-15. #4138 merged
+      2026-12-16T00:26:37Z with 13 files, +18/-0. (2) Counts match a recount:
+      held. `digest.ts gather 2026-12-15` gives 10 sessions, 9 merged PRs (4120,
+      4124, 4126 to 4132) and 26 nit plus 14 minor frictions, 40 problems; the
+      footer reads "Sessions: 10 (all completed) · Problems noted: 40 (26 nit,
+      14 minor)". Every linked PR is in gather's list. (3) Retention: held.
+      Current holds seven Digests (12-09 to 12-15) and session logs from 12-09;
+      12-08 and 11 session logs were archived, matching the PR's 12 renames.
+      Delivery. The prose is 234 words after stripping links, heading and
+      footer, inside the 100 to 250 limit, and the summary is quoted as
+      required. The log's two wrong claims were fixed in b4c2f5e8f, and a
+      wording tidy followed in e9198f60f. The verdict comment carries `Reviewed:
+      b4c2f5e8f` and `Own-read: e9198f60f`, which differ by design after a
+      wording-only follow-up. The Digest is unchanged since merge, and no revert
+      appears since 12-02. Unverified: the Blog links' target files, the "worst"
+      line against the gather frictions, and the prose claims against PR bodies.
+      Repeats. The first draft needed a fix in 4 of 4 recent runs (12-16: a
+      misattributed example, "fixes" for "findings", and an unsourced 140k token
+      figure). Git and GitHub docs were read after the first command, as the
+      hook reminded. A wording-only nit forced a second commit and a fresh full
+      gate. The dispatch-read guard denial appears only on the 12-14 run, not on
+      12-16. Idea (kept; it adds one clause to step 6): fix known wording
+      problems from the fact-check and code-review before the final gate run,
+      and treat a wording-only nit that is not factually wrong as needing no
+      re-review. Evidence: 12-16 friction 3 and the three-round 12-14 run in
+      earlier notes. Not exercised: the red-main path of step 6 has no case yet,
+      and the authorship-marker rule was not tested because the Digest names no
+      merger. Next focus: the red-main path of step 6, the "worst" lines traced
+      to logged frictions, the authorship-marker rule when a Digest names a
+      merger, and a real check that the linked Blog files exist.

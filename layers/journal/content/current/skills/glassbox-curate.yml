@@ -16,11 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Ships reviewed, gated lessons and stops cleanly when the backlog is empty.
-    It keeps skipping the second claim check after review edits and can stay
-    open for hours waiting for the owner's merge.
+    It keeps skipping the second claim check after review edits, and it still
+    skips a large read it is told never to skip.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -739,3 +739,44 @@ observations:
       and 12-14. Grade stays specialist. Next focus: whether `changed.ts`
       actually ran at 7.4 (check the session events of the next PR-opening run),
       and why a PR waiting for the owner keeps the session open for hours.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeSc6JFMFsvBYAoqtMz (12-15, no PR),
+      session_013zxzeReJUcNF8awrDktEhr (12-14, PR #4109) and
+      session_013zxzeQBpz4yooES6A5WcmA (12-13, PR #4096). A one-clause change to
+      step 7.3 landed in 049b3864e (#4126, 12-15 02:23Z), before only the 12-15
+      run, which opened no PR, so that clause is untested. The subagent read all
+      three logs in full. Grade unchanged: routine. Delivery. #4109 merged 12-14
+      14:27:54Z at head d4a090ed5 with a green gate;
+      `verification/65.utc-timestamps.md` is on main and the memory page now
+      holds no item. #4096 merged 12-13 09:03:11Z; nothing reversed either. The
+      12-15 run correctly stopped with no branch or PR because the memory page
+      was empty and no Glass Box PR was open. watchFor verdicts. (1) Review and
+      gate before merge: held vacuously, both PRs owner-merged with a green gate
+      comment and no Reviewed or Own-read comment; whether gate:scoped ran
+      locally is unverified. (2) Writer, claim checker and fresh reader: failed
+      on 12-14, a repeat. The run entry says the review's edits "only widen,
+      restate or restore a sourced claim, so they got no second claim check",
+      though step 7.4 sends changed sentences back through 6.1; the friction
+      records two skips. 12-13 failed the same way, as its fresh-reader re-read
+      stayed on the first draft; 12-15 made no change, so couldn't tell. Whether
+      `changed.ts` ran at 7.4 is not visible. This sits on open issue #3876,
+      which already carries it. (4) No-argument continuation: held, each run
+      stating why it stopped. (5) Run entry names its item and the page ends
+      with fewer items: held on 12-13 and 12-14. (7) Conventions before the
+      first draft: failed in part, a repeat; `glassbox-content.md` is on step
+      1's list yet 12-13 and 12-14 show it only via hint, while 12-15 read it.
+      New findings. On 12-14 `pagesRead` lacked pages the new Lesson linked
+      until the Spec reviewer found two Nuxt Content pages missing (minor, n=1);
+      049b3864e now covers it, unproven. On 12-15 the run knowingly skipped step
+      1's "Never skip" guide-index read and logged it as a nit, the third logged
+      skip after 12-08 and 12-12; with the memory page empty it is likely on
+      every run. The 12-14 run stayed open 20,543 seconds because of an
+      owner-held PR, though the gate was green at 09:09:54Z and step 8 lets a
+      run end once checks finish; why it waited is unverified. Idea (kept; it
+      removes a read): make `orient.ts` with no flag print the memory page's
+      item count first, and have step 1 say to skip the index read and stop when
+      it is zero. Evidence: the "Never skip" violation on 12-08, 12-12 and 12-15
+      and about 50 seconds of waste. Next focus: whether `changed.ts` runs at
+      step 7.4 in the next PR-opening run, whether the new 7.3 pagesRead clause
+      holds, and why a PR held for the owner keeps a run open past 30 minutes.

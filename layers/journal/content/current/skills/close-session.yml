@@ -8,10 +8,11 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Every run in the window logged on time and again after its merge. Whether
-    its look-back step runs at all cannot be seen from the logs.
+    Every run in the window logged on time and again after its merge, and no run
+    needed a human nudge. Whether its look-back step ever runs still cannot be
+    seen from the logs.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -701,3 +702,48 @@ observations:
       transcript-level event order at PR open in the 15 PR runs with no log
       commit between PR creation and first merge, and whether step 2 runs at
       all.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of the 28 Routine runs from 12-13T04:02Z to 12-16T00:15Z
+      (the data file lists 28, not the 29 the 12-15 note counted). SKILL.md last
+      changed in 416f75c0c on 12-03, before every run, so the text on disk
+      applied. The subagent worked from one script over all 28 logs, `git log
+      origin/main --grep=<id>` and `gh api` on each PR; it read no transcripts
+      and read only the newest log (the 12-16 digest run,
+      session_013zxzeT7W88mWnJwHeqgYVe) in full. No silent failure and no missed
+      invocation. Grade unchanged: essential. Delivery held in 28 of 28. Every
+      log has status completed and kind autonomous, and lists close-session in
+      skillsUsed; 27 also list log-session. The exception is
+      session_013zxzeSesUkYXFXCBAgF6Am (visitor-loop, 12-15), whose log still
+      landed 2 seconds after endedAt, so this is the known skillsUsed accounting
+      gap. None carries a HUMAN-PROMPTED friction. Twenty runs name PRs (27
+      distinct, #4094 to #4099, #4104 to #4112, #4120, #4124, #4126 to #4132,
+      #4138) and `gh api` shows all merged. The last log commit follows the last
+      merge by 24 to 47 seconds in the cases compared by hand: #4138 merged
+      00:26:37Z with its last log at 00:27:10Z, #4098 merged 11:36:45Z with its
+      last log at 11:37:32Z, #4094 merged 04:08:45Z with its last log at
+      04:09:28Z. The 5.4-hour owner-merge wait on #4109
+      (session_013zxzeReJUcNF8awrDktEhr) ended with a working re-close at
+      14:28:24Z. No revert: the latest commit naming the Skill is an audit
+      commit (57deb7f91), and the content search found only prune commits plus
+      93b77093b. Order at PR open. A log commit falls between PR creation and
+      first merge in 6 of 20 PR runs; for the other 14 git cannot show whether
+      close-session ran at PR open, mostly single-turn self-merges of 1 to 6
+      minutes. Unchanged from earlier notes. Step 2's look-back leaves no mark
+      in the logs, so it stays untestable in 28 of 28 runs (raised in each of
+      the last seven notes). Frictions. Two logs hold a moderate friction,
+      neither about Session closure: the fact-checker re-dispatched after every
+      small edit (session_013zxzePqY6gEkSrLsuu53XD) and the ledger prune script
+      deleting accepted entries (session_013zxzeP6patWtWDz2oboPDS). Step 3
+      signals. The scorecard I hold shows `orphanScan.scanned: true`, with 85
+      merged PRs, 59 issues and 143 with a session, and an empty
+      `orphanedSessions`, `orphanSuppressionLog`, `humanPromptedClosures` and
+      `manuallyRescuedClosures`. Orphan check clear, no suppressions, no human
+      nudges, no rescues. Idea (kept; it removes more than it adds): cut step
+      2's bullet list and fold it into step 1 as one sentence, and add to step 3
+      that when only a human merge remains the status is `in-review` and the run
+      re-closes after it merges. Evidence: the look-back is unobservable in 28
+      of 28 runs, and the 12-12 log session_013zxzeNnnNYWYaqAx4vXGzg went stale
+      after its human merge. Next focus: transcript-level event order at PR open
+      in the 14 PR runs with no log between creation and first merge, and
+      whether step 2 runs at all.
