@@ -3,7 +3,8 @@
 // PR merged in the same turn: the hook only asks for the call or a stated reason.
 // A PR opened with `gh api` counts too (#3824): the trace keys a shell call as
 // just `Bash`, so the hook reads the command text itself. A PR a shell script
-// opens (scripts/github/*.ts) stays invisible.
+// opens (scripts/github/*.ts) stays invisible. A creating call whose result
+// is an error does not count (#4125).
 //
 // Usage:
 //   tsx scripts/hooks/pr-subscribe-stop.ts   # hook: Stop payload on stdin
@@ -13,15 +14,15 @@ import { extractTrace } from '../session/transcript-trace.ts'
 
 // `gh api` on repos/<owner>/<repo>/pulls itself (not pulls/N/...) that POSTs:
 // an explicit POST method, or a -f/-F field with no method (which implies POST).
-const PULLS = /\bgh api\b(?:[^\n]|\\\n)*\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
+const PULLS = /\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
 const POST = /(?:-X|--method)[ =]?POST\b/i
 const METHOD = /(?:-X|--method)\b/
 const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
 
 // One `gh api` call, up to the next and-and, semicolon, pipe or newline (a
-// backslash-newline continues it), so a flag of a chained command
-// (`git push -f`) is not read as the call's.
-const GH_API = /\bgh api\b(?:\\\n|[^\n;&|])*/g
+// backslash-newline continues it, a lone ampersand does not end it), so a flag
+// of a chained command (`git push -f`) is not read as the call's.
+const GH_API = /\bgh api\b(?:\\\n|[^\n;&|]|&(?!&))*/g
 
 function opensPrViaGh(cmd: string): boolean {
   return (cmd.match(GH_API) ?? []).some(
