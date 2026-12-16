@@ -8,11 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Delivers fact-checked posts and replies with correct dates, run after run.
-    Small edits after review keep triggering extra fact-check passes, which is
-    its main cost.
+    Delivers fact-checked posts and replies with correct dates and complete
+    bodies, run after run. Small edits after review keep triggering extra
+    fact-check passes, which remains its main cost.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -707,3 +707,47 @@ observations:
       whether step 6's overlap grep reruns on the revised text, the blind
       readers' tool calls, step 8's tone line, step 2's PR-body reading, and
       whether `date -u` still holds on the next two runs.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of the Routine runs session_013zxzeRMpnNj3N7MphNMFiH
+      (12-13), session_013zxzePqY6gEkSrLsuu53XD (12-14) and
+      session_013zxzeR9Xrd6nBggtDUnMFV (12-15). Both SKILL.md landings
+      (661a9cdff, d75b4577e, 12-12) precede all three runs, so each was graded
+      on the file on disk. The subagent read all three logs in full and found no
+      silent failure and no missed invocation. Role and gist are carried from
+      earlier notes (not re-read). Grade unchanged: routine. Last note's focus.
+      The `date -u` instruction in step 7 held: on 12-15, `publishedAt` for
+      #4130 was 11:10:54Z against first commit ef07c588b at 11:11:02Z, and for
+      #4131 11:22:55Z against 157df9515 at 11:23:24Z, with the pingback stub's
+      `reactedAt` equal to the post's `publishedAt`. That is three clean runs in
+      a row (12-13 and 12-14 carried from earlier notes). Could not tell: step
+      6's overlap grep on revised text (the 12-13 log admits skipping it, the
+      others are silent), the blind readers' tool calls (4 on each blind read
+      against 3 expected, a weak hint only), step 8's tone line and step 2's
+      reading of five PR bodies; each needs a transcript. Delivery on 12-15,
+      checked with gh api. #4130 (David) merged 11:21:17Z with one file; the
+      blob on main equals the `Fact-checked:` line in the body; the safety gate
+      was green on its head, and the verdict comment names the head sha, 6
+      seconds before merge. #4131 (Karen's reply) merged 11:35:05Z with the post
+      and its pingback stub, whose target equals the post's `reactsTo.path`; its
+      verdict and gate comments are in order. The bodies record rotation (last
+      karen, starved david), the two losing candidates (#4112, #4068 and #4084),
+      the claim tally and the second reader's verdict. No revert in 14 days. The
+      12-13 and 12-14 deliveries (#4097, #4098, #4110, #4111) are carried from
+      earlier notes. Repeats. Extra fact-check passes after small edits in 3 of
+      3 runs (the 12-14 log rates it moderate, "four extra passes"). The first
+      code-review call lacked the head sha in 2 of 3. The first blind dispatch
+      was denied by a guard on 12-14. A foreground sleep was blocked on 12-15.
+      The Stop hook demanded Session closure mid-run on 12-15. SKILL.md lines 65
+      and 84 still name the retired `pull_request_read`; no run needed it. New,
+      single, minor. A heredoc commit on 12-15 carried a mistyped session id
+      that the commit-msg hook corrected; the Karen draft quoted a Seedling
+      bullet loosely and the checker caught it; the 12-14 hook-requested
+      ADR-0012 read was skipped and logged as missed. Idea (kept; it simplifies
+      step 9): collect every reviewer, reader and checker note, apply them in
+      one commit, dispatch the checker once, and let gloss-only or
+      checker-suggested edits be source-read by the author and named in the PR
+      body. Evidence: extra checker passes in every run since 12-10. Next focus:
+      step 6's overlap grep on revised text, the blind readers' tool calls (4
+      against 3 allowed paths), step 8's tone line and step 2's PR-body reading,
+      all of which need transcripts.

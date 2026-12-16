@@ -9,17 +9,13 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Reliably delivers its weekly Inventory update, with every Skill's note in
-    place. Over-long notes still need rewriting by hand, because its tool does
-    not enforce the word limit.
+    Reliably delivers its Inventory update, with a note for every Skill that
+    ran. Over-long notes still have to be trimmed by hand because its tool does
+    not enforce the word limit, and its first dispatch is often blocked by a
+    guard.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      Run session_013zxzeRkv6UCWJtPmJ68h32 took 23358s: audit done in 15 min, PR #2750 merged 01:01Z, log completed 07:15Z after a human nudge (also
-      recorded on close-session). Step 6 says to invoke close-session once, not again after the merge; ADR-0009 does. The 11-04 run hit the same
-      refusal once. Tracked as #2772. 11-01 summary omitted orphanScan counts (third time); 11-02 to 11-04 had them. Grade unchanged.
   - date: "2026-11-09"
     note: >-
       Behaviour check, 7 runs delivered, all PRs merged. Unverified: with the standing thread closed, step 4 gives no rule for a repeat finding; session_013zxzeSaEvHWNU8EdNqcqGG commented on closed #2607 and #2724 without setting needs-triage, session_013zxzeQAvRVQM2NhW8WWUPJ kept a note only. Idea: say what to do when the thread is closed. Grade unchanged.
@@ -718,3 +714,47 @@ observations:
       edit, and whether validate:content ran before the commit (needs session
       events); whether the dispatch-read denial on 12-14 recurs; whether
       prune-observations catches over-500 notes before commit.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of this Skill's own runs session_013zxzeS2RzxKUDtLif6Ctn8
+      (12-14, PR #4105) and session_013zxzeQE3vkH6hmhf9NTFxs (12-15, PR #4124),
+      both after its last SKILL.md change (12c7fb53f, around 12-10), so the text
+      on disk applied. The subagent found no silent failure and no missed
+      invocation. Role and gist are current (role 47 words, no ids). Grade
+      unchanged: routine. Delivery. #4124 merged as 100dd7829 with 26 files, 10
+      under routines and 16 under skills, all inside
+      layers/journal/content/current. A script over the merged tree found 15
+      Skills, each with exactly one 12-15 note of 449 to 499 words, each ending
+      in "Next focus:", and each auditSummary dated 12-15 at 25 to 39 words.
+      Skills with no run were left alone. #4105 changed no path outside the two
+      allowed folders. Issues #4121, #4122 and #4123 exist, are open with
+      needs-triage and carry the right session header. No revert: nothing
+      touched skills/ or routines/ after the #4124 merge. Known repeats.
+      Subagent figures are relayed after spot checks only; the 12-15 log says it
+      rewrote findings by hand from about 7000 words of hand-backs, at least the
+      fifteenth run in a row. append-note.ts does not check the word limit: 14
+      of 15 first drafts on 12-15 and 7 of 15 on 12-14 needed trimming, and the
+      log notes append-note.ts and prune-observations.ts count words about 15%
+      apart. The provenance guard blocked gh api calls whose body path was a
+      shell variable (12-15). check-states flagged ordinary prose on 12-14. On
+      12-14 the first Workflow call was denied by the dispatch-read guard
+      because this SKILL.md does not name dispatch-subagents, and the run fell
+      back to 16 Agent calls; on 12-15 dispatch-subagents was read second with
+      no denial. adr-0015 was read after the first Inventory edit on 12-14. New,
+      single and unverified: on 12-15 bare "closure" appeared in three notes and
+      jargon in four summaries; code review caught it, costing a follow-up
+      commit (bfceb7764) and a second review round. The 12-15 log does not
+      mention validate:content, though the 12-14 summary says it ran green. The
+      12-15 role limit: prune-trial's role counts 51 words and log-session's 50
+      against "about 50"; nothing enforces it. Idea (kept, and overdue: the same
+      one appeared in the last four notes): make append-note.ts reject a note
+      outside 300 to 500 words using prune-observations' own counter and print
+      both counts. It uses existing scripts and removes the hand trimming. A
+      second candidate, behaviour subagents writing a scratchpad file and
+      returning a short summary, would cut the 7000-word context load but needs
+      a harness rule, so it stays unfiled here. This audit followed the same
+      flow. Its own step 2 dispatch hit the dispatch-read guard again on the
+      first call, a fresh instance of the repeat above. Next focus: per-write
+      glossary order against the first Inventory edit, whether validate:content
+      ran before commits (needs session events), whether the bare-"closure" slip
+      recurs, and whether the dispatch-read denial recurs.

@@ -12,17 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Cuts one problem's instructions each day, tests the cut, and judges earlier
-    trials on time. Its first review pass keeps finding rules the cut weakened,
-    and the tested text can differ from the shipped wording.
+    Cuts one problem's instructions each run, tests the cut, and judges earlier
+    trials on time. The tested text now matches the shipped text, but it keeps
+    re-trialling the same files.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      Unverified: session_013zxzeQmQLYRYBUN1FkDfN6 (10-30) filed no issue when harness-proxy-blocks rose from 4/177 to 4/41 sessions, judging it
-      unrelated to the reword (#2695 closed, a different topic); 11-02 filed #2784 on a smaller rise. All 7 runs delivered; cut deltas matched git.
-      Grade unchanged.
   - date: "2026-11-10"
     note: >-
       Behaviour check, 7 runs delivered, deltas match git. Verified: session_013zxzePvPobQ2Cfg3UyUHSt (PR #3005) did not query the tracker and its ledger entry says #2472 closed not planned, but it is closed completed (#2748 is not planned). The Skill gives no tracker command. Cuts of -1 to -4 lines in 3 of 7 runs. Grade unchanged.
@@ -764,3 +759,46 @@ observations:
       blog-pingback trial (judgeable 12-15T12:21Z), so check that first; whether
       judge-time `friction-rates.ts` windows match the PR's figures; keyword
       overlap between the two trials touching frictions-to-fixes.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeSsGrmo4j8Ma8spN3F (12-13),
+      session_013zxzeRafSuFHhScgHn6f6B (12-14) and
+      session_013zxzeRegYFWpMZktYgL9Bb (12-15). SKILL.md last changed in
+      b6f6f465e (12-11, via 25bc1731a), before all three runs, so the disk text
+      applied. No silent failure and no missed invocation. Grade unchanged:
+      routine. watchFor, graded. (1) No open trial left unjudged past its
+      window: held. The blog-pingback-naming trial became judgeable 12-15 12:21Z
+      and commit 687e1452c (PR #4132) deleted it; the remaining trials are not
+      yet judgeable (f2f-skill-picks from 12-16 12:21Z, github-integration from
+      12-17 12:27Z, pr-workflow from 12-18 12:22Z). (2) Every prune probed on
+      its pinned post-prune commit, or proven: false: held, and cleaner than
+      before. The PR body quotes 687e1452c as the probe SHA with `proven:
+      false`, and 6d702e52f set `proven: true` 27 seconds later, though the
+      probe took 10 seconds. `git diff 687e1452c origin/main --
+      docs/agents/pr-workflow.md` is empty, so the shipped text equals the
+      probed text, the first run where it did (the earlier series was 7 of 7
+      differing). (3) No new trial overlaps an open one: held by path set, since
+      the new territory is docs/agents/pr-workflow.md only; keyword overlap was
+      not compared. Delivery of 12-15. #4132 merged 13:22:20Z as 2821b6184,
+      +40/-46 over 5 files, matching `git show --numstat`: doc 11/16, new trial
+      file 25/0, deleted trial file 0/28, two ledger files 2/1 each.
+      `validate-prune-trials.ts` prints PASS. The verdict "held" stands: the PR
+      says 31 sessions ended since landing with one nit hit, and the subagent's
+      own count of logs in that window is 31; the hit, the 12-13 blog-post stub
+      named after its own slug (session_013zxzeRMpnNj3N7MphNMFiH), is excluded
+      by the trial's check. Repeats. The provenance guard blocked a same-call
+      body file in 3 of 3 runs. The first code-review call lacked a head sha in
+      2 of 3. The github-integration or git-conventions doc was read late in 2
+      of 3 logged runs. A first review pass found restorable text in 2 of 3
+      (12-13, 12-14); on 12-15 it found none, breaking a streak of 3 of 3 on a
+      small pointer-style cut. Territory choice. 12-15 picked pr-workflow again,
+      the fourth prune of that territory, although the 12-14 friction already
+      noted past territories being re-ranked; whether the 12-15 search brief
+      listed past territories is unverified. Idea (kept; one added instruction):
+      in step 2 criterion 1, tell the search brief to run `git log --format=%s
+      -- .agents/prune-trials` and skip already-trialed territories. Evidence:
+      on 12-14, 4 of 5 candidates and the top-ranked one were already trialed.
+      Next focus: whether the next runs judge f2f-skill-picks (from 12-16
+      12:21Z) and github-integration (from 12-17 12:27Z) on `friction-rates.ts`
+      figures, whether the 12-15 search brief received past territories, and
+      keyword overlap between the pr-workflow and github-integration trials.

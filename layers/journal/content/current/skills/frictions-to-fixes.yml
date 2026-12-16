@@ -11,11 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
-    Lands its ledger updates and fixes and records each designed cluster. It can
-    override its own rule by relaxing a friction's accepted level instead of
-    filing a regression issue, and many of its picks come back as no change.
+    Lands its ledger updates and fixes and records each designed cluster. Many
+    of its picks come back as no change, and it leaves some open entries
+    unpicked with no stated reason.
 observations:
   - date: "2026-11-08"
     note: >-
@@ -746,3 +746,50 @@ observations:
       and parts (a), (b) and (e) on 12-14 (why summary-from-narrow-evidence-span
       lost to nit-only entries), the 99 against 90 gap, and whether the owner's
       12-16 revisit changes §3.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeSe7bFixLVroqTCizs (12-15, new) and
+      session_013zxzeP6patWtWDz2oboPDS (12-14, re-read). Both used SKILL.md at
+      424c6784e, identical to origin/main now. The subagent read both logs in
+      full and rebuilt the ledger from raw YAML at survey commit 98caee568; it
+      did not run the repo script's `--candidates`, so the survey's labels and
+      parts (b) and (e) are unverified. Role and gist are current. Grade
+      unchanged: routine. Delivery, 12-15, clean. PR #4126 merged 02:23:29Z and
+      adds one sentence at glassbox-curate SKILL.md:217, still on main, with a
+      verdict comment carrying a `Reviewed:` line. Ledger PRs #4127 and #4128
+      merged at 02:30:02Z and 02:37:00Z; 657e1dc7a records `fixes: pr 4126` on
+      glassbox-pagesread-gap. Issue #4125 is open with needs-triage and quotes
+      its sessions; the entry stop-hook-demands-premature-action is tracked with
+      that ref. The "48 appended" count holds: the survey commit adds 49 session
+      lines, 48 on existing entries plus one on a new entry, which closes the
+      earlier unexplained gap. No revert since 12-15. watchFor. (1) Top-three
+      picking rule: failed in part, a repeat already tracked in #4067 (owner
+      revisit dated 12-16). The picks were 7 of a cap of 10 with no stated skip
+      reason beyond one PR-body line. At 98caee568 five open entries had no
+      fixes and no licensing dropped note, yet were not picked or mentioned
+      (reviewer-wording-nit-extra-rounds, word-count-methods-disagree,
+      subscribe-pr-call-malformed, summary-from-narrow-evidence-span,
+      grilling-question-list-ambiguous); whether the survey labelled them
+      never-fixed or drop is unverified. Five of the seven picks were redesigns
+      whose latest note was a 12-14 dropped design, licensed by newer
+      occurrences, and all five came back "no change" again. (2) Designed
+      clusters end fixed, filed or noted: held in every exercisable run; the
+      owner may retire it. Findings, none escalated. The run applied the skip
+      rule at date granularity and paid a design pass (about 11.5% of tokens,
+      213 seconds) that produced five no-change notes; the cost sits in section
+      3's wording, not a broken promise, and the 12-14 run had ten of ten no
+      change. The owner's #4067 decision counts runs that pick two or fewer and
+      drop all; 12-14 picked ten and 12-15 seven, so that condition is not met.
+      Repeats: the prune script deleted accepted entries on two consecutive runs
+      (Seedling #4119 open, tracked); the first survey dispatch was denied by a
+      guard, now 4 of 4 recent runs; merge-pr refused an own-read verdict on a
+      ledger PR in 3 of the last 4 runs. New and single: the survey could not
+      confirm labels for about 100 candidates and reported abbreviated session
+      ids. SKILL.md section 1 still says the run "needs `tsx` and the GitHub MCP
+      tools", retired tools, the fifth note to record this. Idea (kept): have
+      `prune-friction-ledger.ts --candidates` print a skip-licensed column from
+      the occurrence session `startedAt` against the note timestamp, and list
+      lone one-offs, so the picker designs only unlicensed rows. Evidence: 15 of
+      17 designs on 12-14 and 12-15 ended as no-change notes. Next focus:
+      whether the 12-16 owner revisit of #4067 changed section 3, the survey's
+      labels and parts (b) and (e), and the regression-issue computation.

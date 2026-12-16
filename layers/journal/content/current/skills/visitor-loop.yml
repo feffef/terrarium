@@ -8,16 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Rotates through the sites correctly and files only real, source-backed
     problems. Every bug it found came from its UI and editor reviewers, and it
     still rebuilds its context file by hand each run.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      Dispatch-read guard no longer blocked the 11-02 and 11-03 runs after 9d85a5c5c (2 of 2). Minor repeat: step 3's duplicate check is keyword-based
-      and missed the homepage's Specimen of the day on 11-03 (session_013zxzePCZc7PkwLBo6YoDJt); the refiner caught it. Grade unchanged.
   - date: "2026-11-06"
     note: >-
       All 4 runs delivered. Unverified: the owner-memory tally lists fewer numbers than its stated count in PR #2745 (16 vs 15), #2788 (18 vs 17) and #2824 (18 vs 17); hand-counted by the checker, script not rerun. A later run should compare the tally to the --check file. Grade unchanged.
@@ -749,3 +745,45 @@ observations:
       focus: whether #4100, #4113 and #4114 get fix PRs; a rendered re-measure
       of #4100 and #4114; whether the next Atlas run hits the open Atlas issue
       and a context file with no truncation.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of session_013zxzeQQcRpRzknNcsrywJ5 (12-13, glassbox),
+      session_013zxzeT9zSMqC27A6M3A28H (12-14, homepage) and
+      session_013zxzeSesUkYXFXCBAgF6Am (12-15, atlas). The data file lists no
+      watchFor items, no non-using sessions and no change to the Skill since the
+      earliest run; the last change was cf6a0d526 and c317b78e8 (12-03), and the
+      12-08 context.ts change (9b1c310b4) predates all three. The subagent read
+      all three logs in full. No silent failure and no missed invocation. Grade
+      unchanged: routine. Rotation held. The SKILL.md formula gives 5, 6 and 0
+      for 12-13, 12-14 and 12-15, matching glassbox, homepage and atlas by shell
+      arithmetic with `date`. Delivery, checked with gh api and the repo. 12-13:
+      #4100 is open with needs-triage and area:glassbox; the constant
+      `aria-label="Open menu"` is still at `[...slug].vue:109`; the 60x23px link
+      was not re-measured. 12-14: #4113 and #4114 are open with needs-triage and
+      no `area:` label (the known question of which label a homepage bug takes);
+      `captain-marvel.md:236` reads "Watched here, first in the timeline…", so
+      #4113's claim is real. 12-15 filed nothing, and the issues it dropped on
+      (#3998, #3971, #4021, #3997, #4000) are real, open Atlas Seedlings;
+      `textor-absens.md:97` and `umbra-vacans.md:120` support two drops.
+      Unverified: the claim that the Atlas landing's latest sightings stop at
+      2026-10-19. None of the three bugs has a fix PR, but they are only 1 to 3
+      days old. The 12-15 log's skillsUsed omits log-session while the log still
+      landed by Stop, a nit. Yield. Every bug in the window came from the editor
+      or UI-tester lens, never the blind visitor, whose 12-15 findings were all
+      misreads or known issues and were filtered correctly. Known repeats,
+      counted from the logs' frictions. Git before git-conventions.md in 3 of 3
+      (nit). The list-open-issues JSON needing hand parsing in 2 of 3. A
+      hand-built context file or brief in 12-13 and 12-14, and by-eye matching
+      of 16 logged ideas on 12-15. The provenance guard blocking a same-command
+      body file in 2 of 2 filing runs. The `launchChromium` brief gap (no return
+      shape or import example) in 3 of 3. Visitors rewriting their own crawl in
+      3 of 3. An ideas list with no status on 12-13 and 12-15. Idea (kept): add
+      `scripts/context-file.ts` that writes the four context sections with
+      "none" filled in, prints open `area:<focus>` issues as "#N title" and tags
+      each logged idea as built, open or logged, plus a three-line
+      `launchChromium` sample in `visitor-brief.md`. Evidence: eight runs
+      hand-built the context file and the sample's absence was a friction in 3
+      of 3. Next focus: the rendered re-measure of #4100's 60x23px link and
+      #4114's tap targets, whether #4100, #4113 and #4114 get fix PRs, whether a
+      visitor retro can be forced to reply, and the next Blog run's use of the
+      context file.

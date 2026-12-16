@@ -9,18 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-15"
+  date: "2026-12-16"
   text: >-
     Every session in the window has a log that landed on main with the right
-    fields. Its status can still read completed while a change awaits a human
-    merge.
+    fields, and no log was left stale. Session ids are still sometimes typed
+    from memory into commits, which a hook catches.
 observations:
-  - date: "2026-11-05"
-    note: >-
-      ruleVerdicts incomplete in 4 of 10 newest logs (rates now 3,1,1,3,3,1,2,4; counts below are rules missing a verdict): session_013zxzeT8tDd5GPJiRNZRA4J 21 of 34,
-      session_013zxzeSDVFqSAse9NJHqJYv 11 of 22, session_013zxzeNezKVRxRiZLs4z9n4 4, session_013zxzeNcfR7ezGAhwXWTD1g 1. Mostly
-      subagent-loaded; T8tD also lacks main-session followed-up rules (adr-0025, adr-0011, adr-0023). T8tD logged that its 38 judge briefs omitted the verdict ask. No friction for the gap. Not
-      re-commented on #2607 (owner chose make-it-visible). Grade unchanged.
   - date: "2026-11-06"
     note: >-
       Behaviour check, 10 runs, all logs on main. Verified: session_013zxzeTJp1jinYqgNJRczgA has 12 ruleVerdicts for 15 loaded rules (adr-0004-human-merge, adr-0022, adr-0030 missing); the other 9 complete. Eighth window of this shape; tracked by #2607 and #2645, no new comment. Grade unchanged.
@@ -740,3 +734,49 @@ observations:
       transcripts (only checked structurally via entrypoint and trigger), and
       whether a late merge leaves other in-review or stale-outcome logs among
       the older logs, which this audit did not scan.
+  - date: "2026-12-16"
+    note: >-
+      Behaviour check of 27 Routine runs from session_013zxzePvje6ugATK3aGdv44 (12-13) to session_013zxzeT7W88mWnJwHeqgYVe (12-16), plus two sessions that did
+      not use the Skill. The subagent parsed 29 logs from `git show
+      origin/main:<path>` at tip 63d8cc756 by script and read frictions by
+      keyword, not transcripts and not any log end to end. The last commit to
+      SKILL.md or `scripts/session/log-session.ts` is 5116c4b14 (12-11), before
+      every run, so one text applies; role and gist are current. Grade
+      unchanged: essential. Delivery held in 27 of 27. Every log is on
+      origin/main with status completed, landedBy Stop, kind autonomous and
+      entrypoint remote_trigger, and lists close-session and log-session in
+      skillsUsed. Goals run 7 to 13 words and summaries 81 to 346 words, each
+      naming who initiated the run, with no delta summaries or mangled scalars.
+      All 26 distinct claimed PRs (#4032, #4094 to #4099, #4104 to #4112, #4120,
+      #4124, #4126 to #4132, #4138) appear as `#N` in `git log origin/main
+      --since=2026-12-05` subjects. The archive claim of #4138 holds: `git diff
+      -M --name-status de5f99c02^1 de5f99c02` shows 12 renames plus the new
+      Digest. All 29 main-agent `ruleUse` entries carry a non-empty `reported`,
+      so the earlier `reported: []` loophole did not recur. No in-window log is
+      stale (none in-review, none completed while waiting on a human); the known
+      stale logs from 12-10 and 12-12 are outside the window. Two frictions are
+      moderate and neither concerns this Skill. No revert: the content search
+      shows only prune-trial commits. Non-users, ruled out.
+      session_013zxzeSesUkYXFXCBAgF6Am (visitor-loop, 12-15) has a completed log
+      landed by Stop, close-session in skillsUsed and the log-session SKILL.md
+      in docsRead. session_013zxzePRnbCWsqizQ7188xC (prune-trial, 12-10, PR
+      #4032) is likewise ruled out, for the tenth audit running. No missed
+      invocation, no silent failure. Known repeats, none a log-session defect.
+      Late reads of git-conventions or github-integration, flagged by hooks, in
+      12 logs by keyword scan. The Stop hook demanded closing, a push or a
+      subscribe at the wrong moment in 5 logs; the gtDUnMFV run's final log is
+      completed with both PRs merged, so re-invoking worked. A session id typed
+      from memory into a commit or PR body in 3 logs, each caught by the commit
+      hook or the provenance guard; SKILL.md's "Recovering the id" paragraph
+      covers the log scratch, not commits. The skipped-and-disclosed bullet
+      added in c43d380cc cannot be judged: the one skip-style friction is a
+      wording slip, not a skipped step. Idea (kept; small and feasible):
+      `--pending` should also print the session id and a ready-made
+      `Claude-Session:` trailer line, since it already runs near Session closure
+      and three logs mistyped the id. The earlier idea, refusing `completed`
+      while a listed PR is open, had no instance this window and is dropped. I
+      mistyped this session's id into a draft comment in this very audit and
+      caught it before posting, a fourth instance. Next focus: kind against
+      human prompts in transcripts (now 29 of 29 autonomous by summary and
+      entrypoint only), and older logs from 12-10 to 12-12 for stale in-review
+      or completed-with-open-PR statuses after late merges.
