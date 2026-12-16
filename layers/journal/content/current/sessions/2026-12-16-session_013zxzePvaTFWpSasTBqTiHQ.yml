@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePvaTFWpSasTBqTiHQ
 startedAt: 2026-12-16T07:23:27Z
-endedAt: 2026-12-16T08:54:52Z
+endedAt: 2026-12-16T10:07:28Z
 kind: interactive
 goal: "Clear the open issue backlog: triage, grill the owner, build and review"
 status: in-review
-outcome: Four of seven PRs merged; three wait for the owner or a human; one issue closed on the owner's word
-summary: "Owner-started clear-backlog run. The sweep found 8 eligible issues (all uncommented, owner-authored); the other open issues were Seedlings or already answered by an agent. Explore agents commented and labelled; I closed #4121 on the owner's yes (a merge race, its trial already deleted). Owner-instructed: the answers 1a (close #4121), 2a (label fix only for #4123), 3b (#4092 Skill edit), 4a/5a/7a (#4114 fix incl. copy-link buttons, sample approved at 390px) and 6y (accept my picks). I changed one triage pick on #4092 because its own optionCheck found that a direct push to main breaks ADR-0009. Agent-initiated: the briefs for the four build-ready issues (#4091, #4100, #4113, #4125), written from verified explore results and covered by the owner's accept-the-rest. Seven branches were built and reviewed (round 1; #4125 also a fresh round 2 after a 27-line fix), gated EXIT=0 and pushed. PRs: #4146 (4091), #4148 (4100), #4149 (4113) and #4151 (4123) merged by me through merge-pr.ts after a verdict comment each. #4147 (4092) waits for the owner (Skill change, rule 6 of glassbox-curate). #4150 (4114) waits for a human (no test observes tap sizes, ADR-0004). #4152 (4125) waits for a human (Human-only hook path). Build worktrees removed, check:worktrees passes. Retro replies from one builder and one reviewer of each kind are in the frictions. Still open: the three waiting PRs."
+outcome: Five of seven PRs merged; two wait for the owner; one issue closed on the owner's word
+summary: "Owner-started clear-backlog run. The sweep found 8 eligible issues (all uncommented, owner-authored); the other open issues were Seedlings or already answered by an agent. Explore agents commented and labelled; I closed #4121 on the owner's yes (a merge race, its trial already deleted). Owner-instructed: the answers 1a (close #4121), 2a (label fix only for #4123), 3b (#4092 Skill edit), 4a/5a/7a (#4114 fix incl. copy-link buttons, sample approved at 390px) and 6y (accept my picks). I changed one triage pick on #4092 because its own optionCheck found that a direct push to main breaks ADR-0009. Agent-initiated: the briefs for the four build-ready issues (#4091, #4100, #4113, #4125), written from verified explore results and covered by the owner's accept-the-rest. Seven branches were built and reviewed (round 1; #4125 also a fresh round 2 after a 27-line fix), gated EXIT=0 and pushed. PRs: #4146 (4091), #4148 (4100), #4149 (4113) and #4151 (4123) merged by me through merge-pr.ts after a verdict comment each; #4152 (4125, Human-only hook path) was merged by a human. #4147 (4092) waits for the owner (Skill change, rule 6 of glassbox-curate). #4150 (4114) waits for a human (no test observes tap sizes, ADR-0004). Build worktrees removed, check:worktrees passes. Retro replies from one builder and one reviewer of each kind are in the frictions of the earlier pass. Still open: #4147 and #4150."
 prs:
   - "4146"
   - "4147"
@@ -131,13 +131,13 @@ frictions:
   - description: I did not compare the explore agents' claimed writes with the issues' comments and labels right after the explore step, as clear-backlog section 1 requires; I checked them only at the end.
     solution: Make run-summary.ts --triage print the live comment count and labels beside each agent's claimed writes.
     severity: nit
-durationSec: 5484
+durationSec: 9841
 models:
-  claude-sonnet-5-5: 248
+  claude-sonnet-5-5: 259
 toolCounts:
-  Bash: 81
+  Bash: 83
   Read: 11
-  Skill: 4
+  Skill: 5
   Workflow: 3
   ToolSearch: 2
   PushNotification: 1
@@ -145,7 +145,8 @@ toolCounts:
   SendMessage: 27
   Agent: 7
   mcp__claude-code-remote__subscribe_pr_activity: 7
-  Write: 2
+  Write: 3
+  ReadNotifications: 2
 filesEdited:
   - scripts/hooks/pr-subscribe-stop.ts
   - tests/unit/pr-subscribe-stop.spec.ts
@@ -1507,51 +1508,51 @@ subagents:
     durationSec: 199
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 1.6
+    tokenShare: 1.5
   - task: Resume builder 4092
     durationSec: 190
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 1.3
+    tokenShare: 1.2
   - task: Resume builder 4100
     durationSec: 824
     toolCalls: 20
     modelCalls: 16
-    tokenShare: 2.5
+    tokenShare: 2.4
   - task: Resume builder 4114
     durationSec: 1323
     toolCalls: 29
     modelCalls: 23
-    tokenShare: 4.2
+    tokenShare: 3.9
   - task: Resume builder 4123
     durationSec: 338
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 1.5
+    tokenShare: 1.4
   - task: Resume builder 4125
     durationSec: 869
     toolCalls: 32
     modelCalls: 21
-    tokenShare: 3.1
+    tokenShare: 2.9
   - task: Gate builder 4113
     durationSec: 602
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build claude/cb-4091-fallback-entry
     model: claude-sonnet-5-5
     durationSec: 100
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec claude/cb-4100-glassbox-a11y r1
     model: claude-sonnet-5-5
     durationSec: 619
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Spec claude/cb-4123-triage-grill-labels r1
     model: claude-sonnet-5-5
@@ -1565,77 +1566,77 @@ subagents:
     durationSec: 1680
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: build claude/cb-4114-tap-sizes
     model: claude-sonnet-5-5
     durationSec: 279
     toolCalls: 40
     modelCalls: 23
-    tokenShare: 2.8
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards claude/cb-4125-subscribe-stop r2
     model: claude-sonnet-5-5
     durationSec: 689
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec claude/cb-4114-tap-sizes r1
     model: claude-sonnet-5-5
     durationSec: 1680
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Standards claude/cb-4100-glassbox-a11y r1
     model: claude-sonnet-5-5
     durationSec: 623
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build claude/cb-4100-glassbox-a11y
     model: claude-sonnet-5-5
     durationSec: 232
     toolCalls: 26
     modelCalls: 14
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Standards claude/cb-4125-subscribe-stop r1
     model: claude-sonnet-5-5
     durationSec: 534
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Both claude/cb-4091-fallback-entry r1
     model: claude-sonnet-5-5
     durationSec: 1680
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Spec claude/cb-4125-subscribe-stop r1
     model: claude-sonnet-5-5
     durationSec: 532
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build claude/cb-4113-marquee-captain-marvel
     model: claude-sonnet-5-5
     durationSec: 111
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build claude/cb-4092-curate-waiting
     model: claude-sonnet-5-5
     durationSec: 101
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: general-purpose
     task: Standards claude/cb-4123-triage-grill-labels r1
     model: claude-sonnet-5-5
@@ -1649,21 +1650,21 @@ subagents:
     durationSec: 207
     toolCalls: 29
     modelCalls: 17
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: build claude/cb-4123-triage-grill-labels
     model: claude-sonnet-5-5
     durationSec: 173
     toolCalls: 35
     modelCalls: 19
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: build claude/cb-4091-fallback-entry
     model: claude-sonnet-5-5
     durationSec: 100
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: Spec claude/cb-4092-curate-waiting r1
     model: claude-sonnet-5-5
@@ -1698,7 +1699,7 @@ subagents:
     durationSec: 279
     toolCalls: 40
     modelCalls: 23
-    tokenShare: 2.8
+    tokenShare: 2.7
   - type: workflow-subagent
     task: Both claude/cb-4113-marquee-captain-marvel r1
     model: claude-sonnet-5-5
@@ -1719,7 +1720,7 @@ subagents:
     durationSec: 119
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: Standards claude/cb-4100-glassbox-a11y r1
     model: claude-sonnet-5-5
@@ -1733,14 +1734,14 @@ subagents:
     durationSec: 232
     toolCalls: 26
     modelCalls: 14
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: Standards claude/cb-4125-subscribe-stop r1
     model: claude-sonnet-5-5
     durationSec: 241
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Both claude/cb-4091-fallback-entry r1
     model: claude-sonnet-5-5
@@ -1761,14 +1762,14 @@ subagents:
     durationSec: 111
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: build claude/cb-4092-curate-waiting
     model: claude-sonnet-5-5
     durationSec: 101
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: Standards claude/cb-4123-triage-grill-labels r1
     model: claude-sonnet-5-5
@@ -1782,84 +1783,84 @@ subagents:
     durationSec: 207
     toolCalls: 29
     modelCalls: 17
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: build claude/cb-4123-triage-grill-labels
     model: claude-sonnet-5-5
     durationSec: 173
     toolCalls: 35
     modelCalls: 19
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: Standards claude/cb-4125-subscribe-stop r2
     model: claude-sonnet-5-5
     durationSec: 14
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Spec claude/cb-4125-subscribe-stop r2
     model: claude-sonnet-5-5
     durationSec: 19
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: "triage #4123"
     model: claude-sonnet-5-5
     durationSec: 190
     toolCalls: 20
     modelCalls: 12
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4092"
     model: claude-sonnet-5-5
     durationSec: 164
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: "triage #4121"
     model: claude-sonnet-5-5
     durationSec: 169
     toolCalls: 19
     modelCalls: 14
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: "triage #4091"
     model: claude-sonnet-5-5
     durationSec: 201
     toolCalls: 19
     modelCalls: 16
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: "triage #4125"
     model: claude-sonnet-5-5
     durationSec: 148
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #4113"
     model: claude-sonnet-5-5
     durationSec: 115
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #4100"
     model: claude-sonnet-5-5
     durationSec: 132
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: "triage #4114"
     model: claude-sonnet-5-5
     durationSec: 141
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 1.5
+    tokenShare: 1.4
 gitBranch: claude/nifty-cerf-mcubcn
 entrypoint: remote_mobile
 cliVersion: 2.1.348
