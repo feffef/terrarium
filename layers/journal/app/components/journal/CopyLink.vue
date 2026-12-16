@@ -64,7 +64,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0;
+  /* Padding makes a 24px tap target; the negative margin keeps the layout. */
+  padding: 0.275rem;
+  margin: -0.275rem;
   background: none;
   border: none;
   color: var(--jd-faint);
