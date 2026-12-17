@@ -16,7 +16,7 @@ territory:
     - onFailure block
     - guard unit test
 opened: 2026-12-17
-proven: false
+proven: true
 check: >
   Damage is a major or blocker Friction where a session changed or added a
   guard wrongly (wrong crash behaviour, `pnpm exec tsx` in a hook command, a
