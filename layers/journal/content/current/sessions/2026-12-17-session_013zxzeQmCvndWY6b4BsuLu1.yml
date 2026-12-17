@@ -1,0 +1,240 @@
+schemaVersion: 1
+session: session_013zxzeQmCvndWY6b4BsuLu1
+startedAt: 2026-12-17T13:08:54Z
+endedAt: 2026-12-17T13:22:08Z
+kind: autonomous
+goal: "Scheduled Prune Trial: judge an open trial and prune one problem"
+status: completed
+outcome: Judged the github-integration trial (held), rewrote the guards doc plainly, PR 4173 merged
+summary: "Scheduled run (agent-initiated, no human prompt). Judged the 2026-12-14 github-integration trial: every Friction touching it was nit or minor, the body-path share fell 44.8% to 40.0%, and the deferred-tool-name rise (0.9% to 8.0%, two sessions) was Monitor called before ToolSearch, outside the cut doc section, so no issue was filed. Deleted that trial file and reset its three ledger entries to open. A search subagent ranked failed-prose rules; the gate-run rule was already held by three guards and its prose was thin, so I rewrote docs/agents/guards.md plainly instead (+34 -44, roster and every convention kept) and opened a new trial. A Sonnet probe pinned to the post-prune SHA answered a guard-authoring scenario correctly; proven set true. code-review (Standards and Spec) found nothing blocking, the gate passed, PR 4173 merged. The pr-workflow trial was not yet judgeable (floor 2026-12-18T12:22Z)."
+prs:
+  - "4173"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (read before editing)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: prune-trial
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: read before the search and probe briefs
+  - name: code-review
+    reason: review of the pinned head before the PR
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Called the Agent tool before reading dispatch-subagents; the dispatch-read guard blocked it and cost one call.
+    solution: Read the Skill before the first brief, as CLAUDE.md says.
+    severity: nit
+  - description: Combined run_in_background with a trailing & in one Bash call; the double-background guard blocked it, nothing ran.
+    solution: Pass run_in_background alone with a plain foreground command.
+    severity: nit
+  - description: The subagent search ranked on issue titles only; its failure evidence for the chosen problem is unverified and the gate-run candidate had almost no prose left to cut.
+    solution: Have the criterion-1 brief require reading bodies of the top candidate's issues before ranking.
+    severity: minor
+durationSec: 794
+models:
+  claude-sonnet-5-5: 99
+toolCounts:
+  Bash: 36
+  Read: 4
+  Agent: 5
+  Skill: 4
+  Write: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+filesEdited:
+  - .agents/prune-trials/2026-12-17-guards-doc.yml
+  - .agents/prune-trials/2026-12-14-github-integration.yml
+  - docs/agents/guards.md
+  - layers/journal/content/current/frictions/deferred-tool-name-guessed.yml
+  - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
+  - layers/journal/content/current/frictions/github-mcp-tools-retired.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: kept trial territory apart
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on PR and verdict
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and review before the PR
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: scheduled run stayed in Skill scope
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Search failed-prose rules
+    denied: true
+  - type: general-purpose
+    task: Search failed-prose rules
+    durationSec: 60
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 10.1
+  - type: general-purpose
+    task: Probe guards.md on Sonnet
+    model: sonnet
+    durationSec: 122
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 3.2
+  - type: general-purpose
+    task: "Review: standards axis"
+    durationSec: 44
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 6
+  - type: general-purpose
+    task: "Review: spec axis"
+    durationSec: 51
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 5.9
+gitBranch: claude/practical-rubin-13p0ya
+entrypoint: remote_trigger
+cliVersion: 2.1.351
+trigger: prune-trial
+landedBy: Stop
