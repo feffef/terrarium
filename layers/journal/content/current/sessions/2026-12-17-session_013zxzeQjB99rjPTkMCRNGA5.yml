@@ -1,0 +1,205 @@
+schemaVersion: 1
+session: session_013zxzeQjB99rjPTkMCRNGA5
+startedAt: 2026-12-17T16:02:32Z
+endedAt: 2026-12-17T16:08:27Z
+kind: autonomous
+goal: "Visitor-loop run: three visitors review the Journal"
+status: completed
+outcome: "Journal focus reviewed; one tap-target bug filed as #4174, ideas and learnings logged"
+summary: "Scheduled visitor-loop run, focus journal (row 2 of the table). Built origin/main, served a production preview and sent a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet) through /t/journal. Nothing was human-instructed; the run is agent-initiated by its Routine. Yield: UI tester gave one confirmed bug group (tap targets under 24px that #4150 left: the Journal section row at 19px, 32 Skill links at 21px on /skills, the back link and ideas jump links at 17px), re-measured by me in the rendered page at 390px and filed as #4174; no open issue covered it. Content editor gave nine findings: five became ideas (stale /history, unexplained Persona names in digests, dormant-Skill 0/83 wording, 'diary' synonym, session anchor); the rest were dropped as already open (#4043 Seedling badge, #4160 skill what-it-does, #3948 jargon, #3888 titles and skip link, #4044 qa Space) or already logged (stats before story, slug titles). Blind visitor gave seven findings: the lede idea was already logged, the doubled session anchor was confirmed (one link on /t/journal/current has session-session_), the 278 small-target count was a false positive (inline links). Filter misses: the blind visitor and the editor both re-raised an idea logged on 12-14 although the blind one had no context file (expected). I did not check that Kevin, Karen and David are Blog Personas against the Blog Persona list; the editor asserted it. Visitor retros: the editor's context file had unresolved placeholders (skills/NAME, '+149 more pages'); the blind visitor's 16-page crawl was spent mostly on skill pages, never reaching archived digests or session logs. I did not verify the digest-vocabulary and archived-digest line-break findings in the rendered page, so I left them out of the ideas."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: Session closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch and git log before reading git-conventions.md; a hook only told me to read it afterwards. No harm, the commands were safe.
+    solution: Let CLAUDE.md's git read-first rule name fetch as exempt, or load the doc when a Skill starts with a fetch step.
+    severity: nit
+  - description: First gh api call (a pulls read) ran before github-integration.md was read; the hook flagged it only after the call.
+    solution: Make the visitor-loop Skill list the two docs it needs (github-integration, issue-tracker) at the top of step 4.
+    severity: nit
+  - description: "The provenance guard blocked my issue-filing gh api call twice: first for a shell variable in the body path, then because the first block meant the body file was never written (same command wrote it)."
+    solution: "Add to visitor-loop step 4: write the issue body with the Write tool first, then run gh api -F body=@ABSOLUTE_PATH alone."
+    severity: minor
+  - description: context.ts prints placeholders (skills/NAME, '+149 more pages') for a page family; the editor had to resolve real skill URLs itself.
+    solution: In .agents/skills/visitor-loop/scripts/context.ts print two real example URLs for each family.
+    severity: nit
+  - description: The blind visitor's 16-page crawl followed the first links it found, which were skill pages, so it never reached archived digests or session logs.
+    solution: In .claude/skills/visitor-loop/visitor-brief.md tell visitors to take at most three pages of any URL pattern.
+    severity: minor
+durationSec: 355
+models:
+  claude-sonnet-5-5: 57
+toolCounts:
+  Bash: 21
+  Skill: 3
+  Read: 1
+  ToolSearch: 1
+  Agent: 3
+  Write: 2
+  Edit: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR on a scheduled run"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on the issue body
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log through close-session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/visitor-loop/visitor-brief.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 60
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 11.8
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 69
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 15.3
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 58
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 11.4
+gitBranch: claude/lucid-heisenberg-1tgadp
+entrypoint: remote_trigger
+cliVersion: 2.1.351
+trigger: visitor-loop
+learnings:
+  - "#4150's tap-size claim covers /t/journal/current and /t/tinkerfund/prod only; Journal /skills, /skills/NAME, /ideas jump links and the section row still measure 17-21px at 390px (checked 2026-12-17, #4174). Inline prose links are exempt from the 24px rule, so a raw under-24px count overstates bugs."
+  - "The ADR-0017 guard reads a gh api -F body=@PATH file at call time: a path that needs a variable or a file created in the same command is refused, and a refused first call leaves no file behind. Write the file first with the Write tool."
+ideas:
+  - "[content editor, blind] /t/journal/current/history and the 'How it got this way' card on /t/journal/current: the page ends at 11 November while the Journal is dated mid-December, and the card says 'up to mid-November'. Add a line under the title saying later weeks are in the daily digests, with a link, and print the end date on the card, so a visitor does not read it as current."
+  - "[content editor] /t/journal/current/digests/2026-12-16 and nearby: digests say 'Kevin wrote up the fix, and Karen replied' without saying these are Blog Personas, and the names are not linked. Name the Blog and link each persona on first mention, so a reader knows who they are."
+  - "[content editor] /t/journal/current/skills/glassbox-lesson and the /skills rows for skills used in 0 of 83 sessions: the page shows '0/83 sessions' beside a month-old audit, which reads as a dead Skill. Say 'not run in the last 7 days; audited N days ago' when the audit is older than the window."
+  - "[content editor] /t/journal/current/skills (close-session and others): audit summaries say 'diary entry'; the glossary calls it a session log and retires 'Journal entry'. Reword the summaries to 'session log' so one record has one name."
+  - "[blind] /t/journal/current: every session link in the list is an in-page anchor like /t/journal/current#session-session_..., with the 'session-' prefix doubled, and a session has no URL of its own. Shorten the anchor, or give a log its own page, so a visitor can share one session."
+landedBy: Stop
