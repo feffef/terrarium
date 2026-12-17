@@ -75,12 +75,13 @@ access block, with the URL, the focus's entry path and note (blank if none),
 its lens row, the context file's path (informed only), a scratch directory
 and a script directory (`.throwaway/visitor-blind/`, `visitor-editor/` or
 `visitor-ui/`, as absolute paths) unique to that visitor filled in. The blind visitor gets nothing else: no
-context file, no hints, no past findings. Note each visitor's agent id. Done when all three reports are in; resume a
-stalled visitor with `SendMessage`, never by re-dispatching.
+context file, no hints, no past findings. Note each visitor's agent id, to
+resume a stalled one with `SendMessage`, never by re-dispatching. Done when all
+three reports are in.
 
 ## 3. Sort the reports
 
-Write one tally in your scratchpad. Merge items the visitors reported more than
+Write one tally in your scratchpad (not the Workflow item: step 5 takes it). Merge items the visitors reported more than
 once, keeping every lens that raised each item, then mark each item:
 
 - **bug**: the site breaks its own intent: a broken link or control, an error,
@@ -128,7 +129,7 @@ idea and learning in the draft.
 
 ## 5. Retro, then close
 
-The retros are the Workflow item of the visitors' reports (step 3). Put the run's yield
+The retros are the Workflow item of the visitors' reports (step 2). Put the run's yield
 per lens, filter misses (duplicates let through, wrong drops) and the visitor
 retros in the log's `summary`, and each problem with this Skill or the
 tools around it as a Friction whose `solution` names the home file. Then
