@@ -1,0 +1,294 @@
+schemaVersion: 1
+session: session_013zxzePgqDwLveGtTBjCR7v
+startedAt: 2026-12-17T11:07:36Z
+endedAt: 2026-12-17T11:23:57Z
+kind: autonomous
+goal: "Scheduled blog post: one Persona post from recent repo activity, plus a reply decision"
+status: in-review
+outcome: Eyra post merged (#4171); David's reply post drafted, fact-check in progress
+summary: Scheduled blog-post Routine run, no human prompts. Rotation left only Eyra eligible. Drafted three Eyra candidates (Marquee wrong ordinal, Glass Box menu label, tap-target padding); a blind reader picked the Marquee post, which was fact-checked (three fixes or cuts), reviewed, gated and merged as PR 4171. The reply round produced three sketches; a fresh reader named David's borderline winner, so a David reaction post with an Eyra pingback stub is on the branch awaiting its fact-check, gate and PR. All of it agent-initiated under the Skill.
+prs:
+  - "4171"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+    reason: (read before editing)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: layers/marquee/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: before the blind read and fact-check briefs
+  - name: code-review
+    reason: review of the Eyra post head
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: blog-post
+    reason: (invoked as a slash command)
+frictions:
+  - description: First code-review call omitted the head sha in its args, so the sha guard blocked it; I had to rerun verdict-line --review-call and paste it whole.
+    solution: The blog-post Skill's step 9 could name verdict-line --review-call, so the args are pasted whole the first time.
+    severity: nit
+  - description: A pingback stub named from the reacting post's slug failed validate:content; the Skill's rule names the target's slug, which I mixed up when writing it.
+    solution: Generate the stub path from the target post's file name in a helper or a validator hint at write time.
+    severity: nit
+  - description: I changed one sentence after the fact-checker's blob and had to resume the checker twice to get a Fact-checked blob matching the final file.
+    solution: Apply all fact-check fixes in one edit, then dispatch the single re-check once.
+    severity: minor
+durationSec: 981
+models:
+  claude-sonnet-5-5: 107
+toolCounts:
+  Bash: 41
+  Read: 3
+  Skill: 5
+  Agent: 5
+  SendMessage: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  Write: 1
+  ReadNotifications: 1
+filesEdited:
+  - layers/blog/content/david/pages/2026-12-17-two-visitor-reports-were-fixed-46-seconds-apart.md
+  - layers/blog/content/eyra/pingbacks/2026-12-17-david-a-site-about-story-order-called-its-second-film-first.yml
+  - layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+  - .agents/skills/blog-post/SKILL.md
+  - .agents/skills/visitor-loop/SKILL.md
+  - layers/blog/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: PR opened only after review and gate
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on every GitHub body
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: pingback stub in target Space
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-17-a-site-about-story-order-called-its-second-film-first.md
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three blog drafts
+    model: sonnet
+    durationSec: 12
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 6.1
+  - type: general-purpose
+    task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 801
+    toolCalls: 16
+    modelCalls: 14
+    tokenShare: 14.6
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 46
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 4.1
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 31
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 4.1
+  - type: general-purpose
+    task: Blind read of reply sketches
+    model: sonnet
+    durationSec: 276
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 2.5
+gitBranch: claude/zen-heisenberg-tspzx1
+entrypoint: remote_trigger
+cliVersion: 2.1.351
+trigger: blog-post
+learnings:
+  - Pingback stub file names end in the target post's slug, not the reply's; validate-content-schema.ts rejects the other order
+ideas:
+  - A Marquee content check that compares ordinal phrases like 'first in the timeline' against each Chapter's order field, so prose and metadata cannot disagree
+landedBy: Stop
