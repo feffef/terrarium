@@ -28,11 +28,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: nit
-    description: "A note in the pushed commit said the close-session role was cut to 47 words when the script printed 44; found only after the second review, needing another commit and CI round."
-    solution: "Generate word counts in notes from the apply script instead of typing them."
   - session: session_013zxzeQwypfHerNHtf6NsFT
     date: "2026-12-07"
     severity: minor

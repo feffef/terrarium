@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "Posted an own-read verdict on the ledger PR, then merge-pr refused it because the PR adds a new entry file; the Skill and pr-workflow do not say a ledger PR with a new entry needs code-review."
     solution: "pr-workflow could note that a ledger PR adding an entry file is not simple, or the Skill could say to run code-review when a new entry is created."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: minor
+    description: "merge-pr refused my own-read verdict on 4142 because the follow-up commit touched code; I needed another code-review round on a small comment and string change."
+    solution: "Decide at the follow-up commit whether it is simple, or ask the builder to fix review nits before the first push."

@@ -20,11 +20,6 @@ fixes:
     date: "2026-10-28"
     summary: "CLAUDE.md says to read a required doc whole if you can, no longer in one Read call: partial reads are encouraged against, not required."
 occurrences:
-  - session: session_013zxzeP4Si8iBK4C7zS6d57
-    date: "2026-12-02"
-    severity: nit
-    description: "Read only the first 150 lines of layers/glassbox/GLOSSARY.md before editing Glass Box pages, though tenant-glossary.md asks for its terms in full; the guard did not block."
-    solution: "Read the whole Tenant glossary with one Read before the first edit under the layer."
   - session: session_013zxzeTERLiCU7Gzxs92yCL
     date: "2026-12-09"
     severity: nit

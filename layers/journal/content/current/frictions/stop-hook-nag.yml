@@ -24,11 +24,6 @@ fixes:
     date: "2026-11-04"
     summary: "ADR-0003/0004 and pr-workflow.md: agents may push early and often, the PR opens only after review and the gate; git-conventions says to push when the Stop hook asks."
 occurrences:
-  - session: session_013zxzeRxqwdGXYmSEKezZ5X
-    date: "2026-12-02"
-    severity: nit
-    description: "The Stop hook asked to commit uncommitted changes while a writer subagent was still editing, which would have committed half-done work."
-    solution: "Make the hook skip when a subagent is running in the checkout."
   - session: session_013zxzeTFByLza6KGfM7mURe
     date: "2026-12-04"
     severity: nit
@@ -89,3 +84,8 @@ occurrences:
     severity: minor
     description: "The Stop hook demanded a push mid-run while claim-check agents were still running, so I committed a work-in-progress commit that later sat in the PR history."
     solution: "Let the hook skip while background subagents are pending, or say a scheduled run may commit WIP."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: minor
+    description: "The Stop hook demanded a push of three branches mid-run, before their review and gate, against the Skill's push-after-gate order; I pushed early (ADR-0003 allows it)."
+    solution: "Let the hook skip worktree branches named in an active clear-backlog run, or say in section 4 that early pushes are fine."

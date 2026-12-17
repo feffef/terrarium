@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRvus1zEAfrkw12ymR
-    date: "2026-12-02"
-    severity: minor
-    description: "The blind visitor's crawl spent its page budget on ?tag= variants and had to be redone; the brief has no way to tell filter variants from distinct pages."
-    solution: "In .agents/skills/visitor-loop/visitor-brief.md say: count a page as distinct only by its path; skip ?query variants (tag, view)."
   - session: session_013zxzeSpq1XUaNowBYKM1r8
     date: "2026-12-03"
     severity: minor
@@ -98,3 +93,8 @@ occurrences:
     severity: minor
     description: "Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report."
     solution: "Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: minor
+    description: "visitor-brief.md says to save each page's links to its own file without dedupe; the blind visitor's index file hit 1,546 lines and its Read was truncated."
+    solution: "In .agents/skills/visitor-loop/visitor-brief.md, say to save links deduplicated, one line each."

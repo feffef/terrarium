@@ -18,3 +18,8 @@ occurrences:
     severity: minor
     description: "The prune script step deleted six entries including the accepted owner-pick-applied-too-broadly and left a dangling see: in main-moved-while-pr-open, which I repaired by hand."
     solution: "Fix prune-friction-ledger.ts to keep accepted and referenced entries (issue 4119)."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: minor
+    description: "The ledger prune deleted six entries; review-call-sha-guard-denial keeps a ref naming the deleted merge-pr-review-args-refusal, and its fix PR 3591 is recorded nowhere; two reviewers flagged it, I judged it allowed."
+    solution: "Have prune carry a deleted original's fixes into the entry whose ref names it, as issue 4119 asks."

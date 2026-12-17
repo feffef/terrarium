@@ -15,16 +15,6 @@ notes: |-
   2026-12-14 design: no change dropped: hint is PostToolUse by design; sessions read the ADRs once hinted and the edit proved right; guard or rule-path change is Human-only
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
 occurrences:
-  - session: session_013zxzePpGCnGwprqKNaWNzt
-    date: "2026-12-02"
-    severity: nit
-    description: "Edited the glassbox-curate Skill before reading ADR-0005 and ADR-0027, which the post-edit hook then demanded; the edits were already consistent."
-    solution: "Name ADR-0005 in the prune-trial Skill's step 3, or load the ADR rule on first read of a Skill."
-  - session: session_013zxzeSxyedwqaPJSYYysAn
-    date: "2026-12-02"
-    severity: minor
-    description: "Retro, builder: PostToolUse read-in-full notices for ADR-0005/0015/0021/0029 fired after nearly every path-repoint edit; gh issue view 3868 failed 403 so the issue comment was never read."
-    solution: "Brief should give gh api repos/OWNER/REPO/issues/N/comments; hooks could skip pure path-string edits (unverified)."
   - session: session_013zxzeSgF5PfTZNKKh6o7Pf
     date: "2026-12-03"
     severity: nit
@@ -105,3 +95,13 @@ occurrences:
     severity: nit
     description: "A hook asked for the full ADR-0012 read after a blog edit; I only counted its words and moved on, since the edit was a gloss."
     solution: "Read the ADR when the hook says so, or make the hook skip posts that are not reactions."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: minor
+    description: "Post-edit hooks asked me to read ADRs 0021, 0005, 0015 and 0027 after I had already edited; I read them afterwards and found the edits right."
+    solution: "Have the audit-docs Skill say to read the governing ADR before the first edit of a governed file."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: nit
+    description: "Builders skipped the ADR reads their post-edit hooks asked for (they said so); the edits were wording-only so no harm, but the review did not check it."
+    solution: "Let the hook say which ADR text matters, or drop it for wording-only edits."

@@ -26,21 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeQvP65LvkFQhj7aneq
-    date: "2026-12-02"
-    severity: minor
-    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; I read it and retried."
-    solution: "The digest Skill step 3 could name dispatch-subagents before the fact-check spawn."
-  - session: session_013zxzeP4Si8iBK4C7zS6d57
-    date: "2026-12-02"
-    severity: minor
-    description: "Dispatched the Scout subagent before reading dispatch-subagents, which CLAUDE.md requires first; the dispatch-read guard denied the call once."
-    solution: "Read dispatch-subagents before writing any brief; the skill's own trigger line already says so."
-  - session: session_013zxzePpGCnGwprqKNaWNzt
-    date: "2026-12-02"
-    severity: nit
-    description: "Dispatched the first subagent before reading dispatch-subagents; the guard blocked the call and I read the Skill then."
-    solution: "Read dispatch-subagents at the start of a prune-trial run, since §2 and §4 always dispatch."
   - session: session_013zxzeNYn18EaafJDwrNHe9
     date: "2026-12-03"
     severity: minor
@@ -166,3 +151,13 @@ occurrences:
     severity: minor
     description: "All 15 first subagent calls were denied by the dispatch-read guard because audit-skills SKILL.md does not name dispatch-subagents; one round trip lost."
     solution: "Name dispatch-subagents in audit-skills step 1 and 2, as the dispatch-subagents audit also proposes."
+  - session: session_013zxzeQmLcCUgtejDEMfTeg
+    date: "2026-12-16"
+    severity: nit
+    description: "First Scout Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents yet, though CLAUDE.md says to read it before a brief."
+    solution: "Read dispatch-subagents right after the Skill's step naming a background subagent, before writing the brief."
+  - session: session_013zxzeRhC6pors35RgCgA8V
+    date: "2026-12-17"
+    severity: nit
+    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; digest SKILL.md does not name it."
+    solution: "Name dispatch-subagents in the digest Skill's fact-check step."

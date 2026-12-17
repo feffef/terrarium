@@ -29,16 +29,6 @@ fixes:
     date: "2026-12-08"
     summary: "Journal qa Space of fixtures for frictions and skills; the Journal e2e tests that read live content now read /t/journal/qa/..., so pruning and archive sweeps cannot fail the gate."
 occurrences:
-  - session: session_013zxzeQvP65LvkFQhj7aneq
-    date: "2026-12-02"
-    severity: moderate
-    description: "The archive sweep reduced the Friction Ledger's severe clusters to 9, failing two journal e2e tests that need more than 10; found only at gate time and it blocked self-merge."
-    solution: "Make those tests not depend on live content counts (seed fixtures), or have the sweep check them; for a human to decide."
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: moderate
-    description: "main's own gate was already red (journal.spec.ts Friction Ledger tests), so the scoped gate failed on a reason outside the diff and the PR could not self-merge."
-    solution: "Fix main's red e2e (issue 3850 covers the digest side); the Skill's step 6 could say to check main's gate before the review round."
   - session: session_013zxzeSok2tYyeaZHHFyqnm
     date: "2026-12-05"
     severity: major

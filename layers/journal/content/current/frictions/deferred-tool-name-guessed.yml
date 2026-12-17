@@ -15,3 +15,8 @@ occurrences:
     severity: nit
     description: "Called Monitor by name through ToolSearch-less misfire, which errored; wasted a call."
     solution: "None needed beyond loading deferred tools first."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: nit
+    description: "I called Monitor with a placeholder command and no schema loaded, which errored and wasted a call."
+    solution: "Load deferred tools with ToolSearch before calling them."

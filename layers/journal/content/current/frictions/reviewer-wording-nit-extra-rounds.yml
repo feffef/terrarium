@@ -8,6 +8,8 @@ related:
     rule: That entry is a review round on a tiny push costing more than it found; here reviewers disagreed on wording and each fix drew a new round.
   - entry: fact-check-blob-resign-rounds
     rule: That entry is re-signing the fact-check blob after each fix; here reviewers contradicted each other on wording.
+notes: |-
+  2026-12-17 design: a wording-nit tolerance clause in pr-workflow.md step 4 dropped: step 4 is open Prune Trial territory (2026-12-15-pr-workflow-simple-change), 'review each fix' is deliberate, code-review is installed; revisit at 3 occurrences once the trial closes
 occurrences:
   - session: session_013zxzeQBpz4yooES6A5WcmA
     date: "2026-12-13"

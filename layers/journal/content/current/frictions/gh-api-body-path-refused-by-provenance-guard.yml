@@ -22,51 +22,6 @@ fixes:
     date: "2026-12-08"
     summary: "The provenance guard now says a gh api body file does not exist yet (ENOENT only), so a file written in the same command is named as the cause; other read errors keep 'could not be read'."
 occurrences:
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: nit
-    description: "Passed a shell variable path as the gh api body file; the provenance guard blocked it until I used a literal absolute path."
-    solution: "Name the literal-path rule in the audit-skills issue-filing step."
-  - session: session_013zxzeNXyPEuBn2xVpZT89c
-    date: "2026-12-02"
-    severity: nit
-    description: "I put a shell variable in the -F body=@ path of gh api; the provenance guard blocked the call and I had to retype the absolute path."
-    solution: "Use the literal absolute path in the first call, as github-integration.md says."
-  - session: session_013zxzePPFJPXnYYrzMk2QFb
-    date: "2026-12-02"
-    severity: nit
-    description: "gh api comment body path built with a shell variable was blocked by the provenance guard; retried with a literal path."
-    solution: "github-integration.md could say the -F body=@path must be literal, no variables."
-  - session: session_013zxzeP4Si8iBK4C7zS6d57
-    date: "2026-12-02"
-    severity: nit
-    description: "Wrote the PR body with a heredoc in the same Bash call as gh api; the provenance guard refused it, so the body went through the Write tool and a later call."
-    solution: "Write the body file in an earlier call, as github-integration.md says."
-  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
-    date: "2026-12-02"
-    severity: nit
-    description: "The provenance guard refused gh api -F body=@file when the file was written by a heredoc in the same Bash call, then again after the Bash call was blocked; the Write tool plus a separate call worked."
-    solution: "github-integration.md already says to write the file in an earlier call; the heredoc-in-same-command case could be named."
-  - session: session_013zxzePpGCnGwprqKNaWNzt
-    date: "2026-12-02"
-    severity: nit
-    description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
-    solution: "prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call."
-  - session: session_013zxzeRvus1zEAfrkw12ymR
-    date: "2026-12-02"
-    severity: minor
-    description: "My gh api issue call was blocked by the provenance guard because the body file was written in the same command (the blocked command never wrote it), costing three calls."
-    solution: "In .agents/skills/visitor-loop/SKILL.md step 4 and docs/agents/github-integration.md: with no MCP tools, write the body with Write first, then call gh api -F body=@file alone."
-  - session: session_013zxzeNa3QGYceLJstkau2C
-    date: "2026-12-02"
-    severity: minor
-    description: "First gh api issue post used a shell variable for the body path and was blocked by the provenance guard; reposted with literal paths, one call per issue."
-    solution: "Harvest step 4 should say to use a literal body path with gh api when MCP tools are absent (held by an open issue on GitHub instructions without the tools)."
-  - session: session_013zxzeSxyedwqaPJSYYysAn
-    date: "2026-12-02"
-    severity: minor
-    description: "Two PR-creation calls built the body in a shell variable; the provenance guard failed closed and told me to use MCP tools that do not exist here."
-    solution: "Land the #3872 wording and re-read the inline -f body recipe in github-integration.md before the first gh api write."
   - session: session_013zxzeRi9eu6QbqyeCxNGt3
     date: "2026-12-03"
     severity: nit
@@ -372,3 +327,33 @@ occurrences:
     severity: nit
     description: "The first gh api call used a body file written in the same command and the provenance guard blocked it; I wrote the file first."
     solution: "None needed; the guard's message named the fix."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: minor
+    description: "The provenance guard refused gh api comments whose body path used a shell variable; I had to repeat with literal paths, one call per post."
+    solution: "Say in pr-workflow.md recipe step 4 that the body path must be literal."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: nit
+    description: "Wrote the verdict body file and ran gh api in one Bash command; provenance guard blocked it as the file did not exist yet."
+    solution: "Write the body with the Write tool, then run gh api alone, as github-integration.md says."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: nit
+    description: "The provenance guard blocked my first gh api call because the body file was written in the same command; I rewrote it with Write and ran gh api alone."
+    solution: "docs/agents/github-integration.md: state up front that the body file must exist before the gh api call, never in the same command."
+  - session: session_013zxzePJSLALVFRGTgnRMv3
+    date: "2026-12-16"
+    severity: nit
+    description: "Wrote the PR body with a heredoc and ran gh api in the same Bash call; the provenance guard blocked it and I rewrote with Write."
+    solution: "pr-workflow.md could say to write the body with Write before the gh api call."
+  - session: session_013zxzeSGXZuW1UVhuGV3z2a
+    date: "2026-12-16"
+    severity: minor
+    description: "Provenance guard blocked gh api whose body path came through a shell variable; redone with literal absolute paths in separate calls."
+    solution: "harvest step 4 could say each gh api call needs a literal path."
+  - session: session_013zxzeSeNiobFdAML6psWNy
+    date: "2026-12-17"
+    severity: minor
+    description: "The provenance guard blocked gh api three times: a shell-variable body path twice and a body file written in the same command once."
+    solution: "Repeat the literal-path and write-first rule in the audit-skills step 4 and 6 text, where the issue and PR posts are made."

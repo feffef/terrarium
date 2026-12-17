@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-15"
     summary: "glassbox-curate step 7.3: read newly linked guide pages before completing pagesRead"
 occurrences:
-  - session: session_013zxzeRxqwdGXYmSEKezZ5X
-    date: "2026-12-02"
-    severity: minor
-    description: "Run 1's pagesRead omitted pages the changed page links; the Spec reviewer caught it after the review, costing a read round."
-    solution: "Step 3 could list the pages a focus page links so they are read up front."
   - session: session_013zxzeQjNnfCJkWS5pB4rbc
     date: "2026-12-03"
     severity: minor

@@ -15,11 +15,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzePpGCnGwprqKNaWNzt
-    date: "2026-12-02"
-    severity: nit
-    description: "Three guard blocks cost a retry each: code-review args without the head sha, a background command that also used &, and a PR body file written in the same command."
-    solution: "prune-trial §5 could say to paste verdict-line --review-call whole and to write the PR body in a separate call."
   - session: session_013zxzeQvp7tSpnAEgxZtun5
     date: "2026-12-05"
     severity: nit
@@ -100,3 +95,8 @@ occurrences:
     severity: nit
     description: "Chained a background gate with a text-level ampersand and run_in_background, then a foreground sleep; both guards blocked."
     solution: "Use run_in_background alone and end the turn; the guard messages were clear."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: nit
+    description: "A background gate command that also ended in a bare ampersand was blocked by the double-background guard; I resent it plainly."
+    solution: "None needed; the guard message was clear."

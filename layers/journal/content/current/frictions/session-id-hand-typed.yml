@@ -11,16 +11,6 @@ notes: |-
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
 occurrences:
-  - session: session_013zxzeRxqwdGXYmSEKezZ5X
-    date: "2026-12-02"
-    severity: nit
-    description: "I wrote a wrong session id in the first run entry and had to fix it before commit."
-    solution: "Have orient.ts print the run entry already filled in so it is pasted, not retyped."
-  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
-    date: "2026-12-02"
-    severity: nit
-    description: "I typed a wrong session id in my first commit trailer; the commit hook silently corrected it, so I could not tell the trailer check would have caught it."
-    solution: "Copy the id from the system prompt attribution line, as ADR-0017 says."
   - session: session_013zxzeRi9eu6QbqyeCxNGt3
     date: "2026-12-03"
     severity: nit
@@ -111,3 +101,13 @@ occurrences:
     severity: nit
     description: "Typed another session's id into a draft issue comment header from memory; caught before posting and fixed through get_session."
     solution: "Copy the id from the Claude-Session trailer or get_session, never from an audit report."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: nit
+    description: "Typed the session id wrongly in the commit trailer and PR body header; the commit hook corrected the trailer, the PR body needed a sed fix."
+    solution: "Copy the id from the system-prompt attribution line instead of retyping it."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: nit
+    description: "I put a made-up session id in a commit message file; the commit-msg hook replaced it, so nothing landed wrong."
+    solution: "Copy the id from the system prompt's attribution block, or omit the trailer line and let the hook add it."

@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "Five gate:scoped runs at once made the load-sensitive heredoc linear-time test in shell-reads.spec.ts fail on the harvest branch; I reran it alone."
     solution: "Launch gates two at a time as dispatch-subagents says, or make that timing assertion robust under load."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: minor
+    description: "The flaky heredoc perf test in tests/unit/shell-reads.spec.ts failed the #4113 gate once (a content-only change), costing a ten-minute rerun."
+    solution: "Loosen or deflake the timing assertion; it fails under a loaded container with two gates running."

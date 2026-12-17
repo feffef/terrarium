@@ -41,3 +41,8 @@ occurrences:
     severity: nit
     description: "check-states.ts flagged two ordinary phrases (a closed issue cited near an open one) as state mismatches; I reworded both."
     solution: "Known: make check-states skip a state word that is not adjacent to the number it names."
+  - session: session_013zxzeSeNiobFdAML6psWNy
+    date: "2026-12-17"
+    severity: nit
+    description: "check-states flagged three ordinary-prose mentions (merged, open) next to issue numbers in notes, needing rewording and two reruns."
+    solution: "Tighten the check to claims that name the number directly, or list its triggers in step 4."

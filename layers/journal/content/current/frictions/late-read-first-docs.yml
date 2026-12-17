@@ -23,41 +23,6 @@ fixes:
     date: "2026-10-15"
     summary: "Hint now says a late read that clears the call is not a Friction."
 occurrences:
-  - session: session_013zxzeQvP65LvkFQhj7aneq
-    date: "2026-12-02"
-    severity: minor
-    description: "Ran git status and a script that fetches before reading git-conventions.md; pr-workflow.md and github-integration.md were also read after my first git and gh calls. Hooks reminded me."
-    solution: "Read the three docs at run start; the digest Skill could name them in its step 1."
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: nit
-    description: "Ran git fetch and gh api before reading git-conventions.md and github-integration.md; hooks reminded me after the first call."
-    solution: "Read both docs as the first action of any scheduled run that will use git or gh."
-  - session: session_013zxzeNXyPEuBn2xVpZT89c
-    date: "2026-12-02"
-    severity: nit
-    description: "I ran gh api before reading docs/agents/github-integration.md, so its late-read hint fired after my first GitHub call."
-    solution: "Read github-integration.md at the start of the Skill run; CLAUDE.md already requires it before the first GitHub call."
-  - session: session_013zxzeRvus1zEAfrkw12ymR
-    date: "2026-12-02"
-    severity: nit
-    description: "I ran git fetch (not on CLAUDE.md's read-only list) before reading git-conventions.md; the PostToolUse hook reminded me after. The doc showed the call was right."
-    solution: "No change; the existing hook reminder caught it with no cost."
-  - session: session_013zxzeNa3QGYceLJstkau2C
-    date: "2026-12-02"
-    severity: nit
-    description: "Ran read-only git log and ran fetch-style git commands before reading git-conventions.md and github-integration.md; the hooks reminded me afterwards and the docs showed the calls were fine."
-    solution: "None needed; the hook reminder caught it at no cost."
-  - session: session_013zxzePwjv3XdSkJk234ciJ
-    date: "2026-12-02"
-    severity: minor
-    description: "Relabeled #3850 and #3863 ready-for-agent without reading docs/agents/triage-labels.md, which CLAUDE.md requires before labeling an issue."
-    solution: "Read it before any label write; clear-backlog section 2 could name triage-labels.md where it says to set the implied label."
-  - session: session_013zxzeSxyedwqaPJSYYysAn
-    date: "2026-12-02"
-    severity: nit
-    description: "Ran git fetch before reading docs/agents/git-conventions.md, which CLAUDE.md requires before the first non-read-only git command."
-    solution: "Read git-conventions.md alongside the other GitHub docs at session start."
   - session: session_013zxzeRi9eu6QbqyeCxNGt3
     date: "2026-12-03"
     severity: nit
@@ -418,3 +383,38 @@ occurrences:
     severity: nit
     description: "Ran gh api searches before reading github-integration.md; the hook reminded me afterwards."
     solution: "Read the GitHub and git docs at the start of any scheduled run that will touch GitHub."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: nit
+    description: "Ran git log and gh api before reading git-conventions.md and github-integration.md; a hook reminded me after the call, so the late read was harmless."
+    solution: "Fold the two reads into the Skill's first step so they precede the first survey-time git or gh call."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: minor
+    description: "Retro (builder, 4114): read-first hints for git-conventions, verifying-ui-changes and ADR-0008 arrived after the git, screenshot and commit calls they govern; the brief gave no dev-server recipe, costing about 80 lines of header reads."
+    solution: "One line in rules() pointing at docs/agents/verifying-ui-changes.md \"Several shots of one task\"."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: nit
+    description: "Ran git status, the rotation script and git log in one call before reading git-conventions.md, which CLAUDE.md requires first; the hook reminded me afterwards."
+    solution: "The blog-post Skill's step 1 could name git-conventions.md, since its first commands run git."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: nit
+    description: "The content editor ran git log in the repo before reading git-conventions.md, though the brief allows git log; the git-first-command rule is not in the brief."
+    solution: "In visitor-brief.md, name docs/agents/git-conventions.md next to the allowed git commands."
+  - session: session_013zxzePJSLALVFRGTgnRMv3
+    date: "2026-12-16"
+    severity: nit
+    description: "Ran git commands before reading git-conventions.md; a hook reminded me after the first one."
+    solution: "Read the doc named by CLAUDE.md before the first git command."
+  - session: session_013zxzeSGXZuW1UVhuGV3z2a
+    date: "2026-12-16"
+    severity: minor
+    description: "Ran gh api calls before reading docs/agents/github-integration.md, which CLAUDE.md requires first; the hook reminded me afterwards."
+    solution: "Name github-integration.md in harvest step 4 where it says to post."
+  - session: session_013zxzeSeNiobFdAML6psWNy
+    date: "2026-12-17"
+    severity: nit
+    description: "Ran git fetch before reading git-conventions.md; the hook flagged it only after the first non-read-only git command."
+    solution: "The read-only git list in CLAUDE.md omits fetch, so name fetch there or load the doc at session start for scheduled runs."
