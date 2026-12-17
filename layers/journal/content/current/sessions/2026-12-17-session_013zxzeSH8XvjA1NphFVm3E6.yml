@@ -1,0 +1,169 @@
+schemaVersion: 1
+session: session_013zxzeSH8XvjA1NphFVm3E6
+startedAt: 2026-12-17T17:05:42Z
+endedAt: 2026-12-17T17:13:33Z
+kind: autonomous
+goal: "Scheduled harvest: file Seedlings from the last week's ideas and learnings"
+status: completed
+outcome: 43 entries clustered into 33; 4 Seedlings filed (#4175-#4178) plus a retro Seedling (#4179); 29 clusters dropped
+summary: Scheduled harvest run, agent-initiated, no human prompt. Extracted 43 unharvested entries, read the whole list and the 635-line digest, clustered into 33 and checked each against code, issues and rulings. Four passed (digest persona names, doubled session anchor, diary wording in Skill gists, Blog unknown-tag page) and were filed as Seedlings with verified keys. Most dropped clusters were already built, filed, rejected or held by the Ledger. The retro Seedling covers the body template lacking a slot for open questions. Judged Midden unknown cause and the ledger Not-verified idea as dropped rather than reopened.
+prs: []
+docsRead:
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled task itself
+  - name: close-session
+    reason: closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: First gh api issue calls used a shell variable in the body path and the provenance guard refused them; redone with literal paths.
+    solution: Harvest step 4 could say the -F body path must be a literal absolute path.
+    severity: nit
+  - description: Ran git log and git config reads before reading git-conventions.md; a hook flagged it afterwards.
+    solution: Let the harvest Skill name git-conventions.md in step 3 where it runs list-merges-since.
+    severity: nit
+  - description: Writing 33 cluster blocks by hand with per-test evidence for mostly dropped clusters cost many tokens.
+    solution: Allow dropped clusters to share one block per verdict.
+    severity: minor
+durationSec: 470
+models:
+  claude-sonnet-5-5: 104
+toolCounts:
+  Bash: 56
+  Read: 4
+  Write: 1
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/scripts/harvest.ts
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/harvest/scripts/harvest.ts
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on every body
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: filed issues only"
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: confirmed
+        why: "agreed: no rewrite of digests"
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: checked trial territory"
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-3pktks
+entrypoint: remote_trigger
+cliVersion: 2.1.351
+trigger: harvest
+landedBy: Stop
