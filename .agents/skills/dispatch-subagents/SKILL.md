@@ -35,7 +35,7 @@ every `{…}` filled, every path real and repo-relative, every value copied from
 its source, never from memory. Paste in what you already hold (counts, fetched
 sources, a named file); for a review give the path of a draft to `Read`, never
 its content, and scope a blind reviewer to named paths. Name the relevant ADR
-for routing or architecture work. Give a size ceiling for a "simple" fix
+for routing or architecture work. Give a size ceiling for a small fix
 ("under ~50 lines, one new test") and have the agent report back rather than
 exceed it. Include CLAUDE.md's "Every subagent brief" asks. Let it refuse a
 listed item with proof; a proven refusal is a finding about the list, so don't
