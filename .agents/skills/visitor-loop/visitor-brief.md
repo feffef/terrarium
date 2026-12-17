@@ -58,6 +58,9 @@ Report, in this order:
    would care`.
 4. **Hard-won**: anything that took you several attempts to find or work out,
    and what finally worked. Write "none" if nothing did.
+5. **Workflow** (not the site): in at most 4 lines, what in your instructions
+   (brief, context file, scripts) made your visit slower or less reliable, and
+   the one change you would make, naming its home file; or `NOTHING`.
 
 Give every count, id or claim about the code its source (URL, file:line or
 command), or mark it unverified. Be candid and specific; under 900 words.

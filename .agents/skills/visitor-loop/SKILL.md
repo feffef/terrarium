@@ -75,8 +75,7 @@ access block, with the URL, the focus's entry path and note (blank if none),
 its lens row, the context file's path (informed only), a scratch directory
 and a script directory (`.throwaway/visitor-blind/`, `visitor-editor/` or
 `visitor-ui/`, as absolute paths) unique to that visitor filled in. The blind visitor gets nothing else: no
-context file, no hints, no past findings. Note each visitor's agent id for
-step 5. Done when all three reports are in; resume a
+context file, no hints, no past findings. Note each visitor's agent id. Done when all three reports are in; resume a
 stalled visitor with `SendMessage`, never by re-dispatching.
 
 ## 3. Sort the reports
@@ -129,11 +128,7 @@ idea and learning in the draft.
 
 ## 5. Retro, then close
 
-Run the retro: send each visitor, by agent id, "Read-only: change no files.
-Say nothing about the site; only about the workflow around your visit. In at
-most 4 lines: what in your instructions (brief, context file, scripts) made
-your visit slower or less reliable, and the one change you would make, naming
-its home file; or `NOTHING`. Give each claim its source." Put the run's yield
+The retros are the Workflow item of the visitors' reports (step 3). Put the run's yield
 per lens, filter misses (duplicates let through, wrong drops) and the visitor
 retros in the log's `summary`, and each problem with this Skill or the
 tools around it as a Friction whose `solution` names the home file. Then
