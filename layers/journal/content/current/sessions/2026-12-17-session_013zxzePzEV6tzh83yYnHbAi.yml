@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzePzEV6tzh83yYnHbAi
 startedAt: 2026-12-17T02:06:55Z
-endedAt: 2026-12-17T02:30:03Z
+endedAt: 2026-12-17T02:34:01Z
 kind: autonomous
 goal: "Scheduled run: turn recent session Frictions into ledger updates and fixes"
-status: in-review
-outcome: Ledger PR and the visitor-loop fix merged; closing ledger PR in review
-summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 48 window occurrences to the Friction Ledger across 29 entries, recorded fixes #4146 and #4152, and reset one stale tracked entry. No regression reached moderate, so no regression issue was filed. I picked two never-fixed entries. A design agent recommended dispatching resumed-agent-repeats-report-on-retro (move the visitor retro into the report so no resume is needed) and dropping reviewer-wording-nit-extra-rounds (its only home, pr-workflow.md step 4, is open Prune Trial territory). I marked the first tracked, noted the second as dropped, ran the default prune, got code-review and the scoped gate green, and merged the ledger PR 4166. A Sonnet agent built the visitor-loop fix; two code-review rounds produced three small fixes. PR 4167 then merged after green CI; a closing ledger PR records it and waits on its gate. The default prune deleted claim-of-fix-not-rendered together with its recorded fixes, the known #4119 bug. All work was agent-initiated under the schedule."
+status: completed
+outcome: Ledger PR, the visitor-loop fix and the closing ledger PR all merged
+summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 48 window occurrences to the Friction Ledger across 29 entries, recorded fixes #4146 and #4152, and reset one stale tracked entry. No regression reached moderate, so no regression issue was filed. I picked two never-fixed entries. A design agent recommended dispatching resumed-agent-repeats-report-on-retro (move the visitor retro into the report so no resume is needed) and dropping reviewer-wording-nit-extra-rounds (its only home, pr-workflow.md step 4, is open Prune Trial territory). I marked the first tracked, noted the second as dropped, ran the default prune, got code-review and the scoped gate green, and merged the ledger PR 4166. A Sonnet agent built the visitor-loop fix; two code-review rounds produced three small fixes. PR 4167 then merged after green CI; a closing ledger PR (#4168) recorded it and merged after its gate. The default prune deleted claim-of-fix-not-rendered together with its recorded fixes, the known #4119 bug. All work was agent-initiated under the schedule."
 prs:
   - "4166"
   - "4167"
+  - "4168"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -80,17 +81,20 @@ frictions:
   - description: The default prune deleted claim-of-fix-not-rendered, an open entry with recorded fixes, so its fix history for regression detection is gone.
     solution: "Land the open #4119 Seedling so prune keeps entries that carry fixes."
     severity: minor
-durationSec: 1388
+  - description: Two code-review rounds on a 15-line Skill edit and a third on a five-line ledger status change each spawned two agents, costing more than they found (line-length nits).
+    solution: Let a ledger-only status commit and a follow-up that applies review findings take the own-read path in pr-workflow.md.
+    severity: minor
+durationSec: 1626
 models:
-  claude-sonnet-5-5: 148
+  claude-sonnet-5-5: 164
 toolCounts:
   Read: 8
-  Bash: 45
+  Bash: 48
   Agent: 13
-  Skill: 7
-  Write: 6
+  Skill: 9
+  Write: 7
   mcp__Claude_Code_Remote__subscribe_pr_activity: 3
-  ReadNotifications: 4
+  ReadNotifications: 6
   ToolSearch: 1
   SendMessage: 1
   Edit: 1
@@ -492,68 +496,68 @@ subagents:
     durationSec: 286
     toolCalls: 25
     modelCalls: 20
-    tokenShare: 12.7
+    tokenShare: 11.6
   - type: general-purpose
     task: Design fixes for two picks
     durationSec: 391
     toolCalls: 10
     modelCalls: 10
-    tokenShare: 4.1
+    tokenShare: 3.7
   - type: general-purpose
     task: "Review ledger diff: Standards"
     durationSec: 49
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: general-purpose
     task: "Review ledger diff: Spec"
     durationSec: 49
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.7
   - type: general-purpose
     task: Build visitor-loop retro doc fix
     model: sonnet
     durationSec: 347
     toolCalls: 22
     modelCalls: 16
-    tokenShare: 5.5
+    tokenShare: 5
   - type: general-purpose
     task: "Review retro fix: Standards"
     durationSec: 72
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: "Review retro fix: Spec"
     durationSec: 62
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: "Review retro fix final: Standards"
     durationSec: 184
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: "Review retro fix final: Spec"
     durationSec: 182
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: "Review closing ledger: Standards"
     durationSec: 433
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: "Review closing ledger: Spec"
     durationSec: 425
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.5
+    tokenShare: 1.4
 gitBranch: claude/eager-ptolemy-7a0s9b
 entrypoint: remote_trigger
 cliVersion: 2.1.351
