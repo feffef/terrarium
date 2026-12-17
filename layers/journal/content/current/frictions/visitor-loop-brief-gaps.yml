@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report."
     solution: "Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: minor
+    description: "visitor-brief.md says to save each page's links to its own file without dedupe; the blind visitor's index file hit 1,546 lines and its Read was truncated."
+    solution: "In .agents/skills/visitor-loop/visitor-brief.md, say to save links deduplicated, one line each."

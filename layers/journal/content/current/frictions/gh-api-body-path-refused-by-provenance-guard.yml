@@ -372,3 +372,33 @@ occurrences:
     severity: nit
     description: "The first gh api call used a body file written in the same command and the provenance guard blocked it; I wrote the file first."
     solution: "None needed; the guard's message named the fix."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: minor
+    description: "The provenance guard refused gh api comments whose body path used a shell variable; I had to repeat with literal paths, one call per post."
+    solution: "Say in pr-workflow.md recipe step 4 that the body path must be literal."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: nit
+    description: "Wrote the verdict body file and ran gh api in one Bash command; provenance guard blocked it as the file did not exist yet."
+    solution: "Write the body with the Write tool, then run gh api alone, as github-integration.md says."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: nit
+    description: "The provenance guard blocked my first gh api call because the body file was written in the same command; I rewrote it with Write and ran gh api alone."
+    solution: "docs/agents/github-integration.md: state up front that the body file must exist before the gh api call, never in the same command."
+  - session: session_013zxzePJSLALVFRGTgnRMv3
+    date: "2026-12-16"
+    severity: nit
+    description: "Wrote the PR body with a heredoc and ran gh api in the same Bash call; the provenance guard blocked it and I rewrote with Write."
+    solution: "pr-workflow.md could say to write the body with Write before the gh api call."
+  - session: session_013zxzeSGXZuW1UVhuGV3z2a
+    date: "2026-12-16"
+    severity: minor
+    description: "Provenance guard blocked gh api whose body path came through a shell variable; redone with literal absolute paths in separate calls."
+    solution: "harvest step 4 could say each gh api call needs a literal path."
+  - session: session_013zxzeSeNiobFdAML6psWNy
+    date: "2026-12-17"
+    severity: minor
+    description: "The provenance guard blocked gh api three times: a shell-variable body path twice and a body file written in the same command once."
+    solution: "Repeat the literal-path and write-first rule in the audit-skills step 4 and 6 text, where the issue and PR posts are made."

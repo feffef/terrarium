@@ -152,3 +152,13 @@ occurrences:
     severity: nit
     description: "A foreground sleep to wait for visitors was blocked by the harness; waiting needed ending the turn instead."
     solution: "State in visitor-loop SKILL.md step 2 that completion notifications wake the run, so no waiting command is needed."
+  - session: session_013zxzeQmLcCUgtejDEMfTeg
+    date: "2026-12-16"
+    severity: nit
+    description: "ScheduleWakeup call to wait for subagents was blocked: it is valid only in /loop sessions. Subagents notify on completion anyway."
+    solution: "The glassbox-update Skill could say a run waits on subagent notifications and never schedules a wakeup."
+  - session: session_013zxzeRhC6pors35RgCgA8V
+    date: "2026-12-17"
+    severity: nit
+    description: "A foreground sleep-and-poll for CI hit the 120s tool timeout and moved to the background, wasting a call; the gate comment woke me anyway."
+    solution: "End the turn after subscribing; the subscription delivers the green gate."

@@ -126,3 +126,8 @@ occurrences:
     severity: nit
     description: "My clear-backlog note said no run in the window although the scorecard lists four earlier uses; only the Spec reviewer caught it."
     solution: "Say which window the data file's Runs section covers (three days) versus the scorecard's seven."
+  - session: session_013zxzeRhC6pors35RgCgA8V
+    date: "2026-12-17"
+    severity: minor
+    description: "My first draft carried five wrong or overstated claims plus an unsourced cadence word; only the fact-check caught them."
+    solution: "Draft from the gather and diff facts only; keep claims no stronger than the session outcome lines."

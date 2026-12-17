@@ -14,3 +14,8 @@ occurrences:
     severity: minor
     description: "Visitors wrote their own crawl scripts and one asked where to import launchChromium from; the UI tester's retro reply re-delivered its site report."
     solution: "Ship a sample crawl script with the import path in .agents/skills/visitor-loop/ and reference it from visitor-brief.md."
+  - session: session_013zxzePtC5wZ3Ecn4mnMcWy
+    date: "2026-12-16"
+    severity: nit
+    description: "A subagent resumed for the retro resent its whole report instead of answering; the content editor gave no workflow retro."
+    solution: "In .agents/skills/visitor-loop/SKILL.md step 5, ask for the retro before the visitors finish, or name the retro as the only reply wanted."

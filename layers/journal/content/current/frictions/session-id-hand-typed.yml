@@ -111,3 +111,13 @@ occurrences:
     severity: nit
     description: "Typed another session's id into a draft issue comment header from memory; caught before posting and fixed through get_session."
     solution: "Copy the id from the Claude-Session trailer or get_session, never from an audit report."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: nit
+    description: "Typed the session id wrongly in the commit trailer and PR body header; the commit hook corrected the trailer, the PR body needed a sed fix."
+    solution: "Copy the id from the system-prompt attribution line instead of retyping it."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: nit
+    description: "I put a made-up session id in a commit message file; the commit-msg hook replaced it, so nothing landed wrong."
+    solution: "Copy the id from the system prompt's attribution block, or omit the trailer line and let the hook add it."

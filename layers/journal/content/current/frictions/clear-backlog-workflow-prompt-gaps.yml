@@ -33,3 +33,8 @@ occurrences:
     severity: nit
     description: "Retro (builder): the rules() ban on heredocs and chains in a worktree pushed it to a python heredoc for a multi-line edit that the Edit tool needs a prior Read for."
     solution: "Let rules() in clear-backlog-build.js say to Read then Edit for multi-line edits."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: minor
+    description: "Retro (builder, 4114): the workflow's rules() forbid heredocs and chained commands in a worktree, but screenshot and measurement work needs multi-line scripts; the builder broke the rule in 3 calls (no hook blocked it, unverified)."
+    solution: "In rules() of .claude/workflows/clear-backlog-build.js carve out .throwaway/ and the scratchpad from the no-heredoc bullet."

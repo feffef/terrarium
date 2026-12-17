@@ -166,3 +166,13 @@ occurrences:
     severity: minor
     description: "All 15 first subagent calls were denied by the dispatch-read guard because audit-skills SKILL.md does not name dispatch-subagents; one round trip lost."
     solution: "Name dispatch-subagents in audit-skills step 1 and 2, as the dispatch-subagents audit also proposes."
+  - session: session_013zxzeQmLcCUgtejDEMfTeg
+    date: "2026-12-16"
+    severity: nit
+    description: "First Scout Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents yet, though CLAUDE.md says to read it before a brief."
+    solution: "Read dispatch-subagents right after the Skill's step naming a background subagent, before writing the brief."
+  - session: session_013zxzeRhC6pors35RgCgA8V
+    date: "2026-12-17"
+    severity: nit
+    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; digest SKILL.md does not name it."
+    solution: "Name dispatch-subagents in the digest Skill's fact-check step."

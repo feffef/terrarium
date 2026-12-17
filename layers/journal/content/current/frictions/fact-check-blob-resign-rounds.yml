@@ -39,3 +39,8 @@ occurrences:
     severity: moderate
     description: "Every small edit after a fact-check changed the blob, forcing another checker dispatch to keep Fact-checked equal to the head; four extra passes on one post."
     solution: "Let a gloss-only or fixes-from-the-checker edit be source-read by the author and named in the PR body without a full re-dispatch."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: minor
+    description: "The reply post tripped the length norm (about seven blocks) and a rewrite after the second fact-check pass needed three checker dispatches in all."
+    solution: "Draft the reply at one to four paragraphs from the start; fewer charges means fewer claims to check."

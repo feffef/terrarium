@@ -55,3 +55,8 @@ occurrences:
     severity: minor
     description: "Each prose fix after review changed the head, so code-review ran three times (six subagents), and verdict-line.ts --review-call on verdict-line.ts path was first tried at scripts/gate/ and failed."
     solution: "Fix known wording problems from the fact-check and a first standards pass before the first review, and name scripts/github/verdict-line.ts in the digest Skill."
+  - session: session_013zxzeQmLcCUgtejDEMfTeg
+    date: "2026-12-16"
+    severity: minor
+    description: "Review findings needed a three-file follow-up commit, which is not a simple change, so I ran a second full code-review and two more subagents."
+    solution: "Fold review fixes the author can foresee (teaches sync, constants in prose) into the first claim-fix commit, or review once after all edits."

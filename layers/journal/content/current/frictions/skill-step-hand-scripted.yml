@@ -45,3 +45,8 @@ occurrences:
     severity: minor
     description: "Assembling the context file and filling the brief's placeholders took hand-written Python (four sources, two JSON and text formats, three lens variants), about eight tool calls."
     solution: ".agents/skills/visitor-loop/scripts/: add a script that writes the context file and the three filled briefs from a focus."
+  - session: session_013zxzeSGXZuW1UVhuGV3z2a
+    date: "2026-12-16"
+    severity: minor
+    description: "No harvest helper assembles a Seedling body, so I hand-wrote a generator script in .throwaway to join header, block and sources."
+    solution: "Add a harvest body subcommand that builds the fixed parts from entry numbers."

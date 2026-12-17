@@ -32,3 +32,8 @@ occurrences:
     severity: nit
     description: "Stop hook demanded close-session while the reply decision was still pending, so the log is written as partial mid-run."
     solution: "The hook could skip when the run's Skill has later steps; re-invoking is safe, so cost was small."
+  - session: session_013zxzeSeNiobFdAML6psWNy
+    date: "2026-12-17"
+    severity: nit
+    description: "Ran log-session after the merge without re-invoking close-session first; log-session refused a completed log until close-session ran again."
+    solution: "The post-merge hook says invoke close-session; follow it before authoring, as the guard enforces."

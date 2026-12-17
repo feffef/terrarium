@@ -105,3 +105,13 @@ occurrences:
     severity: nit
     description: "A hook asked for the full ADR-0012 read after a blog edit; I only counted its words and moved on, since the edit was a gloss."
     solution: "Read the ADR when the hook says so, or make the hook skip posts that are not reactions."
+  - session: session_013zxzeRH33LC5JSeYT8GWoA
+    date: "2026-12-16"
+    severity: minor
+    description: "Post-edit hooks asked me to read ADRs 0021, 0005, 0015 and 0027 after I had already edited; I read them afterwards and found the edits right."
+    solution: "Have the audit-docs Skill say to read the governing ADR before the first edit of a governed file."
+  - session: session_013zxzePvaTFWpSasTBqTiHQ
+    date: "2026-12-16"
+    severity: nit
+    description: "Builders skipped the ADR reads their post-edit hooks asked for (they said so); the edits were wording-only so no harm, but the review did not check it."
+    solution: "Let the hook say which ADR text matters, or drop it for wording-only edits."

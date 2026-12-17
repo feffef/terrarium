@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "First check-clusters run rejected four clusters for a sessions count I guessed instead of computing from the extract, costing one rerun."
     solution: "harvest-check-clusters-errors-unclear already holds it; compute the count from the extract."
+  - session: session_013zxzeSGXZuW1UVhuGV3z2a
+    date: "2026-12-16"
+    severity: minor
+    description: "First harvest-checks.md was rejected by check-clusters on one wrong sessions count, costing a rerun."
+    solution: "Have check-clusters print the expected count and the entries' sessions."

@@ -110,3 +110,8 @@ occurrences:
     severity: minor
     description: "The survey agent could not confirm labels for about 100 candidates as its brief demands, and reported frictions by abbreviated session ids, so I re-derived picks from ledger notes."
     solution: "survey-brief step 3 could limit confirmation to the top ranks and report full session ids."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: minor
+    description: "Survey brief section 3 asks to confirm every never-fixed or regression label, but the run had 99 candidates; the survey agent confirmed only the top ones."
+    solution: "Cap confirmation to the ranked top candidates in survey-brief.md."

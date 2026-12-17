@@ -71,3 +71,18 @@ occurrences:
     severity: minor
     description: "Edited a ledger file while gate:scoped was running; the gate aborted before e2e and I reran it, costing about two extra minutes and a second gate."
     solution: "Wait for the gate to finish before any edit; make review-driven edits before starting the gate."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: nit
+    description: "The append-note builder's review nits (a hardcoded 300-500, a stale comment) were found after its gate; the final comment rewrap came after the last gate run."
+    solution: "Tell builders to fix code-review nits before rerunning the gate."
+  - session: session_013zxzeRdsgF5QMsU66xE4Z9
+    date: "2026-12-16"
+    severity: minor
+    description: "The Karen reply's code-review found a bare issue number in a quote while the gate was already running on that head, so the gate result is wasted and must rerun after the fix."
+    solution: "blog-post step 9 could run its link and number lint before the gate, or the gate wait could follow the review."
+  - session: session_013zxzeRegYFWpMZktYgL9Bb
+    date: "2026-12-15"
+    severity: nit
+    description: "I started gate:scoped in the background before code-review, though pr-workflow.md and ADR-0004 order review first; no edit followed, so no rerun."
+    solution: "Start the gate only after the review's findings are fixed; the run only needed the review call printed first."

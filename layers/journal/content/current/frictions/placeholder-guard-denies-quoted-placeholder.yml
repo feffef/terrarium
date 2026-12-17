@@ -56,3 +56,8 @@ occurrences:
     severity: nit
     description: "dispatch-read-guard blocked my first survey dispatch because the prompt named the unfilled-placeholder text while explaining the brief was filled."
     solution: "Skill could say to pass the filled brief file path without mentioning the placeholder name."
+  - session: session_013zxzeSPvKUgdFFnbeLpUVq
+    date: "2026-12-16"
+    severity: nit
+    description: "The dispatch-read guard blocked my first survey brief because I wrote the placeholder name {SCRATCH_DIR} in the prompt text; one reworded retry."
+    solution: "Guard could ignore a placeholder named inside a sentence about the brief's own file."
