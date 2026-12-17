@@ -1,17 +1,13 @@
 # The guards
 
-Rules that prose stopped holding are held mechanically instead. Each guard's
-rationale, detection contract and residual gaps are single-homed in **its
-own script header** — read that before changing one. This page is the index and
-the conventions they share.
+Rules that prose stopped holding are held by hooks. Each guard's rationale,
+detection contract and gaps live in **its own script header**; read it before
+changing one. This page is the index and the shared conventions.
+`scripts/hooks/hook-io.ts` holds the shared plumbing; a guard adds only its
+registry, a pure predicate and `formatGuardMessage`.
 
-`scripts/hooks/hook-io.ts` holds the plumbing every `PreToolUse` guard needs (stdin
-to deny-JSON, transcript read, `--dry-run`, direct-run bootstrap). Each guard
-adds only its registry, a pure predicate and `formatGuardMessage`.
-
-**A guard's deny message is the instruction:** it names what to do instead, so
-follow it and don't route around it. If it is wrong, say so on the guard's issue
-(roster below) rather than rephrasing the call until it passes.
+**A guard's deny message is the instruction.** Follow it; don't rephrase the call
+until it passes. If it is wrong, say so on the guard's issue (roster below).
 
 ## The roster
 
@@ -46,33 +42,29 @@ follow it and don't route around it. If it is wrong, say so on the guard's issue
 
 ## Conventions every guard follows
 
-- **A crash.** A crashing hint, recorder, SessionStart hook, `deferred-tool-guard`, `harness-tag-stop`, `merge-close-stop`, `pr-subscribe-stop` or `tenant-glossary-guard`
-  lets the action go ahead (each uses a bare `|| true`). Any other guard that crashes or can't read
-  its context or payload blocks it: its hook entry sets `"onFailure": "block"`,
-  which also blocks when the hook can't start or times out (#2073). That needs
-  Claude Code v2.1.295 or later; an older CLI ignores it and lets the call go ahead.
-- **Run tsx as `node_modules/.bin/tsx`,** never `pnpm exec tsx`, in every hook
-  command and `.sh` pre-filter: `pnpm exec` adds about a second per call. Only
-  the SessionStart `pnpm install` stays.
-- **Matcher-scoped, never `"*"`.** Each `tsx` start (~0.3s) would hit every
-  Read/Edit/Bash call. The `Bash`, `Edit` and `Write` guards add an `sh`
-  pre-filter so only a payload that could match pays it
-  (`gate-edit-guard.ts` has none).
+- **A crash** in a hint, recorder, SessionStart hook, `deferred-tool-guard`,
+  `harness-tag-stop`, `merge-close-stop`, `pr-subscribe-stop` or
+  `tenant-glossary-guard` lets the action go ahead (bare `|| true`). Any other
+  guard that crashes, can't read its payload, can't start or times out blocks it
+  (`"onFailure": "block"`, #2073; needs Claude Code v2.1.295+, older CLIs let the
+  call go ahead).
+- **Run tsx as `node_modules/.bin/tsx`,** never `pnpm exec tsx`, in hook commands
+  and `.sh` pre-filters (`pnpm exec` adds about a second per call).
+- **Matcher-scoped, never `"*"`:** each `tsx` start (~0.3s) would hit every call.
+  The `Bash`, `Edit` and `Write` guards add an `sh` pre-filter (not
+  `gate-edit-guard.ts`).
 - **Pure core, `--dry-run`, and a unit test** in `tests/unit/<guard>.spec.ts`.
   Run the `--dry-run` in a script's `Usage:` header to exercise a branch by hand.
 - **Human-only to merge** (ADR-0004): unit tests can't observe live interception.
-- **Never dispatch an unattended or scheduled session to change a guard,
-  `.claude/settings.json`'s hook wiring included:** the edit raises a permission
-  prompt that no human is present to grant. A routine that finds such a fix files
-  a `needs-triage` issue with the fix and stops; a human-attended session builds it. This
-  limits who implements, not how triage routes: an issue with a settled design is
-  still `ready-for-agent`.
-- **A unit test asserts the property, not hand-picked substrings.** A regex on a
-  negated character class can match across newlines, so a verb on one line
-  denied an unrelated action on the next, and 26 single-line tests missed it.
-  Cover multi-line and adversarial inputs, and live-probe the real deny path
-  once before trusting the suite. A hint that splits a shell command into words
-  uses `commandWords` (`scripts/session/shell-reads.ts`), whose test keeps it linear.
+- **No unattended or scheduled session changes a guard** or `.claude/settings.json`
+  hook wiring: the edit raises a permission prompt nobody is present to grant. A
+  routine that finds such a fix files a `needs-triage` issue and stops; an
+  attended session builds it. An issue with a settled design is still
+  `ready-for-agent`.
+- **Tests assert the property, not hand-picked substrings:** cover multi-line and
+  adversarial inputs (a negated-class regex can match across newlines), and
+  live-probe the real deny path once. A hint that splits a shell command uses
+  `commandWords` (`scripts/session/shell-reads.ts`).
 
 ## Extending one
 
@@ -84,15 +76,13 @@ change. Add the case to `tests/unit/<guard>.spec.ts` too.
 
 ## Probed live, and still unknown
 
-- Hooks fire in this cloud environment, **including for a dispatched subagent's**
-  tool calls (probed 2026-08-06, CLI 2.1.42). Unlike `permissions.allow`, they
-  are not subject to the untrusted-workspace drop (`environment-caveats.md`).
-- A subagent's payload carries **`agent_id`/`agent_type`**; a main session's
-  carries neither, and a subagent's env and `transcript_path` are the *parent's*.
-  That pair is the only signal separating the two contexts.
-- **Unknown:** whether `PreToolUse` fires *before* the harness rejects a
-  schema-invalid deferred-tool call (the `InputValidationError` path). A `Bash`
-  call has no competing rejection path, so the confirmed `Bash` interception
+- Hooks fire in the cloud environment, including for a dispatched subagent's
+  calls, and aren't dropped in an untrusted workspace (`environment-caveats.md`).
+- A subagent's payload carries `agent_id`/`agent_type`; a main session's carries
+  neither. Its env and `transcript_path` are the parent's, so that pair is the
+  only signal separating the two.
+- **Unknown:** whether `PreToolUse` fires before the harness rejects a
+  schema-invalid deferred-tool call (`InputValidationError`). `Bash` interception
   (#946) says nothing about it.
 
 ## Known gaps
