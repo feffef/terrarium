@@ -11,11 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Lands its ledger updates and fixes and records each designed cluster. Many
-    of its picks come back as no change, and it leaves some open entries
-    unpicked with no stated reason.
+    Turns recurring frictions into merged fixes and records dropped designs, and
+    its fixes stay on main. It stopped at three picks on the latest run with no
+    stated reason, which a standing issue tracks.
 observations:
   - date: "2026-11-08"
     note: >-
@@ -793,3 +793,45 @@ observations:
       17 designs on 12-14 and 12-15 ended as no-change notes. Next focus:
       whether the 12-16 owner revisit of #4067 changed section 3, the survey's
       labels and parts (b) and (e), and the regression-issue computation.
+  - date: "2026-12-17"
+    note: >-
+      Audited the runs session_013zxzeP6patWtWDz2oboPDS (12-14),
+      session_013zxzeSe7bFixLVroqTCizs (12-15) and
+      session_013zxzeSPvKUgdFFnbeLpUVq (12-16), all read in full. SKILL.md
+      equals the text of 424c6784e and all runs started after it. The subagent
+      rebuilt the ledger at survey commit a9a835767 (99 files) and ran
+      candidateLabels and summarizeLedger from a throwaway script; the survey
+      agent's own ranking was not verified. Role and gist are current. Watch
+      for, graded. (1) Top-three rule, skip only for a stated reason: failed in
+      part on 12-16, a repeat tracked in #4067. The run picked 3 of 10 and gave
+      no reason for stopping beyond a design subagent judging three picks. By
+      the date rule seven never-fixed entries stayed unpicked and unlicensed,
+      all minor or nit: reviewer-wording-nit-extra-rounds,
+      word-count-methods-disagree, resumed-agent-repeats-report-on-retro,
+      subscribe-pr-call-malformed, summary-from-narrow-evidence-span,
+      grilling-question-list-ambiguous and session-id-hand-typed (the last by
+      date only). Eleven other entries were correctly skipped. The 12-14 run
+      picked 10 of 10 and the 12-15 run picked 7, both by the earlier note. On
+      #4067's own test, picks of 10, 7 and 3 do not meet the bar of two or
+      fewer, and no moderate entry was skipped, so I added a revisit comment
+      there. A prune trial covering the file was judged held by a3ce6b940 and
+      says ignoring the skip rule is not damage, so it cannot catch this. (2) A
+      designed cluster ends fixed, issued or noted: held in all three runs.
+      12-16: #4141 merged 02:29:52Z with the jq line still at SKILL.md:62 of the
+      visitor-loop Skill, #4142 merged 02:30:55Z with checkNoteLength on main,
+      both recorded in ledger PR #4143, and one dropped note. 12-15: #4126,
+      #4127 and #4128 merged and #4125 filed, now closed. 12-14: #4106 merged
+      with ten dated design notes. The owner may retire item 2. No revert. The
+      44 appended occurrences are confirmed in a9a835767 across 14 unique
+      sessions, though the log says 18, unverified and minor. Repeats: the first
+      survey dispatch denied by a guard in 3 of 3 runs; git and GitHub docs read
+      late, 3 of 3; provenance guard on a body path, 3 of 3;
+      prune-friction-ledger deleting entries or leaving a dangling ref, tracked
+      in #4119, 3 of 3; the survey unable to confirm labels for about 100
+      candidates; merge-pr refusing an own-read verdict on 12-15 and, as a new
+      variant, 12-16. SKILL.md line 20 still names the retired GitHub MCP tools.
+      The 12-16 picks were all fresh, so design cost fell to 2.9 percent of
+      tokens. Idea kept: print a licensed column in prune-friction-ledger.ts
+      --candidates, sorted unlicensed first. Grade stays routine. Next focus:
+      the survey agent's ranking and parts b and e, and whether the 12-14 and
+      12-15 unpicked entries were unlicensed by date.

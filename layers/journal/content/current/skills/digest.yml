@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Produces each day's Digest on time, with counts that match a recount and
-    clean archive moves. First drafts still need fixes after fact-checking, and
-    small wording edits cost extra review rounds.
+    Writes one accurate, readable Digest per finished day and archives older
+    logs, with counts that match a recount. First drafts usually need claim
+    fixes, which the fact-check catches.
 observations:
-  - date: "2026-11-06"
-    note: >-
-      All 7 runs delivered. session_013zxzePsSguQyDiqnq52irG (11-04) skipped code-review again (#2472 family; step 6 still does not name it). Dispatch-read guard blocked the first Agent call in 2 of 7 logs. Grade unchanged.
   - date: "2026-11-07"
     note: >-
       Behaviour check, 7 runs delivered. session_013zxzePsSguQyDiqnq52irG (PR #2829) skipped code-review on a diff with an added file, self-disclosed as a deviation; step 6 only points at pr-workflow. Same family as the closed #2472. Grade unchanged.
@@ -759,3 +756,41 @@ observations:
       merger. Next focus: the red-main path of step 6, the "worst" lines traced
       to logged frictions, the authorship-marker rule when a Digest names a
       merger, and a real check that the linked Blog files exist.
+  - date: "2026-12-17"
+    note: >-
+      Audited the runs session_013zxzeQcU5DNZ2WP8QbfpNK (12-15),
+      session_013zxzeT7W88mWnJwHeqgYVe (12-16) and
+      session_013zxzeRhC6pors35RgCgA8V (12-17, PR #4163, the 12-16 Digest).
+      SKILL.md had no changes in the window, so the disk text applied; the
+      Changes list did not touch it, so role and gist were not re-read, though
+      digest.yml was read and is current apart from the role omitting the
+      archive sweep, which earlier notes accepted. Watch for, graded. (1) Every
+      closed UTC day with activity has a Digest on main: held; digest.ts list
+      printed nothing and the digests folder on origin/main holds 12-10 to
+      12-16, merged by #4120 (12-15T00:26:15Z), #4138 (12-16T00:26:37Z) and
+      #4163 (12-17T00:27:09Z). (2) Counts match a recount: held for 12-16;
+      gather gives 11 sessions, 18 merged PRs and 32 nit, 29 minor and 1
+      moderate friction, and the footer reads 62 problems with exactly that
+      split; the worst line (SendMessage refused all seven isolated builders)
+      matches the moderate friction in session_013zxzePvaTFWpSasTBqTiHQ. The
+      12-14 and 12-15 counts rest on earlier notes. (3) Nothing older than the
+      retention budget left in current: held; current holds seven Digests and
+      session logs from 12-10 on, and #4163 shows one added Digest plus 11 pure
+      renames, matching the log's 11 archive moves. Delivery of the 12-17 run:
+      the prose is 211 words, inside the 100 to 250 limit; both blog files it
+      links exist on main; the seven PRs and seven issues it names match the
+      session's prs list; the verdict comment carries the safety-gate line and
+      Reviewed 698393f81, equal to the Digest commit; merge commit c2808768a. No
+      Digest 12-10 to 12-16 was deleted or rewritten, and no revert since 12-03.
+      Unverified: the Karen and Kevin reply claim, the 47 notes and six
+      follow-up issues figure, the 24-pixel tap-target claim. Repeats: the first
+      draft needed fixes in 3 of 3 runs (five wrong or overstated claims on
+      12-17, two on 12-16, one on 12-15); git and GitHub docs read late in 2 of
+      3 logs; a wording-only follow-up forced a second commit and fresh gate on
+      12-16; the dispatch-read guard denied the first Agent call on 12-17 only.
+      New and minor: a foreground sleep and poll for CI hit the 120-second
+      timeout on 12-17. Idea kept: step 3 should name dispatch-subagents to read
+      first, and step 6 should say a wording nit that is not factually wrong
+      needs no re-review. Grade stays routine. Next focus: the red-main path of
+      step 6, which no run has exercised; the authorship-marker rule when a
+      Digest names a merger; and prose claims against PR bodies.

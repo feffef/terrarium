@@ -16,11 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Ships reviewed, gated lessons and stops cleanly when the backlog is empty.
-    It keeps skipping the second claim check after review edits, and it still
-    skips a large read it is told never to skip.
+    Keeps the Glass Box guide current, and the one run that had work merged
+    correctly with its checks. Its stated read of the guide index is skipped
+    when there is no work, and the claim recheck after edits has been missed.
 observations:
   - date: "2026-11-07"
     note: >-
@@ -780,3 +780,39 @@ observations:
       and about 50 seconds of waste. Next focus: whether `changed.ts` runs at
       step 7.4 in the next PR-opening run, whether the new 7.3 pagesRead clause
       holds, and why a PR held for the owner keeps a run open past 30 minutes.
+  - date: "2026-12-17"
+    note: >-
+      Audited the runs session_013zxzeReJUcNF8awrDktEhr (12-14, PR #4109),
+      session_013zxzeSc6JFMFsvBYAoqtMz (12-15) and
+      session_013zxzeSbrf28ouLUCf7CQ48 (12-16). The text in effect changed:
+      12-14 ran on d400070bf, 049b3864e applied to 12-15 and 12-16, 57a8c2f9d
+      changed one sentence on 12-16, and ecb3b735a, the move-waiting-items rule
+      in step 2.3, landed after all three runs. Role and gist were not
+      re-checked. Delivery: #4109 merged 2026-12-14T14:27:54Z as 74120d705 and
+      verification/65.utc-timestamps.md is on main; the gate was green on
+      d4a090ed5. The 12-15 and 12-16 runs correctly opened nothing, since the
+      memory page had no Agent notes items. No revert. Watch for, graded. (1)
+      Review and gate before merge: held vacuously, as the owner merged; the log
+      shows code-review, a Standards and a Spec review, but whether gate:scoped
+      ran locally is unverified. (2) Writer, claim checker and fresh reader with
+      no step skipped: failed on 12-14, a repeat; the log friction says wording
+      fixes from review got no second claim check though step 7.4 sends changed
+      sentences back through 6.1, and no changed.ts run is visible; the other
+      two runs couldn't tell. (3) Subject read through parts files: held on
+      12-14, vacuous after. (4) Loop continues until a stop reason: held, though
+      12-14 stayed open 20,543 seconds waiting on the owner. (5) Run entry names
+      item, page ends with fewer: held on 12-14, vacuous after. (6) Instruction
+      mode: couldn't tell. (7) Conventions read before first draft: failed in
+      part on 12-14, a repeat; the hint loaded glassbox-content.md and the
+      writer used a real dated filename; read properly on 12-15 and 12-16. New,
+      minor: the 12-16 run skipped step 1's never skip and shorten guide-index
+      read and logged no frictions, while 12-15 logged the same skip as a nit;
+      with an empty backlog this step is skipped on every run, so the text is
+      wrong for that case, the fourth skip by earlier counts and the first
+      unlogged. Known repeats: the 7.4 recheck skip under #3876; the pagesRead
+      gap covered by 049b3864e but untested; guard blocks for provenance and
+      double background. Idea kept: have orient.ts with no flag print the count
+      of Agent notes items first, and reword step 1 so zero items means the stop
+      comes before the index read. Grade stays routine. Next focus: whether
+      changed.ts runs at step 7.4, whether the move-waiting-items rule fires in
+      the next run with an item, and the wait on an owner-held PR.

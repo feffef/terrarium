@@ -8,15 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Rotates through the sites correctly and files only real, source-backed
-    problems. Every bug it found came from its UI and editor reviewers, and it
-    still rebuilds its context file by hand each run.
+    Runs a blind visitor, an editor and a UI tester on a rotating focus, and the
+    bugs it files get fixed within days. Each run still hand-builds its context
+    file, and a filed bug can lack its area label.
 observations:
-  - date: "2026-11-06"
-    note: >-
-      All 4 runs delivered. Unverified: the owner-memory tally lists fewer numbers than its stated count in PR #2745 (16 vs 15), #2788 (18 vs 17) and #2824 (18 vs 17); hand-counted by the checker, script not rerun. A later run should compare the tally to the --check file. Grade unchanged.
   - date: "2026-11-07"
     note: >-
       Checker hand-counted the owner-memory tally again: PRs #2745, #2788 and #2824 list one number fewer than the stated count (16/15, 18/17, 18/17), confirming the 11-06 note. Still unexplained since --check passed in each log. A later run should compare the tally to the --check file. Grade unchanged.
@@ -787,3 +784,41 @@ observations:
       #4114's tap targets, whether #4100, #4113 and #4114 get fix PRs, whether a
       visitor retro can be forced to reply, and the next Blog run's use of the
       context file.
+  - date: "2026-12-17"
+    note: >-
+      Audited the three runs session_013zxzeT9zSMqC27A6M3A28H (12-14),
+      session_013zxzeSesUkYXFXCBAgF6Am (12-15) and
+      session_013zxzePtC5wZ3Ecn4mnMcWy (12-16), reading all three logs and the
+      current SKILL.md. There is no watchFor section and no non-using session.
+      Text in effect: db8476df (PR #4141, 12-16T02:29Z) added the jq filter and
+      a no-select variant in step 3, so 12-14 and 12-15 ran on the older text
+      and only 12-16 on the new. The open-issues parse friction was minor in
+      12-14 and 12-15 and absent in 12-16, which suggests the fix worked. Role
+      and gist current. Rotation held: the SKILL.md formula gives 6, 0 and 1,
+      matching homepage, atlas and blog. Delivery. The 12-14 run's #4113 and
+      #4114 are closed completed on 12-16, with fix PRs #4149 (Marquee Captain
+      Marvel) and #4150 (tap sizes) landed, and #4100 from 12-13 closed
+      completed with fix #4148, so every filed bug got a fix within one to three days; diffs were
+      not opened and the 60x23 pixel re-measure was not done. The 12-15 run
+      filed nothing and its dropped items are sourced. The 12-16 run filed #4156
+      (Eyra's link labelled issue 124 points to a research note), with the session
+      header on line one; the claim is real, as
+      layers/blog/content/eyra/pages/2026-08-08-the-front-door-has-no-lock.md
+      line 12 links issue #124 to a research note; its dropped Show all 267
+      posts item is supported by the blog index page at line 199, the 267 count
+      unverified. #4156, #4113 and #4114 carry no area label, against the area
+      labels on the 12-09 filings, which repeats the known which-area-label
+      question now 3 times. No revert. Every run used close-session and
+      log-session. Yield: bugs came from the editor and UI tester, never the
+      blind visitor. Known repeats: git before git-conventions.md, 3 of 3; the
+      provenance guard blocking a body file, 2 of 2 filing runs; open-issues
+      parsing, 2 of 3 before the fix; the launchChromium sample missing from the
+      brief, 12-14 and 12-15; visitors rewriting their own crawl; retro reply
+      failure, 2 of 3. New, n=1: a 1,546-line link index truncated the blind
+      visitor's read, as the brief asks for no dedupe. Idea kept: add a script
+      that writes the four context sections with none filled in and lists open
+      area issues, plus a three-line launchChromium sample and a dedupe
+      instruction in the visitor brief, and name the area label in the filing
+      step. Grade stays routine. Next focus: the rendered re-measure of #4156's
+      link fix, and whether the next homepage run on 12-21 reaches tenant pages
+      from the context file's eight paths.

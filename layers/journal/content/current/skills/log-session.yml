@@ -9,15 +9,13 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Every session in the window has a log that landed on main with the right
-    fields, and no log was left stale. Session ids are still sometimes typed
-    from memory into commits, which a hook catches.
+    Gets every session a committed log with a goal, honest summary and its
+    frictions, with non-empty reporting and no reversion. Two older logs still
+    show an out-of-date status, and hand-typed session ids keep slipping
+    through.
 observations:
-  - date: "2026-11-06"
-    note: >-
-      Behaviour check, 10 runs, all logs on main. Verified: session_013zxzeTJp1jinYqgNJRczgA has 12 ruleVerdicts for 15 loaded rules (adr-0004-human-merge, adr-0022, adr-0030 missing); the other 9 complete. Eighth window of this shape; tracked by #2607 and #2645, no new comment. Grade unchanged.
   - date: "2026-11-07"
     note: >-
       Behaviour check, 10 runs, all logs landed, PRs merged. ruleVerdicts incomplete in 2 of 10: session_013zxzeNeTKPqiQ1jj1FgYXh (adr-0022 missing) and session_013zxzeSxfK7X25LqaANsqoE (adr-0005, subagent-loaded). Ninth window; tracked by #2607 and #2645, no new comment. Grade unchanged.
@@ -780,3 +778,42 @@ observations:
       human prompts in transcripts (now 29 of 29 autonomous by summary and
       entrypoint only), and older logs from 12-10 to 12-12 for stale in-review
       or completed-with-open-PR statuses after late merges.
+  - date: "2026-12-17"
+    note: >-
+      Audited 29 runs from session_013zxzeP6patWtWDz2oboPDS (12-14T02:06Z) to
+      session_013zxzeRhC6pors35RgCgA8V (12-17T00:15Z), plus two non-users, by
+      scripts that parsed every log through git show at origin/main tip
+      ba6f70deb. One log was read in full (session_013zxzePvaTFWpSasTBqTiHQ),
+      the head of the 12-17 log and every moderate friction; the rest were
+      keyword-scanned and no transcripts were read. SKILL.md and log-session.ts
+      last changed in 5116c4b14 (12-11), before every run, so one text governs;
+      role and gist are current. No watchFor section. Delivery held in 29 of 29:
+      every log is on origin/main, completed, landed by Stop, with close-session
+      and log-session in skillsUsed. Goals run 7 to 13 words and summaries 81 to
+      236 words, each opening with who initiated it. All 36 claimed PR numbers
+      appear in the 711 subjects of git log origin/main since 12-05, including
+      the human-merged #4147, #4150 and #4152. No main-agent reported list is
+      empty. No revert. The skipped-and-disclosed bullet added in c43d380cc and
+      fb80556e4 shows its first clear effect, with two such frictions in
+      session_013zxzePvaTFWpSasTBqTiHQ; whether they would have been logged
+      without it cannot be proved. Kind: 28 logs say scheduled with no human
+      prompt and one is interactive, consistent with its summary of the owner's
+      answers; this was checked on summaries only. Stale statuses, scanned over
+      76 current logs: 75 completed and one in-review. Known repeat one is
+      session_013zxzeSkiiLHBcDvEgeXDhV (12-10), still in-review though #4029
+      merged in 7a9a98a11; repeat two is session_013zxzeNnnNYWYaqAx4vXGzg
+      (12-12), still saying it awaits a human merge, though #4073 landed in 4b6a783ce on
+      12-13; the count stays 2 of 76. Both non-users are ruled out: the
+      visitor-loop run session_013zxzeSesUkYXFXCBAgF6Am completed with
+      close-session used and the Skill in docsRead, and the prune-trial run
+      session_013zxzePRnbCWsqizQ7188xC (12-10, #4032) likewise. A hand-typed
+      session id appeared in five logs this window, each caught by a hook or
+      guard, while the Recovering the id paragraph covers only the log scratch,
+      not commits. Stop-hook demands at the wrong moment recurred in four logs,
+      and late git-conventions reads in the run itself. The three moderate
+      frictions are about other Skills. Idea kept: have log-session.ts with the
+      pending flag print this session's id and a ready Claude-Session trailer
+      line, taken from the hook's source. Grade stays essential. Next focus:
+      kind against actual human prompts in transcripts, and whether the
+      completed status is truthful for runs that open a PR but merge it in a
+      later turn.

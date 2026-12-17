@@ -9,12 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Reliably delivers its Inventory update, with a note for every Skill that
-    ran. Over-long notes still have to be trimmed by hand because its tool does
-    not enforce the word limit, and its first dispatch is often blocked by a
-    guard.
+    Keeps the Skill Inventory current and files issues only for repeated or
+    damaging failures. Notes were often over the word limit before a length
+    check landed, and subagent hand-backs are still rewritten by hand.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -758,3 +757,39 @@ observations:
       glossary order against the first Inventory edit, whether validate:content
       ran before commits (needs session events), whether the bare-"closure" slip
       recurs, and whether the dispatch-read denial recurs.
+  - date: "2026-12-17"
+    note: >-
+      Audited the previous two runs of this Skill:
+      session_013zxzeQqF23sVhxze5jBbkq (12-16, PR #4139) and
+      session_013zxzeQE3vkH6hmhf9NTFxs (12-15, PR #4124). Both started before
+      the three SKILL.md and script landings in the window (b1d080a20 on 12-16
+      02:20Z, which makes append-note reject notes outside 300 to 500 words;
+      4e3078439; 57a8c2f9d, which only added the Routine-file path to step 1),
+      so those changes are untested by these runs, not broken. Delivery held. PR
+      #4139 merged as d84a7db6b with 25 changed files, all under the Inventory
+      skills and routines folders; a follow-up commit 372c0d40c fixed two review
+      doubts and touched only two yml files. A script over the merged tree found
+      14 Skills with exactly one 12-16 note of 436 to 499 words, each ending
+      with Next focus, and 13 with an auditSummary dated 12-16 of 28 to 45
+      words. clear-backlog kept its older summary because it had no run in the
+      Runs window, which step 5 allows. PR #4124 (12-15) merged with 26 files
+      and was verified earlier. Issue #4122 received one comment with the
+      session header on line one. No revert; the 12-15 bare closure slip did not
+      recur. Role and gist are current: the role is 47 words with no ids. Known
+      repeats: the dispatch-read guard denied 15 subagent entries in the 12-16
+      log while the Skill never names dispatch-subagents, and it did not recur
+      on 12-15; first drafts over the word limit (6 of 14 on 12-16, 14 of 15 on
+      12-15), now fixed by b1d080a20; about 7000 words of hand-backs rewritten
+      by hand again; the provenance guard blocking a shell-variable body path.
+      This run hit the same guard once, which is why it posted from literal
+      paths. New and unverified: a note claimed no run in the window for
+      clear-backlog while the scorecard showed four uses, because the Runs
+      section covers three days and the scorecard seven; and one hand-typed
+      session id caught before posting. Idea kept: say in step 2 that the data
+      file's Runs section is three days and the scorecard seven, and have notes
+      say no run in the Runs window. Cost is one sentence and it removes a
+      review round. This window, the run also found one repeated failure worth
+      an issue, the clear-backlog log-ordering failure, now filed as #4164.
+      Grade stays routine. Next focus: whether append-note's new 300 to 500 word
+      rejection works and cuts hand trimming, and the order of GitHub-doc reads
+      against the first gh api call.

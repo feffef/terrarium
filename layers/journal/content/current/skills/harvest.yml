@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Files well-formed, source-checked ideas as issues for the owner to approve,
-    without duplicates. It reads git and GitHub docs late in every run, and two
-    of its three recent runs did not state why they stopped.
+    Files well-formed, evidence-backed Seedlings for ideas still worth acting
+    on, with no duplicates found. Its summary still omits the stop reason the
+    checklist asks for.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -769,3 +769,44 @@ observations:
       focus: whether the digest went through Read or Bash, the checks files'
       `stopped:` lines, the bodies of #4101 to #4103 and #4115 to #4119 against
       code, and a not-planned body search.
+  - date: "2026-12-17"
+    note: >-
+      Audited the runs session_013zxzeQnLe3WPU1gofEEFEP (12-14),
+      session_013zxzeQq37kU9DfTDHFfnRP (12-15) and
+      session_013zxzeSGXZuW1UVhuGV3z2a (12-16), all read in full. SKILL.md last
+      changed in 544b51173 (12-12 13:08Z), before all three runs at 17:05Z, so
+      one text applies; role and gist were not re-read. Watch for, graded. (1)
+      Stop reason stated: failed again. None of the three logs names stopped:
+      quota or stopped: list exhausted; the 12-16 outcome says six Seedlings
+      filed from 47 entries with 32 clusters dropped, and 6 is below 10, so it
+      fits list exhausted. The checks files are in no log, so no stopped line is
+      verifiable, and the item text still says 30 clusters checked, which
+      SKILL.md no longer has. (2) Seedlings exist and are well formed: held.
+      #4157 to #4162 are open with ready-for-human and an area label, titled
+      Seedling:, session header on line one, a Harvested key, and a What I
+      checked split. Spot checks on main held: #4157's nav.thread block in the
+      slug page, #4158's No such Persona text at NotFound.global.vue lines 7 and
+      16, #4160's missing description in the skills name page, #4161's
+      unexported failedToolUseIds at transcript-trace.ts:101 with a second set
+      at :259 and a third in pr-subscribe-stop.ts:40, #4162's needsReader rule
+      at glassbox-update.ts:111. Not checked: #4159's line numbers and the
+      media-query assumption in #4157. (3) No whole issue-list read: couldn't
+      tell from counts alone. (4) No duplicates: held on titles, from 124 issues
+      since 12-01; neighbouring closed #3526, #3385 and #3887 are named in the
+      bodies, and open #4019, #4021 and #4043 are distinct. Arithmetic for
+      12-16: 6 filed plus 32 dropped is 38 clusters from 47 entries, with 4
+      product and 2 workflow Seedlings, inside the cap of 3 workflow, and no
+      retro Seedling. Yield was 5 of 27, 5 of 26 and 6 of 38 clusters. No revert
+      in two weeks. Repeats: git and GitHub docs read late or never in 3 of 3
+      runs; check-clusters rejected a sessions count in 3 of 3 and check-body a
+      bare angle-bracket span in 2 of 3; digest and read cost tracked as #4005
+      on 12-14. New, n=1: the provenance guard blocked a gh api call whose body
+      path came through a shell variable, since step 4 says the checked file and
+      absolute path but not literal path, one call per issue; and the run
+      hand-wrote a throwaway body generator and proposed a harvest body
+      subcommand, unverified whether that idea already has a Seedling. Idea
+      kept, a wording fix: require the step 6 summary to start with the stopped
+      line and replace watchFor item 1 with that text. Grade stays routine. Next
+      focus: whether the digest went through Read or Bash, the checks files'
+      stopped lines, a body search of not-planned issues, and #4159's line
+      numbers.

@@ -12,11 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Cuts one problem's instructions each run, tests the cut, and judges earlier
-    trials on time. The tested text now matches the shipped text, but it keeps
-    re-trialling the same files.
+    Judges each finished trial on time and keeps prune probes on the right
+    commit, with every judged trial deleted and recorded. Shipped text sometimes
+    differs from what was probed, and its topic search re-offers cuts already
+    restored.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -802,3 +803,42 @@ observations:
       12:21Z) and github-integration (from 12-17 12:27Z) on `friction-rates.ts`
       figures, whether the 12-15 search brief received past territories, and
       keyword overlap between the pr-workflow and github-integration trials.
+  - date: "2026-12-17"
+    note: >-
+      Audited the runs session_013zxzeRafSuFHhScgHn6f6B (12-14),
+      session_013zxzeRegYFWpMZktYgL9Bb (12-15) and
+      session_013zxzePJSLALVFRGTgnRMv3 (12-16), reading all three logs, the
+      observations and the 210-line SKILL.md. The last change is b6f6f465e and
+      25bc1731a (12-11), before all three runs, so the disk text applied; role
+      and gist are current. Watch for, graded. (1) No open trial left unjudged
+      past its window: held, 3 of 3. The f2f-briefs trial was judged and deleted
+      in 973dfca04 on 12-14; the blog-pingback trial in PR #4132 (merged
+      12-15T13:22:20Z); the f2f-skill-picks trial in a3ce6b940 and PR #4155
+      (merged 12-16T13:19:19Z). Only the github-integration trial, judgeable
+      from 12-17T12:27:41Z, and the pr-workflow trial, from 12-18, remain. (2)
+      Probe on the pinned post-prune commit, or proven false: held. On 12-14 the
+      probe read 9194f11ac and the proven commit 2a757f697 followed 26 seconds
+      later, yet the shipped github-integration text differs from the probed one
+      (17 and 13 lines, restores of 8b3521cce and 4710efef0); on 12-15 the
+      shipped pr-workflow text equals probe SHA 687e1452c; on 12-16 nothing was
+      pruned. Drift after probe is now 7 of 8 runs; whether the probe ran before
+      proven true remains unprovable. (3) No new trial overlaps one open at run
+      start: held by path. Delivery verified: #4112, #4132 and #4155 merged and
+      match their logs, with no revert; validate-prune-trials prints PASS and
+      ledger entries are on-trial with the right refs. On 12-16 the PR says 8 of
+      117 (6.8 percent) before and 1 of 24 (4.2 percent) after, and a rerun of
+      friction-rates.ts gave 7 of 106 and 1 of 24, so the share fell either way
+      and held stands; the 22 to 43 percent denial share claim from #3425 is
+      unverified. The 12-16 run opened no trial after naming its search (135
+      issues, 93 ledger files, three open trials), meeting section 2; the two in
+      a row signal is not met, so watch 12-17. Repeats: the provenance guard
+      blocking a same-call body file, 3 of 3 here and 6 of 6 with earlier notes;
+      a first code-review call without the head sha, 2 of 2; git docs read late,
+      2 of 3; territory re-selection, with 4 of 5 candidates already trialed on
+      12-14 and the 12-16 top candidate a cut restored on 2026-11-14. New, n=1:
+      12-15 started gate:scoped before code-review; a clear-backlog rewrite that
+      cut 87 of 2931 words was drafted and reverted. Idea kept: run git log of
+      the trials folder and skip ledger entries whose notes record a restored
+      prune. Grade stays routine. Next focus: whether the 12-17 run judges the
+      github-integration trial on friction-rates figures, and whether a
+      pr-workflow trial overlaps it by keyword.
