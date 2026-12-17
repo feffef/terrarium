@@ -12,12 +12,11 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Runs reliably and its checker keeps wrong findings out of the docs. It still
-    leaves findings it may not edit without a verdict or a note to the owner, so
-    a real contradiction can go unexamined, and one watch item no longer fits
-    the text.
+    Finds and fixes stale or wrong documentation reliably, with each merged fix
+    checked against its source. It still raises many findings that the checker
+    rejects, and skips a few of its own read-once rules.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -776,3 +775,39 @@ observations:
       12-13, 12-14 and 12-15 above. Next focus: the checker's reasoning behind
       the all-WRONG verdicts, and whether the pasted-list brief really reaches
       reviewers B and C (the guest-intake re-read on 12-15).
+  - date: "2026-12-17"
+    note: >-
+      Audited the three daily runs of 14 to 16 December:
+      session_013zxzeRwMA8hThnVq3L7RwZ (12-14), session_013zxzeRbiT7PqydESTgbQvo
+      (12-15) and session_013zxzeRH33LC5JSeYT8GWoA (12-16). All started after
+      a76baece8 and SKILL.md has not changed since, so the text on disk applied.
+      The subagent read all three logs and checked GitHub and git; role and gist
+      were not re-read, since SKILL.md did not change. Watch for, graded. (1)
+      Covered line lists only areas read in full: couldn't tell, for the eighth
+      audit running; no summary has such a line and SKILL.md no longer asks for
+      one, so the owner can retire the item. (2) No merged fix dropped a rule,
+      condition or exception: held. The 12-16 diff was read; the GLOSSARY.md
+      Self-improvement loop entry lost its Skill list, but the glassbox page
+      self-improvement/10.self-improvement-loop.md lines 28 to 29 still hold it.
+      One pointer to owner-decisions.md was not opened, so that part is
+      unverified. (3) Human-merge fixes in the escalation PR: held vacuously,
+      since neither merged PR touched a Human-only path. Delivery held. PR #4144
+      merged 2026-12-16T04:19:53Z with 7 files, and its verdict comment says 2
+      CONFIRMED, 5 CONFIRMED-BUT and 7 WRONG, matching the log; the body says 13
+      candidates against 14 verdicts, a small miscount. PR #4107 (12-14) merged
+      with 3 files and a 3/0/6 verdict matching its log. The 12-15 run found six
+      candidates, all WRONG, and opened no PR. Nothing was reverted in two
+      weeks. Known repeats: the checker gives no verdict on a finding the run
+      may not edit, which is issue #4122 (count 4, with the 12-15
+      frictions-to-fixes case); the skip list of files already read is not
+      honoured, 3 of 26 files overlapping on 12-16; the ADR reads the hook
+      demands come after the edit, about ten runs running; the checker rejected
+      7 of 14, 6 of 6 and 6 of 9 verdicts, mostly cuts that would drop a pointer
+      or rule. No prune-trial territory was edited. Nits: the first code-review
+      call lacked the head sha on 12-14 and 12-16; a hand-typed session id in a
+      PR header on 12-16. Idea kept: in the reviewer step, tell reviewers to
+      drop any finding whose fix removes a pointer, rule or exception, or that
+      needs an owner decision, since the rejects share one cause. Grade stays
+      routine; role and gist carried over as current. Next focus: the checker's
+      reasoning behind the WRONG verdicts, whether reviewers B and C see the
+      pasted skip list, and the owner-decisions.md Adding text.

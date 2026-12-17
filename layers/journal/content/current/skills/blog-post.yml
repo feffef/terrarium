@@ -8,11 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-16"
+  date: "2026-12-17"
   text: >-
-    Delivers fact-checked posts and replies with correct dates and complete
-    bodies, run after run. Small edits after review keep triggering extra
-    fact-check passes, which remains its main cost.
+    Writes and lands one fact-checked blog post or reply per run, with sensible
+    rotation and honest timestamps. Fact-check passes after each edit add cost,
+    and some posts run longer than the stated norm.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -751,3 +751,40 @@ observations:
       step 6's overlap grep on revised text, the blind readers' tool calls (4
       against 3 allowed paths), step 8's tone line and step 2's PR-body reading,
       all of which need transcripts.
+  - date: "2026-12-17"
+    note: >-
+      Audited the three runs session_013zxzePqY6gEkSrLsuu53XD (12-14),
+      session_013zxzeR9Xrd6nBggtDUnMFV (12-15) and
+      session_013zxzeRdsgF5QMsU66xE4Z9 (12-16). Both SKILL.md landings
+      (661a9cdff, d75b4577e, 12-12) predate all three runs, so the file on disk
+      applied. Only 12-16 was re-verified against GitHub and git; the earlier
+      two rest on prior notes. Role and gist are current. No watchFor section.
+      Delivery on 12-16 held. PR #4153 (the Kevin post) merged 11:24:10Z with
+      one file under the kevin pages folder; the blob on main equals the body's
+      last Fact-checked line, there is one My take heading, the gate was green
+      on b4a30a41f and the verdict comment preceded the merge. PR #4154 (the
+      Karen reply) merged 11:40:14Z with the post and the kevin pingback stub;
+      the stub target equals reactsTo.path and reactedAt equals publishedAt. The
+      date -u step held for the fourth clean run: Kevin's publishedAt 11:11:41Z
+      precedes its first commit at 11:12:08Z, Karen's 11:25:35Z precedes
+      11:26:39Z. Steps 12 and 13 held in all three runs: a fresh reader picked,
+      a second reader agreed, and learnings and ideas were logged. No revert in
+      two weeks. Known repeats: extra fact-check passes after edits, 3 of 3 runs
+      (three on Kevin and four on Karen on 12-16, rated moderate on 12-14); git
+      before git-conventions.md on 12-16, a blind dispatch denied before the
+      dispatch-subagents read on 12-14, and a review call without the head sha
+      on 12-14; Stop hook demands mid-run on 12-14 and 12-15; a mistyped session
+      id in a commit, 2 of 3 runs, fixed by the commit hook; SKILL.md still
+      names the retired pull_request_read at lines 65 and 84. New, minor, from
+      12-16 only: the stated norm of one to four paragraphs was exceeded twice
+      (703 words in five body blocks for Kevin, 564 in nine for Karen), and the
+      Skill gives no consequence; the gate ran in parallel with review, so a
+      finding in review forced a rerun. Reader tool counts of four against three
+      allowed paths are a weak hint only. Could not tell from logs: step 6's
+      overlap grep, step 8's tone line and step 2's reading of five blog PR
+      bodies. Idea kept: add one batching rule to step 9, collecting every
+      reviewer, reader and checker note into one commit and one checker
+      dispatch, with gloss-only edits source-read by the author. Grade stays
+      routine. Next focus: step 6's overlap grep on revised text, blind readers'
+      tool counts, step 8's tone line, step 2's PR-body reading, and whether the
+      paragraph norm is enforced.
