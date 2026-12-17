@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-04"
     summary: "explore now runs trial-territory.ts before picking and returns grill on trial-covered text"
 occurrences:
-  - session: session_013zxzePwjv3XdSkJk234ciJ
-    date: "2026-12-02"
-    severity: minor
-    description: "The explore agent picked option b for #3850 without checking whether pr-workflow.md sits in an open prune trial's territory; it admitted this, and I had to grep the trials file."
-    solution: "Have explore agents run trial-territory.ts on each result's files before they pick."
   - session: session_013zxzeSgF5PfTZNKKh6o7Pf
     date: "2026-12-03"
     severity: moderate

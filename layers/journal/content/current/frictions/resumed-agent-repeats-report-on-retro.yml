@@ -2,7 +2,7 @@ name: resumed-agent-repeats-report-on-retro
 surface: safe
 summary: A resumed agent answered the orchestrator's retro question by re-sending its earlier report, so the retro was missing.
 cause: "The orchestrator resumes a finished agent (a UI tester or visitor) with a retro question, and the agent replies with its previous visit report instead of answering; no retro results. Signals: 'answered the retro request by repeating its site report', 'resumed UI tester answered the retro question by re-sending its visit report'."
-status: open
+status: tracked
 occurrences:
   - session: session_013zxzeS3cveoroPaqPXVGAg
     date: "2026-12-06"

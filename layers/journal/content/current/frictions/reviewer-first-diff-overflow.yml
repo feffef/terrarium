@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-04"
     summary: "reviewers read git diff --stat, then the diff one file at a time"
 occurrences:
-  - session: session_013zxzeSxyedwqaPJSYYysAn
-    date: "2026-12-02"
-    severity: minor
-    description: "Retro, Standards reviewer: its first unfiltered diff dumped about 31KB; round-2 message named a triage file but not finding ids. One re-check only re-found a spacing nit."
-    solution: "reviewPrompt() in clear-backlog-build.js: give a per-path diff command and name finding ids in resume messages."
   - session: session_013zxzeRsfePoV6gfiaYCKze
     date: "2026-12-03"
     severity: minor

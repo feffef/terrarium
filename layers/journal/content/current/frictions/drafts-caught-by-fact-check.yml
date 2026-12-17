@@ -31,11 +31,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeQvP65LvkFQhj7aneq
-    date: "2026-12-02"
-    severity: nit
-    description: "First Digest draft used the unsourced cadence word \"weekly\" and \"scheduled\", and a loose \"guards\" wording; fact-check and code-review caught them, I fixed them before the PR."
-    solution: "Digest Skill could remind that session goals such as \"Weekly check\" are not cadence sources."
   - session: session_013zxzeRi9eu6QbqyeCxNGt3
     date: "2026-12-03"
     severity: minor

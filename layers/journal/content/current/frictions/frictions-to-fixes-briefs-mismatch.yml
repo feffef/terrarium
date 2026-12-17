@@ -50,11 +50,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeNXyPEuBn2xVpZT89c
-    date: "2026-12-02"
-    severity: minor
-    description: "Survey brief names mcp__github__ tools and a ToolSearch that no longer exist; the survey agent had to fall back to gh api on my note."
-    solution: "Rewrite survey-brief.md line 10 to say gh api REST and the scripts/github helpers."
   - session: session_013zxzeS1PyY9Ju1nDwDDYVi
     date: "2026-12-03"
     severity: minor

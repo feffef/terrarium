@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: nit
-    description: "The Spec reviewer wrongly reported that no role line changed, though close-session's role did; I caught it by reading the diff myself."
-    solution: "Tell reviewers to use git diff -U0 without a keyword filter on folded YAML fields."
   - session: session_013zxzeSrUF17nKdKuTzrifi
     date: "2026-12-06"
     severity: nit

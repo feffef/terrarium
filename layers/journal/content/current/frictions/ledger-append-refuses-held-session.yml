@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "print-ledger-occurrence --append --skip-held skips sessions the entry already holds and prints each skip"
 occurrences:
-  - session: session_013zxzeNXyPEuBn2xVpZT89c
-    date: "2026-12-02"
-    severity: nit
-    description: "print-ledger-occurrence --append refuses a whole call when one session is already held; the survey agent needed --skip-held, which the brief mentions only in parentheses."
-    solution: "Make --skip-held the default or name it in survey-brief §2 step 1 as the normal path."
   - session: session_013zxzeRwLeZjnuvNWDxLW3h
     date: "2026-12-08"
     severity: minor

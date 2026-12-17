@@ -15,11 +15,6 @@ notes: |-
   2026-12-14 design: no change dropped: each slip caught before posting and CLAUDE.md's verify-before-state covers it
 fixes: []
 occurrences:
-  - session: session_013zxzeNz1YnZtyGfyZ1VAyP
-    date: "2026-12-02"
-    severity: nit
-    description: "Reply draft cited a placeholder comment URL (issuecomment-1) before I fetched the real one; caught before the reader saw it."
-    solution: "Fetch citation ids before drafting, not after."
   - session: session_013zxzeS4bDjXEodLw3g5pqK
     date: "2026-12-11"
     severity: nit

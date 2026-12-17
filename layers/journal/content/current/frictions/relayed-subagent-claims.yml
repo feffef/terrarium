@@ -33,16 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzePYFYFXbny7PXn4DET
-    date: "2026-12-02"
-    severity: moderate
-    description: "I treated most checker findings as verified from their reports, checking only a few counts (main's gate, issue states); step 2 says to check each against its cited source."
-    solution: "Add a cheap source-check step or have a script re-verify cited counts; I recorded the rest as reports in the notes."
-  - session: session_013zxzeNXyPEuBn2xVpZT89c
-    date: "2026-12-02"
-    severity: nit
-    description: "My review briefs repeated the survey's unverified claims of 5 deleted entries and 42 appended entries; the spec reviewer found 4 and 38."
-    solution: "Verify each survey count against git diff before pasting it into a brief or PR body."
   - session: session_013zxzeNYn18EaafJDwrNHe9
     date: "2026-12-03"
     severity: moderate

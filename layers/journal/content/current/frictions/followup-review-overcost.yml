@@ -20,11 +20,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeSxyedwqaPJSYYysAn
-    date: "2026-12-02"
-    severity: nit
-    description: "Retro, Both reviewer: the two-axis round found only two wording nits on a 2-line docs diff; reading the code-review smell list was overkill."
-    solution: "reviewPrompt() in clear-backlog-build.js: single combined reviewer for diffs of about 5 lines in one docs file."
   - session: session_013zxzeQEMnz2rzGxLcKQmnQ
     date: "2026-12-04"
     severity: minor
