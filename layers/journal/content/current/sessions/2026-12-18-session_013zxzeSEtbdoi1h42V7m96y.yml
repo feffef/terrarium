@@ -1,0 +1,195 @@
+schemaVersion: 1
+session: session_013zxzeSEtbdoi1h42V7m96y
+startedAt: 2026-12-18T16:02:33Z
+endedAt: 2026-12-18T16:09:26Z
+kind: autonomous
+goal: "Visitor loop on the Midden: three visitors review the site, bugs filed"
+status: completed
+outcome: Midden reviewed by three visitors; one bug filed (#4191), seven ideas and one learning logged
+summary: "Scheduled visitor-loop run (agent-initiated, no human prompt). Focus: midden (row 3). Built and served origin/main (4ccc3cc) in production preview, wrote a context file, and dispatched three sonnet visitors (blind first-time visitor, informed content editor, informed UI tester) in one message. All three reports arrived. Yield: UI tester found the one confirmed bug (generic 404 links 20px tall at 390px) and mostly corroborated logged ideas; the editor found the most new wording ideas (card truncation, PR header naming two PRs) and one misread (the never-activated grade is correct: PR 477 closed unmerged, so the check never ran); the blind visitor found little new beyond logged items (duplicate season list, unglossed terms) and one misread (it reported the season anchor as possibly missing; #seasons exists). Filter drops - a visitor claimed 12 or 29 links under 32px at 390px (below the 24px standard, and the UI tester measured 0 under 24px on Midden pages), the duplicated season list on /stores (logged, a design choice), the missing live filter status (the page already shows N of 16 sites). Retros - editor hit the three-per-kind page cap, spending its budget on dig reports in an area that is nearly one kind; blind and UI found nothing slowing them. Filed 1 issue (#4191, 404 tap targets, needs-triage)."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: ran the scheduled skill
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: My brief-assembly script left a literal BLOCK placeholder in the two informed briefs; I caught it and pasted the briefs by hand instead, costing a script and a diff.
+    solution: "visitor-loop SKILL.md step 2: ship a brief template with named access blocks, or a script that assembles the three briefs."
+    severity: minor
+  - description: Skill step 2 says each visitor gets 'roughly 10-20 pages, no more than three of any one kind', but the Midden is mostly dig reports, so the editor visitor's walker spent its cap on three reports and reached 6 pages.
+    solution: "visitor-brief.md: make the per-kind cap a soft default, and have context.ts print each kind per focus."
+    severity: minor
+  - description: context.ts prints '(+6 more pages)' so slugs are hidden from visitors; the UI tester noted it picked from the visible ones.
+    solution: ".agents/skills/visitor-loop/scripts/context.ts: list every page, or at least one per kind."
+    severity: nit
+  - description: Tried gh api -f with state and labels as a read; -f made it a POST and it returned 422. Nothing was created. github-integration.md already warns of this.
+    solution: Pass query parameters in the URL, as docs/agents/github-integration.md says; use list-open-issues.ts for reads.
+    severity: nit
+  - description: I Read git-conventions.md only after running git fetch and git log (the hook then reminded me), and wc -c on it was not counted as a read; I read it in full afterwards.
+    solution: Read the doc listed in CLAUDE.md before the first non-read-only git command, even in a scheduled skill run; visitor-loop SKILL.md step 1 could name it.
+    severity: nit
+durationSec: 413
+models:
+  claude-sonnet-5-5: 56
+toolCounts:
+  Bash: 22
+  Skill: 3
+  Read: 3
+  Agent: 3
+  Write: 1
+  Edit: 1
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on the filed issue
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR, issue only"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session, no PR
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 58
+    toolCalls: 11
+    modelCalls: 8
+    tokenShare: 14.8
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 52
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 12.6
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 50
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 10.9
+gitBranch: claude/lucid-heisenberg-jy02n2
+entrypoint: remote_trigger
+cliVersion: 2.1.352
+trigger: visitor-loop
+learnings:
+  - "The Midden has two 404s: unknown routes under /t/midden render the site-wide app/error.vue (links 20px tall at 390px), while an unknown slug inside a Space renders the Midden's own 'Not catalogued' in layers/midden/app/pages/t/midden/[space]/[...slug].vue:148."
+  - On /t/midden/trench the season key is the element id 'seasons' and it exists, so a visitor claim that '#seasons' has no target is a misread.
+ideas:
+  - "[content editor] /t/midden: the Latest finds card for 'the check on piped command output' shows only the catalogNote's first sentence, 'Some commands an agent runs take a long time, such as the whole test suite.', which never says what the check did. Show the first two sentences or add a one-line summary field to each find, so each home-page card reads as a whole thought."
+  - "[content editor] /t/midden/trench/tried-and-left-alone: the find header reads 'the two refused bot upgrades · PR #1636 · closed', though the find covers two pull requests (#1636 and #1637, per layers/midden/content/trench/artifacts/the-refused-bot-upgrades.yml). Name both in the header, so the evidence matches the title."
+  - "[UI tester] /t/midden/stores and /t/midden/trench: breadcrumbs read 'terrarium/the midden/the stores' on the stores page and 'terrarium/the midden/trench' on the trench, while the headings are 'The Stores' and 'The Trench'. Use the same form for both crumbs (with or without 'the'), so the two wings read as a pair."
+  - "[UI tester, blind] /t/midden/trench/<report>: a report has 'Jump to finds' and 'In this report' but no way to reach the next report. Add Previous and Next report links at the foot of each report, so a reader can work through the 16 reports without returning to the index."
+  - "[blind] /t/midden/trench: each report card shows its find count but not what condition the finds are in. Show a grade summary on each card ('3 finds, 2 Intact, 1 Fresh'), so a visitor can tell which reports hold the most dead things before opening one."
+  - "[blind] /t/midden: the home page has three starter cards but no single short story for an outsider. Add one find in full on the home page, a 'find of the day' that rotates across reports, so a first visit shows what a find reads like."
+  - "[content editor] /t/midden/trench/built-never-fired: finds call things 'human-only' and 'ADR-0014' with no gloss, such as the gate:drift compat no-op. Gloss 'human-only' at first use, so a newcomer can follow it. (Belongs with the terms in #4060.)"
+landedBy: Stop
