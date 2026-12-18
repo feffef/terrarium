@@ -1,0 +1,27 @@
+problem: >
+  The harness proxy-block rule failed repeatedly (#2611, #2695, #2959, #3045,
+  #3124, #3298), and `network-start.ts` (a SessionStart hint) now holds it.
+  docs/agents/environment-caveats.md (947 words) is rewritten plainly: every
+  caveat and rule kept; incident session ids, probe dates and restated
+  rationale cut, 39 lines added and 46 deleted. Chosen after a search
+  subagent this run read tracker issue bodies and ranked it, with candidates
+  CLAUDE.md "Docs you must read first" (hint-quoted, so left alone) and
+  github-integration.md overflow (little to cut). No ADR touched. Not read by
+  this run: the issue bodies for #2611-#3298.
+territory:
+  paths:
+    - docs/agents/environment-caveats.md
+  keywords:
+    - environment caveats
+    - Network reach
+    - permission stream closed
+opened: 2026-12-18
+proven: true
+check: >
+  Damage is a major or blocker Friction where a session lost work or burned a
+  long retry loop on a caveat this rewrite dropped or blurred (a blocked host
+  retried, a workflow-file push stranded, a `permissions.allow` entry added, a
+  stale-install failure called a repo bug). NOT damage: a session that
+  followed a caveat and hit the limit anyway, or a gap in text this rewrite
+  left unchanged. No Friction Ledger entry names this file, so judge on
+  severity alone.
