@@ -1,0 +1,115 @@
+schemaVersion: 1
+session: session_013zxzeS5AwfUQYvYRzxaLZy
+startedAt: 2026-12-18T08:46:04Z
+endedAt: 2026-12-18T08:46:58Z
+kind: autonomous
+goal: Scheduled Glass Box guide curation run
+status: completed
+outcome: Memory page had no open backlog item; stopped without a PR
+summary: "Scheduled glassbox-curate Loop run (agent-initiated, no human prompts). Read the required docs and ran orient.ts. The memory page has no items under Agent notes: only the owner's direction (no missing topic named), Waiting for owner decision (four owner questions, not items), Claims to check (none) and Soft decisions. No open PR touches Glass Box. Step 2 therefore found nothing to pick, so I stopped without a branch, run entry or PR. I did not read the three guide index files, since no focus needed them."
+prs: []
+docsRead:
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: glassbox-curate
+    reason: the scheduled run's Skill
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Step 1 has me read about 55 KB of docs, including git and PR docs, before step 2 can find nothing to pick; they were not needed this run.
+    solution: Let step 1 read orient.ts output first and read the git, GitHub and PR docs only once a focus exists.
+    severity: minor
+durationSec: 55
+models:
+  claude-sonnet-5-5: 23
+toolCounts:
+  Bash: 5
+  Read: 9
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported:
+      - path: .claude/rules/glassbox-content.md
+        value: confirmed
+        why: "n/a: no content edited"
+      - path: .claude/rules/adr-0003.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+gitBranch: claude/compassionate-bardeen-m98gj8
+entrypoint: remote_trigger
+cliVersion: 2.1.352
+trigger: glassbox-curate
+landedBy: Stop
