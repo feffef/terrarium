@@ -34,6 +34,8 @@ describe('claimsIn', () => {
   it('leaves compounds, past states and clause breaks alone', () => {
     expect(claimsIn('an open-issue home for #5', 't', () => 1)).toEqual([])
     expect(claimsIn('#5 was open then', 't', () => 1)).toEqual([])
+    expect(claimsIn('#5 under an open prune trial', 't', () => 1)).toEqual([])
+    expect(claimsIn('#5 is open', 't', () => 1)).toHaveLength(1)
     expect(claimsIn('PR #5 was merged', 't', () => 1)).toHaveLength(1)
     expect(claimsIn('closed. Next, #5', 't', () => 1)).toEqual([])
     expect(claimsIn('merged #5 and #6', 't', () => 1).map((c) => c.num)).toEqual([5])
