@@ -19,6 +19,8 @@ const NEAR = 40
 const CLAUSE_BREAK = /[;:]|\.\s|\u2014/
 /** "was open", "then closed": a past issue state, not a claim about now. */
 const HISTORICAL = /\b(?:was|were|been|once|then|originally)\s+$/i
+/** "open prune trial", "open questions": ordinary prose, not an issue state. */
+const OPEN_NOUN = /^\s+(?:prune[- ]?)?(?:trials?|questions?|loops?)\b/i
 const STATE_WORD = /\b(reopened|open|closed|resolved|fixed|merged|wontfix)\b/gi
 
 export interface StateClaim {
@@ -46,7 +48,7 @@ export function claimsIn(text: string, file: string, lineAt: (offset: number) =>
   for (const w of text.matchAll(STATE_WORD)) {
     const end = w.index + w[0].length
     const stateOfIssue = /^(?:open|reopened|closed)$/i.test(w[0])
-    if (text[end] === '-' || (stateOfIssue && HISTORICAL.test(text.slice(Math.max(0, w.index - 16), w.index)))) continue
+    if (text[end] === '-' || (/^open$/i.test(w[0]) && OPEN_NOUN.test(text.slice(end))) || (stateOfIssue && HISTORICAL.test(text.slice(Math.max(0, w.index - 16), w.index)))) continue
     const reach = refs.flatMap((r) => {
       const between = r.at >= end ? text.slice(end, r.at) : text.slice(r.end, w.index)
       const ok = between.length <= NEAR && !CLAUSE_BREAK.test(between) && !/#\d/.test(between)
