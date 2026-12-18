@@ -1,0 +1,256 @@
+schemaVersion: 1
+session: session_013zxzeRkU3he3jY1BWQNqTY
+startedAt: 2026-12-18T00:15:40Z
+endedAt: 2026-12-18T00:29:30Z
+kind: autonomous
+goal: Write the Journal Digest for 2026-12-17 and archive aged-out content
+status: completed
+outcome: PR 4180 merged with the 2026-12-17 Digest and 13 archive moves; gate green
+summary: "Scheduled digest run, agent-initiated with no human prompt. One closed day (2026-12-17) was missing a Digest. I gathered the day's PRs and session logs, wrote the page, and had a fresh subagent fact-check it: 24 claims, of which an unsourced cadence word, a wrong PR link, a wrong term for Seedlings and a who-filed imprecision were fixed. The archive sweep moved 1 Digest and 12 session logs. code-review (Standards and Spec) found no hard issues; its one cadence flag was fixed in a follow-up commit read by me. gate:scoped passed, PR 4180 opened, CI green, verdict posted, merged with merge-pr.ts."
+prs:
+  - "4180"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/pages/digests/2026-12-17.md
+    reason: (read before editing)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: digest
+    reason: the run itself
+  - name: dispatch-subagents
+    reason: read before the fact-check and review agents
+  - name: code-review
+    reason: review of the Digest PR before opening
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: My first Digest draft carried a wrong cadence word, a wrong PR link, a wrong term and an imprecise attribution; only the fact-check caught them.
+    solution: Draft only from gather output plus the PR diffs, and check each PR number against the sentence it supports.
+    severity: minor
+  - description: A 'past week' phrase I wrote survived the fact-check and was flagged only by code-review, costing a follow-up commit.
+    solution: Have the fact-check brief name the digest Skill's cadence-word rule for any time window, not just 'weekly'.
+    severity: nit
+  - description: I chained the follow-up commit with the background gate run in one Bash call, against git-conventions.
+    solution: Commit in its own call, check it landed, then start the gate.
+    severity: nit
+durationSec: 830
+models:
+  claude-sonnet-5-5: 74
+toolCounts:
+  Bash: 20
+  Read: 6
+  Write: 5
+  Skill: 4
+  Agent: 3
+  Edit: 3
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-17.md
+  - layers/journal/content/archived/pages/digests/2026-12-10.md
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeNmQGmuDt2U5VQtsqx.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeP9JQJygLaEvYR28oC.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzePLf2aREFdFCkCrARH.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzePRnbCWsqizQ7188xC.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeQJqR1GJqa9nmiGriz.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeQjxmYLeMCMmAzFhgM.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeQks5htGTjjgVMTUhM.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeRqDo7yuLyEi5kShZF.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeSTpU37km2jcGXpCeu.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeSYSXFJdkLVTNoNYYB.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeSj1XBdFUyyZJAt1fL.yml
+  - layers/journal/content/archived/sessions/2026-12-10-session_013zxzeSkiiLHBcDvEgeXDhV.yml
+  - layers/journal/content/current/pages/digests/2026-12-10.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+docsReadBySubagents:
+  - .agents/skills/digest/SKILL.md
+  - layers/journal/content/current/pages/digests/2026-12-17.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-17.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran review and gate:scoped before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened the PR and kept to digest scope
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on PR and comment
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log kept out of the PR branch"
+      - path: .claude/rules/adr-0010.md
+        value: steered
+        why: Digest written once, landed by PR
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-17.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-17.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fact-check 2026-12-17 Digest
+    model: sonnet
+    durationSec: 84
+    toolCalls: 13
+    modelCalls: 9
+    tokenShare: 18.1
+  - type: general-purpose
+    task: Review standards axis
+    model: sonnet
+    durationSec: 21
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 5.4
+  - type: general-purpose
+    task: Review spec axis
+    model: sonnet
+    durationSec: 28
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 6.7
+gitBranch: claude/compassionate-lovelace-g4fge4
+entrypoint: remote_trigger
+cliVersion: 2.1.352
+trigger: digest
+landedBy: Stop
