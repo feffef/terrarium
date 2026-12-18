@@ -229,8 +229,9 @@ redraft or drop the post), unless you read its primary source yourself and name
 it in the PR body. An in-character aside about the Persona's own life is not a
 factual claim. A causal/agency claim the PR's review thread or timeline can't
 settle is cut; keeping it bars self-merge (step 11). Then re-read the corrected
-lines in voice and rewrite any line the fix flattened. If anything changed the
-post, re-dispatch the checker on the changed lines; its `Fact-checked:` line
+lines in voice and rewrite any line the fix flattened. Make every fix, link,
+gloss and voice rewrite in one edit, then re-dispatch the checker once on the
+changed lines; its `Fact-checked:` line
 replaces the old one.
 
 Done when: every row the checker returned is `ok`, fixed, cut, or

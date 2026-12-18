@@ -1,5 +1,5 @@
 You are visiting a website served at {URL}. Start at {URL}{ENTRY}, then go
-deeper by following the site's own links (roughly 10–20 pages). Don't linger
+deeper by following the site's own links (roughly 10–20 pages, no more than three of any one kind). Don't linger
 on the first page: its small flaws matter less than what you find further in.
 Spend most of your visit in this part of the site; leave it only if something
 pulls you away. {NOTE}

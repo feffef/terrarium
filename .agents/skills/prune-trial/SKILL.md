@@ -73,7 +73,7 @@ every candidate's full smear to rank them):
 
 1. **Prose that already failed.** A rule whose own failure is on the tracker —
    an issue filed because the rule didn't hold, or a rule narrowed repeatedly and
-   still not followed. Dispatch one subagent to search the whole instruction corpus (guard mechanism records included; a record is often the largest prose mass) and the tracker for such a rule, before you read any candidate yourself. Read candidates one by one only if the search finds nothing or is ambiguous. Such a
+   still not followed. Dispatch one subagent to search the whole instruction corpus (guard mechanism records included; a record is often the largest prose mass) and the tracker for such a rule, before you read any candidate yourself. Brief it to read issue bodies, not titles, and to skip any rule whose ledger `notes` record a restored prune. Read candidates one by one only if the search finds nothing or is ambiguous. Such a
    rule has proven **the prose** isn't load-bearing — not the behaviour, which
    may matter more than ever. Check what holds that behaviour now: a rule a wired
    guard, gate or test already enforces is the safest prune on the board; one
