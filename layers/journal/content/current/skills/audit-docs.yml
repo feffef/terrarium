@@ -12,11 +12,11 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Finds and fixes stale or wrong documentation reliably, with each merged fix
-    checked against its source. It still raises many findings that the checker
-    rejects, and skips a few of its own read-once rules.
+    Finds real doc problems and fixes the ones it can prove, with an independent
+    check that rejects about half of what reviewers propose. The check still
+    misses duplicated facts, which a later review catches.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -811,3 +811,46 @@ observations:
       routine; role and gist carried over as current. Next focus: the checker's
       reasoning behind the WRONG verdicts, whether reviewers B and C see the
       pasted skip list, and the owner-decisions.md Adding text.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeRbiT7PqydESTgbQvo (12-15),
+      session_013zxzeRH33LC5JSeYT8GWoA (12-16) and
+      session_013zxzeQB8KpcUMNzc5HV5dc (12-17). The SKILL.md last changed in
+      a76baece8 on 12-12, before every run, so the text on disk applied to all
+      three; role and gist are current (carried over, not re-read). Watch for:
+      (1) the summary's Covered line lists only areas read in full: couldn't
+      tell, ninth audit running, because none of the three summaries has a
+      Covered line and SKILL.md does not ask for one, so the owner may retire
+      the item. (2) No merged fix dropped a rule, condition or exception: held
+      for #4144 and #4169. The one place a rule moved was the GLOSSARY.md
+      self-improvement entry, whose Skill list now lives in the Glass Box
+      self-improvement page; public-readiness-review.md dropped two dates but
+      points to the research note that holds both. I did not open almanac.ts or
+      owner-decisions.md, so two pointers stay unverified. (3) Human-merge fixes
+      go in the escalation PR: held vacuously, since neither merged PR touched a
+      Human-only path. Delivery, all confirmed with gh api: #4169 merged
+      12-17T04:11:56Z with one line changed, and its body lists the
+      CONFIRMED-BUT fix it did not apply, so the clause added to step 4.1 on
+      12-12 was met for the first time and the earlier gap on dropped fixes
+      looks closed; #4144 merged 12-16T04:19:53Z (7 files); 12-15 opened no PR
+      and its six findings were all rejected by the checker. Nothing was
+      reverted in two weeks. Findings: no silent failure and no missed
+      invocation. New nit, n=1: on 12-17 the checker confirmed a cloud-403 note
+      for issue-tracker.md that duplicated github-integration.md and named
+      retired MCP tools, and the Standards review caught it so the run reverted
+      the edit before pushing; the checker does not test one-home or tool
+      availability. Repeats: hook-demanded ADR reads came after the edit (12-16
+      and 12-17, about eleven runs in a row); the checker rejected 5 of 8
+      findings on 12-17, 7 of 14 on 12-16 and 6 of 6 on 12-15, which the 12-15
+      friction attributes to reviewers raising judgement calls; the #4122 shape
+      (findings the run may not edit get no verdict) recurred on 12-15 inside an
+      open trial and got only a minor friction. Nits on 12-16: a hand-typed
+      session id and a first code-review call without a head sha. Grade stays
+      routine, since scheduled sessions run it every day. Idea, kept: add one
+      clause to step 3's checker brief telling it to reject a pointer or note
+      fix that repeats a fact already at its home or names a retired tool; the
+      12-17 miss is the evidence and it needs no new step. Not a failure: the
+      12-15 session schema omission stays dismissed. Next focus: the
+      owner-decisions.md "Adding" text, the almanac.ts Span pointer, and the
+      checker's per-finding reasoning behind WRONG verdicts, which no log
+      records.

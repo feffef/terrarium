@@ -11,11 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Turns recurring frictions into merged fixes and records dropped designs, and
-    its fixes stay on main. It stopped at three picks on the latest run with no
-    stated reason, which a standing issue tracks.
+    Turns the most repeated friction patterns into merged fixes and records the
+    ones it drops. It keeps picking fewer entries than allowed with no stated
+    reason, and its clean-up still deletes entries other pages refer to.
 observations:
   - date: "2026-11-08"
     note: >-
@@ -835,3 +835,44 @@ observations:
       --candidates, sorted unlicensed first. Grade stays routine. Next focus:
       the survey agent's ranking and parts b and e, and whether the 12-14 and
       12-15 unpicked entries were unlicensed by date.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeSe7bFixLVroqTCizs (12-15),
+      session_013zxzeSPvKUgdFFnbeLpUVq (12-16) and
+      session_013zxzePzEV6tzh83yYnHbAi (12-17), all read in full; 12-17 is new.
+      SKILL.md is unchanged since 424c6784e, so one text applied; role and gist
+      are current. I rebuilt the 12-17 survey commit 0eb1def93 in a clone and
+      ran the candidate functions; the survey agent's own ranking is not in the
+      log. Watch for: (1) top-three rule: failed in part on 12-17, a repeat
+      tracked in #4067. The run picked 2 never-fixed entries and gave only "I
+      picked two never-fixed entries". At that commit 17 entries were never
+      fixed and 15 unpicked; by a script comparing each entry's last note date
+      with its occurrence dates, nine unpicked entries had no licence under
+      section 3, one moderate by maximum severity
+      (fact-check-blob-resign-rounds), others including adr-read-after-edit,
+      session-id-hand-typed and review-call-sha-guard-denial. The comparison is
+      by day, so the count is approximate. Picks over the last four runs: 10, 7,
+      3, 2. The thread's own test (two or fewer, all dropped) is not met because
+      the 12-17 pick led to merged fix #4167; its "skip pickable moderate
+      entries with no reason" test is met once. I added this to #4067. The
+      regression half held: only the three accepted entries are at moderate or
+      worse since a fix, which section 2 excludes. (2) Designed clusters end
+      fixed, issued or noted: held on 12-17 (one entry has fixes pr 4167, the
+      other a dropped-design note about open Prune Trial territory) and on 12-15
+      and 12-16 (PRs #4126 to #4128 and #4140 to #4143 reconfirmed with gh api);
+      the owner may retire it. Delivery of 12-17: #4166, #4168 and #4167 merged
+      (02:22:51Z, 02:33:41Z, 02:24:45Z), the visitor-loop retro text is still on
+      origin/main, no revert. No new silent failure. Known repeats: the survey
+      dispatch was denied by a guard in 3 of 3 runs; the prune deleted
+      claim-of-fix-not-rendered and left dangling references (#4119, 3 of 3);
+      the survey cannot confirm roughly 93 to 100 candidate labels (3 of 3); the
+      provenance guard hit all three; SKILL.md line 24 still says the survey
+      needs "the GitHub MCP tools", which are retired. New minor: follow-up and
+      ledger-status commits paid two review agents each, three rounds and about
+      12 percent of tokens on 12-17. Grade stays routine. Idea, kept: make the
+      candidates command print a licensed column (a dropped-design note with no
+      newer occurrence, or a lone one-off) and sort unlicensed rows first, so a
+      picker who stops early must name a reason. Next focus: the survey agent's
+      ranking and parts (b) and (e), whether the 12-17 occurrences postdate each
+      note by timestamp rather than date, and whether the candidates idea was
+      built.

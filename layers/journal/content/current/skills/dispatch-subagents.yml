@@ -8,15 +8,12 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Keeps subagent work from being stranded, and its delivery checks hold. Its
-    resume advice conflicts with the usual case where isolated builders cannot
-    be resumed, and its read-first guard keeps tripping callers.
+    Subagent work in the window was delivered and nothing is stranded. Its
+    resume section still contradicts the fallback for refused builders, and a
+    guard blocks about a third of first dispatches.
 observations:
-  - date: "2026-11-07"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged, no stranded worktree. Repeated silent failure: briefs omit CLAUDE.md's every-brief asks (verdicts, sourced counts, scratchpad folder) in session_013zxzeNeTKPqiQ1jj1FgYXh and session_013zxzeSYWF1rye7qScgSUFV, after session_013zxzeT8tDd5GPJiRNZRA4J; filed #2911. #2874 (checkout rule) seen working: a 11-07 friction in session_013zxzeSxfK7X25LqaANsqoE says the brief lacked the no-checkout rule, no damage logged. Grade unchanged.
   - date: "2026-11-09"
     note: >-
       Behaviour check, 10 runs, all PRs merged, no stranded worktree. Unverified weak signals: a brief with a literal @@GROUP@@ placeholder slipped past the section 3 re-read rule (session_013zxzeSZva1TWwL6nLdEnUa, cost one resume), and six writers ran on an unpiloted brief (session_013zxzeQaeB8hhL2FFfcQhv7, moderate friction; it proposed a pilot step). Escalate on a repeat. Grade unchanged.
@@ -834,3 +831,44 @@ observations:
       Next focus: sections 2 and 7 and the stranding rules from raw events,
       whether a Skill-tool load really clears the guard, and the entry.json
       truncation.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check across 25 runs that used the Skill (12-15T02:06Z to
+      12-18T00:15Z) and 12 that did not, by script over the logs; no raw events
+      read, so run-level claims are self-reported. SKILL.md changed once,
+      f7ebb21a0 on 12-17T04:06Z (merged as ab7d23785 via #4169), "simple fix" to
+      "small fix" in section 3, a one-word change with no behavioural effect;
+      role and gist are current. No Watch for section. Delivery held: the 25
+      runs claim 36 distinct PRs (#4126 to #4180) and each appears in the
+      origin/main subjects; git worktree list shows only the main checkout, so
+      nothing is stranded; the only revert-like hit in the window is an
+      unrelated commit. All 12 non-users are ruled out: ten dispatched no agents
+      (seven harvest runs, two glassbox-curate runs, one dependabot sweep) and
+      two dispatched with the SKILL.md in docsRead and delivered (#4120, #4093).
+      Findings: no new silent failure or missed invocation. Known and
+      persistent: section 6 still opens "never re-dispatch", while only its last
+      bullet gives the fallback; session_013zxzePvaTFWpSasTBqTiHQ logged a
+      moderate friction when SendMessage refused all seven isolated builders
+      ("worktree not recorded") and the lead hand-wrote seven plain-Agent
+      briefs; #4146 reworded clear-backlog section 3 to rebuild from entry.json,
+      but dispatch section 6 is unchanged. Repeats: the dispatch-read guard
+      denied a first call in 8 of 25 runs (prune-trial, audit-skills, digest,
+      glassbox-update twice, frictions-to-fixes three times), three of them from
+      a placeholder name written in prose in the first brief; SKILL.md was
+      missing from docsRead in 13 of 25 runs, yet each such run lists the Skill
+      and has a matching Skill-tool call count, so a Skill-tool load not
+      recorded in docsRead explains it (inferred); the digest run that loaded
+      the Skill first logged no denial. A prose fix after review forced another
+      pass in 5 runs; merge-pr refused an own-read verdict twice; fourteen
+      hand-backs of 600 to 900 words (about 7,000 words) were too big to relay
+      in one audit; two visitor runs had a resumed visitor re-send its whole
+      report. Unverified: the truncated brief ("see task") in entry.json for
+      #4125, since the worktree is gone. Sections 1, 2 and 7 cannot be graded
+      from logs, because no run logs an isolation choice or a grilling. Grade
+      stays essential and no evidence moves it. Idea, kept: replace the first
+      line of section 6 with "Resume with SendMessage to its id; if it refuses
+      an isolated workflow agent, rebuild from entry.json per clear-backlog
+      section 3", backed by the seven hand-written briefs on 12-16 and earlier
+      refusals in older notes. Next focus: sections 2 and 7 from raw events (the
+      visitor-loop SendMessage exchanges), whether the entry.json truncation is
+      real, and whether a Skill-tool load actually clears the read-first guard.

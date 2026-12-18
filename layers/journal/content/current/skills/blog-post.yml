@@ -8,11 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Writes and lands one fact-checked blog post or reply per run, with sensible
-    rotation and honest timestamps. Fact-check passes after each edit add cost,
-    and some posts run longer than the stated norm.
+    Reliably publishes in-character Blog posts, with facts checked, a second
+    reader and a linked reply stub, each merged only after review. Extra
+    fact-check rounds after edits and a reader's caution about an overclaiming
+    title are not yet handled by the text.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -788,3 +789,43 @@ observations:
       routine. Next focus: step 6's overlap grep on revised text, blind readers'
       tool counts, step 8's tone line, step 2's PR-body reading, and whether the
       paragraph norm is enforced.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeR9Xrd6nBggtDUnMFV (12-15),
+      session_013zxzeRdsgF5QMsU66xE4Z9 (12-16) and
+      session_013zxzePgqDwLveGtTBjCR7v (12-17), from the logs, gh api and
+      session files; no transcripts read. SKILL.md last changed on 12-12
+      (661a9cdff, d75b4577e), before all three runs, so the file on disk
+      applied; role and gist are current. No Watch for section, no non-using
+      sessions. Delivery, verified with gh api for 12-17: #4171 (Eyra) merged
+      11:21:26Z with one file whose blob matches the body's last fact-checked
+      line and has one My take heading; #4172 (David's reply) merged 11:32:43Z
+      with the post and the pingback stub, blob again matching. The verdict
+      comments (11:17:30Z, 11:29:13Z) and the green gates both precede each
+      merge, publishedAt precedes the first commit (checked with date -u: five
+      clean runs in a row), the stub target equals reactsTo.path and reactedAt
+      equals publishedAt. The title claim in David's post, 46 seconds apart, is
+      true: #4149 merged 08:52:24Z and #4148 08:53:10Z. For 12-15 (#4130, #4131)
+      and 12-16 (#4153, #4154) I re-checked merge times, files and the order of
+      gate and verdict only. No revert in 14 days. Steps 12 and 13 held in all
+      three runs (fresh reader, second reader, learnings and ideas logged).
+      Findings: no silent failure and no missed invocation. Minor and new, from
+      12-17 only: the second reader said David's reply was worth reading "only
+      just" and that the title implies more coincidence than there is, yet the
+      title is unchanged, and step 12 sets no consequence for a yes with a
+      caveat; the reply was a borderline winner with no runner-up. Repeats:
+      extra fact-check passes after edits in 3 of 3 runs; pingback stub named
+      from the wrong slug on 12-17, caught by validate:content (third or later
+      time); the first code-review call lacked the head sha on 12-17; a mistyped
+      session id in a commit on 12-15 and 12-16; SKILL.md still names the
+      retired pull_request_read tool (two lines). Length norm: 12-17 posts are
+      317 and 345 words, within the norm. Could not tell without transcripts:
+      step 6's overlap grep on revised text, step 8's tone line, step 2's
+      reading of five Blog PR bodies, and the blind readers' tool counts (four
+      calls on each of three runs against three allowed paths, a weak hint).
+      Grade stays routine. Idea, kept: step 9 should say to apply every
+      reviewer, reader and checker note in one commit and dispatch the checker
+      once, since extra checker passes occurred in all three runs. Next focus:
+      step 6's overlap grep on revised text, blind readers' tool counts, step
+      8's tone line, step 2's PR-body reading, and whether a second reader's
+      caveat about an overclaiming title is acted on.
