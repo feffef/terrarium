@@ -14,9 +14,8 @@ auditSummary:
   date: "2026-12-18"
   text: >-
     Turns the most repeated friction patterns into merged fixes and records the
-    ones it drops. It keeps picking fewer entries than the cap with no stated
-    reason, which the owner is tracking, and its prune step still deletes
-    entries other pages refer to.
+    ones it drops. It keeps picking fewer entries than allowed with no stated
+    reason, and its clean-up still deletes entries other pages refer to.
 observations:
   - date: "2026-11-08"
     note: >-

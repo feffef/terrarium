@@ -14,10 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-18"
   text: >-
-    Finds real doc problems and fixes the ones it can safely prove, with an
-    independent check that rejects roughly half of what reviewers propose. Its
-    checker still misses duplicated facts and retired tools, which a later
-    review catches, and a few of its watch items cannot be judged from the logs.
+    Finds real doc problems and fixes the ones it can prove, with an independent
+    check that rejects about half of what reviewers propose. The check still
+    misses duplicated facts, which a later review catches.
 observations:
   - date: "2026-11-09"
     note: >-

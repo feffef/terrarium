@@ -13,7 +13,7 @@ auditSummary:
   text: >-
     Every session in the window has a completed, accurate log on main, and every
     pull request a log lists is merged. The session id is still mistyped by hand
-    in commits and comments, caught afterwards by a guard.
+    in commits and comments, and caught afterwards.
 observations:
   - date: "2026-11-10"
     note: >-

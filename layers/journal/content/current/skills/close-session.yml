@@ -793,7 +793,7 @@ observations:
       lists close-session, and 29 also list log-session; the exception is
       session_013zxzeSesUkYXFXCBAgF6Am, whose log still landed 2 seconds after
       endedAt, the known skillsUsed accounting gap. No log carries a
-      human-prompted closure marker. Twenty runs name PRs, 36 distinct (#4126 to
+      human-prompted Session closure marker. Twenty runs name PRs, 36 distinct (#4126 to
       #4128, #4129 to #4132, #4138 to #4155, #4163, #4165 to #4173, #4180), and
       gh api shows all 36 merged. In 20 of 20 the last log commit follows the
       last merge by 18 to 44 seconds (for example #4163 merged 00:27:09Z, log
@@ -803,12 +803,12 @@ observations:
       runs a log commit precedes first PR creation by 114 to 707 seconds, and in
       5 of 20 another log commit falls between creation and first merge; git
       cannot show whether close-session itself ran at the PR-open step, so that
-      stays unverified. Step 3 signals (this audit's closure check): orphanScan
+      stays unverified. Step 3 signals (this audit's check of Session closure): orphanScan
       scanned with 81 merged PRs, 57 issues and 137 with a session,
       orphanedSessions empty, orphanSuppressionLog empty, no human-prompted or
       manually rescued closures; all cleared. Findings: no silent failure and no
       missed invocation. Known repeats: step 2's look-back leaves no mark in any
-      log, so it is untestable in 30 of 30 runs; the Stop-hook closure reminder
+      log, so it is untestable in 30 of 30 runs; the Stop-hook Session closure reminder
       ledger entry still cites session_013zxzeSeNiobFdAML6psWNy; two moderate
       frictions in the window concern other Skills. New nit, n=1: on 12-17
       log-session ran after the merge without re-invoking close-session first

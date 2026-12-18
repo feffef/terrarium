@@ -11,8 +11,8 @@ auditSummary:
   date: "2026-12-18"
   text: >-
     Subagent work in the window was delivered and nothing is stranded. Its
-    resume section still contradicts the fallback for refused builders, and the
-    read-first guard fires on about a third of first dispatches.
+    resume section still contradicts the fallback for refused builders, and a
+    guard blocks about a third of first dispatches.
 observations:
   - date: "2026-11-09"
     note: >-
