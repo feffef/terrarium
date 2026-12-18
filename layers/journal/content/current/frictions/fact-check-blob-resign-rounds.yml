@@ -2,7 +2,7 @@ name: fact-check-blob-resign-rounds
 surface: safe
 summary: Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round.
 cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check."
-status: tracked
+status: open
 related:
   - entry: drafts-caught-by-fact-check
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
@@ -13,6 +13,10 @@ notes: |-
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
   2026-12-14 design: one sentence in blog-post step 9 dropped: blog-post SKILL.md is open Prune Trial territory (2026-12-12-blog-pingback-naming.yml); revisit when it closes
   2026-12-15 design: relax merge-pr blob re-sign or edit blog-post step 9 dropped: merge-pr.ts is Human-only and guards #2370; blog-post SKILL.md is open trial territory; rounds are cheap
+fixes:
+  - pr: 4184
+    date: "2026-12-18"
+    summary: "blog-post step 9 now says to make every fix in one edit and re-dispatch the fact-checker once."
 occurrences:
   - session: session_013zxzeQMbMxiQqL7Dd64Mqr
     date: "2026-12-05"
