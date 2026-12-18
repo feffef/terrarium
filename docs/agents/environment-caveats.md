@@ -1,7 +1,7 @@
 # Environment caveats
 
 Limits of this remote environment, not repo bugs; don't re-diagnose them as new.
-Incident detail lives in the cited issue.
+Incident detail lives in the cited issue or commit, where one is given.
 
 - **Don't add a `Claude_Code_Remote` `permissions.allow` entry.** In our cloud
   sessions it does nothing: a multi-repository session reads only
@@ -23,7 +23,7 @@ Incident detail lives in the cited issue.
 - **A Stop hook cannot invoke a Skill.** Invoke it yourself next turn.
 - **Session-only state can vanish across a resume, with no error:** a `/loop` or
   `CronCreate` job, a backgrounded `Agent` subagent, a scratchpad file. After a
-  resume, check each is still there. (issues #571, #794, #891)
+  resume, check each is still registered, alive or intact. (issues #571, #794, #891)
 - **A background task can send "completed" before its work ends.** Check the log
   for the real end.
 - **`mcp__claude-code-remote__*` calls (`mcp__Claude_Code_Remote__*` in some
@@ -49,13 +49,13 @@ Incident detail lives in the cited issue.
   `git reset -- <path>`, then re-commit without it. Put the edit in
   `docs/proposals/` ([README](../proposals/README.md)). (issues #659, #897, #1955, #2174)
 - **A failure only in your local typecheck or build is usually stale install
-  state.** Before saying "X is broken on main", reset it as CI does:
+  state.** Before saying "X is broken on main", reset the *full* install state as CI does:
   `rm -rf node_modules .nuxt && pnpm install --frozen-lockfile`. `git stash` or
   `rm -rf .nuxt && nuxt prepare` alone leaves `node_modules`. (issues #923, #928, #940)
 - **The worktree-isolation guard can wrongly block an ordinary command.** Only
   `$VAR` expansion in a git command was reproducibly refused. If blocked, run one
   git command per call with literal paths. (issues #1180, #1499, #2612)
-- **A scheduled session can find `mcp__github__*` unauthenticated with no `gh`
+- **A scheduled or autonomous session can find `mcp__github__*` unauthenticated with no `gh`
   fallback.** Push the branch, then log `status: blocked` and say so in `outcome`
   and `summary` (for example "branch pushed, PR NOT opened — no GitHub write
   access this run"). (issue #982)
