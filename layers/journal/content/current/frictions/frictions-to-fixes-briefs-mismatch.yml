@@ -50,11 +50,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
-    date: "2026-12-03"
-    severity: minor
-    description: "Survey brief still names ToolSearch and mcp__github__* tools that are retired, so the survey agent fell back to gh api; same for the design agent's tool list."
-    solution: "Rewrite the Skill's briefs to say gh api REST on feffef/terrarium (ledger entry frictions-to-fixes-briefs-mismatch)."
   - session: session_013zxzePjvFxfGrKYd7QrqGc
     date: "2026-12-04"
     severity: minor
@@ -110,3 +105,8 @@ occurrences:
     severity: minor
     description: "Survey brief section 3 asks to confirm every never-fixed or regression label, but the run had 99 candidates; the survey agent confirmed only the top ones."
     solution: "Cap confirmation to the ranked top candidates in survey-brief.md."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "Survey brief §3 says to confirm every never-fixed or regression label, but the script labels 93 candidates, so the survey agent could confirm only the ones it ranked high."
+    solution: "In survey-brief.md §3, limit confirmation to the top-ranked candidates and say the rest stay unconfirmed."

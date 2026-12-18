@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-15"
     summary: "glassbox-curate step 7.3: read newly linked guide pages before completing pagesRead"
 occurrences:
-  - session: session_013zxzeQjNnfCJkWS5pB4rbc
-    date: "2026-12-03"
-    severity: minor
-    description: "The first run entry's pagesRead omitted three linked pages until the Spec review named them; I then read them in full and added them."
-    solution: "List every linked or overlapping page read in full before the review."
   - session: session_013zxzeReJUcNF8awrDktEhr
     date: "2026-12-14"
     severity: minor

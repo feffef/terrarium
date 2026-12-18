@@ -14,12 +14,8 @@ notes: |-
   2026-10-30 design: change the hint or its rules' paths (issue #2575's candidates) dropped: all Human-only files; 85 of 86 late reads changed nothing, 0 'no' verdicts, so the cost is one call
   2026-12-14 design: no change dropped: hint is PostToolUse by design; sessions read the ADRs once hinted and the edit proved right; guard or rule-path change is Human-only
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
+  2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
 occurrences:
-  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
-    date: "2026-12-03"
-    severity: nit
-    description: "Hooks after small edits demanded full ADR reads and the builder's brief told it to read implement and tdd; for a 5-line content edit it skipped them, so the nudges cost attention only (builder retro)."
-    solution: "Have clear-backlog-build's brief omit the implement and tdd reads for a small content-only branch."
   - session: session_013zxzeSjakf2xLCNBCEC7BG
     date: "2026-12-05"
     severity: nit
@@ -105,3 +101,8 @@ occurrences:
     severity: nit
     description: "Builders skipped the ADR reads their post-edit hooks asked for (they said so); the edits were wording-only so no harm, but the review did not check it."
     solution: "Let the hook say which ADR text matters, or drop it for wording-only edits."
+  - session: session_013zxzeQB8KpcUMNzc5HV5dc
+    date: "2026-12-17"
+    severity: nit
+    description: "Edited a Skill and a doc before reading the ADRs governing them; PostToolUse hook asked for the late read, which showed the edits were already right."
+    solution: "Read the governing ADR before the first edit when the target is covered by a rule."

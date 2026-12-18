@@ -17,11 +17,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeQjNnfCJkWS5pB4rbc
-    date: "2026-12-03"
-    severity: nit
-    description: "A foreground sleep to wait for subagents was blocked, and subscribe_pr_activity was first called with a wrong repo name."
-    solution: "Wait by ending the turn; copy owner and repo from the PR URL."
   - session: session_013zxzeSok2tYyeaZHHFyqnm
     date: "2026-12-05"
     severity: nit
@@ -152,3 +147,8 @@ occurrences:
     severity: nit
     description: "A foreground sleep-and-poll for CI hit the 120s tool timeout and moved to the background, wasting a call; the gate comment woke me anyway."
     solution: "End the turn after subscribing; the subscription delivers the green gate."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "A 120s foreground sleep poll was moved to the background by the harness while waiting for subagents."
+    solution: "Wait for the subagent notifications instead of sleeping."

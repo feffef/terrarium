@@ -21,31 +21,6 @@ fixes:
     date: "2026-12-08"
     summary: "The provenance guard now says a gh api body file does not exist yet (ENOENT only), so a file written in the same command is named as the cause; other read errors keep 'could not be read'."
 occurrences:
-  - session: session_013zxzeRi9eu6QbqyeCxNGt3
-    date: "2026-12-03"
-    severity: nit
-    description: "The provenance guard blocked gh api when the body file was written by a heredoc in the same Bash call; I redid it with Write then a separate call."
-    solution: "The digest Skill's PR step could say to write the body with Write first."
-  - session: session_013zxzeNYn18EaafJDwrNHe9
-    date: "2026-12-03"
-    severity: nit
-    description: "Two gh api calls with the body path in a shell variable were blocked by the provenance guard; I re-ran with the literal absolute path."
-    solution: "audit-skills step 4 could say the body file path must be literal in the gh api command."
-  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
-    date: "2026-12-03"
-    severity: minor
-    description: "The provenance guard blocked the issue filing twice: I wrote the body file with a heredoc in the same Bash call, then the file did not exist for the retry."
-    solution: "Write the body with the Write tool in its own step; the Skill's §5 could say so."
-  - session: session_013zxzePkHqJGTKXkuwtNbvr
-    date: "2026-12-03"
-    severity: nit
-    description: "The first code-review call omitted the head sha and the guard blocked it; the PR body written in the same command as the gh call was blocked twice."
-    solution: "Paste verdict-line --review-call args whole; write bodies with Write before the gh call."
-  - session: session_013zxzeSpq1XUaNowBYKM1r8
-    date: "2026-12-03"
-    severity: nit
-    description: "A gh api issue call with body file written in the same blocked Bash command failed twice with the provenance guard before I used Write."
-    solution: "State in visitor-loop SKILL.md step 4 to write the issue body with Write first, then call gh api -F body=@path."
   - session: session_013zxzeT99bTEdaz5d9qav5f
     date: "2026-12-04"
     severity: nit
@@ -356,3 +331,18 @@ occurrences:
     severity: minor
     description: "The provenance guard blocked gh api three times: a shell-variable body path twice and a body file written in the same command once."
     solution: "Repeat the literal-path and write-first rule in the audit-skills step 4 and 6 text, where the issue and PR posts are made."
+  - session: session_013zxzeQjB99rjPTkMCRNGA5
+    date: "2026-12-17"
+    severity: minor
+    description: "The provenance guard blocked my issue-filing gh api call twice: first for a shell variable in the body path, then because the first block meant the body file was never written (same command wrote it)."
+    solution: "Add to visitor-loop step 4: write the issue body with the Write tool first, then run gh api -F body=@ABSOLUTE_PATH alone."
+  - session: session_013zxzeSH8XvjA1NphFVm3E6
+    date: "2026-12-17"
+    severity: nit
+    description: "First gh api issue calls used a shell variable in the body path and the provenance guard refused them; redone with literal paths."
+    solution: "Harvest step 4 could say the -F body path must be a literal absolute path."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "The provenance guard blocked a gh api call whose body path used a shell variable; reran with a literal path."
+    solution: "Use literal absolute body paths from the start (github-integration.md)."

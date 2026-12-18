@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-04"
     summary: "explore now runs trial-territory.ts before picking and returns grill on trial-covered text"
 occurrences:
-  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
-    date: "2026-12-03"
-    severity: moderate
-    description: "Explore never flagged that three of the owner's wanted edits sat inside open prune-trial territory (ADR-0027); I learned it only after the answers, costing an extra question round."
-    solution: "Have clear-backlog-explore run trial-territory.ts on each result's files and return the overlap, so grilling asks it up front."
   - session: session_013zxzePSBuVw2aJuh8MMq5u
     date: "2026-12-04"
     severity: minor

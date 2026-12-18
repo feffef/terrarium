@@ -1,0 +1,17 @@
+name: glassbox-update-reader-cost
+surface: safe
+summary: A glassbox-update run spent hundreds of thousands of tokens on page-reader subagents whose reports found nothing to fix or only unverifiable claims.
+cause: "glassbox-update step 5 sends every flagged page and the oldest rotation pages to sonnet readers (16 to 29 pages, four readers about 550k tokens on 2026-12-17) and has them report every checked claim, not only contradictions, so the main session re-checks anecdotes and hedged limits for fixes of a few phrases. Signals: 'checking cost many tokens for five pages', 'four readers cost about 550k tokens', 'fan-out for 29 pages although the reports found nothing'."
+status: tracked
+ref: "#4162 (open Seedling: glassbox-update flags readers only where claims could change; waits for a Trusted user's green light)"
+occurrences:
+  - session: session_013zxzeQmLcCUgtejDEMfTeg
+    date: "2026-12-16"
+    severity: minor
+    description: "A rotation reader reported an unverifiable anecdote and a hedged page limit; the checking cost many tokens for five pages while the fixes were three phrases."
+    solution: "None needed beyond briefing readers to report only contradictions and unverifiable claims, not every checked claim."
+  - session: session_013zxzeP17HqnnzxegZq7sJn
+    date: "2026-12-17"
+    severity: minor
+    description: "Step 5 forces a subagent fan-out for 29 pages although the reports found nothing; four readers cost about 550k tokens."
+    solution: "Cap scoped-only flagged pages whose changed files are skill wording at a quick diff read."

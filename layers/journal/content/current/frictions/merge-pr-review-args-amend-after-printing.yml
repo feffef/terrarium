@@ -12,11 +12,6 @@ notes: |-
   2026-11-28 design: none dropped: pr-workflow.md already gives the follow-up form (all three sessions opened it) and sits in an open prune trial's territory; a verdict-line flag only saves typing a sha; revisit on a fourth occurrence
   2026-12-14 design: hint on git commit after review dropped: new Human-only hook for a rule pr-workflow.md already states; refusal message names the next step
 occurrences:
-  - session: session_013zxzeQM191CgBMhHnXaje8
-    date: "2026-12-03"
-    severity: minor
-    description: "merge-pr refused my own-read verdict because the code-review sha was an amended, never-pushed commit it could not diff; I reran the whole two-axis review on the final head."
-    solution: "Amend before the review, or push the reviewed head first; the blog-post Skill's step 9 could say to review only after the last amend."
   - session: session_013zxzeSok2tYyeaZHHFyqnm
     date: "2026-12-05"
     severity: minor

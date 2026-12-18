@@ -34,11 +34,6 @@ fixes:
     date: "2026-12-12"
     summary: "harvest's Unbuilt test searches for the visible behaviour; the stale 30-cluster stop is removed from step 2 and check-clusters."
 occurrences:
-  - session: session_013zxzeTApoFRwkhLAXexCgp
-    date: "2026-12-03"
-    severity: minor
-    description: "The stopped line allows only quota or 30 clusters, but every entry was checked with the quota unfilled; I split clusters to reach 32 to write an honest form."
-    solution: "Allow a third stopped form, all entries checked, in harvest's step 2 (note the open harvest prune trial covers that text)."
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"
     severity: minor

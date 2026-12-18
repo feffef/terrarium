@@ -23,26 +23,6 @@ fixes:
     date: "2026-10-15"
     summary: "Hint now says a late read that clears the call is not a Friction."
 occurrences:
-  - session: session_013zxzeRi9eu6QbqyeCxNGt3
-    date: "2026-12-03"
-    severity: nit
-    description: "Ran git fetch in the same command as a read, before reading all of docs/agents/git-conventions.md; a hook reminded me afterwards."
-    solution: "Read git-conventions.md first in the Skill's step 1."
-  - session: session_013zxzeNYn18EaafJDwrNHe9
-    date: "2026-12-03"
-    severity: nit
-    description: "Ran git log and git show to draw conclusions, then gh api search, before reading git-conventions.md and github-integration.md; hooks reminded me after the fact."
-    solution: "audit-skills step 4 could name both docs before its first search; a known repeat across Skills."
-  - session: session_013zxzeS1PyY9Ju1nDwDDYVi
-    date: "2026-12-03"
-    severity: nit
-    description: "Ran git add, commit and push without first reading docs/agents/git-conventions.md, which CLAUDE.md requires before git commands beyond read-only ones."
-    solution: "The Skill could name the git-conventions read in its §5 step 4, where the first write happens."
-  - session: session_013zxzeRsfePoV6gfiaYCKze
-    date: "2026-12-03"
-    severity: nit
-    description: "Ran git log on a worktree before reading git-conventions.md; a hook reminded me after the first call."
-    solution: "No change; the hook caught it and the doc changed nothing I had done."
   - session: session_013zxzeSmY5WhsyHodcLffzf
     date: "2026-12-04"
     severity: nit
@@ -418,3 +398,18 @@ occurrences:
     severity: nit
     description: "Ran git fetch before reading git-conventions.md; the hook flagged it only after the first non-read-only git command."
     solution: "The read-only git list in CLAUDE.md omits fetch, so name fetch there or load the doc at session start for scheduled runs."
+  - session: session_013zxzeQjB99rjPTkMCRNGA5
+    date: "2026-12-17"
+    severity: nit
+    description: "Ran git fetch and git log before reading git-conventions.md; a hook only told me to read it afterwards. No harm, the commands were safe."
+    solution: "Let CLAUDE.md's git read-first rule name fetch as exempt, or load the doc when a Skill starts with a fetch step."
+  - session: session_013zxzeSH8XvjA1NphFVm3E6
+    date: "2026-12-17"
+    severity: nit
+    description: "Ran git log and git config reads before reading git-conventions.md; a hook flagged it afterwards."
+    solution: "Let the harvest Skill name git-conventions.md in step 3 where it runs list-merges-since."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "Read git-conventions.md and github-integration.md only after a hook flagged my first git and gh calls."
+    solution: "Read both before the first gh api call in the audit-skills run."
