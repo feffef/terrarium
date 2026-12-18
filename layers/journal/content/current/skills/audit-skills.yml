@@ -9,11 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Keeps the Skill Inventory current and files issues only for repeated or
-    damaging failures. Notes were often over the word limit before a length
-    check landed, and subagent hand-backs are still rewritten by hand.
+    Delivers a merged Inventory update with issues and comments where its bar is
+    met, but writing fourteen long notes by hand from subagent reports remains
+    the main cost. The new length check helps, and a few guard clashes still
+    recur.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -793,3 +794,45 @@ observations:
       Grade stays routine. Next focus: whether append-note's new 300 to 500 word
       rejection works and cuts hand trimming, and the order of GitHub-doc reads
       against the first gh api call.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeQqF23sVhxze5jBbkq (12-16, #4139) and
+      session_013zxzeSeNiobFdAML6psWNy (12-17, #4165), both read in full. No
+      Watch for section and no non-using sessions. The 12-16 run started before
+      the append-note word-limit rejection and the step 1 Routine-file path
+      landed on 12-16, so for it those changes were untested; the 12-17 run is
+      the first to run on them. Delivery of 12-17 verified: #4165 merged
+      01:08:42Z (24 files, all under the Inventory and Routine directories),
+      each of the 14 Skill files has an auditSummary dated 12-17 of 25 to 42
+      words, issue #4164 exists with needs-triage and the session header on line
+      one, and the comment on #4067 exists with the revisit table. One note that
+      said the grade stays specialist belongs to clear-backlog, whose importance
+      is specialist, so it is right; the log says a mis-copied grade was caught
+      and fixed before commit, and the final tree agrees. No revert or rewrite
+      of Inventory content since. Next focus items: the append-note rejection
+      held at log level only: the 14 notes of 12-17 are 388 to 448 words each
+      with a Next focus line, and the 12-17 frictions carry no length complaint
+      where 12-16 logged that six of 14 first drafts exceeded 500 words; I did
+      not see the rejection fire. GitHub-doc read order against the first gh api
+      call: couldn't tell from the logs. Findings: no silent failure and no
+      missed invocation. Repeats: the provenance guard blocked gh api on a
+      shell-variable body path or a same-command write three times on 12-17;
+      about 14 hand-backs were rewritten by hand into notes, at least 17 runs in
+      a row; check-states flagged ordinary prose twice more; the dispatch-read
+      guard denied all fifteen first Agent calls on 12-16 but none on 12-17, so
+      it is intermittent, and SKILL.md never names dispatch-subagents;
+      git-conventions was read late again; the runs window (3 days) against the
+      scorecard window (7 days) confusion appeared in the 12-16 clear-backlog
+      note and step 2 does not say it. New nit, n=1: on 12-17 log-session ran
+      after the merge without re-invoking close-session and was refused, which
+      the guard enforced correctly. Role and gist current (47 words, no ids).
+      Grade stays routine: scheduled sessions run it. Idea, kept: have
+      append-note reject a note that says "Grade stays X" when X differs from
+      the entry's importance, since a wrong copied grade was caught only by hand
+      on 12-17; it is one check in an existing script. Closure signals for this
+      window (step 3) are clear: orphanScan scanned, no orphans, no
+      suppressions, no human-prompted or rescued closures. Next focus: the
+      event-level order of the glossary read against the first Inventory edit
+      and whether validate:content ran before the commit, whether the
+      dispatch-read denial recurs, and whether any first draft hit the
+      append-note rejection.

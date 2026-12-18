@@ -12,15 +12,13 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Clears a batch of issues into reviewed PRs after one owner conversation, and
-    the PRs follow the owner picks. The session log can still land after the
-    merges, and resuming isolated builders still fails.
+    Takes the owner's picks through to merged pull requests, with reviews and
+    verdict comments before each merge. Its fallback for stopped builders was
+    fixed mid-run, but logging before landing slipped again and the per-issue
+    report cannot be checked from the logs.
 observations:
-  - date: "2026-11-07"
-    note: >-
-      Behaviour check, 8 runs, 33 PRs merged. Repeat, unverified why: session_013zxzePVGCU1ARYitEsVKoy claims check:worktrees passes yet logs stranded wf_* worktrees at close; same in session_013zxzeSbd2LJtWWawqrWBJD. Section 4 gives no cleanup for wf_* worktrees. Not issued (no damage; #2721 closed). Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 8 runs, 31 PRs merged. Repeat of the 11-06 and 11-07 stranded wf_* worktrees (session_013zxzeSiQ4jom3vFu8GreLw, session_013zxzeQwU4eYGrEvV8x42ts, session_013zxzePVGCU1ARYitEsVKoy): filed #3043. Unverified: grilling Skill skipped in session_013zxzeSy38XR1wPjCGFUExY. Dispatch-read guard blocked the first Workflow call in 7 of 8 runs. Grade unchanged.
@@ -805,3 +803,44 @@ observations:
       Human-only. Grade stays specialist. Next focus: the final per-issue report
       text, and whether the three human-merged PRs were merged by a person or by
       merge-pr.ts.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of one run, session_013zxzePvaTFWpSasTBqTiHQ (12-16,
+      interactive, PRs #4146 to #4152), already audited on 12-17; I re-read its
+      log (not the tail of the ruleUse blocks) and rechecked GitHub and git.
+      Commits 67d06e59c and a23675b47 (#4146, merged 08:50:32Z) changed the
+      section 3 fallback wording mid-run, so the earlier text applied at its
+      start. Role and gist were carried over unverified. Watch for: (1) one
+      report line per issue matching GitHub: couldn't tell, eleventh audit
+      running, because the log summary is prose with no report text; the issue
+      states it names all match GitHub (#4091, #4092, #4100, #4113, #4114, #4123
+      and #4125 closed as completed within seconds of their PR merges; #4121
+      closed as not planned after the owner said yes). (2) PRs follow the
+      owner's pick: held as far as checked; the log records picks 1a, 2a, 3b,
+      4a/5a/7a and 6y, and #4092's pick changed from the triage agent's because
+      the agent's own check found a direct push to main breaks ADR-0009. PR
+      bodies were not re-read against the grilling text. (3) No Public-built or
+      round-3 PR merged: held; all eight source issues are the owner's, round 1
+      on every branch and one round 2 on #4125. The three PRs the log calls
+      human-merged have no agent verdict comment, but merged_by is the owner's
+      login on all seven, so "merged by a person" rests on the log and missing
+      comments and is unverified from the API. Delivery held: all seven PRs
+      merged with the provenance header, verdict comments on #4146, #4151, #4149
+      and #4148 precede their merges, seven subscribe calls, no revert in two
+      weeks. Known silent failure, repeat: section 4 says to invoke
+      close-session before landing any PR, yet the first log commit (1e7ce632c,
+      08:54:11Z) landed after four PRs had merged; 2 of the last 3 runs (12-08
+      failed, 12-12 held); open issue #4164 already tracks it. Other repeats:
+      SendMessage refused all seven isolated builders, the eighth build run in a
+      row, fixed by #4146 mid-run; git-conventions read late; a flaky
+      shell-reads spec failed once. New, unverified, n=1: a builder wrote a
+      truncated brief ("see task") into entry.json for #4125, and a section 1
+      step (comparing explore writes with issue comments and labels) was done
+      only at the end per the log's own friction. Prune-trial territory was not
+      rechecked against .agents/prune-trials. No missed invocation. Grade stays
+      specialist. Idea, kept: have merge-pr.ts refuse an agent merge until a
+      session-log commit for the running session is on origin/main, turning the
+      prose order into a guard; the file is Human-only, so it needs a
+      human-merged PR. Next focus: the final per-issue report text, still
+      ungradable; whether the three PRs were merged by a person or by
+      merge-pr.ts; and whether a later run used #4146's fallback wording.

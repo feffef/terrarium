@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Files well-formed, evidence-backed Seedlings for ideas still worth acting
-    on, with no duplicates found. Its summary still omits the stop reason the
-    checklist asks for.
+    Files evidence-backed Seedlings, but the most recent run filed four with the
+    open questions and sources left as unfilled placeholders, and its own checks
+    did not catch it. It still does not state why it stopped.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -810,3 +810,48 @@ observations:
       focus: whether the digest went through Read or Bash, the checks files'
       stopped lines, a body search of not-planned issues, and #4159's line
       numbers.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeQq37kU9DfTDHFfnRP (12-15),
+      session_013zxzeSGXZuW1UVhuGV3z2a (12-16) and
+      session_013zxzeSH8XvjA1NphFVm3E6 (12-17), logs read in full; 12-15 and
+      12-16 had been audited, so the new material is 12-17. SKILL.md last
+      changed in 544b51173 (merged 12-12), before all three, so one text
+      applies; no revert or harvest commit in 14 days. New verified silent
+      failure, 12-17: Seedlings #4175, #4176, #4177 and #4178 were filed with
+      placeholder tokens where step 4's open questions and body-template part
+      8's Sources should be. I read each body with gh api: #4175 has "1. Which
+      pages show it? b1.md0", "2. What does it display, and what does each value
+      follow? b1.md1" and Sources "- b1.md2"; #4176, #4177 and #4178 carry b2,
+      b3 and b4 in the same slots; question 3 is filled and #4179 (the retro) is
+      clean. They are open with ready-for-human and an area label, the header on
+      line one and the key line, but updated_at equals created_at and there are
+      no comments, so they were never repaired. The check-body and check-posted
+      steps verify only the key line, so both passed, and the log says "filed as
+      Seedlings with verified keys" with no friction. Promised against
+      delivered: the owner cannot find the source logs or see the open
+      questions. Hypothesis, unverified for 12-17: a hand-written body
+      generator, which the 12-16 friction describes, left a template variable
+      unexpanded. I filed #4181. Watch for: (1) stop reason in the log: failed 3
+      of 3; the outcomes (4 filed from 33 clusters, six from 38, five from 26)
+      fit list exhausted but no log says "stopped:" and the checks files are in
+      no log; the item text still says "30 clusters checked", which SKILL.md no
+      longer has. (2) Seedlings exist and are well formed: held for 12-15 and
+      12-16 (per the earlier audit, not rechecked), failed for 12-17 as above.
+      (3) No whole-list read: couldn't tell; 12-17 shows 4 Read and 56 Bash
+      calls and the retro says 224 issues were read, so the docs and digest
+      probably went through Bash. (4) No duplicates: held on titles (no open or
+      not-planned duplicate of #4175 to #4179). Spot checks of 12-17 claims held
+      for #4176 (sessionAnchor returns session-key), #4177 (diary entry in two
+      gists), #4178 (blog index.vue line 192) and #4179 (Open questions only at
+      SKILL.md line 81); #4175's Kevin and Karen text was only partly located.
+      Repeats: git and GitHub docs read late, 3 of 3; check-clusters rejected a
+      sessions count in 2 of 3; the provenance guard blocked a variable body
+      path in 2 of 3. Grade stays routine (a failed watch item is not enough
+      evidence to demote). Idea, kept: make check-body reject any body whose
+      Open questions or Sources lines match a placeholder token, or whose
+      Sources has no yml filename, or add a body subcommand so no run
+      hand-writes bodies. Next focus: whether the digest and docs went through
+      Read or Bash, the checks files' stopped lines, a body search of
+      not-planned issues, and whether #4175 to #4178 are repaired or green-lit
+      with placeholders.

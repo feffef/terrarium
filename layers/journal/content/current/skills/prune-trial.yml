@@ -12,12 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Judges each finished trial on time and keeps prune probes on the right
-    commit, with every judged trial deleted and recorded. Shipped text sometimes
-    differs from what was probed, and its topic search re-offers cuts already
-    restored.
+    Judges open trials on time and ships well-formed trials with the verdict
+    recorded in the pull request. One run set the proven flag before its probe
+    appears to have finished, which cannot be confirmed from the logs.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -842,3 +841,49 @@ observations:
       prune. Grade stays routine. Next focus: whether the 12-17 run judges the
       github-integration trial on friction-rates figures, and whether a
       pr-workflow trial overlaps it by keyword.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeRegYFWpMZktYgL9Bb (12-15),
+      session_013zxzePJSLALVFRGTgnRMv3 (12-16) and
+      session_013zxzeQmCvndWY6b4BsuLu1 (12-17). I read all three logs (12-15 and
+      12-16 only to the frictions and subagent rows), the 210-line SKILL.md,
+      both open trial files and the earlier notes. SKILL.md last changed in
+      b6f6f465e (12-11T06:48Z), before all three runs; role and gist are
+      current. Watch for: (1) no open trial left unjudged past its window: held,
+      3 of 3 for 12-17 (the github-integration trial became judgeable
+      12-17T12:27:41Z and was judged and deleted in 8e7cf0a43 at 13:11:34Z); the
+      pr-workflow trial is judgeable from 12-18T12:22:19Z, so the 12-18 13:08Z
+      run must judge it, and the guards-doc trial from 12-20T12:20:54Z; 12-15
+      and 12-16 were covered earlier. (2) Probe on the pinned post-prune commit,
+      or proven false: couldn't tell, evidence leaning failed for 12-17. Commit
+      8e7cf0a43 was committed 13:11:34Z and 1893140fd "mark guards-doc trial
+      proven (probe read 8e7cf0a)" 27 seconds later, 13:12:01Z, while the log's
+      own subagent row for the probe has a duration of 122 seconds; a probe
+      pinned to 8e7cf0a cannot have returned before about 13:13:36Z. Either
+      proven: true was set before the probe passed, which section 4 forbids, or
+      my reading of the clocks is wrong (unverified). The PR #4173 body says the
+      probe read the pinned sha and passed, and the shipped guards.md equals the
+      probed text. Earlier probes took 10 to 19 seconds, so this is the first
+      contradiction, n=1, not escalated. (3) No new trial's territory overlaps
+      an open one: held; 12-17's guards.md did not overlap the open pr-workflow
+      trial (zero keyword hits). Delivery: #4173 merged 12-17T13:20:55Z
+      (+63/-76, 6 files, guards.md 1616 to 1473 words, a new trial file, the
+      github-integration trial deleted, three ledger files),
+      validate-prune-trials passes and nothing was reverted. The 12-17 verdict
+      "held" stands, with partly unverified figures: my rerun of friction-rates
+      gives different before-windows than the PR, and the
+      deferred-tool-name-guessed share rose from 1.0 to 8.0 percent (2 sessions)
+      which the run judged unrelated; I did not check whether the 12-14 session
+      fell inside the window. Repeats: the provenance guard blocked a body file
+      written in the same call (12-15, 12-16), a late git or GitHub read (12-16,
+      12-17), the dispatch-read denial and a double-background block on 12-17
+      (nits), territory search ranked on issue titles only (12-17) and a
+      candidate restored earlier offered again (12-16). New nit: 12-15 started
+      the gate before code review and chained commit with the gate. Grade stays
+      routine. Idea, kept: in section 2 criterion 1 require the search brief to
+      read the issue bodies of its top candidate and skip ledger entries whose
+      notes record a restored prune, and in section 4 say proven: true is
+      committed only after the probe's report returns. Next focus: the
+      pr-workflow verdict due 12-18 (friction-rates on
+      prepush-gate-review-skipped and merge-pr-own-read-refusal) and the
+      probe-versus-proven timing on the next run that prunes.

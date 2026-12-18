@@ -8,15 +8,13 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Runs a blind visitor, an editor and a UI tester on a rotating focus, and the
-    bugs it files get fixed within days. Each run still hand-builds its context
-    file, and a filed bug can lack its area label.
+    Rotates through the three Tenants correctly and files evidence-backed
+    issues, and its new retro-in-report change removed the resent-report
+    problem. Visitors still spend crawl budget on repeated page types and miss
+    pages of other kinds.
 observations:
-  - date: "2026-11-07"
-    note: >-
-      Checker hand-counted the owner-memory tally again: PRs #2745, #2788 and #2824 list one number fewer than the stated count (16/15, 18/17, 18/17), confirming the 11-06 note. Still unexplained since --check passed in each log. A later run should compare the tally to the --check file. Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Possible stop (unverified): the Routine file's last run is 2026-11-03 and the window has no scheduled run. One owner-invoked run delivered (session_013zxzeS36fzX6FB2vAr7yRR, PRs #2994 and #2995, not re-checked). Grade kept at routine: one windowed session is below the two a change needs. A later run with still no scheduled run should regrade.
@@ -822,3 +820,48 @@ observations:
       step. Grade stays routine. Next focus: the rendered re-measure of #4156's
       link fix, and whether the next homepage run on 12-21 reaches tenant pages
       from the context file's eight paths.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeSesUkYXFXCBAgF6Am (12-15, atlas),
+      session_013zxzePtC5wZ3Ecn4mnMcWy (12-16, blog) and
+      session_013zxzeQjB99rjPTkMCRNGA5 (12-17, journal), logs read in full
+      except the 12-15 log, which I read only to line 30 plus its frictions. The
+      text differed per run: 12-15 ran before db8476df (no jq filter), 12-16 had
+      the filter but the old step 5 where a resumed message asked for the retro,
+      and 12-17 ran on 1e080f99 (PR #4167), where the retro became a fifth
+      Workflow item in each visitor's report; I did not open visitor-loop.yml,
+      so role and gist are unverified against SKILL.md, whose description and
+      remit still hold. No Watch for section, no non-users. Rotation held: shell
+      arithmetic with date -u per the formula gives 0, 1 and 2 for 12-15, 12-16
+      and 12-17, matching atlas, blog and journal. Delivery with gh api: #4174
+      (12-17, journal) is open with needs-triage and area:journal, session
+      header on line one, URLs, measured pixel sizes, a how-confirmed line and a
+      fix; #4156 (12-16, blog) is open with needs-triage and no area label, the
+      known missing-label repeat; neither has a fix PR yet. The 12-17 Seedling
+      drops (#4043, #4160, #4116) are open Seedlings; #4044, #3948 and #3888
+      were not checked. The doubled session anchor is real (dashboard.ts line
+      471 returns session-key, and the spec expects session-session_…). No
+      revert in 14 days; each run used close-session and log-session. No silent
+      failure, no missed invocation. The retro-in-report fix is partly
+      confirmed: the resent-report problem (12-15 UI tester, 12-16 editor, 2 of
+      2 earlier resumed retros) did not occur on 12-17, but its summary has no
+      UI-tester retro line, so whether that visitor answered the Workflow item
+      is unknown. Repeats: git before git-conventions.md, 3 of 3, plus GitHub
+      before github-integration.md on 12-17; the provenance guard blocking a
+      body file written in the same command, 2 of 2 filing runs; missing area
+      label (#4156, while #4174 got its label); visitor crawl problems, 12-16 a
+      1,546-line link file truncated the blind visitor's read and 12-17 a
+      16-page crawl followed the skill pages and never reached digests or
+      session logs, the same root, a missing dedupe or per-pattern cap in
+      visitor-brief.md, now 2 of 3. Yield: 0, 1 and 1 bug groups with 8, 7 and 5
+      ideas; no blind visitor has produced a bug across 12-14 to 12-17. New,
+      n=1: context.ts prints placeholders (skills/NAME, "+149 more pages") for a
+      page family, which the editor had to resolve itself; a raw count of small
+      tap targets overstates bugs because inline prose links are exempt (the
+      blind visitor's 278 was correctly dropped). Grade stays routine. Idea,
+      kept: put "at most three pages per URL pattern and a deduplicated link
+      index" in visitor-brief.md, and have context.ts print two real example
+      URLs per family instead of NAME. Next focus: whether the next homepage run
+      reaches tenant pages from the context file's eight paths, whether the UI
+      tester's Workflow item is answered, and a rendered re-measure of #4174 and
+      #4156.

@@ -16,15 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-17"
+  date: "2026-12-18"
   text: >-
-    Keeps the Glass Box guide current, and the one run that had work merged
-    correctly with its checks. Its stated read of the guide index is skipped
-    when there is no work, and the claim recheck after edits has been missed.
+    Correctly stops when nothing is waiting on the memory page, so recent runs
+    opened no pull request. The text still tells it to read every index file
+    first, which it skips, and its newer rules are untested.
 observations:
-  - date: "2026-11-07"
-    note: >-
-      Coverage gap found (audit-skills sweep): used 4 times this window, on disk, no prior entry. Behaviour check: PRs #2905, #2907, #2908, #2909 merged and stand. Only deviation: session_013zxzeQ7Ra7VbsnEayuBNNi skipped the claim checker and fresh reader on one rewritten sentence, disclosed. All 4 sessions asked the owner about focus before starting despite the autonomous no-focus default; 3 logged it as a Friction. Graded specialist on first sight.
   - date: "2026-11-08"
     note: >-
       Behaviour check, 10 runs delivered. Unverified from logs: cost_usd unavailable from get_session in at least 3 of 10 runs (session_013zxzeNqe2cXhykGMMq7vUi, session_013zxzeTCE8mdvR9V6wVJoCV, session_013zxzeSkKADXgmp8x1PeS5Z), so the budget stop is unenforced; Subject-wide read and read-first docs skipped in 4 runs (session_013zxzeRCCqrxVitqSaxJa4K among them), caught by Spec review. Skill changed 7 times in the window. Grade unchanged.
@@ -816,3 +813,43 @@ observations:
       comes before the index read. Grade stays routine. Next focus: whether
       changed.ts runs at step 7.4, whether the move-waiting-items rule fires in
       the next run with an item, and the wait on an owner-held PR.
+  - date: "2026-12-18"
+    note: >-
+      Behaviour check of session_013zxzeSc6JFMFsvBYAoqtMz (12-15),
+      session_013zxzeSbrf28ouLUCf7CQ48 (12-16) and
+      session_013zxzePrEGHkbp78CoUBiZQ (12-17), each log read in full, plus
+      SKILL.md and the memory page on origin/main; no subagent was used. The
+      12-15 and 12-16 runs started after changes 049b3864e and 57a8c2f9d; PR
+      #4147 (ecb3b735a, 12-16T10:07Z) added the rule to move owner-waiting items
+      to the waiting section in a small PR, which applies to 12-17 but did not
+      fire, because the memory page has no agent-note items and the four
+      owner-waiting entries already sit under their heading. Role and gist
+      current. Delivery: each run opened no PR, branch or run entry (prs empty),
+      which is correct since no pickable item exists and no open PR touches
+      Glass Box; workshop/runs ends at 2026-12-14T0846.yml and nothing was
+      reverted. Watch for: (1) review and gate before merge, (2) writer, claim
+      checker and fresh reader, (3) subject read through parts files, (5) run
+      entry names its item, (6) instruction mode: all couldn't tell, because no
+      PR or claim was made and all three runs are autonomous remote-trigger
+      runs. (4) No-argument continuation: held; each run stopped because step 2
+      found nothing to pick and says so, in 51 seconds each. (7) Conventions and
+      governing docs read before the first draft: held vacuously;
+      writing-pages.md and owner-decisions.md are in docsRead on all three and
+      glassbox-content.md shows via read in the rule use. Known repeats: step
+      1's "Never skip or shorten" guide-index read was knowingly skipped on
+      12-15 (logged nit), skipped on 12-16 (summary: "skipped reading the three
+      guide index files"), and probably on 12-17 (no index files in docsRead,
+      tool counts equal to 12-16; unverified), so by the earlier counts a fifth
+      or sixth skip; step 1's "Done when" is unmet on every empty-backlog run, a
+      wording fault rather than a run fault. The 12-17 friction says the empty
+      check comes last, which matches the kept idea. No silent failure beyond
+      that wording and no missed invocation. Still untested since 12-14:
+      changed.ts at step 7.4, the 7.3 pagesRead clause, the move-waiting rule
+      and the owner-held PR wait. Grade stays routine. Idea, kept and now thrice
+      evidenced: make orient.ts print the count of agent-note items first, and
+      let step 1 say that if it is 0 and no open PR touches Glass Box the run
+      stops, reading the index files only once a focus exists; this cuts about
+      116 KB of reads and removes the contradiction with "Never skip". Next
+      focus: the first PR-opening run after #4147, checking changed.ts at 7.4,
+      the move-waiting rule, the 7.3 clause and why an owner-held PR keeps a run
+      open; the 12-14 run's deliverables (#4109) were not rechecked.
