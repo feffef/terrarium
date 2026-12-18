@@ -161,3 +161,8 @@ occurrences:
     severity: nit
     description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; digest SKILL.md does not name it."
     solution: "Name dispatch-subagents in the digest Skill's fact-check step."
+  - session: session_013zxzeQmCvndWY6b4BsuLu1
+    date: "2026-12-17"
+    severity: nit
+    description: "Called the Agent tool before reading dispatch-subagents; the dispatch-read guard blocked it and cost one call."
+    solution: "Read the Skill before the first brief, as CLAUDE.md says."

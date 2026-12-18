@@ -41,3 +41,8 @@ occurrences:
     severity: moderate
     description: "Hand-rewrote 14 observation notes of about 400 words each from subagent hand-backs; one note said Grade stays specialist for a routine Skill, copied from earlier notes, fixed before the commit."
     solution: "Have append-note or the brief carry the Skill's current importance so the note cannot misstate it, and let the subagent return the note body ready to paste."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: moderate
+    description: "Hand-wrote 14 observation notes of about 400 words each from 14 subagent hand-backs, then fixed two slips (a wrong grade named in one note, glossary term use) after review."
+    solution: "Have append-note.ts take the note fields from a structured hand-back, and reject a \"Grade stays X\" that differs from the entry's importance."

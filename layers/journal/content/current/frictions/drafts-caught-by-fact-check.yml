@@ -126,3 +126,8 @@ occurrences:
     severity: minor
     description: "My first draft carried five wrong or overstated claims plus an unsourced cadence word; only the fact-check caught them."
     solution: "Draft from the gather and diff facts only; keep claims no stronger than the session outcome lines."
+  - session: session_013zxzeRkU3he3jY1BWQNqTY
+    date: "2026-12-18"
+    severity: minor
+    description: "My first Digest draft carried a wrong cadence word, a wrong PR link, a wrong term and an imprecise attribution; only the fact-check caught them."
+    solution: "Draft only from gather output plus the PR diffs, and check each PR number against the sentence it supports."

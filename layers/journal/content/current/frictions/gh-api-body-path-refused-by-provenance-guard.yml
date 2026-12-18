@@ -356,3 +356,18 @@ occurrences:
     severity: minor
     description: "The provenance guard blocked gh api three times: a shell-variable body path twice and a body file written in the same command once."
     solution: "Repeat the literal-path and write-first rule in the audit-skills step 4 and 6 text, where the issue and PR posts are made."
+  - session: session_013zxzeQjB99rjPTkMCRNGA5
+    date: "2026-12-17"
+    severity: minor
+    description: "The provenance guard blocked my issue-filing gh api call twice: first for a shell variable in the body path, then because the first block meant the body file was never written (same command wrote it)."
+    solution: "Add to visitor-loop step 4: write the issue body with the Write tool first, then run gh api -F body=@ABSOLUTE_PATH alone."
+  - session: session_013zxzeSH8XvjA1NphFVm3E6
+    date: "2026-12-17"
+    severity: nit
+    description: "First gh api issue calls used a shell variable in the body path and the provenance guard refused them; redone with literal paths."
+    solution: "Harvest step 4 could say the -F body path must be a literal absolute path."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "The provenance guard blocked a gh api call whose body path used a shell variable; reran with a literal path."
+    solution: "Use literal absolute body paths from the start (github-integration.md)."

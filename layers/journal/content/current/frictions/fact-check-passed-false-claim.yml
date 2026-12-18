@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The Digest said a human merged PR 4015 and a net three lines fewer, both loosely sourced; the Spec review caught what the fact-check marked ok."
     solution: "Fact-check brief should ask who merged via the PR, not by owner login."
+  - session: session_013zxzeQB8KpcUMNzc5HV5dc
+    date: "2026-12-17"
+    severity: minor
+    description: "The first fix I applied (issue-tracker cloud note) was fact-checker CONFIRMED-BUT but the code-review Standards axis found it duplicated its home and cited retired MCP tools; checker did not test one-home or tool availability."
+    solution: "Tell fact-checkers to also test a pointer fix against one-home and the cloud MCP retirement."

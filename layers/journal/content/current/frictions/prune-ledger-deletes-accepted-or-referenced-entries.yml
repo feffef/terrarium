@@ -1,6 +1,6 @@
 name: prune-ledger-deletes-accepted-or-referenced-entries
 surface: safe
-summary: "The ledger prune deleted entries the owner had accepted, or that other entries' text pointed to, with no warning; see: prune-ledger-script-default-prunes."
+summary: "The ledger prune deleted entries the owner had accepted, that held recorded fixes (so regression detection lost them) or that other entries' text pointed to, with no warning; see: prune-ledger-script-default-prunes."
 cause: "prune-friction-ledger.ts pruneLedger() (the default run) deletes every entry with no occurrence inside the horizon whatever its status, so an accepted entry (the owner's ceiling) vanishes, and it removes only related links to a deleted entry, not a 'see:' left in another entry's summary. Signals: 'deleted accepted entries with no horizon occurrence', 'dangling see: to a deleted entry', a restored entry by hand. Distinct from the --help fall-through fixed in #4034: this is the intended default run."
 status: tracked
 ref: "#4119 (open Seedling: prune-friction-ledger keeps accepted entries; waits for a Trusted user's green light)"
@@ -23,3 +23,8 @@ occurrences:
     severity: minor
     description: "The ledger prune deleted six entries; review-call-sha-guard-denial keeps a ref naming the deleted merge-pr-review-args-refusal, and its fix PR 3591 is recorded nowhere; two reviewers flagged it, I judged it allowed."
     solution: "Have prune carry a deleted original's fixes into the entry whose ref names it, as issue 4119 asks."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "The default prune deleted claim-of-fix-not-rendered, an open entry with recorded fixes, so its fix history for regression detection is gone."
+    solution: "Land the open #4119 Seedling so prune keeps entries that carry fixes."

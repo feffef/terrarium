@@ -1,11 +1,13 @@
 name: visitor-context-file-noise
 surface: safe
-summary: "The Journal visitor loop's context file listed far more pages than the visitors needed (a 245-line blog pages list, 146 archived Digest URLs in the journal focus), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.)"
+summary: "The Journal visitor loop's context file listed far more pages than the visitors needed (a 245-line blog pages list, 146 archived Digest URLs in the journal focus), so informed visitors sampled URLs instead of following links. see: visitor-loop-brief-gaps (The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.), visitor-crawl-misses-page-families (That entry is the cap hiding whole page families from a blind crawl.)"
 cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts listed every page of every Space with no cap (journal focus 163 lines, 146 of them archived Digests; blog 253), and the ideas list in the same file includes ideas the content already satisfies, so editors re-checked pages to find the stale ones. Prose in visitor-brief.md did not stop the sampling. PR #3898 (2026-12-04) keeps the first 10 pages per folder with a count line; it did not change the ideas list. Signals: 'context file', 'context.ts', 'ideas.ts', 'Digest URL', visitors sampling URLs, ideas the content already satisfies. On 2026-12-08 (after #3898) the context file's open-issues section came out garbled (bare label lines, then titles), so two visitors could not tell what #3910, #3946 and #3971 cover."
 status: open
 related:
   - entry: visitor-loop-brief-gaps
     rule: The visitor brief left out a path, import or step the visitors needed; here the context file listed too much.
+  - entry: visitor-crawl-misses-page-families
+    rule: That entry is a context file listing too much; here the cap hides whole page families from a blind crawl.
 notes: |-
   2026-12-06 survey: RsSk (2026-12-05, after #3898) reports the ideas list still holds ideas the content already satisfies (appended); it also reports the cap's '(+19 more pages)' line hides campaign pages, so a blind crawl capped at 18 pages never reached one: a different harm (too little, not too much), once, not appended.
 fixes:

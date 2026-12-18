@@ -55,3 +55,8 @@ occurrences:
     severity: minor
     description: "Review findings needed a three-file follow-up commit, which is not a simple change, so I ran a second full code-review and two more subagents."
     solution: "Fold review fixes the author can foresee (teaches sync, constants in prose) into the first claim-fix commit, or review once after all edits."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "Two code-review rounds on a 15-line Skill edit and a third on a five-line ledger status change each spawned two agents, costing more than they found (line-length nits)."
+    solution: "Let a ledger-only status commit and a follow-up that applies review findings take the own-read path in pr-workflow.md."

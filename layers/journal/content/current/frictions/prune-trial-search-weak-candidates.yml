@@ -1,0 +1,16 @@
+name: prune-trial-search-weak-candidates
+surface: safe
+summary: The prune-trial candidate search returned picks that were already minimal, ranked on titles alone, or repeated a cut the owner had reversed, so a run opened no trial or chose on unverified evidence.
+cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'."
+status: open
+occurrences:
+  - session: session_013zxzePJSLALVFRGTgnRMv3
+    date: "2026-12-16"
+    severity: minor
+    description: "Both usable candidates were a few lines already held by guards, so the run opened no trial after a full search; the criterion-1 order rewards prose that is already minimal."
+    solution: "Let the Skill name a no-trial outcome when guard-held candidates have under about 300 words of prose."
+  - session: session_013zxzeQmCvndWY6b4BsuLu1
+    date: "2026-12-17"
+    severity: minor
+    description: "The subagent search ranked on issue titles only; its failure evidence for the chosen problem is unverified and the gate-run candidate had almost no prose left to cut."
+    solution: "Have the criterion-1 brief require reading bodies of the top candidate's issues before ranking."

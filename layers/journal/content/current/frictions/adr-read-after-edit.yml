@@ -105,3 +105,8 @@ occurrences:
     severity: nit
     description: "Builders skipped the ADR reads their post-edit hooks asked for (they said so); the edits were wording-only so no harm, but the review did not check it."
     solution: "Let the hook say which ADR text matters, or drop it for wording-only edits."
+  - session: session_013zxzeQB8KpcUMNzc5HV5dc
+    date: "2026-12-17"
+    severity: nit
+    description: "Edited a Skill and a doc before reading the ADRs governing them; PostToolUse hook asked for the late read, which showed the edits were already right."
+    solution: "Read the governing ADR before the first edit when the target is covered by a rule."

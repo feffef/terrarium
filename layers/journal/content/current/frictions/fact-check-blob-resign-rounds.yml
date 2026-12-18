@@ -44,3 +44,8 @@ occurrences:
     severity: minor
     description: "The reply post tripped the length norm (about seven blocks) and a rewrite after the second fact-check pass needed three checker dispatches in all."
     solution: "Draft the reply at one to four paragraphs from the start; fewer charges means fewer claims to check."
+  - session: session_013zxzePgqDwLveGtTBjCR7v
+    date: "2026-12-17"
+    severity: minor
+    description: "I changed one sentence after the fact-checker's blob and had to resume the checker twice to get a Fact-checked blob matching the final file."
+    solution: "Apply all fact-check fixes in one edit, then dispatch the single re-check once."

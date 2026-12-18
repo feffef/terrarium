@@ -74,3 +74,8 @@ occurrences:
     severity: minor
     description: "prune-friction-ledger deleted three entries but left their names in two other entries' see: summaries, found only by the Standards reviewer; one extra commit."
     solution: "Have prune-friction-ledger.ts repoint or refuse leftover see: references to a deleted entry."
+  - session: session_013zxzeP17HqnnzxegZq7sJn
+    date: "2026-12-17"
+    severity: nit
+    description: "Rewriting update.yml with the yaml library reformatted all 93 entries; I had to revert and sed five dates."
+    solution: "glassbox-update step 5 could say to edit only the five date lines in place."
