@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQSRa7rX29RbY99ybZ
 startedAt: 2026-12-18T02:07:00Z
-endedAt: 2026-12-18T02:26:30Z
+endedAt: 2026-12-18T02:28:42Z
 kind: autonomous
 goal: "Scheduled run: turn recurring session Frictions into fixes"
 status: in-review
-outcome: Ledger updated; 3 PRs open (ledger, 3 Skill prose fixes, check-states script fix) awaiting CI and merge
-summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 22 occurrences, opened 4 ledger entries and committed the ledger; I picked 9 never-fixed entries, a design subagent recommended dispatching 4 and dropping 5 (notes recorded). Two Sonnet builders produced a 3-sentence Skill-prose branch and a check-states.ts patch; both were gate-green and code-reviewed (Standards and Spec) before PRs 4183 (ledger), 4184 (Skill prose) and 4185 (check-states) opened. The default ledger prune deleted an accepted entry (the known #4119 cause); I restored it and re-linked its two related entries. No regression met the issue bar. Merge and closing-ledger PR still to do."
+outcome: "Skill-prose (#4184) and check-states (#4185) fixes merged; ledger PR #4183 in review"
+summary: "Scheduled frictions-to-fixes run, no human input. A survey subagent appended 22 occurrences, opened 4 ledger entries and committed the ledger; I picked 9 never-fixed entries, a design subagent recommended dispatching 4 and dropping 5 (notes recorded). Two Sonnet builders produced a 3-sentence Skill-prose branch and a check-states.ts patch; both were gate-green and code-reviewed (Standards and Spec) before PRs 4183 (ledger), 4184 (Skill prose) and 4185 (check-states) opened. The default ledger prune deleted an accepted entry (the known #4119 cause); I restored it and re-linked its two related entries. No regression met the issue bar. PRs 4184 and 4185 merged; ledger PR 4183 awaits review and merge, then the closing ledger PR."
 prs:
   - "4183"
   - "4184"
@@ -27,6 +27,8 @@ docsRead:
   - path: /home/user/terrarium/docs/agents/git-conventions.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/design-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
     reason: (no reason given)
   - path: docs/adr/0027-prune-trials.md
     reason: (no reason given)
@@ -74,16 +76,17 @@ frictions:
   - description: Design brief's counts (39, 7 in horizon) differed from entry file counts (43, 8), and the survey's 'open trial territory' claim for blog-post was stale; design agent re-verified.
     solution: Have the survey run trial-territory.ts before citing a trial.
     severity: minor
-durationSec: 1170
+durationSec: 1302
 models:
-  claude-sonnet-5-5: 102
+  claude-sonnet-5-5: 138
 toolCounts:
   Read: 6
-  Bash: 35
-  Skill: 4
-  Agent: 9
-  ReadNotifications: 1
+  Bash: 47
+  Skill: 7
+  Agent: 11
+  ReadNotifications: 3
   mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  Write: 1
 filesEdited:
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/prune-trial/SKILL.md
@@ -402,6 +405,38 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey frictions and update ledger
@@ -411,51 +446,63 @@ subagents:
     durationSec: 351
     toolCalls: 30
     modelCalls: 27
-    tokenShare: 20.9
+    tokenShare: 16.8
   - type: general-purpose
     task: Design fixes for picked frictions
     durationSec: 666
     toolCalls: 35
     modelCalls: 33
-    tokenShare: 21
+    tokenShare: 16.9
   - type: general-purpose
     task: Build doc fixes branch
     model: sonnet
     durationSec: 145
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 3.9
+    tokenShare: 3.2
   - type: general-purpose
     task: Build check-states fix branch
     model: sonnet
     durationSec: 247
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.2
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review check-states
     durationSec: 278
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec review check-states
     durationSec: 286
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.9
+    tokenShare: 1.5
   - type: general-purpose
     task: Standards review doc fixes
     durationSec: 311
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.3
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review doc fixes
     durationSec: 316
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Standards review ledger PR
+    durationSec: 97
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Spec review ledger PR
+    durationSec: 96
+    toolCalls: 2
+    modelCalls: 1
+    tokenShare: 0.9
 gitBranch: claude/eager-ptolemy-q45ckx
 entrypoint: remote_trigger
 cliVersion: 2.1.352
