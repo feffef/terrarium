@@ -2,7 +2,7 @@ name: visitor-crawl-misses-page-families
 surface: safe
 summary: "A visitor's capped crawl followed the first links it found and never reached whole page families (campaign pages, archived Digests, session logs), because the context file hides them behind a count line or placeholder. see: visitor-context-file-noise (That entry is a context file listing too much; here the cap hides whole page families.)"
 cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts, since PR #3898, keeps 10 pages per folder and prints '(+19 more pages)' or '+149 more pages' and 'skills/NAME' placeholders for the rest, and visitor-brief.md does not tell a blind visitor to spread its pages across families. Signals: 'never reached a campaign', 'never reached archived digests or session logs', 'followed the first links', blind crawl capped at 16 to 18 pages."
-status: open
+status: tracked
 related:
   - entry: visitor-context-file-noise
     rule: That entry is a context file listing too much; here the cap hides whole page families.

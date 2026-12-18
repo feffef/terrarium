@@ -5,7 +5,7 @@ cause: "Journal e2e tests in layers/journal/tests/e2e/journal.spec.ts read live 
 status: open
 related:
   - entry: edit-leaves-contradicting-sibling
-    rule: That entry is an edit leaving another statement contradicting it, caught by review or the gate; here the cause is a test pinned to live content counts.
+    rule: That entry is an edit that left a sibling statement contradicting it; here a journal e2e test was pinned to a live ledger count.
 notes: |-
   2026-12-05 survey: SokY (major) appended: a different test (journal.spec.ts:471) depends on live ledger content after #3853, so this is the same cause at higher cost (a PR left unmerged); its claim that gate:scoped skips the Journal e2e is unverified and unlikely (vitest filter 'tests/e2e' is a substring match on layers/journal/tests/e2e paths).
   2026-12-06 survey: PR #3921 merged 2026-12-05T08:30:07Z (recorded in fixes); it fixed the click target, not the live-cluster read, so issue #3918 (open) stays the ref. NkwV (2026-12-06, moderate) appended: a different test (audit-docs code span) depends on live content, the same class. Sok2 (2026-12-05) claim that gate:scoped skips the Journal e2e stays unverified.

@@ -2,7 +2,7 @@ name: prune-trial-search-weak-candidates
 surface: safe
 summary: The prune-trial candidate search returned picks that were already minimal, ranked on titles alone, or repeated a cut the owner had reversed, so a run opened no trial or chose on unverified evidence.
 cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'."
-status: open
+status: tracked
 occurrences:
   - session: session_013zxzePJSLALVFRGTgnRMv3
     date: "2026-12-16"

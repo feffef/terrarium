@@ -15,11 +15,6 @@ fixes:
     date: "2026-12-04"
     summary: "Visitor context file keeps the first 10 pages per folder and prints a count line for the rest"
 occurrences:
-  - session: session_013zxzeSpq1XUaNowBYKM1r8
-    date: "2026-12-03"
-    severity: minor
-    description: "context.ts prints every archived Digest URL (~1,400), so the editor's context file was mostly noise for a visit starting at /current."
-    solution: "Cap or group archived pages in .agents/skills/visitor-loop/scripts/context.ts output."
   - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
     date: "2026-12-05"
     severity: minor

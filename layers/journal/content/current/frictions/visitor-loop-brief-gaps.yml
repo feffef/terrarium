@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeSpq1XUaNowBYKM1r8
-    date: "2026-12-03"
-    severity: minor
-    description: "visitor-brief.md gives no launchChromium import path or return shape; two visitors guessed (m.browser ?? m, absolute path)."
-    solution: "Add the import line and return shape to .agents/skills/visitor-loop/visitor-brief.md."
   - session: session_013zxzePNrzLvZfnqNZBTpcr
     date: "2026-12-04"
     severity: minor

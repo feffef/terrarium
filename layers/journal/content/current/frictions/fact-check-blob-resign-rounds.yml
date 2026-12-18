@@ -2,7 +2,7 @@ name: fact-check-blob-resign-rounds
 surface: safe
 summary: Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round.
 cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check."
-status: open
+status: tracked
 related:
   - entry: drafts-caught-by-fact-check
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.

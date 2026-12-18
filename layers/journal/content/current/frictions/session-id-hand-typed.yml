@@ -10,17 +10,8 @@ notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
+  2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
 occurrences:
-  - session: session_013zxzeRi9eu6QbqyeCxNGt3
-    date: "2026-12-03"
-    severity: nit
-    description: "Typed another session's id in my first commit trailer; the commit hook silently corrected it, so I had to check the trailer landed."
-    solution: "Copy the id from the system-prompt trailer, not from gather output."
-  - session: session_013zxzeSgF5PfTZNKKh6o7Pf
-    date: "2026-12-03"
-    severity: nit
-    description: "An explore agent's first issue comment was blocked by the provenance guard because it mistyped the session id."
-    solution: "Pass the ADR-0017 header to workflow agents as a ready-made literal line, not an id to retype."
   - session: session_013zxzeQEMnz2rzGxLcKQmnQ
     date: "2026-12-04"
     severity: minor

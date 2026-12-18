@@ -8,11 +8,6 @@ notes: |-
   2026-12-10 survey: Sj1X (moderate): seven notes said 'daily' about Routines and failed validate-skill-cadence at the gate, costing a follow-up commit, a second gate run and a second code-review; same cause at higher cost, not a new one.
   2026-12-14 design: no change dropped: append-note.ts refuses cadence words since commit 99dcd3519 (2026-12-10); both occurrences predate or match that day
 occurrences:
-  - session: session_013zxzeNYn18EaafJDwrNHe9
-    date: "2026-12-03"
-    severity: minor
-    description: "Wrote daily, weekly and a clock time into notes and summaries against the never-say-when convention; validate:content and the Standards reviewer caught them, costing a follow-up commit and a second review round."
-    solution: "Step 5 could state the convention beside the role word limit, or run validate-skill-cadence before the commit."
   - session: session_013zxzeSj1XBdFUyyZJAt1fL
     date: "2026-12-10"
     severity: moderate
