@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePW8Yacdvqwep2aVcR
 startedAt: 2026-12-18T07:32:44Z
-endedAt: 2026-12-18T07:43:26Z
+endedAt: 2026-12-18T07:47:32Z
 kind: autonomous
 goal: "Scheduled glassbox-update: re-pin Glass Box guide pages to main and check their claims"
-status: in-review
-outcome: "PR 4188 open: 88 pages re-pinned, one false claim fixed, five rotation pages stamped"
-summary: "Scheduled run of the glassbox-update Skill, no human prompt. Ran the script report, advanced every page to b2c9bb4, ran the Scout (no new topics, so the memory page was untouched), and dispatched four sonnet claim checkers: 17 flagged pages scoped to the changed files and the five oldest-checked pages in full. One overstated claim (pressing a link prefetches it) was confirmed in the installed Nuxt source and removed from nuxt-vue/70.data-fetching. update.yml got today's date on the five fully checked pages. No page was over the soft lesson limit. Reviewed with code-review (clean), gate:scoped green, PR opened and subscribed. Merge is pending CI; nothing was human-instructed beyond the stored Skill."
+status: completed
+outcome: "PR 4188 merged: 88 pages re-pinned, one false claim fixed, five rotation pages stamped"
+summary: "Scheduled run of the glassbox-update Skill, no human prompt. Ran the script report, advanced every page to b2c9bb4, ran the Scout (no new topics, so the memory page was untouched), and dispatched four sonnet claim checkers: 17 flagged pages scoped to the changed files and the five oldest-checked pages in full. One overstated claim (pressing a link prefetches it) was confirmed in the installed Nuxt source and removed from nuxt-vue/70.data-fetching. update.yml got today's date on the five fully checked pages. No page was over the soft lesson limit. Reviewed with code-review (clean), gate:scoped green, PR opened, subscribed and merged. Merged after green CI; nothing was human-instructed beyond the stored Skill."
 prs:
   - "4188"
 docsRead:
@@ -63,16 +63,18 @@ frictions:
   - description: glassbox-update step 3 has the Scout read every commit, yet it only read titles and stats; its none verdict is weakly evidenced.
     solution: Scout brief could demand opening diffs of non-routine commits.
     severity: minor
-durationSec: 642
+durationSec: 888
 models:
-  claude-sonnet-5-5: 90
+  claude-sonnet-5-5: 106
 toolCounts:
   Read: 5
-  Bash: 31
-  Skill: 5
+  Bash: 36
+  Skill: 6
   Agent: 7
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/10.subagents.md
   - layers/glassbox/content/guide/pages/agents/20.workflow-scripts.md
@@ -362,49 +364,49 @@ subagents:
     durationSec: 19
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 7.3
+    tokenShare: 6.6
   - type: general-purpose
     task: Claim check rotation pages
     model: sonnet
     durationSec: 241
     toolCalls: 44
     modelCalls: 42
-    tokenShare: 28.6
+    tokenShare: 25.9
   - type: general-purpose
     task: Claim check guards.md pages
     model: sonnet
     durationSec: 113
     toolCalls: 17
     modelCalls: 17
-    tokenShare: 10.5
+    tokenShare: 9.5
   - type: general-purpose
     task: Claim check prune/loop pages
     model: sonnet
     durationSec: 42
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4.1
+    tokenShare: 3.7
   - type: general-purpose
     task: Claim check misc flagged pages
     model: sonnet
     durationSec: 27
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.1
+    tokenShare: 2.9
   - type: general-purpose
     task: Review standards axis
     model: sonnet
     durationSec: 38
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.7
+    tokenShare: 3.4
   - type: general-purpose
     task: Review spec axis
     model: sonnet
     durationSec: 46
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.4
+    tokenShare: 4
 gitBranch: claude/relaxed-einstein-ohasw0
 entrypoint: remote_trigger
 cliVersion: 2.1.352
