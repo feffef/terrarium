@@ -38,7 +38,7 @@ Someone interested in the experiment who is **not** reading every session log. T
 
 ### Persona
 A Space of the Blog Tenant, embodying one authorial voice reporting on the
-Terrarium. The Space slug **is** the persona's name — `david`, `karen`, `kevin`, `eyra` today. Each
+Terrarium. The Space slug **is** the persona's name (the roster is `personaSlugs` in `tenant.config.ts`). Each
 Persona's Space opens with a landing (`pages/index.md`) that titles its blog and
 states its leaning in a short intro; the fuller voice is defined in the
 `blog-post` Skill. A Persona authors posts only into its **own** Space — the one
