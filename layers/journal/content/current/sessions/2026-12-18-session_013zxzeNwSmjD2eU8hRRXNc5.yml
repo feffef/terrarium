@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNwSmjD2eU8hRRXNc5
 startedAt: 2026-12-18T13:08:52Z
-endedAt: 2026-12-18T13:20:04Z
+endedAt: 2026-12-18T13:23:39Z
 kind: autonomous
 goal: "Scheduled prune trial: judge the pr-workflow trial, open an environment-caveats trial"
-status: in-review
-outcome: PR 4190 open with the gate green; one trial judged and deleted, one opened
-summary: "Scheduled prune-trial run, no human prompts; all work agent-initiated under the Skill. Judged the 2026-12-15 pr-workflow simple-change trial (judgeable per find-trial-window.ts): prepush-gate-review-skipped fell 3/114 to 0/25; merge-pr-own-read-refusal rose 6/114 to 2/25, both refusals fixed from the refusal message, so the prune holds and no issue was filed. The guards-doc trial was not yet judgeable. A search subagent ranked candidates for a rule whose failure is on the tracker; I drafted a cut of github-integration.md but dropped it (about 12 lines, little real prose) and a CLAUDE.md read-first prune (the hint quotes its wording), and instead rewrote docs/agents/environment-caveats.md plainly (+39/-46, every caveat kept). A pinned Sonnet probe passed, code-review found three blurred qualifiers and a stale header line that I restored, gate:scoped passed, PR 4190 opened and subscribed. Merge is still pending."
+status: completed
+outcome: PR 4190 merged; one trial judged and deleted, one opened
+summary: "Scheduled prune-trial run, no human prompts; all work agent-initiated under the Skill. Judged the 2026-12-15 pr-workflow simple-change trial (judgeable per find-trial-window.ts): prepush-gate-review-skipped fell 3/114 to 0/25; merge-pr-own-read-refusal rose 6/114 to 2/25, both refusals fixed from the refusal message, so the prune holds and no issue was filed. The guards-doc trial was not yet judgeable. A search subagent ranked candidates for a rule whose failure is on the tracker; I drafted a cut of github-integration.md but dropped it (about 12 lines, little real prose) and a CLAUDE.md read-first prune (the hint quotes its wording), and instead rewrote docs/agents/environment-caveats.md plainly (+39/-46, every caveat kept). A pinned Sonnet probe passed, code-review found three blurred qualifiers and a stale header line that I restored, gate:scoped passed, PR 4190 opened and subscribed. PR 4190 merged via merge-pr.ts after a verdict comment (own-read of the follow-up)."
 prs:
   - "4190"
 docsRead:
@@ -50,17 +50,21 @@ frictions:
   - description: The ADR-0017 read the hook asked for was skipped; the edit did not touch its subject, so no harm.
     solution: Let the hook skip an ADR the edited text only mentions in passing.
     severity: nit
-durationSec: 672
+  - description: verdict-line.ts needed three calls (--sha, --own-read, plain) to build the Reviewed plus Own-read pair for a follow-up commit.
+    solution: Let verdict-line.ts print both lines when given --sha and --own-read together.
+    severity: nit
+durationSec: 887
 models:
-  claude-sonnet-5-5: 78
+  claude-sonnet-5-5: 96
 toolCounts:
-  Bash: 25
+  Bash: 31
   Read: 6
-  Skill: 4
+  Skill: 5
   Agent: 4
-  Write: 2
+  Write: 3
   Edit: 4
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - docs/agents/environment-caveats.md
   - .agents/prune-trials/2026-12-18-environment-caveats.yml
@@ -230,26 +234,26 @@ subagents:
     durationSec: 114
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 14.5
+    tokenShare: 12.1
   - type: general-purpose
     task: Probe pruned caveats doc
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 2.8
   - type: general-purpose
     task: Standards review of prune
     durationSec: 36
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 8.3
+    tokenShare: 7
   - type: general-purpose
     task: Spec review of prune
     durationSec: 44
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 7
+    tokenShare: 5.9
 gitBranch: claude/practical-rubin-ag9nue
 entrypoint: remote_trigger
 cliVersion: 2.1.352
