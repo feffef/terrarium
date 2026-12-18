@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQacwUeMDzHTsh4mR2
 startedAt: 2026-12-18T00:46:38Z
-endedAt: 2026-12-18T01:00:42Z
+endedAt: 2026-12-18T01:12:04Z
 kind: autonomous
 goal: Weekly check of the Platform's own Skills
-status: in-review
-outcome: Inventory PR open with 14 Skill notes; one new harvest defect filed
-summary: "Scheduled audit-skills run (agent-initiated by a Routine; no human prompt). Built the scorecard, fetched usage for ten Routine runs with one subagent and dispatched 14 read-only Sonnet subagents, one per Skill. Verified the one new silent failure myself with gh api: the 17 Dec harvest run filed Seedlings #4175 to #4178 with placeholder open questions and Sources (filed as #4181). Added repeat evidence to #4067 (frictions-to-fixes picked 2 entries with no stated reason). Step 3 closure signals were all clear (orphanScan scanned, no orphans or suppressions, no human-prompted closures). Wrote 14 observation notes and audit summaries with append-note.ts, appended Routine run costs, ran code-review (Standards and Spec) and fixed its findings, ran gate:scoped (green), pushed and opened PR #4182. No grade or role changes, since no Skill had two windowed sessions of evidence. Merge and the final log follow once CI is green."
+status: completed
+outcome: "Inventory PR #4182 merged with 14 Skill notes; one new harvest defect filed as #4181"
+summary: "Scheduled audit-skills run (agent-initiated by a Routine; no human prompt). Built the scorecard, fetched usage for ten Routine runs with one subagent and dispatched 14 read-only Sonnet subagents, one per Skill. Verified the one new silent failure myself with gh api: the 17 Dec harvest run filed Seedlings #4175 to #4178 with placeholder open questions and Sources (filed as #4181). Added repeat evidence to #4067 (frictions-to-fixes picked 2 entries with no stated reason). Step 3 closure signals were all clear (orphanScan scanned, no orphans or suppressions, no human-prompted closures). Wrote 14 observation notes and audit summaries with append-note.ts and appended Routine run costs. No grade or role changes, since no Skill had two windowed sessions of evidence. Two code-review rounds (Standards and Spec) found wording problems in summaries and glossary terms, fixed in two follow-up commits; the second follow-up was small enough for an own-read verdict, the first was not. CI's gate was green on the final head and merge-pr.ts merged PR #4182 (c9ba8836c)."
 prs:
   - "4182"
 docsRead:
@@ -50,6 +50,8 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/audit-skills/brief.md
     reason: (no reason given)
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/harvest/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/harvest/body-template.md
@@ -59,8 +61,6 @@ docsRead:
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/digest/SKILL.md
-    reason: (no reason given)
-  - path: .agents/skills/audit-skills/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/dispatch-subagents/SKILL.md
     reason: (no reason given)
@@ -74,9 +74,9 @@ docsRead:
     reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
-    reason: briefs for 15 audit and 2 review subagents
+    reason: briefs for 15 audit and 4 review subagents
   - name: code-review
-    reason: review of the Inventory diff before the PR
+    reason: two review rounds on the Inventory diff
   - name: close-session
     reason: Session closure
   - name: log-session
@@ -102,26 +102,35 @@ frictions:
   - description: A 120s foreground sleep poll was moved to the background by the harness while waiting for subagents.
     solution: Wait for the subagent notifications instead of sleeping.
     severity: nit
-durationSec: 844
+  - description: merge-pr.ts refused my own-read verdict because the review-fix commit changed 10 files (cap 2), so I paid a second full code-review round on wording fixes.
+    solution: Keep review-fix commits under the own-read cap, or batch all wording fixes before the first review; pr-workflow.md could state the 2-file cap near step 4.
+    severity: minor
+  - description: The first review's fixes were incomplete (a harvest summary used the wrong glossary term and some bare closure uses stayed), so a second review and a third commit were needed.
+    solution: Grep the glossary terms used in summaries and notes before the first review.
+    severity: nit
+durationSec: 1526
 models:
-  claude-sonnet-5-5: 129
+  claude-sonnet-5-5: 178
 toolCounts:
   Read: 5
-  Bash: 46
-  Skill: 4
-  Agent: 17
+  Bash: 59
+  Skill: 6
+  Agent: 19
   mcp__Claude_Code_Remote__get_session: 1
-  Write: 4
+  Write: 7
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 5
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
-  - layers/journal/content/current/skills/audit-docs.yml
   - layers/journal/content/current/skills/audit-skills.yml
+  - layers/journal/content/current/skills/harvest.yml
+  - layers/journal/content/current/skills/audit-docs.yml
   - layers/journal/content/current/skills/close-session.yml
   - layers/journal/content/current/skills/digest.yml
   - layers/journal/content/current/skills/dispatch-subagents.yml
   - layers/journal/content/current/skills/frictions-to-fixes.yml
   - layers/journal/content/current/skills/glassbox-update.yml
-  - layers/journal/content/current/skills/harvest.yml
   - layers/journal/content/current/skills/log-session.yml
   - layers/journal/content/current/skills/visitor-loop.yml
   - layers/journal/content/current/routines/audit-docs.yml
@@ -146,6 +155,7 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - .agents/skills/audit-docs/SKILL.md
+  - .agents/skills/audit-skills/SKILL.md
   - .agents/skills/prune-trial/SKILL.md
   - .agents/skills/harvest/SKILL.md
   - .agents/skills/harvest/body-template.md
@@ -154,7 +164,6 @@ docsReadBySubagents:
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/digest/SKILL.md
-  - .agents/skills/audit-skills/SKILL.md
   - .agents/skills/dispatch-subagents/SKILL.md
   - .agents/skills/log-session/SKILL.md
   - .agents/skills/close-session/SKILL.md
@@ -197,7 +206,7 @@ ruleUse:
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
-        why: ran code-review and gate:scoped before the PR
+        why: code-review and gate:scoped before merge
       - path: .claude/rules/adr-0003.md
         value: steered
         why: opened PR myself, subscribed
@@ -627,6 +636,32 @@ ruleUse:
       - rule: .claude/rules/adr-0015.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Fetch routine run usage
@@ -634,119 +669,133 @@ subagents:
     durationSec: 25
     toolCalls: 13
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2.1
   - type: general-purpose
     task: "Audit behaviour: audit-docs"
     model: sonnet
     durationSec: 70
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 4.3
+    tokenShare: 3.5
   - type: general-purpose
     task: "Audit behaviour: audit-skills"
     model: sonnet
     durationSec: 79
     toolCalls: 15
     modelCalls: 13
-    tokenShare: 4.9
+    tokenShare: 4
   - type: general-purpose
     task: "Audit behaviour: blog-post"
     model: sonnet
     durationSec: 68
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 4.1
+    tokenShare: 3.3
   - type: general-purpose
     task: "Audit behaviour: clear-backlog"
     model: sonnet
     durationSec: 59
     toolCalls: 13
     modelCalls: 7
-    tokenShare: 3.7
+    tokenShare: 3
   - type: general-purpose
     task: "Audit behaviour: close-session"
     model: sonnet
     durationSec: 96
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.6
+    tokenShare: 2.9
   - type: general-purpose
     task: "Audit behaviour: digest"
     model: sonnet
     durationSec: 70
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 3.7
+    tokenShare: 3
   - type: general-purpose
     task: "Audit behaviour: dispatch-subagents"
     model: sonnet
     durationSec: 99
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 5
+    tokenShare: 4.1
   - type: general-purpose
     task: "Audit behaviour: frictions-to-fixes"
     model: sonnet
     durationSec: 123
     toolCalls: 19
     modelCalls: 18
-    tokenShare: 6.7
+    tokenShare: 5.4
   - type: general-purpose
     task: "Audit behaviour: glassbox-curate"
     model: sonnet
     durationSec: 43
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.3
+    tokenShare: 2.7
   - type: general-purpose
     task: "Audit behaviour: glassbox-update"
     model: sonnet
     durationSec: 51
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 4
+    tokenShare: 3.2
   - type: general-purpose
     task: "Audit behaviour: harvest"
     model: sonnet
     durationSec: 88
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 4.4
+    tokenShare: 3.5
   - type: general-purpose
     task: "Audit behaviour: log-session"
     model: sonnet
     durationSec: 83
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 4.2
+    tokenShare: 3.4
   - type: general-purpose
     task: "Audit behaviour: prune-trial"
     model: sonnet
     durationSec: 91
     toolCalls: 15
     modelCalls: 10
-    tokenShare: 4.5
+    tokenShare: 3.6
   - type: general-purpose
     task: "Audit behaviour: visitor-loop"
     model: sonnet
     durationSec: 59
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 3.3
+    tokenShare: 2.7
   - type: general-purpose
     task: "Review: Standards axis"
     model: sonnet
     durationSec: 273
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.5
   - type: general-purpose
     task: "Review: Spec axis"
     model: sonnet
     durationSec: 281
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.4
+    tokenShare: 1.9
+  - type: general-purpose
+    task: "Re-review: Standards axis"
+    model: sonnet
+    durationSec: 929
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 2.3
+  - type: general-purpose
+    task: "Re-review: Spec axis"
+    model: sonnet
+    durationSec: 917
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.2
 gitBranch: claude/loving-tesla-wsyfc9
 entrypoint: remote_trigger
 cliVersion: 2.1.352
