@@ -828,9 +828,9 @@ observations:
       Grade stays routine: scheduled sessions run it. Idea, kept: have
       append-note reject a note that says "Grade stays X" when X differs from
       the entry's importance, since a wrong copied grade was caught only by hand
-      on 12-17; it is one check in an existing script. Closure signals for this
+      on 12-17; it is one check in an existing script. Session closure signals for this
       window (step 3) are clear: orphanScan scanned, no orphans, no
-      suppressions, no human-prompted or rescued closures. Next focus: the
+      suppressions, no human-prompted or rescued Session closures. Next focus: the
       event-level order of the glossary read against the first Inventory edit
       and whether validate:content ran before the commit, whether the
       dispatch-read denial recurs, and whether any first draft hit the
