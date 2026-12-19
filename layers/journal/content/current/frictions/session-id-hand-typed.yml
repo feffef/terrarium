@@ -12,11 +12,6 @@ notes: |-
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
 occurrences:
-  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
-    date: "2026-12-04"
-    severity: minor
-    description: "Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it."
-    solution: "Take the id from get_session or the Claude-Session trailer, never retype it."
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"
     severity: minor

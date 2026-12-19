@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSmY5WhsyHodcLffzf
-    date: "2026-12-04"
-    severity: nit
-    description: "check-states flagged two ordinary phrases (open prune trial, a ledger entry name) as wrong PR states; I reworded the notes and regenerated two files."
-    solution: "check-states could skip a state word that is not adjacent to the number."
   - session: session_013zxzeP3acRnkoViU5HqJo8
     date: "2026-12-08"
     severity: nit

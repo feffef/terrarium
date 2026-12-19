@@ -9,21 +9,6 @@ notes: |-
   2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
   2026-12-18 design: guard auto-fill or reformatted verdict-line output dropped: guard is Human-only, caught before any review runs so cost is one retry; pr-workflow step 3 is open trial territory
 occurrences:
-  - session: session_013zxzePjvFxfGrKYd7QrqGc
-    date: "2026-12-04"
-    severity: nit
-    description: "First code-review call omitted the head sha from its args; the review-call sha guard blocked it, so I reran verdict-line --review-call."
-    solution: "Run verdict-line.ts --review-call before every code-review call."
-  - session: session_013zxzeTFByLza6KGfM7mURe
-    date: "2026-12-04"
-    severity: nit
-    description: "The code-review call without the head sha was blocked once; the args had to be copied whole from verdict-line.ts."
-    solution: "The skill doc could show the full args form."
-  - session: session_013zxzeT8YseHNsCadQedk2G
-    date: "2026-12-04"
-    severity: nit
-    description: "code-review args from the Skill example lacked the head sha, so the sha guard blocked the first call; I had to run verdict-line.ts --review-call first."
-    solution: "In .agents/skills/blog-post/SKILL.md step 9, name verdict-line.ts --review-call as the source of the code-review args."
   - session: session_013zxzeQhdsWeoE6Sds2rzZE
     date: "2026-12-05"
     severity: nit

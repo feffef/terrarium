@@ -50,11 +50,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzePjvFxfGrKYd7QrqGc
-    date: "2026-12-04"
-    severity: minor
-    description: "Survey brief still tells the agent to load mcp__github__ tools via ToolSearch (retired), and asks to confirm every never-fixed or regression label, though candidates.txt held 124 rows; the survey agent reported both."
-    solution: "Drop the ToolSearch line, and limit confirmation in survey-brief.md step 3 to the ranked candidates."
   - session: session_013zxzeTJZswKa968XcX3N9L
     date: "2026-12-05"
     severity: minor

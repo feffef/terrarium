@@ -2,7 +2,9 @@ name: glassbox-update-scout-reads-subjects-only
 surface: safe
 summary: The glassbox-update Scout was told to read every commit in the range but read only subjects and stats, so its none-found verdict rested on weak evidence.
 cause: "glassbox-update SKILL.md step 3 sends a background sonnet Scout to read every commit in the range, all paths; the subagent returns after titles and --stat for a dozen commits, and the main session accepts the none result unverified. Signals: 'Scout ... only read subjects and --stat', 'its none verdict is weakly evidenced'."
-status: open
+status: tracked
+notes: |-
+  2026-12-19 design: SKILL.md step 3 to require the Scout to open every non-journal commit's diff and list the commits it opened; dispatched
 occurrences:
   - session: session_013zxzeP17HqnnzxegZq7sJn
     date: "2026-12-17"

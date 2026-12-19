@@ -6,6 +6,8 @@ status: open
 related:
   - entry: harvest-check-clusters-errors-unclear
     rule: That entry is check-clusters messages that do not say how to fix the file; here check-body refuses a bare angle-bracket span in a quoted entry.
+notes: |-
+  2026-12-19 design: pre-fence quoted text dropped: harvest.ts:377 already names the fix and body-template.md:31 already says to fence; one rerun per nit
 occurrences:
   - session: session_013zxzeSGXZuW1UVhuGV3z2a
     date: "2026-12-16"

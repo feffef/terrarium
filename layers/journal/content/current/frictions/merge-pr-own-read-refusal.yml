@@ -12,6 +12,7 @@ notes: |-
   2026-12-12 design: pre-check/exempt added ledger files dropped: #4040 kept added entry files non-simple on purpose (test merge-pr.spec.ts:498), one occurrence of this cause costs about four calls, and the fix edits Human-only merge-pr.ts.
   2026-12-14 design: exempt added ledger files dropped: Human-only merge-pr.ts and the owner's #4040 decision; no occurrence newer than the 2026-12-12 note
   2026-12-19 survey: the pr-workflow simple-change Prune Trial was judged held and its file deleted on 2026-12-18 (PR #4190, commit 80f7d8e69); status reset from on-trial.
+  2026-12-19 design: no change dropped: only a Human-only merge-pr.ts pre-check helps, owner's #4040 decision stands; pr-workflow.md already states the caps
 occurrences:
   - session: session_013zxzeQVNBBbNZ2fSASp48S
     date: "2026-12-07"
