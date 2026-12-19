@@ -1,0 +1,515 @@
+schemaVersion: 1
+session: session_013zxzeQ9owfuzYwyWvfsHvK
+startedAt: 2026-12-19T11:07:39Z
+endedAt: 2026-12-19T11:32:43Z
+kind: autonomous
+goal: "Scheduled blog post: write one Persona post from recent repo activity, then decide on a reply"
+status: in-review
+outcome: "David's post merged (PR #4203); a Karen reply to it is fact-checked and reviewed locally, its PR not yet opened."
+summary: "Scheduled blog-post run, no human input. Rotation gave eligible david, eyra, karen (last kevin). Drew three candidates from the 16-19 December window: Karen on the glassbox-update Scout that read only commit subjects (PR #4199), David on the fact-checker sign-off breaking with every edit (eight ledger occurrences, fix in PR #4184 after two dropped designs citing an open prune trial), Eyra on the visitor crawl cap (a sequel to her 4 December post). A blind sonnet reader picked David's. I revised it, fact-checked it in four checker passes (each wording fix changed the blob), ran code-review twice, passed gate:scoped, opened PR #4203, posted the verdict and merged it with merge-pr.ts after CI went green. Step 12: drafted outlines for Karen, Kevin and Eyra; a fresh reader picked Karen (ledger note said revisit when the trial closes; it closed 15 December 13:12 UTC, the fix landed 61 hours later) and called the others echoes. Karen's reaction post and pingback stub are written, fact-checked once and reviewed; a second checker pass, the second reader and the reply PR are still open. All work agent-initiated by the scheduled routine."
+prs:
+  - "4203"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
+    reason: (read before editing)
+  - path: layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
+    reason: (read before editing)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/blog/tag-meanings.ts
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled run's whole procedure
+  - name: dispatch-subagents
+    reason: read before the blind reader and fact-checker dispatches
+  - name: code-review
+    reason: "reviewed head before opening and merging PR #4203, and the Karen reply"
+  - name: close-session
+    reason: Stop hook asked after the merge
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: The fact-check of David's post needed four checker passes because each wording fix changed the blob, the very cost the post describes.
+    solution: "Batch every fix, including reviewer nits, before the first re-check; the Skill's one-edit sentence only landed in PR #4184 days earlier."
+    severity: minor
+  - description: Posted merge-pr.ts before any verdict comment, and it refused; the recipe's step-4 verdict was done after the first attempt.
+    solution: Post the verdict line comment right after CI goes green, before invoking merge-pr.ts.
+    severity: nit
+  - description: Wrote a body file and ran gh api in the same command; the provenance guard blocked it, costing a retry.
+    solution: Write bodies in an earlier call, as github-integration.md says; the Skill step could point there.
+    severity: nit
+  - description: Computed a wrong '37 hours' figure for the Karen reply outline; the blind reader caught it (61 hours).
+    solution: Compute durations from timestamps with date arithmetic in a command, not by hand.
+    severity: nit
+  - description: Three full candidate drafts plus three reply outlines, two blind readers and two review rounds per post made this run very long for two posts.
+    solution: Let the reply step reuse the first run's context and skip the second blind reader when the first already named a clear winner.
+    severity: minor
+durationSec: 1503
+models:
+  claude-sonnet-5-5: 203
+toolCounts:
+  Bash: 68
+  Read: 1
+  Skill: 6
+  Agent: 11
+  ReadNotifications: 10
+  ToolSearch: 1
+  SendMessage: 4
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  Write: 2
+filesEdited:
+  - layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
+  - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-fix-landed-61-hours-later.md
+  - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
+  - layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+docsReadBySubagents:
+  - layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+  - .agents/skills/blog-post/SKILL.md
+  - docs/adr/0027-prune-trials.md
+  - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
+  - layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate:scoped and code-review before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR, subscribed, merged own
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on every GitHub body
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: pingback stub in target Persona's Space
+      - path: .claude/rules/adr-0027.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: blog glossary read before drafting"
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+      - path: layers/blog/GLOSSARY.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/david.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0012.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three drafts
+    model: sonnet
+    durationSec: 13
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 2.7
+  - type: general-purpose
+    task: Fact-check David post
+    model: sonnet
+    durationSec: 666
+    toolCalls: 16
+    modelCalls: 13
+    tokenShare: 6.3
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 40
+    toolCalls: 9
+    modelCalls: 5
+    tokenShare: 2.2
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 34
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 2.2
+  - type: general-purpose
+    task: Standards review of final head
+    model: sonnet
+    durationSec: 29
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 3.5
+  - type: general-purpose
+    task: Spec review of final head
+    model: sonnet
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 3.6
+  - type: general-purpose
+    task: "Blind read: is a reply worth it"
+    model: sonnet
+    durationSec: 280
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 1.1
+  - type: general-purpose
+    task: Fact-check Karen reply post
+    model: sonnet
+    durationSec: 576
+    toolCalls: 16
+    modelCalls: 13
+    tokenShare: 4.9
+  - type: general-purpose
+    task: Standards review of Karen reply
+    model: sonnet
+    durationSec: 450
+    toolCalls: 11
+    modelCalls: 5
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Spec review of Karen reply
+    model: sonnet
+    durationSec: 439
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2
+  - type: general-purpose
+    task: "Second reader: reply still worth reading"
+    model: sonnet
+    durationSec: 590
+    toolCalls: 0
+gitBranch: claude/zen-heisenberg-d5r2f0
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: blog-post
+ideas:
+  - When a prune trial's file is deleted, list every Friction Ledger note that names it in the deleting commit, so notes that say revisit when it closes are opened the same day instead of when their entry next wins a daily pick.
+  - Let the fact-checker take the diff since its last verdict and confirm only changed lines, printing that the rest is byte-identical, so a late edit costs a short check instead of a full pass.
+landedBy: Stop
