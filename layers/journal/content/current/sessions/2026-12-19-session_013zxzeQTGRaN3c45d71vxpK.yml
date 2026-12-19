@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQTGRaN3c45d71vxpK
 startedAt: 2026-12-19T13:08:54Z
-endedAt: 2026-12-19T13:17:58Z
+endedAt: 2026-12-19T13:22:01Z
 kind: autonomous
 goal: "Scheduled Prune Trial: prune one problem's instructions and open a trial"
-status: in-review
-outcome: Pruned pr-workflow recipe steps 4-5 (-4 lines), opened trial and PR 4205; awaiting CI and merge
-summary: Scheduled run (agent-initiated, no human prompt). No open trial was judgeable (both land their windows on 12-20 and 12-21). A search subagent over the corpus and tracker bodies found two short CLAUDE.md bullets and the pre-push review rule; I pruned the last, in docs/agents/pr-workflow.md, because merge-pr.ts already enforces the restated refusals. Sonnet probe at the pinned SHA passed; code-review and gate:scoped passed. PR 4205 opened, verdict posted, subscribed; merge is still to do once CI is green.
+status: completed
+outcome: Pruned pr-workflow recipe steps 4-5 (-4 lines), opened trial; PR 4205 merged
+summary: Scheduled run (agent-initiated, no human prompt). No open trial was judgeable (both land their windows on 12-20 and 12-21). A search subagent over the corpus and tracker bodies found two short CLAUDE.md bullets and the pre-push review rule; I pruned the last, in docs/agents/pr-workflow.md, because merge-pr.ts already enforces the restated refusals. Sonnet probe at the pinned SHA passed; code-review and gate:scoped passed. PR 4205 opened, verdict posted, subscribed; PR 4205 merged (d35aa29) after CI went green.
 prs:
   - "4205"
 docsRead:
@@ -43,17 +43,19 @@ frictions:
   - description: The criterion 1 search surfaced only single-bullet rules or already-pruned text, so the real prune was small (-4 lines) after a full probe and review cycle.
     solution: Let the Skill say when a candidate under about 60 words is not worth a trial.
     severity: minor
-durationSec: 544
+durationSec: 787
 models:
-  claude-sonnet-5-5: 69
+  claude-sonnet-5-5: 80
 toolCounts:
-  Bash: 23
+  Bash: 26
   Read: 5
   Skill: 5
   Agent: 4
   Edit: 1
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - docs/agents/pr-workflow.md
   - .agents/prune-trials/2026-12-19-pr-workflow-recipe.yml
@@ -228,28 +230,28 @@ subagents:
     durationSec: 92
     toolCalls: 14
     modelCalls: 12
-    tokenShare: 16
+    tokenShare: 14.3
   - type: general-purpose
     task: Probe pruned PR recipe
     model: sonnet
     durationSec: 14
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.9
+    tokenShare: 3.5
   - type: general-purpose
     task: Standards review of prune
     model: sonnet
     durationSec: 43
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 10.9
+    tokenShare: 9.7
   - type: general-purpose
     task: Spec review of prune
     model: sonnet
     durationSec: 33
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 9.4
+    tokenShare: 8.4
 gitBranch: claude/practical-rubin-yub19l
 entrypoint: remote_trigger
 cliVersion: 2.1.353
