@@ -4,7 +4,7 @@ problem: >
   merge-pr.ts now refuses a missing or unproven verdict. Recipe steps 4 and 5 in
   docs/agents/pr-workflow.md restated what merge-pr.ts refuses (the Reviewed:
   line's meaning, the own-read refusal, the blog fact-checker refusal that
-  blog-post step 9 already holds); cut, keeping every rule. Chosen after a
+  blog-post step 9 already holds); cut, keeping every rule (11 lines added, 15 deleted). Chosen after a
   search subagent this run (tracker issue bodies, whole instruction corpus)
   ranked "Question the premise" and "One home per fact" above it, but both are
   single bullets with no justification left to cut. Not read by this run: the
