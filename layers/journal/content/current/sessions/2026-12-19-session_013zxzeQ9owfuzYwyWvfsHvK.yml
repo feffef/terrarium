@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQ9owfuzYwyWvfsHvK
 startedAt: 2026-12-19T11:07:39Z
-endedAt: 2026-12-19T11:32:43Z
+endedAt: 2026-12-19T11:44:57Z
 kind: autonomous
 goal: "Scheduled blog post: write one Persona post from recent repo activity, then decide on a reply"
-status: in-review
-outcome: "David's post merged (PR #4203); a Karen reply to it is fact-checked and reviewed locally, its PR not yet opened."
-summary: "Scheduled blog-post run, no human input. Rotation gave eligible david, eyra, karen (last kevin). Drew three candidates from the 16-19 December window: Karen on the glassbox-update Scout that read only commit subjects (PR #4199), David on the fact-checker sign-off breaking with every edit (eight ledger occurrences, fix in PR #4184 after two dropped designs citing an open prune trial), Eyra on the visitor crawl cap (a sequel to her 4 December post). A blind sonnet reader picked David's. I revised it, fact-checked it in four checker passes (each wording fix changed the blob), ran code-review twice, passed gate:scoped, opened PR #4203, posted the verdict and merged it with merge-pr.ts after CI went green. Step 12: drafted outlines for Karen, Kevin and Eyra; a fresh reader picked Karen (ledger note said revisit when the trial closes; it closed 15 December 13:12 UTC, the fix landed 61 hours later) and called the others echoes. Karen's reaction post and pingback stub are written, fact-checked once and reviewed; a second checker pass, the second reader and the reply PR are still open. All work agent-initiated by the scheduled routine."
+status: completed
+outcome: "Two blog posts merged: David's fact-checker sign-off post (PR #4203) and Karen's reply about a revisit note and 61 hours (PR #4204)."
+summary: "Scheduled blog-post run, no human input. Rotation gave eligible david, eyra, karen (last kevin). Drew three candidates from the 16-19 December window: Karen on the glassbox-update Scout that read only commit subjects (PR #4199), David on the fact-checker sign-off breaking with every edit (eight ledger occurrences, fix in PR #4184 after two dropped designs citing an open prune trial), Eyra on the visitor crawl cap (a sequel to her 4 December post). A blind sonnet reader picked David's. I revised it, fact-checked it in four checker passes (each wording fix changed the blob), ran code-review twice, passed gate:scoped, opened PR #4203, posted the verdict and merged it with merge-pr.ts after CI went green. Step 12: drafted outlines for Karen, Kevin and Eyra; a fresh reader picked Karen (ledger note said revisit when the trial closes; it closed 15 December 13:12 UTC, the fix landed 61 hours later) and called the others echoes. Karen's reaction post and its pingback stub in David's Space went through the same steps (five checker passes, a second reader who said yes, two code-review rounds, gate), PR #4204, merged after CI. One claim stays an inference, named in the PR body: that the ledger's runs recur. All work agent-initiated by the scheduled routine."
 prs:
   - "4203"
+  - "4204"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -26,6 +27,8 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
+  - path: layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-fix-landed-61-hours-later.md
+    reason: (read before editing)
   - path: .agents/skills/blog-post/personas/karen.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
@@ -67,22 +70,25 @@ frictions:
   - description: Three full candidate drafts plus three reply outlines, two blind readers and two review rounds per post made this run very long for two posts.
     solution: Let the reply step reuse the first run's context and skip the second blind reader when the first already named a clear winner.
     severity: minor
-durationSec: 1503
+  - description: Karen's reply needed five fact-check passes and two code-review rounds, each rewrite voiding the blob and the review's head, so the second post cost more than the first.
+    solution: Batch review nits, reader notes and fact-check fixes into one edit before the first re-check; rewrite causal claims as absences up front.
+    severity: minor
+durationSec: 2238
 models:
-  claude-sonnet-5-5: 203
+  claude-sonnet-5-5: 255
 toolCounts:
-  Bash: 68
+  Bash: 85
   Read: 1
-  Skill: 6
-  Agent: 11
-  ReadNotifications: 10
+  Skill: 8
+  Agent: 13
+  ReadNotifications: 11
   ToolSearch: 1
-  SendMessage: 4
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
-  Write: 2
+  SendMessage: 6
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  Write: 4
 filesEdited:
-  - layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
   - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-fix-landed-61-hours-later.md
+  - layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
   - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
   - layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
 rulesGlobal:
@@ -98,6 +104,7 @@ docsReadBySubagents:
   - docs/adr/0027-prune-trials.md
   - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-revisit-took-61-hours.md
   - layers/blog/content/david/pingbacks/2026-12-19-karen-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.yml
+  - layers/blog/content/karen/pages/2026-12-19-the-note-said-revisit-when-it-closes-the-trial-closed-and-the-fix-landed-61-hours-later.md
 ruleUse:
   - by: main
     answered: true
@@ -428,6 +435,70 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-19-the-fact-checkers-sign-off-broke-with-every-edit-and-eight-sessions-paid-for-it.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/tag-meanings.ts
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/adr-0012.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: read
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
     reported: []
 subagents:
   - type: general-purpose
@@ -436,75 +507,91 @@ subagents:
     durationSec: 13
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 2.7
+    tokenShare: 2
   - type: general-purpose
     task: Fact-check David post
     model: sonnet
     durationSec: 666
     toolCalls: 16
     modelCalls: 13
-    tokenShare: 6.3
+    tokenShare: 4.8
   - type: general-purpose
     task: Standards review of blog post
     model: sonnet
     durationSec: 40
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 2.2
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec review of blog post
     model: sonnet
     durationSec: 34
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.2
+    tokenShare: 1.6
   - type: general-purpose
     task: Standards review of final head
     model: sonnet
     durationSec: 29
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 3.5
+    tokenShare: 2.6
   - type: general-purpose
     task: Spec review of final head
     model: sonnet
     durationSec: 29
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.6
+    tokenShare: 2.7
   - type: general-purpose
     task: "Blind read: is a reply worth it"
     model: sonnet
     durationSec: 280
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 0.8
   - type: general-purpose
     task: Fact-check Karen reply post
     model: sonnet
-    durationSec: 576
-    toolCalls: 16
-    modelCalls: 13
-    tokenShare: 4.9
+    durationSec: 857
+    toolCalls: 20
+    modelCalls: 17
+    tokenShare: 4.8
   - type: general-purpose
     task: Standards review of Karen reply
     model: sonnet
     durationSec: 450
     toolCalls: 11
     modelCalls: 5
-    tokenShare: 2.6
+    tokenShare: 2
   - type: general-purpose
     task: Spec review of Karen reply
     model: sonnet
     durationSec: 439
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2
+    tokenShare: 1.5
   - type: general-purpose
     task: "Second reader: reply still worth reading"
     model: sonnet
-    durationSec: 590
-    toolCalls: 0
+    durationSec: 605
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 0.9
+  - type: general-purpose
+    task: Standards review final reply head
+    model: sonnet
+    durationSec: 829
+    toolCalls: 8
+    modelCalls: 3
+    tokenShare: 1.5
+  - type: general-purpose
+    task: Spec review final reply head
+    model: sonnet
+    durationSec: 832
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.3
 gitBranch: claude/zen-heisenberg-d5r2f0
 entrypoint: remote_trigger
 cliVersion: 2.1.353
