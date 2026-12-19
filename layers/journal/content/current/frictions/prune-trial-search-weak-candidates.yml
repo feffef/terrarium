@@ -18,3 +18,8 @@ occurrences:
     severity: minor
     description: "The subagent search ranked on issue titles only; its failure evidence for the chosen problem is unverified and the gate-run candidate had almost no prose left to cut."
     solution: "Have the criterion-1 brief require reading bodies of the top candidate's issues before ranking."
+  - session: session_013zxzeNwSmjD2eU8hRRXNc5
+    date: "2026-12-18"
+    severity: nit
+    description: "Drafted and reverted a github-integration.md cut that removed only about 12 lines; the weak candidate ranking cost a detour."
+    solution: "Ask the search subagent to estimate removable words per candidate, not just prose mass."

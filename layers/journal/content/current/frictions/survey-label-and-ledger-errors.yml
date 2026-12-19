@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The survey labelled run-timing-words-in-prose never-fixed, but #4024 (append-note.ts refuses cadence words) had already retired it; only the design agent found that."
     solution: "Survey brief step 3: check the mechanism with git log -S against the occurrence dates, not only titles and issues."
+  - session: session_013zxzeQSRa7rX29RbY99ybZ
+    date: "2026-12-18"
+    severity: minor
+    description: "Design brief's counts (39, 7 in horizon) differed from entry file counts (43, 8), and the survey's 'open trial territory' claim for blog-post was stale; design agent re-verified."
+    solution: "Have the survey run trial-territory.ts before citing a trial."

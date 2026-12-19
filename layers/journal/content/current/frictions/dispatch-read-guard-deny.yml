@@ -161,3 +161,13 @@ occurrences:
     severity: nit
     description: "Called the Agent tool before reading dispatch-subagents; the dispatch-read guard blocked it and cost one call."
     solution: "Read the Skill before the first brief, as CLAUDE.md says."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "The dispatch-read guard blocked my first subagent brief for want of a dispatch-subagents read, then again for an unfilled {SCRATCH_DIR}, each time costing a full brief resend."
+    solution: "Have the Skill's briefs name the placeholder values up front, or let the guard list all of its blockers in one denial."
+  - session: session_013zxzeQDWCCpL7yRuKRQUR7
+    date: "2026-12-19"
+    severity: nit
+    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the read guard blocked it and I retried."
+    solution: "Have the digest Skill step name dispatch-subagents ahead of the fact-check."

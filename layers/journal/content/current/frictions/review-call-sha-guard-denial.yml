@@ -204,3 +204,8 @@ occurrences:
     severity: nit
     description: "The code-review call was blocked once because the args lacked the head sha, though --review-call prints them."
     solution: "Run verdict-line.ts --review-call before every code-review call, as pr-workflow.md says."
+  - session: session_013zxzeP7w3kmsN5XPjgArRn
+    date: "2026-12-18"
+    severity: nit
+    description: "Called code-review with args origin/main only; the Review-call sha guard blocked it and I reran with the printed args."
+    solution: "blog-post step 9 could name verdict-line.ts --review-call as the source of the args."

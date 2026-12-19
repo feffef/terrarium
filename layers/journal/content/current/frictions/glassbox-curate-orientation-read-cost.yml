@@ -28,3 +28,13 @@ occurrences:
     severity: nit
     description: "Skill step 1 says never skip the guide index read, but with an empty backlog that 116KB read is wasted; I skipped it, so step 1's Done-when was not met."
     solution: "Let glassbox-curate step 1 check the memory page for items before the index read, and stop early when there are none."
+  - session: session_013zxzePrEGHkbp78CoUBiZQ
+    date: "2026-12-17"
+    severity: minor
+    description: "Step 1 has me read about a dozen docs in full before step 2 can find the backlog empty; the empty check comes last."
+    solution: "Have orient.ts print an 'items: 0' line first, or let step 1 stop early when the memory page has no items."
+  - session: session_013zxzeS5AwfUQYvYRzxaLZy
+    date: "2026-12-18"
+    severity: minor
+    description: "Step 1 has me read about 55 KB of docs, including git and PR docs, before step 2 can find nothing to pick; they were not needed this run."
+    solution: "Let step 1 read orient.ts output first and read the git, GitHub and PR docs only once a focus exists."

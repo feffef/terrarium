@@ -3,6 +3,9 @@ surface: safe
 summary: The harvest check-clusters errors do not say how to fix the file, so a first draft was rejected and rerun.
 cause: "harvest's check-clusters refused a file with errors that omitted the comma separator for entries and the computed per-entry session count; a session wrote sessions counted per entry and the verdict as one line with its evidence and needed two reruns. PR #3790 reworded both messages (comma-separated, computed count) and named the separator in Skill step 3; no example block was added. Signals: check-clusters rejected, comma separator, session count. On 2026-12-08 check-clusters said 'found 1 distinct sessions' for a cluster without naming which entries, so the session re-derived each entry's session by hand."
 status: open
+related:
+  - entry: harvest-check-body-bare-angle-brackets
+    rule: That entry is check-body refusing a bare angle-bracket span in a quote; here check-clusters errors do not say how to fix the file.
 fixes:
   - pr: 3790
     date: "2026-11-29"
@@ -43,3 +46,8 @@ occurrences:
     severity: minor
     description: "First harvest-checks.md was rejected by check-clusters on one wrong sessions count, costing a rerun."
     solution: "Have check-clusters print the expected count and the entries' sessions."
+  - session: session_013zxzeRfhZpJ2cK6bHDMLC9
+    date: "2026-12-18"
+    severity: nit
+    description: "Two check-body rejections for bare angle-bracket spans and two check-clusters rejections for wrong session counts cost reruns."
+    solution: "check-clusters could print the expected count; write bodies without angle brackets."

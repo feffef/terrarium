@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The blind visitor's 16-page crawl followed the first links it found, which were skill pages, so it never reached archived digests or session logs."
     solution: "In .claude/skills/visitor-loop/visitor-brief.md tell visitors to take at most three pages of any URL pattern."
+  - session: session_013zxzeSEtbdoi1h42V7m96y
+    date: "2026-12-18"
+    severity: nit
+    description: "context.ts prints '(+6 more pages)' so slugs are hidden from visitors; the UI tester noted it picked from the visible ones."
+    solution: ".agents/skills/visitor-loop/scripts/context.ts: list every page, or at least one per kind."

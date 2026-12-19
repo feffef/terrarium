@@ -106,3 +106,13 @@ occurrences:
     severity: nit
     description: "Edited a Skill and a doc before reading the ADRs governing them; PostToolUse hook asked for the late read, which showed the edits were already right."
     solution: "Read the governing ADR before the first edit when the target is covered by a rule."
+  - session: session_013zxzeNwSmjD2eU8hRRXNc5
+    date: "2026-12-18"
+    severity: nit
+    description: "The ADR-0017 read the hook asked for was skipped; the edit did not touch its subject, so no harm."
+    solution: "Let the hook skip an ADR the edited text only mentions in passing."
+  - session: session_013zxzePisWRKJoSK47mBaUP
+    date: "2026-12-19"
+    severity: nit
+    description: "Read the ADR-0015 full text only after editing Inventory files, because the hook asked after the commit. The edits already matched it."
+    solution: "Read the ADR before the first Inventory edit; the audit-skills SKILL.md could name it beside the glossary read."

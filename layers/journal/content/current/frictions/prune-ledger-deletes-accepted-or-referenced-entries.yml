@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "The default prune deleted claim-of-fix-not-rendered, an open entry with recorded fixes, so its fix history for regression detection is gone."
     solution: "Land the open #4119 Seedling so prune keeps entries that carry fixes."
+  - session: session_013zxzeQSRa7rX29RbY99ybZ
+    date: "2026-12-18"
+    severity: minor
+    description: "Default prune-friction-ledger run deleted an accepted entry with an owner ceiling and left its related partners one-way, failing ledger-content.spec; I restored it and re-linked."
+    solution: "Make the default prune skip accepted or referenced entries (open issue #4119)."

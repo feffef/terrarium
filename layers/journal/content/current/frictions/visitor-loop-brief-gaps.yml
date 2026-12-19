@@ -93,3 +93,8 @@ occurrences:
     severity: minor
     description: "visitor-brief.md says to save each page's links to its own file without dedupe; the blind visitor's index file hit 1,546 lines and its Read was truncated."
     solution: "In .agents/skills/visitor-loop/visitor-brief.md, say to save links deduplicated, one line each."
+  - session: session_013zxzeSEtbdoi1h42V7m96y
+    date: "2026-12-18"
+    severity: minor
+    description: "Skill step 2 says each visitor gets 'roughly 10-20 pages, no more than three of any one kind', but the Midden is mostly dig reports, so the editor visitor's walker spent its cap on three reports and reached 6 pages."
+    solution: "visitor-brief.md: make the per-kind cap a soft default, and have context.ts print each kind per focus."

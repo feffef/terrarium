@@ -121,3 +121,8 @@ occurrences:
     severity: minor
     description: "My first Digest draft carried a wrong cadence word, a wrong PR link, a wrong term and an imprecise attribution; only the fact-check caught them."
     solution: "Draft only from gather output plus the PR diffs, and check each PR number against the sentence it supports."
+  - session: session_013zxzeQDWCCpL7yRuKRQUR7
+    date: "2026-12-19"
+    severity: minor
+    description: "My first Digest draft had four wrong claims and two misleading ones; only the fact-check caught them, costing a rewrite."
+    solution: "Draft only what the PR diffs state; check counts of Skills and fix numbers against the diffs before writing."

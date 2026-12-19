@@ -346,3 +346,33 @@ occurrences:
     severity: nit
     description: "The provenance guard blocked a gh api call whose body path used a shell variable; reran with a literal path."
     solution: "Use literal absolute body paths from the start (github-integration.md)."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: nit
+    description: "The provenance guard blocked my first PR-create call because I wrote the body file in the same command."
+    solution: "Write the body file in its own call first, as github-integration.md says."
+  - session: session_013zxzeQSRa7rX29RbY99ybZ
+    date: "2026-12-18"
+    severity: nit
+    description: "Passing a shell variable as the gh api body path was refused by the provenance guard; needed a literal path and a second round of calls."
+    solution: "Say in the Skill's PR steps to use a literal absolute -F body=@path."
+  - session: session_013zxzePasndHU3CQY3k6GtF
+    date: "2026-12-18"
+    severity: nit
+    description: "Writing a PR comment body in the same command as the gh api call was blocked by the provenance guard; needed a separate Write first."
+    solution: "audit-docs or pr-workflow could state that the body file is written in an earlier call."
+  - session: session_013zxzePW8Yacdvqwep2aVcR
+    date: "2026-12-18"
+    severity: nit
+    description: "Wrote the PR body file and ran gh api in one command; the provenance guard failed closed and I rewrote it in two steps."
+    solution: "pr-workflow recipe could say: write the body file first, then call gh api alone."
+  - session: session_013zxzeP7w3kmsN5XPjgArRn
+    date: "2026-12-18"
+    severity: nit
+    description: "Used a shell variable for a gh api body path; the provenance guard failed closed and the call was resent with a literal path."
+    solution: "github-integration.md already says literal path; nothing to add."
+  - session: session_013zxzeRfhZpJ2cK6bHDMLC9
+    date: "2026-12-18"
+    severity: nit
+    description: "First gh api post used a shell variable for the body path and the provenance guard blocked it."
+    solution: "Harvest step 4 could say each gh api call needs a literal absolute path."

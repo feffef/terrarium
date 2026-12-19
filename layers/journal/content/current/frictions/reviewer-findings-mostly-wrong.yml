@@ -35,3 +35,8 @@ occurrences:
     severity: minor
     description: "Reviewers proposed six findings and the checker rejected every one; two were judgement calls (an exact threshold, an owner-level display decision) the reviewers should not have raised."
     solution: "Tell reviewers in the audit-docs brief to drop findings that need an owner decision or tighten a deliberate approximate number."
+  - session: session_013zxzePasndHU3CQY3k6GtF
+    date: "2026-12-18"
+    severity: minor
+    description: "Nine Coherence findings out of ten were WRONG; the reviewer proposed rewrites that dropped meaning, duplicated facts or reversed intent, so checker time went on rejecting them."
+    solution: "In the audit-docs reviewer brief, require each Coherence finding to quote the sentence that makes the text unactionable and show the replacement keeps every rule."

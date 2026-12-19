@@ -102,3 +102,8 @@ occurrences:
     severity: nit
     description: "I put a made-up session id in a commit message file; the commit-msg hook replaced it, so nothing landed wrong."
     solution: "Copy the id from the system prompt's attribution block, or omit the trailer line and let the hook add it."
+  - session: session_013zxzePisWRKJoSK47mBaUP
+    date: "2026-12-19"
+    severity: nit
+    description: "A first commit-message draft carried a made-up session id placeholder, then a chain of pointless sed calls on /dev/null, before I let the commit-msg hook add the trailer."
+    solution: "Never type the Claude-Session line in a commit message; the hook adds it, then check it landed."

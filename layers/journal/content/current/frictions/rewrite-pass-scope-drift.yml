@@ -40,3 +40,8 @@ occurrences:
     severity: minor
     description: "The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round."
     solution: "When rewriting plainly, keep each rule's one-clause reason; cut only restatements."
+  - session: session_013zxzeNwSmjD2eU8hRRXNc5
+    date: "2026-12-18"
+    severity: minor
+    description: "The first prune dropped provenance pointers and three qualifiers (autonomous, full, registered/alive/intact); only code-review caught them."
+    solution: "Diff the old and new doc bullet by bullet for dropped qualifiers before committing a plain rewrite."

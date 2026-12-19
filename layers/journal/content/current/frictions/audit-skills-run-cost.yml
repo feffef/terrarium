@@ -46,3 +46,8 @@ occurrences:
     severity: moderate
     description: "Hand-wrote 14 observation notes of about 400 words each from 14 subagent hand-backs, then fixed two slips (a wrong grade named in one note, glossary term use) after review."
     solution: "Have append-note.ts take the note fields from a structured hand-back, and reject a \"Grade stays X\" that differs from the entry's importance."
+  - session: session_013zxzePisWRKJoSK47mBaUP
+    date: "2026-12-19"
+    severity: moderate
+    description: "Hand-wrote 14 observation notes of about 400 words from 14 long subagent hand-backs, the repeat moderate friction of the last two runs; one typo and one garbled phrase needed fixing."
+    solution: "Ask each behaviour subagent in brief.md to end its report with a ready draft note for append-note, so the parent edits rather than rewrites."
