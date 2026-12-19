@@ -1,6 +1,6 @@
 name: harvest-check-body-bare-angle-brackets
 surface: safe
-summary: "harvest's check-body rejected a draft Seedling body holding a bare angle-bracket span inside a quote, so the quote was edited and the check rerun. see: harvest-check-clusters-errors-unclear (That entry is check-clusters messages that do not say how to fix the file.)"
+summary: "harvest's check-body rejected a draft Seedling body holding a bare angle-bracket span inside a quote, so the quote was edited and the check rerun. see: harvest-check-clusters-errors-unclear"
 cause: "The check in .agents/skills/harvest/scripts/harvest.ts (about line 377) refuses a body or title with a bare <...> span because GitHub drops it; body-template.md says to fence quoted angle brackets, but a quoted entry text is copied in before the check runs. Signals: 'check-body rejected a bare angle-bracket span', 'bare angle-bracket span'."
 status: open
 related:
