@@ -846,7 +846,7 @@ observations:
       session_013zxzeSeNiobFdAML6psWNy ran log-session after the merge without
       re-invoking close-session and was refused, which is the guard working as
       designed. The step 3 signals are the scorecard's: orphan scan clear, no
-      suppressions, no human-prompted or rescued closures. Step 2's look-back
+      suppressions, no human-prompted or rescued Session closures. Step 2's look-back
       leaves no mark in any log, so it is untestable in 30 of 30; and the
       zero-friction glass-box curate no-op (session_013zxzeSbrf28ouLUCf7CQ48) is
       rare but not a failure. Grade stays essential. Idea: fold step 2's bullets
