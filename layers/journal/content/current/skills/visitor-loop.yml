@@ -8,11 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Rotates through the three Tenants correctly and files evidence-backed
-    issues, and its new retro-in-report change removed the resent-report
-    problem. Visitors still spend their page budget on repeated page types.
+    Three visitors tour the site each run and one real bug reaches an issue.
+    Briefs are still assembled by hand, and the per-kind page cap starved a
+    visitor on a one-kind area.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -864,3 +864,43 @@ observations:
       reaches tenant pages from the context file's eight paths, whether the UI
       tester's Workflow item is answered, and a rendered re-measure of #4174 and
       #4156.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzePtC5wZ3Ecn4mnMcWy, Blog), 12-17
+      (session_013zxzeQjB99rjPTkMCRNGA5, Journal) and 12-18
+      (session_013zxzeSEtbdoi1h42V7m96y, Midden) runs; all three logs were read
+      in full except the ruleUse and subagent blocks. The 12-16 run came before
+      commits 65a1aef0f and b6829addc (#4167); 12-17 came before 926dc7c3d
+      (#4184), the per-page-kind crawl cap; 12-18 is the first on the cap. Role
+      and gist are current. There is no watchFor list. The rotation formula
+      gives 1, 2 and 3 for the three dates, matching Blog, Journal and Midden.
+      Delivery, via gh api: #4191 (12-18) is open with needs-triage and no area
+      label, the header on line one, the URL, the 20 px sizes, how it was
+      verified and a fix; #4174 (12-17) is open with an area label; #4156
+      (12-16) is open with no area label. None has a fix PR yet, and none was
+      re-measured. No revert; all three runs used close-session and log-session
+      and opened no PR. No silent failure and no missed invocation. Repeats: git
+      run before git-conventions in all three; GitHub run before
+      github-integration (12-17); the provenance guard blocking a body file
+      written in the same command (12-16, 12-17); a missing area label (#4156,
+      #4191); context.ts placeholders hiding slugs (12-17 and 12-18, up from
+      one); and crawl wasted on one page kind in 3 of 3 runs, though on 12-18
+      the cap itself caused it, since the editor spent three pages on dig
+      reports and reached six. New, one run: the 12-18 log says a brief-assembly
+      script left a literal BLOCK placeholder in two informed briefs, which were
+      pasted by hand, so briefs are hand-assembled from visitor-brief.md each
+      run; and its friction quotes a "roughly 10-20 pages, no more than three of
+      any one kind" rule that lives in visitor-brief.md, not SKILL.md step 2,
+      which fits a mostly one-kind area badly. Filter quality on 12-18 was good:
+      three correct drops and two misreads caught, with one bug from the UI
+      tester. Retro collection now works: the 12-18 summary has all three
+      visitors' retros, unlike the 12-16 resend failure. Yield: one bug on each
+      date, from the editor on 12-16 and the UI tester on 12-17 and 12-18; no
+      blind visitor has produced a bug across 12-14 to 12-18 (earlier dates
+      unverified). Grade stays routine. Idea: add a script that renders the
+      three visitor briefs from visitor-brief.md (access block, URL, scratch
+      directory, context path), and relax the per-kind cap to three unless the
+      focus has fewer than three kinds; hand assembly recurs in five or more
+      runs. Next focus: whether the 12-19 run (Tinkerfund) assembles briefs
+      without placeholders, whether the cap is relaxed for a focus with one
+      dominant kind, and rendered re-measures of #4174, #4156 and #4191.

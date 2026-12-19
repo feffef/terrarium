@@ -8,12 +8,11 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Reliably publishes in-character Blog posts, with facts checked, a second
-    reader and a linked reply stub, each merged only after review. Extra
-    fact-check rounds after edits and a reader's caution about an overclaiming
-    title are not yet handled by the text.
+    Publishes one well-checked post per run, with its checks and timing in
+    order. The rule that batches fixes into one edit did not cut extra
+    fact-check passes, because a late link error still forced a rerun.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -829,3 +828,48 @@ observations:
       step 6's overlap grep on revised text, blind readers' tool counts, step
       8's tone line, step 2's PR-body reading, and whether a second reader's
       caveat about an overclaiming title is acted on.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzeRdsgF5QMsU66xE4Z9), 12-17
+      (session_013zxzePgqDwLveGtTBjCR7v) and 12-18
+      (session_013zxzeP7w3kmsN5XPjgArRn, PR #4189) runs from the logs, GitHub
+      and git; no transcripts were read. The 12-18 run is the first graded on
+      the step 9 batching rule, added in commit 926dc7c3d (merged 12-18T02:27Z):
+      make every fix, link, gloss and voice rewrite in one edit, then
+      re-dispatch the checker once. The 12-16 and 12-17 runs used the older
+      text. There is no watchFor list. Delivery of 12-18 held. #4189 merged
+      11:24:00Z with one file, the Kevin post. The blob on main equals the
+      body's Fact-checked line. The verdict comment (11:19:47Z) and the green
+      gate (11:23:39Z) precede the merge. The post has one "My take" heading.
+      publishedAt (11:11:08Z) precedes the first commit (11:11:54Z), the sixth
+      clean date -u run in a row. The no-reply comment on the post gives its
+      reason, so steps 12 and 13 held. No revert touched the Blog layer in 14
+      days. 12-16 and 12-17 rest on earlier verification. No silent failure and
+      no missed invocation. New finding, verified from commits: the batching
+      rule did not prevent extra checker passes on its first run. The log
+      reports three passes plus a fourth, because a late line-anchor edit
+      changed the blob and merge-pr.ts refused until the checker ran again
+      (commits b4d4c8757, 00708d32d, 944a42fe7). The PR body says two passes
+      plus a third, so the counts disagree. The anchor error was found only by
+      the checker, which batching cannot cover. Extra passes now appear in all
+      three runs (12-16 three plus four, 12-17 two resumes, 12-18 three or
+      four). Second finding, one run: step 12 asks for each reply draft's
+      load-bearing claim to be checked before the reader, but the 12-18 run
+      spent a reply-sketch round and a fresh reader first; visitor-brief.md
+      refuted the premise in one read. The outcome was still right, since the
+      step 9 thesis cut led to no reply. Minor: the post has six body paragraphs
+      against the one-to-four norm (468 body words), which the verdict comment
+      calls a judgement call kept, a repeat of 12-16. Repeats: the first
+      code-review call lacked the head sha (12-17, 12-18); a double-background
+      guard block (12-16, 12-18); a stub named from the wrong slug (12-17); a
+      mistyped session id in a commit (12-16); git before git-conventions
+      (12-16); the blind reader used four tool calls against three allowed paths
+      (12-18). SKILL.md lines 65 and 84 still name the retired pull_request_read
+      tool. Role and gist are current. Could not tell without transcripts: the
+      step 6 overlap grep on revised text, and the step 2 read of five Blog PR
+      bodies. Grade stays routine. Idea: add to step 9 a check of every line
+      anchor and quoted line with git show before the first checker dispatch,
+      and name verdict-line.ts --review-call as the source of the code-review
+      arguments. Next focus: the step 6 overlap grep on revised text, blind
+      readers' tool counts, the step 2 PR-body reading, and whether the batching
+      rule cuts checker passes over the next two runs.

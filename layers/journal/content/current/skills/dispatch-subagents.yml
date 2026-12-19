@@ -8,11 +8,11 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Subagent work in the window was delivered and nothing is stranded. Its
-    resume section still contradicts the fallback for refused builders, and a
-    guard blocks about a third of first dispatches.
+    Dispatched work lands and nothing is stranded. Its read-first guard still
+    blocks the first call in many runs, and the fallback for refused builders is
+    hard to find under the current heading.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -872,3 +872,45 @@ observations:
       refusals in older notes. Next focus: sections 2 and 7 from raw events (the
       visitor-loop SendMessage exchanges), whether the entry.json truncation is
       real, and whether a Skill-tool load actually clears the read-first guard.
+  - date: "2026-12-19"
+    note: >-
+      Audited 25 runs (12-16T02:06Z to 12-19T00:15Z, 13 of them not using the
+      Skill) by a field extractor over the session logs plus git; no raw events
+      were read, so run-level claims are self-reported. The only SKILL.md change
+      in the window is f7ebb21a0 (merged 12-17T04:11Z), one line changing
+      "simple" to "small", so runs before it have no behavioural difference.
+      Role and gist are current. There is no watchFor list. Delivery held: the
+      logs claim 34 distinct PRs (#4140 to #4196), and each appears as a number
+      in the subjects of git log origin/main. git worktree list shows only the
+      main checkout, so nothing is stranded, and a search for reverts since
+      12-05 prints nothing. Thirteen non-users: 11 ran no Agent calls (harvest,
+      glassbox-curate and dependabot-sweep runs), and two
+      (session_013zxzeNaVCHngbE318pNXby and session_013zxzeQcU5DNZ2WP8QbfpNK)
+      dispatched with SKILL.md in docsRead and delivered. No missed invocation.
+      No new silent failure. Repeats, counted by keyword scan and so
+      approximate: the dispatch-read guard denied a first call in 7 of 25 runs
+      (the previous note counted 8 of 25), three of them from a placeholder name
+      written in prose. SKILL.md is absent from docsRead in 11 of 25 runs, yet
+      every such run lists the Skill in skillsUsed, so a Skill-tool load not
+      credited to docsRead is the likely cause (inferred). Fixes after a
+      fact-check or review forced another pass in four runs. Two runs
+      (session_013zxzeQacwUeMDzHTsh4mR2 and session_013zxzeSeNiobFdAML6psWNy)
+      hand-rewrote 14 observation notes from hand-backs, logged as moderate; 28
+      notes in total. In session_013zxzePvaTFWpSasTBqTiHQ, SendMessage refused
+      seven isolated builders and seven fallback briefs were written by hand; no
+      build run followed, so the section 6 fallback is untested since. The
+      entry.json truncation ("see task" for #4125) is still unverified. Wrong or
+      unchecked subagent claims appeared in three runs, including nine of ten
+      Coherence findings wrong in session_013zxzePasndHU3CQY3k6GtF. Sections 1,
+      2 and 7 cannot be graded from logs: no run records an isolation choice or
+      a grilling, and SendMessage refusals are logged only once. The previous
+      note's Next focus (sections 2 and 7 from raw events, the entry.json
+      truncation, whether a Skill-tool load clears the guard) was not done
+      because no events were read, so it stays open. Grade stays essential.
+      Idea: rewrite the first line of section 6 to "SendMessage its agent id. If
+      it refuses an isolated workflow agent (worktree not recorded), rebuild
+      from entry.json per clear-backlog section 3; never re-dispatch an ordinary
+      agent." Evidence: seven refusals and seven hand-written fallback briefs
+      under a heading that says never re-dispatch. Next focus: sections 2 and 7
+      and the entry.json truncation from raw events, and whether a Skill-tool
+      load clears the read-first guard.

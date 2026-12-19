@@ -12,11 +12,11 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Finds real doc problems and fixes the ones it can prove, with an independent
-    check that rejects about half of what reviewers propose. The check still
-    misses duplicated facts, which a later review catches.
+    Keeps the docs true to the code and its fixes keep every rule they touch.
+    Its checker is wrong often, and findings it cannot settle are not always
+    reported to the owner.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -854,3 +854,45 @@ observations:
       owner-decisions.md "Adding" text, the almanac.ts Span pointer, and the
       checker's per-finding reasoning behind WRONG verdicts, which no log
       records.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzeRH33LC5JSeYT8GWoA, PR #4144), 12-17
+      (session_013zxzeQB8KpcUMNzc5HV5dc, #4169) and 12-18
+      (session_013zxzePasndHU3CQY3k6GtF, #4187) runs. SKILL.md last changed on
+      12-12, before all three, so the text on disk applied. The subagent read
+      all three logs and checked each PR on GitHub with gh api. Role and gist
+      were carried over from the last audit, not re-read. Watch for: (1) the
+      Covered line lists only areas read in full: couldn't tell, for the tenth
+      audit running. None of the three logs has such a line, and SKILL.md asks
+      reviewers only for the Live files they did not read. (2) No merged fix
+      dropped a rule, condition or exception: held in all three runs. The
+      subagent read the #4144 patch and followed each pointer to its target: the
+      Self-improvement loop Skill list now lives in a Glass Box guide page, the
+      dropped dates sit in the branch-protection research note, and the Atlas
+      span rules sit in the almanac header comment. It held in every graded run,
+      so the owner could retire it. (3) Human-merge fixes go in the escalation
+      PR: held vacuously, since none of the three PRs touched a Human-only path.
+      Delivery: #4187 merged 12-18T04:17Z (one file, gate green, verdict comment
+      tally 1/0/10/1). #4169 merged 12-17T04:11Z, and its body lists the
+      confirmed finding it left unapplied and the fix it reverted. #4144 merged
+      12-16T04:19Z with seven files; its body says 13 candidates against 14
+      verdicts, a repeat miscount. All three are on main, and none was reverted
+      in 14 days. No silent failure and no missed invocation. Repeats: issue
+      #4122 (unsettled items missing from the PR body) is now at count 5. The
+      12-18 log names a second unsettled item, that frictions-to-fixes section 2
+      leaves "escalate" undefined for an idle open entry. It is in neither the
+      PR body nor an issue, and the checker returned UNSETTLED, a verdict
+      SKILL.md never defines. The checker's WRONG share stays high: 10 of 12 on
+      12-18, 5 of 8 on 12-17, 7 of 14 on 12-16, each time with rewrites that
+      dropped meaning or duplicated a fact. On 12-17 the checker confirmed a fix
+      that duplicated its home and named retired MCP tools; Standards review
+      caught it and the run reverted before pushing. Hook-demanded ADR reads
+      came after the edit again (12-16: 4 of 5; 12-17: 2 of 2), and the
+      provenance guard blocked a same-call body file on 12-16 and 12-18. The
+      12-18 subagents re-read six of 25 skip-listed files; five had changed
+      since, and one (clear-backlog) had not. Grade stays routine. Idea: define
+      UNSETTLED in step 3 and have step 4.1 quote every unapplied or unsettled
+      finding in the sweep PR body. Evidence: the 12-18 second item and #4122.
+      Next focus: the checker's per-finding reasoning behind the WRONG verdicts,
+      which no log records, and whether reviewers B and C see the pasted skip
+      list.
