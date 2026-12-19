@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "The first fix I applied (issue-tracker cloud note) was fact-checker CONFIRMED-BUT but the code-review Standards axis found it duplicated its home and cited retired MCP tools; checker did not test one-home or tool availability."
     solution: "Tell fact-checkers to also test a pointer fix against one-home and the cloud MCP retirement."
+  - session: session_013zxzeRkU3he3jY1BWQNqTY
+    date: "2026-12-18"
+    severity: nit
+    description: "A 'past week' phrase I wrote survived the fact-check and was flagged only by code-review, costing a follow-up commit."
+    solution: "Have the fact-check brief name the digest Skill's cadence-word rule for any time window, not just 'weekly'."

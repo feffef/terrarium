@@ -53,3 +53,8 @@ occurrences:
     severity: minor
     description: "I changed one sentence after the fact-checker's blob and had to resume the checker twice to get a Fact-checked blob matching the final file."
     solution: "Apply all fact-check fixes in one edit, then dispatch the single re-check once."
+  - session: session_013zxzeP7w3kmsN5XPjgArRn
+    date: "2026-12-18"
+    severity: minor
+    description: "Ran the fact-check in three passes because each wording fix changed the blob; a final anchor edit after the last pass made merge-pr.ts refuse until a fourth checker run."
+    solution: "blog-post step 9: run a self-check of every link anchor (git show sha:path | sed -n) before the first checker dispatch, so anchors are not found by the checker."

@@ -20,11 +20,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
-    date: "2026-12-04"
-    severity: minor
-    description: "Ran three code-review rounds (six subagents) on a 12-line YAML change; rounds two and three returned mostly judgement calls while the PR waits for a human merge anyway."
-    solution: "Cap review at one round for a human-merge Inventory change and list the open judgement calls in the PR for the owner."
   - session: session_013zxzeSZW2sAob3anTJKhbh
     date: "2026-12-06"
     severity: minor

@@ -13,3 +13,8 @@ occurrences:
     severity: moderate
     description: "Seven notes said 'daily' about Routines; validate-skill-cadence failed at the gate, not earlier. Needed a follow-up commit, a second gate run and a second code-review (two more agents)."
     solution: "Same fix: step 5 or 6 names pnpm validate:content as the pre-commit check for Inventory edits."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "append-note rejected my audit-skills note for the word \"daily\" restating a Routine schedule; reworded and reran."
+    solution: "SKILL.md step 5 could name the cadence-word check next to the word limit."

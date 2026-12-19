@@ -36,11 +36,6 @@ fixes:
     date: "2026-11-13"
     summary: "gate-edit-guard.ts also denies git add, stash, checkout and reset (not only commit) while a gate runs, per worktree; scripted Bash writes are left alone."
 occurrences:
-  - session: session_013zxzeNoDQqhuQJVTCKnSh8
-    date: "2026-12-04"
-    severity: nit
-    description: "I ran gate:scoped before the code-review call on run one, so review fixes landed after the gated head; pr-workflow order is review first, then the gate on the final head."
-    solution: "Follow pr-workflow step order: run the review call, fix, then gate:scoped once on the final head."
   - session: session_013zxzeP2kWP79BmG5TqVymJ
     date: "2026-12-08"
     severity: minor

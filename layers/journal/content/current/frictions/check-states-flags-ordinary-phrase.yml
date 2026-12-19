@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSmY5WhsyHodcLffzf
-    date: "2026-12-04"
-    severity: nit
-    description: "check-states flagged two ordinary phrases (open prune trial, a ledger entry name) as wrong PR states; I reworded the notes and regenerated two files."
-    solution: "check-states could skip a state word that is not adjacent to the number."
   - session: session_013zxzeP3acRnkoViU5HqJo8
     date: "2026-12-08"
     severity: nit
@@ -45,3 +40,8 @@ occurrences:
     severity: nit
     description: "check-states flagged three ordinary-prose mentions (merged, open) next to issue numbers in notes, needing rewording and two reruns."
     solution: "Tighten the check to claims that name the number directly, or list its triggers in step 4."
+  - session: session_013zxzePisWRKJoSK47mBaUP
+    date: "2026-12-19"
+    severity: nit
+    description: "check-states flagged a harvest note (\"closed as not planned\" sat near an issue number that is open) and cost one reword and a rerun."
+    solution: "The step 4 text already says to reword a flag that misreads prose; no change needed beyond phrasing around issue numbers."

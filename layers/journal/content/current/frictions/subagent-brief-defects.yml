@@ -49,11 +49,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzePjvFxfGrKYd7QrqGc
-    date: "2026-12-04"
-    severity: minor
-    description: "The Skill says a brief goes to its agent verbatim with its placeholders filled, but I passed the repo path; the dispatch-read guard blocked it for the unfilled placeholder."
-    solution: "In frictions-to-fixes SKILL.md, say to write a filled copy (sed) into the scratchpad and point the agent at it."
   - session: session_013zxzeQnqAP3GtPV1ebf4X8
     date: "2026-12-07"
     severity: nit
@@ -89,3 +84,13 @@ occurrences:
     severity: nit
     description: "The writer used a real dated stub filename in prose, against the no-dates rule, because my brief asked for a real example; I replaced it with a made-up name."
     solution: "Curate step 5 could tell the writer that examples in prose are made up when the real name holds a date."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "The dispatch-read guard blocked my first subagent brief for want of a dispatch-subagents read, then again for an unfilled {SCRATCH_DIR}, each time costing a full brief resend."
+    solution: "Have the Skill's briefs name the placeholder values up front, or let the guard list all of its blockers in one denial."
+  - session: session_013zxzeSEtbdoi1h42V7m96y
+    date: "2026-12-18"
+    severity: minor
+    description: "My brief-assembly script left a literal BLOCK placeholder in the two informed briefs; I caught it and pasted the briefs by hand instead, costing a script and a diff."
+    solution: "visitor-loop SKILL.md step 2: ship a brief template with named access blocks, or a script that assembles the three briefs."

@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-07"
     summary: "harvest step 3's Unacted test now reads `harvest block` stderr (source summaries, frictions, prs, outcome) before judging; step 4's read removed."
 occurrences:
-  - session: session_013zxzeP1CFK46shjhEwN5e3
-    date: "2026-12-04"
-    severity: minor
-    description: "Judged the visitor-brief learnings cluster open, wrote its Seedling evidence, then found the Ledger covered it after reading the source logs' frictions."
-    solution: "Read each cluster's source session frictions before the unfiled and unbuilt checks."
   - session: session_013zxzeSfbe2HXsn7Cjcrhc2
     date: "2026-12-05"
     severity: nit

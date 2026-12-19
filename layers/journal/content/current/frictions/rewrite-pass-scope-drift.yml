@@ -14,6 +14,7 @@ notes: |-
   2026-12-11 design: per-clause diff line in prune-trial §4 dropped: code-review caught all three before merge, none shipped; ADR-0027 says cut before adding
   2026-12-14 design: removed-imperatives script dropped: review round already catches every slip; new script plus prose for a caught nit
   2026-12-15 design: add 'reason' to prune-trial plain-rewrite keep-list dropped: one reason-specific occurrence, review catches it; revisit if reasons drop again
+  2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
 occurrences:
   - session: session_013zxzeStyYa9hgHFKjtFCKS
     date: "2026-12-08"
@@ -40,3 +41,8 @@ occurrences:
     severity: minor
     description: "The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round."
     solution: "When rewriting plainly, keep each rule's one-clause reason; cut only restatements."
+  - session: session_013zxzeNwSmjD2eU8hRRXNc5
+    date: "2026-12-18"
+    severity: minor
+    description: "The first prune dropped provenance pointers and three qualifiers (autonomous, full, registered/alive/intact); only code-review caught them."
+    solution: "Diff the old and new doc bullet by bullet for dropped qualifiers before committing a plain rewrite."

@@ -8,11 +8,6 @@ fixes:
     date: "2026-11-08"
     summary: "glassbox-update SKILL.md steps 2 and 4 now say --write leaves an edited-range page wholly untouched and the agent re-lines each edited range by hand; no script change."
 occurrences:
-  - session: session_013zxzeTFByLza6KGfM7mURe
-    date: "2026-12-04"
-    severity: nit
-    description: "The skill says a script pins every page, but pages with an edited range were left unpinned, so two subagents had to pin them by hand."
-    solution: "State in glassbox-update that edited-range pages stay unpinned and the re-check step pins them."
   - session: session_013zxzeQhdsWeoE6Sds2rzZE
     date: "2026-12-05"
     severity: nit

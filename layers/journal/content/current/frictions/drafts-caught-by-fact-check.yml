@@ -31,16 +31,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeT99bTEdaz5d9qav5f
-    date: "2026-12-04"
-    severity: minor
-    description: "Drafted the Digest with a weekly cadence word, an inexact same-day claim and a mislabelled PR; the fact-check caught four wrong claims."
-    solution: "The Skill already warns on cadence words; a pre-save pass over footers and Also shipped labels would catch the rest."
-  - session: session_013zxzeNoDQqhuQJVTCKnSh8
-    date: "2026-12-04"
-    severity: minor
-    description: "The writer subagent twice wrote absolutes the sources did not state (never starts, no person takes part, a cost claim with no source); the claim checker caught them, costing a rewrite round each."
-    solution: "Add to the writer brief in glassbox-curate step 5: no absolutes, and quote only what the source says about what a flag or tool does."
   - session: session_013zxzeTL7PtWFFSNHNiXJvM
     date: "2026-12-06"
     severity: minor
@@ -121,3 +111,8 @@ occurrences:
     severity: minor
     description: "My first Digest draft carried a wrong cadence word, a wrong PR link, a wrong term and an imprecise attribution; only the fact-check caught them."
     solution: "Draft only from gather output plus the PR diffs, and check each PR number against the sentence it supports."
+  - session: session_013zxzeQDWCCpL7yRuKRQUR7
+    date: "2026-12-19"
+    severity: minor
+    description: "My first Digest draft had four wrong claims and two misleading ones; only the fact-check caught them, costing a rewrite."
+    solution: "Draft only what the PR diffs state; check counts of Skills and fix numbers against the diffs before writing."

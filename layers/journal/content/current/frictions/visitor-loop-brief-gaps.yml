@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzePNrzLvZfnqNZBTpcr
-    date: "2026-12-04"
-    severity: minor
-    description: "context.ts prints '/t/midden/trench/… (+6 more pages)'; two visitors could not tell which pages exist and crawled blind to coverage."
-    solution: "Print the full page list in .agents/skills/visitor-loop/scripts/context.ts, or cap lines higher."
   - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
     date: "2026-12-05"
     severity: nit
@@ -93,3 +88,8 @@ occurrences:
     severity: minor
     description: "visitor-brief.md says to save each page's links to its own file without dedupe; the blind visitor's index file hit 1,546 lines and its Read was truncated."
     solution: "In .agents/skills/visitor-loop/visitor-brief.md, say to save links deduplicated, one line each."
+  - session: session_013zxzeSEtbdoi1h42V7m96y
+    date: "2026-12-18"
+    severity: minor
+    description: "Skill step 2 says each visitor gets 'roughly 10-20 pages, no more than three of any one kind', but the Midden is mostly dig reports, so the editor visitor's walker spent its cap on three reports and reached 6 pages."
+    solution: "visitor-brief.md: make the per-kind cap a soft default, and have context.ts print each kind per focus."

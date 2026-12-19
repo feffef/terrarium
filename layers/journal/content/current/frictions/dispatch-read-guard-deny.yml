@@ -26,16 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeT99bTEdaz5d9qav5f
-    date: "2026-12-04"
-    severity: nit
-    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I retried it after reading."
-    solution: "Read the Skill when the digest Skill says to spawn a subagent, not at the block."
-  - session: session_013zxzeSmY5WhsyHodcLffzf
-    date: "2026-12-04"
-    severity: minor
-    description: "Dispatched all 16 subagents before reading dispatch-subagents; the dispatch-read guard blocked every call and I re-sent them (same as 11-20)."
-    solution: "audit-skills step 1 and 2 should name dispatch-subagents as a read before dispatching."
   - session: session_013zxzeTJZswKa968XcX3N9L
     date: "2026-12-05"
     severity: minor
@@ -161,3 +151,13 @@ occurrences:
     severity: nit
     description: "Called the Agent tool before reading dispatch-subagents; the dispatch-read guard blocked it and cost one call."
     solution: "Read the Skill before the first brief, as CLAUDE.md says."
+  - session: session_013zxzePzEV6tzh83yYnHbAi
+    date: "2026-12-17"
+    severity: minor
+    description: "The dispatch-read guard blocked my first subagent brief for want of a dispatch-subagents read, then again for an unfilled {SCRATCH_DIR}, each time costing a full brief resend."
+    solution: "Have the Skill's briefs name the placeholder values up front, or let the guard list all of its blockers in one denial."
+  - session: session_013zxzeQDWCCpL7yRuKRQUR7
+    date: "2026-12-19"
+    severity: nit
+    description: "Dispatched the fact-check subagent before reading dispatch-subagents; the read guard blocked it and I retried."
+    solution: "Have the digest Skill step name dispatch-subagents ahead of the fact-check."

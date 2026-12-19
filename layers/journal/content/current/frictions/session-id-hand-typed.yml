@@ -12,11 +12,6 @@ notes: |-
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
 occurrences:
-  - session: session_013zxzeQEMnz2rzGxLcKQmnQ
-    date: "2026-12-04"
-    severity: minor
-    description: "Typed this session's id by hand in the draft comment and got it wrong; found it only when checking the commit trailer against get_session. Nothing was posted with it."
-    solution: "Take the id from get_session or the Claude-Session trailer, never retype it."
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"
     severity: minor
@@ -102,3 +97,8 @@ occurrences:
     severity: nit
     description: "I put a made-up session id in a commit message file; the commit-msg hook replaced it, so nothing landed wrong."
     solution: "Copy the id from the system prompt's attribution block, or omit the trailer line and let the hook add it."
+  - session: session_013zxzePisWRKJoSK47mBaUP
+    date: "2026-12-19"
+    severity: nit
+    description: "A first commit-message draft carried a made-up session id placeholder, then a chain of pointless sed calls on /dev/null, before I let the commit-msg hook add the trailer."
+    solution: "Never type the Claude-Session line in a commit message; the hook adds it, then check it landed."

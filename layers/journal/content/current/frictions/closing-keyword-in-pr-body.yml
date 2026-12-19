@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-12"
     summary: "merge-pr.ts's closing-keyword pattern no longer matches a keyword inside a hyphenated word (a Skill name such as frictions-to-fixes followed by ', #N')."
 occurrences:
-  - session: session_013zxzePjvFxfGrKYd7QrqGc
-    date: "2026-12-04"
-    severity: nit
-    description: "My closing PR body said 'Escalated fix #3897', which matched a closing keyword; merge-pr.ts refused until I reworded it and patched the body."
-    solution: "In the frictions-to-fixes Skill, say to write 'PR #N', never 'fix #N', in ledger PR bodies."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: minor

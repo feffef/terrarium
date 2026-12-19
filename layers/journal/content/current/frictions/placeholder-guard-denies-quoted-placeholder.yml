@@ -56,3 +56,8 @@ occurrences:
     severity: nit
     description: "The dispatch-read guard blocked my first survey brief because I wrote the placeholder name {SCRATCH_DIR} in the prompt text; one reworded retry."
     solution: "Guard could ignore a placeholder named inside a sentence about the brief's own file."
+  - session: session_013zxzeQSRa7rX29RbY99ybZ
+    date: "2026-12-18"
+    severity: nit
+    description: "Brief placeholder guard blocked a subagent brief that named the scratch-dir placeholder token, and backgrounding with a trailing ampersand was blocked; each cost a retry."
+    solution: "Fill briefs fully; use run_in_background alone."
