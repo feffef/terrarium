@@ -16,15 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Correctly stops when nothing is waiting on the memory page, so recent runs
-    opened no pull request. The text still tells it to read every index file
-    first, which it skips, and its newer rules are untested.
+    Correctly stops when nothing is waiting, each time in about a minute. It
+    still skips the guide-index read its instructions call mandatory, so the
+    wording and the empty-run order need a fix.
 observations:
-  - date: "2026-11-08"
-    note: >-
-      Behaviour check, 10 runs delivered. Unverified from logs: cost_usd unavailable from get_session in at least 3 of 10 runs (session_013zxzeNqe2cXhykGMMq7vUi, session_013zxzeTCE8mdvR9V6wVJoCV, session_013zxzeSkKADXgmp8x1PeS5Z), so the budget stop is unenforced; Subject-wide read and read-first docs skipped in 4 runs (session_013zxzeRCCqrxVitqSaxJa4K among them), caught by Spec review. Skill changed 7 times in the window. Grade unchanged.
   - date: "2026-11-09"
     note: >-
       Behaviour check, 10 runs delivered, 11 PRs merged. Repeated silent failure, both already noted 11-08: Subject-wide read skipped (session_013zxzeQyHhutDMJtzGF5UQU quotes it) and cost_usd unreported (session_013zxzeTCE8mdvR9V6wVJoCV): filed #2987. Unverified: session_013zxzePZDqGM37D7GdfGumb skipping the get_session cost read. Grade unchanged.
@@ -853,3 +850,43 @@ observations:
       focus: the first PR-opening run after #4147, checking changed.ts at 7.4,
       the move-waiting rule, the 7.3 clause and why an owner-held PR keeps a run
       open; the 12-14 run's deliverables (#4109) were not rechecked.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzeSbrf28ouLUCf7CQ48), 12-17
+      (session_013zxzePrEGHkbp78CoUBiZQ) and 12-18
+      (session_013zxzeS5AwfUQYvYRzxaLZy) runs; all three logs were read in full.
+      All are one-minute no-ops with no PR. SKILL.md last changed in commits
+      c8c9605f2 and 515ee33aa (merged as #4147), after the 12-16 run started and
+      before the other two. Role and gist are current. Delivery: the memory page
+      on main has no Agent notes item, four entries wait on the owner, and
+      Claims to check says none; no PR is open; the glassbox-update PRs #4170
+      and #4188 had merged before each curate run began; and no revert appears.
+      Stopping was correct each time. Watch for: (1) review and gate before
+      merge: couldn't tell, no PR. (2) writer, claim checker and fresh reader:
+      couldn't tell. (3) subject read through parts files: couldn't tell, no
+      focus chosen. (4) no-argument continuation: held; each run stopped because
+      step 2 found nothing to pick (51, 51 and 55 s), though only the 12-18
+      summary names the four owner questions. (5) run entry names its item and
+      the page ends with fewer items: couldn't tell. (6) instruction mode:
+      couldn't tell; all three came through remote_trigger. (7) conventions and
+      governing docs read before the first draft: held vacuously, since
+      writing-pages.md and owner-decisions.md are in docsRead on all three. The
+      step 2.3 move-waiting rule from #4147 did not fire in any run, because no
+      Agent notes items were left; it is still untested. Known repeats: step 1's
+      "Never skip or shorten" guide-index read was skipped again; 12-16 and
+      12-18 say so outright, and 12-17 shows no index file in docsRead
+      (unverified). That is at least the sixth skip, so the step's Done-when is
+      unmet on every empty-backlog run, a wording fault rather than a run fault.
+      The step 1 cost friction (the empty check comes last) is logged on 12-17
+      and 12-18, the latter after about 55 KB of git, GitHub and PR docs. New
+      and minor, unverified: step 1's list includes docs only needed once a PR
+      exists, which an empty backlog wastes; the 12-17 log lists .claude/skills
+      paths where the others list .agents/skills, which resolve to the same
+      files. Grade stays routine. Idea: make orient.ts print the count of Agent
+      notes items and of open Glass Box PRs on its first line, and rewrite step
+      1 so a run with zero and none stops there, reading the index files and the
+      git, GitHub and PR docs only once a focus exists. It resolves the
+      contradiction with "Never skip" and saves about 55 KB per empty run. Next
+      focus: the first PR-opening run after #4147: that changed.ts runs at step
+      7.4, that the move-waiting rule fires, that the 7.3 pagesRead clause
+      holds, and why an owner-held PR keeps a run open.

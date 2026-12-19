@@ -12,11 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Judges open trials on time and ships well-formed trials with the verdict
-    recorded in the pull request. One run set the proven flag before its probe
-    appears to have finished, which cannot be confirmed from the logs.
+    Judges each trial on time and backs its verdicts with measured rates. Its
+    search still ranks candidates on text it has not read, and can pick a file
+    that was recently pruned.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -887,3 +887,46 @@ observations:
       pr-workflow verdict due 12-18 (friction-rates on
       prepush-gate-review-skipped and merge-pr-own-read-refusal) and the
       probe-versus-proven timing on the next run that prunes.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzePJSLALVFRGTgnRMv3), 12-17
+      (session_013zxzeQmCvndWY6b4BsuLu1) and 12-18
+      (session_013zxzeNwSmjD2eU8hRRXNc5) runs; all logs, the 210-line SKILL.md,
+      both open trial files and the newest notes were read. The only change in
+      the window is 926dc7c3d, which adds one sentence to section 2 criterion 1:
+      brief the search to read issue bodies, not titles, and to skip any rule
+      whose ledger notes record a restored prune; it applies to 12-18 only. Role
+      and gist were not re-read (one clause, unverified). Watch for: (1) no open
+      trial left unjudged once its window has passed: held, 3 of 3. On 12-18 the
+      pr-workflow trial was judgeable from 12:22Z and PR #4190 (merged 13:23Z)
+      deleted it; 12-17 judged and deleted the github-integration trial; 12-16
+      judged f2f-skill-picks. Rerunning friction-rates.ts gave
+      prepush-gate-review-skipped 3/104 to 0/25 and merge-pr-own-read-refusal
+      6/104 to 2/25, close to the PR's figures, so the "holds" verdict stands.
+      (2) Every prune probed on its pinned post-prune commit, or proven false:
+      held on 12-18 (prune commit 80f7d8e69, proven mark 27 s later, probe row
+      11 s, quoted sha matches), though review then restored qualifiers and the
+      shipped text differs from the probed text, with the PR saying "words only"
+      and not re-probing. Couldn't tell for 12-17: the proven mark landed 27 s
+      after the prune commit, but the log's probe row is 122 s; the shipped
+      guards.md equals the probed text. One sighting, not escalated. (3) No new
+      trial overlaps one open at run start: held; guards.md and
+      environment-caveats.md share no path. #4190 merged +66/-71 across three
+      files, leaving two trial files standing; validate-prune-trials.ts was not
+      run by the subagent. No revert. No silent failure and no missed
+      invocation. New, one run: the 12-18 trial's territory,
+      environment-caveats.md, had been pruned on 11-30 and judged on 12-03, and
+      the trial entry does not mention it; the new clause does not catch it
+      because that cut was held, not restored, and no ledger entry exists. It is
+      the same class as the known territory re-selection (12-14, 12-16).
+      Repeats: the search subagent ranked on issue titles or bodies the
+      orchestrator did not read (12-17 and 12-18, the entry admitting "Not read
+      by this run"), even with the new read-bodies clause briefed on 12-18; the
+      first prune dropped qualifiers that only code-review caught (12-18); late
+      git reads, hook-prompted (12-16, 12-18); a provenance-guard block (12-16);
+      a dispatch-read denial and a double-background block (12-17). Grade stays
+      routine. Idea: in section 2 criterion 1 have the search brief run git log
+      on the trials folder and on each candidate file, and drop any file pruned
+      in the last 30 days, held or restored. Next focus: the 12-17
+      probe-versus-proven timing (27 s against 122 s) and the quality of the
+      environment-caveats verdict due 12-21.

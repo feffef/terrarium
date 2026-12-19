@@ -9,11 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Delivers a merged Inventory update with issues where its bar is met. Writing
-    many long notes by hand from subagent reports remains the main cost, though
-    the new length check helps.
+    Reliably grades each Skill and lands its notes through a gated change.
+    Writing fourteen notes by hand is slow and has twice let a wrong grade
+    through, a gap a script check could close.
 observations:
   - date: "2026-11-09"
     note: >-
@@ -835,3 +835,44 @@ observations:
       and whether validate:content ran before the commit, whether the
       dispatch-read denial recurs, and whether any first draft hit the
       append-note rejection.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-17 (session_013zxzeSeNiobFdAML6psWNy, PR #4165) and 12-18
+      (session_013zxzeQacwUeMDzHTsh4mR2, PR #4182) runs. Both started after the
+      only SKILL.md change in the window, which added the Routine-file path to
+      step 1, so the file on disk applied. A later change touched only
+      check-states.ts and its spec and landed after the 12-18 run. The subagent
+      read both logs and checked the PRs, the issues and the comments the runs
+      filed. There is no watchFor list. Delivery held. #4182 merged 12-18T01:11Z
+      and touches only Inventory skill and routine files; the diff names no
+      other path. It adds 14 notes of 417 to 499 words, each ending with a Next
+      focus line, and each auditSummary is dated 12-18 at 29 to 41 words. Every
+      "Grade stays X" matches the entry's importance. #4165 merged 12-17T01:08Z
+      with 14 notes of 388 to 448 words. The issues the runs filed or extended
+      are open with the session header on line one: #4181 (harvest
+      placeholders), #4164 (clear-backlog log order) and the 12-18 comment on
+      #4067. Nothing touched the Inventory after the 12-18 merge, and no revert
+      appears on main. Role (47 words, no ids) and gist are current. No silent
+      failure and no missed invocation. Repeats: both runs wrote 14 notes by
+      hand from subagent hand-backs, logged as moderate on both days. Each time
+      a wrong grade slipped in (a "Grade stays specialist" copied from an
+      earlier note), and the author or review caught it by hand. The provenance
+      guard blocked a shell-variable body path on both runs (three times on
+      12-17, once on 12-18). Git docs were read late on both days. check-states
+      flagged three prose phrases on 12-17 and none on 12-18, after the later
+      fix. 12-18 needed two code-review rounds and three commits, because the
+      first fixes left a wrong glossary term and a bare "closure". New nits,
+      each seen once: merge-pr.ts refused the own-read verdict because the
+      review-fix commit changed ten files against a cap of two; a sed edit meant
+      for one note also changed an older note, which check-states caught; and a
+      120-second foreground sleep was moved to the background by the harness.
+      The append-note length rejection never fired in either run, only the
+      cadence-word check, which the 12-18 log suggests step 5 name beside the
+      word limit. Not shown by logs: the order of the glossary read against the
+      first Inventory edit, and whether validate:content ran before the commit.
+      Grade stays routine. Idea: make append-note.ts reject a note that says
+      "Grade stays X" when X differs from the entry's importance, and print the
+      importance. Two runs in a row have hit this by hand, and an earlier note
+      proposed it. Next focus: event order of the glossary read against the
+      first Inventory edit, whether validate:content ran before the commit, and
+      whether the append-note length rejection ever fires.

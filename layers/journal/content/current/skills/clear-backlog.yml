@@ -12,12 +12,11 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Takes the owner's picks through to merged pull requests, with reviews and
-    verdict comments before each merge. Its fallback for stopped builders was
-    fixed mid-run, but logging before landing slipped again and the per-issue
-    report cannot be checked from the logs.
+    Triages, asks the owner, builds, reviews and lands the issues, and its
+    closing reports match GitHub. It still writes its session log after landing
+    pull requests, a repeated order failure already filed.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -844,3 +843,45 @@ observations:
       human-merged PR. Next focus: the final per-issue report text, still
       ungradable; whether the three PRs were merged by a person or by
       merge-pr.ts; and whether a later run used #4146's fallback wording.
+  - date: "2026-12-19"
+    note: >-
+      Audited the one run in the window, session_013zxzePvaTFWpSasTBqTiHQ
+      (12-16, interactive, PRs #4146 to #4152), against the log, GitHub and git.
+      It started at 07:23Z, before two SKILL.md commits (67d06e59c and
+      a23675b47, merged in #4146 at 08:50Z) that reworded the section 3
+      fallback, so it ran on the earlier text. Role and gist are current. Watch
+      for: (1) one report line per issue, matching GitHub: couldn't tell for the
+      twelfth audit running, because the log summary is prose and the final
+      report text is not stored. The states the summary names do match GitHub:
+      #4091, #4092, #4100, #4113, #4114, #4123 and #4125 closed as completed,
+      #4121 closed as not planned, each one to two seconds after its PR merged.
+      (2) The PR follows the owner's pick: held as far as checked. The log
+      records picks 1a, 2a, 3b, 4a, 5a, 7a and 6y, and the agent departed from
+      the triage pick on #4092 because the pick's own check said a direct push
+      breaks ADR-0009. PR bodies were not re-read against the grilling text. (3)
+      No Public-built or round-3 PR merged: held. All eight source issues are by
+      the owner, and the log says round 1 on every branch and one round 2 on
+      #4125. #4147, #4150 and #4152 were reserved for a human, though merged_by
+      is the owner on all seven because the agent merges under that login, so
+      this rests on the log and on the absence of an agent verdict comment.
+      Delivery held: all seven PRs merged with the session header in the body,
+      and the four agent merges each had a verdict comment first (for #4146,
+      08:50:20Z against a 08:50:33Z merge). No revert in two weeks. Known
+      repeat, filed as #4164: SKILL.md section 4 says to run close-session
+      before landing, yet #4146, #4151, #4149 and #4148 merged between 08:50 and
+      08:53Z and the first log commit came at 08:54:11Z. This is the third
+      occurrence of the ordering failure, after 12-08 and 12-12, which held.
+      SendMessage refused all seven isolated builders ("worktree not recorded"),
+      the eighth consecutive build run; #4146 documents the fallback.
+      git-conventions was read after the first state-changing git command. New,
+      one run, unverified: a builder wrote a truncated brief ("see task") into
+      entry.json for #4125, and the lead passed the full brief for round 2; the
+      log says the section 1 comparison of explore writes with issue comments
+      and labels happened only at the end. Review yield was nil on the 16-line
+      prose diff of #4146 and real on #4114 (a regression in the Copied flash)
+      and #4125. Grade stays specialist: one session is not enough for a change.
+      Idea: make merge-pr.ts refuse an agent merge until a session-log commit
+      for the running session is on origin/main, which turns the section 4 prose
+      into a guard. The file is Human-only, so it needs a human-merged PR. Next
+      focus: the final per-issue report text, and whether a later run used the
+      #4146 fallback and entry.json correctly.

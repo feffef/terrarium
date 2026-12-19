@@ -8,15 +8,12 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Every session in the window ended with a completed log that landed within
-    seconds of its last merge, and every claimed pull request is merged. Whether
-    its look-back step ever runs cannot be seen in the logs.
+    Every run in the window closed and logged, and the log landed within two
+    minutes of the last merge. Its early look-back step leaves no trace, so we
+    cannot show it runs.
 observations:
-  - date: "2026-11-08"
-    note: >-
-      Behaviour check, 10 runs delivered, no orphan (2 candidates, both resolved). Human-prompted closures: 3 this week (session_013zxzeRkv6UCWJtPmJ68h32, session_013zxzeQDfNNTXpQYQtt9saY, session_013zxzeQyHhutDMJtzGF5UQU); #2772 is closed, so filed standing thread #2956. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 10 runs, 0 missed. Four no-PR test sessions had their logs rescued by SessionStart about an hour late (Stop hook did not land them; held-log mechanism, unverified cause). Not issued. Grade unchanged.
@@ -820,3 +817,42 @@ observations:
       session_013zxzeNnnNYWYaqAx4vXGzg went stale after a human merge on 12-12.
       Next focus: transcript-level event order at PR open in the 15 PR runs with
       no log between creation and first merge, and whether step 2 runs at all.
+  - date: "2026-12-19"
+    note: >-
+      Audited 30 runs (12-16T02:06Z to 12-19T00:15Z) by script over the session
+      logs, git log origin/main by session id, and gh api on every claimed PR;
+      only the newest log was read in full and no transcripts were read.
+      SKILL.md last changed on 12-03, so one text applies. Role and gist were
+      not re-read. There is no watchFor list and no non-using session to rule
+      on. Delivery held in 30 of 30. Every log is completed, lists close-session
+      and log-session in skillsUsed (29 autonomous, one interactive), and has
+      one to 18 commits on main under its id. None carries a human-prompted
+      marker. Twenty-one runs name PRs, 37 distinct, and all 37 are merged. The
+      last log commit follows the last merge by 16 to 104 seconds in 21 of 21
+      runs (previous range 18 to 44); the slowest are
+      session_013zxzeP7w3kmsN5XPjgArRn at 104 s,
+      session_013zxzePasndHU3CQY3k6GtF at 103 s and
+      session_013zxzeQmCvndWY6b4BsuLu1 at 74 s, all still landed, probably slow
+      hook or push time. In 21 of 21 PR runs a log commit precedes the first PR
+      creation (114 to 707 s), and in 8 of 21 another one lands between creation
+      and first merge. Whether close-session itself ran at the PR-open step
+      cannot be shown from git. The re-close after a human merge was not
+      exercised: no run waited on a human merge. Standing: two weeks of git log
+      show no revert or rewrite. No silent failure and no missed invocation.
+      Friction in the window is about other Skills or tooling, not about Session
+      closure; the three moderate frictions are
+      session_013zxzeQacwUeMDzHTsh4mR2, session_013zxzeSeNiobFdAML6psWNy and
+      session_013zxzePvaTFWpSasTBqTiHQ. One repeat:
+      session_013zxzeSeNiobFdAML6psWNy ran log-session after the merge without
+      re-invoking close-session and was refused, which is the guard working as
+      designed. The step 3 signals are the scorecard's: orphan scan clear, no
+      suppressions, no human-prompted or rescued Session closures. Step 2's look-back
+      leaves no mark in any log, so it is untestable in 30 of 30; and the
+      zero-friction glass-box curate no-op (session_013zxzeSbrf28ouLUCf7CQ48) is
+      rare but not a failure. Grade stays essential. Idea: fold step 2's bullets
+      into one sentence in step 1, and add to step 3 that when only a human
+      merge remains the status is in-review and the session re-closes after it
+      merges; an earlier session (session_013zxzeNnnNYWYaqAx4vXGzg) went stale
+      after a human merge. Next focus: transcript-level event order at PR open
+      in the 13 PR runs with no log between creation and first merge, and
+      whether step 2 runs at all.

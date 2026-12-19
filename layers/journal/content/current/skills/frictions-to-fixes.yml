@@ -11,15 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Turns the most repeated friction patterns into merged fixes and records the
-    ones it drops. It keeps picking fewer entries than allowed with no stated
-    reason, and its clean-up still deletes entries other pages refer to.
+    Turns repeated Frictions into merged fixes and notes, and the designed fixes
+    all landed. It picks some clusters without a stated reason and leaves a few
+    small repeated ones, though nothing serious was skipped.
 observations:
-  - date: "2026-11-08"
-    note: >-
-      Behaviour check, 7 runs delivered. Regression issues #2852 and #2876 were filed for the same accepted-cost entry and both closed not planned by the owner; section 2 has no exclusion for owner-declined entries (idea, not acted on). Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 9 runs delivered. Verified: session_013zxzeNa1RNcdysLXBJAD5N filed #3047 'recurs after #2766' with occurrences dated before fix #3032 (merged 11-10, closed #3025); the ledger entry's fixes lacked #3032. Owner closed #3047 not planned. Section 2 still has no exclusion for owner-declined entries (also #2852, #2876, #2997). Not issued (single, no damage). Grade unchanged.
@@ -876,3 +873,45 @@ observations:
       ranking and parts (b) and (e), whether the 12-17 occurrences postdate each
       note by timestamp rather than date, and whether the candidates idea was
       built.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzeSPvKUgdFFnbeLpUVq), 12-17
+      (session_013zxzePzEV6tzh83yYnHbAi) and 12-18
+      (session_013zxzeQSRa7rX29RbY99ybZ) runs; all three logs were read in full,
+      but the survey agent's own ranking is in no log. SKILL.md is unchanged
+      since commit 424c6784e, before all three runs. The role and gist looked
+      fine on a light check. Watch for: (1) the top-three rule: failed in part,
+      a repeat tracked in #4067. The 12-18 run picked 9 of a cap of 10 and gave
+      no stated skip reason; picks over the last five runs are 10, 7, 3, 2, 9.
+      The subagent rebuilt the ledger at the survey commit with a throwaway
+      script and found nine picked entries, each with a newer occurrence than
+      its latest dropped note. Three never-fixed entries were left unpicked with
+      no licence under section 3: deferred-tool-name-guessed (three nits),
+      subscribe-pr-call-malformed (three nits) and
+      summary-from-narrow-evidence-span (one minor); all are nit or minor, and
+      the script compares dates only, so this is approximate. The regression
+      half held: PR #4183 says no regression met the issue bar (not recomputed).
+      (2) Designed clusters end fixed, issued or noted: held on 12-18. It
+      designed nine and dispatched four; five dropped designs carry dated notes,
+      and #4183, #4184, #4185 and #4186 all merged (02:27 to 02:37Z) with fix
+      commits 926dc7c3d and 7882ebf60 on main. 12-16 and 12-17 held per their
+      PRs and the earlier audit, not rechecked; the owner may retire this item.
+      No new silent failure or missed invocation, and no revert. Repeats: the
+      first survey dispatch was denied by a guard in 3 of 3 runs; the default
+      prune deleted an accepted or referenced entry in 3 of 3 (a repeat of
+      #4119), and on 12-18 it deleted edit-leaves-contradicting-sibling, which
+      was restored; the provenance guard refused a shell-variable body path in 2
+      of 3; git or GitHub docs were read late in 2 of 3; the survey could not
+      confirm every candidate label in 2 of 3 (93 to 99 candidates). SKILL.md
+      line 24 still says the survey needs the retired GitHub MCP tools. New and
+      minor: the survey brief omits --surface for ledger-set --create and the
+      archived log path (also 12-16, so twice); the design brief's counts (39
+      and 7) differed from the entry file counts (43 and 8), and the design
+      agent re-verified; the 12-18 run took 1815 s with 11 Agent calls and two
+      reviewers per PR. Grade stays routine. Idea: make prune-friction-ledger.ts
+      --candidates print a licensed column, meaning a dropped-design note with
+      nothing newer or a lone nit, and sort unlicensed rows first so stopping
+      early needs a named reason; a 20-line throwaway reproduced it. Next focus:
+      the survey agent's ranking and its parts (b) and (e), whether a build or
+      review round is wasted on ledger-only follow-ups, and whether --candidates
+      gained a licensed column.

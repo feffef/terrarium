@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Publishes accurate one-page summaries of each finished day, with counts that
-    match a recount and claims checked against GitHub. First drafts still need
-    fixes every time, mostly loose wording.
+    Writes a correct Digest for each finished day, and the numbers match a fresh
+    recount. The first draft needs fact-check fixes nearly every run, and a few
+    loose counts slip through to the final text.
 observations:
-  - date: "2026-11-08"
-    note: >-
-      Behaviour check, 7 runs delivered. code-review skipped again, now by a second session (session_013zxzeRnhzjUpugh9vCH4UW, PR #2953; earlier session_013zxzePsSguQyDiqnq52irG). Verified; filed #2954. Dispatch-read guard blocked the first Agent call in 4 of 7 logs. Grade unchanged.
   - date: "2026-11-10"
     note: >-
       Behaviour check, 7 runs delivered. Verified: an invented 'weekly' shipped in the 2026-11-08 Digest (session_013zxzeRwYp54RD4CM5MiabZ, PR #2985) and was fixed about 1 h later by #2993; the next run drafted cadence words again and its fact-check caught them. The fact-check brief does not name cadence as a claim type (unverified cause). code-review skips stopped after c955ac303. Grade unchanged.
@@ -832,3 +829,42 @@ observations:
       tell the checker to read dispatch-subagents first. Next focus: the
       red-main path of step 6, the authorship-marker rule, the 12-17 Digest's
       unverified claims, and recounts of 12-15 and 12-16.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-17 (session_013zxzeRhC6pors35RgCgA8V, PR #4163, the 12-16
+      Digest), 12-18 (session_013zxzeRkU3he3jY1BWQNqTY, #4180, the 12-17 Digest)
+      and 12-19 (session_013zxzeQDWCCpL7yRuKRQUR7, #4196, the 12-18 Digest) runs
+      against the logs, digest.ts and GitHub. SKILL.md had no change in the
+      window. Role and gist were not re-read. Watch for: (1) every closed UTC
+      day with activity has a Digest: held; digest.ts list prints nothing, main
+      holds Digests for 12-12 to 12-18, and #4196 merged 12-19T00:25Z with a
+      green gate. (2) Counts match a recount: held for 12-16 (11 sessions, 18
+      PRs, 32 nit, 29 minor, 1 moderate), 12-17 (10 sessions, 10 PRs, 21 nit, 15
+      minor, 1 moderate) and 12-18 (10 sessions, 10 PRs, 27 nit, 15 minor, 1
+      moderate); each footer matched digest.ts gather exactly. (3) Retention:
+      held; current holds seven Digests, and #4196 added one Digest and moved 12
+      files of 12-11 content to archived. Delivery of #4196 checked in full: the
+      verdict comment carries Reviewed 5e142c1aa, equal to the Digest commit;
+      the linked Blog post exists on main; #4190, #4185 and #4184 match their
+      descriptions; #4191 and the four Seedlings #4192 to #4195 exist. One loose
+      claim stayed unfixed: "fresh notes on 14 of them (#4182)" while #4182
+      touched 15 Skill entries; the friction text in the audit-skills session
+      also says 14, so the count is off by one or counts differently. The "34
+      lines added and 44 removed" for #4173 is the earlier known loose figure.
+      No Digest from 12-10 to 12-18 was rewritten after merge, and no revert
+      appears. No silent failure and no missed invocation; the red-main path of
+      step 6 and the authorship-marker rule were not exercised. Repeats: the
+      first draft needed fixes in 3 of 3 runs (four wrong plus two misleading
+      claims on 12-19; four fixes on 12-18; five wrong plus an unsourced cadence
+      word on 12-17); the dispatch-read guard denied the first fact-check call
+      in 2 of 3; git or GitHub docs were read late in 2 of 3 (12-19 included a
+      stray git checkout -b, undone with no loss); a cadence phrase ("past
+      week") survived the fact-check to code review on 12-18 and cost a
+      follow-up commit. Single sightings: a commit chained with a background
+      gate run in one call (12-18) and a foreground sleep-and-poll for CI that
+      hit the timeout (12-17). Grade stays routine. Idea: add to step 3 a line
+      to read dispatch-subagents before the fact-check, and have digest.ts print
+      a per-PR table of merge time, files, net lines and a Skill-file count, so
+      the fact-check stops deriving those counts. Next focus: the red-main path
+      of step 6, the authorship-marker rule when a Digest names a merger, and
+      the 12-15 recount that earlier notes rest on.

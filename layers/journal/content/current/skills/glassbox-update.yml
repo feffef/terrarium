@@ -8,15 +8,12 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Delivers a merged update that re-lines the guide, moves five pages through
-    the rotation correctly and discloses what it could not verify. Reader cost
-    on checks with no findings remains the main waste.
+    Re-pins and checks the guide pages correctly, with the right pages chosen
+    and minimal edits. Its scout check looks shallow, and the page readers cost
+    many tokens when they find nothing.
 observations:
-  - date: "2026-11-08"
-    note: >-
-      Behaviour check, 8 runs delivered. Verified: edited-range pages stay stale after --write again in session_013zxzeShUkKqUQT1kYCw5UK (PR #2946), after the claim-check text landed; filed #2955. Step 3 'every commit read' unmet again (123 commits, same session). Unverified: docs fetch for flagged pages in #2946. Grade unchanged.
   - date: "2026-11-10"
     note: >-
       Behaviour check, 8 runs delivered. code-review replaced by an own read of the re-pin diff again in 4 runs (session_013zxzeQMfaaC4C4CNuFY3EH, 73 files; #2748 closed not planned, #2472 family). session_013zxzeS85pNBsS4oQSVQntp left PR #2922 unsubscribed and unmerged for 3.5 h; the 11-08 and 11-09 runs merged their own. Edited-range pin gap still hit on 11-09 but is now documented in steps 2 and 4. Grade unchanged.
@@ -853,3 +850,45 @@ observations:
       Scout's real commit range and read depth from a transcript, one
       prose-flagged page's diff against its cited claim, and the page-checks
       long output.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 12-16 (session_013zxzeQmLcCUgtejDEMfTeg, PR #4145), 12-17
+      (session_013zxzeP17HqnnzxegZq7sJn, #4170) and 12-18
+      (session_013zxzePW8Yacdvqwep2aVcR, #4188) runs from the logs, GitHub and
+      git. No SKILL.md change landed in the window. The Skill is not
+      model-invoked, so a missed invocation is impossible. There is no watchFor
+      list. The role still fits but does not mention the rotation or the
+      too-long step, a gap earlier notes already name. Delivery of 12-18,
+      verified: #4188 merged 07:47:12Z (89 files, one commit, +183/-183). Its
+      body lists the 17 flagged pages, the persona term left unchanged, the five
+      rotation pages, the one edit, "Scout: no new topics" and "Long lessons:
+      none", which is what step 8 asks. The rotation was recomputed from the
+      pre-merge update file (88 rows, 88 guide pages): the five oldest by date,
+      ties by path, are the five pages moved to 12-18, and nuxt-vue/80.hydration
+      was rightly left out. The prose edit is minimal: "or presses it" and "or
+      presses a link" were removed in nuxt-vue/70.data-fetching, because Nuxt's
+      docs name hover and focus only (not re-fetched). The verdict comment
+      (07:47:02Z) follows the safety-gate comment (07:46:40Z) and precedes the
+      merge. #4170 and #4145 match earlier verification, and no revert appears.
+      No silent failure and no missed invocation. Known repeats: the Scout
+      stayed shallow in 3 of 3 runs (19 s and 8 calls on 12-18, 17 s and 6 on
+      12-17, 23 s and 5 on 12-16), reading titles and stats only, so its "none"
+      verdict is weakly evidenced and its range is unrecorded. The dispatch-read
+      guard denied the first Scout call on 12-16 only, down from 4 of 4 earlier.
+      Reader cost for scoped checks with no findings: about 42 percent of the
+      run's tokens on 12-18 for one one-word fix, and about 550k tokens on 12-17
+      (per its log, unverified). 12-18 hit a blocked trailing & with
+      run_in_background and a provenance-guard block on a body written in the
+      same command. The 12-17 log's claim that the yaml library reformatted "all
+      93 entries" is wrong, since the file has 88 rows (known). New and minor,
+      one run: the 12-16 log says the step 2 script should flag an excerpt whose
+      quoted lines changed, since a reader and not the script caught a stale
+      visitor-loop excerpt; not checked in the script. The step 3 per-page read
+      and the page-checks --long output appear in no log. Grade and role stay as
+      they are. Idea: change step 5 so a reader asks only for contradictions and
+      unverifiable claims, not a claims list, and give a scoped reader the git
+      diff of the changed cited files; a page whose only changed cited files are
+      Skill or guard wording gets a diff read instead of a reader. Next focus:
+      the Scout's real commit range and read depth from a transcript, the
+      page-checks --long output, and whether the step 2 script's excerpt-drift
+      gap is real.

@@ -9,11 +9,11 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-18"
+  date: "2026-12-19"
   text: >-
-    Every session in the window has a completed, accurate log on main, and every
-    pull request a log lists is merged. The session id is still mistyped by hand
-    in commits and comments, and caught afterwards.
+    Every run produced a complete log that landed on main, and the in-review
+    then completed path works. The session id is still sometimes typed by hand
+    into commits, a gap a hook catches afterwards.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -855,3 +855,44 @@ observations:
       comments. Next focus: kind against human prompts in transcripts, and
       whether each completed log was written after its PR merged by comparing
       log commit time with merged_at.
+  - date: "2026-12-19"
+    note: >-
+      Audited the 30 logs of the window plus one non-user (12-15) by parsing
+      every log from origin/main with a script; no transcripts were read, every
+      moderate friction was read, and the rest were keyword-scanned. SKILL.md
+      and log-session.ts last changed on 12-11, before the earliest run, so one
+      text applies. Role and gist are current. There is no watchFor list.
+      Delivery held in 30 of 30. Every log is on main, completed and landed by
+      the Stop hook, lists close-session and log-session in skillsUsed, has a
+      goal of 6 to 14 words and a summary of 71 to 284 words that names its
+      initiator, and no main-agent ruleUse entry has an empty reported field.
+      The logs list 37 distinct PRs (#4140 to #4196), all appearing in the main
+      history and all merged. The previous Next focus, log time against merge
+      time, is closed: in the 20 runs that list PRs, the final log landed 16 to
+      104 seconds after the last merge, and 11 of them wrote an in-review log
+      before the merge and a second after it, so status stayed truthful and the
+      re-invoke path works. No revert since 12-05. The non-user,
+      session_013zxzeSesUkYXFXCBAgF6Am (12-15 visitor-loop), is ruled out: its
+      log is completed, close-session is in skillsUsed and log-session's
+      SKILL.md is in docsRead. Kind: 29 autonomous and one interactive
+      (session_013zxzePvaTFWpSasTBqTiHQ, which lists the owner's answers);
+      whether a human prompt hides in an autonomous run is not checkable without
+      transcripts. No silent failure and no missed invocation. Repeats: a
+      hand-typed or stub session id in 3 of 30 logs (two in commits or a PR
+      body, one in a subagent's append call), each fixed by a hook or guard
+      afterwards; the "Recovering the id" paragraph covers only the log scratch,
+      not commits. Hook-driven late reads and block-and-retry guards appeared in
+      four runs but belong to hooks. Two logs disclosed a skipped ADR read in
+      the new bullet from commit c43d380cc, though whether the bullet caused it
+      is unprovable. Session_013zxzeSeNiobFdAML6psWNy ran log-session after the
+      merge without re-invoking close-session and was refused, as designed.
+      Three moderate frictions exist in the window and none is about
+      log-session: SendMessage refusing worktree builders, and two runs
+      hand-writing 14 audit notes, one of which named a wrong grade, a cause in
+      append-note and not here. Grade stays essential. Idea: make log-session.ts
+      --pending print this session's id and a ready Claude-Session trailer line
+      from the hook's own source, because three logs typed the id by hand into
+      commits, a PR body or a subagent call and a hook fixed it each time. Next
+      focus: kind against human prompts in transcripts, still unchecked, and the
+      minor and nit frictions of runs with five or more frictions, which were
+      scanned by keyword only.
