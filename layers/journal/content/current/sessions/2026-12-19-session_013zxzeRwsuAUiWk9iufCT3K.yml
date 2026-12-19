@@ -1,0 +1,503 @@
+schemaVersion: 1
+session: session_013zxzeRwsuAUiWk9iufCT3K
+startedAt: 2026-12-19T02:06:52Z
+endedAt: 2026-12-19T02:45:31Z
+kind: autonomous
+goal: "Scheduled run: turn recurring session Frictions into fixes"
+status: completed
+outcome: Ledger updated and merged; one Skill fix merged; four designs dropped with reasons
+summary: "Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 48 window Frictions, opened two entries and reset two stale on-trial statuses; a design subagent assessed five never-fixed picks and recommended one fix and four no-change drops. I dispatched the one fix (glassbox-update Scout must open each non-journal commit's diff and report how many it read) to a worktree builder; two code-review rounds (both axes) found undefined terms and a merge-commit count mismatch, which were folded into one rev-list command; merged as #4199. The ledger PR #4198 merged after I restored two entries the prune script deleted wrongly (issue #4119) and the related back-links it stripped, which had failed the first gate; the closing status-only PR #4200 merged. No regression qualified for an issue (all minor or nit), none of the three-issue cap was used. All work was agent-initiated under the Skill."
+prs:
+  - "4198"
+  - "4199"
+  - "4200"
+docsRead:
+  - path: .agents/skills/frictions-to-fixes/design-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: CLAUDE.md
+    reason: (no reason given)
+  - path: docs/adr/0005-skill-model.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (read before editing)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: /home/user/terrarium/.agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/impl-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: briefs for survey, design and impl agents
+  - name: code-review
+    reason: two rounds on the glassbox-update edit, one on the ledger PR
+  - name: close-session
+    reason: session closure
+  - name: log-session
+    reason: (no reason given)
+  - name: frictions-to-fixes
+    reason: (invoked as a slash command)
+frictions:
+  - description: Default prune-friction-ledger run deleted an accepted entry and a tracked entry with no ref, and stripped related back-links; first gate:scoped failed on ledger-content.spec.
+    solution: "Fix issue #4119: the prune script must skip accepted, tracked and referenced entries and keep related links two-way."
+    severity: moderate
+  - description: Ran git commands before reading git-conventions.md (CLAUDE.md first-git-command rule); the hook reminder arrived after my first log call, no harm done.
+    solution: Read git-conventions.md at session start for any Skill that commits.
+    severity: nit
+  - description: Chained a background gate with a bare ampersand while run_in_background was set; the double-background guard blocked it and nothing ran.
+    solution: Pass run_in_background alone with a plain foreground command.
+    severity: nit
+  - description: Wrote a PR-body file and ran gh api in the same command; provenance guard failed closed and I rewrote the file first.
+    solution: Write the body file in an earlier call (existing github-integration.md rule).
+    severity: nit
+  - description: First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it.
+    solution: Fill every placeholder and paste verdict-line --review-call args whole before the call.
+    severity: nit
+  - description: A one-sentence Skill edit took two full code-review rounds (four reviewer agents) plus two builder resumes, because the first wording left terms undefined.
+    solution: Give the impl brief the exact command and wording constraints (define every term, avoid separate definitions) so the first draft survives review.
+    severity: minor
+  - description: verdict-line.ts prints only one of Reviewed or Own-read; for a reviewed head plus a simple follow-up I hand-assembled both lines, guessing the accepted shape from pr-workflow.md.
+    solution: Let verdict-line --sha X --own-read-after Y print both lines.
+    severity: nit
+  - description: survey-brief §2 step 2 omits that ledger-set --create needs --surface and an occurrences pipe (survey subagent had to read the script header); design-brief assumes every pick gets a fix, so no-change picks have no risk template.
+    solution: Add the --create flags to survey-brief and let design-brief skip Design and Risk for no-change picks.
+    severity: minor
+  - description: Survey brief asks to confirm every never-fixed or regression label, but 40+ candidates carry them; the subagent confirmed only ranked ones. design-brief says run audit-skills before any doc edit without saying when to skip.
+    solution: State which candidates to confirm (ranked top ten) and that audit-skills is skipped when sessions opened the doc.
+    severity: nit
+durationSec: 2320
+models:
+  claude-sonnet-5-5: 152
+toolCounts:
+  Bash: 51
+  Skill: 7
+  Agent: 10
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  Write: 6
+  SendMessage: 2
+  ReadNotifications: 8
+filesEdited:
+  - .agents/skills/glassbox-update/SKILL.md
+  - layers/journal/content/current/frictions/glassbox-update-scout-reads-subjects-only.yml
+  - layers/journal/content/current/frictions/harvest-check-body-bare-angle-brackets.yml
+  - layers/journal/content/current/frictions/check-states-flags-ordinary-phrase.yml
+  - layers/journal/content/current/frictions/close-session-reminded-by-stop-hook.yml
+  - layers/journal/content/current/frictions/closing-keyword-in-pr-body.yml
+  - layers/journal/content/current/frictions/deferred-tool-name-guessed.yml
+  - layers/journal/content/current/frictions/dispatch-read-guard-deny.yml
+  - layers/journal/content/current/frictions/drafts-caught-by-fact-check.yml
+  - layers/journal/content/current/frictions/edit-during-gate-run.yml
+  - layers/journal/content/current/frictions/explore-misses-prune-trial-territory.yml
+  - layers/journal/content/current/frictions/followup-review-overcost.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-skill-gaps.yml
+  - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
+  - layers/journal/content/current/frictions/glassbox-update-edited-range-pages-left-stale.yml
+  - layers/journal/content/current/frictions/harvest-open-verdict-before-source-read.yml
+  - layers/journal/content/current/frictions/late-read-first-docs.yml
+  - layers/journal/content/current/frictions/ledger-yaml-hand-edit-errors.yml
+  - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
+  - layers/journal/content/current/frictions/relayed-subagent-claims.yml
+  - layers/journal/content/current/frictions/review-brief-section-ref-unmatchable.yml
+  - layers/journal/content/current/frictions/review-call-sha-guard-denial.yml
+  - layers/journal/content/current/frictions/reviewer-return-channel-mixed.yml
+  - layers/journal/content/current/frictions/rewrite-pass-scope-drift.yml
+  - layers/journal/content/current/frictions/session-id-hand-typed.yml
+  - layers/journal/content/current/frictions/shell-read-detection.yml
+  - layers/journal/content/current/frictions/stop-hook-nag.yml
+  - layers/journal/content/current/frictions/subagent-brief-defects.yml
+  - layers/journal/content/current/frictions/subscribe-pr-call-malformed.yml
+  - layers/journal/content/current/frictions/survey-label-and-ledger-errors.yml
+  - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
+  - layers/journal/content/current/frictions/workflow-builder-resume-fails.yml
+  - layers/journal/content/current/frictions/adr-read-after-edit.yml
+  - layers/journal/content/current/frictions/audit-skills-run-cost.yml
+  - layers/journal/content/current/frictions/double-background.yml
+  - layers/journal/content/current/frictions/fact-check-blob-resign-rounds.yml
+  - layers/journal/content/current/frictions/fact-check-passed-false-claim.yml
+  - layers/journal/content/current/frictions/glassbox-curate-orientation-read-cost.yml
+  - layers/journal/content/current/frictions/harvest-check-clusters-errors-unclear.yml
+  - layers/journal/content/current/frictions/placeholder-guard-denies-quoted-placeholder.yml
+  - layers/journal/content/current/frictions/prepush-gate-review-skipped.yml
+  - layers/journal/content/current/frictions/prune-ledger-deletes-accepted-or-referenced-entries.yml
+  - layers/journal/content/current/frictions/prune-trial-search-weak-candidates.yml
+  - layers/journal/content/current/frictions/reviewer-findings-mostly-wrong.yml
+  - layers/journal/content/current/frictions/run-timing-words-in-prose.yml
+  - layers/journal/content/current/frictions/visitor-crawl-misses-page-families.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0005.md
+  - .claude/rules/adr-0027.md
+adrHints:
+  - adr: 5
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 27
+    via: path
+    readAfter: true
+    by: subagent
+docsReadBySubagents:
+  - .agents/skills/harvest/body-template.md
+  - docs/agents/git-conventions.md
+  - .agents/skills/frictions-to-fixes/SKILL.md
+  - docs/adr/0005-skill-model.md
+  - docs/adr/0027-prune-trials.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before each PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PRs, subscribed, scoped to Skill
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on every body
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log via close-session, kept out of PRs"
+      - path: .claude/rules/adr-0015.md
+        value: confirmed
+        why: "agreed: glassbox-update not installed"
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: no open trial covers edited text"
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: SKILL.md and ledger not Human-only"
+      - path: .claude/rules/adr-0005.md
+        value: in-scope
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .agents/skills/frictions-to-fixes/survey-brief.md
+      - path: .agents/skills/frictions-to-fixes/design-brief.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/design-brief.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-update/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: CLAUDE.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Survey frictions and ledger
+    denied: true
+  - type: general-purpose
+    task: Survey frictions and ledger
+    durationSec: 436
+    toolCalls: 40
+    modelCalls: 34
+    tokenShare: 20
+  - type: general-purpose
+    task: Design fixes for picks
+    durationSec: 510
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 3
+  - type: general-purpose
+    task: Build glassbox-update Scout fix
+    model: sonnet
+    durationSec: 1053
+    toolCalls: 28
+    modelCalls: 23
+    tokenShare: 8.1
+  - type: general-purpose
+    task: Standards review of ledger diff
+    durationSec: 52
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 4.9
+  - type: general-purpose
+    task: Spec review of ledger diff
+    durationSec: 58
+    toolCalls: 9
+    modelCalls: 8
+    tokenShare: 4.7
+  - type: general-purpose
+    task: Standards review of Skill edit
+    durationSec: 56
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.3
+  - type: general-purpose
+    task: Spec review of Skill edit
+    durationSec: 44
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.1
+  - type: general-purpose
+    task: Standards review of Skill edit v2
+    durationSec: 184
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.3
+  - type: general-purpose
+    task: Spec review of Skill edit v2
+    durationSec: 179
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.1
+gitBranch: claude/eager-ptolemy-dnyxcb
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: frictions-to-fixes
+ideas:
+  - "Make prune-friction-ledger.ts refuse to delete an entry that is accepted, tracked, or named in another entry's related or ref, and repair related links on delete, so frictions-to-fixes stops needing a manual restore each run (issue #4119)"
+landedBy: Stop
