@@ -1,0 +1,191 @@
+schemaVersion: 1
+session: session_013zxzeSnhmcLpSPJdRxcqFE
+startedAt: 2026-12-19T16:02:32Z
+endedAt: 2026-12-19T16:08:53Z
+kind: autonomous
+goal: "Visitor loop: three visitors review the Tinkerfund shop"
+status: completed
+outcome: Tinkerfund visited; 1 bug filed (#4206), ideas and learnings logged
+summary: 'Scheduled visitor-loop run (agent-initiated, no human prompt). Focus was tinkerfund (row 4 of the focus table, checked with the date formula). Built origin/main 004d403bb, served the production preview, and sent a blind first-time visitor, an informed content editor and an informed UI tester (all sonnet). Yield: blind visitor 0 confirmed bugs (7 findings; the accessible-name and aria-hidden claims were misreads, I measured aria-label "Figure N of 7" on the thumbnails and aria-hidden art in the table; the rest were taste or already logged). Content editor 0 bugs, about 8 wording ideas, one repeat of an already logged idea. UI tester 5 tap-target and 404 findings: only the 13px back-links ("All Campaigns", "All categories", "All Inventors") and the 20px account pledge links reproduced, filed as #4206; card title links measure 22px but the card-wide ::after hit area covers them (dropped); the /qa/gallery/cards 404 was the visitor guessing a slug (the real slug is "card"; dropped). The checkout/done dead end was dropped as covered by #3927, and the failed-campaign post-mortem idea as already logged on 2026-12-12. Filter misses: none noticed. Visitor retros: all three said NOTHING except for requests for concrete slugs in the context file. Nothing is open.'
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the run's own Skill
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch and checkout before reading git-conventions.md, which CLAUDE.md requires first; the hook then asked me to read it late. No harm.
+    solution: visitor-loop step 1 could name docs/agents/git-conventions.md, since its first command is git fetch.
+    severity: nit
+  - description: First build command used a text-level & together with run_in_background and the double-background guard rejected the whole call, nothing ran; one extra round trip.
+    solution: visitor-loop step 1 could say to run pnpm build with run_in_background alone and no trailing &.
+    severity: nit
+  - description: The context file's pages list gives route patterns like qa/gallery/<section> with no real slugs; the UI tester guessed one and got a 404, which cost a false finding to check.
+    solution: In .agents/skills/visitor-loop/scripts/context.ts print one concrete URL per pattern.
+    severity: minor
+  - description: A bug-body file written and posted with gh api in one Bash call was blocked by the provenance guard, costing one retry.
+    solution: "visitor-loop step 4 could say: write the issue body with Write first, then post it with gh api -F body=@/absolute/path in a separate call."
+    severity: nit
+durationSec: 381
+models:
+  claude-sonnet-5-5: 56
+toolCounts:
+  Bash: 22
+  Skill: 3
+  Read: 1
+  ToolSearch: 1
+  Agent: 3
+  Write: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: put the session header on the issue body
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: no branch or PR, only issue and log"
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 180
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 14.6
+  - type: general-purpose
+    task: Informed content editor
+    model: sonnet
+    durationSec: 165
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 13.1
+  - type: general-purpose
+    task: Informed UI tester
+    model: sonnet
+    durationSec: 196
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 14
+gitBranch: claude/lucid-heisenberg-6yvjb4
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: visitor-loop
+learnings:
+  - Tinkerfund campaign card title links measure 22px high on phones, but h3 a::after in CampaignCard.vue makes the whole card the hit area, so they pass the 24px rule; do not report them.
+  - Tinkerfund QA gallery section slugs are singular (qa/gallery/card, not cards); the real list is on /t/tinkerfund/qa.
+  - In the Tinkerfund index table, innerText omits the aria-hidden figure art but textContent includes it; a visitor reading textContent will report phantom art text in the Invention cell.
+ideas:
+  - "[content editor] /t/tinkerfund/prod/campaigns/pigeon-arrival-board and passport-presence-monitor: the stretch goals appear twice, once as Story prose and once in the Stretch goals list (Pigeon's offset by the average stay of 11 minutes is only in the prose). Delete the prose copy and move any detail into the list, so a reader sees each goal once."
+  - "[content editor] /t/tinkerfund/prod/campaigns/goldfish-quarterly-review: Story paragraph 1 repeats The report section (totals, trend line, short summary). End the paragraph at meals attended and leave the detail to The report."
+  - "[content editor] /t/tinkerfund/prod/campaigns/snail-speedometer: Shipping says the stake ships worldwide while Rewards list Germany, Europe and Rest of world (Goldfish and Snore pages use the same phrasing). Name the shop's regions in prose so the two sections agree."
+  - "[content editor] /t/tinkerfund/prod/campaigns/passport-presence-monitor: a sold-out Early-bird Reward shows Sold out yet still 100 claimed and a colour picker; Goldfish's Desk nameplate shows Sold out with a live-looking Add. Show 100 of 100 claimed and disable the controls so Sold out reads as a limit."
+  - "[content editor] /t/tinkerfund/prod/campaigns/solo-pea-rest: closed Campaigns say 135 pledged where live ones say 230 claimed. Pick one word, or add one line to how-it-works saying pledged is the closed-Campaign form."
+  - "[content editor] /t/tinkerfund/prod/campaigns/<slug>: no Risks and challenges block as real crowdfunding pages have. Add two or three deadpan lines per Campaign (Solo Pea Rest: Peas kept together tend to roll), giving failed Campaigns a visible warning before the pledge."
+  - "[UI tester + blind] /t/tinkerfund/prod/cart: shows an estimated total and the nudge to add a Reward from one more Campaign to save 10 percent with no figure; add per line only charged if funded (Counterclockwise Mug at 340 percent) and the likely saving, and change the empty cart text Every Reward you add waits here until you close the tab to Your cart is kept for this visit only, with a Deals link, so the cart explains the pledge model."
+  - "[content editor] /t/tinkerfund/prod/category/<category>: a blurb and a grid only. Add a record line (5 Campaigns, 2 funded, 1 ended without a pea) and reuse Discover's Live, Funded and Unfunded filter chips, so a category shows its track record."
+  - "[blind] /t/tinkerfund/prod/deals: the line Applies to every Campaign. Browse Live Campaigns repeats under all three deals; show it once under the section heading."
+landedBy: Stop
