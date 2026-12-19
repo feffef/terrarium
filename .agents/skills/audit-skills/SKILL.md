@@ -154,8 +154,8 @@ Grade each Skill's importance by the definitions below, after reading its
   direction, and those session ids are cited.
 - **A Skill that runs another takes the credit** (`grill-with-docs` runs
   `grilling`); grade the inner Skill on its standalone uses.
-- **A missed invocation of an own Skill is a trigger problem**: step 4's
-  issue, not a demotion. For an installed Skill, whose trigger we cannot fix, the
+- **A missed invocation of an own Skill is a trigger problem**: it goes through
+  step 4, not a demotion. For an installed Skill, whose trigger we cannot fix, the
   grade is the lever.
 - **`gist` and `role`** describe the Skill as it works today. Take each
   subagent's role/gist verdict and rewrite what it calls stale; a Skill with

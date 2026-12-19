@@ -83,8 +83,8 @@ link fails the Glass Box page checks (`link ... resolves to no page`).
   title, or lowercase running prose; only a Where next row to a guide page is
   bare, `[](path)`, since it shows the title itself.
 - **Mechanism, not motive.** *In Terrarium* says what the code does, with no
-  "so …" or "for …" clause; every design "because" goes in *Why it's built
-  this way*.
+  motive clause ("so …", "for …"); every design "because" goes in *Why it's
+  built this way*.
 - **Test the lede.** Check its summary claim against the edge cases the page
   itself mentions.
 - **Verify each official-docs URL** by fetching it and checking it says what
