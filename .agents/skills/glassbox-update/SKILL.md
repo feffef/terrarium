@@ -30,11 +30,12 @@ that one commit, never a later fetch.
    `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts --index`,
    then dispatch a background sonnet subagent (`dispatch-subagents`) with the
    guide index files it names and the range from the oldest step-1 `revision`
-   to the commit. It opens the diff (`git show`, not subjects or `--stat`) of
-   every non-journal commit in that range, all paths, and returns each new topic
-   worth teaching that no page in the index teaches, with its commits and the
-   nearest page, plus the commits it opened; accept "none" only if their count is
-   `git rev-list --count <range>` minus journal-only commits. Add each one as a
+   to the commit (`<oldest step-1 revision>..<commit>`). It runs `git show <sha>`
+   for every commit in that range except journal-only ones (every changed path
+   under `layers/journal/`), all paths, and returns each new topic worth teaching
+   that no page in the index teaches, with its commits and the nearest page, plus
+   the SHAs it read. Accept "none" only if that count equals the range's
+   `git rev-list --count` minus its journal-only commits. Add each one as a
    single line to the memory page's *Stale or missing* section (add it if absent;
    `layers/glassbox/content/workshop/pages/index.md`), skipping topics already
    there; `glassbox-curate` works that list.
