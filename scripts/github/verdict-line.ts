@@ -6,6 +6,9 @@
 // a `Reviewed:` line, which claims a code-review run (#3395). --review-call
 // prints the code-review call whose args carry the sha merge-pr.ts looks for
 // (#3483).
+// With a PR number, --own-read and a --sha that is not the PR head print the
+// pair for a follow-up pushed after review: `Reviewed: <sha>`, then
+// `Own-read: <PR head>` (merge-pr.ts re-checks both).
 // --sha replaces HEAD (no checkout needed); a short one expands to the PR head.
 // With a PR number, warns on stderr when the SHA isn't the PR's head.
 import { extractFlag, extractSwitch, fail, root, runIfMain } from '../lib/cli.ts'
@@ -15,6 +18,9 @@ import { getJson, resolveAccess } from '../lib/github-client.ts'
 export function verdictLine(sha: string, ownRead = false): string {
   return `${ownRead ? 'Own-read' : 'Reviewed'}: ${sha}`
 }
+
+/** A review of `reviewed` plus your own read of the follow-up head. */
+export const verdictPair = (reviewed: string, head: string): string => `${verdictLine(reviewed)}\n${verdictLine(head, true)}`
 
 /** The args that make a `code-review` call count as a review of `sha`:
  *  `merge-pr.ts` finds the sha in this session's transcript (#3483). */
@@ -47,6 +53,7 @@ function main(): void {
   if (prNumber !== null) {
     const prHead = getJson<{ head: { sha: string } }>(resolveAccess(root), `pulls/${prNumber}`).head.sha
     const warning = headMismatchWarning(sha, prHead, prNumber)
+    if (warning && ownRead && shaFlag && !call) return console.log(verdictPair(sha, prHead))
     if (warning) console.error(warning)
     else sha = prHead
   }
