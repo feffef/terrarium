@@ -8,7 +8,7 @@ notes: |-
   2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
   2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
   2026-12-18 design: guard auto-fill or reformatted verdict-line output dropped: guard is Human-only, caught before any review runs so cost is one retry; pr-workflow step 3 is open trial territory
-  2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; four newer nit occurrences, same cause
+  2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
 occurrences:
   - session: session_013zxzeSnHizkwLBirjYnGjb
     date: "2026-12-06"
