@@ -1,8 +1,12 @@
 name: verdict-line-prints-one-line
 surface: safe
 summary: scripts/github/verdict-line.ts prints only one of the Reviewed and Own-read lines per call, so a reviewed head plus a simple follow-up needs several calls or a hand-assembled pair.
-cause: "verdict-line.ts prints either Reviewed: <sha> or, with --own-read, Own-read: <sha>, never both; a PR whose reviewed head has a simple follow-up commit needs both lines, so the session ran it three times (--sha, --own-read, plain) or guessed the accepted shape from pr-workflow.md. Signals: 'verdict-line.ts needed three calls', 'prints only one of Reviewed or Own-read', 'hand-assembled both lines'."
-status: tracked
+cause: "verdict-line.ts printed either Reviewed: <sha> or, with --own-read, Own-read: <sha>, never both; a PR whose reviewed head has a simple follow-up commit needs both lines, so the session ran it three times (--sha, --own-read, plain) or guessed the accepted shape from pr-workflow.md. #4220 prints the pair for <pr> --sha <reviewed> --own-read. Signals: 'verdict-line.ts needed three calls', 'prints only one of Reviewed or Own-read', 'hand-assembled both lines'."
+status: open
+fixes:
+  - pr: 4220
+    date: "2026-12-20"
+    summary: "verdict-line.ts prints the Reviewed plus Own-read pair for --own-read with a non-head --sha and a PR number"
 occurrences:
   - session: session_013zxzeNwSmjD2eU8hRRXNc5
     date: "2026-12-18"
