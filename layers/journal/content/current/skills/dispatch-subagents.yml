@@ -920,7 +920,7 @@ observations:
       ab7d23785, 12-17: simple became small in section 3), with no behavioural
       effect; two runs predate it. Role and gist are current
       (dispatch-subagents.yml lines 3-9). No watchFor section. Delivery held:
-      the 33 distinct PRs the runs claim (#4166 to #4168, #4169 to #4173, #4180,
+      the distinct PRs the runs claim (#4166 to #4168, #4169 to #4173, #4180,
       #4182 to #4190, #4196 to #4205, #4215) each appear in git log origin/main
       subjects; git worktree list shows only the main checkout, so nothing is
       stranded; no revert in git log since 12-06. Non-users, all ruled out: 11

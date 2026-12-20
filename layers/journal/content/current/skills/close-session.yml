@@ -881,12 +881,11 @@ observations:
       (the only commits naming the Skill are 57deb7f91, 6e0774031 and
       96b65d59d). The three moderate frictions (the ledger prune deleting
       accepted entries, and hand-writing 14 audit notes in
-      session_013zxzePisWRKJoSK47mBaUP and session_013zxzeQacwUeMDzHTsh4mR2) are
-      none about closure; a regex over all 30 logs finds no friction naming
+      session_013zxzePisWRKJoSK47mBaUP and session_013zxzeQacwUeMDzHTsh4mR2) are none about Session closure; a regex over all 30 logs finds no friction naming
       close-session, Session closure or the Stop hook as a cause. Step 3's own
       signals for this window are the scorecard's: orphan scan scanned (75
       merged PRs, 53 issues, 127 with a session since 12-13T00:46Z), no orphans,
-      no suppressions, no human-prompted or rescued closures, all cleared. Known
+      no suppressions, no human-prompted or rescued Session closures, all cleared. Known
       repeat: step 2's look-back leaves no mark in any log, untestable in 30 of
       30, and the one run with an empty friction list shows a clean look-back
       and a skipped one look identical. The re-close after a human merge was not
