@@ -27,3 +27,8 @@ occurrences:
     severity: nit
     description: "Skipped step 1's whole-guide index read and the Lenses section when the memory page showed only one unfixable item."
     solution: "Have the Skill say step 1's index read may wait until step 2 finds an item, so an empty backlog costs less."
+  - session: session_013zxzeShxXa1tFosPsurptd
+    date: "2026-12-19"
+    severity: nit
+    description: "Skipped step 1's guide index file reads (three 40KB files) because step 2 found nothing to pick; the Skill says never skip them."
+    solution: "Let step 1 say the index read is owed only when a focus exists."

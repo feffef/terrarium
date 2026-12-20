@@ -413,3 +413,33 @@ occurrences:
     severity: nit
     description: "Ran git fetch and a merge, then gh api, before reading git-conventions.md and github-integration.md; both hooks reminded me after the first call. No wrong command resulted."
     solution: "Read both docs before the first git or GitHub command of a scheduled run."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: nit
+    description: "Ran git commands before reading git-conventions.md (CLAUDE.md first-git-command rule); the hook reminder arrived after my first log call, no harm done."
+    solution: "Read git-conventions.md at session start for any Skill that commits."
+  - session: session_013zxzeQTGRaN3c45d71vxpK
+    date: "2026-12-19"
+    severity: nit
+    description: "Ran a gh api read on issue 2853 before reading github-integration.md; hook flagged it. No harm, the subagent had read the doc."
+    solution: "Read the doc first, or let the hint's late-read note pass."
+  - session: session_013zxzeSnhmcLpSPJdRxcqFE
+    date: "2026-12-19"
+    severity: nit
+    description: "Ran git fetch and checkout before reading git-conventions.md, which CLAUDE.md requires first; the hook then asked me to read it late. No harm."
+    solution: "visitor-loop step 1 could name docs/agents/git-conventions.md, since its first command is git fetch."
+  - session: session_013zxzeRswWdtxtcCZLKpXZm
+    date: "2026-12-19"
+    severity: nit
+    description: "Ran git log after other git use and before reading git-conventions.md, which CLAUDE.md names first; the hook reminded me late."
+    solution: "Read git-conventions.md before the first non-read-only git command, including log."
+  - session: session_013zxzeP5xz5B8ikGGBm43kh
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran git status and git branch before reading git-conventions.md; the hook reminded me after the first call, and no wrong command resulted."
+    solution: "Read git-conventions.md at the start of any run that will commit, as CLAUDE.md says."
+  - session: session_013zxzeS2m5bdSkr5abusVyT
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran gh api issue searches before reading github-integration.md; the hook told me to read it first."
+    solution: "Read the GitHub doc before the first gh call, as CLAUDE.md says."

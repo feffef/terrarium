@@ -110,3 +110,8 @@ occurrences:
     severity: minor
     description: "Survey brief omits --surface for ledger-set --create and archived session logs, and design brief gave only a vague trial-territory path; subagents reported each."
     solution: "Add the --surface flag, the archived path and the real trial-territory.ts path to the briefs."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: minor
+    description: "survey-brief §2 step 2 omits that ledger-set --create needs --surface and an occurrences pipe (survey subagent had to read the script header); design-brief assumes every pick gets a fix, so no-change picks have no risk template."
+    solution: "Add the --create flags to survey-brief and let design-brief skip Design and Risk for no-change picks."

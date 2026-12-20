@@ -116,3 +116,8 @@ occurrences:
     severity: nit
     description: "Read the ADR-0015 full text only after editing Inventory files, because the hook asked after the commit. The edits already matched it."
     solution: "Read the ADR before the first Inventory edit; the audit-skills SKILL.md could name it beside the glossary read."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: minor
+    description: "Edited Skill and Inventory files before reading the governing ADRs and the Journal glossary; a guard blocked one edit and hooks asked for late ADR reads."
+    solution: "Read each path-governed ADR and the Tenant glossary before the first edit of a file under its paths."

@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "context.ts prints '(+6 more pages)' so slugs are hidden from visitors; the UI tester noted it picked from the visible ones."
     solution: ".agents/skills/visitor-loop/scripts/context.ts: list every page, or at least one per kind."
+  - session: session_013zxzeSnhmcLpSPJdRxcqFE
+    date: "2026-12-19"
+    severity: minor
+    description: "The context file's pages list gives route patterns like qa/gallery/<section> with no real slugs; the UI tester guessed one and got a 404, which cost a false finding to check."
+    solution: "In .agents/skills/visitor-loop/scripts/context.ts print one concrete URL per pattern."

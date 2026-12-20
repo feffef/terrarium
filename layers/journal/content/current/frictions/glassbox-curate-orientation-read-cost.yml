@@ -38,3 +38,8 @@ occurrences:
     severity: minor
     description: "Step 1 has me read about 55 KB of docs, including git and PR docs, before step 2 can find nothing to pick; they were not needed this run."
     solution: "Let step 1 read orient.ts output first and read the git, GitHub and PR docs only once a focus exists."
+  - session: session_013zxzeShxXa1tFosPsurptd
+    date: "2026-12-19"
+    severity: minor
+    description: "Step 1 has the full 100KB+ doc and Skill read before orient.ts reveals the backlog is empty; with nothing to pick, most of those reads were wasted."
+    solution: "Run orient.ts first and read the rest only once step 2 finds a focus."

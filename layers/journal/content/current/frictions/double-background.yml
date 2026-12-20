@@ -120,3 +120,18 @@ occurrences:
     severity: nit
     description: "Backgrounded the gate with a trailing & inside a run_in_background call; the double-background guard blocked it and I resent it."
     solution: "None needed beyond the guard's own message; the CLAUDE.md line already says run_in_background alone."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: nit
+    description: "Chained a background gate with a bare ampersand while run_in_background was set; the double-background guard blocked it and nothing ran."
+    solution: "Pass run_in_background alone with a plain foreground command."
+  - session: session_013zxzeQmhSkJhwLrfMqgPQR
+    date: "2026-12-19"
+    severity: minor
+    description: "Three guards each blocked a call once: backgrounding with run_in_background plus a text-level &, code-review args without the head sha, and a gh api --input body file written in the same command."
+    solution: "The Skill and pr-workflow could say once to run verdict-line --review-call first, write bodies before gh api, and pass run_in_background alone."
+  - session: session_013zxzeSnhmcLpSPJdRxcqFE
+    date: "2026-12-19"
+    severity: nit
+    description: "First build command used a text-level & together with run_in_background and the double-background guard rejected the whole call, nothing ran; one extra round trip."
+    solution: "visitor-loop step 1 could say to run pnpm build with run_in_background alone and no trailing &."

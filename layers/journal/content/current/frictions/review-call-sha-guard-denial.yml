@@ -194,3 +194,18 @@ occurrences:
     severity: nit
     description: "Called code-review with args origin/main only; the Review-call sha guard blocked it and I reran with the printed args."
     solution: "blog-post step 9 could name verdict-line.ts --review-call as the source of the args."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: nit
+    description: "First code-review call omitted the head sha in args; the review-call sha guard denied it and I reran with the printed args."
+    solution: "Paste the printed --review-call args whole on the first call."
+  - session: session_013zxzeQTGRaN3c45d71vxpK
+    date: "2026-12-19"
+    severity: nit
+    description: "Called code-review without the head sha in args; the review-call guard blocked it and I reran with the printed args."
+    solution: "Paste verdict-line.ts --review-call output whole."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: nit
+    description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
+    solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."

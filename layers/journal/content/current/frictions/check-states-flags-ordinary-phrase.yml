@@ -45,3 +45,8 @@ occurrences:
     severity: nit
     description: "check-states flagged a harvest note (\"closed as not planned\" sat near an issue number that is open) and cost one reword and a rerun."
     solution: "The step 4 text already says to reword a flag that misreads prose; no change needed beyond phrasing around issue numbers."
+  - session: session_013zxzeS2m5bdSkr5abusVyT
+    date: "2026-12-20"
+    severity: nit
+    description: "check-states flagged my own note's reference to #4109 near the word open (prose, not a state claim), so I reworded it and re-ran it."
+    solution: "Known prose-misread class in check-states; none needed beyond the reword."

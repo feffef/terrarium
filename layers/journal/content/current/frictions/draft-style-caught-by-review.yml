@@ -39,3 +39,13 @@ occurrences:
     severity: minor
     description: "The digest Skill's wording rules (no cadence word, no project names) were not applied in my first draft; the fact-check and Standards review caught \"weekly\", \"scheduled\" and Skill Inventory, costing two extra commits."
     solution: "Keep a short banned-word checklist next to the template in the digest Skill, or have a script lint the page."
+  - session: session_013zxzeQacwUeMDzHTsh4mR2
+    date: "2026-12-18"
+    severity: nit
+    description: "The first review's fixes were incomplete (a harvest summary used the wrong glossary term and some bare closure uses stayed), so a second review and a third commit were needed."
+    solution: "Grep the glossary terms used in summaries and notes before the first review."
+  - session: session_013zxzeS2m5bdSkr5abusVyT
+    date: "2026-12-20"
+    severity: minor
+    description: "The standards reviewer caught two bare closure uses and a wrong PR count in my notes that my own pass missed."
+    solution: "Grep new notes for bare closure and recount lists before append-note."

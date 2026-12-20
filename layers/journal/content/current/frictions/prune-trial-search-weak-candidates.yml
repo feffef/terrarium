@@ -23,3 +23,8 @@ occurrences:
     severity: nit
     description: "Drafted and reverted a github-integration.md cut that removed only about 12 lines; the weak candidate ranking cost a detour."
     solution: "Ask the search subagent to estimate removable words per candidate, not just prose mass."
+  - session: session_013zxzeQTGRaN3c45d71vxpK
+    date: "2026-12-19"
+    severity: minor
+    description: "The criterion 1 search surfaced only single-bullet rules or already-pruned text, so the real prune was small (-4 lines) after a full probe and review cycle."
+    solution: "Let the Skill say when a candidate under about 60 words is not worth a trial."

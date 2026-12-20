@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "Default prune-friction-ledger run deleted an accepted entry with an owner ceiling and left its related partners one-way, failing ledger-content.spec; I restored it and re-linked."
     solution: "Make the default prune skip accepted or referenced entries (open issue #4119)."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: moderate
+    description: "Default prune-friction-ledger run deleted an accepted entry and a tracked entry with no ref, and stripped related back-links; first gate:scoped failed on ledger-content.spec."
+    solution: "Fix issue #4119: the prune script must skip accepted, tracked and referenced entries and keep related links two-way."
