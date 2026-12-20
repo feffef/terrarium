@@ -55,3 +55,8 @@ occurrences:
     severity: minor
     description: "Two code-review rounds on a 15-line Skill edit and a third on a five-line ledger status change each spawned two agents, costing more than they found (line-length nits)."
     solution: "Let a ledger-only status commit and a follow-up that applies review findings take the own-read path in pr-workflow.md."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: minor
+    description: "A one-sentence Skill edit took two full code-review rounds (four reviewer agents) plus two builder resumes, because the first wording left terms undefined."
+    solution: "Give the impl brief the exact command and wording constraints (define every term, avoid separate definitions) so the first draft survives review."

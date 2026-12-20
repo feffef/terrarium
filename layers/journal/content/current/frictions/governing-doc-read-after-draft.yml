@@ -64,3 +64,13 @@ occurrences:
     severity: minor
     description: "My first notes used bare 'closure' against GLOSSARY.md; only the review caught it, which cost a follow-up commit, a re-append of six entries and a second review round."
     solution: "Add 'say Session closure, never bare closure' to audit-skills step 5's note guidance, where the notes are written."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: minor
+    description: "Edited Skill and Inventory files before reading the governing ADRs and the Journal glossary; a guard blocked one edit and hooks asked for late ADR reads."
+    solution: "Read each path-governed ADR and the Tenant glossary before the first edit of a file under its paths."
+  - session: session_013zxzeRswWdtxtcCZLKpXZm
+    date: "2026-12-19"
+    severity: minor
+    description: "Proposed Tinkerfund and Midden changes without reading those Tenants' glossaries in full; only grepped them."
+    solution: "Read layers/tenant/GLOSSARY.md before drafting a product Seedling for that Tenant."

@@ -50,3 +50,8 @@ occurrences:
     severity: minor
     description: "No harvest helper assembles a Seedling body, so I hand-wrote a generator script in .throwaway to join header, block and sources."
     solution: "Add a harvest body subcommand that builds the fixed parts from entry numbers."
+  - session: session_013zxzeRswWdtxtcCZLKpXZm
+    date: "2026-12-19"
+    severity: minor
+    description: "Fetching the issues behind 'same session in issues' markers took many hand-run gh calls, and the digest read was 618 lines."
+    solution: "Already in the Ledger as harvest-list-read-cost; no new fix."

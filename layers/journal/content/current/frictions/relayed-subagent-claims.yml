@@ -93,3 +93,8 @@ occurrences:
     severity: nit
     description: "The design agent cited step 8.3 of glassbox-curate for the edit where the real step is 7.3; I had to read the file to place it before briefing the builder."
     solution: "design-brief could ask for the heading text as well as the step number when naming an edit site."
+  - session: session_013zxzeNwSmjD2eU8hRRXNc5
+    date: "2026-12-18"
+    severity: minor
+    description: "Search subagent ranked the proxy rule by issue bodies, which I did not read myself, so the trial entry admits the issues are unverified."
+    solution: "Have the prune-trial search brief return a short quote per failure issue so the orchestrator can cite it."

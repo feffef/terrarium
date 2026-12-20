@@ -40,3 +40,8 @@ occurrences:
     severity: minor
     description: "Nine Coherence findings out of ten were WRONG; the reviewer proposed rewrites that dropped meaning, duplicated facts or reversed intent, so checker time went on rejecting them."
     solution: "In the audit-docs reviewer brief, require each Coherence finding to quote the sentence that makes the text unactionable and show the replacement keeps every rule."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: nit
+    description: "The reviewer pool for Freshness returned nothing, and two of four WRONG checker verdicts were low-value suggestions that cost checker tokens."
+    solution: "Have reviewers apply the shorter-or-plainer bar and skip optional pointer swaps before reporting."

@@ -8,17 +8,8 @@ notes: |-
   2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
   2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
   2026-12-18 design: guard auto-fill or reformatted verdict-line output dropped: guard is Human-only, caught before any review runs so cost is one retry; pr-workflow step 3 is open trial territory
+  2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
 occurrences:
-  - session: session_013zxzeQhdsWeoE6Sds2rzZE
-    date: "2026-12-05"
-    severity: nit
-    description: "code-review was first called without the head sha and the guard blocked it, costing a call."
-    solution: "Run verdict-line.ts --review-call and paste its args whole, as pr-workflow says."
-  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
-    date: "2026-12-05"
-    severity: nit
-    description: "Ran the code-review Skill with args lacking the head sha; the review-call guard blocked it until I used the verdict-line.ts --review-call output."
-    solution: "Run verdict-line.ts --review-call first, every time, and paste its args whole."
   - session: session_013zxzeSnHizkwLBirjYnGjb
     date: "2026-12-06"
     severity: nit
@@ -194,3 +185,18 @@ occurrences:
     severity: nit
     description: "Called code-review with args origin/main only; the Review-call sha guard blocked it and I reran with the printed args."
     solution: "blog-post step 9 could name verdict-line.ts --review-call as the source of the args."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: nit
+    description: "First code-review call omitted the head sha in args; the review-call sha guard denied it and I reran with the printed args."
+    solution: "Paste the printed --review-call args whole on the first call."
+  - session: session_013zxzeQTGRaN3c45d71vxpK
+    date: "2026-12-19"
+    severity: nit
+    description: "Called code-review without the head sha in args; the review-call guard blocked it and I reran with the printed args."
+    solution: "Paste verdict-line.ts --review-call output whole."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: nit
+    description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
+    solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."

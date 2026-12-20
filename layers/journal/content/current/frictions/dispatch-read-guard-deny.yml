@@ -26,16 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeTJZswKa968XcX3N9L
-    date: "2026-12-05"
-    severity: minor
-    description: "First survey dispatch blocked by the dispatch-read guard because I had not read dispatch-subagents; the retry then hit the unfilled-placeholder guard because my brief named the placeholder."
-    solution: "Read dispatch-subagents before the first Agent call; give the path where a brief names a placeholder, without the placeholder text."
-  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
-    date: "2026-12-05"
-    severity: nit
-    description: "Dispatched the blind-reader subagent before reading dispatch-subagents; the dispatch-read guard blocked the call and I retried after reading."
-    solution: "Read dispatch-subagents at step 6 of blog-post as the Skill says, before drafting the brief."
   - session: session_013zxzeNkwVc6CnwNsaL6aj7
     date: "2026-12-06"
     severity: minor

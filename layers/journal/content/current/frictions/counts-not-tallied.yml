@@ -53,3 +53,8 @@ occurrences:
     severity: nit
     description: "Miscounted distinct sessions in four cluster blocks of harvest-checks.md, so check-clusters failed once and I repaired the file with a script."
     solution: "Tally sessions from the block output before writing, or let check-clusters fill the count."
+  - session: session_013zxzeS2m5bdSkr5abusVyT
+    date: "2026-12-20"
+    severity: minor
+    description: "The standards reviewer caught two bare closure uses and a wrong PR count in my notes that my own pass missed."
+    solution: "Grep new notes for bare closure and recount lists before append-note."

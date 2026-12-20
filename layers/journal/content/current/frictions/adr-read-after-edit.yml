@@ -16,11 +16,6 @@ notes: |-
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
 occurrences:
-  - session: session_013zxzeSjakf2xLCNBCEC7BG
-    date: "2026-12-05"
-    severity: nit
-    description: "Edited tests/README.md and journal GLOSSARY.md before the ADR-0004 and ADR-0008 reads their hooks demanded; both loaded only after the edit."
-    solution: "Load adr-0004 when reading tests/README.md, or accept the late read; the ADRs showed the edits were right."
   - session: session_013zxzeSZW2sAob3anTJKhbh
     date: "2026-12-06"
     severity: nit
@@ -116,3 +111,8 @@ occurrences:
     severity: nit
     description: "Read the ADR-0015 full text only after editing Inventory files, because the hook asked after the commit. The edits already matched it."
     solution: "Read the ADR before the first Inventory edit; the audit-skills SKILL.md could name it beside the glossary read."
+  - session: session_013zxzeS2L3bWEnBWMvMBaTx
+    date: "2026-12-19"
+    severity: minor
+    description: "Edited Skill and Inventory files before reading the governing ADRs and the Journal glossary; a guard blocked one edit and hooks asked for late ADR reads."
+    solution: "Read each path-governed ADR and the Tenant glossary before the first edit of a file under its paths."

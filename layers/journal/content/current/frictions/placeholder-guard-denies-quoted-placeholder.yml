@@ -61,3 +61,8 @@ occurrences:
     severity: nit
     description: "Brief placeholder guard blocked a subagent brief that named the scratch-dir placeholder token, and backgrounding with a trailing ampersand was blocked; each cost a retry."
     solution: "Fill briefs fully; use run_in_background alone."
+  - session: session_013zxzeRwsuAUiWk9iufCT3K
+    date: "2026-12-19"
+    severity: nit
+    description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
+    solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."

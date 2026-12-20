@@ -116,3 +116,8 @@ occurrences:
     severity: minor
     description: "My first Digest draft had four wrong claims and two misleading ones; only the fact-check caught them, costing a rewrite."
     solution: "Draft only what the PR diffs state; check counts of Skills and fix numbers against the diffs before writing."
+  - session: session_013zxzeQ9owfuzYwyWvfsHvK
+    date: "2026-12-19"
+    severity: nit
+    description: "Computed a wrong '37 hours' figure for the Karen reply outline; the blind reader caught it (61 hours)."
+    solution: "Compute durations from timestamps with date arithmetic in a command, not by hand."

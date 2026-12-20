@@ -51,3 +51,8 @@ occurrences:
     severity: moderate
     description: "Hand-wrote 14 observation notes of about 400 words from 14 long subagent hand-backs, the repeat moderate friction of the last two runs; one typo and one garbled phrase needed fixing."
     solution: "Ask each behaviour subagent in brief.md to end its report with a ready draft note for append-note, so the parent edits rather than rewrites."
+  - session: session_013zxzeS2m5bdSkr5abusVyT
+    date: "2026-12-20"
+    severity: moderate
+    description: "Hand-wrote 13 observation notes of 300-500 words from 13 subagent hand-backs, then reworded a 516-word one; the largest cost of the run, and a repeat across the last four audits."
+    solution: "End each behaviour brief with a ready draft note in the target format (kept as the audit-skills idea), so the parent edits instead of rewrites."
