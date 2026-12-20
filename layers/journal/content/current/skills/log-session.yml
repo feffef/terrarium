@@ -9,11 +9,11 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Every run produced a complete log that landed on main, and the in-review
-    then completed path works. The session id is still sometimes typed by hand
-    into commits, a gap a hook catches afterwards.
+    Reliably leaves a complete, honest log for every session, and the empty
+    rule-use loophole has not recurred. Session ids are still sometimes typed or
+    stubbed by hand, and the human-prompted kind cannot be checked from logs.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -896,3 +896,46 @@ observations:
       focus: kind against human prompts in transcripts, still unchecked, and the
       minor and nit frictions of runs with five or more frictions, which were
       scanned by keyword only.
+  - date: "2026-12-20"
+    note: >-
+      Audit of the 30 runs in the data file (12-17T02:06Z to 12-20T00:15Z) plus
+      one non-user, by a script that parsed all 31 logs from git show
+      origin/main at tip dd10260e9; every friction of the three moderate runs
+      was read and the rest keyword-scanned. No log was read end to end and no
+      transcripts were read. The data file lists no changes; the latest commits
+      to the Skill and log-session.ts are 5116c4b14 (12-11), fb80556e4 (12-10)
+      and 1df330176, all before the earliest run, so one text applies; role and
+      gist are current. No watchFor section. Delivery held in 30 of 30. Every
+      log is on origin/main with status completed, landedBy Stop, kind
+      autonomous and entrypoint remote_trigger, lists close-session and
+      log-session in skillsUsed, has a 6 to 16 word goal (the 16-word one is
+      session_013zxzeQ9owfuzYwyWvfsHvK) and a summary of 67 to 284 words; none
+      is in-review or stale. The 30 distinct PRs claimed (#4166 to #4215) all
+      appear in the 843 subjects of git log origin/main --since=2026-12-05. Each
+      main-agent ruleUse has exactly one entry per log (31 in all) with a
+      non-empty reported; the 165 empty reported lists belong to subagent
+      entries, which SKILL.md step 3 excludes, so the known reported-empty
+      loophole did not recur. In the 21 PR-listing runs the final log commit
+      landed 16 to 104 seconds after the last merge, so status stayed truthful;
+      the newest run, session_013zxzeP5xz5B8ikGGBm43kh, merged #4215 at
+      00:26:23Z and logged at 00:26:59Z. No revert in 14 days. The 35 deletions
+      under sessions since 12-17 are Digest archive moves; whether any was a run
+      log was not checked. Non-user ruled out: session_013zxzeSesUkYXFXCBAgF6Am
+      (12-15 visitor-loop) is completed, landed by Stop, lists close-session and
+      has SKILL.md in docsRead. No silent failure and no missed invocation.
+      Repeats: a hand-typed or stub session id in 2 of 30 logs (a made-up
+      placeholder in a commit draft that the commit-msg hook corrected, and a
+      subagent's append call with a stub id that failed); SKILL.md Recovering
+      the id covers only the log scratch. The skipped-and-disclosed bullet from
+      c43d380cc showed twice (a skipped glassbox-curate guide index read, and a
+      skipped ADR-0017 read a hook asked for), though causation cannot be
+      proved. The three moderate frictions are none about this Skill:
+      hand-writing 14 notes in two audit-skills runs, and the ledger prune
+      deleting accepted entries (#4119). Dispatch-read and placeholder guard
+      blocks on subagent briefs appeared in three runs and belong to hooks and
+      dispatch-subagents. Grade stays essential. Idea, kept for the fifth note
+      running: make log-session.ts --pending also print this session's id and a
+      ready Claude-Session trailer line from the hook's own source. Next focus:
+      kind against human prompts in transcripts (all 30 are autonomous by
+      entrypoint and summary only), and whether the archived logs since 12-17
+      included any run log.

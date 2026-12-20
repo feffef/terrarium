@@ -8,11 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Three visitors tour the site each run and one real bug reaches an issue.
-    Briefs are still assembled by hand, and the per-kind page cap starved a
-    visitor on a one-kind area.
+    Rotates through the Tenants on schedule and files measured, well-formed bug
+    issues, with retros now collected in each report. The pages list hides real
+    slugs, which cost a false finding, and issues sometimes lack an area label.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -904,3 +904,46 @@ observations:
       runs. Next focus: whether the 12-19 run (Tinkerfund) assembles briefs
       without placeholders, whether the cap is relaxed for a focus with one
       dominant kind, and rendered re-measures of #4174, #4156 and #4191.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzeQjB99rjPTkMCRNGA5, Journal), 12-18
+      (session_013zxzeSEtbdoi1h42V7m96y, Midden) and 12-19
+      (session_013zxzeSnhmcLpSPJdRxcqFE, Tinkerfund) runs; the subagent read all
+      three logs in full except the ruleUse blocks. Text in effect: 1e080f99
+      (12-17T02:24Z) landed before all three, so all ran on the retro-in-report
+      text; the per-page-kind crawl cap came with 926dc7c3d (merged as
+      0f4cb17c0, #4184, 12-18T02:22Z), so 12-17 predates it and 12-18 and 12-19
+      ran on it. Role and gist match SKILL.md. No watchFor and no non-users.
+      Rotation held: the shell formula gives 2, 3 and 4 for 12-17, 12-18 and
+      12-19, matching Journal, Midden and Tinkerfund. Delivery, by gh api: #4206
+      (12-19) is open with needs-triage and area:tinkerfund, session header on
+      line one, a measured table (13 px back-links, 20 px pledge links), sources
+      by file and line, and a fix; #4191 (12-18) is open with needs-triage and
+      no area label; #4174 (12-17) is open with an area label; #4156 (12-16)
+      also lacks one. None has a fix PR yet and all are one to three days old;
+      tap sizes were not re-measured. All three runs opened no PR and used
+      close-session and log-session. No silent failure and no missed invocation.
+      Findings: the same sub-24 px tap-target fault from #4150 is now filed
+      three times for different Tenants (#4174, #4191 and #4206, which cites the
+      others under Related), and the next Atlas or Blog run is likely to add a
+      fourth. The retro-in-report change works (two of two runs since, all three
+      retros returned; on 12-19 all three said NOTHING except asking for
+      concrete slugs). The context.ts pages list hides slugs in 3 of 3 runs
+      (12-17, 12-18, 12-19), and on 12-19 a visitor guessed /qa/gallery/cards,
+      which 404s, causing a false finding that the filter correctly dropped. The
+      cap starved the 12-18 editor, who spent its three-per-report allowance and
+      reached 6 pages (1 of 2 cap runs); 12-19 reported no cap complaint, so it
+      is untested there. A script left a literal BLOCK placeholder in two 12-18
+      briefs, pasted by hand; 12-19 was clean as far as its log shows. Repeats:
+      git before git-conventions.md in 3 of 3, GitHub before
+      github-integration.md once, the provenance guard blocking a body file
+      written in the same command in 2 of 3, missing area labels (#4191, #4156),
+      and no bug from the blind lens in any of the three runs. New nit: pnpm
+      build with run_in_background and a trailing ampersand tripped the
+      double-background guard on 12-19. The filter was sound: card title links
+      and a guessed slug were dropped, and two blind misreads were caught by
+      measurement. Grade stays routine. Idea, kept: have context.ts print one
+      concrete example URL per route pattern and list every page when a Space
+      has fewer than about 20. Next focus: re-measure #4174, #4191 and #4206 in
+      a rendered page, whether the next Atlas or Blog run relaxes the cap or
+      hand-builds briefs, and the 12-19 UI-tester and editor outputs.

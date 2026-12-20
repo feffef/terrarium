@@ -14,11 +14,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Files well-formed Seedlings on most runs. One run left four with placeholder
-    text and no repair, already tracked, and the checks that should catch such
-    bodies do not.
+    Files well-formed Seedlings from unfiled ideas and learnings, with filled
+    questions and real sources, and the last two runs were clean. Four Seedlings
+    from 12-17 still carry placeholder text, and its stop reason is never
+    logged.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -897,3 +898,46 @@ observations:
       and docs went through Read or Bash, the checks files' stop lines, a body
       search of the issues the owner declined, and whether the four 12-17
       Seedlings get repaired or green-lit with placeholders.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzeSH8XvjA1NphFVm3E6), 12-18
+      (session_013zxzeRfhZpJ2cK6bHDMLC9) and 12-19
+      (session_013zxzeRswWdtxtcCZLKpXZm) runs; all three logs were read in full,
+      along with SKILL.md and the Seedlings fetched with gh api. SKILL.md is
+      unchanged for these runs, so one text applies and role and gist were not
+      rechecked. The runs landed nothing in the repository, and the earlier note
+      found no harvest commit in 14 days. Watch for, graded. (1) Stop reason in
+      the log: failed, 3 of 3; no outcome names stopped: quota or list
+      exhausted. The outcomes (seven filed with 22 dropped, four with 17, four
+      plus the retro with 29) all sit under the quota of 10, so they fit an
+      exhausted list, but the checks files are in no log. The item's 30 clusters
+      checked is stale; SKILL.md no longer has that stop. (2) Seedlings exist
+      and are well formed: held for 12-18 and 12-19, failed and still unrepaired
+      for 12-17. #4208 to #4214 are open, uncommented, labelled ready-for-human
+      with an area label, titled Seedling:, with the session header on line one
+      and Harvested keys; the five product bodies have filled Open questions
+      (read for #4208, #4211 and #4212); every Sources line is a real .yml path;
+      53 entries as 40 ideas plus 13 learnings matches the log. #4175 still
+      reads 1. Which pages show it? b1.md0 and Sources b1.md2 (body lines
+      39-45), unchanged since creation, tracked in #4181; #4176 to #4178 were
+      not rechecked. (3) No whole issue-list read: couldn't tell; the logs show
+      55 Bash and four Read calls on 12-19, not what entered context. (4) No
+      duplicates: held on titles and bodies; #4208 differs from open #4087,
+      #4211 from #4118, and #4213 from #4137, #4103 and #4089. Not-planned
+      issues were again not body-searched. No new silent failure and no missed
+      invocation. The placeholder fault did not repeat on 12-18 or 12-19, so it
+      looks like a one-off, but the check-body gap that let it pass is unfixed.
+      New, 12-19 only: the run wrote its Unbuilt merges evidence before running
+      list-merges-since and corrected it, and mislabelled entries because Read's
+      line numbers sit beside harvest list's numbers, filed as retro Seedling
+      #4214. A learning says check-body accepts angle brackets inside backticks
+      that the guard docs say a single backtick does not protect (unverified).
+      Repeats: the provenance guard blocked a shell-variable body path in 3 of 3
+      runs, the most stable friction; git or GitHub docs read late in 3 of 3.
+      Yield was 6 of 28 clusters plus the retro, 4 of 21, and 4 of 33 plus the
+      retro. Grade stays routine. Idea, kept: make check-body reject
+      placeholder-shaped Open questions and Sources lines and any Sources
+      without a .yml filename, and add literal absolute path, one call per issue
+      to step 4. Next focus: whether the digest and docs went through Read or
+      Bash, the checks files' stopped lines, body search of not-planned issues,
+      whether #4175 to #4178 are repaired, and the 12-18 Seedling bodies.

@@ -11,11 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Turns repeated Frictions into merged fixes and notes, and the designed fixes
-    all landed. It picks some clusters without a stated reason and leaves a few
-    small repeated ones, though nothing serious was skipped.
+    Turns recurring frictions into merged fixes, and its designed picks all end
+    fixed, noted or issued. It still skips never-fixed entries without a stated
+    reason, and its default prune deletes protected entries each run.
 observations:
   - date: "2026-11-12"
     note: >-
@@ -915,3 +915,49 @@ observations:
       the survey agent's ranking and its parts (b) and (e), whether a build or
       review round is wasted on ledger-only follow-ups, and whether --candidates
       gained a licensed column.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzePzEV6tzh83yYnHbAi), 12-18
+      (session_013zxzeQSRa7rX29RbY99ybZ) and 12-19
+      (session_013zxzeRwsuAUiWk9iufCT3K) runs; all three logs were read in full
+      and the subagent rebuilt the ledger at survey commit c6c9eda02 with a
+      throwaway script, but the survey agent's own ranking is in no log.
+      SKILL.md last changed 12-13 (202dfc043, e8c9431bf), before all three runs;
+      role and gist were not rechecked (unverified, carried). Watch for, graded.
+      (1) Top-three rule, skip only for a stated reason: failed in part, repeat
+      of #4067. 12-19 picked five never-fixed entries and logged only "assessed
+      five never-fixed picks"; subscribe-pr-call-malformed (2 nits, never
+      designed) has the same profile as the picked deferred-tool-name-guessed
+      and stayed unpicked, as did run-timing-words-in-prose,
+      session-id-hand-typed and adr-read-after-edit (the last two have notes
+      dated the same day as their latest occurrence, so licence is uncertain).
+      Picks over six runs: 10, 7, 3, 2, 9, 5. The regression half held (#4198's
+      body lists the minor and nit ones). 12-17 and 12-18 are carried from
+      earlier notes. A comment with this evidence is on #4067. (2) Designed
+      clusters end fixed, issued or noted: held on 12-19.
+      glassbox-update-scout-reads-subjects-only has fixes pr 4199 (merged
+      02:35:48Z, text at the glassbox-update SKILL.md line 33), and the other
+      four carry 12-19 dropped notes with reasons; #4198 and #4200 merged.
+      Delivery: the 12-19 PRs match the log, and no revert since 12-17. No
+      silent failure and no missed invocation. Repeats: the default prune
+      deleted accepted, tracked or referenced entries and stripped back-links in
+      3 of 3 runs (#4119), including edit-leaves-contradicting-sibling and
+      proposal-criterion-not-asked on 12-19, restored by hand after a failed
+      ledger-content gate; the first survey dispatch was denied by a guard in 3
+      of 3; git or GitHub docs read late in 3 of 3; the provenance guard refused
+      a body path in 3 of 3; the survey confirmed only the ranked labels out of
+      40 or more asked for in 3 of 3 (93 candidates on 12-17); the survey brief
+      omits --surface for ledger-set --create (12-18, 12-19); SKILL.md still
+      says the survey needs tsx and the GitHub MCP tools, six notes running; two
+      code-review rounds on tiny edits on 12-17 and 12-19. New and minor: the
+      design brief assumes every pick gets a fix, so no-change picks lack a risk
+      template; verdict-line.ts prints only one of Reviewed or Own-read; brief
+      counts differed from entry file counts on 12-18. The earlier idea of a
+      licensed column in prune-friction-ledger.ts --candidates is unbuilt.
+      Durations were 2320 s with 10 Agent calls on 12-19, 1815 s on 12-18 and
+      1626 s on 12-17. Grade stays routine. Idea, kept: fix #4119 at the root so
+      the default prune skips accepted, tracked or ref-carrying entries and
+      keeps related links two-way; otherwise add the licensed column. Next
+      focus: the survey agent's ranking and parts (b) and (e), which no log
+      shows, and whether session-id-hand-typed and adr-read-after-edit were
+      licensed by session timestamp.

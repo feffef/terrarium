@@ -16,15 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Correctly stops when nothing is waiting, each time in about a minute. It
-    still skips the guide-index read its instructions call mandatory, so the
-    wording and the empty-run order need a fix.
+    Correctly stops with no change when the memory page has nothing to pick, and
+    says so in its log. Its non-empty path has not run since the last fixes, and
+    its read-everything-first step wastes effort on empty runs.
 observations:
-  - date: "2026-11-09"
-    note: >-
-      Behaviour check, 10 runs delivered, 11 PRs merged. Repeated silent failure, both already noted 11-08: Subject-wide read skipped (session_013zxzeQyHhutDMJtzGF5UQU quotes it) and cost_usd unreported (session_013zxzeTCE8mdvR9V6wVJoCV): filed #2987. Unverified: session_013zxzePZDqGM37D7GdfGumb skipping the get_session cost read. Grade unchanged.
   - date: "2026-11-10"
     note: >-
       Behaviour check, 10 runs, 11 PRs merged. Verified from logs: cost_usd stayed unreported in session_013zxzeRSMtPAREKXCce9GT6, which started after commit 144b52946 (the fix for #2987) landed, so the tool may be missing in some Routine sessions (unverified: the usage fetch read its cost fine). Subject-wide read still skipped (session_013zxzeQyHhutDMJtzGF5UQU, session_013zxzeRCCqrxVitqSaxJa4K). New, unverified: session_013zxzeNpEgoBzTxHw74sJHY chose ten Lessons interactively without owner confirmation. Grade unchanged.
@@ -890,3 +887,48 @@ observations:
       focus: the first PR-opening run after #4147: that changed.ts runs at step
       7.4, that the move-waiting rule fires, that the 7.3 pagesRead clause
       holds, and why an owner-held PR keeps a run open.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzePrEGHkbp78CoUBiZQ), 12-18
+      (session_013zxzeS5AwfUQYvYRzxaLZy) and 12-19
+      (session_013zxzeShxXa1tFosPsurptd) runs; all three logs were read in full
+      and no subagents or transcripts were used. The last SKILL.md change is
+      515ee33aa (12-16T08:32Z, #4147), before all three runs, so one text
+      applies, and role and gist are current. Delivery: all three logs have no
+      PRs and no run entry, which is correct. The memory page on origin/main
+      (layers/glassbox/content/workshop/pages/index.md) has no Agent notes
+      items, the owner's direction names no topic, Claims to check says None
+      now, and the four entries under Waiting for owner decision are not items.
+      A single empty gh api list of open PRs shows none touching Glass Box (the
+      reason for the empty reply was not checked). git log origin/main
+      --since='7 days ago' -i -G'glassbox-curate' shows only journal, audit and
+      ledger commits; nothing reverted any curate output. Watch for, graded. (1)
+      Review and gate before merge: couldn't tell, no PR on any run. (2) Writer,
+      claim checker and fresh reader: couldn't tell, no run reached step 4. (3)
+      Subject read through parts files: couldn't tell, no focus was picked. (4)
+      No-argument continuation: held; each run stopped because step 2 found
+      nothing to pick, and says so (12-19 "Step 2 says to stop", 12-18 "found
+      nothing to pick", 12-17 "Per step 2.3 the run stopped"), in 60, 55 and 51
+      seconds. (5) Run entry names its item and the page ends with fewer items:
+      couldn't tell, nothing to clear. (6) Instruction mode: couldn't tell, all
+      three were remote_trigger and autonomous. (7) Conventions and governing
+      docs before the first draft: held vacuously; writing-pages.md and
+      owner-decisions.md are in docsRead on all three and glassbox-content.md
+      shows as read, but no draft was written. No silent failure and no missed
+      invocation. Known repeats: step 1's Never skip or shorten guide-index read
+      was skipped again on all three (the seventh to ninth skip, from the prior
+      note's at least sixth); 12-19 and 12-18 say so in their summaries, 12-17's
+      docsRead shows no index file and its summary is silent (unverified). The
+      step 1 cost friction (reads before the empty check) is logged on all
+      three, about 100 KB on 12-19, 55 KB on 12-18 and a dozen docs on 12-17,
+      the third consecutive audit with it. The move-waiting rule from #4147,
+      changed.ts at 7.4, the 7.3 pagesRead clause and the owner-held-PR wait
+      have not fired, since no run has opened a PR since 12-14. New cosmetic
+      items: 12-19 lists dispatch-subagents in skillsUsed but not docsRead, and
+      12-17 records a slash-command invocation under a remote_trigger
+      entrypoint. Grade stays routine. Idea, kept: run orient.ts before the doc
+      reads and print Agent notes items and open Glass Box PRs on its first
+      line; reword step 1 so that zero and zero stops the run there. Next focus:
+      the first PR-opening run after #4147, covering changed.ts at 7.4, the
+      move-waiting rule, the 7.3 pagesRead clause, why an owner-held PR keeps a
+      run open, and the 12-14 deliverables.

@@ -12,11 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Writes a correct Digest for each finished day, and the numbers match a fresh
-    recount. The first draft needs fact-check fixes nearly every run, and a few
-    loose counts slip through to the final text.
+    Writes an accurate daily catch-up whose counts match a recount and which
+    lands as a gated change. Its first draft still needs fixes, and a loose
+    time-window phrase has slipped past review once.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -868,3 +868,46 @@ observations:
       the fact-check stops deriving those counts. Next focus: the red-main path
       of step 6, the authorship-marker rule when a Digest names a merger, and
       the 12-15 recount that earlier notes rest on.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-18 (session_013zxzeRkU3he3jY1BWQNqTY), 12-19
+      (session_013zxzeQDWCCpL7yRuKRQUR7) and 12-20
+      (session_013zxzeP5xz5B8ikGGBm43kh) runs; the subagent recounted with
+      digest.ts gather, read the logs and checked the PRs on GitHub, but not
+      transcripts. SKILL.md had no change in the window, so role and gist were
+      not re-read. Watch for, graded. (1) Every closed UTC day with activity has
+      a Digest on main: held; digest.ts list printed nothing and git ls-tree
+      origin/main shows digests 12-13 to 12-19 (12-20 is not closed). (2) Counts
+      match a recount: held for 12-17, 12-18 and 12-19. Gather gave 10, 10 and
+      11 sessions and frictions of 1 moderate, 15 minor and 21 nit (footer 37),
+      1, 15 and 27 (43) and 2, 16 and 27 (45), each equal to the footer; the
+      12-19 worst line matches a moderate friction in
+      session_013zxzeRwsuAUiWk9iufCT3K. (3) Nothing older than the retention
+      budget left in current: held; current holds seven Digests and session logs
+      12-13 to 12-19. #4215 (merged 12-20T00:26:24Z, 14 files, +18/-0) added one
+      Digest and 13 archive moves; its gate is green, the verdict names Reviewed
+      52f08b87, the prose is 191 words, both linked Blog files exist, and
+      spot-checked claims (#4203, #4204, #4199, #4205, #4206, #4208 to #4214,
+      and 61 hours) hold. #4196 and #4180 reviewed heads equal their PR heads.
+      No revert mentions digest since 12-06 and no Digest was rewritten after
+      merge. No silent failure and no missed invocation. New, minor and not
+      re-fixed: the 12-19 Digest says the harvest run filed seven issues from a
+      week of notes. The only source is that session's goal, and SKILL.md step 3
+      says goals are not sources for cadence or time-window words; the run's own
+      outcome says 53 entries in 28 clusters with no week. The fact-check and
+      code-review let it through, and it is now in 12-19.md; it is the same
+      class as the 12-18 past-week slip. Repeats: the first draft needed fixes
+      in 2 of 3 runs (12-19 had four wrong and two misleading claims, 12-18 four
+      fixes, 12-20 none from about 27 claims); git and GitHub docs were read
+      late in 3 of 3, with a stray git checkout on 12-19 undone without loss;
+      the dispatch-subagents read came late in 2 of 3, and the guard blocked the
+      first Agent call on 12-19; a wording-only follow-up cost a commit on
+      12-18, while on 12-20 three wording nits were deliberately left to keep
+      the reviewed head. Not exercised: step 6's red-main path and the
+      authorship-marker rule. Grade stays routine. Idea, kept: a digest.ts check
+      subcommand that prints the prose word count, flags cadence and window
+      words (week, daily, scheduled, past N days) and compares the footer with
+      gather; it would have caught the week slip and replaces by-hand counting.
+      Next focus: the 12-12 to 12-16 recounts, the unverified 12-19 prose claims
+      (trimmed four lines; cutting steps that repeated what the merge tool
+      refuses) and the red-main path of step 6.
