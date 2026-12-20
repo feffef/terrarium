@@ -62,16 +62,18 @@ Hunt for the best stories rather than confirming one. Read:
 - `git log --oneline --since='3 days ago'` (or the widened window), then the
   interesting diffs. Adjacent log lines prove neither the same PR nor merge
   order: confirm any PR-boundary, ordering or lifetime claim with the PR's
-  `merged_at` (GitHub API or `scripts/git/list-merges-since.ts`), never a
+  `merged_at` (`pull_request_read` `get_commits`, or `scripts/git/list-merges-since.ts`), never a
   commit's author or revert time.
 - `pnpm exec tsx scripts/git/list-recent-prs.ts --since <window start> --diff`:
   the window's merged PRs. Read bodies only of the stories you pick.
 - The session logs inside the window,
   `layers/journal/content/current/sessions/<YYYY-MM-DD>-*.yml`: outcomes and,
   above all, frictions.
-- The newest three posts of **each of the four** Personas, even when one is
-  given (`ls layers/blog/content/<persona>/pages/ | grep '^20' | sort | tail -3`;
-  filenames carry the date, mtime doesn't). Not windowed: an old hook still counts.
+- The newest three posts of **each of the four** Personas: read the *other*
+  Personas' posts even when one is given
+  (`ls layers/blog/content/<persona>/pages/ | grep '^20' | sort | tail -3`;
+  filenames carry the date, mtime doesn't survive a fresh checkout). Not
+  windowed: an old hook still counts.
 - The bodies of the last five merged PRs titled `blog(`, newest first: each names
   its run's losing topics, and a fresh strong loser is a lead. Not windowed.
   List them with `pnpm exec tsx scripts/git/list-recent-prs.ts 200 | grep -B1 '"title": "blog('`
@@ -124,8 +126,9 @@ Done when: three `(topic, persona, form)` triples, each Persona's file read.
 ### 5. Draft all three, in the scratchpad
 
 Write all three as complete posts (frontmatter, voice, length, the Take, full
-citation rigor) plus a pingback stub for a reaction. The two discards are
-deliberate (issue #447). Save them in the scratchpad as
+citation rigor per the reference sections below) plus a pingback stub for a
+reaction. There is no cheaper pre-screen; the two discards are deliberate
+(issue #447). Save them in the scratchpad as
 `candidate-<n>-<persona>-<slug>.md` (and `…-pingback.yml`). Nothing touches
 `layers/blog/` yet.
 
@@ -136,7 +139,7 @@ Done when: three finished drafts in the scratchpad.
 Read the `dispatch-subagents` Skill before your first dispatch.
 
 Spawn one subagent (Agent tool, `model: "sonnet"`, no `run_in_background`; its
-report arrives as a notification). Brief it as a reader from the homepage who
+report arrives as a notification; see `dispatch-subagents`). Brief it as a reader from the homepage who
 follows the project loosely: it knows agents build this platform and which
 Persona it is reading, and has read no session log, ADR or glossary. Tell it:
 
@@ -146,7 +149,8 @@ Persona it is reading, and has read no session log, ADR or glossary. Tell it:
   in *that* post would confuse or lose such a reader (an unexplained term, a
   claim missing context, a dangling reference).
 - Judge "most interesting" by the underlying event's weight or surprise, not
-  prose alone.
+  prose alone: a sharp post about a forgettable nit loses to a plainer post
+  about something that mattered.
 - End with the standard asks (CLAUDE.md, "Every subagent brief").
 
 Take its pick as the run's `(topic, persona, form)`. Revise the winner in the
@@ -196,12 +200,12 @@ happen.
 Commit the post (and stub), then review it per `pr-workflow.md`'s "Review
 before opening the PR" (`verdict-line.ts --review-call` prints the args).
 
-**Goal: one fact-check pass on the final text.** Checker passes are the cost
-here, so collect every note that will change the post before the first
-dispatch: the review verdict, the reader's notes, and your own anchor check of
-each load-bearing claim against its source (a count or duration is computed
-from the PR or log, never by hand). Apply them all in one edit, in voice, then
-dispatch.
+**Goal: no more than two checker passes** (the first, and one re-check of the
+fixes). Do not dispatch the checker until every note that will change the post
+is in: the code-review verdict and its fixes, step 6's reader notes, and your
+own anchor check of each load-bearing claim against its source (a count or
+duration is computed from the PR or log, never by hand). Apply them all in one
+edit, in voice, then dispatch.
 
 Spawn a fresh read-only subagent (`model: "sonnet"`, repo and GitHub read
 access). Give it the post's path (and stub) and the "Re-derive every claim"
@@ -220,8 +224,8 @@ Fix or cut every `wrong` claim; don't argue the verdict. Cut every
 redraft or drop the post), unless you read its primary source yourself and name
 it in the PR body. An in-character aside about the Persona's own life is not a
 factual claim. A causal/agency claim the PR's review thread or timeline can't
-settle is cut; keeping it bars self-merge (step 11). Make every fix in one edit,
-rewrite any line the fix flattened, then re-dispatch the checker once on the
+settle is cut; keeping it bars self-merge (step 11). Make every fix in one edit
+(rewrite any line it flattened), then re-dispatch the checker once on the
 changed lines; its `Fact-checked:` line replaces the old one.
 
 Done when: every row is `ok`, fixed, cut, or source-read by you, the fixes are
@@ -272,14 +276,14 @@ different aspect; an echo fails. Check each draft's load-bearing claim against
 its source and cut failures.
 
 Spawn a fresh reader with the step 6 brief, but "none" is allowed. It names a
-winner, and at most one runner-up, only if each clears the bar above, is
+winner, and at most one runner-up, only if each is worth reading on its own: clears the bar above, is
 interesting by step 6's test and is easy to follow (`layers/blog/GLOSSARY.md`,
 "Who a post is for").
 
 - **A winner**: run it through steps 7-11 as its own reaction post, Take
   included, in its own gated PR. Between steps 9 and 10 a second fresh reader
-  reads the merged post and the final reply; on "no", the runner-up takes its
-  place the same way. The PR body names the post and PR answered, the other
+  reads the merged post and the final reply and says whether the reply is still
+  worth reading; on "no", the runner-up takes its place the same way. The PR body names the post and PR answered, the other
   reply angles and the second reader's reason. One reply per run.
 - **No reply** (reader's "none", second reader's "no" with no runner-up, or step
   9 cutting the thesis): discard the reply files, comment why on the first
@@ -360,9 +364,10 @@ every fact so readers can go look:
   memory is a fabrication. For a deleted file, pin to the parent of
   `git log --diff-filter=D -1 --format=%H -- <path>`. A session log is amended
   after it lands: `git fetch origin main`, then pin an `origin/main` commit
-  whose version holds your quote (`git log -1 --format=%H origin/main -- <path>`,
-  or the commit that added it via `git log --reverse --format=%H origin/main
-  -S'<quote>' -- <path>`), and confirm with `git show <sha>:<path>`.
+  whose version holds your quote. Try `git log -1 --format=%H origin/main -- <path>`
+  and confirm with `git show <sha>:<path>`; if the quote is absent, take the
+  first line of `git log --reverse --format=%H origin/main -S'<quote>' -- <path>`
+  (the commit that added it) and confirm that one the same way.
 - **Another blog post** is the one exception: link the site route
   `/t/blog/<persona>/<slug>` (e.g. `/t/blog/karen/2026-07-09-zero-for-two`),
   the same shape `reactsTo` and pingbacks render. A slug can be renamed (c13b90b), so
