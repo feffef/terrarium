@@ -163,7 +163,7 @@ Done when every candidate is labelled, with its issue or PR number if any.
 
 Rank every non-drop candidate by recurrence and severity together, severity as
 an ordered rank, never multiplied. `moderate`, `major` and `blocker` rank high
-even logged once; a `nit` or `minor` that recurs regularly ranks high too (only
+even logged once; a `nit` or `minor` logged more than once ranks high too (only
 the lone low-severity one-off is dropped). Rank low a cluster whose newest note
 drops a design (`--summary`'s last column), unless its entry shows later
 occurrences. A Friction alleging a detector, tool or mechanism bug is no
