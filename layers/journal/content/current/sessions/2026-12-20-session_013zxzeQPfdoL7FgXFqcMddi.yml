@@ -1,0 +1,112 @@
+schemaVersion: 1
+session: session_013zxzeQPfdoL7FgXFqcMddi
+startedAt: 2026-12-20T08:46:08Z
+endedAt: 2026-12-20T08:47:02Z
+kind: autonomous
+goal: Scheduled Glass Box guide curation run
+status: completed
+outcome: Memory page had no backlog items, so the run stopped without a PR
+summary: Started by the glassbox-curate schedule (agent-initiated, no human prompt). Read the required docs, ran orient.ts and read the memory page. It has no items under Agent notes (owner's direction empty, Claims to check none); the Waiting for owner decision entries are not items and no PR of mine or others touches Glass Box. Per step 2 there was nothing to pick, so it stopped with no branch, PR or run entry. Page-check warnings exist (a 16-line excerpt, capitalised terms, Where next counts) but are not memory page items, so were left alone.
+prs: []
+docsRead:
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+skillsUsed:
+  - name: glassbox-curate
+    reason: scheduled run, found no backlog item
+  - name: dispatch-subagents
+    reason: step 1 required read
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions: []
+durationSec: 53
+models:
+  claude-sonnet-5-5: 21
+toolCounts:
+  Read: 8
+  Skill: 3
+  Bash: 5
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: read
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: changed nothing, no new work"
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: layers/glassbox/GLOSSARY.md
+gitBranch: claude/compassionate-bardeen-t6cmhu
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: glassbox-curate
+landedBy: Stop
