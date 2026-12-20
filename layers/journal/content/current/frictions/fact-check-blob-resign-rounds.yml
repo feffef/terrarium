@@ -18,11 +18,6 @@ fixes:
     date: "2026-12-18"
     summary: "blog-post step 9 now says to make every fix in one edit and re-dispatch the fact-checker once."
 occurrences:
-  - session: session_013zxzeQMbMxiQqL7Dd64Mqr
-    date: "2026-12-05"
-    severity: minor
-    description: "Edited the post after review findings, forcing the fact-checker to re-run twice and code-review to run on two heads; each re-check cost a subagent round."
-    solution: "Apply review findings once, together, before the fact-check, so the checker's blob stays final; blog-post step 9 could order review before fact-check."
   - session: session_013zxzeSTpU37km2jcGXpCeu
     date: "2026-12-10"
     severity: minor

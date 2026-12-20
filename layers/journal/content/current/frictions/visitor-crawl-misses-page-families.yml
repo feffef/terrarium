@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-18"
     summary: "visitor-brief caps the crawl at three pages of any one kind."
 occurrences:
-  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
-    date: "2026-12-05"
-    severity: minor
-    description: "context.ts prints campaign pages as '(+19 more pages)', so visitors scraped links to find them; the blind crawl capped at 18 pages never reached a campaign."
-    solution: "In .agents/skills/visitor-loop/visitor-brief.md tell visitors to include one page of each kind in a crawl, or list representative campaign URLs in context.ts."
   - session: session_013zxzeQjB99rjPTkMCRNGA5
     date: "2026-12-17"
     severity: minor

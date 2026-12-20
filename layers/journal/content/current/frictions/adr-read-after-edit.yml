@@ -16,11 +16,6 @@ notes: |-
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
 occurrences:
-  - session: session_013zxzeSjakf2xLCNBCEC7BG
-    date: "2026-12-05"
-    severity: nit
-    description: "Edited tests/README.md and journal GLOSSARY.md before the ADR-0004 and ADR-0008 reads their hooks demanded; both loaded only after the edit."
-    solution: "Load adr-0004 when reading tests/README.md, or accept the late read; the ADRs showed the edits were right."
   - session: session_013zxzeSZW2sAob3anTJKhbh
     date: "2026-12-06"
     severity: nit

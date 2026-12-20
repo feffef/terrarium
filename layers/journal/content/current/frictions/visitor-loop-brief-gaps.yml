@@ -28,11 +28,6 @@ fixes:
     date: "2026-12-08"
     summary: "Visitor context for the homepage focus lists each Tenant's entry page, not only /."
 occurrences:
-  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
-    date: "2026-12-05"
-    severity: nit
-    description: "Brief names launchChromium() but not its return shape, so the UI tester grepped chromium.ts to learn it returns a browser."
-    solution: "Add a six-line skeleton to docs/agents/verifying-ui-changes.md, or one line in visitor-brief.md."
   - session: session_013zxzeS3cveoroPaqPXVGAg
     date: "2026-12-06"
     severity: minor

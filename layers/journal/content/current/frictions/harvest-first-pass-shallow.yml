@@ -6,8 +6,6 @@ status: open
 related:
   - entry: harvest-list-read-cost
     rule: The harm is the token cost of reading the whole list.
-  - entry: harvest-open-verdict-before-source-read
-    rule: That entry is an open verdict written before the source sessions' logs were read, found late at step 4; here the pass was shallow, short or skipped a step.
 notes: |-
   2026-12-02 survey: RrwV (2026-12-01T17:06Z, minor) stopped clustering at 17 of 30 with the quota unfilled on its own judgement, after #3707 and #3750; open issue #3729 covers the free-text stop reason; status set to tracked.
   2026-12-09 survey: the Prune Trial was judged and deleted 2026-12-06 (commit 96b65d59d); ref now names the open issue #3729.

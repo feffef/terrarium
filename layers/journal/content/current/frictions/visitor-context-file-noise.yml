@@ -15,11 +15,6 @@ fixes:
     date: "2026-12-04"
     summary: "Visitor context file keeps the first 10 pages per folder and prints a count line for the rest"
 occurrences:
-  - session: session_013zxzeRsSkRVNJt7ZH2g4Mf
-    date: "2026-12-05"
-    severity: minor
-    description: "The ideas.ts list for the context file includes ideas the content already satisfies, so the editor re-checked pages to find which were stale."
-    solution: "Have .agents/skills/visitor-loop/scripts/ideas.ts or the Skill's context step mark ideas shipped before handing them to informed visitors."
   - session: session_013zxzeS3cveoroPaqPXVGAg
     date: "2026-12-06"
     severity: nit

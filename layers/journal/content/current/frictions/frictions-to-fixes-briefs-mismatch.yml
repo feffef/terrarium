@@ -50,11 +50,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeTJZswKa968XcX3N9L
-    date: "2026-12-05"
-    severity: minor
-    description: "survey-brief.md still tells the agent to load retired mcp__github__ tools via ToolSearch, and its {SCRATCH_DIR} placeholder collides with the dispatch placeholder guard when the brief is relayed."
-    solution: "Cut the ToolSearch line and say the scratch path once, without a placeholder, in survey-brief.md (entry frictions-to-fixes-briefs-mismatch, a regression)."
   - session: session_013zxzeSnHizkwLBirjYnGjb
     date: "2026-12-06"
     severity: nit
