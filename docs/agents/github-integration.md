@@ -122,7 +122,7 @@ Large results overflow your context. Keep them small and read every hit.
   "doorbell", `.github/actions/gate/action.yml`; none on a fork PR). A new PR
   shows no checks for minutes, so wait for the doorbell. Otherwise poll
   `get_check_runs` at agent-completion checkpoints, or with `send_later` when no
-  agent is running. Babysit cadence: step 3 of
+  agent is running. Babysit cadence: recipe step 3 of
   [`pr-workflow.md`](./pr-workflow.md).
 - **A conflicted PR gets no check runs.** If none appear, check the merge first
   (`git merge-tree`), not the gate.

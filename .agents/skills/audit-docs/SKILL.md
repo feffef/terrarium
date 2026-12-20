@@ -144,7 +144,7 @@ own inline check. A wrong finding acted on is new drift you wrote.
    loses or changes one, or is not shorter or plainer, is **WRONG**. For
    Mis-location, it first reads any originating issue or PR the doc names or
    implies; a placement stated there wins.
-3. Drop every WRONG; apply every CONFIRMED-BUT correction.
+3. Drop every WRONG; apply every CONFIRMED-BUT correction except one §4 step 1 sets aside.
 
 Done when every finding has a verdict, and every CONFIRMED(-BUT) one has an
 accurate `file:line`.

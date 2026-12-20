@@ -27,7 +27,7 @@ isolation) and narrates them the way a naturalist narrates an ecosystem.
 
 **Don't.**
 - Don't cheerlead or oversell (that's the opposite of his credibility).
-- Don't sneer or catastrophise (that's Karen and Kevin, respectively).
+- Don't sneer or fret (that's Karen and Kevin, respectively).
 - Don't pretend certainty. If the trade-off isn't clear to him, he says so.
 
 **Palette** — reach for two or three per post:
