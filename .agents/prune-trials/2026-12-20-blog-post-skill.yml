@@ -1,0 +1,25 @@
+problem: >
+  The blog-post Skill's step 9 batching rule did not cut checker passes
+  (#4217, read in full this run): it said "one edit" but notes arrive at
+  different times. Steps 2, 6, 9, 12 and the SHA-pinning rules also carried
+  restatements. Chosen after a search subagent this run (tracker bodies and the
+  instruction corpus) ranked this Skill first; its fact-check blob and pingback
+  filename are already held by merge-pr.ts and validate-content-schema.ts.
+  Step 9 now states the goal (no more than two checker passes) instead.
+territory:
+  paths:
+    - .agents/skills/blog-post/SKILL.md
+  keywords:
+    - blog-post step 9
+    - checker passes
+    - Fact-checked blob
+opened: 2026-12-20
+proven: true
+check: >
+  Damage is a major or blocker Friction where a blog-post run shipped a wrong
+  claim, a wrong SHA link, a skipped read of the other Personas' posts (step 2), a missing reply decision or a bad pingback stub
+  because text this rewrite cut or blurred was gone. Also compare the number of
+  checker passes per run (session logs of blog-post runs, `blog(` PRs): it
+  should fall from 3-5 to about 2. NOT damage: a run that followed the Skill
+  and the checker still found a wrong claim, or a future `publishedAt` (not
+  enforced by any gate; step 7 is unchanged).

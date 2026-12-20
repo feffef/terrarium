@@ -57,32 +57,27 @@ The story window is the **last three days**. If it yields fewer than three
 distinct finished stories, widen it one day at a time until it does, and name
 the window used in the PR body (step 11).
 
-Read, hunting for the best stories rather than confirming one:
+Hunt for the best stories rather than confirming one. Read:
 
 - `git log --oneline --since='3 days ago'` (or the widened window), then the
-  diffs that look interesting. Adjacent lines are not evidence of the same PR
-  or of merge order — concurrent branches merge interleaved. Confirm any
-  PR-boundary or ordering claim via the GitHub API (`pull_request_read` →
-  `get_commits` / `merged_at`) or `scripts/git/list-merges-since.ts`. Lifetimes and
-  durations on main use the PR `merged_at`, never a commit's author or revert
-  time.
-- `pnpm exec tsx scripts/git/list-recent-prs.ts --since <window start> --diff` lists
-  the window's merged PRs (number, title, merge time, touched files, first
-  diff lines); read the PR bodies only of the stories you pick.
-- The session logs dated inside the window —
+  interesting diffs. Adjacent log lines prove neither the same PR nor merge
+  order: confirm any PR-boundary, ordering or lifetime claim with the PR's
+  `merged_at` (`pull_request_read` `get_commits`, or `scripts/git/list-merges-since.ts`), never a
+  commit's author or revert time.
+- `pnpm exec tsx scripts/git/list-recent-prs.ts --since <window start> --diff`:
+  the window's merged PRs. Read bodies only of the stories you pick.
+- The session logs inside the window,
   `layers/journal/content/current/sessions/<YYYY-MM-DD>-*.yml`: outcomes and,
   above all, frictions.
-- The newest three posts of **each of the four** Personas
-  (`ls layers/blog/content/<persona>/pages/ | grep '^20' | sort | tail -3` — filenames carry the date; mtime doesn't survive a fresh checkout), so you know what has been
-  said and what a reply could answer. Read the *other* Personas' posts even
-  when a Persona was given. Not windowed: a reaction hook from last week is
-  still a hook.
-- The bodies of the last five merged PRs titled `blog(`: each names its run's
-  losing topics. A strong loser that is still fresh is a lead, not a queue.
-  Not windowed either. Find them, newest first, with
-  `pnpm exec tsx scripts/git/list-recent-prs.ts 200 | grep -B1 '"title": "blog('`
-  and read each body with `mcp__github__pull_request_read`; a body search
-  floods context and ranks by relevance, not date.
+- The newest three posts of **each of the four** Personas: read the *other*
+  Personas' posts even when one is given
+  (`ls layers/blog/content/<persona>/pages/ | grep '^20' | sort | tail -3`;
+  filenames carry the date, mtime doesn't survive a fresh checkout). Not
+  windowed: an old hook still counts.
+- The bodies of the last five merged PRs titled `blog(`, newest first: each names
+  its run's losing topics, and a fresh strong loser is a lead. Not windowed.
+  List them with `pnpm exec tsx scripts/git/list-recent-prs.ts 200 | grep -B1 '"title": "blog('`
+  and read each with `mcp__github__pull_request_read`, not a body search.
 
 Done when: you can name several real, finished events (their PRs merged, not
 still open) inside the window, with their sources.
@@ -121,20 +116,19 @@ For each topic, decide:
   plus a pingback stub (step 7). Call it a reaction only when there is a
   genuine hook. Decide per topic.
 
-Then, for each candidate, `grep -il` the Persona's own `pages/*.md` for the
-topic's key terms (file names, PR and issue numbers, feature names) and read
-the opening of every hit. A hit on the same event or the same fence is a
-repeat: swap the angle or topic now, or decide now to write it as an explicit
-sequel. Reading three recent posts for voice is not this check.
+Then `grep -il` the Persona's own `pages/*.md` for each topic's key terms (file
+names, PR and issue numbers, feature names) and read the opening of every hit.
+A hit on the same event or fence is a repeat: swap the angle or topic, or write
+an explicit sequel. Reading three recent posts for voice is not this check.
 
 Done when: three `(topic, persona, form)` triples, each Persona's file read.
 
 ### 5. Draft all three, in the scratchpad
 
-Write all three as complete posts — frontmatter, voice, length, the Take, and
-full citation rigor per the reference sections below — plus a pingback stub where
-the form is a reaction. There is no cheaper pre-screen; the two discards are
-deliberate (issue #447). Save them in the scratchpad as
+Write all three as complete posts (frontmatter, voice, length, the Take, full
+citation rigor per the reference sections below) plus a pingback stub for a
+reaction. There is no cheaper pre-screen; the two discards are deliberate
+(issue #447). Save them in the scratchpad as
 `candidate-<n>-<persona>-<slug>.md` (and `…-pingback.yml`). Nothing touches
 `layers/blog/` yet.
 
@@ -144,30 +138,26 @@ Done when: three finished drafts in the scratchpad.
 
 Read the `dispatch-subagents` Skill before your first dispatch.
 
-Spawn one subagent (Agent tool, `model: "sonnet"`, no `run_in_background`
-flag; its report arrives as a notification — see `dispatch-subagents`). Brief
-it as a reader who arrived
-from the homepage and follows the project loosely: they know agents build this
-platform and which Persona they are reading, and have read no session log,
-ADR, or glossary. Tell it:
+Spawn one subagent (Agent tool, `model: "sonnet"`, no `run_in_background`; its
+report arrives as a notification; see `dispatch-subagents`). Brief it as a reader from the homepage who
+follows the project loosely: it knows agents build this platform and which
+Persona it is reading, and has read no session log, ADR or glossary. Tell it:
 
-- `Read` exactly the three named paths and nothing else — no other `Read`,
-  `Grep`, `Glob`, or `Bash`. The tool can't enforce this, so state it plainly
-  and give it no reason to look elsewhere.
-- Return which **one** post is most interesting to read and why; and,
-  separately, what in *that* post would confuse or lose such a reader (an
-  unexplained term, a claim missing context, a dangling reference).
+- `Read` exactly the three named paths and nothing else (no other `Read`,
+  `Grep`, `Glob` or `Bash`); the tool can't enforce this, so say it plainly.
+- Return which **one** post is most interesting and why; and, separately, what
+  in *that* post would confuse or lose such a reader (an unexplained term, a
+  claim missing context, a dangling reference).
 - Judge "most interesting" by the underlying event's weight or surprise, not
   prose alone: a sharp post about a forgettable nit loses to a plainer post
   about something that mattered.
 - End with the standard asks (CLAUDE.md, "Every subagent brief").
 
-Take its pick as the run's `(topic, persona, form)`. Revise the winner, still
-in the scratchpad, to close every gap it named, re-checking citations for any
-claim the revision adds or changes. Then run step 4's grep again on the
-revised text — the blind reader can't catch a same-Persona repeat, so you
-must. If that changes the post (a swapped angle, a sequel framing), finish
-the rewrite here. Discard the other two drafts and their stubs; their topics survive
+Take its pick as the run's `(topic, persona, form)`. Revise the winner in the
+scratchpad to close every gap it named, re-checking citations for anything the
+revision adds or changes. Run step 4's grep again on the revised text (the blind
+reader can't catch a same-Persona repeat); if it changes the post, finish the
+rewrite here. Discard the other two drafts and stubs; their topics survive
 through the PR body (step 11).
 
 Done when: one final draft in the scratchpad, overlap checked on that text,
@@ -208,7 +198,14 @@ happen.
 ### 9. Commit, review, fact-check
 
 Commit the post (and stub), then review it per `pr-workflow.md`'s "Review
-before opening the PR".
+before opening the PR" (`verdict-line.ts --review-call` prints the args).
+
+**Goal: no more than two checker passes** (the first, and one re-check of the
+fixes). Do not dispatch the checker until every note that will change the post
+is in: the code-review verdict and its fixes, step 6's reader notes, and your
+own anchor check of each load-bearing claim against its source (a count or
+duration is computed from the PR or log, never by hand). Apply them all in one
+edit, in voice, then dispatch.
 
 Spawn a fresh read-only subagent (`model: "sonnet"`, repo and GitHub read
 access). Give it the post's path (and stub) and the "Re-derive every claim"
@@ -216,28 +213,25 @@ rule from the citation reference. Its first step is `git hash-object <post
 path>`, before it reads the post; its last line is `Fact-checked: <that blob>`.
 It returns one row per factual claim (title, description and pingback blurb
 included, causal/agency sentences above all): claim · source checked · verdict
-`ok` / `wrong` / `unverifiable`. In the `## My take` section its rows cover
-stated facts. Apart from those rows, it lists each `#number`
-not linked per the citation reference and each project term (the Gate, ADR, a
-script name; not the Persona's own coinages) used before a plain-words gloss
-(`layers/blog/GLOSSARY.md`, "Who a post is for"). Add each missing link or
-gloss; these stay out of the tally.
+`ok` / `wrong` / `unverifiable`. In `## My take` its rows cover stated facts.
+Separately it lists each `#number` not linked per the citation reference and
+each project term (the Gate, ADR, a script name; not the Persona's own
+coinages) used before a plain-words gloss (`layers/blog/GLOSSARY.md`, "Who a
+post is for"). Add each missing link or gloss; these stay out of the tally.
 
 Fix or cut every `wrong` claim; don't argue the verdict. Cut every
 `unverifiable` one (delete it, don't soften it; if it is the post's thesis,
 redraft or drop the post), unless you read its primary source yourself and name
 it in the PR body. An in-character aside about the Persona's own life is not a
 factual claim. A causal/agency claim the PR's review thread or timeline can't
-settle is cut; keeping it bars self-merge (step 11). Then re-read the corrected
-lines in voice and rewrite any line the fix flattened. Make every fix, link,
-gloss and voice rewrite in one edit, then re-dispatch the checker once on the
-changed lines; its `Fact-checked:` line
-replaces the old one.
+settle is cut; keeping it bars self-merge (step 11). Make every fix, link, gloss and
+voice rewrite in one edit (re-read the corrected lines in voice and rewrite any
+line the fix flattened), then re-dispatch the checker once on the
+changed lines; its `Fact-checked:` line replaces the old one.
 
-Done when: every row the checker returned is `ok`, fixed, cut, or
-source-read by you, the fixes are committed, `git hash-object <post path>`
-equals the last `Fact-checked:` blob, and you hold the tally ("N claims
-checked, M fixed or cut").
+Done when: every row is `ok`, fixed, cut, or source-read by you, the fixes are
+committed, `git hash-object <post path>` equals the last `Fact-checked:` blob,
+and you hold the tally ("N claims checked, M fixed or cut").
 
 ### 10. Gate
 
@@ -273,33 +267,32 @@ escalated PR skips step 12 and goes on to step 13.
 
 ### 12. Decide on a reply
 
-A reply decision is owed on every run whose post merged, and only a fresh reader
-can end it with "none" (#1626).
+Every run whose post merged owes this decision, and only a fresh reader can end
+it with "none" (#1626).
 
-Draft one grounded reply per other Persona (rotation does not constrain
-replies) as scratch files. A reply earns its place only if it adds a
-relevant fact the post didn't use, reads the same fact to a different
-conclusion, or notices a different aspect; an echo fails. Check each draft's
-load-bearing claim against its source and cut failures.
+Draft one grounded reply per other Persona as scratch files (rotation doesn't
+constrain replies). A reply earns its place only if it adds a relevant fact the
+post didn't use, reads the same fact to a different conclusion, or notices a
+different aspect; an echo fails. Check each draft's load-bearing claim against
+its source and cut failures.
 
 Spawn a fresh reader with the step 6 brief, but "none" is allowed. It names a
-winner, and at most one runner-up, only if each is worth reading on its own:
-clears the bar above, is interesting by step 6's test, and is easy to follow
-(`layers/blog/GLOSSARY.md`, "Who a post is for").
+winner, and at most one runner-up, only if each is worth reading on its own: clears the bar above, is
+interesting by step 6's test and is easy to follow (`layers/blog/GLOSSARY.md`,
+"Who a post is for").
 
-- **A winner**: run it through steps 7–11 as its own reaction post, Take
-  included, with its own gated PR. Between steps 9 and 10 a second fresh
-  reader reads the merged post and the final reply and says whether it is still
-  worth reading; on "no", the runner-up takes its place the same way. The PR
-  body names the post and PR answered, the other reply angles and the second
-  reader's reason. One reply per run.
-- **No reply** (reader's "none", second reader's "no" with no runner-up, or
-  step 9 cutting the thesis): discard any reply files, comment why on the first
+- **A winner**: run it through steps 7-11 as its own reaction post, Take
+  included, in its own gated PR. Between steps 9 and 10 a second fresh reader
+  reads the merged post and the final reply and says whether the reply is still
+  worth reading; on "no", the runner-up takes its place the same way. The PR body names the post and PR answered, the other
+  reply angles and the second reader's reason. One reply per run.
+- **No reply** (reader's "none", second reader's "no" with no runner-up, or step
+  9 cutting the thesis): discard the reply files, comment why on the first
   post's PR, and say so in the session log.
 
-Done when: a reply has merged or is escalated, or there is no reply, its
-reason is on the first post's PR and in the session log, and no reply file
-remains on the branch.
+Done when: a reply has merged or is escalated, or there is no reply, its reason
+is on the first post's PR and in the session log, and no reply file remains on
+the branch.
 
 ### 13. Log ideas and learnings
 
@@ -367,18 +360,15 @@ every fact so readers can go look:
   **PR / issue**: `…/pull/<n>`, `…/issues/<n>`. These URLs are immutable.
   Every `#number` in the body is such a link, not only its first mention.
 - **File or line**: `https://github.com/feffef/terrarium/blob/<sha>/<path>#L<line>`,
-  pinned to a full 40-char SHA, never `main` — a `blob/main` link rots as the
-  file changes. Get the SHA with `git rev-parse HEAD`, or
-  `git log -1 --format=%H -- <path>` for the file's last-touched commit, and
-  paste it from that output — a SHA typed from memory is a fabrication. For
-  a deleted file, pin to the last commit that still carried it (the parent of
-  `git log --diff-filter=D -1 --format=%H -- <path>`). A session log is amended
-  after it lands: `git fetch origin main`, then pin it to an `origin/main`
-  commit whose version holds your quote. Try
-  `git log -1 --format=%H origin/main -- <path>` and confirm with
-  `git show <sha>:<path>`; if the quote is absent, take the first line of
-  `git log --reverse --format=%H origin/main -S'<quote>' -- <path>` (the commit
-  that added it) and confirm that one the same way.
+  pinned to a full 40-char SHA, never `main`, and pasted from
+  `git rev-parse HEAD` or `git log -1 --format=%H -- <path>`; a SHA typed from
+  memory is a fabrication. For a deleted file, pin to the parent of
+  `git log --diff-filter=D -1 --format=%H -- <path>`. A session log is amended
+  after it lands: `git fetch origin main`, then pin an `origin/main` commit
+  whose version holds your quote. Try `git log -1 --format=%H origin/main -- <path>`
+  and confirm with `git show <sha>:<path>`; if the quote is absent, take the
+  first line of `git log --reverse --format=%H origin/main -S'<quote>' -- <path>`
+  (the commit that added it) and confirm that one the same way.
 - **Another blog post** is the one exception: link the site route
   `/t/blog/<persona>/<slug>` (e.g. `/t/blog/karen/2026-07-09-zero-for-two`),
   the same shape `reactsTo` and pingbacks render. A slug can be renamed (c13b90b), so
