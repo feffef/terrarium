@@ -9,15 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
     Reliably grades each Skill and lands its notes through a gated change.
-    Writing fourteen notes by hand is slow and has twice let a wrong grade
-    through, a gap a script check could close.
+    Hand-writing fourteen notes each run is slow and costly, a gap a ready draft
+    from each reviewer would close.
 observations:
-  - date: "2026-11-09"
-    note: >-
-      Behaviour check, 7 runs delivered, all PRs merged. Unverified: with the standing thread closed, step 4 gives no rule for a repeat finding; session_013zxzeSaEvHWNU8EdNqcqGG commented on closed #2607 and #2724 without setting needs-triage, session_013zxzeQAvRVQM2NhW8WWUPJ kept a note only. Idea: say what to do when the thread is closed. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 7 runs delivered. check-states --text skipped before filing #2987 (session_013zxzeTCierbbAWbnFNcAE5); 11-06 to 11-08 unverified. Orphan counts missing from the 11-08 summary view (repeat of 10-24, 10-25, 11-01; unverified). Grade unchanged.
@@ -876,3 +873,42 @@ observations:
       proposed it. Next focus: event order of the glossary read against the
       first Inventory edit, whether validate:content ran before the commit, and
       whether the append-note length rejection ever fires.
+  - date: "2026-12-20"
+    note: >-
+      Behaviour check of this Skill's own runs: session_013zxzePisWRKJoSK47mBaUP
+      (12-19, PR #4197) and session_013zxzeQacwUeMDzHTsh4mR2 (12-18, PR #4182),
+      both read in full by the subagent. There is no watchFor section, so
+      nothing was graded. Text in effect: both runs predate the only SKILL.md
+      change in the window, 6bc3accb6 (12-19T04:21Z), a one-line wording tweak
+      in step 5's missed-invocation bullet; the 12-18 run also predates
+      e034a9969, which touched only check-states.ts. The 12-19 run was graded on
+      the earlier text, and role and gist are current (the role is 47 words with
+      no ids). Delivery held. #4197 merged 12-19T01:03:09Z as 7d889f493 with 24
+      files, all under the skills and routines folders. A script over that
+      commit found 14 Skills with exactly one 12-19 note each, 405 to 494 words,
+      each ending Next focus; every auditSummary is dated 12-19 and runs 28 to
+      36 words; roles are 41 to 51 words; every stated grade matches its entry's
+      importance. No bare closure appears in today's notes, and the follow-up
+      7c41d37fe fixed that wording in close-session.yml only. #4182 merged as
+      c9ba8836c with follow-ups 2bf29c7c2 and 7d66bdc52. Nothing touched the
+      Inventory after the merge and no revert shows in two weeks of git log. No
+      new issue was needed; #4181, #4164, #4067 and #4122 stay open with
+      unchanged labels. Known repeats: hand-writing 14 notes from 14 hand-backs
+      was logged moderate in both runs, now the fourth consecutive run to record
+      it; git and GitHub docs were read after the first call (12-19 friction 3,
+      12-18 friction 4); check-states flagged ordinary prose on 12-19
+      (closed-as-not-planned next to an open number), while the 12-18 flag came
+      from a sed slip; the provenance guard blocked a shell-variable body path
+      on 12-18; two code-review rounds on 12-19 and three on 12-18. New nits,
+      one each: a made-up session id in a commit-message draft on 12-19, and a
+      merge-pr.ts own-read refusal on 12-18 because the review-fix commit
+      changed 10 files against a cap of 2. Unverified: the claim that Seedlings
+      #4175 to #4178 hold placeholders (a crude regex found none; #4181 carries
+      it), and the step 3 signals, which are the runs' own claims. No silent
+      failure and no missed invocation. Grade stays routine. Idea, kept: end
+      each behaviour brief with a ready 300 to 500 word draft note whose Focus
+      becomes Next focus, so the parent edits instead of rewrites; it needs no
+      new script. Next focus: whether the glossary and ADR-0015 reads came
+      before the first Inventory edit (event order), whether validate:content
+      ran before the commit on 12-18, and whether the append-note length
+      rejection ever fires.

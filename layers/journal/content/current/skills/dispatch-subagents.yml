@@ -8,15 +8,12 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Dispatched work lands and nothing is stranded. Its read-first guard still
-    blocks the first call in many runs, and the fallback for refused builders is
-    hard to find under the current heading.
+    Briefs and worktree isolation hold and no work was left stranded in the
+    window. Its read-first guard still blocks first dispatches, and the
+    isolation and cross-session sections cannot be graded from logs.
 observations:
-  - date: "2026-11-09"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged, no stranded worktree. Unverified weak signals: a brief with a literal @@GROUP@@ placeholder slipped past the section 3 re-read rule (session_013zxzeSZva1TWwL6nLdEnUa, cost one resume), and six writers ran on an unpiloted brief (session_013zxzeQaeB8hhL2FFfcQhv7, moderate friction; it proposed a pilot step). Escalate on a repeat. Grade unchanged.
   - date: "2026-11-10"
     note: >-
       Behaviour check, 10 runs; no stranded worktrees, no reverts. Self-logged gaps: CLAUDE.md every-brief asks left out (session_013zxzeNjRy7tpoybG6YTUM6, session_013zxzePitVv4rX66ZhZa4kw; same family as #2911), save-handback skipped for 7 subagents (session_013zxzeNd2Ethpd3anqbmpkr). The read-first guard blocked the first Agent call in 5 more sessions. Grade unchanged.
@@ -914,3 +911,45 @@ observations:
       under a heading that says never re-dispatch. Next focus: sections 2 and 7
       and the entry.json truncation from raw events, and whether a Skill-tool
       load clears the read-first guard.
+  - date: "2026-12-20"
+    note: >-
+      Audit of 25 runs from 12-17T02:06Z to 12-20T00:15Z and 13 sessions that
+      did not use the Skill, by a field extractor over the session logs plus git
+      and git worktree; no raw events were read, so run-level claims are
+      self-reported. SKILL.md changed once in the window (f7ebb21a0, merge
+      ab7d23785, 12-17: simple became small in section 3), with no behavioural
+      effect; two runs predate it. Role and gist are current
+      (dispatch-subagents.yml lines 3-9). No watchFor section. Delivery held:
+      the distinct PRs the runs claim (#4166 to #4168, #4169 to #4173, #4180,
+      #4182 to #4190, #4196 to #4205, #4215) each appear in git log origin/main
+      subjects; git worktree list shows only the main checkout, so nothing is
+      stranded; no revert in git log since 12-06. Non-users, all ruled out: 11
+      ran zero Agent calls (six harvest, four glassbox-curate, one
+      dependabot-sweep), and the other two (12-13 and 12-15, PRs #4093 and
+      #4120) dispatched with SKILL.md in docsRead and delivered. No missed
+      invocation and no new silent failure. Repeats, counted from log fields:
+      the dispatch-read guard denied a first dispatch in 5 of 25 runs (three
+      from a placeholder name written in prose), concentrated in
+      frictions-to-fixes (3 of 3 runs) and digest (1 of 3); SKILL.md is absent
+      from docsRead in 16 of 25 runs although every run lists the Skill, so
+      whether a Skill-tool load clears the guard stays unresolved (inferred);
+      two runs (session_013zxzeQacwUeMDzHTsh4mR2 and
+      session_013zxzePisWRKJoSK47mBaUP) hand-wrote 14 notes from hand-backs, the
+      third audit in a row; a prose fix after review or fact-check forced
+      another pass in six runs; wrong or unchecked subagent claims appeared in
+      three (nine of ten Coherence findings WRONG on 12-18, four WRONG on 12-19,
+      a digest draft with four wrong claims); Scout agents that read only
+      subjects and stats appeared on 12-17 and 12-18, and after the
+      glassbox-update fix (#4199) the 12-19 Scout reported 11 of 11 shas, which
+      suggests a precise brief works; briefs with a literal placeholder left in
+      appeared in four runs. New: no SendMessage refusal is logged in any of the
+      25 runs, although SendMessage was used in four and two runs resumed a
+      builder after review; whether those builders were isolated is unverified,
+      so section 6's fallback stays untested. Sections 1, 2 and 7 cannot be
+      graded from logs, since no run records an isolation choice, a grilling or
+      a cross-session exchange. Grade stays essential. Idea, kept: in section 3
+      add that a pool of five or more agents ends each brief with a ready draft
+      in the target format and its hand-backs are read with save-handback.ts,
+      not retyped. Next focus: sections 2 and 7 from raw events (worktree
+      isolation, SendMessage exchanges), whether the resumed builders were
+      isolated, and whether a Skill-tool load clears the dispatch-read guard.

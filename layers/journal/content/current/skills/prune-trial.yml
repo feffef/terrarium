@@ -12,11 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Judges each trial on time and backs its verdicts with measured rates. Its
-    search still ranks candidates on text it has not read, and can pick a file
-    that was recently pruned.
+    Judges its trials on time and checks each prune against the pinned commit,
+    and its merged cuts have stood. It still re-prunes files judged held days
+    before and ranks candidates without reading their issue bodies, tracked in
+    an open issue.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -930,3 +931,48 @@ observations:
       in the last 30 days, held or restored. Next focus: the 12-17
       probe-versus-proven timing (27 s against 122 s) and the quality of the
       environment-caveats verdict due 12-21.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzeQmCvndWY6b4BsuLu1), 12-18
+      (session_013zxzeNwSmjD2eU8hRRXNc5) and 12-19
+      (session_013zxzeQTGRaN3c45d71vxpK) runs; the subagent read all three logs
+      (12-17 and 12-18 to line 75 plus subagent rows), the three trial files and
+      PR #4205. The Changes list touches SKILL.md: 926dc7c3d (12-18T02:22Z)
+      added the read-bodies and skip-restored-prune clause (SKILL.md line 76),
+      which applies to 12-18 and 12-19. Role and gist were not rechecked.
+      validate-prune-trials.ts prints PASS. Watch for, graded. (1) No open trial
+      left unjudged past its window: held, 3 of 3. 12-17 judged
+      github-integration (8e7cf0a43), 12-18 judged pr-workflow (80f7d8e69,
+      #4190), and on 12-19 nothing was judgeable; the PR says guards and
+      environment-caveats fall due 12-20 and 12-21 (from the PR body, not
+      re-derived). (2) Probe on the pinned post-prune commit, or proven false:
+      held on 12-19 (prune bdd4831bb at 13:11:54Z, proven 89114a720 at
+      13:13:12Z, probe row 14 s, and git diff bdd4831bb origin/main for
+      pr-workflow.md is empty). On 12-18 the probe row is 11 s and the prune
+      80f7d8e69 was proven by 654e449ce, but a3b51c50d restored three qualifiers
+      after the probe, so probed and shipped text differ. On 12-17 the evidence
+      is contradictory: proven at 13:12:01Z, but the log's probe row of 122 s
+      could not have returned before about 13:13:36Z (n=1 across three audits).
+      (3) No new trial's territory overlaps one open at run start: held by path.
+      New finding, silent failure: on 12-19 the run re-pruned
+      docs/agents/pr-workflow.md one day after the 12-15 trial on it was judged
+      held and deleted (#4190). The ledger entry prepush-gate-review-skipped
+      records four earlier pr-workflow prune verdicts
+      (frictions/prepush-gate-review-skipped.yml lines 22-25); the judgement was
+      3 of 114 before and 0 of 25 after. The fifth prune cut only 4 lines net
+      (#4205: 11 added, 15 deleted, merged 12-19T13:21:09Z), and the run's own
+      friction says only single-bullet rules or already-pruned text remained.
+      The new clause did not catch it because it skips only restored prunes, and
+      these were held. Filed as #4216 with the idea of skipping any file judged
+      in the last 30 days. Repeats: the search subagent ranked on bodies the
+      orchestrator did not read in 3 of 3 runs (the clause did not help on 12-18
+      or 12-19; #4205 admits not reading #3407 and #3483); a late git or GitHub
+      doc read on 12-19; code-review called without the head sha on 12-19; the
+      first prune dropped qualifiers that only review caught on 12-18. No
+      revert: #4173, #4190 and #4205 are merged and git log --since=14.days -i
+      --grep=prune shows none. No missed invocation. Grade stays routine. Idea,
+      kept: have the search brief run git log on the trials folder plus the
+      ledger notes and skip files judged in the last 30 days and candidates with
+      under about 60 removable words. Next focus: the environment-caveats
+      verdict due 12-21 (friction-rates figures), the guards-doc verdict due
+      12-20, and whether the 12-20 run avoids pr-workflow.md.

@@ -8,11 +8,11 @@ role: >-
   stale, and lands a self-merging PR once they are re-checked. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Re-pins and checks the guide pages correctly, with the right pages chosen
-    and minimal edits. Its scout check looks shallow, and the page readers cost
-    many tokens when they find nothing.
+    Keeps the Glass Box guide pages in step with main, with the right pages
+    re-checked each week and findings fixed or flagged in the pull request. Its
+    role text omits the page rotation, and some checks rest on code comments.
 observations:
   - date: "2026-11-10"
     note: >-
@@ -892,3 +892,48 @@ observations:
       the Scout's real commit range and read depth from a transcript, the
       page-checks --long output, and whether the step 2 script's excerpt-drift
       gap is real.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzeP17HqnnzxegZq7sJn, #4170), 12-18
+      (session_013zxzePW8Yacdvqwep2aVcR, #4188) and 12-19
+      (session_013zxzeQmhSkJhwLrfMqgPQR, #4202) runs; the 12-19 log was read
+      whole, the other two for header, frictions and the subagent table, and no
+      transcripts were read. One SKILL.md change landed in the window, 91072ddfe
+      (#4199, 12-19T02:35Z): before it the Scout read every commit, after it the
+      Scout runs git show over the sha list of git rev-list --no-merges
+      <rev>..<commit> excluding the journal, returns how many shas it read, and
+      none is accepted only if that equals the same command's count (SKILL.md
+      lines 29-40). The 12-17 and 12-18 runs started before it and were graded
+      on the old text; 12-19 used the new one. The role in glassbox-update.yml
+      covers the sync, re-pin, flags, PR, Scout and Routine but omits the
+      rotation, a gap earlier notes already name; otherwise current. The Skill
+      is disable-model-invocation, so a missed invocation is impossible. No
+      watchFor section. Delivery on 12-19 held and was verified. #4202 merged
+      12-19T07:50:00Z as e9ce314fc (one commit 72f523a45, 89 files, +186/-186).
+      Its body states the Scout line read 11 of 11 shas, the flagged pages, the
+      five full checks, Long lessons none and the checks run. Exactly five dates
+      moved to 2026-12-19: nuxt-vue/80.hydration and skill-pack/10, 20, 30 and
+      40. The subagent recomputed the rotation from the pre-merge file (88 rows,
+      88 guide pages) and found the same five. The Scout count matches git
+      rev-list (11 shas). Whether the Scout opened each diff is unverified: nine
+      tool calls in 35 s could still cover 11 diffs by batching. Two false
+      claims were fixed on main (installed-skills line 71 on computedHash, and
+      engineering-skills line 45 on the code-review entry). 45e4376ab, 6ebdb8eb2
+      and 72f523a45 are on origin/main and nothing reverted them. No silent
+      failure and no missed invocation. New and minor: a wrong comment at
+      scripts/gate/validate-skills-lock.ts lines 19-22 (computedHash called the
+      hash of the upstream source) had been copied into a page; it is still
+      wrong on 0ac61c786 and the run correctly left it to a human and noted it
+      in the PR body. Repeats: guard blocks on 12-18 (trailing ampersand with
+      run_in_background, and a provenance block on a body written in the same
+      command) and 12-19 (both, plus code-review without the head sha); the
+      12-17 log says all 93 entries where the file has 88; scoped reader cost
+      was lower on 12-19 than the roughly 550k tokens of 12-17. The three
+      earlier runs had a shallow Scout (17 to 19 s, six or eight calls); 12-19
+      reported a matching count and logged no such friction. A nit: the rotation
+      has no command, so a shell one-liner failed on quoting on 12-19. Grade
+      stays routine. Idea, kept: add a rotation flag to glassbox-update.ts that
+      prints the five oldest-checked pages, undated first and ties by path, and
+      have step 5 use it. Next focus: whether the Scout opens each diff after
+      #4199 (needs a transcript of its calls), the page-checks.ts long output,
+      and the step 2 excerpt-drift gap.

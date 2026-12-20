@@ -12,15 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-19"
+  date: "2026-12-20"
   text: >-
-    Keeps the docs true to the code and its fixes keep every rule they touch.
-    Its checker is wrong often, and findings it cannot settle are not always
-    reported to the owner.
+    Keeps the docs true to the code, and its fixes still keep every rule they
+    touch. Its checker is wrong often, and a finding it cannot settle is not
+    always reported to the owner.
 observations:
-  - date: "2026-11-09"
-    note: >-
-      Behaviour check, 7 runs delivered. Unverified: session_013zxzeRYiNjyrjrq8JVWSuu (11-07) log read in-review after its PR merged, so the re-close on merge did not happen; the Stop-hook stale-log flag (797a8a599) landed that day. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 7 runs delivered. session_013zxzeRYiNjyrjrq8JVWSuu (PR #2921) log still says in-review though the PR merged; the stale-log Stop hook landed after it, so not issued. Grade unchanged.
@@ -896,3 +893,43 @@ observations:
       Next focus: the checker's per-finding reasoning behind the WRONG verdicts,
       which no log records, and whether reviewers B and C see the pasted skip
       list.
+  - date: "2026-12-20"
+    note: >-
+      Audited the 12-17 (session_013zxzeQB8KpcUMNzc5HV5dc), 12-18
+      (session_013zxzePasndHU3CQY3k6GtF) and 12-19
+      (session_013zxzeS2L3bWEnBWMvMBaTx) runs from the logs, gh api and git; the
+      subagent read all three logs and SKILL.md in full and no transcripts.
+      SKILL.md last changed in b515f1b93 on 12-12, before every run, so the disk
+      text applied; role and gist were not re-read since no change touches them.
+      Watch for, graded. (1) The Covered line lists only areas read in full:
+      couldn't tell for the eleventh audit running, because none of the three
+      logs has a Covered line and SKILL.md asks only for the Live files it did
+      not read (lines 64-65); the owner can retire the item. (2) No merged fix
+      dropped a rule, condition or exception: held in all three. The 12-19 PR
+      #4201 (merged 12-19T04:21:42Z, 3 files, head 27a7b3e8c) removed the
+      fabricated-line incident from the code-review role but kept the advice to
+      verify cited lines, and its writing-pages rewrite keeps the same rule; the
+      incident text is still in history. (3) Human-merge fixes go in the
+      escalation PR: held vacuously, since none of the three PRs touched a
+      Human-only path. Delivery: #4201, #4187 (12-18, one glossary line) and
+      #4169 (12-17, one line in dispatch-subagents) all merged with verdict
+      comments naming the reviewed head, and the 12-19 body quotes the four
+      dropped findings with reasons, which is step 4.1 working. No revert in two
+      weeks. No silent failure and no missed invocation. Repeats: the
+      hook-demanded ADR reads came after the edit on 12-19 (3 of 3) and 12-17 (2
+      of 2); the checker called 4 of 7, 10 of 12 and 5 of 8 findings wrong on
+      12-19, 12-18 and 12-17; the first code-review call lacked the head sha;
+      the provenance guard blocked a same-call body file on 12-18. The Freshness
+      reviewer returned nothing for the third run running. UNSETTLED findings
+      stay undefined in SKILL.md: the two from 12-18 (clear-backlog section 3
+      and frictions-to-fixes section 2) sit in the log summary only, which is
+      the shape of #4122. Open prune trials exist for guards,
+      environment-caveats and pr-workflow; none of the three PRs edited them,
+      but the logs do not show whether reviewers were told to skip trial text.
+      Grade stays routine. Idea, kept: define UNSETTLED in step 3 and have step
+      4.1 quote every unapplied or unsettled finding in the PR body, dropping
+      the Covered-line item; the evidence is #4201's quoting pattern against
+      12-18's log-only items. Next focus: the checker's per-finding reasoning
+      behind WRONG verdicts (unlogged), whether reviewers B and C actually
+      receive the pasted skip list, and whether 12-18's unsettled items reached
+      its PR body or an issue.
