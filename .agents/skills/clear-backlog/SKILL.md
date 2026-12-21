@@ -166,7 +166,7 @@ a plain `Agent` with the same message, the branch's `entry.json` (in its folder
 under `<dir>`; the builder adds `worktree` last), any later `answer`, `dir`,
 this session's id and, for a reviewer, its findings file. Tell it to read
 `.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
-`reviewPrompt()` (a reviewer) as if called with that entry and `args`.
+`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes that role from then on.
 
 Act on each branch's `status`:
 
@@ -289,8 +289,9 @@ less reliable, and the one change you would make, naming its home file; or
 and where it only re-found small things. Give each claim its source or mark it
 unverified. Add one line on what worked well and should stay."
 
-Keep the reviews as a safety net: a cut needs evidence that the step caught
-nothing that mattered. Record the replies and your own findings as Frictions in
-the session log, nowhere else.
+Weigh the workflow's efficiency with the reviews kept as a safety net: a cut
+needs evidence that the step caught nothing that mattered. Record the replies
+and your own findings as Frictions in the session log, nowhere else;
+`frictions-to-fixes` picks them up.
 
 **Done:** the retro replies and your findings are in the log's Frictions.

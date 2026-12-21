@@ -12,7 +12,7 @@ territory:
   keywords:
     - clear-backlog
     - interaction phase
-    - SendMessage fallback
+    - plain `Agent` fallback
 opened: 2026-12-21
 proven: true
 check: >
@@ -22,5 +22,5 @@ check: >
   lost a resumable agent with no plain-Agent fallback, or sent a mis-formed
   `args`/missing `session`. NOT damage: skipped subscribe or close-session
   (held by Stop hooks, unchanged text) or a gap in text left unchanged.
-  Compare the share of sessions in clear-backlog-chat-rules-slips and
-  clear-backlog-workflow-prompt-gaps before and after landing.
+  Compare the share of sessions in clear-backlog-chat-rules-slips
+  before and after landing.
