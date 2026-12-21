@@ -1,0 +1,26 @@
+problem: >
+  clear-backlog SKILL.md kept restating how to wait on the owner, how to
+  dispatch workflows and how to resume agents (#3824, #4121 record its
+  PR-open and close-session steps being skipped; the Stop hooks
+  pr-subscribe-stop.ts and merge-close-stop.ts now enforce them). Preamble,
+  workflow-dispatch and resume/fallback prose tightened; every step, section
+  number and rule kept. Chosen after a search subagent this run read tracker
+  issue bodies and ranked it first. Not read by this run: #4164's body.
+territory:
+  paths:
+    - .agents/skills/clear-backlog/SKILL.md
+  keywords:
+    - clear-backlog
+    - interaction phase
+    - SendMessage fallback
+opened: 2026-12-21
+proven: false
+check: >
+  Damage is a major or blocker Friction where a clear-backlog run skipped a
+  step the tightened text dropped or blurred: waited on the owner without a
+  push notification, resumed an agent mid-run (two writers in one worktree),
+  lost a resumable agent with no plain-Agent fallback, or sent a mis-formed
+  `args`/missing `session`. NOT damage: skipped subscribe or close-session
+  (held by Stop hooks, unchanged text) or a gap in text left unchanged.
+  Compare the share of sessions in clear-backlog-chat-rules-slips and
+  clear-backlog-workflow-prompt-gaps before and after landing.
