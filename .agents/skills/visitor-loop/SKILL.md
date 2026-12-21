@@ -70,12 +70,9 @@ Then dispatch three read-only subagents **in one message**, all with
 | content editor | informed | Wording that is unclear, wrong or out of voice; thin or missing pages; entries the area should have. |
 | UI tester | informed | Broken links and controls, errors, empty or stuck states, layout faults, keyboard and screen-reader access; one screenshot of each kind of page at 390px. |
 
-Each gets [`visitor-brief.md`](visitor-brief.md) verbatim, keeping only its
-access block, with the URL, the focus's entry path and note (blank if none),
-its lens row, the context file's path (informed only), a scratch directory
-and a script directory (`.throwaway/visitor-blind/`, `visitor-editor/` or
-`visitor-ui/`, as absolute paths) unique to that visitor filled in. The blind visitor gets nothing else: no
-context file, no hints, no past findings. Note each visitor's agent id, to
+Fill the three briefs (blind gets no context file, no hints, no past findings):
+`pnpm exec tsx .agents/skills/visitor-loop/scripts/fill-brief.ts <focus> --url <URL> --context <file> --out <scratchpad>`
+prints their paths. Dispatch each visitor with: read <path> in full and follow it exactly. Note each visitor's agent id, to
 resume a stalled one with `SendMessage`, never by re-dispatching. Done when all
 three reports are in.
 
