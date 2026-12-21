@@ -1,0 +1,249 @@
+schemaVersion: 1
+session: session_013zxzeRLvDEZPaLZxpUKQCW
+startedAt: 2026-12-21T11:07:38Z
+endedAt: 2026-12-21T11:18:48Z
+kind: autonomous
+goal: Write one Kevin blog post from the last three days of repo activity
+status: in-review
+outcome: Kevin post on the merge script's close-session guard is in PR 4250, gate green, awaiting CI and merge
+summary: "Scheduled blog-post Routine run, agent-initiated with no human prompt. Rotation left only Kevin eligible. I drafted three Kevin candidates (the close-session merge guard from PR 4245, the visitor-loop fill-brief script with the glassbox rotation helper, and the tap-area padding trick), had a blind sonnet reader pick the guard post, then revised it for the reader's gaps (glosses, why logs matter, cut dangling references). The code-review round and a fact-check pass found real slips of mine: a 'from 4146 to 4148' range that held three numbers, an unsupported 'scheduled, nobody watching' gloss for clear-backlog, and a limit attributed to the PR body that came from a triage comment. All fixed, re-checked once, gate passed, PR 4250 opened and subscribed. Merge and the reply decision (step 12) still follow in this session."
+prs:
+  - "4250"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled task itself
+  - name: code-review
+    reason: review of the post before the PR
+  - name: dispatch-subagents
+    reason: read before the blind reader and fact-checker briefs
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Made several gh api calls for PR facts before the hook told me to read docs/agents/github-integration.md first.
+    solution: Read github-integration.md when CLAUDE.md's first-GitHub-operation trigger applies, before any gh api call.
+    severity: nit
+  - description: First code-review Skill call and first PR-body gh api call were blocked by guards (missing head sha in args; body file not yet written).
+    solution: The blog-post Skill could say to paste verdict-line.ts --review-call whole and to write the PR body with Write first.
+    severity: nit
+  - description: I typed a wrong session id in the commit trailer and the commit-msg hook silently corrected it; I only noticed by reading the log.
+    solution: Omit the trailer from commit messages and let the hook add it.
+    severity: nit
+  - description: My first final draft shipped with a 'from 4146 to 4148' range listing four PRs and a clear-backlog 'scheduled' gloss that nothing supported; reviewers caught both.
+    solution: Anchor-check each count and gloss against its source before the first review, as step 9 says, not after.
+    severity: minor
+durationSec: 669
+models:
+  claude-sonnet-5-5: 91
+toolCounts:
+  Bash: 35
+  Read: 4
+  Agent: 5
+  Skill: 4
+  Write: 2
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/kevin/pages/2026-12-21-the-merge-script-now-reads-the-agents-transcript-before-it-merges.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened and subscribed to the PR myself
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: closed the session via close-session
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: provenance header on the PR body
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: steered
+        why: glossed jargon per Blog glossary
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/blog-post/personas/kevin.md
+      - path: layers/blog/GLOSSARY.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three drafts
+    model: sonnet
+    durationSec: 9
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 7.3
+  - task: Standards review of blog post
+    model: sonnet
+    durationSec: 34
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 4
+  - task: Spec review of blog post
+    model: sonnet
+    durationSec: 64
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 7.7
+  - task: Fact-check blog post claims
+    model: sonnet
+    durationSec: 190
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 6.3
+  - task: Re-check fixed fact-check lines
+    model: sonnet
+    durationSec: 237
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 4.7
+gitBranch: claude/zen-heisenberg-1qatlh
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: blog-post
+ideas:
+  - When merge-pr.ts refuses with no-close, have it print which PR-opening it found in the transcript, so an agent that disagrees can check instead of arguing with the message.
+landedBy: Stop
