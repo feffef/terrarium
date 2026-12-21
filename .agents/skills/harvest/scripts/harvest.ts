@@ -385,6 +385,9 @@ export function checkBody(body: string, emitted: Set<string>, title?: string): s
   if (retro.length && keys.length > 1) problems.push('a retro Seedling carries its retro key alone')
   if (retro.length && !/^Seedling: retro\b/.test(title ?? '')) problems.push('a retro Seedling needs --title starting "Seedling: retro"')
   for (const key of keys) if (!emitted.has(key) && !retro.includes(key)) problems.push(`key not emitted by this run's extract: ${key}`)
+  // Unfilled template placeholders (#4181); a retro has no session logs to name. Sources is the last section, so scan to the end.
+  if (/\bb\d+\.md\b/.test(body)) problems.push('names a placeholder file like b1.md: name the real file')
+  if (!retro.length && sources >= 0 && !ls.slice(sources).some((l) => /\.yml\b/.test(l))) problems.push('Sources names no session log (.yml file)')
   const note = ls.indexOf(NOTE)
   if (note < 0) problems.push(`missing the line "${NOTE}"`)
   else {

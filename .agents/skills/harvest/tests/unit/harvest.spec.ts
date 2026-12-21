@@ -224,7 +224,7 @@ describe('checkBody() and comparePosted()', () => {
     '',
     renderBlock([entry]),
     '',
-    ...REQUIRED_HEADINGS.flatMap((h) => [h, 'Text.', '']),
+    ...REQUIRED_HEADINGS.flatMap((h) => [h, h === '## Sources' ? 'session_x.yml' : 'Text.', '']),
   ].join('\n')
 
   it('renders the note and the key lines', () => {
@@ -255,7 +255,14 @@ describe('checkBody() and comparePosted()', () => {
     expect(checkBody(good.replace('## The idea\nText.', `## The idea\nSee ${SESSION}.`), emitted)).toEqual([
       'names a session id outside Sources: say its date and what it was doing',
     ])
-    expect(checkBody(good.replace('## Sources\nText.', `## Sources\n${SESSION}.yml`), emitted)).toEqual([])
+    expect(checkBody(good.replace('## Sources\nsession_x.yml', `## Sources\n${SESSION}.yml`), emitted)).toEqual([])
+  })
+
+  it('rejects a placeholder file name, and Sources without a .yml log unless the body is a retro', () => {
+    expect(checkBody(good.replace('## The idea\nText.', '## The idea\nSee b1.md.'), emitted)).toEqual([
+      'names a placeholder file like b1.md: name the real file',
+    ])
+    expect(checkBody(good.replace('session_x.yml', 'Text.'), emitted)).toEqual(['Sources names no session log (.yml file)'])
   })
 
   it('rejects a bare angle-bracket span in the body or title, but not one in code', () => {
