@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSrdQvVL5cfGqUgqpD
 startedAt: 2026-12-21T08:09:53Z
-endedAt: 2026-12-21T09:00:12Z
+endedAt: 2026-12-21T09:01:23Z
 kind: interactive
 goal: "Clear the open issue backlog: triage, grill the owner, build, review and gate PRs"
 status: in-review
-outcome: Four PRs merged, one waits on CI, two wait for a human merge, the Eyra post branch waits on one owner question; retro still to do
-summary: "The owner started /clear-backlog. Human-instructed: the run itself, and the owner's one reply \"accept your picks\", which settled Q1 to Q13 for seven issues. Agent-initiated: everything else, including labelling the seven issues ready-for-agent after that reply, the grouping, the briefs, the builder and reviewer dispatches, the PRs and the four merges. Explore ran one triage agent per issue for ten uncommented issues; each posted its comment and labels, which I checked against GitHub. #4217 was closed as already done (an open prune trial acts on it); #4181 and #4206 were built as ready-for-agent; seven went to the grilling. Eight branches were built in worktrees and reviewed. SendMessage refused every isolated builder, so each fix round used the Skill's plain-Agent fallback. Review caught real problems: a missing Tinkerfund tap test that a builder had refused on a false premise, and a flaky guard spec (the unit project runs isolate false, so vi.mock was ignored depending on file order), which I reproduced before routing. Seven branches passed the gate and were pushed as PRs 4242 to 4248, each subscribed. PRs 4246 (prune-trial floor, closes 4216), 4248 (digest step 3, closes 4235), 4242 (harvest placeholder check, closes 4181) and 4243 (tap areas, closes 4174 and 4206) were green in CI, got a verdict comment and merged through merge-pr.ts; their worktrees are removed and all five issues are closed. PR 4247 waits for CI. PR 4244 (404 page, no test observes tap size) and PR 4245 (merge-pr.ts, Human-only) are green with verdict comments and wait for a human merge. The Eyra post branch (4156) is fixed and fact-checked, but the fact-check found claims outside the approved scope (a same-day audit called \"yesterday\", and a ruleset that now exists), so Q14 went to the owner and its PR is not open. Still open: the Glass Box merge, the Eyra PR, the retro."
+outcome: Five PRs merged, two wait for a human merge, the Eyra post branch waits on one owner question; retro still to do
+summary: "The owner started /clear-backlog. Human-instructed: the run itself, and the owner's one reply \"accept your picks\", which settled Q1 to Q13 for seven issues. Agent-initiated: everything else, including labelling the seven issues ready-for-agent after that reply, the grouping, the briefs, the builder and reviewer dispatches, the PRs and the five merges. Explore ran one triage agent per issue for ten uncommented issues; each posted its comment and labels, which I checked against GitHub. #4217 was closed as already done (an open prune trial acts on it); #4181 and #4206 were built as ready-for-agent; seven went to the grilling. Eight branches were built in worktrees and reviewed. SendMessage refused every isolated builder, so each fix round used the Skill's plain-Agent fallback. Review caught real problems: a missing Tinkerfund tap test that a builder had refused on a false premise, and a flaky guard spec (the unit project runs isolate false, so vi.mock was ignored depending on file order), which I reproduced before routing. Seven branches passed the gate and were pushed as PRs 4242 to 4248, each subscribed. PRs 4246 (prune-trial floor, closes 4216), 4248 (digest step 3, closes 4235), 4242 (harvest placeholder check, closes 4181), 4243 (tap areas, closes 4174 and 4206) and 4247 (Glass Box skip link, closes 4227) were green in CI, got a verdict comment and merged through merge-pr.ts; their worktrees are removed and all six issues are closed. PR 4244 (404 page, no test observes tap size) and PR 4245 (merge-pr.ts, Human-only) are green with verdict comments and wait for a human merge; their worktrees are removed. The Eyra post branch (4156) is fixed and fact-checked, but the fact-check found claims outside the approved scope (a same-day audit called \"yesterday\", and a ruleset that now exists), so Q14 went to the owner and its PR is not open. Still open: the Eyra PR and the retro, which waits until every PR has merged or waits for the owner."
 prs:
   - "4242"
   - "4243"
@@ -142,13 +142,13 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/wf_33d65860-0ff-4"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 3019
+durationSec: 3090
 models:
-  claude-sonnet-5-5: 346
+  claude-sonnet-5-5: 362
 toolCounts:
-  Bash: 99
+  Bash: 106
   Read: 10
-  Skill: 7
+  Skill: 8
   Workflow: 2
   ToolSearch: 2
   PushNotification: 2
@@ -156,8 +156,8 @@ toolCounts:
   Agent: 11
   Grep: 2
   mcp__claude-code-remote__subscribe_pr_activity: 7
-  Write: 4
-  ReadNotifications: 3
+  Write: 5
+  ReadNotifications: 4
 filesEdited:
   - layers/journal/tests/e2e/journal.spec.ts
   - layers/blog/content/eyra/pages/2026-08-08-the-front-door-has-no-lock.md
@@ -1735,7 +1735,7 @@ subagents:
     durationSec: 999
     toolCalls: 13
     modelCalls: 14
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: "Builder: add Tinkerfund tap test"
     durationSec: 218
@@ -1769,7 +1769,7 @@ subagents:
     durationSec: 1380
     toolCalls: 18
     modelCalls: 17
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: build eyra-post-link-fix
     model: claude-sonnet-5-5
@@ -1818,7 +1818,7 @@ subagents:
     durationSec: 339
     toolCalls: 54
     modelCalls: 31
-    tokenShare: 3.5
+    tokenShare: 3.4
   - type: workflow-subagent
     task: build error-page-tap-area
     model: claude-sonnet-5-5
@@ -1839,14 +1839,14 @@ subagents:
     durationSec: 661
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build merge-pr-close-session-guard
     model: claude-sonnet-5-5
     durationSec: 135
     toolCalls: 50
     modelCalls: 23
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: build harvest-body-placeholder-check
     model: claude-sonnet-5-5
@@ -1874,7 +1874,7 @@ subagents:
     durationSec: 17
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Both prune-trial-removable-words-floor r1
     model: claude-sonnet-5-5
@@ -1951,7 +1951,7 @@ subagents:
     durationSec: 339
     toolCalls: 54
     modelCalls: 31
-    tokenShare: 3.5
+    tokenShare: 3.4
   - type: workflow-subagent
     task: build error-page-tap-area
     model: claude-sonnet-5-5
@@ -1986,7 +1986,7 @@ subagents:
     durationSec: 135
     toolCalls: 50
     modelCalls: 23
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: build harvest-body-placeholder-check
     model: claude-sonnet-5-5
@@ -2014,14 +2014,14 @@ subagents:
     durationSec: 158
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: "triage #4164"
     model: claude-sonnet-5-5
     durationSec: 257
     toolCalls: 21
     modelCalls: 16
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: "triage #4181"
     model: claude-sonnet-5-5
@@ -2035,14 +2035,14 @@ subagents:
     durationSec: 188
     toolCalls: 29
     modelCalls: 18
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: "triage #4206"
     model: claude-sonnet-5-5
     durationSec: 178
     toolCalls: 24
     modelCalls: 15
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: "triage #4227"
     model: claude-sonnet-5-5
@@ -2056,14 +2056,14 @@ subagents:
     durationSec: 224
     toolCalls: 19
     modelCalls: 13
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: "triage #4216"
     model: claude-sonnet-5-5
     durationSec: 188
     toolCalls: 18
     modelCalls: 15
-    tokenShare: 1.7
+    tokenShare: 1.6
 gitBranch: claude/great-ritchie-4yu8u8
 entrypoint: remote_mobile
 cliVersion: 2.1.353
