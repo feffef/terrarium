@@ -9,6 +9,7 @@
 // there.
 import { describe, expect, it, vi } from 'vitest'
 import {
+  closeSessionRefusal,
   failingCheckNames,
   dependabotBumpRefusal,
   DEPENDABOT_LOGIN,
@@ -794,5 +795,25 @@ describe('dependabotBumpRefusal() (#1889)', () => {
 
   it('refuses a fork', () => {
     expect(refusal([pkg(bump('vitest', '^3.2.4', '^3.3.0')), lock], { ...meta, headRepo: 'x/terrarium' })).toMatch(/fork/)
+  })
+})
+
+describe('closeSessionRefusal() (#4164)', () => {
+  const line = (name: string, input: Record<string, unknown>) =>
+    JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', id: name, name, input }] } })
+  const opened = line('mcp__github__create_pull_request', { title: 't' })
+  const close = line('Skill', { skill: 'close-session' })
+
+  it('refuses a session that opened a PR and has not closed', () => {
+    expect(closeSessionRefusal(opened)).toMatch(/Invoke the close-session Skill first/)
+  })
+
+  it('allows after close-session', () => {
+    expect(closeSessionRefusal(`${opened}\n${close}`)).toBeNull()
+  })
+
+  it('exempts a session that opened no PR (a scheduled Dependabot merge) and an unreadable transcript', () => {
+    expect(closeSessionRefusal(line('Bash', { command: 'pnpm exec tsx scripts/github/merge-pr.ts 5' }))).toBeNull()
+    expect(closeSessionRefusal(null)).toBeNull()
   })
 })

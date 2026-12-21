@@ -110,6 +110,31 @@ function failedToolUseIds(records: Record<string, unknown>[]): Set<string> {
   return failed
 }
 
+// `gh api` on repos/<owner>/<repo>/pulls itself (not pulls/N/...) that POSTs:
+// an explicit POST method, or a -f/-F field with no method (which implies POST).
+const PULLS = /\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
+const POST = /(?:-X|--method)[ =]?POST\b/i
+const METHOD = /(?:-X|--method)\b/
+const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
+
+// One `gh api` call, up to the next `&&`, `;`, `|` or newline (a
+// backslash-newline continues it; a single `&` in a URL does not end it), so a
+// flag of a chained command (`git push -f`) is not read as the call's.
+const GH_API = /\bgh api\b(?:\\\n|[^\n;&|]|&(?!&))*/g
+
+function opensPrViaGh(cmd: string): boolean {
+  return (cmd.match(GH_API) ?? []).some(
+    (seg) => PULLS.test(seg) && (POST.test(seg) || (!METHOD.test(seg) && FIELD.test(seg))),
+  )
+}
+
+/** A tool_use block that opens a PR, unless its call errored (#4125). */
+export function opensPrBlock(b: { type?: string; id?: string; name?: string; input?: Record<string, unknown> } | null, failed: Set<string | undefined>): boolean {
+  if (b?.type !== 'tool_use' || failed.has(b.id)) return false
+  if (typeof b.name === 'string' && b.name.includes('create_pull_request')) return true
+  return b.name === 'Bash' && typeof b.input?.command === 'string' && opensPrViaGh(b.input.command)
+}
+
 /** The mechanical trace — every field derived, none self-reported. Shapes match
  *  the optional `sessions` fields (tenant.config.ts) the stitch will populate. */
 export interface MechanicalTrace {
@@ -514,6 +539,24 @@ export function resolveGroundTruthFromTranscript(
   env: SessionIdEnv = process.env,
 ): string | null {
   return extractTrace(parseTranscript(transcriptJsonl), env).session ?? null
+}
+
+/** This session opened a PR and no `close-session` run (Skill call or slash
+ *  command) followed the last opening (#4164): `merge-pr.ts` refuses until it
+ *  has. Mirrors `extractTrace`'s close-session reset of `mergedWithoutClose`. */
+export function openedPrWithoutClose(records: Record<string, unknown>[]): boolean {
+  const failed = failedToolUseIds(records) as Set<string | undefined>
+  let open = false
+  for (const rec of records) {
+    const content = (rec.message as { content?: unknown } | undefined)?.content
+    if (rec.type === 'user' && commandSkillNames(content).includes('close-session')) open = false
+    if (rec.type !== 'assistant' || !Array.isArray(content)) continue
+    for (const b of content) {
+      if (b?.type === 'tool_use' && b.name === 'Skill' && (b.input?.skill ?? b.input?.command) === 'close-session') open = false
+      else if (opensPrBlock(b, failed)) open = true
+    }
+  }
+  return open
 }
 
 /** `claude-opus-4-8` → `Claude Opus 4.8` — the display wording the harness's own
