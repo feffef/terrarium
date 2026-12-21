@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRuVmhZvsWpsu2GgZf
 startedAt: 2026-12-21T00:15:33Z
-endedAt: 2026-12-21T00:23:53Z
+endedAt: 2026-12-21T00:27:37Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-20 and archive aged-out content
-status: in-review
-outcome: PR 4234 open with the 2026-12-20 Digest and 10 archive moves; gate green, awaiting CI and self-merge
-summary: Scheduled run, no human instruction. digest.ts list reported one closed day (2026-12-20). I gathered its material, wrote the Digest, had a fresh subagent fact-check it (one wrong claim, a cadence word 'weekly' with no source, fixed, plus one imprecise issue phrasing), ran the archive sweep (1 Digest and 9 session logs moved), then ran code-review as two parallel subagents. Their notes on cadence and project-name words led me to drop 'scheduled', 'Midden' and 'harvest' in a follow-up commit, which forced a gate rerun. gate:scoped passed on the final head; PR 4234 is open and subscribed, and the merge on green remains.
+status: completed
+outcome: PR 4234 merged with the 2026-12-20 Digest and 10 archive moves; gate green
+summary: Scheduled run, no human instruction. digest.ts list reported one closed day (2026-12-20). I gathered its material, wrote the Digest, had a fresh subagent fact-check it (one wrong claim, a cadence word 'weekly' with no source, fixed, plus one imprecise issue phrasing), ran the archive sweep (1 Digest and 9 session logs moved), then ran code-review as two parallel subagents. Their notes on cadence and project-name words led me to drop 'scheduled', 'Midden' and 'harvest' in a follow-up commit, which forced a gate rerun. gate:scoped passed on the final head; PR 4234 went green and I merged it with a verdict comment (Reviewed plus Own-read pair).
 prs:
   - "4234"
 docsRead:
@@ -50,18 +50,19 @@ frictions:
   - description: The digest Skill says session goals are not cadence sources, yet every session summary says 'Scheduled', so the fact-checker called it sourced while the reviewer called it unsourced.
     solution: State in the Skill whether a session's kind or summary may source 'scheduled'.
     severity: nit
-durationSec: 500
+durationSec: 724
 models:
-  claude-sonnet-5-5: 65
+  claude-sonnet-5-5: 77
 toolCounts:
-  Bash: 22
+  Bash: 26
   Read: 4
   Agent: 4
   Edit: 1
-  Skill: 3
+  Skill: 4
   ToolSearch: 1
   TaskStop: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-20.md
   - layers/journal/content/archived/pages/digests/2026-12-13.md
@@ -238,19 +239,19 @@ subagents:
     durationSec: 81
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 20
+    tokenShare: 17.1
   - task: Review standards axis
     model: sonnet
     durationSec: 149
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 5.6
+    tokenShare: 4.8
   - task: Review spec axis
     model: sonnet
     durationSec: 154
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 6.3
+    tokenShare: 5.4
 gitBranch: claude/compassionate-lovelace-k1082x
 entrypoint: remote_trigger
 cliVersion: 2.1.353
