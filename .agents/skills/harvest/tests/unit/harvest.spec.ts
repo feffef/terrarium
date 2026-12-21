@@ -259,7 +259,9 @@ describe('checkBody() and comparePosted()', () => {
   })
 
   it('rejects a placeholder file name, and Sources without a .yml log unless the body is a retro', () => {
-    expect(checkBody(good.replace('## The idea\nText.', '## The idea\nSee b1.md.'), emitted).join()).toContain('placeholder')
+    expect(checkBody(good.replace('## The idea\nText.', '## The idea\nSee b1.md.'), emitted)).toEqual([
+      'names a placeholder file like b1.md: name the real file',
+    ])
     expect(checkBody(good.replace('session_x.yml', 'Text.'), emitted)).toEqual(['Sources names no session log (.yml file)'])
   })
 
@@ -338,11 +340,6 @@ describe('retro key', () => {
   it('parses and passes check-body without an extract entry, when alone', () => {
     expect(parseKeys(retro)).toEqual([`${SESSION} retro`])
     expect(checkBody(body([retro]), new Set(), 'Seedling: retro on harvest')).toEqual([])
-  })
-
-  it('needs no .yml under Sources', () => {
-    expect(body([retro])).toContain('## Sources\nT.')
-    expect(checkBody(body([retro]), new Set(), 'Seedling: retro x')).toEqual([])
   })
 
   it('rejects a retro key beside an entry key', () => {
