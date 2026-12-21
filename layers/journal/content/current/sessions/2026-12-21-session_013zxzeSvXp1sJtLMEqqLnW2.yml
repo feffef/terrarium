@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeSvXp1sJtLMEqqLnW2
 startedAt: 2026-12-21T02:06:55Z
-endedAt: 2026-12-21T07:50:11Z
+endedAt: 2026-12-21T07:55:01Z
 kind: interactive
 goal: Turn the week's logged session frictions into fixes (frictions-to-fixes run)
-status: in-review
-outcome: Ledger PR and two fix PRs merged; closing ledger PR still open
-summary: "The scheduled run could not start: the Skill tool refused frictions-to-fixes (disable-model-invocation), so I sent a notification and stopped. The owner then ran /frictions-to-fixes by hand (the human-instructed part; all later work followed the Skill's own steps). A survey subagent appended 37 occurrences across 22 ledger entries, recorded four fix PRs earlier runs had missed and committed the ledger. A design agent took four picks: skill-step-hand-scripted (dispatched, as two fixes), and review-call-sha-guard-denial, adr-read-after-edit and session-id-hand-typed (no change: every lever is a Human-only guard, hook or rule path and each slip costs one retry). No regression issue was filed because none had a moderate-or-worse occurrence since its fix outside an open Prune Trial. I skipped prune-friction-ledger.ts after it deleted accepted, tracked and referenced entries and broke ledger-content.spec (issue 4119), and restored them. Two Sonnet agents built the glassbox-update rotation helper (PR 4238) and the visitor-loop brief filler (PR 4239); I reviewed each with code-review, posted verdicts and merged both, plus the ledger PR 4237. A last status-only ledger PR records the two fixes; its gate was still running when this log was written."
+status: completed
+outcome: Ledger PR, two fix PRs and the closing ledger PR all merged
+summary: "The scheduled run could not start: the Skill tool refused frictions-to-fixes (disable-model-invocation), so I sent a notification and stopped. The owner then ran /frictions-to-fixes by hand (the human-instructed part; all later work followed the Skill's own steps). A survey subagent appended 37 occurrences across 22 ledger entries, recorded four fix PRs earlier runs had missed and committed the ledger. A design agent took four picks: skill-step-hand-scripted (dispatched, as two fixes), and review-call-sha-guard-denial, adr-read-after-edit and session-id-hand-typed (no change: every lever is a Human-only guard, hook or rule path and each slip costs one retry). No regression issue was filed because none had a moderate-or-worse occurrence since its fix outside an open Prune Trial. I skipped prune-friction-ledger.ts after it deleted accepted, tracked and referenced entries and broke ledger-content.spec (issue 4119), and restored them. Two Sonnet agents built the glassbox-update rotation helper (PR 4238) and the visitor-loop brief filler (PR 4239); I reviewed each with code-review, posted verdicts and merged both, plus the ledger PR 4237. A last status-only ledger PR (4241) recorded the two fixes and merged."
 prs:
   - "4237"
   - "4238"
   - "4239"
+  - "4241"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -74,19 +75,19 @@ frictions:
   - description: Ran read-only git commands before reading git-conventions.md and made the first gh api read before github-integration.md; the hook reminded me afterwards.
     solution: None needed; the reads were read-only and already correct.
     severity: nit
-durationSec: 20596
+durationSec: 20886
 models:
   <synthetic>: 1
-  claude-sonnet-5-5: 169
+  claude-sonnet-5-5: 187
 toolCounts:
-  Skill: 7
-  PushNotification: 1
+  Skill: 8
+  PushNotification: 2
   Read: 7
-  Bash: 54
+  Bash: 60
   Agent: 11
   mcp__github__subscribe_pr_activity: 4
-  ReadNotifications: 3
-  Write: 6
+  ReadNotifications: 5
+  Write: 7
 filesEdited:
   - layers/journal/content/current/frictions/skill-step-hand-scripted.yml
   - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
@@ -441,63 +442,63 @@ subagents:
     durationSec: 678
     toolCalls: 42
     modelCalls: 38
-    tokenShare: 20.1
+    tokenShare: 18.6
   - type: general-purpose
     task: Design fixes for picks
     durationSec: 868
     toolCalls: 24
     modelCalls: 22
-    tokenShare: 7.4
+    tokenShare: 6.8
   - type: general-purpose
     task: Build fix A rotation helper
     model: sonnet
     durationSec: 1490
     toolCalls: 13
     modelCalls: 12
-    tokenShare: 5
+    tokenShare: 4.6
   - type: general-purpose
     task: Build fix B visitor brief filler
     model: sonnet
     durationSec: 1465
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 4.8
+    tokenShare: 4.4
   - type: general-purpose
     task: Review standards axis
     durationSec: 1522
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 2.5
+    tokenShare: 2.3
   - type: general-purpose
     task: Review spec axis
     durationSec: 1561
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 4.1
+    tokenShare: 3.8
   - type: general-purpose
     task: Standards review fix A
     durationSec: 68
     toolCalls: 3
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review fix A
     durationSec: 70
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.3
   - type: general-purpose
     task: Standards review fix B
     durationSec: 57
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Spec review fix B
     durationSec: 72
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.8
+    tokenShare: 1.7
 gitBranch: claude/eager-ptolemy-g0pqdl
 entrypoint: remote_trigger
 cliVersion: 2.1.353
