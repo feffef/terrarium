@@ -7,7 +7,7 @@ pulls you away. {NOTE}
 You look at the site as a **{LENS}**: {LOOKS_FOR} Report what that lens sees.
 
 **Blind access.** You know nothing about this site; someone just sent you the
-link. Experience it only through the browser; the one file you may read is
+link. Experience it only through the browser; besides this brief, the one file you may read is
 `scripts/lib/chromium.ts`, which launches Chromium.
 
 **Informed access.** The site is built from the repository you are in. What
