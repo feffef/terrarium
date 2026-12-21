@@ -418,3 +418,28 @@ occurrences:
     severity: nit
     description: "Ran gh api issue searches before reading github-integration.md; the hook told me to read it first."
     solution: "Read the GitHub doc before the first gh call, as CLAUDE.md says."
+  - session: session_013zxzeNkLHhCsLC9hrg6M51
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran git log -1 before reading docs/agents/git-conventions.md; a hook reminded me and the doc showed the call was fine."
+    solution: "Read the doc before the first non-trivial git command."
+  - session: session_013zxzeT9oHiF4qv8SkweyRU
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran a gh api PR listing before reading github-integration.md, which CLAUDE.md requires before the first GitHub operation."
+    solution: "Read the doc right after the git conventions, before any gh call; a hook could block the first gh call until it is read."
+  - session: session_013zxzeQ8Z2vNF928jSQraA4
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran gh api to read an issue before reading github-integration.md; the hook reminded me afterwards. CLAUDE.md requires the read before the first GitHub operation."
+    solution: "Read the doc at the first gh call, before the search subagent's tracker work."
+  - session: session_013zxzeQAsgXDg7B564kS7Js
+    date: "2026-12-20"
+    severity: nit
+    description: "git-conventions.md and github-integration.md reached me by hook only after my first git fetch and first gh call; both were already compliant, no cost."
+    solution: "none needed; the hook-after-use note already says a compliant late read is not a friction."
+  - session: session_013zxzeQUxP5ezH8rco41aR3
+    date: "2026-12-20"
+    severity: nit
+    description: "I ran git log to check for changes before reading git-conventions.md; the hook then reminded me. The doc showed my call was fine, so no cost."
+    solution: "Read the doc CLAUDE.md names before the first git log, as the Skill's unbuilt test leads straight to git commands."

@@ -68,3 +68,8 @@ occurrences:
     severity: minor
     description: "Verifying cluster tests by grep and file reads for 57 entries took many tool calls; the digest's rulings section prints whole out-of-scope files and 50 lines of a Glass Box glossary."
     solution: "Have harvest digest print rulings as one line each, skipping glossary prose."
+  - session: session_013zxzeQUxP5ezH8rco41aR3
+    date: "2026-12-20"
+    severity: minor
+    description: "The 623-line digest and 48-entry list took many paged reads before any cluster was judged, and most dropped clusters needed a hand-written evidence block."
+    solution: "Already held by the Ledger entries harvest-list-read-cost and harvest-dropped-cluster-evidence-cost."

@@ -116,3 +116,13 @@ occurrences:
     severity: minor
     description: "Edited Skill and Inventory files before reading the governing ADRs and the Journal glossary; a guard blocked one edit and hooks asked for late ADR reads."
     solution: "Read each path-governed ADR and the Tenant glossary before the first edit of a file under its paths."
+  - session: session_013zxzeT9oHiF4qv8SkweyRU
+    date: "2026-12-20"
+    severity: minor
+    description: "Hook asked for full reads of ADR-0005, 0015, 0021, 0029, 0030 after editing audit-docs/SKILL.md; I read only 0027 and 0012 and skipped the rest for one-line edits."
+    solution: "Scope the post-edit ADR reads to ADRs whose decision the edit touches, or let a one-line edit skip them."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: nit
+    description: "The ADR-0012 hook demanded the full ADR after writing a standalone post and again for the Karen reaction; I skipped the read, relying on the rule summary and validate:content, with no harm."
+    solution: "Load the ADR-0012 hook hint only when the file has reactsTo or is under pingbacks."

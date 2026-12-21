@@ -55,3 +55,18 @@ occurrences:
     severity: minor
     description: "Fetching the issues behind 'same session in issues' markers took many hand-run gh calls, and the digest read was 618 lines."
     solution: "Already in the Ledger as harvest-list-read-cost; no new fix."
+  - session: session_013zxzeQmhSkJhwLrfMqgPQR
+    date: "2026-12-19"
+    severity: nit
+    description: "A shell-quoted node one-liner for the rotation computation failed on sed quoting, costing a retry; the Skill gives no ready command for the oldest-checked rotation."
+    solution: "glassbox-update could ship a script that lists the five oldest-checked pages."
+  - session: session_013zxzeNcB9AGikPetvpgD76
+    date: "2026-12-20"
+    severity: minor
+    description: "The claim-check brief made me hand-compute the rotation, flagged-page groups and update.yml stamps with ad-hoc python; no helper lists the 5 oldest pages."
+    solution: "Let glassbox-update.ts print the rotation pages and their mode (full or scoped) so the run needs no ad-hoc script."
+  - session: session_013zxzeQAsgXDg7B564kS7Js
+    date: "2026-12-20"
+    severity: minor
+    description: "The Skill says to paste the brief verbatim but offers no filler script; I hand-built three filled briefs with a python script and pasted each into the dispatch, about 2000 words of copying."
+    solution: "Add a fill-brief script to .agents/skills/visitor-loop/scripts/ that writes the three filled briefs from focus, URL and paths."

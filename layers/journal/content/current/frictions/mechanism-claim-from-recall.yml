@@ -36,3 +36,13 @@ occurrences:
     severity: minor
     description: "My first fix of the false blocking-hooks claim ('usually', 'Most') came from a crude grep and was still false (5 of 13 guards); only the Spec reviewer caught it, costing a second commit."
     solution: "Count the guards with exported registries (git grep at the commit) before choosing the quantifier."
+  - session: session_013zxzeRswWdtxtcCZLKpXZm
+    date: "2026-12-19"
+    severity: minor
+    description: "Wrote Unbuilt evidence claiming the merges check ran before running it, then ran it and corrected the checks file; check-clusters cannot see this."
+    solution: "Run list-merges-since once at the start of step 3, before any evidence line."
+  - session: session_013zxzeQUxP5ezH8rco41aR3
+    date: "2026-12-20"
+    severity: minor
+    description: "Three first drafts of Seedling bodies carried an example, a paragraph count or a reader scenario I had not read, because the template asks for one concrete example. I caught them on re-read."
+    solution: "Word the template's example request as an example read in the sources, or none (filed as #4233)."

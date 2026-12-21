@@ -200,3 +200,13 @@ occurrences:
     severity: nit
     description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
     solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."
+  - session: session_013zxzeT9oHiF4qv8SkweyRU
+    date: "2026-12-20"
+    severity: nit
+    description: "First code-review call was blocked because args lacked the head sha; I had copied only the fixed point from the printed call."
+    solution: "Paste the verdict-line.ts --review-call args whole, sha included."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: nit
+    description: "First code-review Skill call was blocked by the sha guard because I pasted the args without the head sha; the verdict-line --review-call output had it."
+    solution: "Paste the printed args whole; no repo change."

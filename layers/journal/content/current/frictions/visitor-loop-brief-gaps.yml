@@ -88,3 +88,8 @@ occurrences:
     severity: minor
     description: "Skill step 2 says each visitor gets 'roughly 10-20 pages, no more than three of any one kind', but the Midden is mostly dig reports, so the editor visitor's walker spent its cap on three reports and reached 6 pages."
     solution: "visitor-brief.md: make the per-kind cap a soft default, and have context.ts print each kind per focus."
+  - session: session_013zxzeQAsgXDg7B564kS7Js
+    date: "2026-12-20"
+    severity: nit
+    description: "visitor-brief.md uses 'no more than three of any one kind' without defining kind; two visitors said they guessed, and the context page list gives no kind per path."
+    solution: "In .agents/skills/visitor-loop/scripts/context.ts label each path with its kind (lesson, walkthrough, subject index, workshop) and name the kinds in visitor-brief.md."
