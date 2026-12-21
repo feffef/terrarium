@@ -48,7 +48,7 @@ const record = computed(() => {
 .bio { max-width: 60ch; color: var(--tf-muted); }
 .intro a { display: inline-block; padding-block: 6px; margin-block: -6px; font: 500 13px/1 var(--tf-mono); }
 /* The links sit 6px apart, so the second takes its hit area from below to keep the first's 24px. */
-.intro a + a { padding-block: 1px 11px; margin-block: -1px -11px; }
+.intro a + a { padding-block: 0 12px; margin-block: 0 -12px; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));

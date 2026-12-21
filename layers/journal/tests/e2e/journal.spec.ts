@@ -426,6 +426,7 @@ describe('journal Tenant', async () => {
     '/t/journal/current': ['.intro li > a'],
     '/t/journal/current/skills': ['.uses a', '.chip a', '.role-details > summary', 'a.skill-name'],
     '/t/journal/qa/skills/qa-code-note': ['.back a'],
+    '/t/journal/current/skills/audit-docs': ['.back a'],
     '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button', '.jump a'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
   }
