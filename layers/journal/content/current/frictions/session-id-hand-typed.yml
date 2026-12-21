@@ -11,6 +11,7 @@ notes: |-
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
+  2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"
@@ -102,3 +103,8 @@ occurrences:
     severity: nit
     description: "A first commit-message draft carried a made-up session id placeholder, then a chain of pointless sed calls on /dev/null, before I let the commit-msg hook add the trailer."
     solution: "Never type the Claude-Session line in a commit message; the hook adds it, then check it landed."
+  - session: session_013zxzeNkLHhCsLC9hrg6M51
+    date: "2026-12-20"
+    severity: nit
+    description: "Typed a wrong session id into a commit-message file from memory and into a PR-body header before checking the trailer the hook added; corrected before anything was posted."
+    solution: "Copy the id from the commit template or the hook trailer, never retype it."

@@ -1,7 +1,7 @@
 name: fact-check-blob-resign-rounds
 surface: safe
 summary: Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round.
-cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check."
+cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check. Since PR #4226 (2026-12-20) blog-post step 9 states the goal (at most two checker passes, every note collected first) in place of the one-edit batching rule (a Prune Trial); a run started after that with more than two passes is a new occurrence."
 status: on-trial
 ref: "Prune Trial opened 2026-12-20 (.agents/prune-trials/2026-12-20-blog-post-skill.yml): territory .agents/skills/blog-post/SKILL.md"
 related:
@@ -18,6 +18,9 @@ fixes:
   - pr: 4184
     date: "2026-12-18"
     summary: "blog-post step 9 now says to make every fix in one edit and re-dispatch the fact-checker once."
+  - pr: 4226
+    date: "2026-12-20"
+    summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
   - session: session_013zxzeSTpU37km2jcGXpCeu
     date: "2026-12-10"
@@ -59,3 +62,8 @@ occurrences:
     severity: minor
     description: "Karen's reply needed five fact-check passes and two code-review rounds, each rewrite voiding the blob and the review's head, so the second post cost more than the first."
     solution: "Batch review nits, reader notes and fact-check fixes into one edit before the first re-check; rewrite causal claims as absences up front."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: minor
+    description: "Fact-check needed three passes on the first post and two on the reply: each wording fix after code-review changed the blob and needed a re-sign, repeating a known ledger cluster."
+    solution: "Run code-review before the step 9 fact-check so review fixes and fact fixes land in one edit and one re-check."

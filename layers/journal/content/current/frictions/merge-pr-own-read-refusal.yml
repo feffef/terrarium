@@ -1,7 +1,7 @@
 name: merge-pr-own-read-refusal
 surface: safe
 summary: merge-pr.ts refused a verdict carrying an Own-read line on a PR that was not a simple diff, and each refusal cost an extra comment.
-cause: "merge-pr.ts accepts an Own-read verdict only for a diff that passes pr-workflow's simple-change test (simpleChangeRefusal in merge-pr.ts); a session that posted one on a larger change was refused and had to repost a verdict after a full review. Signals: 'an Own-read verdict covers only a simple diff', 'Own-read', 'simple diff'."
+cause: "merge-pr.ts accepts an Own-read verdict only for a diff that passes pr-workflow's simple-change test (simpleChangeRefusal in merge-pr.ts); a session that posted one on a larger change was refused and had to repost a verdict after a full review. Signals: 'an Own-read verdict covers only a simple diff', 'Own-read', 'simple diff'. Since PR #4132 (2026-12-15) pr-workflow.md's simple-change paragraph points at simpleChangeRefusal in merge-pr.ts instead of restating the caps (a Prune Trial); a refusal in a session started after that is a new occurrence."
 status: open
 related:
   - entry: merge-pr-review-args-amend-after-printing
@@ -13,6 +13,10 @@ notes: |-
   2026-12-14 design: exempt added ledger files dropped: Human-only merge-pr.ts and the owner's #4040 decision; no occurrence newer than the 2026-12-12 note
   2026-12-19 survey: the pr-workflow simple-change Prune Trial was judged held and its file deleted on 2026-12-18 (PR #4190, commit 80f7d8e69); status reset from on-trial.
   2026-12-19 design: no change dropped: only a Human-only merge-pr.ts pre-check helps, owner's #4040 decision stands; pr-workflow.md already states the caps
+fixes:
+  - pr: 4132
+    date: "2026-12-15"
+    summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths."
 occurrences:
   - session: session_013zxzeQVNBBbNZ2fSASp48S
     date: "2026-12-07"

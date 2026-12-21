@@ -49,3 +49,8 @@ occurrences:
     severity: minor
     description: "The standards reviewer caught two bare closure uses and a wrong PR count in my notes that my own pass missed."
     solution: "Grep new notes for bare closure and recount lists before append-note."
+  - session: session_013zxzeRuVmhZvsWpsu2GgZf
+    date: "2026-12-21"
+    severity: minor
+    description: "Digest wording rules (cadence word, project names) were applied by me only after the fact-check and review caught them; two rounds of edits plus a second gate."
+    solution: "A digest.ts check subcommand that flags cadence and project-name words before the subagents run."

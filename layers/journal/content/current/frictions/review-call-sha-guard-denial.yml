@@ -9,6 +9,7 @@ notes: |-
   2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
   2026-12-18 design: guard auto-fill or reformatted verdict-line output dropped: guard is Human-only, caught before any review runs so cost is one retry; pr-workflow step 3 is open trial territory
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
+  2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
   - session: session_013zxzeSnHizkwLBirjYnGjb
     date: "2026-12-06"
@@ -200,3 +201,13 @@ occurrences:
     severity: nit
     description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
     solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."
+  - session: session_013zxzeT9oHiF4qv8SkweyRU
+    date: "2026-12-20"
+    severity: nit
+    description: "First code-review call was blocked because args lacked the head sha; I had copied only the fixed point from the printed call."
+    solution: "Paste the verdict-line.ts --review-call args whole, sha included."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: nit
+    description: "First code-review Skill call was blocked by the sha guard because I pasted the args without the head sha; the verdict-line --review-call output had it."
+    solution: "Paste the printed args whole; no repo change."

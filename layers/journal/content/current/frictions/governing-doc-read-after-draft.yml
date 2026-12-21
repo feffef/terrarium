@@ -74,3 +74,13 @@ occurrences:
     severity: minor
     description: "Proposed Tinkerfund and Midden changes without reading those Tenants' glossaries in full; only grepped them."
     solution: "Read layers/tenant/GLOSSARY.md before drafting a product Seedling for that Tenant."
+  - session: session_013zxzeT9oHiF4qv8SkweyRU
+    date: "2026-12-20"
+    severity: nit
+    description: "First Edit on code-review.yml was blocked until layers/journal/GLOSSARY.md was read in full, costing a retry."
+    solution: "Read the Tenant glossary before the first edit under that layer; the guard message was clear."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: nit
+    description: "The tenant-glossary guard blocked my first Write of the blog post until I read layers/blog/GLOSSARY.md; the blog-post Skill never lists that read, so it cost a retry."
+    solution: "blog-post step 5 or 7: name layers/blog/GLOSSARY.md as a read before drafting."

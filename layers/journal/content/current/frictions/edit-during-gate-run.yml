@@ -76,3 +76,13 @@ occurrences:
     severity: nit
     description: "I started gate:scoped in the background before code-review, though pr-workflow.md and ADR-0004 order review first; no edit followed, so no rerun."
     solution: "Start the gate only after the review's findings are fixed; the run only needed the review call printed first."
+  - session: session_013zxzeQ8Z2vNF928jSQraA4
+    date: "2026-12-20"
+    severity: minor
+    description: "Started gate:scoped before the code-review returned; review fixes then changed the tree, so I stopped that run and reran it, wasting about a minute of gate time."
+    solution: "Start the gate only after review fixes, as pr-workflow step 5 orders."
+  - session: session_013zxzeRuVmhZvsWpsu2GgZf
+    date: "2026-12-21"
+    severity: minor
+    description: "Started gate:scoped while code-review subagents were still running, then had to stop it and rerun it after review-driven wording edits changed the tree."
+    solution: "Start the gate only after review returns, as pr-workflow's order says."

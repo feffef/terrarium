@@ -2,7 +2,7 @@ name: summary-from-narrow-evidence-span
 summary: >-
   An agent wrote a summary or draft from only part of the evidence (the latest slice, or an issue body without its comments) and had to redo it over the whole.
 cause: >-
-  A summary or draft is built from a slice of the evidence (the latest span, or an issue's body without its comments) without asking what it must cover, and is redone over the whole. Signals: summary redone over the whole history; a draft from an issue body whose owner comment held the real story.
+  A summary or draft is built from a slice of the evidence (the latest span, or an issue's body without its comments) without asking what it must cover, and is redone over the whole. Signals: summary redone over the whole history; a draft from an issue body whose owner comment held the real story. On 2026-12-20 (PzXL, moderate) a blog post was drafted without grepping the window's session logs for the topic, so the sequel evidence surfaced after the first post made a wrong claim.
 surface: safe
 status: open
 notes: |-
@@ -14,3 +14,8 @@ occurrences:
     severity: minor
     description: "My first plan for the second memory item said Testing already covered it; I had only read its index summary, and a grep and full read showed nothing on fixtures."
     solution: "Before deciding an item no longer stands, grep the page itself, as step 2 says, not the index teaches line."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: moderate
+    description: "Gathered material without reading the 18-19 December visitor-loop session logs; the Midden run's log (cap spent on three reports, reached 6 pages) surfaced only at step 12, after the first post said the cap helps."
+    solution: "blog-post step 2: also grep window session logs for the key terms of a candidate topic (here the PR number) before ranking, so a story's sequel evidence is in hand when drafting."

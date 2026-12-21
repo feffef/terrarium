@@ -66,3 +66,8 @@ occurrences:
     severity: nit
     description: "First survey brief named its scratch placeholder literally and the dispatch-read guard blocked it; first code-review call omitted the head sha and the sha guard blocked it."
     solution: "Fill every placeholder and paste verdict-line --review-call args whole before the call."
+  - session: session_013zxzeNkLHhCsLC9hrg6M51
+    date: "2026-12-20"
+    severity: nit
+    description: "First survey dispatch was denied because the brief held an unfilled placeholder name I only meant to mention; resent with the path inlined."
+    solution: "Fill the brief's scratch path before dispatching."

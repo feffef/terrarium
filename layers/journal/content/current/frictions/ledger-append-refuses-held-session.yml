@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "The survey agent's --append --skip-held silently dropped two held occurrences without naming them, so it had to infer skips from git diff."
     solution: "Have print-ledger-occurrence.ts list each skipped session when --skip-held is set."
+  - session: session_013zxzeNkLHhCsLC9hrg6M51
+    date: "2026-12-20"
+    severity: minor
+    description: "Survey brief gaps the subagents hit: ledger-set --create needs --surface but the brief never says so; --append refuses a second Friction of one session; design brief named a session suffix absent from the entry."
+    solution: "Mention --surface and the one-per-session append rule in survey-brief step 2; give suffixes only from the entry file."

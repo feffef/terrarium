@@ -130,3 +130,13 @@ occurrences:
     severity: nit
     description: "First build command used a text-level & together with run_in_background and the double-background guard rejected the whole call, nothing ran; one extra round trip."
     solution: "visitor-loop step 1 could say to run pnpm build with run_in_background alone and no trailing &."
+  - session: session_013zxzeNkLHhCsLC9hrg6M51
+    date: "2026-12-20"
+    severity: nit
+    description: "Ran run_in_background together with a text-level ampersand and was blocked by the double-background guard; retried plain."
+    solution: "Pass run_in_background alone."
+  - session: session_013zxzeQ8Z2vNF928jSQraA4
+    date: "2026-12-20"
+    severity: nit
+    description: "Combined run_in_background with a trailing ampersand on the gate command; the double-background guard blocked it and the review-call output was lost with it."
+    solution: "Pass run_in_background alone with a plain command."
