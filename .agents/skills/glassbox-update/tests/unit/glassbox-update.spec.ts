@@ -34,6 +34,7 @@ describe('glassboxUpdate over a fixture repo history', () => {
     write('lib/x.ts', lines(2))
     write('pkg/y.ts', lines(2))
     write('GLOSSARY.md', '### Space\nA variant.\n')
+    write('layers/glassbox/content/workshop/checks/update.yml', 'pages: []\n')
     write('package.json', deps('^3.1.0', '^3.0.0', '^0.3.0'))
     base = commit('2026-01-01T12:00:00+00:00')
 
@@ -130,6 +131,13 @@ describe('glassboxUpdate over a fixture repo history', () => {
     expect(read('claude-code/01.shifted.md')).toBe(pinned(page(base, shiftedBody('3-4'))))
     expect(read('walkthroughs/quiet.md')).toBe(pinned(page(base, 'See :file[src/b.ts] and a :term[Space].')))
     expect(read('claude-code/02.edited.md')).toBe(page(base, 'See :file[src/a.ts]{lines="5-6"}.'))
+  })
+
+  it('rotates the 5 least recently checked pages: never checked first, ties by path, missing pages skipped', () => {
+    const entry = (page: string, checked: string) => `  - page: ${page}\n    checked: '${checked}'\n`
+    write('layers/glassbox/content/workshop/checks/update.yml', `pages:\n${entry('walkthroughs/quiet', '2026-01-02')}${entry('claude-code/06.whole-file', '2026-01-01')}${entry('claude-code/05.dir-grown', '2026-01-01')}${entry('gone', '2025-01-01')}`)
+    expect(glassboxUpdate(dir, { main: 'main' }).rotation).toEqual(['claude-code/01.shifted', 'claude-code/02.edited', 'claude-code/04.dir-edited', 'claude-code/05.dir-grown', 'claude-code/06.whole-file'])
+    expect(glassboxUpdate(dir, { main: 'main', spaces: ['drafts'] }).rotation).toEqual([])
   })
 
   it('refuses a shallow clone', () => {

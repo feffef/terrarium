@@ -3,6 +3,7 @@
 // Usage: pnpm exec tsx .agents/skills/glassbox-update/scripts/glassbox-update.ts [--spaces guide,drafts] [--write --to <sha>]
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { parse } from 'yaml'
 import { glassboxTerms } from '../../../../layers/glassbox/page-checks.ts'
 import { glassboxPageRefs, glassboxRelineRefs, rangeText, shiftLines, type LineRange } from '../../../../layers/glassbox/page-refs.ts'
 import { fetchOriginMain, git } from '../../../../scripts/lib/git.ts'
@@ -37,6 +38,8 @@ export interface UpdateReport {
   pages: PageUpdate[]
   terms: { id: string; source: string }[]
   versions: Record<string, VersionChange[]>
+  /** The guide pages the claim check fully checks: never checked first, then oldest `checked`, ties by stem. Empty without the `guide` Space. */
+  rotation: string[]
 }
 
 /** Below 1.0, a minor bump may break, so it counts as major. */
@@ -69,7 +72,7 @@ export function glassboxUpdate(cwd = root, { main: mainRef = 'origin/main', writ
     return listings.get(key)
   }
 
-  const report: UpdateReport = { main, mainDate, pages: [], terms: [], versions: {} }
+  const report: UpdateReport = { main, mainDate, pages: [], terms: [], versions: {}, rotation: [] }
   for (const space of new Set(spaces)) {
     if (!existsSync(join(cwd, pagesDir(space)))) throw new Error(`no Space "${space}" under layers/glassbox/content`)
   }
@@ -130,6 +133,11 @@ export function glassboxUpdate(cwd = root, { main: mainRef = 'origin/main', writ
         .replace(/^revisionDate: .*$/m, `revisionDate: '${mainDate}'`)
       writeFileSync(path, pinned + glassboxRelineRefs(body, (ref) => shifts.get(`${ref.path}#${rangeText(ref.lines!)}`)))
     }
+  }
+  if (spaces.includes('guide')) {
+    const checked = new Map((parse(readFileSync(join(cwd, 'layers/glassbox/content/workshop/checks/update.yml'), 'utf8')).pages as { page: string; checked: string }[]).map((p) => [p.page, p.checked]))
+    report.rotation = globSync('**/*.md', { cwd: join(cwd, pagesDir('guide')) }).map((f) => f.slice(0, -3))
+      .sort((a, b) => (checked.get(a) ?? '').localeCompare(checked.get(b) ?? '') || a.localeCompare(b)).slice(0, 5)
   }
   return report
 }

@@ -58,15 +58,11 @@ that one commit, never a later fetch.
    matches its source.
 5. **Claim check.** Goal: no page states a claim its source contradicts. Check
    two sets, each page by its stem (its path under
-   `layers/glassbox/content/guide/pages/` without `.md`, `index` for the
-   overview):
+   `layers/glassbox/content/guide/pages/` without `.md`):
    - **Flagged pages** with `needsReader` true: only the claims that cite a
      file changed since the page's step-1 `revision`. A flagged page with
      `needsReader` false gets no reader, unless it is in the rotation.
-   - **Rotation:** the 5 pages whose `checked` in
-     `layers/glassbox/content/workshop/checks/update.yml` is oldest, a page
-     with none oldest of all, ties by page path. Each gets a **full
-     check**, even a page that is also flagged.
+   - **Rotation:** the report's `rotation`, each a **full check**, even if flagged.
 
    Hand sonnet subagents at most 8 pages each (`dispatch-subagents`). Add this
    to each brief, with the commit and the repo path of
