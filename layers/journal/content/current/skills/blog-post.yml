@@ -8,11 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Delivers a fact-checked Persona post and a reply as merged pull requests,
-    and the checks hold. It still takes several checker passes and runs over its
-    length norm, and its batching rule has not cut that.
+    Writes one in-character Blog post a day, and the posts land with correct
+    dates, checked facts and a green gate. It still takes three or four
+    fact-check passes because fixes follow review, and it can miss newer
+    evidence about its own topic.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -913,3 +914,47 @@ observations:
       your own anchor check are in, then apply them as one edit. Next focus: the
       step 6 overlap grep on revised text, blind readers' tool counts, the step
       2 PR-body reading, and whether the new order cuts checker passes.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the blog-post runs on 12-18 (session_013zxzeP7w3kmsN5XPjgArRn),
+      12-19 (session_013zxzeQ9owfuzYwyWvfsHvK) and 12-20
+      (session_013zxzePzXLnqffrG7N1EZe9). The subagent read all three logs in
+      full, apart from rule-use blocks, and verified only 12-20 anew with gh api
+      and git; 12-18 and 12-19 delivery is carried from the 12-20 note. The only
+      SKILL.md change after the runs began is 0a3f9df (#4226, merged
+      12-20T13:29Z), which landed after the 12-20 run ended, so all three used
+      the earlier text and the new step 9 goal (no more than two checker passes,
+      checker held until review and anchor checks are in) is untested. There is
+      no watchFor list. Delivery of 12-20 held. #4224 (Eyra) merged 11:22:19Z
+      with one file whose blob equals the Fact-checked line; #4225 (Karen reply)
+      merged 11:36:09Z with the post and the pingback stub, whose target equals
+      reactsTo.path. Verdict comments and green gates precede both merges.
+      publishedAt came before the first commit on both, the eighth clean date -u
+      run in a row by the earlier count. No revert in 14 days. Findings. First,
+      step 9 batching failed for the third graded run: the log says three passes
+      for Eyra and two for the reply, yet the subagent list shows three for
+      each, so the log undercounts by one; commits show separate fix edits
+      (bd1cd9efe, 9bfc0a3f9, fd9e8b0f8, 54249388f). Earlier counts were three or
+      four passes on 12-18 and four and five on 12-19. Issue #4217 already
+      tracks this and the fix text landed after the run, so no new comment is
+      due. Second, a step 2 miss, single run: the 18 and 19 December
+      visitor-loop logs, which contradicted the Eyra post's claim that the page
+      cap helps, were found only at step 12 (log line 50); the same-day Karen
+      reply corrected it, so the outcome landed. Third, the length norm of one
+      to four paragraphs was exceeded again (493 and 374 words). Fourth, a minor
+      single: the blog glossary is not named as a read before drafting, and the
+      tenant-glossary hook blocked the first Write. Repeats: the first
+      code-review call lacked the head sha (four runs in a row; the new text
+      names --review-call); blind readers used four and five tool calls against
+      three allowed paths; step 12's claim check against source was skipped on
+      12-19; a double-background guard block on 12-18; a provenance block on a
+      same-command body file on 12-19; SKILL.md still names the retired
+      pull_request_read at lines 65 and 80. Could not tell without transcripts:
+      step 6's overlap grep, step 2's reading of five PR bodies, and step 8's
+      tone line. Role and gist read current. No new silent failure, no missed
+      invocation. Grade stays routine. Idea kept: in step 2, grep the window's
+      session logs for each shortlisted story's PR number and key terms before
+      ranking, to avoid blind sequels. Next focus: whether the new step 9 goal
+      and order (0a3f9df) cut checker passes to two on the next run, plus step
+      6's overlap grep and step 2's PR-body reading, which still need
+      transcripts.

@@ -14,12 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Files well-formed Seedlings from unfiled ideas and learnings, with filled
-    questions and real sources, and the last two runs were clean. Four Seedlings
-    from 12-17 still carry placeholder text, and its stop reason is never
-    logged.
+    Turns the week's loose ideas into well-formed Seedling issues, and recent
+    runs filed clean ones. Four earlier Seedlings with placeholder text were
+    never repaired, and the body check that let them through is still unfixed.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -941,3 +940,45 @@ observations:
       to step 4. Next focus: whether the digest and docs went through Read or
       Bash, the checks files' stopped lines, body search of not-planned issues,
       whether #4175 to #4178 are repaired, and the 12-18 Seedling bodies.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the harvest runs on 12-18 (session_013zxzeRfhZpJ2cK6bHDMLC9),
+      12-19 (session_013zxzeRswWdtxtcCZLKpXZm) and 12-20
+      (session_013zxzeQUxP5ezH8rco41aR3). The subagent read all three logs in
+      full and fetched the Seedlings with gh api. SKILL.md was last changed in
+      544b51173 (12-12), so one text applies; role and gist were not rechecked.
+      No harvest commit or revert shows in 14 days, and all three runs were the
+      Skill itself, so no missed invocation. Watch for 1 (stop reason) failed a
+      fourth audit running: no outcome or summary names stopped: quota or
+      stopped: list exhausted. All three filed under the quota of 10, so they
+      fit an exhausted list, but the checks files are in no log, and the item's
+      30 clusters checked is stale since SKILL.md no longer has that stop. Item
+      2 (Seedlings exist and are well formed) held for 12-18 and 12-20: #4192 to
+      #4195 and #4228 to #4233 are open with ready-for-human and an area label,
+      titled Seedling, with the session header on line one and a Harvested key
+      at line 6, and each Sources section names a real yml file. The
+      visitor-facing ones have filled Open questions. I read #4228 in full; its
+      claims are specific but unchecked against code. It still failed for 12-17:
+      #4175 to #4178 remain open, unrepaired and uncommented, with placeholders
+      such as b1.md0 in their bodies, and tracking issue #4181 is open. The
+      fault did not recur in the three later runs, but the check-body gap that
+      let it pass is unfixed. Item 3 (no whole issue-list read) could not be
+      told from the logs. Item 4 (no duplicates) held on titles and neighbours
+      across 119 non-planned issues; not-planned issues were again not
+      body-searched. Coverage: 12-20 grouped 37 clusters from 48 entries (5
+      passed, 32 dropped) plus retro #4233; 12-19 28 clusters (6 passed, 22
+      dropped) plus retro #4214; 12-18 21 clusters (4 passed, 17 dropped), no
+      retro. The arithmetic held in each. Yield was 4, 6 and 5 Seedlings.
+      Repeats from log frictions: the provenance guard blocked a shell-variable
+      body path on 12-18 and 12-19 (not 12-20); git or GitHub docs were read
+      late in 3 of 3; the digest and list read cost (a 618-line and a 623-line
+      Digest) is already in the Ledger; check-clusters and check-body rejections
+      occurred on 12-18; three of five first drafts on 12-20 carried an unread
+      example, which the run filed as #4233. No new silent failure. Grade stays
+      routine. Idea kept: make harvest check-body reject any Open questions or
+      Sources line matching b followed by a digit, a dot, md and a digit, and
+      any Sources section with no yml filename; #4175 to #4178 passed both
+      checks with placeholders. Next focus: whether the digest and docs went
+      through Read or Bash (needs session events), the checks files' stopped
+      lines, body search of not-planned issues, whether #4175 to #4178 get
+      repaired, and #4228 to #4232 claims against the code.

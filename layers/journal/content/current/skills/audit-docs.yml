@@ -12,11 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Keeps the docs true to the code, and its fixes still keep every rule they
-    touch. Its checker is wrong often, and a finding it cannot settle is not
-    always reported to the owner.
+    Finds and fixes stale or contradictory docs each morning, and its merged
+    sweeps have held up with no reverts. Its checker still rejects many findings
+    as wrong, and a few rule wordings, such as what counts as unsettled, stay
+    loose.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -933,3 +934,45 @@ observations:
       behind WRONG verdicts (unlogged), whether reviewers B and C actually
       receive the pasted skip list, and whether 12-18's unsettled items reached
       its PR body or an issue.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the audit-docs runs on 12-18 (session_013zxzePasndHU3CQY3k6GtF,
+      PR #4187), 12-19 (session_013zxzeS2L3bWEnBWMvMBaTx, PR #4201) and 12-20
+      (session_013zxzeT9oHiF4qv8SkweyRU, PR #4222). The subagent read all three
+      logs in full and SKILL.md at disk and at 5669504f^1, and checked each PR
+      with gh api and git. It read no transcripts. All three runs started before
+      the SKILL.md change 5669504f, which the 12-20 run itself landed at 04:18Z,
+      so they are graded on the earlier text. Delivery held. #4222 merged
+      2026-12-20T04:18:25Z (5 files, head c4482df0b); its verdict comment
+      carries the Reviewed sha, the gate comment is green on the same sha and
+      the body lists the fixes. The body's tally (2 confirmed, 3 confirmed-but,
+      4 wrong) matches the log summary. #4201 merged 12-19T04:21:42Z and #4187
+      merged 12-18T04:17:44Z. No revert of audit-docs work in 14 days (git log
+      --grep=revert printed nothing relevant). The 12-20 run also showed section
+      4 step 1 working: it quoted in the PR body a finding it could not apply
+      because the open prune trial 2026-12-19-pr-workflow-recipe covers that
+      text. Watch for: item 1, a Covered line naming only areas read in full,
+      could not be told for the twelfth audit running, because no log has a
+      Covered line and SKILL.md asks only for unread live files; the owner can
+      retire it. Item 2, no merged fix dropped a rule, held with one nit: the PR
+      body rejects a two-occurrence threshold, yet the applied survey-brief
+      wording is the same threshold. Item 3, human-merge fixes, held vacuously,
+      since #4222 touched no human-only path. New observation, not a failure:
+      the section 3 step 3 text added in #4222, apply every confirmed-but
+      correction except one section 4 step 1 sets aside, is circular, because
+      section 4 step 1 gives no criterion for setting one aside. Repeats:
+      UNSETTLED is still undefined in SKILL.md (issue #4122 open). The checker's
+      wrong share fell from 10 of 12 on 12-18 through 4 of 7 on 12-19 to 4 of 9
+      on 12-20. Hook-demanded ADR reads were partly skipped on 12-20 (2 of 7
+      read). The first code-review call lacked the head sha on 12-19 and 12-20.
+      The provenance guard blocked a same-call body file on 12-18 and 12-20. Git
+      and GitHub docs were read after first use on 12-18 and 12-20. The
+      freshness reviewer returned nothing on 12-18 and 12-19 and raised a
+      finding on 12-20. Role and gist read current against audit-docs.yml. No
+      silent failure and no missed invocation. Grade stays routine, as all three
+      runs were scheduled sessions. Idea kept: define UNSETTLED in section 3 and
+      have section 4 step 1 quote every unapplied finding in the sweep PR body,
+      replacing the circular clause with apply every confirmed-but correction.
+      Next focus: the checker's per-finding reasoning behind wrong verdicts, and
+      whether reviewers B and C receive the pasted skip list (compute the
+      overlap).

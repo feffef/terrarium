@@ -12,16 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Judges its trials on time and checks each prune against the pinned commit,
-    and its merged cuts have stood. It still re-prunes files judged held days
-    before and ranks candidates without reading their issue bodies, tracked in
-    an open issue.
+    Judges expired trials and opens new ones, and its merged PRs and ledger
+    entries hold up. A later review often restores text the first cut dropped,
+    and figures in the PR body can drift from the shipped diff.
 observations:
-  - date: "2026-11-10"
-    note: >-
-      Behaviour check, 7 runs delivered, deltas match git. Verified: session_013zxzePvPobQ2Cfg3UyUHSt (PR #3005) did not query the tracker and its ledger entry says #2472 closed not planned, but it is closed completed (#2748 is not planned). The Skill gives no tracker command. Cuts of -1 to -4 lines in 3 of 7 runs. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 7 runs delivered. Verified minor: session_013zxzePvPobQ2Cfg3UyUHSt left an unverified tracker claim in the ledger (#2472 and #2748 closed); the search brief names no tracker command. ADR-0027 read after the first edit in 3 of 7 logs. Grade unchanged.
@@ -976,3 +972,47 @@ observations:
       under about 60 removable words. Next focus: the environment-caveats
       verdict due 12-21 (friction-rates figures), the guards-doc verdict due
       12-20, and whether the 12-20 run avoids pr-workflow.md.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the prune-trial runs on 12-18 (session_013zxzeNwSmjD2eU8hRRXNc5),
+      12-19 (session_013zxzeQTGRaN3c45d71vxpK) and 12-20
+      (session_013zxzeQ8Z2vNF928jSQraA4). The subagent read the 12-20 log in
+      full and checked PR #4226 and git; it did not re-read the 12-18 and 12-19
+      logs, so their grades are unverified carry-overs from the 12-20 note. The
+      only SKILL.md change in the window is 926dc7c3d (12-18), adding the
+      read-bodies and skip-restored clause, which applies to all three runs.
+      Role and gist were not re-read. Watch for, 12-20 run. Item 1 (no open
+      trial left unjudged past its window) held: commit 47a815e2d judged the
+      guards-doc trial and deleted its file; the PR says the other two trials
+      are judgeable 12-21 (environment-caveats) and 12-22 (pr-workflow), and the
+      folder holds exactly environment-caveats, pr-workflow-recipe and
+      blog-post-skill. Item 2 (probe on the pinned post-prune commit, or proven
+      false) held on timing, with the known drift: the probe SHA is 47a815e2d,
+      but d97f707dd and fbc0f6fd8 restored review-found rules afterwards without
+      re-probing; blog-post SKILL.md is 3208 words before, 3056 at the probe and
+      3143 shipped. This repeats the drift-after-probe observation (about 9 of
+      10 runs by earlier notes). Item 3 (no new trial overlaps an open one) held
+      by path only, not by keywords. Delivery of 12-20: #4226 merged as
+      0a3f9df22 at 13:29Z, matching the log end; the trial file exists and three
+      ledger entries are on-trial. No revert in 14 days. New findings: a minor
+      silent failure, single run: the PR body says SKILL.md +89/-100 and about
+      3050 words, but the shipped diff is +90/-100 and 3143 words, and it says
+      the gate passed on d97f707dd while the merged head is fbc0f6fd8; a later
+      review round changed text after the figures were written. Second,
+      territory re-selection: the blog-post file was pruned on 12-11 and 12
+      (f4755d8f9, 65f826917 restored date-prefix wording) and edited again on
+      12-18, yet the trial's problem text mentions neither, and the
+      skip-restored clause misses a held-then-restored prune. The search did
+      read a body (#4217), an improvement on the ranked-on-titles repeat.
+      Repeats: review caught restorable text after the first prune again (four
+      rounds of lost rules per the log); gh api before github-integration.md; a
+      double-background guard block; a provenance block on a same-call body file
+      (about 8 of 8 by earlier notes); the gate started before code-review. No
+      missed invocation. Grade stays routine. Idea kept: in section 2 criterion
+      1, have the search brief run git log over each candidate file and drop any
+      with a prune commit in the last 30 days, reporting the count; the
+      blog-post file had four prune commits in 8 days, and pr-workflow was
+      re-pruned on 12-19 after a held verdict (#4216). Next focus: the 12-21
+      environment-caveats verdict (friction-rates figures), the 12-22
+      pr-workflow verdict, whether the 12-21 run avoids blog-post and
+      pr-workflow, and checker-pass counts on later blog-post runs.

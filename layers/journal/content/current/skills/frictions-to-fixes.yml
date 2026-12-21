@@ -11,11 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Turns recurring frictions into merged fixes, and its designed picks all end
-    fixed, noted or issued. It still skips never-fixed entries without a stated
-    reason, and its default prune deletes protected entries each run.
+    Turns the Friction Ledger into fixes and keeps the regression half working,
+    with designs ending fixed, filed or noted. It still skips some never-fixed
+    entries without a stated reason, and its ledger prune damages entries every
+    run.
 observations:
   - date: "2026-11-12"
     note: >-
@@ -961,3 +962,48 @@ observations:
       focus: the survey agent's ranking and parts (b) and (e), which no log
       shows, and whether session-id-hand-typed and adr-read-after-edit were
       licensed by session timestamp.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the frictions-to-fixes runs on 12-18
+      (session_013zxzeQSRa7rX29RbY99ybZ), 12-19
+      (session_013zxzeRwsuAUiWk9iufCT3K) and 12-20
+      (session_013zxzeNkLHhCsLC9hrg6M51). The subagent read all three logs in
+      full (12-18 and 12-19 to about line 80), rebuilt the ledger at the survey
+      commit with a throwaway script and checked PRs and commits. SKILL.md has
+      had no commit since the 12-13 rewrite; the only later change, a one-line
+      survey-brief edit (5669504f3, PR #4222) on 12-20 at 04:18Z, landed after
+      the 12-20 run began. Lines 24 to 25 of SKILL.md still name tsx and the
+      retired GitHub MCP tools, noted for at least the seventh time. Role and
+      gist got only a light check. Watch for 1 (top-three rule) failed in part,
+      a repeat of #4067, still open. On 12-20 the run picked two never-fixed
+      entries, saying most labels were unconfirmed, a survey limit rather than a
+      reason section 3 states; it left the Seedling-linked entry for a licensed
+      deferral. Of 18 open never-fixed entries, three had no licence by date and
+      went unpicked: adr-read-after-edit, session-id-hand-typed and
+      run-timing-words-in-prose. Picks over seven runs: 10, 7, 3, 2, 9, 5, 2. I
+      commented on #4067 with the 12-20 data. The regression half held: no
+      regression above minor was left. Watch for 2 (designed clusters end fixed,
+      issued or noted) held on 12-20. verdict-line-prints-one-line is fixed by
+      #4220, merged 02:26:57Z, with fixes: pr 4220 in the ledger;
+      review-call-sha-guard-denial has a dated note that the fix is in the
+      Human-only guard. #4219 (ledger) merged 02:26:10Z and #4221 (closing)
+      merged 02:34:39Z. No revert; the ledger commits 0f1d9bee8, 6c75c2b62,
+      71e52fb62 and 08e797ecf are on main. The 12-18 and 12-19 results are
+      carried from earlier notes. Repeats: the default prune (#4119) damaged
+      entries in 3 of 3 runs (deleted accepted entries and orphaned partners,
+      stripped back-links, required hand restores). The first survey dispatch
+      was denied by the placeholder guard in 3 of 3. Git-conventions was read
+      late, the provenance guard refused a body path, and the double-background
+      guard blocked a command, each in 3 of 3. The survey confirmed only ranked
+      labels out of 40 or more in 3 of 3. The survey brief omits --surface for
+      ledger-set --create in 3 of 3. A hand-typed session id recurred on 12-20.
+      Two code-review rounds on tiny edits cost 14 percent of tokens on 12-20
+      against 4 percent for design. New and minor: the design brief assumes
+      every pick gets a fix, so no-change picks have no template. No silent
+      failure, no missed invocation. Grade stays routine. Idea kept: add a
+      licensed column to prune-friction-ledger.ts --candidates (no newer
+      occurrence than the last dropped note, or a lone nit), sort unlicensed
+      rows first and cap label confirmation at the top ten. Next focus: the
+      survey agent's ranking and parts (b) and (e), still in no log; whether
+      adr-read-after-edit is licensed by ADR deferral; and whether the 5669504f3
+      survey-brief edit changed the next run.

@@ -3,20 +3,17 @@ category: platform-operation
 importance: routine
 gist: Keeps every Glass Box guide page pinned to what the code does.
 role: >-
-  The one-way code-to-pages sync for the Glass Box textbook: re-pins every
-  guide page and term to a commit, flags pages whose prose or diagrams may be
-  stale, and lands a self-merging PR once they are re-checked. Its Scout lists
+  One-way code-to-pages sync for the Glass Box textbook: re-pins every guide
+  page and term to a commit, flags possibly stale pages, fully re-checks the
+  five oldest-checked pages, and lands a self-merging PR. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Keeps the Glass Box guide pages in step with main, with the right pages
-    re-checked each week and findings fixed or flagged in the pull request. Its
-    role text omits the page rotation, and some checks rest on code comments.
+    Keeps the Glass Box guide pinned to current code and merges its own PR, and
+    the rotation and scout counts check out against git. It has no helper that
+    prints the rotation, so each run computes it by hand.
 observations:
-  - date: "2026-11-10"
-    note: >-
-      Behaviour check, 8 runs delivered. code-review replaced by an own read of the re-pin diff again in 4 runs (session_013zxzeQMfaaC4C4CNuFY3EH, 73 files; #2748 closed not planned, #2472 family). session_013zxzeS85pNBsS4oQSVQntp left PR #2922 unsubscribed and unmerged for 3.5 h; the 11-08 and 11-09 runs merged their own. Edited-range pin gap still hit on 11-09 but is now documented in steps 2 and 4. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 8 PRs merged. Partial silent failure: session_013zxzePSj9Rpf6qCGowU7gi stamped checked on hooks/40 and index pages its own log says were not fully re-verified. Not issued (no damage, single). Grade unchanged.
@@ -937,3 +934,46 @@ observations:
       have step 5 use it. Next focus: whether the Scout opens each diff after
       #4199 (needs a transcript of its calls), the page-checks.ts long output,
       and the step 2 excerpt-drift gap.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the glassbox-update runs on 12-18
+      (session_013zxzePW8Yacdvqwep2aVcR, #4188), 12-19
+      (session_013zxzeQmhSkJhwLrfMqgPQR, #4202) and 12-20
+      (session_013zxzeNcB9AGikPetvpgD76, #4223). The subagent read the 12-20 log
+      in full and the others for header, frictions and subagent table, and
+      verified delivery with gh api and git. SKILL.md has
+      disable-model-invocation, so a missed invocation is impossible. The only
+      change in the window is 91072ddfe (#4199, 12-19T02:35Z), which made the
+      Scout run git show over the no-merges rev-list excluding the journal and
+      report a count equal to that command's; 12-18 is graded on the old text,
+      12-19 and 12-20 on the new. There is no watchFor list. 12-20 delivery
+      held. #4223 merged 07:48:01Z as 621c21fad with two commits and 89 files
+      (88 guide pages plus update.yml). The subagent recomputed the rotation
+      from the pre-merge update.yml: 88 rows matching the 88 guide pages, and
+      the five oldest, ties by path (terrarium-practice 10, 20 and 30 on 12-01;
+      self-improvement 20 and 30 on 12-02), are exactly the five the diff moved
+      to 12-20. The Scout reported 15 of 15, matching git rev-list --no-merges
+      --count 0ac61c786..4b4abb4a5 over non-journal paths; whether it opened
+      each diff is unverified (39 seconds, 8 tool calls). A false claim in
+      45.documentation-audits was corrected minimally and matches audit-docs
+      SKILL.md. The verdict comment and green-gate comment both precede the
+      merge. No revert. Discrepancy, unverified which side is wrong: the PR body
+      says 20 flagged pages, yet the bullets name 21, one of them also a
+      rotation page. 12-19 (#4202): commits 72f523a45 and e9ce314fc are on main,
+      and the earlier note verified 11 of 11 shas. A wrong computedHash comment
+      in scripts/gate/validate-skills-lock.ts was left for a human. 12-18
+      (#4188): 6ebdb8eb2 is on main; its Scout read only titles and stats (19
+      seconds, 8 calls), which #4199 then fixed; 12-19 and 12-20 counts matched
+      with no friction. Repeats: the dispatch-read guard denied the first Scout
+      call on 12-20; three guard blocks on 12-19 and two on 12-18 (trailing
+      ampersand, code-review without the head sha, provenance on a same-command
+      body file). No helper prints the rotation, logged on 12-19 (nit) and 12-20
+      (minor), when a shell one-liner failed on quoting and ad-hoc python was
+      used. Review follow-up cost a second gate on 12-20, with review agents
+      running 272 seconds each. Role and gist: stale only in omitting the
+      rotation, now added to the role. No silent failure, no missed invocation.
+      Grade stays routine. Idea kept: a --rotation flag on glassbox-update.ts
+      that prints the five oldest-checked pages and the scoped or full flagged
+      pages. Next focus: whether the Scout opens each diff after #4199 (needs a
+      transcript), page-checks --long output, the flagged-page count (20 against
+      21) and step 2 excerpt drift.

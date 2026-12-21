@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Writes an accurate daily catch-up whose counts match a recount and which
-    lands as a gated change. Its first draft still needs fixes, and a loose
-    time-window phrase has slipped past review once.
+    Writes an accurate daily Digest, with counts that match a recount and the
+    retention sweep landing each day. Drafts keep slipping in a cadence or
+    time-window word taken from a session goal, which review does not catch.
 observations:
-  - date: "2026-11-10"
-    note: >-
-      Behaviour check, 7 runs delivered. Verified: an invented 'weekly' shipped in the 2026-11-08 Digest (session_013zxzeRwYp54RD4CM5MiabZ, PR #2985) and was fixed about 1 h later by #2993; the next run drafted cadence words again and its fact-check caught them. The fact-check brief does not name cadence as a claim type (unverified cause). code-review skips stopped after c955ac303. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 7 runs delivered. Unverified: 'weekly Skill check' and 'weekly cost table' cadence words in the 11-04, 11-05 and 11-09 digests. Dispatch-read guard blocked the first Agent call in 5 of 7 logs. Grade unchanged.
@@ -911,3 +908,44 @@ observations:
       Next focus: the 12-12 to 12-16 recounts, the unverified 12-19 prose claims
       (trimmed four lines; cutting steps that repeated what the merge tool
       refuses) and the red-main path of step 6.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the digest runs on 12-19 (session_013zxzeQDWCCpL7yRuKRQUR7,
+      #4196), 12-20 (session_013zxzeP5xz5B8ikGGBm43kh, #4215) and 12-21
+      (session_013zxzeRuVmhZvsWpsu2GgZf, #4234, the 12-20 Digest). SKILL.md had
+      no change in the window, so role and gist were not re-read. The subagent
+      read all three logs in full and no transcripts; only 12-21 was verified in
+      depth, the other two having been audited earlier. There is no watchFor
+      list. Delivery held. Every closed UTC day with activity has a Digest:
+      digest.ts list printed nothing and the digests folder on origin/main holds
+      12-14 to 12-20. Counts for 12-20 match a recount by digest.ts gather: 10
+      sessions, 10 merged PRs (#4215, #4218 to #4226) and 45 frictions (31 nit,
+      12 minor, 2 moderate), as the footer says. Retention held: current holds
+      seven Digests and the session logs for those days plus the 12-21 log;
+      #4234 added one Digest and renamed 10 files (9 session logs and the 12-13
+      Digest) into the archive. #4234 merged 2026-12-21T00:27:26Z with the
+      Reviewed and Own-read shas on its final head 7cc8cefde and a green gate
+      comment. No revert in 14 days. Spot checks of issue numbers and titles
+      matched. Finding, a repeat silent failure (minor). The merged 12-20 Digest
+      says a run that sweeps up loose notes filed six issues, five from the
+      week's unfiled ideas. Its only source is the goal of
+      session_013zxzeQUxP5ezH8rco41aR3; that session's outcome says 37 clusters
+      of 48 entries and names no week. SKILL.md step 3 says goals are not
+      sources for a cadence word. The run's follow-up commit dropped weekly,
+      scheduled, Midden and harvest but missed week's, and the fact-check and
+      two code-review agents let it through. The same class hit the 12-19 Digest
+      (a week of notes, still on main), so a time-window word has survived
+      review in three Digests in a row. I filed issue #4235 for it; closed #3228
+      covered the earlier version. Likely cause: nothing mechanical checks, and
+      every scheduled goal carries weekly or week's. Other: the 12-21 run
+      started gate:scoped while code-review still ran and had to rerun it.
+      Fact-checker and reviewer disagreed on whether scheduled is sourced, and
+      SKILL.md does not say if a session's kind can source it. Repeats: the
+      first draft needed fixes in 2 of 3 runs; git and GitHub docs were read
+      late in 3 of 3; the dispatch-subagents read followed a guard block in 2 of
+      3. Not exercised: step 6's red-main path and the authorship-marker rule.
+      No missed invocation. Grade stays routine. Idea kept: a digest.ts check
+      subcommand that prints the prose word count, flags cadence and window
+      words, and compares the footer with gather. Next focus: recounts for 12-12
+      to 12-17, whether the Blog files linked by the 12-20 Digest exist, and
+      step 6's red-main path.

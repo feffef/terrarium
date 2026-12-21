@@ -8,11 +8,11 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Reliably leaves an honest session log committed at the end of every session,
-    including after merges. Its look-back step leaves no trace, so whether it
-    runs cannot be told.
+    Reliably gets every session's log written and landed, including after
+    merges, with no human nudging needed. Whether its look-back step runs at all
+    cannot be seen from the logs.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -896,3 +896,46 @@ observations:
       the run re-closes after the merge. Next focus: transcript-level event
       order at PR open in the runs with no log between creation and first merge
       (13 of 21), and whether step 2 runs at all.
+  - date: "2026-12-21"
+    note: >-
+      Audit of close-session over 30 runs from 2026-12-18T02:07Z to
+      12-21T00:15Z. The subagent used one script over the 30 session logs, git
+      log by session id for each, and gh api on every claimed PR; it read the
+      friction and summary text of all logs and no transcripts. SKILL.md was
+      last touched by 416f75c0c on 12-03, so one text applies. The Inventory
+      role (re-invoked at PR open and again after the merge) matches the Skill,
+      so role and gist read current. There is no watchFor list and no non-using
+      sessions were handed over. Delivery held in 30 of 30. Every log is
+      completed and autonomous and lists close-session and log-session in
+      skillsUsed, none carries a human-prompted marker, and each has one to ten
+      commits on origin/main under its id. Twenty-one runs name PRs, 30 distinct
+      in all (#4183 to #4190, #4196 to #4205, #4207, #4215, #4218 to #4226,
+      #4234), and gh api shows every one has merged_at set. The last log commit
+      follows the last merge in all 21 PR runs, by 12 seconds (the newest run,
+      session_013zxzeRuVmhZvsWpsu2GgZf, merged #4234 at 00:27:26Z and logged at
+      00:27:38Z) to 104 seconds (session_013zxzeP7w3kmsN5XPjgArRn, #4189). At PR
+      open, 20 of 21 PR runs have a log commit before first PR creation; the
+      exception, session_013zxzeRhe9BAKSnXqRnjE2G, only merged a Dependabot PR
+      and logged once afterwards, which is expected. Git cannot show whether
+      close-session itself ran at the PR-open step. Standing: a 14-day search
+      for the Skill's name finds only 381d348ee (12-20 audit-note review fixes)
+      and 57deb7f91 (12-09 audit commit), so no revert or rewrite. The re-close
+      after a human merge was not exercised, since no run waited on a human
+      merge. The stale in-review-after-human-merge pattern did not recur.
+      Friction scan: a regex over all 30 frictions for close-session, Session
+      closure, Stop hook and closure finds one hit, a wording slip (two bare
+      closure uses caught by a standards reviewer in the 12-20 audit-skills
+      run), not a Skill failure. No major or blocker frictions exist, and no
+      moderate one concerns Session closure. Both zero-friction runs are simple (a
+      Dependabot sweep and a no-op Glass Box curation). Known repeat: step 2's
+      look-back leaves no mark in any log, so it is untestable in 30 of 30; the
+      two logs with an empty friction list look identical to a skipped
+      look-back. It has been raised in every note since at least 12-14. The
+      orphan, suppression and human-nudge signals in the scorecard are all
+      empty, so the Session closure check is clean. No silent failure, no missed
+      invocation. Grade stays essential. Idea kept: fold step 2's bullet list
+      into one sentence inside step 1 and require the closing summary to end
+      with a Look-back clause (what was found late, or none), so a skipped
+      look-back becomes distinguishable from a clean one. Next focus:
+      transcript-level event order at PR open in the PR runs with no log between
+      creation and first merge, and whether step 2 runs at all.
