@@ -15,25 +15,22 @@ run with every branch together. An issue that needs no grilling waits too. After
 that, the owner is asked only a §3 `needs-owner` question, and those go out
 together.
 
-Whenever you wait on the owner (the grilling, a follow-up round, a §3
-interrupt), send the push notification first. Then write only the questions.
-Make no tool calls while only the grilling is pending; in a §3 interrupt the
-other branches keep going.
-
-Write to the owner only to ask a question, to raise what needs them (a
-`needs-owner`, a failure you can't fix, a PR only they may merge), and for the
-report. A turn that only waits on agents ends with no text. Each time you write
-to them, repeat in full, under its `Q` number, every question still unanswered.
+Wait on the owner (the grilling, a follow-up round, a §3 interrupt) only after
+a push notification, then write only the questions. A grilling wait makes no
+tool calls; in a §3 interrupt the other branches keep going. Write to the owner
+only for a question, something that needs them (a `needs-owner`, a failure you
+can't fix, a PR only they may merge) and the report. A turn that only waits on
+agents ends with no text. Each time you write, repeat in full, under its `Q`
+number, every question still unanswered.
 
 Two saved workflows do the agent work, so their steps can't be skipped:
 `clear-backlog-explore` (§1) and `clear-backlog-build` (§3). Invoking this
-Skill is the opt-in.
-Read the `dispatch-subagents` Skill before your first dispatch.
-Run each workflow by name with the Workflow tool, pass `args` as a JSON value,
-and act on the structured result. Pass `session` (this session's id,
-`session_…`) in both: every GitHub write carries it as the ADR-0017 header. A workflow can't ask the owner, wait on CI or merge, so you
-do those, and you resume the build workflow's agents for each fix, re-check
-and gate (§3). To see what a run's agents did, read its `journal.jsonl`.
+Skill is the opt-in. Read the `dispatch-subagents` Skill before your first
+dispatch. Run each by name with the Workflow tool, `args` as a JSON value, and
+pass `session` (this session's id, `session_…`) in both: it becomes the
+ADR-0017 header on every GitHub write. A workflow can't ask the owner, wait on
+CI or merge, so you do those, and resume the build workflow's agents for each
+fix, re-check and gate (§3). A run's `journal.jsonl` shows what its agents did.
 
 ## 1. Explore
 
@@ -156,22 +153,20 @@ files the builder reads. Per branch it prints the status, the builder's and
 each reviewer's agent id, and each review's findings file with one numbered
 `kind: title` line per finding. Keep each builder's id: a later round's run
 prints only its reviewers. Read nothing more (no findings file, diff, agent
-report, `decisions.md` or `triage.md`) until §4: the builder and reviewers read those, and
-every turn of yours re-reads your whole context.
+report, `decisions.md` or `triage.md`) until §4: the builder and reviewers read
+those, and every turn of yours re-reads your whole context.
 
 Resume an agent with `SendMessage` to its id, only once its run has ended: a
 resume during the run puts two writers in one worktree. Send the resumes of all
 branches in one message, except gates (`dispatch-subagents` §3 caps them). Each
-agent replies with one line; check what it claims with
-`git -C <worktree> log --oneline -3` before you go on. `SendMessage` usually
-refuses an isolated agent (its worktree isn't recorded), and a session restart
-may lose one: then dispatch a plain `Agent` with the same message, the entry
-from `entry.json` in the branch's folder under `<dir>` (the builder writes it
-first and adds its `worktree` last), plus any later `answer`, the run's `dir`,
-this session's id, and, for a reviewer, its findings file. Tell it to read
+agent replies with one line; check its claim with
+`git -C <worktree> log --oneline -3`. `SendMessage` usually refuses an isolated
+agent (its worktree isn't recorded), and a restart may lose one: then dispatch
+a plain `Agent` with the same message, the branch's `entry.json` (in its folder
+under `<dir>`; the builder adds `worktree` last), any later `answer`, `dir`,
+this session's id and, for a reviewer, its findings file. Tell it to read
 `.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
-`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes
-that role from then on.
+`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes that role from then on.
 
 Act on each branch's `status`:
 
@@ -294,9 +289,9 @@ less reliable, and the one change you would make, naming its home file; or
 and where it only re-found small things. Give each claim its source or mark it
 unverified. Add one line on what worked well and should stay."
 
-Weigh the workflow's efficiency with the reviews kept as a valid safety net: a
-cut needs evidence that the step caught nothing that mattered. Record the
-replies and your own findings as Frictions in the session log, nowhere else;
+Weigh the workflow's efficiency with the reviews kept as a safety net: a cut
+needs evidence that the step caught nothing that mattered. Record the replies
+and your own findings as Frictions in the session log, nowhere else;
 `frictions-to-fixes` picks them up.
 
 **Done:** the retro replies and your findings are in the log's Frictions.

@@ -2,7 +2,8 @@ name: clear-backlog-chat-rules-slips
 surface: safe
 summary: Clear-backlog orchestrators wrote status lines or vague pointers to open questions in chat, against the Skill's own chat rules.
 cause: "clear-backlog SKILL.md says to write only questions, needs and the report in chat; sessions write short status lines while agents run and later refer to open questions without repeating them in full. Signals: 'wrote several short status lines while agents ran', 'against clear-backlog's chat rules', 'said the questions were open without repeating them'."
-status: open
+status: on-trial
+ref: "Prune Trial opened 2026-12-21 (.agents/prune-trials/2026-12-21-clear-backlog-skill.yml): territory .agents/skills/clear-backlog/SKILL.md"
 fixes:
   - pr: 4007
     date: "2026-12-09"
