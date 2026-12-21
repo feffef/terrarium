@@ -39,7 +39,7 @@ useSeoMeta(tinkerfundSeo({ kind: 'page', space, title: 'Inventors', description:
 <style scoped>
 .intro { display: grid; gap: 6px; justify-items: start; margin-bottom: 22px; }
 .intro > * { margin: 0; }
-.intro a { font: 500 13px/1 var(--tf-mono); }
+.intro a { display: inline-block; padding-block: 6px; margin-block: -6px; font: 500 13px/1 var(--tf-mono); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .card { display: grid; gap: 6px; justify-items: start; min-width: 0; padding: 16px; color: var(--tf-ink); text-decoration: none; }
 .card:hover { border-color: var(--tf-ink); }

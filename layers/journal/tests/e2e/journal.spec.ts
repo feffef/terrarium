@@ -423,8 +423,10 @@ describe('journal Tenant', async () => {
   // WCAG 2.5.8 on the Skills, Ideas and History pages (#3699). Each target gets its hit area from
   // padding that a negative margin takes back, so nothing around it may move.
   const TAP_TARGETS: Record<string, string[]> = {
-    '/t/journal/current/skills': ['.uses a', '.chip a', '.role-details > summary'],
-    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button'],
+    '/t/journal/current': ['.intro li > a'],
+    '/t/journal/current/skills': ['.uses a', '.chip a', '.role-details > summary', 'a.skill-name'],
+    '/t/journal/qa/skills/qa-code-note': ['.back a'],
+    '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button', '.jump a'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
   }
   for (const [route, selectors] of Object.entries(TAP_TARGETS)) {

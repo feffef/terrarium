@@ -46,7 +46,9 @@ const record = computed(() => {
    `.intro >` outranks theme.css's `:is(.tf-tokens, :root:has(> .tf-page))`. */
 .intro > svg { width: 96px; height: 96px; margin-bottom: 8px; border: var(--tf-hairline); border-radius: var(--tf-radius); background: var(--tf-surface); color-scheme: light; }
 .bio { max-width: 60ch; color: var(--tf-muted); }
-.intro a { font: 500 13px/1 var(--tf-mono); }
+.intro a { display: inline-block; padding-block: 6px; margin-block: -6px; font: 500 13px/1 var(--tf-mono); }
+/* The links sit 6px apart, so the second takes its hit area from below to keep the first's 24px. */
+.intro a + a { padding-block: 1px 11px; margin-block: -1px -11px; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
