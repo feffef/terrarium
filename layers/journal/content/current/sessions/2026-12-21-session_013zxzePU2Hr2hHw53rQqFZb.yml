@@ -1,0 +1,197 @@
+schemaVersion: 1
+session: session_013zxzePU2Hr2hHw53rQqFZb
+startedAt: 2026-12-21T16:02:30Z
+endedAt: 2026-12-21T16:09:28Z
+kind: autonomous
+goal: "Visitor loop on the homepage focus: three visitors tour the served site"
+status: completed
+outcome: Three reports sorted; no confirmed bugs, no issues filed; ideas and learnings logged
+summary: "Scheduled run (agent-initiated, no human instruction). Focus row 6, homepage. Built origin/main 168759e7e5, served the production preview, dispatched blind, content-editor and UI-tester visitors (sonnet, one message). None stayed on the homepage: all three roamed the whole site because the briefs name no area, so homepage-specific yield was thin. Tally: no bugs. The UI tester's Commons \"no empty state\" did not reproduce (Search.vue:75 renders \"Nothing matches\"; the visitor probably read the page before hydration). Footer omits Marquee, Glass Box and Commons and the homepage lacks a Marquee card: dropped by decisions.md (footer lists only the five homepage sites, owner #1624; Marquee and Commons stay off the homepage, #1316). The Glass Box empty square is the deliberate logo (Brand.vue:9 title and aria-label). The Journal start-here card says \"up to mid-November\" and the history page says it ends 11 Nov; the card is honest about it, so an idea, not a bug. Yield per lens: blind 5 items, editor 8 findings, UI 8; 0 bugs from any. Filter misses: two false positives (Commons empty state, Glass Box square) reached the tally and were caught by checking source. Retros: all three asked for the area to be named in the brief; blind asked to define \"kind\"; the UI tester's keyboard check lost output to tail."
+prs: []
+docsRead:
+  - path: .claude/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: briefed three read-only visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Visitor briefs name no part of the site, so all three visitors roamed every Tenant instead of the focus (homepage); the context file listed nine seeds.
+    solution: Have fill-brief.ts (.agents/skills/visitor-loop/scripts/fill-brief.ts) name the focus and its entry path in each brief, and the context.ts output filter to it.
+    severity: moderate
+  - description: The blind brief's 'three of any one kind' is undefined; the blind visitor improvised, and the UI tester's first crawl burned its page budget on blog posts.
+    solution: Define a kind as one example per URL pattern under /t/<tenant>/ in the brief template used by fill-brief.ts.
+    severity: minor
+  - description: Ran git fetch and merge before reading git-conventions.md; the doc's own advice (fetch, anchor) matched what I did, so no harm.
+    solution: None needed; the hook's late reminder already covers it.
+    severity: nit
+  - description: Visitors reported two false positives (Commons empty state, Glass Box logo square) that cost source checks to drop.
+    solution: Ask visitors in the brief to wait for hydration before judging empty states and to read the component's title attribute before calling a mark broken.
+    severity: minor
+durationSec: 418
+models:
+  claude-sonnet-5-5: 46
+toolCounts:
+  Bash: 20
+  Read: 2
+  Agent: 3
+  Skill: 2
+filesEdited:
+  - .throwaway/visitor-blind/crawl.ts
+  - .throwaway/visitor-blind/measure.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/commons/app/components/commons/Search.vue
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: layers/commons/app/components/commons/Search.vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/commons/app/components/commons/Search.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/commons/app/components/commons/Search.vue
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: logged via close-session, no PR
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 165
+    toolCalls: 25
+    modelCalls: 19
+    tokenShare: 27.9
+  - type: general-purpose
+    task: Content editor visitor
+    model: sonnet
+    durationSec: 98
+    toolCalls: 16
+    modelCalls: 15
+    tokenShare: 18.6
+  - type: general-purpose
+    task: UI tester visitor
+    model: sonnet
+    durationSec: 150
+    toolCalls: 15
+    modelCalls: 10
+    tokenShare: 12.2
+gitBranch: claude/lucid-heisenberg-9nwh2r
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: visitor-loop
+learnings:
+  - The Commons search renders its empty state ('Nothing matches') in Search.vue; a visitor reading the pre-hydration HTML or a too-early DOM sees only the count line.
+  - The footer's site list is filtered per Tenant (SiteFooter.vue:12) and by owner ruling (#1624) holds only five sites; a visitor finding Marquee, Glass Box or Commons missing is not a finding.
+ideas:
+  - "[blind, content editor] /t/journal/current: the second start-here card 'How it got this way' says 'up to mid-November' and its page (/history, titled 'How Terrarium Grew') ends 11 Nov 2026, six weeks behind the site. Re-run history-stats to extend it, or relabel the card with its end date and point to the latest digests, so a newcomer's story reaches today. Also align the card label and page title."
+  - "[content editor] /t/midden/trench/what-the-record-claimed: the report uses onramp, the gate, Trial Pits and the lock file with no gloss, and shows the dissolved-find note though it has none. Gloss each term on first use and show the note only where a dissolved find exists, so a newcomer can follow the report."
+  - "[content editor] /t/atlas/canopy/umbra-vacans: sightings notes start sentences in lowercase after full stops, and 'the fourth of the guide's unbalanced entries' never defines unbalanced. Capitalise and define it once so the entry reads as finished."
+  - "[content editor] /t/marquee/reel/captain-marvel: the body says 'a photon deck stuck in a Radio Shack', which reads as invented, and calls the film about a pilot and her best friend. Verify against the film and reword so the claim is true."
+  - "[UI tester] /t/tinkerfund/prod and breadcrumbs: inline links measure 15-22px tall (Marquee and Commons 'terrarium' breadcrumb, Tinkerfund product links). Add padding or min-height so touch targets reach about 24px on phones."
+  - "[blind] /t/blog: the index lists about 100 posts on one page with the twelve-stories path as a small link. Show the newest 12 with a load-more button and lift the twelve-stories path to a top button, so a stranger knows where to start."
+  - "[blind] /t/journal/current/frictions: the page opens with jargon (ACCEPTED, likely fixed, Prune Trial) before saying what it is. Lead with one plain sentence on what the Friction Ledger shows."
+landedBy: Stop
