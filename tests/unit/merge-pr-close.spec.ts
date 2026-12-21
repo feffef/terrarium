@@ -26,8 +26,6 @@ vi.mock('../../scripts/lib/git.ts', () => ({
   git: () => '---\nadr: x\npaths:\n  - "docs/adr/**"\n---\nbody\n',
 }))
 
-import { mergePrWhenGreen } from '../../scripts/github/merge-pr.ts'
-
 const opened = JSON.stringify({
   type: 'assistant',
   message: { content: [{ type: 'tool_use', id: 'x', name: 'mcp__github__create_pull_request', input: { title: 't' } }] },
@@ -35,6 +33,10 @@ const opened = JSON.stringify({
 
 describe('mergePrWhenGreen() close-session guard', () => {
   it('returns the no-close verdict, unmerged, when the session opened a PR and has not closed', async () => {
+    // The unit project shares modules across files (isolate: false); a fresh
+    // import makes the mocks apply even if merge-pr.ts was loaded already.
+    vi.resetModules()
+    const { mergePrWhenGreen } = await import('../../scripts/github/merge-pr.ts')
     transcript.text = opened
     const r = await mergePrWhenGreen(5, { mergeMethod: 'squash' } as never)
     expect(r).toMatchObject({ verdict: 'no-close', merged: false })
