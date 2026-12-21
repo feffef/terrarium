@@ -293,6 +293,14 @@ describe('tinkerfund Tenant', async () => {
       // The footer's link to the Terrarium is a 24px tap target.
       const footerLink = page.locator('footer .legal a')
       expect((await footerLink.boundingBox())!.height).toBeGreaterThanOrEqual(24)
+      // The `.intro` back-links (Inventors, a Category, a Profile's two stacked links) are tap targets.
+      for (const path of ['/inventors', '/category/desk', '/inventors/new-inventor']) {
+        await visit(path)
+        const links = page.locator('.intro a')
+        expect(await links.count(), path).toBeGreaterThan(0)
+        for (const h of await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))) expect(h, path).toBeGreaterThanOrEqual(24)
+      }
+      await visit('/discover')
       await page.getByRole('button', { name: 'Filters' }).click()
       const drawer = page.getByRole('dialog', { name: 'Filters' })
       expect(await drawer.getByRole('slider', { name: 'Minimum Reward price' }).count()).toBe(1)
