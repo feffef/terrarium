@@ -117,7 +117,10 @@ describe('glassbox Tenant', async () => {
       await page.keyboard.press('Enter')
       expect(await page.evaluate('document.activeElement?.id')).toBe('gb-content')
     })
-    expect(await $fetch<string>('/t/glassbox/workshop')).not.toContain('Skip to lesson')
+    const workshop = await $fetch<string>('/t/glassbox/workshop')
+    expect(workshop).not.toContain('Skip to lesson')
+    expect(workshop).toMatch(/<a[^>]*href="#update-log"[^>]*>Skip to the update log<\/a>/)
+    expect(await $fetch<string>('/t/glassbox/guide/nuxt-vue/layers')).not.toContain('Skip to the update log')
   })
 
   it('puts no h2 before the h1', async () => {
