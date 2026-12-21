@@ -53,7 +53,7 @@ fixes:
     summary: "Review comes before opening the PR as numbered steps in pr-workflow.md; merge-pr.ts requires proof behind a Reviewed: line and applies the full simple-change test to an Own-read verdict."
   - pr: 4132
     date: "2026-12-15"
-    summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths (a Prune Trial, judged held)."
+    summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths."
   - pr: 4205
     date: "2026-12-19"
     summary: "pr-workflow.md recipe steps 4-5 cut of what merge-pr.ts already refuses (Reviewed: line, own-read refusal, blog fact-checker), every rule kept (a Prune Trial)."
