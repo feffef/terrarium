@@ -11,6 +11,7 @@ notes: |-
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
   2026-12-15 design: no change dropped: commit-msg hook and provenance guard catch every slip at one retry
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
+  2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"

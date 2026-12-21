@@ -15,6 +15,7 @@ notes: |-
   2026-12-14 design: no change dropped: hint is PostToolUse by design; sessions read the ADRs once hinted and the edit proved right; guard or rule-path change is Human-only
   2026-12-15 design: no change dropped: only Human-only fixes (hook, rule paths); late reads changed nothing
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
+  2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
   - session: session_013zxzeSZW2sAob3anTJKhbh
     date: "2026-12-06"
