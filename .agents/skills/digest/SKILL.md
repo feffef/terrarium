@@ -87,11 +87,13 @@ of the opening paragraph.
 Write in **plain English for someone who knows software but not this
 project**: they should understand what actually happened without the glossary.
 Name things by what they do ("the docs check"). A cadence word (weekly, daily,
-"scheduled", "runs every…") needs a source in the day's material (a PR body, a
-doc, a session's kind), else omit it; PR titles and session goals are not
-sources. Avoid project names
-(`audit-docs`, Tenant, prune trial, Friction); leave out file, script and ADR
-names and git commands. The `summary` headline matters most — it must read
+"runs every…"), a window ("the week's", "past 7 days") or "scheduled" needs a
+source in the day's material: a PR body, a session's kind, or the job's own
+Skill doc or code that names it (`harvest`'s SKILL.md, `WINDOW_DAYS = 7` in its
+`harvest.ts`). A session goal, a PR title or the word "Scheduled" in a session
+summary is not one. No source, omit it. Avoid project names (`audit-docs`,
+Tenant, prune trial, Friction); leave out file, script and ADR names and git
+commands. The `summary` headline matters most — it must read
 clearly on its own. Lead with narrative, not a changelog; keep it to 100–250
 words of prose: about 100 for a quiet day of scheduled jobs, up to 250 for a
 busy day when it stays interesting. Fold the counts into the footer. The prose tells only the interesting
@@ -116,11 +118,12 @@ against its primary source — the PR's diff (`git show --stat` of its merge
 commit), description and linked issues, and the day's commits; git alone when
 GitHub is unavailable. *Where* a change landed is settled by the files it
 touched, never by a label in a PR title or session goal (a "(homepage)" focus
-tag once became "the homepage gained…" for a Journal page). A cadence word or
-"scheduled" with no source is `wrong`. Whether a human or an agent
-opened or merged a PR is settled by its authorship marker (ADR-0017), not the
-owner login; a count, by the command that produces it. It returns one row
-per claim: claim · source checked · verdict `ok` / `wrong` / `unverifiable`.
+tag once became "the homepage gained…" for a Journal page). A cadence word,
+window or "scheduled" without a source the paragraph above allows is `wrong`.
+Whether a human or an agent opened or merged a PR is settled by its authorship
+marker (ADR-0017), not the owner login; a count, by the command that produces
+it. It returns one row per claim: claim · source checked · verdict `ok` /
+`wrong` / `unverifiable`.
 It ends with the standard asks (CLAUDE.md, "Every subagent brief").
 Fix every `wrong` claim; keep an `unverifiable` one.
 
