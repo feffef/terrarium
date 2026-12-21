@@ -75,9 +75,9 @@ useHead({
 h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); }
 .note { margin: 0; max-width: 30rem; color: var(--muted); line-height: 1.55; }
 .sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin-top: 0.5rem; }
-.sites a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.sites a { padding-block: 2px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .sites a span { margin-left: 0.35rem; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
 .sites a:hover { text-decoration: underline; }
-.home { margin-top: 0.75rem; color: var(--accent); font-weight: 600; text-decoration: none; }
+.home { margin-top: 0.75rem; padding-block: 2px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .home:hover { text-decoration: underline; }
 </style>
