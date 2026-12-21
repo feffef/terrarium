@@ -10,25 +10,7 @@
 //   tsx scripts/hooks/pr-subscribe-stop.ts   # hook: Stop payload on stdin
 import { prop, readHookJson, readTranscript } from './hook-io.ts'
 import { isMain } from '../lib/cli.ts'
-import { extractTrace } from '../session/transcript-trace.ts'
-
-// `gh api` on repos/<owner>/<repo>/pulls itself (not pulls/N/...) that POSTs:
-// an explicit POST method, or a -f/-F field with no method (which implies POST).
-const PULLS = /\brepos\/[^/\s]+\/[^/\s]+\/pulls(?![\w/])/
-const POST = /(?:-X|--method)[ =]?POST\b/i
-const METHOD = /(?:-X|--method)\b/
-const FIELD = /\s(?:-[fF]|--(?:raw-)?field|--input)\b/
-
-// One `gh api` call, up to the next `&&`, `;`, `|` or newline (a
-// backslash-newline continues it; a single `&` in a URL does not end it), so a
-// flag of a chained command (`git push -f`) is not read as the call's.
-const GH_API = /\bgh api\b(?:\\\n|[^\n;&|]|&(?!&))*/g
-
-function opensPrViaGh(cmd: string): boolean {
-  return (cmd.match(GH_API) ?? []).some(
-    (seg) => PULLS.test(seg) && (POST.test(seg) || (!METHOD.test(seg) && FIELD.test(seg))),
-  )
-}
+import { extractTrace, opensPrBlock } from '../session/transcript-trace.ts'
 
 // A PR counts as opened by a creating call whose result is not an error; a call
 // with no result yet still counts (#4125).
@@ -38,11 +20,7 @@ function opensPr(records: Record<string, unknown>[]): boolean {
     return Array.isArray(content) ? content : []
   })
   const failed = new Set(blocks.filter((b) => b?.type === 'tool_result' && b.is_error === true).map((b) => b.tool_use_id))
-  return blocks.some((b) => {
-    if (b?.type !== 'tool_use' || failed.has(b.id)) return false
-    if (typeof b.name === 'string' && b.name.includes('create_pull_request')) return true
-    return b.name === 'Bash' && typeof b.input?.command === 'string' && opensPrViaGh(b.input.command)
-  })
+  return blocks.some((b) => opensPrBlock(b, failed))
 }
 
 export function main(): void {

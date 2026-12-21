@@ -879,6 +879,23 @@ describe('openedPrWithoutClose() (#4164)', () => {
     expect(openedPrWithoutClose([opened])).toBe(true)
     expect(openedPrWithoutClose([bash('gh api -X POST repos/o/r/pulls -f title=t')])).toBe(true)
     expect(openedPrWithoutClose([opened, close, opened])).toBe(true)
+    for (const cmd of [
+      'gh api --method POST repos/o/r/pulls -f title=t',
+      'gh api --method=POST repos/o/r/pulls',
+      'gh api repos/o/r/pulls -f title=t',
+      'gh api "repos/o/r/pulls" -XPOST',
+      'gh api repos/o/r/pulls -X POST -f title=t -f head=h',
+    ]) expect(openedPrWithoutClose([bash(cmd)]), cmd).toBe(true)
+  })
+
+  it('counts a close-session slash command as a close', () => {
+    const slash = { type: 'user', message: { content: '<command-name>/close-session</command-name>' } }
+    expect(openedPrWithoutClose([opened, slash])).toBe(false)
+  })
+
+  it('ignores a PR-opening call whose result is an error', () => {
+    const failed = { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'mcp__github__create_pull_request', is_error: true, content: 'x' }] } }
+    expect(openedPrWithoutClose([opened, failed])).toBe(false)
   })
 
   it('is false after close-session', () => {
@@ -887,6 +904,6 @@ describe('openedPrWithoutClose() (#4164)', () => {
 
   it('is false for a session that opened no PR', () => {
     expect(openedPrWithoutClose([])).toBe(false)
-    expect(openedPrWithoutClose([bash('gh api repos/o/r/pulls/5/reviews'), bash('gh api repos/o/r/pulls')])).toBe(false)
+    expect(openedPrWithoutClose([bash('gh api repos/o/r/pulls/5/reviews'), bash('gh api repos/o/r/pulls'), bash('gh api repos/o/r/pullsx -X POST'), bash('gh api repos/o/r/pulls/5 -X POST')])).toBe(false)
   })
 })
