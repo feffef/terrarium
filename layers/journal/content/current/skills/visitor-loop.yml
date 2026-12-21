@@ -8,11 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Rotates through the Tenants on schedule and files measured, well-formed bug
-    issues, with retros now collected in each report. The pages list hides real
-    slugs, which cost a false finding, and issues sometimes lack an area label.
+    Sends three visitors through a Tenant a day and files the real bugs they
+    find, after filtering out misreads. The blind visitor rarely finds a bug,
+    and briefs are still assembled by hand because the context file lacks page
+    kinds and sample URLs.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -947,3 +948,47 @@ observations:
       has fewer than about 20. Next focus: re-measure #4174, #4191 and #4206 in
       a rendered page, whether the next Atlas or Blog run relaxes the cap or
       hand-builds briefs, and the 12-19 UI-tester and editor outputs.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the visitor-loop runs on 12-18 (Midden), 12-19 (Tinkerfund) and
+      12-20 (Glassbox, session_013zxzeQAsgXDg7B564kS7Js). The subagent read the
+      three logs in full apart from rule-use blocks and checked issues with gh
+      api. There is no watchFor list and no non-users. The last SKILL.md change
+      is 1e080f99 (12-17) and the last folder change 926dc7c3d (12-18,
+      per-page-kind cap), so all three runs used the current text; role and gist
+      were treated as current without a re-read. Rotation held: the shell
+      formula gives 3, 4 and 5 for the three dates, matching the logs' focus
+      fields. Delivery by gh api: #4227 (12-20, open, needs-triage, no area
+      label) claims /t/glassbox/workshop has no skip link and has the session
+      header, evidence, fix and a not-verified note; #3798 has a comment from
+      the 12-20 session at 16:08:30Z matching the log's amend, though its text
+      was not read; #4206 (12-19, needs-triage, area:tinkerfund) and #4191
+      (12-18, needs-triage, no area label) are open; #4174 from the earlier
+      audit is still open. No fix PR exists for any, no revert shows, and all
+      three runs opened no PR and used close-session and log-session. No silent
+      failure and no missed invocation. Filter quality was good in all three:
+      misreads on seasons, an unactivated grade and a links claim (12-18), card
+      title hit areas and a guessed slug (12-19), and an unnamed code region, an
+      empty header square and a 404 title (12-20) were dropped. Retros worked
+      three of three. Yield: one bug on 12-18 (#4191), one on 12-19 (#4206) and
+      two on 12-20 (#4227 and the #3798 amend), every bug from the UI tester or
+      editor lens, with the blind visitor producing none as before. Known
+      repeats: git before git-conventions.md (3 of 3); hand-assembled briefs (a
+      literal BLOCK placeholder on 12-18, three briefs built with a python
+      script and pasted by hand on 12-20); context.ts hiding slugs (12-18 plus
+      six more pages; 12-19 a guessed slug gave a false finding; 12-20 asks for
+      a kind per path); the per-kind cap starving the editor to six pages on
+      12-18 and, on 12-20, an undefined kind (the only mention in
+      visitor-brief.md is line 2); the provenance guard blocking a same-command
+      body file on 12-19; a missing area label on #4191 and #4227. New, single:
+      the blind and editor visitors raised a start-here path that decisions.md
+      correctly dropped, and visitors misread an aria-labelledby code region as
+      unnamed, costing the main session a source read and a browser check
+      (logged as a learning, as was a similar textContent against innerText case
+      on 12-19). The 12-20 run was short at 396 seconds. Grade stays routine.
+      Idea kept: add scripts/fill-brief.ts that writes the three filled briefs
+      from focus, URL and paths, make context.ts print each page's kind and a
+      real URL per route pattern, and define kind in visitor-brief.md. Next
+      focus: the 12-21 homepage run and whether it reaches tenant pages, whether
+      #4227, #4191, #4206 and #4174 get fixes or area labels, and tap sizes of
+      #4206, #4191 and #4174, which were not re-measured.

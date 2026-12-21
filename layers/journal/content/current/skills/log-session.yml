@@ -9,15 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Reliably leaves a complete, honest log for every session, and the empty
-    rule-use loophole has not recurred. Session ids are still sometimes typed or
-    stubbed by hand, and the human-prompted kind cannot be checked from logs.
+    Every audited session wrote a complete, honest log that landed on main, with
+    no human prompting. Occasional hand-typed session ids are the main slip, and
+    hooks have caught each one.
 observations:
-  - date: "2026-11-10"
-    note: >-
-      Behaviour check, 10 runs, all logs landed, PRs merged. ruleVerdicts incomplete in 4 of 10 (tenth window; rates now 3,1,1,3,3,1,2,4,1,2,4): session_013zxzeQyUMxeD3fYivwaeLU 21 of 33 missing, session_013zxzeQMfaaC4C4CNuFY3EH 15 of 29 (both subagent-loaded, no friction logged), session_013zxzeNd2Ethpd3anqbmpkr 1, session_013zxzePitVv4rX66ZhZa4kw 1. Tracked by #2607 and #2645, no new comment. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 10 runs, all logs landed, no silent failure. The ruleVerdicts-incomplete pattern (#2607, #2645) did not recur: ruleUse (#3009, #3020) replaced it and all 10 logs have answered: true. Two Skill-less sessions (session_013zxzeRumtXDY7MVhKUgVT7, session_013zxzeR9Usddfqi4gQ697DR) read the SKILL.md and logged through close-session. Grade unchanged.
@@ -939,3 +936,49 @@ observations:
       kind against human prompts in transcripts (all 30 are autonomous by
       entrypoint and summary only), and whether the archived logs since 12-17
       included any run log.
+  - date: "2026-12-21"
+    note: >-
+      Audit of log-session over 30 runs from 2026-12-18T02:07Z to 12-21T00:15Z
+      plus one non-user. The subagent parsed all 31 logs from git show at
+      origin/main with a script, read every friction line that matched keywords
+      or was moderate or worse, and each summary's opening line. No log was read
+      end to end and no transcripts were read. SKILL.md and
+      scripts/session/log-session.ts last changed in 5116c4b14 (12-11), before
+      every run, so one text applies; role and gist read current. There is no
+      watchFor list. Delivery held in 30 of 30. Every log exists on origin/main,
+      is completed and landed by Stop, autonomous and from a remote trigger,
+      lists close-session and log-session in skillsUsed, has a goal of 6 to 16
+      words and a summary of 67 to 238 words, and none is a delta or left in
+      review. All 31 ruleUse entries by the main session have a non-empty
+      reported field; the 163 empty ones belong to subagents, and the
+      empty-reported loophole did not recur. Thirty distinct PRs (#4183 to
+      #4234) each appear in the git log subjects since 12-05. The newest run,
+      session_013zxzeRuVmhZvsWpsu2GgZf, merged #4234 at 7ab5faf6d (00:27:26Z)
+      and its final log commit ce667267b landed 12 seconds later, replacing an
+      earlier in-review log. No revert since 12-07, and no rewrite of a run's
+      output. Forty-four session-log paths were deleted from current since
+      12-17, all present under archived, and none of the 30 run logs moved.
+      Non-user: session_013zxzeSesUkYXFXCBAgF6Am (a 12-15 visitor-loop run) is
+      ruled out, its log being complete and landed, though log-session is
+      missing from its skillsUsed as earlier notes say. New findings: none, no
+      silent failure and no missed invocation. Known repeats by keyword scan: a
+      hand-typed or wrong session id in 2 of 30 (a made-up placeholder in a
+      commit draft in session_013zxzePisWRKJoSK47mBaUP, and a wrong id in a
+      commit-message file and a PR header in session_013zxzeNkLHhCsLC9hrg6M51),
+      each caught by a hook before posting; SKILL.md's recovering-the-id section
+      covers only the log scratch. The skipped-and-disclosed bullet appeared
+      four times, up from two last time, three being hook-asked ADR reads
+      skipped on purpose, so the friction is about hooks over-asking, and
+      whether the bullet caused the disclosure cannot be proved. Moderate
+      frictions, none about log-session: hand-writing 13 or 14 audit-skills
+      notes in two runs, the ledger prune deleting accepted entries, and
+      gathering a blog post's material without reading the visitor-loop logs.
+      Dispatch-read and placeholder guard blocks on subagent briefs appeared in
+      three runs and belong to the hooks. Kind against human prompts was checked
+      on summaries only: all 30 say scheduled or agent-initiated, unverified
+      against transcripts. Grade stays essential. Idea kept, the sixth note
+      carrying it: make log-session.ts --pending print this session's id and a
+      ready Claude-Session trailer line from the hook's own source, since 2 of
+      30 logs typed the id from memory and a hook fixed it each time. Next
+      focus: kind against human prompts in transcripts, and the minor and nit
+      frictions of the 12-19 to 12-20 runs, which were keyword-scanned only.

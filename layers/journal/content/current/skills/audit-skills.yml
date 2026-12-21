@@ -9,11 +9,11 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Reliably grades each Skill and lands its notes through a gated change.
-    Hand-writing fourteen notes each run is slow and costly, a gap a ready draft
-    from each reviewer would close.
+    Keeps the Skill Inventory in line with real runs, and its notes and PRs have
+    landed cleanly. The main cost is hand-writing a dozen long notes each run,
+    and wording slips such as a bare "closure" are caught only in review.
 observations:
   - date: "2026-11-11"
     note: >-
@@ -912,3 +912,46 @@ observations:
       before the first Inventory edit (event order), whether validate:content
       ran before the commit on 12-18, and whether the append-note length
       rejection ever fires.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the audit-skills runs on 12-19 (session_013zxzePisWRKJoSK47mBaUP,
+      PR #4197) and 12-20 (session_013zxzeS2m5bdSkr5abusVyT, PR #4218). The
+      subagent read both logs and SKILL.md in full and checked PRs, issues and
+      the merged tree with gh api, git and a yaml script. The 12-19 run started
+      before 6bc3accb6 (#4201, merged 12-19T04:21Z), which changed one line of
+      SKILL.md (issue to step 4, not a demotion); the 12-20 run is the first on
+      the new text. There is no watchFor list, so nothing was graded. Delivery
+      held for both. #4218 merged 12-20T01:03:20Z as 6f735b17d, with 11 routine
+      files and 13 skill files, all under the journal's current content and
+      nothing else. A script over the merged tree found 13 skills each with one
+      12-20 note of 424 to 490 words ending in Next focus, each auditSummary
+      dated 12-20 and 29 to 40 words, and every Grade stays X matching the
+      importance. Issues #4216 and #4217 are open and labelled needs-triage with
+      the session header on line one, and the #4067 comment carries it too.
+      #4197 merged as 7d889f493. No revert; the follow-up commits (7c41d37fe,
+      381d348ee) were in-PR fixes. The bare-closure fix held in 12-19, although
+      one bare closure slipped into 12-20 and was caught only by the standards
+      reviewer (fixed in 381d348ee), the third day this slip has recurred.
+      Answers to the last focus: the append-note length rejection works (the
+      12-20 learning says an eyeballed 490-word note counted 516).
+      Glossary-before-edit order could not be shown from the logs. Whether
+      validate:content ran before the 12-20 commit could not be told. The
+      dispatch-read guard did not recur. Known repeats: hand-writing the notes
+      from hand-backs, moderate in both runs, now the fifth run in a row (13
+      notes on 12-20, one 516-word note reworded). Git and GitHub docs read
+      after first use on both days. The provenance guard blocked a
+      shell-variable body path on 12-20 (three gh calls). check-states flagged
+      ordinary prose in both runs. Code-review ran in both runs and each needed
+      a follow-up commit. New nits: ScheduleWakeup refused by the loop-only
+      guard on 12-20; a made-up session id in a commit draft and pointless sed
+      calls on 12-19. This run saw the same pattern again: this audit's own 14
+      hand-backs again had to be turned into notes by hand. Role and gist read
+      current (role 47 words, no ids). Orphan figures in those logs are the
+      runs' own claims and were not rechecked. No silent failure, no missed
+      invocation. Grade stays routine since both runs were scheduled. Idea kept:
+      have each behaviour brief end with a ready draft note of about 450 words
+      in the target format so the parent edits instead of rewriting; it costs
+      one paragraph in brief.md. Next focus: event order of the glossary and
+      ADR-0015 reads against the first Inventory edit, whether validate:content
+      ran before the 12-20 commit, and whether notes drafted from a brief's
+      ready draft still miss the bare-closure and PR-count checks.

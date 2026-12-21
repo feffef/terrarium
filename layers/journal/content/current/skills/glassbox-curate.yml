@@ -16,15 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-20"
+  date: "2026-12-21"
   text: >-
-    Correctly stops with no change when the memory page has nothing to pick, and
-    says so in its log. Its non-empty path has not run since the last fixes, and
-    its read-everything-first step wastes effort on empty runs.
+    Picks one thing from the Glass Box memory page and improves the guide, and
+    it stops cleanly when nothing is queued. Page-check warnings pile up
+    unaddressed because it counts only memory-page items as work.
 observations:
-  - date: "2026-11-10"
-    note: >-
-      Behaviour check, 10 runs, 11 PRs merged. Verified from logs: cost_usd stayed unreported in session_013zxzeRSMtPAREKXCce9GT6, which started after commit 144b52946 (the fix for #2987) landed, so the tool may be missing in some Routine sessions (unverified: the usage fetch read its cost fine). Subject-wide read still skipped (session_013zxzeQyHhutDMJtzGF5UQU, session_013zxzeRCCqrxVitqSaxJa4K). New, unverified: session_013zxzeNpEgoBzTxHw74sJHY chose ten Lessons interactively without owner confirmation. Grade unchanged.
   - date: "2026-11-11"
     note: >-
       Behaviour check, 10 runs, 11 PRs merged. Verified: cost_usd still unreported in Routine runs after the #2987 fix (session_013zxzeRSMtPAREKXCce9GT6, session_013zxzeNvpKDRhFYp216ti6n); commented on #2987, set needs-triage. Unverified: get_session absent from Routine sessions. Spec-review pages left unread in session_013zxzeNvpKDRhFYp216ti6n (disclosed). Grade unchanged.
@@ -932,3 +929,48 @@ observations:
       the first PR-opening run after #4147, covering changed.ts at 7.4, the
       move-waiting rule, the 7.3 pagesRead clause, why an owner-held PR keeps a
       run open, and the 12-14 deliverables.
+  - date: "2026-12-21"
+    note: >-
+      Audit of the glassbox-curate runs on 12-18
+      (session_013zxzeS5AwfUQYvYRzxaLZy), 12-19
+      (session_013zxzeShxXa1tFosPsurptd) and 12-20
+      (session_013zxzeQPfdoL7FgXFqcMddi), all no-op stops. The subagent read the
+      three logs in full and the newest notes, with no transcripts. The last
+      SKILL.md change is 515ee33aa (12-16T08:32Z), before every run, so one text
+      applies. Role and gist read current. Delivery check. All three logs show
+      no PR, no run entry and no branch, which is correct for an empty backlog.
+      The memory page on origin/main has no Agent notes items; the owner's
+      direction names no topic, Claims to check says none, and the four entries
+      under waiting for owner decision are not items. gh api shows no open PRs
+      and orient.ts prints no open Glass Box PRs. The latest run entry is
+      runs/2026-12-14T0846.yml. A two-week search finds only journal, audit,
+      ledger and glassbox-update commits plus the 12-13 and 12-14 curate
+      commits, and no revert. Watch for, graded: item 4 (no-argument
+      continuation) held, each run stopping at step 2 in 54, 60 and 53 seconds;
+      item 7 (conventions and governing docs before the first draft) held
+      vacuously, since writing-pages.md and owner-decisions.md are in docsRead
+      on all three and no draft was written. Items 1, 2, 3, 5 and 6 could not be
+      told, as no run reached a PR, a draft, a focus, an item to clear or
+      instruction mode. New finding (silent stagnation, minor). The 12-20
+      summary says page-check warnings exist but are not memory-page items, so
+      were left alone. The subagent ran orient.ts read-only and it still prints
+      eight warnings: a 16-line excerpt over the 15 limit, capitalised glossary
+      terms mid-sentence on two pages, two walkthroughs with no inbound links,
+      two pages with too few Where next listings, and an In Terrarium so-motive
+      flag. The Skill's goal is to make the guide easier to learn from, but step
+      2 defines an item only as an Agent notes bullet, so these warnings can
+      never become a focus. Whether they were present on 12-18 and 12-19 is
+      unverified. Best guess: step 2 never names warnings as a source for the
+      empty-backlog case. It is one audit's observation, so no issue yet. Known
+      repeats: step 1's never-skip guide-index read was skipped again on all
+      three runs (unverified count); the step 1 read cost before the empty check
+      recurs (about 55 KB on 12-18, over 100 KB on 12-19) and is unlogged on
+      12-20. Still untested since 12-14: changed.ts at step 7.4, the
+      move-waiting rule from #4147, the 7.3 pagesRead clause and the
+      owner-held-PR wait. No missed invocation. Grade stays routine. Idea kept:
+      have orient.ts print the Agent notes item count and open Glass Box PR
+      count first, end the run on zero and zero before other reading, or turn
+      warnings into a focus. Next focus: the first PR-opening run after #4147,
+      covering changed.ts at 7.4, the move-waiting rule, the 7.3 pagesRead
+      clause and the owner-held wait, plus whether page-check warnings are ever
+      picked up.

@@ -885,3 +885,41 @@ observations:
       into a guard. The file is Human-only, so it needs a human-merged PR. Next
       focus: the final per-issue report text, and whether a later run used the
       #4146 fallback and entry.json correctly.
+  - date: "2026-12-21"
+    note: >-
+      Audit of clear-backlog for the window ending 12-21. The data file's Runs
+      section is empty and no sessions were handed over to rule in or out, so
+      nothing was graded from a run. The last graded run was
+      session_013zxzePvaTFWpSasTBqTiHQ on 12-16, which landed four PRs. The
+      scorecard has no routineRuns entry for it either, consistent with the
+      Skill being run by the owner rather than on a timer. Checks run by the
+      subagent. It listed the session logs dated 12-17 to 12-21 on origin/main
+      (42 of them) and grepped them for a clear-backlog skill entry, finding
+      none; the grep is a heuristic and not every log was opened. It checked the
+      Skill's history with git log since 12-16 over the Skill folder, the
+      workflow scripts and merge-pr.ts: the latest changes are 67d06e59c,
+      a23675b47 and 802651788, all dated 12-16 and all inside PR #4146 or #4151,
+      so the 12-16 fallback wording, the entry.json handling and the merge-pr.ts
+      change still have no later run to test them. No revert since 12-16 (git
+      log --grep=revert returned nothing), and a two-week search for the Skill's
+      name returns only journal, ledger and audit commits plus the 12-16 Skill
+      commits. Watch for, all graded couldn't tell for lack of a run: item 1
+      (one report line per issue matching GitHub; the thirteenth audit running,
+      and earlier logs never kept the final report text), item 2 (the PR follows
+      the owner's pick, not the triage agent's; the 12-16 run held as far as
+      checked) and item 3 (no Public-built or round-3 PR merged; the 12-16 run
+      held). Known repeat: issue #4164 (section 4 says close-session before
+      landing, but the 12-16 run landed four PRs first) is still open, now with
+      three occurrences; no new evidence this window. The 12-16 fallback and the
+      entry.json truncation remain single and unverified. Role and gist read
+      current against the Inventory entry. The auditSummary still carries the
+      12-19 date, which is right because no run happened, so it was left alone
+      and the page will dim it. An empty window here is owner inactivity, not
+      breakage, because the Skill is not a Routine. No silent failure, no missed
+      invocation. Grade stays specialist. Idea kept: have run-summary.ts --state
+      write its per-issue lines (number, outcome, PR, merged) to a file that the
+      close-session summary embeds, since watch item 1 has been ungradable for
+      thirteen audits because no log keeps the final report text. Next focus:
+      the final per-issue report text, whether a later run used the #4146
+      entry.json fallback correctly, and PR bodies against the owner's recorded
+      picks.
