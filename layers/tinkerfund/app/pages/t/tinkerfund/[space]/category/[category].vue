@@ -33,5 +33,5 @@ useSeoMeta(tinkerfundSeo(category.value
 .intro > * { margin: 0; }
 svg { width: 32px; height: 32px; fill: none; stroke: var(--tf-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .blurb { max-width: 60ch; color: var(--tf-muted); }
-.intro a { font: 500 13px/1 var(--tf-mono); }
+.intro a { display: inline-block; padding-block: 6px; margin-block: -6px; font: 500 13px/1 var(--tf-mono); }
 </style>

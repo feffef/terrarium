@@ -164,6 +164,7 @@ useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
 <style scoped>
 .jd-prose { max-width: 80ch; }
 .jump { font-family: var(--jd-mono); font-size: 0.8rem; color: var(--jd-muted); }
+.jump a { display: inline-block; padding-block: 0.35rem; margin-block: -0.35rem; }
 .n { color: var(--jd-faint); font-weight: 400; margin-left: 0.4rem; }
 .notes { list-style: none; padding: 0; }
 .notes li {

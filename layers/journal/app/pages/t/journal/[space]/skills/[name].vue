@@ -133,4 +133,5 @@ useSeoMeta({ title: `${name} · journal/${space}`, robots: journalRobots(space) 
 .show-all { display: block; margin: 0.9rem 0 0; padding: 0.5rem 0.9rem; font-family: var(--jd-mono); font-size: 0.78rem; color: var(--jd-muted); background: var(--jd-surface-2); border: 1px solid var(--jd-line); border-radius: var(--jd-radius); cursor: pointer; }
 .show-all:hover { color: var(--jd-ink); border-color: var(--jd-accent); }
 .back { margin-top: 1.75rem; }
+.back a { display: inline-block; padding-block: 0.35rem; margin-block: -0.35rem; }
 </style>

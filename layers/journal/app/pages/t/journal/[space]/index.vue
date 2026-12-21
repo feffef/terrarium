@@ -384,6 +384,7 @@ h1 {
 .intro :deep(p) { margin-bottom: 0.8rem; }
 .intro :deep(p:last-child) { margin-bottom: 0; }
 .intro :deep(h2) { margin: 1.3rem 0 0.5rem; }
+.intro li > a { display: inline-block; padding-block: 0.35rem; margin-block: -0.35rem; }
 
 .onramp { margin: 1.6rem 0 0; }
 .onramp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
