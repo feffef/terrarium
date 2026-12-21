@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNa8cJbg8qYGrQsckr
 startedAt: 2026-12-21T13:08:44Z
-endedAt: 2026-12-21T13:19:45Z
+endedAt: 2026-12-21T13:25:28Z
 kind: autonomous
 goal: "Scheduled Prune Trial: judge open trials, prune one problem"
-status: in-review
-outcome: "PR 4252 open: one trial judged held, clear-backlog Skill pruned and proven"
-summary: "Scheduled run, no human prompts; all work agent-initiated under the prune-trial Skill. Judged the 2026-12-18 environment-caveats trial (only judgeable one per find-trial-window.ts): 31 sessions since landing, none logged a Friction on that file, so it holds; file deleted. A search subagent read issue bodies and ranked clear-backlog SKILL.md first (the other two candidates were under the 200-word bar). Pruned its preamble, dispatch and resume prose (+25/-30), opened trial 2026-12-21-clear-backlog-skill on the chat-rules-slips ledger entry. A Sonnet probe at the pinned SHA passed; code-review found no dropped rule, I restored two cut phrases and dropped the workflow-prompt-gaps ledger entry (its cause is the workflow script, not the Skill). Gate passed. The cut was small because earlier trials had already thinned the corpus."
+status: completed
+outcome: "PR 4252 merged: one trial judged held, clear-backlog Skill pruned and proven"
+summary: "Scheduled run, no human prompts; all work agent-initiated under the prune-trial Skill. Judged the 2026-12-18 environment-caveats trial (only judgeable one per find-trial-window.ts): 31 sessions since landing, none logged a Friction on that file, so it holds; file deleted. A search subagent read issue bodies and ranked clear-backlog SKILL.md first (the other two candidates were under the 200-word bar). Pruned its preamble, dispatch and resume prose (+25/-30), opened trial 2026-12-21-clear-backlog-skill on the chat-rules-slips ledger entry. A Sonnet probe at the pinned SHA passed; code-review found no dropped rule, I restored two cut phrases and dropped the workflow-prompt-gaps ledger entry (its cause is the workflow script, not the Skill). Final head re-reviewed, gate green, merged with merge-pr.ts. The cut was small because earlier trials had already thinned the corpus."
 prs:
   - "4252"
 docsRead:
@@ -18,9 +18,9 @@ docsRead:
     reason: (read before editing)
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
-  - path: .agents/skills/writing-for-agents/SKILL.md
-    reason: (no reason given)
   - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
     reason: (no reason given)
   - path: docs/adr/0027-prune-trials.md
     reason: (no reason given)
@@ -49,17 +49,21 @@ frictions:
   - description: First prune edit script was a no-op Python replace (dead code), wasting a call before I used Edit.
     solution: Use the Edit tool for prose cuts.
     severity: nit
-durationSec: 661
+  - description: Pushed review fixes after the first review, so the verdict line would have named an unreviewed head; needed a second two-agent code-review round.
+    solution: Fold small review fixes into one commit and review once, or accept the extra round as the cost of the follow-up rule.
+    severity: minor
+durationSec: 1004
 models:
-  claude-sonnet-5-5: 87
+  claude-sonnet-5-5: 114
 toolCounts:
-  Bash: 30
+  Bash: 38
   Read: 4
-  Skill: 4
-  Agent: 4
+  Skill: 6
+  Agent: 6
   Edit: 9
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/prune-trials/2026-12-21-clear-backlog-skill.yml
@@ -87,10 +91,10 @@ adrHints:
     readAfter: false
     by: main
 docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
   - .agents/skills/writing-for-agents/SKILL.md
   - docs/agents/guards.md
   - .agents/skills/glassbox-curate/SKILL.md
-  - .agents/skills/prune-trial/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -233,6 +237,59 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Find failed-prose prune candidates
@@ -240,28 +297,42 @@ subagents:
     durationSec: 90
     toolCalls: 17
     modelCalls: 16
-    tokenShare: 21.2
+    tokenShare: 15.1
   - type: general-purpose
     task: Probe pruned clear-backlog Skill
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 2.4
   - type: general-purpose
     task: Standards review of prune
     model: sonnet
     durationSec: 21
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 7.1
+    tokenShare: 5.1
   - type: general-purpose
     task: Spec review of prune
     model: sonnet
     durationSec: 30
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 7.8
+    tokenShare: 5.6
+  - type: general-purpose
+    task: Standards review of final head
+    model: sonnet
+    durationSec: 347
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 6
+  - type: general-purpose
+    task: Spec review of final head
+    model: sonnet
+    durationSec: 345
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 6.2
 gitBranch: claude/practical-rubin-yk4bak
 entrypoint: remote_trigger
 cliVersion: 2.1.353
