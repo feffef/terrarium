@@ -14,6 +14,7 @@ import {
   loadDocLineIndex,
   foldSubagentTrace,
   normalizeRemoteSessionId,
+  openedPrWithoutClose,
   parseTranscript,
   readSubagentJsonls,
   resolveGroundTruthFromTranscript,
@@ -865,5 +866,27 @@ describe('findLatestTranscript', () => {
     const home = plant('/repo', ['a.jsonl'])
     mkdirSync(join(home, '.claude', 'projects', '-repo', 'a', 'subagents'), { recursive: true })
     expect(findLatestTranscript('/repo', home)).toContain('a.jsonl')
+  })
+})
+
+describe('openedPrWithoutClose() (#4164)', () => {
+  const use = (name: string, input: Record<string, unknown>) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', id: name, name, input }] } })
+  const bash = (command: string) => use('Bash', { command })
+  const close = use('Skill', { skill: 'close-session' })
+  const opened = use('mcp__github__create_pull_request', { title: 't' })
+
+  it('is true once a PR opened and close-session has not run since', () => {
+    expect(openedPrWithoutClose([opened])).toBe(true)
+    expect(openedPrWithoutClose([bash('gh api -X POST repos/o/r/pulls -f title=t')])).toBe(true)
+    expect(openedPrWithoutClose([opened, close, opened])).toBe(true)
+  })
+
+  it('is false after close-session', () => {
+    expect(openedPrWithoutClose([opened, close])).toBe(false)
+  })
+
+  it('is false for a session that opened no PR', () => {
+    expect(openedPrWithoutClose([])).toBe(false)
+    expect(openedPrWithoutClose([bash('gh api repos/o/r/pulls/5/reviews'), bash('gh api repos/o/r/pulls')])).toBe(false)
   })
 })

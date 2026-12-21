@@ -69,7 +69,7 @@ import { getJson, listAll, PER_PAGE, requestJson, resolveAccess, type Access } f
 import { findTranscriptPath, readOrNull } from '../session/commit-trailer.ts'
 import { reviewedShasFromTranscript, reviewerAgentIds } from '../session/review-proof.ts'
 import { hasAuthorshipMarker, readProvenanceHeader } from '../lib/provenance-header.ts'
-import { resolveGroundTruthFromTranscript } from '../session/transcript-trace.ts'
+import { openedPrWithoutClose, parseTranscript, resolveGroundTruthFromTranscript } from '../session/transcript-trace.ts'
 import { TRUSTED_ASSOCIATIONS } from '../lib/author-trust.ts'
 import { rulePaths } from '../lib/adr-rules.ts'
 
@@ -100,8 +100,9 @@ export interface MergeResult {
   /** Refused before polling: `untrusted-origin` — see `prOriginRefusal`;
    *  `human-merge` — see `humanMergeRefusal` and `dependabotBumpRefusal`;
    *  `closes-unready-issue` — see `readyForHumanRefusal`; `unchecked-post` — see
-   *  `factCheckedBlobRefusal`; `no-verdict` — see `verdictRefusal`. */
-  verdict: ChecksVerdict | 'untrusted-origin' | 'human-merge' | 'closes-unready-issue' | 'unchecked-post' | 'no-verdict'
+   *  `factCheckedBlobRefusal`; `no-verdict` — see `verdictRefusal`;
+   *  `no-close` — see `closeSessionRefusal`. */
+  verdict: ChecksVerdict | 'untrusted-origin' | 'human-merge' | 'closes-unready-issue' | 'unchecked-post' | 'no-verdict' | 'no-close'
   merged: boolean
   mergeCommitSha?: string
   message: string
@@ -192,6 +193,13 @@ export function simpleChangeRefusal(files: PrFile[]): string | null {
   if (counted.length > SIMPLE_MAX_FILES) return `it changes ${counted.length} files, over ${SIMPLE_MAX_FILES}`
   const lines = counted.reduce((n, f) => n + Math.max(f.additions ?? Infinity, f.deletions ?? Infinity), 0)
   return lines > SIMPLE_MAX_LINES ? `it changes ${lines} lines, over ${SIMPLE_MAX_LINES}` : null
+}
+
+/** Why this session may not merge yet: it opened a PR and has not invoked
+ *  `close-session` since (#4164). `transcript` null (unreadable) passes. */
+export function closeSessionRefusal(transcript: string | null): string | null {
+  if (transcript === null || !openedPrWithoutClose(parseTranscript(transcript))) return null
+  return 'refused: this session opened a PR and has not invoked close-session since. Invoke the close-session Skill first, then re-run.'
 }
 
 /** What this session's transcript shows about review (`review-proof.ts`). */
@@ -698,6 +706,8 @@ export async function mergePrWhenGreen(
 
   const transcriptPath = findTranscriptPath(process.env)
   const transcript = transcriptPath === null ? null : readOrNull(transcriptPath)
+  const noClose = closeSessionRefusal(transcript)
+  if (noClose !== null) return { pr: prNumber, verdict: 'no-close', merged: false, message: noClose }
   const sessionId = resolveGroundTruthFromTranscript(transcript ?? '')
   const { sha, body: prBody } = meta
   const review: ReviewEvidence = {

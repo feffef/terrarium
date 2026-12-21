@@ -516,6 +516,25 @@ export function resolveGroundTruthFromTranscript(
   return extractTrace(parseTranscript(transcriptJsonl), env).session ?? null
 }
 
+/** This session opened a PR and no `close-session` call followed the last
+ *  opening (#4164): `merge-pr.ts` refuses until it has run. A session that
+ *  opened none is exempt. */
+export function openedPrWithoutClose(records: Record<string, unknown>[]): boolean {
+  let open = false
+  for (const rec of records) {
+    const content = (rec.message as { content?: unknown } | undefined)?.content
+    if (rec.type !== 'assistant' || !Array.isArray(content)) continue
+    for (const b of content as { type?: string; name?: string; input?: Record<string, unknown> }[]) {
+      if (b?.type !== 'tool_use') continue
+      const name = b.name ?? ''
+      const cmd = String(b.input?.command ?? '')
+      if (name === 'Skill' && (b.input?.skill ?? b.input?.command) === 'close-session') open = false
+      else if (name.includes('create_pull_request') || (name === 'Bash' && /gh api\b/.test(cmd) && /(-X|--method)\s*POST\b/i.test(cmd) && /\/pulls(\s|$)/.test(cmd))) open = true
+    }
+  }
+  return open
+}
+
 /** `claude-opus-4-8` → `Claude Opus 4.8` — the display wording the harness's own
  *  commit template uses for the `Co-Authored-By:` line (ADR-0017). One formatter
  *  for the log-commit footer and the commit-msg footer, so they can't fork. */
