@@ -926,13 +926,13 @@ observations:
       closure, Stop hook and closure finds one hit, a wording slip (two bare
       closure uses caught by a standards reviewer in the 12-20 audit-skills
       run), not a Skill failure. No major or blocker frictions exist, and no
-      moderate one concerns closure. Both zero-friction runs are simple (a
+      moderate one concerns Session closure. Both zero-friction runs are simple (a
       Dependabot sweep and a no-op Glass Box curation). Known repeat: step 2's
       look-back leaves no mark in any log, so it is untestable in 30 of 30; the
       two logs with an empty friction list look identical to a skipped
       look-back. It has been raised in every note since at least 12-14. The
       orphan, suppression and human-nudge signals in the scorecard are all
-      empty, so the closure check is clean. No silent failure, no missed
+      empty, so the Session closure check is clean. No silent failure, no missed
       invocation. Grade stays essential. Idea kept: fold step 2's bullet list
       into one sentence inside step 1 and require the closing summary to end
       with a Look-back clause (what was found late, or none), so a skipped
