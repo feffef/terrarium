@@ -2,10 +2,17 @@ name: skill-step-hand-scripted
 surface: safe
 summary: A Skill step needed a bulk read or edit that no named script does (or the agent missed the one that exists), so the session hand-wrote a one-off script or loop.
 cause: "Skills whose step handles many issues, observations or ledger rows (harvest, clear-backlog auto-triage, audit-skills) name no script for it, or the script exists but was missed, so the session wrote its own loop (gh api and awk over 18 issue bodies; a fetch of 43 issues' comments with authorship tests; a script appending 14 observations and replacing 14 auditSummary blocks as text). Signals: 'hand loop', 'wrote my own script', 'step names no script', 'one-off script'."
-status: tracked
+status: open
 ref: "#3953 (open Seedling for the harvest instance; waits for a Trusted user's green light)"
 notes: |-
   2026-12-21 design: glassbox-update rotation helper and visitor-loop fill-brief script dispatched; harvest instance stays on #3953
+fixes:
+  - pr: 4238
+    date: "2026-12-21"
+    summary: "glassbox-update's report now lists the 5 oldest-checked guide pages as rotation; SKILL.md step 5 points to it instead of a prose rule."
+  - pr: 4239
+    date: "2026-12-21"
+    summary: "visitor-loop gets fill-brief.ts, which fills the three visitor briefs from SKILL.md's tables; step 2 gives the command."
 occurrences:
   - session: session_013zxzeRVAJF1FyVDiit7DxN
     date: "2026-12-06"
