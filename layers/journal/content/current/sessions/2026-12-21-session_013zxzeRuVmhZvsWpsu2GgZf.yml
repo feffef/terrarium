@@ -1,0 +1,258 @@
+schemaVersion: 1
+session: session_013zxzeRuVmhZvsWpsu2GgZf
+startedAt: 2026-12-21T00:15:33Z
+endedAt: 2026-12-21T00:23:53Z
+kind: autonomous
+goal: Write the Journal Digest for 2026-12-20 and archive aged-out content
+status: in-review
+outcome: PR 4234 open with the 2026-12-20 Digest and 10 archive moves; gate green, awaiting CI and self-merge
+summary: Scheduled run, no human instruction. digest.ts list reported one closed day (2026-12-20). I gathered its material, wrote the Digest, had a fresh subagent fact-check it (one wrong claim, a cadence word 'weekly' with no source, fixed, plus one imprecise issue phrasing), ran the archive sweep (1 Digest and 9 session logs moved), then ran code-review as two parallel subagents. Their notes on cadence and project-name words led me to drop 'scheduled', 'Midden' and 'harvest' in a follow-up commit, which forced a gate rerun. gate:scoped passed on the final head; PR 4234 is open and subscribed, and the merge on green remains.
+prs:
+  - "4234"
+docsRead:
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/content/current/pages/digests/2026-12-20.md
+    reason: (read before editing)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: digest
+    reason: the run itself
+  - name: dispatch-subagents
+    reason: read after the guard blocked my first brief
+  - name: code-review
+    reason: pre-PR review of the Digest commit
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: First fact-check subagent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents; one wasted call and a retry.
+    solution: The digest Skill's fact-check step could name the dispatch-subagents read before the Agent call.
+    severity: nit
+  - description: Started gate:scoped while code-review subagents were still running, then had to stop it and rerun it after review-driven wording edits changed the tree.
+    solution: Start the gate only after review returns, as pr-workflow's order says.
+    severity: minor
+  - description: Digest wording rules (cadence word, project names) were applied by me only after the fact-check and review caught them; two rounds of edits plus a second gate.
+    solution: A digest.ts check subcommand that flags cadence and project-name words before the subagents run.
+    severity: minor
+  - description: The digest Skill says session goals are not cadence sources, yet every session summary says 'Scheduled', so the fact-checker called it sourced while the reviewer called it unsourced.
+    solution: State in the Skill whether a session's kind or summary may source 'scheduled'.
+    severity: nit
+durationSec: 500
+models:
+  claude-sonnet-5-5: 65
+toolCounts:
+  Bash: 22
+  Read: 4
+  Agent: 4
+  Edit: 1
+  Skill: 3
+  ToolSearch: 1
+  TaskStop: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-20.md
+  - layers/journal/content/archived/pages/digests/2026-12-13.md
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeNaVCHngbE318pNXby.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzePvje6ugATK3aGdv44.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeQBpz4yooES6A5WcmA.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeQQcRpRzknNcsrywJ5.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeQzfYVvY8ZpY6SwgJ3.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeRMpnNj3N7MphNMFiH.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeRSbmc3gvgSSqquLPW.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeSsGrmo4j8Ma8spN3F.yml
+  - layers/journal/content/archived/sessions/2026-12-13-session_013zxzeT4czDWs8QJwB5Q76J.yml
+  - layers/journal/content/current/pages/digests/2026-12-13.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+docsReadBySubagents:
+  - .agents/skills/digest/SKILL.md
+  - layers/journal/content/current/pages/digests/2026-12-20.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-20.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+    reported:
+      - path: .claude/rules/adr-0010.md
+        value: steered
+        why: ordinary PR, never rewrite an existing Digest
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate:scoped and code-review before opening
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR and subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR body, trailer checked
+      - path: .claude/rules/adr-0009.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "agreed: read the Journal glossary first"
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-20.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-20.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/digest/SKILL.md
+    reported: []
+subagents:
+  - task: Fact-check 2026-12-20 digest
+    model: sonnet
+    denied: true
+  - task: Fact-check 2026-12-20 digest
+    model: sonnet
+    durationSec: 81
+    toolCalls: 14
+    modelCalls: 10
+    tokenShare: 20
+  - task: Review standards axis
+    model: sonnet
+    durationSec: 149
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 5.6
+  - task: Review spec axis
+    model: sonnet
+    durationSec: 154
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 6.3
+gitBranch: claude/compassionate-lovelace-k1082x
+entrypoint: remote_trigger
+cliVersion: 2.1.353
+trigger: digest
+landedBy: Stop
