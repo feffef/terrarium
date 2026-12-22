@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
   if (copiedResetTimer) clearTimeout(copiedResetTimer)
 })
 
-useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}` })
+useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
 </script>
 
 <template>

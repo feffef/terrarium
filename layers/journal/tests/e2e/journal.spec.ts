@@ -329,6 +329,17 @@ describe('journal Tenant', async () => {
     expect(page).toMatch(/href="\/t\/journal\/current#session-session_[^"]+"/)
   })
 
+  it('ends tab titles in the Journal\'s name and offers a skip link past the breadcrumb', async () => {
+    expect(await $fetch<string>('/t/journal/current')).toMatch(/<title>The Journal<\/title>/)
+    expect(await $fetch<string>('/t/journal/archived/frictions')).toMatch(/<title>Friction Ledger · archived · The Journal<\/title>/)
+    await withRendered('/t/journal/current/ideas', async (page) => {
+      await page.keyboard.press('Tab')
+      expect(await page.evaluate('document.activeElement?.textContent')).toBe('Skip to content')
+      await page.keyboard.press('Enter')
+      expect(await page.evaluate('document.activeElement?.id')).toBe('jd-content')
+    })
+  })
+
   it('keeps the qa Space off the Space switcher and out of search engines', async () => {
     expect(await $fetch<string>('/t/journal/current')).not.toContain('/t/journal/qa')
     expect(await $fetch<string>('/t/journal/qa/frictions')).toMatch(/<meta name="robots" content="noindex, nofollow"/)

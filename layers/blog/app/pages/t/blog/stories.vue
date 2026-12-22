@@ -106,7 +106,7 @@ const twoNarrators: Story[] = [
 ]
 
 const title = 'Twelve Stories from the Blog'
-useHead({ title: `${title} · blog`, bodyAttrs: { class: 'bl-page' } })
+useHead({ title: 'Twelve Stories · The Blog', bodyAttrs: { class: 'bl-page' } })
 useSeoMeta({
   description: 'A way into the Blog for a stranger — twelve posts about the machine catching itself, including the four-part saga of agents failing, repeatedly, to write down their own name.',
 })

@@ -21,7 +21,7 @@ const chapter = computed(() => data.value ?? null)
 
 if (!chapter.value && !error.value) setResponseStatus(404)
 
-useHead(() => ({ title: `${chapter.value?.title ?? 'Not found'} · marquee`, bodyAttrs: { class: 'mq-page' } }))
+useHead(() => ({ title: `${chapter.value?.title ?? 'Not found'} · The Marquee`, bodyAttrs: { class: 'mq-page' } }))
 useSeoMeta({ description: () => chapter.value?.description })
 </script>
 

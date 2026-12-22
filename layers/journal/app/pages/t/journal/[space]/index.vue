@@ -154,7 +154,7 @@ const title = computed(() => rootDoc.value?.title ?? `The Journal — ${space}`)
 const lede = computed(() => rootDoc.value?.description ?? `The ${space} Space of the journal Tenant.`)
 
 useSeoMeta({
-  title: () => `${title.value} · journal/${space}`,
+  title: () => journalTabTitle(space),
   description: () => lede.value,
   robots: journalRobots(space),
 })

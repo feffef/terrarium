@@ -63,13 +63,13 @@ describe('glassboxFocusableFences', () => {
   const pre = (props: Record<string, unknown>): MinimarkNode => ['pre', props, ['code', {}, 'x']]
   const region = { role: 'region', tabindex: '0' }
 
-  it('makes each fence a focusable region named by its language, inside any box', () => {
+  it("makes each fence's code, its scroller, a focusable region named by the language, inside any box", () => {
     expect(glassboxFocusableFences([
       pre({ language: 'ts' }),
       ['div', { class: 'gb-try' }, ['ul', {}, ['li', {}, pre({})]]],
     ])).toEqual([
-      ['pre', { language: 'ts', ...region, 'aria-label': 'ts code' }, ['code', {}, 'x']],
-      ['div', { class: 'gb-try' }, ['ul', {}, ['li', {}, ['pre', { ...region, 'aria-label': 'code' }, ['code', {}, 'x']]]]],
+      ['pre', { language: 'ts' }, ['code', { ...region, 'aria-label': 'ts code' }, 'x']],
+      ['div', { class: 'gb-try' }, ['ul', {}, ['li', {}, ['pre', {}, ['code', { ...region, 'aria-label': 'code' }, 'x']]]]],
     ])
   })
 

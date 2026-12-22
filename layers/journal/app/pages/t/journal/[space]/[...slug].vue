@@ -54,7 +54,7 @@ const { data: digestNav } = await useAsyncData(`${route.path}:digest-nav`, async
 
 const title = computed(() => page.value?.title ?? 'Not found')
 useSeoMeta({
-  title: () => `${title.value} · journal/${space}`,
+  title: () => journalTabTitle(space, title.value),
   description: () => page.value?.description,
 })
 </script>

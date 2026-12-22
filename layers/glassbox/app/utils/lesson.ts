@@ -96,8 +96,8 @@ export function glassboxLessonSections(nodes: MinimarkNode[], base: string, titl
   return out
 }
 
-/** Every code fence made a focusable, named region, so a keyboard can scroll it (#3942); Excerpt does the same.
- *  Mermaid fences render as diagrams, not a `pre`, so they stay as they are. */
+/** Every code fence's `code`, which is what scrolls (theme.css), made a focusable, named region, so a keyboard
+ *  can scroll it (#3942). Mermaid fences render as diagrams, not a `pre`, so they stay as they are. */
 export function glassboxFocusableFences(nodes: MinimarkNode[]): MinimarkNode[] {
   return nodes.map((node) => {
     if (typeof node === 'string') return node
@@ -105,7 +105,10 @@ export function glassboxFocusableFences(nodes: MinimarkNode[]): MinimarkNode[] {
     if (tag !== 'pre') return [tag, props, ...glassboxFocusableFences(children as MinimarkNode[])] as MinimarkNode
     if (glassboxIsDiagram(node)) return node
     const language = typeof props.language === 'string' ? props.language : ''
-    return [tag, { ...props, role: 'region', tabindex: '0', 'aria-label': `${language} code`.trim() }, ...children] as MinimarkNode
+    const region = { role: 'region', tabindex: '0', 'aria-label': `${language} code`.trim() }
+    return [tag, props, ...(children as MinimarkNode[]).map((child) => Array.isArray(child) && child[0] === 'code'
+      ? [child[0], { ...child[1], ...region }, ...child.slice(2)] as MinimarkNode
+      : child)] as MinimarkNode
   })
 }
 

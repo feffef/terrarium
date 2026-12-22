@@ -3,6 +3,8 @@ const { space, trail = [] } = defineProps<{ space: string; trail?: string[] }>()
 </script>
 
 <template>
+  <!-- Every Journal page opens with this component, so the skip link and its target live here. -->
+  <a class="jd-skip" href="#jd-content">Skip to content</a>
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <NuxtLink to="/">terrarium</NuxtLink>
     <span class="sep">/</span>
@@ -15,4 +17,5 @@ const { space, trail = [] } = defineProps<{ space: string; trail?: string[] }>()
       <span :class="{ here: i === trail.length - 1 }">{{ c }}</span>
     </template>
   </nav>
+  <span id="jd-content" tabindex="-1" />
 </template>

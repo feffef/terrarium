@@ -4,7 +4,7 @@
 // for the Platform's not-found seam, docs/agents/tenant-layers.md §4). A known
 // Persona with an unknown post keeps the in-page "Not found" instead.
 // Reads no Space data: `personaMeta`/`PERSONA_SLUGS` are presentational (ADR-0006).
-useHead({ title: 'No such Persona · blog', bodyAttrs: { class: 'bl-page' } })
+useHead({ title: 'No such Persona · The Blog', bodyAttrs: { class: 'bl-page' } })
 </script>
 
 <template>

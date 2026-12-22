@@ -19,10 +19,15 @@ describe('glassbox Tenant', async () => {
   })
 
   it('titles the Walkthroughs list page, and an unknown path Not found', async () => {
-    expect(await $fetch<string>('/t/glassbox/guide/walkthroughs')).toMatch(/<title>Walkthroughs · glassbox<\/title>/)
+    expect(await $fetch<string>('/t/glassbox/guide/walkthroughs')).toMatch(/<title>Walkthroughs · Glass Box<\/title>/)
     const missing = await fetch('/t/glassbox/guide/nope')
     expect(missing.status).toBe(404)
-    expect(await missing.text()).toMatch(/<title>Not found · glassbox<\/title>/)
+    expect(await missing.text()).toMatch(/<title>Not found · Glass Box<\/title>/)
+  })
+
+  it('names the guide landing by the site alone, and another Space beside it', async () => {
+    expect(await $fetch<string>('/t/glassbox/guide')).toMatch(/<title>Glass Box<\/title>/)
+    expect(await $fetch<string>('/t/glassbox/drafts')).toMatch(/<title>drafts · Glass Box<\/title>/)
   })
 
   it("points a Lesson's Subject chip at the Subject page", async () => {
@@ -146,17 +151,28 @@ describe('glassbox Tenant', async () => {
     expect(html).toMatch(new RegExp(`<figcaption[^>]*id="${id}"`))
   })
 
-  // A lesson's code fence scrolls sideways on a phone, so a keyboard must be able to reach it (#3942).
-  it('lets the keyboard focus and scroll a lesson code fence', async () => {
-    await withRendered('/t/glassbox/guide/web-standards/responsive-layout', async (page) => {
+  // A code fence scrolls sideways on a phone, so a keyboard must be able to reach it (#3942).
+  // Only the code scrolls and fades: the box and its focus ring stay whole.
+  it.each([
+    '/t/glassbox/guide/web-standards/responsive-layout',
+    '/t/glassbox/drafts/web-standards/horizontal-overflow',
+  ])('lets the keyboard focus and scroll a fading code fence on %s', async (route) => {
+    await withRendered(route, async (page) => {
       await page.setViewportSize({ width: 390, height: 800 })
       const fences = page.getByRole('region', { name: /^\w+ code$/ })
       const wide = await fences.evaluateAll((els) => els.findIndex((el) => el.scrollWidth > el.clientWidth))
       expect(wide, 'a fence that overflows at 390px').toBeGreaterThanOrEqual(0)
       const fence = fences.nth(wide)
+      expect(await fence.evaluate((el) => getComputedStyle(el).maskImage)).toContain('gradient')
+      // Focus by keyboard, so :focus-visible applies.
       await fence.focus()
       await page.keyboard.press('ArrowRight')
       await expect.poll(() => fence.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+      const box = await fence.evaluate((el) => {
+        const pre = getComputedStyle(el.parentElement!)
+        return { mask: pre.maskImage, ring: pre.outlineStyle }
+      })
+      expect(box).toEqual({ mask: 'none', ring: 'solid' })
     })
   })
 
@@ -173,14 +189,6 @@ describe('glassbox Tenant', async () => {
       await expect.poll(() => menu.getAttribute('aria-label')).toBe('Open menu')
       const box = await page.locator('.gb-home').first().boundingBox()
       expect(box?.height).toBeGreaterThanOrEqual(24)
-    })
-  })
-
-  // Only guide lessons get it; a draft's fences stay plain.
-  it('leaves a draft page code fence unfocusable', async () => {
-    await withRendered('/t/glassbox/drafts/web-standards/horizontal-overflow', async (page) => {
-      expect(await page.locator('pre').count()).toBeGreaterThan(0)
-      expect(await page.locator('pre[tabindex="0"][role="region"]:not(.excerpt pre)').count()).toBe(0)
     })
   })
 

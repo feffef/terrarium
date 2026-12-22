@@ -33,8 +33,7 @@ const current = ref<string>()
 const parts = computed(() => {
   const { body } = props.page
   const lesson = subject.value ? glassboxLessonSections(body.value, props.base, props.titles, readable.value, props.descriptions) : body.value
-  const framed = subject.value && !props.draft ? glassboxFocusableFences(lesson) : lesson
-  const [intro, rest] = glassboxSplitBeforeBody(framed)
+  const [intro, rest] = glassboxSplitBeforeBody(glassboxFocusableFences(lesson))
   const sections = glassboxFrameDiagrams(rest)
   // A Walkthrough's diagram only makes sense beside its steps: it leaves the flow and sits after the last stop,
   // or beside the stops on wide screens (the `.walk` rules below).
