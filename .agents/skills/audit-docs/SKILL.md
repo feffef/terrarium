@@ -1,6 +1,6 @@
 ---
 name: audit-docs
-description: Audit a rotating part of the live docs and Skills each run for drift, duplication, contradiction, ambiguity, mis-location, and recently-added surfaces missing the reference they deserve — fact-check each finding, fix the safe ones, and file an issue (never ask) only for a factual conflict no primary source settles. Opens one self-merging gated PR, plus one human-reviewed PR for any escalated fix.
+description: Audit a rotating part of the live docs and Skills each run for drift, duplication, contradiction, ambiguity, mis-location, and recently-added surfaces missing the reference they deserve — fact-check each finding, fix the safe ones, and file an issue (never ask) for each confirmed finding left unfixed. Opens one self-merging gated PR, plus one human-reviewed PR for any escalated fix.
 disable-model-invocation: true
 ---
 
@@ -126,16 +126,16 @@ same words.
 
 Done when no two findings cover the same text.
 
-## 3. Fact-check every finding
+## 3. Fact-check the findings
 
 Goal: act only on findings an independent checker confirmed, never on your
 own inline check. A wrong finding acted on is new drift you wrote.
 
 ### Instructions
 
-1. Dispatch independent checkers over the whole pool (split a large pool).
-   Point each at the pool folder to read; never retype findings into a
-   prompt.
+1. Dispatch independent checkers over the pool, less any finding you already
+   know you may not apply: it is unchecked. Split a large pool. Point each at
+   the pool folder to read; never retype findings into a prompt.
 2. Each checker re-derives every claim from its primary source (code,
    schemas, ADRs, git history) and returns **CONFIRMED**, **CONFIRMED-BUT**
    (with the corrected line or quote) or **WRONG**. For a rewrite or cut, it
@@ -144,31 +144,33 @@ own inline check. A wrong finding acted on is new drift you wrote.
    loses or changes one, or is not shorter or plainer, is **WRONG**. For
    Mis-location, it first reads any originating issue or PR the doc names or
    implies; a placement stated there wins.
-3. Drop every WRONG; apply every CONFIRMED-BUT correction except one §4 step 1 sets aside.
+3. Apply no WRONG; apply every CONFIRMED-BUT correction except one you leave
+   unfixed (§4).
 
-Done when every finding has a verdict, and every CONFIRMED(-BUT) one has an
-accurate `file:line`.
+Done when every finding has a verdict or is unchecked, and every
+CONFIRMED(-BUT) one has an accurate `file:line`.
 
 ## 4. Fix
 
-Goal: every confirmed finding fixed, without asking anyone.
+Goal: every confirmed finding fixed or filed, without asking anyone.
 
 ### Instructions
 
 1. Fix every surviving finding in place, using only the checker-confirmed
-   text. Don't ask, and don't file an issue for a judgement call. A
-   CONFIRMED-BUT fix you won't apply goes in the sweep PR body, with the
-   finding's quoted text and the reason; never drop it silently.
+   text. Don't ask. List every finding you don't apply under "Not applied"
+   (§6): one bullet each, with its quoted text, its verdict or "unchecked",
+   and why.
 2. Two ADRs that contradict each other: fix it in the escalation PR, keeping
    the more specific ADR unless git history or the code shows it is a
    leftover.
-3. File a `needs-triage` issue for one thing only: two sources state
-   conflicting facts and no primary source settles which is true, including
-   two ADRs that neither history nor code settles. Search open issues first, then file per
-   `docs/agents/issue-tracker.md`'s "Filing an issue" with both readings and
-   your best guess. Leave that finding unfixed.
+3. File a `needs-triage` issue for each confirmed finding you leave unfixed,
+   and for nothing else. Always leave unfixed a conflict between two sources
+   that no primary source settles (for two ADRs: neither history nor code);
+   its issue gives both readings and your best guess. Search open issues first,
+   then file per `docs/agents/issue-tracker.md`'s "Filing an issue".
 
-Done when every finding is fixed, or filed as a true factual conflict.
+Done when every finding is fixed or listed as not applied, and every confirmed
+unfixed one has an issue.
 
 ### Edge cases
 
@@ -197,7 +199,7 @@ human.
 1. Follow the rest of `docs/agents/pr-workflow.md`'s "Closing a scheduled
    run's PR" for **one** sweep PR:
    - its subject is `audit-docs: <date> sweep`;
-   - its body lists the fixes and any issue filed;
+   - its body lists the fixes, any issue filed and §4's "Not applied" list;
    - its verdict comment records the audit in one line plus
      `Reviewed: <head sha>` (`pr-workflow.md`'s "The recipe", step 4).
    Merge it yourself on green (ADR-0004).
@@ -208,6 +210,7 @@ human.
    `digest`'s archive moves don't count, ADR-0010). Subscribe to it and follow it until
    it merges or closes.
 3. Log the session (ADR-0009). Its summary gives the verdict counts
-   (CONFIRMED / CONFIRMED-BUT / WRONG), even on a no-PR run.
+   (CONFIRMED / CONFIRMED-BUT / WRONG), even on a no-PR run, and with no sweep
+   PR also holds §4's "Not applied" list.
 
 Done when the sweep PR has merged green, or is open and honestly escalated.
