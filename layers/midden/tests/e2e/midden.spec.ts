@@ -270,6 +270,18 @@ describe('midden Tenant', async () => {
     expect(html).not.toContain('midden-find__stamp')
   })
 
+  it('labels the stores\' GitHub links as opening a new tab', async () => {
+    const html = await $fetch<string>('/t/midden/stores')
+    // Fact line and remains only: the #N links inside notes are left unlabelled.
+    const rows = html.match(/<p[^>]*midden-entry__(?:facts|remains)"[^>]*>[\s\S]*?<\/p>/g) ?? []
+    const links = [...rows.join('').matchAll(/<a[^>]*target="_blank"[^>]*>([^<]*)<\/a>/g)]
+    for (const [tag, text] of links) expect(tag).toContain(`aria-label="${text} (opens GitHub in a new tab)"`)
+    const texts = links.map((m) => m[1]!)
+    expect(texts.some((t) => t.startsWith('PR #'))).toBe(true)
+    expect(texts.some((t) => /^removed in \w{7}$/.test(t))).toBe(true)
+    expect(rows.some((r) => /midden-entry__remains"[\s\S]*<a /.test(r))).toBe(true)
+  })
+
   // The section drawing's legend (#3278): dates in report style like the rest
   // of the page, and each season that has a shelf links to it. An empty season
   // has no shelf, so its name stays plain text.

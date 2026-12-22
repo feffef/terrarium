@@ -18,6 +18,8 @@ export type MiddenArtifactDoc = z.input<typeof artifactSchema> & { stem: string 
 
 export type MiddenProvenance = MiddenArtifactDoc['provenance']
 
+export const MIDDEN_NEW_TAB = '(opens GitHub in a new tab)'
+
 // Deterministic, locale-independent date prose (no `toLocaleDateString`, whose
 // SSR/client locale mismatch causes hydration errors). #526 asks only that
 // `assessedAt` render as prose, never re-derive condition from it.
