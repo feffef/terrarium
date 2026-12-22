@@ -302,6 +302,11 @@ describe('journal Tenant', async () => {
       expect(await $fetch<string>('/t/journal/current/skills')).toMatch(new RegExp(`${top.ideas} ideas? from \\d+ sessions? it started`))
     }
     expect(await $fetch<string>('/t/journal/current/skills')).toContain('about the last 7 days')
+    // A Skill with no ideas keeps its use count and drops the ideas line (#4116).
+    await withRendered('/t/journal/current/skills', async (page) => {
+      const bare = page.locator('.skill').filter({ has: page.locator('.uses', { hasText: /used in [1-9]/ }), hasNot: page.locator('.ideas-line') })
+      expect(await bare.count()).toBeGreaterThan(0)
+    })
   })
 
   // A per-Skill page exists only in `current`; the list links to it from "used in N sessions".
@@ -327,6 +332,17 @@ describe('journal Tenant', async () => {
     expect(page).toMatch(/\d+\/\d+ sessions/)
     expect(page).toContain('about the last 7 days')
     expect(page).toMatch(/href="\/t\/journal\/current#session-session_[^"]+"/)
+  })
+
+  it('ends tab titles in the Journal\'s name and offers a skip link past the breadcrumb', async () => {
+    expect(await $fetch<string>('/t/journal/current')).toMatch(/<title>The Journal<\/title>/)
+    expect(await $fetch<string>('/t/journal/archived/frictions')).toMatch(/<title>Friction Ledger · archived · The Journal<\/title>/)
+    await withRendered('/t/journal/current/ideas', async (page) => {
+      await page.keyboard.press('Tab')
+      expect(await page.evaluate('document.activeElement?.textContent')).toBe('Skip to content')
+      await page.keyboard.press('Enter')
+      expect(await page.evaluate('document.activeElement?.id')).toBe('jd-content')
+    })
   })
 
   it('keeps the qa Space off the Space switcher and out of search engines', async () => {

@@ -26,7 +26,7 @@ provideRoutineData(routines)
 const metric = useRoutineMetric()
 
 useSeoMeta({
-  title: () => `${PAGE_TITLE} · journal/${space}`,
+  title: () => journalTabTitle(space, PAGE_TITLE),
   description: () => data.value?.page?.description,
 })
 </script>

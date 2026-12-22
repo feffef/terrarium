@@ -134,6 +134,7 @@
 body:has(.gb) { margin: 0; }
 
 .gb a { color: var(--gb-accent); }
+.gb a:focus-visible { outline: 2px solid var(--gb-accent); outline-offset: 2px; }
 .gb code { font: 0.86em var(--gb-mono); overflow-wrap: anywhere; }
 /* Hidden until a keyboard user focuses it, as Tinkerfund's skip link is. */
 .gb .gb-skip-link {
@@ -306,7 +307,7 @@ body:has(.gb) { margin: 0; }
 }
 
 /* ── Code ───────────────────────────────────────────── */
-.gb :is(.mermaid-diagram, .excerpt pre) {
+.gb :is(.mermaid-diagram, .excerpt pre, pre:not(.excerpt pre) > code) {
   mask-image: linear-gradient(to right, #000 calc(100% - var(--gb-fade)), transparent);
   animation: gb-scroll-cue linear both;
   animation-timeline: scroll(self inline);
@@ -319,11 +320,15 @@ body:has(.gb) { margin: 0; }
   background: var(--gb-code-bg);
   font: 13.5px/1.6 var(--gb-mono);
 }
-/* Inset like Excerpt's: the fence's own overflow clips an outset ring. */
-.gb pre:focus-visible {
+/* A plain fence's code scrolls, not its box, so the fade leaves the box and its ring whole. */
+.gb pre:not(.excerpt pre) > code { display: block; overflow-x: auto; }
+/* The ring sits on the box, inset: `.excerpt` hides overflow, which would clip an outset one. */
+.gb pre:focus-visible,
+.gb pre:has(> code:focus-visible) {
   outline: 2px solid var(--gb-accent);
   outline-offset: -2px;
 }
+.gb pre > code:focus-visible { outline: none; }
 .gb pre code { font: inherit; }
 .gb pre .line { padding: 0 18px; }
 .gb pre .line.highlight {

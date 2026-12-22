@@ -35,7 +35,7 @@ const tagline = computed(() => landing.value?.description ?? '')
 
 // The .mq-page body class scopes the Marquee canvas (full-bleed background +
 // accent wash) to Marquee routes only.
-useHead(() => ({ title: `${title.value} · marquee`, bodyAttrs: { class: 'mq-page' } }))
+useHead(() => ({ title: 'The Marquee', bodyAttrs: { class: 'mq-page' } }))
 useSeoMeta({ description: () => tagline.value })
 </script>
 

@@ -178,8 +178,8 @@ export function skillIdeaCounts(sessions: SessionDoc[]): Record<string, { sessio
 }
 
 // The line under a Skill's use count: "12 ideas from 5 sessions it started".
-export function skillIdeasLine(entry: { sessions: number; ideas: number } | undefined): string {
-  return entry ? `${countOf(entry.ideas, 'idea')} from ${countOf(entry.sessions, 'session')} it started` : '0 ideas from sessions it started'
+export function skillIdeasLine(entry: { sessions: number; ideas: number }): string {
+  return `${countOf(entry.ideas, 'idea')} from ${countOf(entry.sessions, 'session')} it started`
 }
 
 // The ideas from sessions the Skill started, newest session first.

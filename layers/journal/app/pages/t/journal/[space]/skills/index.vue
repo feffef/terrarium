@@ -21,7 +21,7 @@ const ideas = computed(() => skillIdeaCounts(data.value?.sessions ?? []))
 const pageBase = computed(() => (space === 'archived' ? undefined : `/t/journal/${space}/skills`))
 const sessionTotal = computed(() => data.value?.sessions.length ?? 0)
 
-useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRobots(space) })
+useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE), robots: journalRobots(space) })
 </script>
 
 <template>

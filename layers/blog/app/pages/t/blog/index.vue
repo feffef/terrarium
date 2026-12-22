@@ -85,7 +85,7 @@ const showAllPosts = ref(false)
 watch(selectedTag, () => { showAllPosts.value = false })
 
 useHead({
-  title: computed(() => (selectedTag.value ? `#${selectedTag.value} · blog` : showThreads.value ? 'threads · blog' : 'blog · terrarium')),
+  title: computed(() => (selectedTag.value ? `#${selectedTag.value} · The Blog` : showThreads.value ? 'threads · The Blog' : 'The Blog')),
   bodyAttrs: { class: 'bl-page' },
 })
 useSeoMeta({

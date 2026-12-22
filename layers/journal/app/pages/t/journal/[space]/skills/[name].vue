@@ -27,7 +27,7 @@ const ideas = computed(() => (showAllIdeas.value ? allIdeas : allIdeas.slice(0, 
 const recent = computed(() => (showAllSessions.value ? allSessions : allSessions.slice(0, CAP)))
 const observations = computed(() => (showAllObservations.value ? allObservations : allObservations.slice(0, CAP)))
 
-useSeoMeta({ title: `${name} · journal/${space}`, robots: journalRobots(space) })
+useSeoMeta({ title: journalTabTitle(space, name), robots: journalRobots(space) })
 </script>
 
 <template>

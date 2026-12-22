@@ -91,7 +91,7 @@ onMounted(async () => {
   document.getElementById(target)?.scrollIntoView()
 })
 
-useSeoMeta({ title: () => `${PAGE_TITLE} · journal/${space}`, robots: journalRobots(space) })
+useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE), robots: journalRobots(space) })
 </script>
 
 <template>

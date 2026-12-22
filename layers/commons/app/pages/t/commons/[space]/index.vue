@@ -18,7 +18,7 @@ const { data, status, error } = await useAsyncData(route.path, () =>
 const landing = computed(() => data.value ?? null)
 const title = computed(() => landing.value?.title ?? 'Commons')
 
-useHead(() => ({ title: `${title.value} · commons`, bodyAttrs: { class: 'commons-page' } }))
+useHead(() => ({ title: [landing.value?.title, 'Commons'].filter(Boolean).join(' · '), bodyAttrs: { class: 'commons-page' } }))
 useSeoMeta({ description: () => landing.value?.description })
 </script>
 

@@ -65,6 +65,20 @@
 /* A single-column page's column is its prose width, so the text sits centred. */
 .jd.jd-doc { --jd-column: calc(82ch * 1.04); }
 body:has(.jd) { margin: 0; }
+.jd a:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 2px; }
+/* Hidden until a keyboard user focuses it, as Tinkerfund's skip link is. */
+.jd .jd-skip {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 20;
+  padding: 8px 12px;
+  border-radius: var(--jd-radius);
+  background: var(--jd-ink);
+  color: var(--jd-surface);
+}
+.jd .jd-skip:focus { top: 8px; }
+.jd #jd-content:focus { outline: none; }
 
 @media (prefers-color-scheme: dark) {
   .jd {

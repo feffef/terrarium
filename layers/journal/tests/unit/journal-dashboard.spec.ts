@@ -280,7 +280,6 @@ describe('skill inventory', () => {
   it('skillIdeasLine puts the idea count first', () => {
     expect(skillIdeasLine({ sessions: 5, ideas: 12 })).toBe('12 ideas from 5 sessions it started')
     expect(skillIdeasLine({ sessions: 1, ideas: 1 })).toBe('1 idea from 1 session it started')
-    expect(skillIdeasLine(undefined)).toBe('0 ideas from sessions it started')
   })
 
   it('skillStartedIdeas lists the ideas of sessions the Skill started, newest session first', () => {

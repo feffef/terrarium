@@ -77,7 +77,11 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => seen?.disconnect())
 
-useHead(() => ({ title: `${page.value?.title ?? subject.value?.name ?? (walkthroughsIndex.value ? walkthroughsName : 'Not found')} · glassbox` }))
+// The guide is the current Space; the Space root is named by the site, not by its own title, which repeats it.
+useHead(() => {
+  const name = path === '/' ? '' : (page.value?.title ?? subject.value?.name ?? (walkthroughsIndex.value ? walkthroughsName : 'Not found'))
+  return { title: [name, space === 'guide' ? '' : space, 'Glass Box'].filter(Boolean).join(' · ') }
+})
 useSeoMeta({ description: () => page.value?.description })
 </script>
 
