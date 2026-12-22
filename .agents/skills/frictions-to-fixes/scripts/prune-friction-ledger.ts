@@ -1,7 +1,7 @@
 // Prunes the Friction Ledger to its horizon (`LEDGER_HORIZON_DAYS`): drops
 // every occurrence dated before it and deletes an entry left with none, so the
 // ledger never carries history git already keeps. An `accepted`, `tracked` or
-// `on-trial` entry left with none stays as it is: its status is a decision or
+// `on-trial` entry left with none keeps its occurrences: its status is a decision or
 // open work that outlives the horizon (issue #4119).
 //
 // Usage:
@@ -87,7 +87,7 @@ const KEPT_STATUSES = ['accepted', 'tracked', 'on-trial']
 function danglingMentions(dir: string, deleted: string[]): string[] {
   return readdirSync(dir).filter((n) => n.endsWith('.yml')).sort().flatMap((f) => {
     const { occurrences: _, ...own } = parseYaml(readFileSync(join(dir, f), 'utf8'))
-    const words = new Set(JSON.stringify(own).match(/[a-z0-9]+(?:-[a-z0-9]+)*/g))
+    const words = new Set(JSON.stringify(own).replaceAll(/\\[nt]/g, ' ').match(/[a-z0-9]+(?:-[a-z0-9]+)*/g))
     return deleted.filter((d) => words.has(d)).map((d) => `${f}: still names deleted ${d}; reword it`)
   })
 }

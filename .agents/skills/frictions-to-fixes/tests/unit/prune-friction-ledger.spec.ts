@@ -78,10 +78,12 @@ describe('pruneLedger() entries that outlive the horizon', () => {
   it("names each entry whose own text still points at a deleted one, not a longer name or an occurrence's copied text", () => {
     writeFileSync(join(dir, 'old-entry.yml'), entry(['a', '2026-09-01']))
     writeFileSync(join(dir, 'names-it.yml'), entry(['b', '2026-10-01']).replace('A cause.', 'A cause; see: old-entry.'))
+    writeFileSync(join(dir, 'names-it-on-a-new-line.yml'), entry(['b', '2026-10-01']).replace('status: open', 'status: open\nnotes: |-\n  see:\n  old-entry'))
     writeFileSync(join(dir, 'longer.yml'), entry(['b', '2026-10-01']).replace('A cause.', 'A cause; see: old-entry-two.'))
     writeFileSync(join(dir, 'quotes-it.yml'), entry(['b', '2026-10-01']).replace('severity: nit', 'severity: nit\n    description: old-entry was deleted'))
     expect(pruneLedger('2026-10-13', cwd)).toEqual([
       'old-entry.yml: deleted (no occurrence since 2026-09-29)',
+      'names-it-on-a-new-line.yml: still names deleted old-entry; reword it',
       'names-it.yml: still names deleted old-entry; reword it',
     ])
   })
