@@ -121,6 +121,7 @@ useHead({ title: 'The Stores · The Midden' })
               <a
                 v-if="find.provenance.url"
                 :href="find.provenance.url"
+                :aria-label="`${middenProvenanceLine(find.provenance, find.removedIn)} ${MIDDEN_NEW_TAB}`"
                 target="_blank"
                 rel="noopener noreferrer"
               >{{ middenProvenanceLine(find.provenance, find.removedIn) }}</a>
@@ -129,6 +130,7 @@ useHead({ title: 'The Stores · The Midden' })
                 <span class="midden-entry__dot" aria-hidden="true">·</span>
                 <a
                   :href="`${REPO_URL}/commit/${find.removedIn}`"
+                  :aria-label="`removed in ${find.removedIn.slice(0, 7)} ${MIDDEN_NEW_TAB}`"
                   target="_blank"
                   rel="noopener noreferrer"
                 >removed in {{ find.removedIn.slice(0, 7) }}</a>
@@ -152,6 +154,7 @@ useHead({ title: 'The Stores · The Midden' })
                 v-for="remain in find.remains"
                 :key="remain.url"
                 :href="remain.url"
+                :aria-label="`${remain.label} ${MIDDEN_NEW_TAB}`"
                 target="_blank"
                 rel="noopener noreferrer"
               >{{ remain.label }}</a>

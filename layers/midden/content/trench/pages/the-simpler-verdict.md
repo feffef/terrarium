@@ -1,6 +1,6 @@
 ---
 title: The Simpler Verdict
-description: A self-referential cut — the Midden's own reading instruments, cleared when a plainer design won, beside a sibling tenant's throwaway decision bench.
+description: A self-referential cut — the Midden's own reading instruments, cleared when a plainer design won, beside the Journal's throwaway decision bench.
 ---
 
 This report catalogues the dig itself: the Midden's own instruments, built to make

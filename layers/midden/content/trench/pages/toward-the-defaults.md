@@ -1,6 +1,6 @@
 ---
 title: Toward the Defaults
-description: A hand-written root component that restated the framework's own defaults — and had never once rendered — trimmed back toward what the platform already had for free.
+description: A hand-written root component that restated the framework's own defaults — and had never once rendered — removed in favour of what the platform already had for free.
 ---
 
 A recurring gesture runs up through the strata: the Platform building something by
