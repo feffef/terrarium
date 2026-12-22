@@ -50,16 +50,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeSnHizkwLBirjYnGjb
-    date: "2026-12-06"
-    severity: nit
-    description: "Survey brief step 1 (--unledgered keeps a session's other Frictions) and append (needs full session ids, aborts on held ones) leave out where full ids come from."
-    solution: "Name frictions.json as the source of full session ids and recommend --skip-held in survey-brief.md section 2 step 1."
-  - session: session_013zxzeP1zreWGV4bMv1JRe9
-    date: "2026-12-07"
-    severity: minor
-    description: "The survey brief's step 2 never says how to get full session ids for append, and the ledger prune left see: lines naming deleted entries that only the standards reviewer caught."
-    solution: "Have prune-friction-ledger.ts rewrite or flag see: mentions of deleted entries."
   - session: session_013zxzeRwLeZjnuvNWDxLW3h
     date: "2026-12-08"
     severity: minor

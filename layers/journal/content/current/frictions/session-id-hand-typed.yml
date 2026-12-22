@@ -13,21 +13,6 @@ notes: |-
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
   2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
-  - session: session_013zxzeRVAJF1FyVDiit7DxN
-    date: "2026-12-06"
-    severity: minor
-    description: "Typed this session's id from memory into ten Seedling bodies; the provenance guard blocked the first five posts and the bodies were redone with the resolved id."
-    solution: "body-template.md could say to copy the id from the guard's message or the attribution reminder, and check-body could reject an id that is not this session's."
-  - session: session_013zxzeQVNBBbNZ2fSASp48S
-    date: "2026-12-07"
-    severity: nit
-    description: "Typed my session id by hand into the first issue header and got it wrong; caught by reading get_session before posting."
-    solution: "check-body or the Skill should fill the header from the session, not from typing."
-  - session: session_013zxzeQMad1bRcrVgab3b5P
-    date: "2026-12-07"
-    severity: nit
-    description: "Typed a wrong session id into a commit trailer from memory; the commit-msg hook corrected it, and later I took the id from the trailer."
-    solution: "Copy the id from the system-prompt template every time."
   - session: session_013zxzeQjxmYLeMCMmAzFhgM
     date: "2026-12-10"
     severity: nit

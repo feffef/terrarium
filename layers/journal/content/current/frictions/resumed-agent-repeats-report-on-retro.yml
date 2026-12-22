@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-17"
     summary: "visitor-loop: the retro becomes a Workflow item in each visitor's report, so no resumed round-trip can re-send the report"
 occurrences:
-  - session: session_013zxzeS3cveoroPaqPXVGAg
-    date: "2026-12-06"
-    severity: nit
-    description: "The content editor's retro reply was its earlier full report re-delivered, so one visitor gave no retro; I also tried a foreground sleep that the harness blocked."
-    solution: "In .agents/skills/visitor-loop/SKILL.md step 5, say to wait for the retro by ending the turn, and to treat a re-sent report as no answer."
   - session: session_013zxzeSesUkYXFXCBAgF6Am
     date: "2026-12-15"
     severity: minor

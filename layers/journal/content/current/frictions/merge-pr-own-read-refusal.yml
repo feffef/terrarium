@@ -18,16 +18,6 @@ fixes:
     date: "2026-12-15"
     summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths."
 occurrences:
-  - session: session_013zxzeQVNBBbNZ2fSASp48S
-    date: "2026-12-07"
-    severity: minor
-    description: "Posted an Own-read verdict on a 25-file Inventory diff; merge-pr refused because own-read covers only a simple diff of at most 2 files, costing a code-review round."
-    solution: "pr-workflow step 4 should state the simple-diff size bound next to --own-read, or verdict-line --own-read should refuse a large diff before posting."
-  - session: session_013zxzeSMh839GGwG639c1n7
-    date: "2026-12-07"
-    severity: minor
-    description: "Own-read verdict for the restoring follow-up was refused by merge-pr.ts: the rewrap made it 12 lines, over 10; cost a second code-review round."
-    solution: "Count the follow-up with the simple-change test before choosing own read, or skip the rewrap."
   - session: session_013zxzeRXkq3ETgbUJeYmYeP
     date: "2026-12-09"
     severity: minor

@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzeQQ7uk6baL9e4Mvtwg
-    date: "2026-12-07"
-    severity: nit
-    description: "I guessed a cluster's distinct-session count and check-clusters rejected it once; the count came from a jq query on the extract."
-    solution: "Have harvest list print the session count per entry group."
   - session: session_013zxzeSRqQKBypa3TeRNFYG
     date: "2026-12-08"
     severity: nit
