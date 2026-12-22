@@ -12,6 +12,7 @@ const results = computed(() => {
   const byPath = new Map(cards.value.map((c) => [c.path, c]))
   return (hits.value ?? []).flatMap((h) => byPath.get(h.path) ?? [])
 })
+const suggested = computed(() => tinkerfundCartRecommendations(cards.value, []))
 
 // A results page for any typed words is not worth indexing.
 useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: q ? `Search: ${q}` : 'Search' }))
@@ -40,6 +41,7 @@ useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: q ? `Search: ${q}` : '
       </template>
       <NuxtLink class="tf-btn" :to="link('/discover')">Discover Campaigns</NuxtLink>
     </div>
+    <TinkerfundBrowseRecommendations v-if="q && !results.length" class="on-miss" :title="suggested.title" :cards="suggested.cards" :clock="clock" />
     <ContentLoadErrorDialog :status="status" :error="error" />
   </TinkerfundShell>
 </template>
@@ -58,4 +60,5 @@ useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: q ? `Search: ${q}` : '
 }
 .grid li { display: grid; }
 .tf-empty h2 { overflow-wrap: anywhere; }
+.on-miss { margin-top: 20px; }
 </style>
