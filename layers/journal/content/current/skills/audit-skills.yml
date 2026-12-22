@@ -9,15 +9,12 @@ role: >-
   Inventory's grades in line with usage as a by-product, self-merging those
   edits (ADR-0015).
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Keeps the Skill Inventory in line with real runs, and its notes and PRs have
-    landed cleanly. The main cost is hand-writing a dozen long notes each run,
-    and wording slips such as a misused glossary term are caught only in review.
+    Keeps the Skill Inventory and Routine run costs current from session logs,
+    with notes inside the length limits and issues filed when warranted. Its
+    notes are still written by hand each run, which is slow and error-prone.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 7 runs delivered. check-states --text skipped before filing #2987 (session_013zxzeTCierbbAWbnFNcAE5); 11-06 to 11-08 unverified. Orphan counts missing from the 11-08 summary view (repeat of 10-24, 10-25, 11-01; unverified). Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 7 runs delivered, all PRs merged. Verified: the 11-10 run recorded a repeat as an observation only (cost_usd on #2987); comment landed 11-11 (closed-thread gap, see 11-09). orphanScan counts missing from the 11-08 and 11-09 summaries (repeat of earlier notes). check-states --text skipped before #2987 (known). Orphan scan this run: 188 PRs, 80 issues, 0 orphans. Grade unchanged.
@@ -955,3 +952,46 @@ observations:
       ADR-0015 reads against the first Inventory edit, whether validate:content
       ran before the 12-20 commit, and whether notes drafted from a brief's
       ready draft still miss the bare-closure and PR-count checks.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeS2m5bdSkr5abusVyT (12-20, PR #4218)
+      and session_013zxzePzmy76Rc3GtB6EZmb (12-21, PR #4236); the 12-19 run was
+      covered by the previous note. Both started after the last SKILL.md change
+      (6bc3accb6, 12-19T04:21Z), so the disk text applied; 12-20 was the first
+      run on it. There is no watchFor list, so nothing was graded. Delivery
+      verified against GitHub and git: #4236 merged 12-21T01:06:16Z as 1a7393624
+      with 25 files (10 under routines, 15 under skills) and no path outside
+      those two folders; #4218 merged 12-20T01:03:20Z as 6f735b17d with 24
+      files. A script over the merged tree found 14 Skills with exactly one
+      12-21 note each, 424 to 497 words and each ending in Next focus; 13
+      auditSummary entries dated 12-21 at 29 to 43 words (clear-backlog kept its
+      earlier summary, as step 5 allows); every Grade stays line matches the
+      entry's importance; roles 41 to 51 words. Issue #4235 was filed
+      12-21T00:51:36Z with the session header and needs-triage, triaged at
+      08:12Z and closed completed at 08:57Z; #4067 got its comment. No revert
+      since 12-08 (only in-PR fixes). Answers to the last Next focus: the
+      ADR-0015 read came after the Inventory edits on 12-21 (adrHints readAfter
+      true, friction 5), a repeat of 12-15; whether the journal glossary was
+      read first could not be told from docsRead order; the check on notes
+      drafted from a brief's ready draft is untestable, since brief.md holds no
+      ready draft; and the append-note length guard works, rejecting six notes
+      at 503 to 545 words on 12-21. Known repeats: hand-writing the per-Skill
+      notes was logged moderate on both runs (14 notes on 12-21, 13 on 12-20),
+      the sixth run in a row, and the idea of a ready draft has appeared in four
+      consecutive notes without an issue. The provenance guard blocked
+      shell-variable or same-command body paths (3 gh calls on 12-20, 2 on
+      12-21). New single nits: on 12-21 the PR-activity subscribe came only
+      after the Stop hook asked, the code-review call lacked a head sha, and on
+      12-20 a ScheduleWakeup was refused by the loop-only guard. The 12-21
+      session ran 23082 s against a merge at 01:06Z; the close-session audit
+      shows log commits at 00:55:43Z and 07:11:41Z, so the tail was a post-merge
+      re-invocation, not a stall, though the cause was not read from a
+      transcript. Role and gist are current. No silent failure, no missed
+      invocation. Grade stays routine. Idea (kept: it removes hand-writing, adds
+      one script, evidence is six rejections on 12-21 and six runs of
+      hand-writing): a draft-note script printing, per Skill, a skeleton with
+      importance, the Grade stays line, run ids and a Next focus slot that
+      subagents fill and the parent edits. Next focus: event order (the journal
+      glossary and ADR-0015 reads against the first Inventory edit, and whether
+      validate:content ran locally before the commit), and whether a long
+      session is a post-merge re-invocation or a stall.

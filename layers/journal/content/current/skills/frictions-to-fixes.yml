@@ -11,12 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Turns the Friction Ledger into fixes and keeps the regression half working,
-    with designs ending fixed, filed or noted. It still skips some never-fixed
-    entries without a stated reason, and its ledger prune damages entries every
-    run.
+    Turns the Friction Ledger into merged fixes and keeps designs ending fixed,
+    filed or noted. It still skips some entries without a stated reason, its
+    ledger prune damages entries, and one scheduled run failed to start and
+    waited on the owner.
 observations:
   - date: "2026-11-12"
     note: >-
@@ -1007,3 +1007,46 @@ observations:
       survey agent's ranking and parts (b) and (e), still in no log; whether
       adr-read-after-edit is licensed by ADR deferral; and whether the 5669504f3
       survey-brief edit changed the next run.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeRwsuAUiWk9iufCT3K (12-19),
+      session_013zxzeNkLHhCsLC9hrg6M51 (12-20) and
+      session_013zxzeSvXp1sJtLMEqqLnW2 (12-21). SKILL.md has no commit since
+      e8c9431bf (12-13); the one-line survey-brief edit c4482df0b (12-20, recurs
+      regularly to logged more than once) landed before the 12-21 run. Delivery
+      confirmed with gh api: #4198 to #4200 (12-19), #4219 to #4221 (12-20) and
+      #4237, #4238, #4239 and #4241 (12-21) are all merged, nothing was
+      reverted, the fix files are on main, and three no-change picks carry
+      2026-12-21 notes in the ledger. Silent failure, new, filed as #4260: on
+      12-21 the scheduled run could not start. The log summary says the Skill
+      tool refused frictions-to-fixes (disable-model-invocation), so the run
+      sent a notification and stopped, and the owner then ran it by hand. The
+      log is entrypoint remote_trigger but kind interactive; it ran 20886 s
+      against 1710 s and 2320 s on the two earlier runs. The flag has been on
+      the Skill since July (317f07f5c3), and the 12-19 and 12-20 scheduled runs
+      started, so the Routine's start path changed or fails intermittently; the
+      Routine lives in the owner's account and cannot be read here. #999 and
+      #1018, both closed, cover the same class. Watch for. Item 1 (top-three
+      rule followed, skips only for a stated reason): failed in part, a repeat
+      of #4067. On 12-21 only four entries were picked (25 never-fixed or
+      regression labels were noted). A rebuilt ledger shows
+      summary-from-narrow-evidence-span with a moderate occurrence on 12-20
+      newer than its last dropped-design note, unpicked and with no reason
+      given, and section 3 states no licence for it; four minor entries were
+      also unpicked, though their date licence is uncertain. Picks over the last
+      eight runs were 10, 7, 3, 2, 9, 5, 2, 4. The regression half held, since
+      no run needed a regression issue. Item 2 (designed clusters end fixed,
+      issued or noted): held in all three runs. Other: on 12-21 the run skipped
+      section 5.3's prune because the script deleted accepted, tracked and
+      referenced entries and broke ledger-content.spec; this is #4119 (open),
+      and the default prune damaged entries in 3 of 3 runs. Repeats: the first
+      survey dispatch was denied for an unfilled placeholder in 3 of 3; the
+      provenance guard blocked a same-command body file in 3 of 3; git or GitHub
+      docs were read late in 3 of 3. Grade stays routine. Idea (kept: it
+      replaces judgement with a printed column): make the prune script's
+      --candidates output print a licensed column (no occurrence newer than the
+      last dropped note, or only a lone nit), sorted with unlicensed rows first,
+      and cap label confirmation at the top ten. Next focus: the survey agent's
+      ranking and parts (b) and (e), which appear in no log; whether the 12-21
+      start failure recurs on 12-22; and whether
+      summary-from-narrow-evidence-span is a licensed skip by timestamp.

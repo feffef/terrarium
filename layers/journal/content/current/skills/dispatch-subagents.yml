@@ -8,15 +8,12 @@ role: >-
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Its dispatched work lands and nothing is left stranded, and no run showed a
-    missed dispatch. The dispatch-read guard still blocks many first briefs, and
-    a few steps cannot be graded from logs.
+    Gets delegated work landed with nothing stranded, and its fallback when a
+    builder cannot be resumed works. Its resume advice contradicts that
+    fallback, and briefs still omit working directory details.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 10 runs. New, unverified-impact: the Stop hook and the lead's own git add -A fire while shared-checkout writers still edit (session_013zxzeNvpKDRhFYp216ti6n, session_013zxzeSjaFuTmBXbfN2o5AH, session_013zxzePSj9Rpf6qCGowU7gi); SKILL.md covers agents' git only. Read-first guard blocked 12 logs. Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 10 runs. Repeat of 11-11, now filed as #3121: Stop hook and lead commit while shared-checkout writers still edit (session_013zxzeSgDqRuwZif7Rgt2MW, session_013zxzeQ2wC57fFKCB2ZNBZb); no lasting damage. Brief values not checked at source: session_013zxzeShqaQAEUkXf1Hwnd6 (nonexistent SHA), session_013zxzeRVjHExXhciv5BwiTB (brief named an installed Skill; builder edited it, reverted in PR #3095). Stranded wf_* worktrees in two runs (#3043). Grade unchanged.
@@ -991,3 +988,47 @@ observations:
       retyping them. Next focus: sections 2 and 7 from raw events, and whether
       the SendMessage-resumed builders in the two runs that used it were
       isolated.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check over 27 runs (12-19T02:06Z to 12-22T00:15Z) plus 11
+      sessions that did not use the Skill. The last SKILL.md change, f7ebb21a09
+      (12-17T04:08Z, simple to small in section 3), precedes every run, so the
+      disk text applied; role and gist are current. Non-users: all 11 (six
+      harvest, four glassbox-curate, one dependabot-sweep) have no Agent call in
+      toolCounts and dispatch nothing, so none is a missed invocation. Delivery
+      held: the 38 PR numbers the logs claim (#4198 to #4205, #4215, #4218 to
+      #4226, #4234, #4236 to #4252, #4259) all appear in git log origin/main
+      subjects; the only gaps, 4192 to 4195, are Seedling issues, not PRs. git
+      worktree list shows only the main checkout, so nothing is stranded, and
+      nothing was reverted. Section 6 refusal confirmed again.
+      session_013zxzeSrdQvVL5cfGqUgqpD (12-21) logged: SendMessage refused all
+      eight isolated builders; the plain-Agent fallback worked but cost fresh
+      agents with no memory, and two builders needed a second round. Section 6's
+      fallback bullet was followed and eight PRs merged (#4242 to #4249). It
+      matches the open ledger entry workflow-builder-resume-fails, the fourth
+      known case by earlier notes and that entry. The refusal is the harness's;
+      the fallback works. session_013zxzeRwsuAUiWk9iufCT3K (12-19) resumed
+      builders twice with SendMessage and logged no refusal, so whether those
+      builders were isolated is unverified. Repeats: the dispatch-read guard
+      denied or delayed a first dispatch in 6 of 27 runs (frictions-to-fixes 3
+      of 3, glassbox-update 2 of 3, digest 1 of 3, two of them citing a
+      placeholder name in prose). SKILL.md is absent from docsRead in 17 of 27
+      runs, so whether a Skill-tool load clears the guard is unresolved.
+      Hand-writing 13 and 14 notes from hand-backs was logged moderate in two
+      audit-skills runs. Subagent claims were wrong or unchecked in several runs
+      (the audit-docs checker judged all 11 findings WRONG on 12-21; fact-checks
+      caught wrong claims in prune-trial and digest). Survey and design briefs
+      had gaps in frictions-to-fixes, once with a build agent overrunning its
+      size ceiling without reporting back. Run-level claims are the logs' own.
+      New smaller observations: a re-check reviewer was told to run vitest at
+      the worktree but its working directory was the main checkout, producing an
+      unreproducible red result, two extra rounds and a withdrawn finding,
+      because the brief never stated the directory. Sections 1, 2 and 7 cannot
+      be graded from logs. No silent failure. Grade stays essential. Idea (kept:
+      a heading fix plus one line): rename section 6's heading from never
+      re-dispatch it to Resume a stopped subagent, since it contradicts the
+      fallback bullet, and add one line to the section 3 list: state the agent's
+      working directory and worktree path and that pnpm install has run. Next
+      focus: sections 2 and 7 from raw events, whether the SendMessage-resumed
+      builders on 12-19 were isolated, and whether a Skill-tool load clears the
+      dispatch-read guard.

@@ -8,15 +8,12 @@ role: >-
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Reliably gets every session's log written and landed, including after
-    merges, with no human nudging needed. Whether its look-back step runs at all
-    cannot be seen from the logs.
+    Reliably records every Session at its end, with logs landing right after
+    merges and no failures traced to it. Whether its look-back step ever runs
+    cannot be seen in any log.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 10 runs, 0 missed. Four no-PR test sessions had their logs rescued by SessionStart about an hour late (Stop hook did not land them; held-log mechanism, unverified cause). Not issued. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 10 runs delivered, all logs landed, 0 missed. Stale in-review log: session e5f88467-c386-4b88-8c16-b9786c748d41 (PR #3288 merged after its last commit); the structural gap noted since 09-28, nothing re-closes a log after the session ends. Human-prompted closure listed by the scorecard: session_013zxzeQyHhutDMJtzGF5UQU (11-07, already on #2956). Orphan scan: 267 merged PRs, 124 issues, 0 orphans. Grade unchanged.
@@ -939,3 +936,49 @@ observations:
       look-back becomes distinguishable from a clean one. Next focus:
       transcript-level event order at PR open in the PR runs with no log between
       creation and first merge, and whether step 2 runs at all.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check across all 30 runs in the window (12-19T02:06Z to
+      12-22T00:15Z); the data file has no watchFor list and no Changes, so the
+      unchanged SKILL.md governs every run and role and gist were not
+      re-checked. Method: a script parsed every log, git log origin/main was
+      searched per session id, and gh api checked each claimed PR. Delivery held
+      in 30 of 30: every log is completed with close-session and log-session in
+      skillsUsed and none shows a human-prompted friction. Twenty runs name PRs
+      (38 distinct, #4198 to #4259) and all 38 have merged_at set. In 19 of the
+      20 the last log commit followed the last merge by 12 to 107 seconds (#4259
+      merged 00:32:36Z, logged 00:32:55Z); the exception is
+      session_013zxzePzmy76Rc3GtB6EZmb, which merged #4236 at 01:06:16Z and
+      logged again at 07:11:41Z at the end of a 6.4-hour session, the later log
+      being correct rather than late. In the other 19 PR runs a log commit
+      precedes the first PR creation by 5 to 28 minutes, so the open-time log
+      happens. The Dependabot-only run session_013zxzeRhe9BAKSnXqRnjE2G logged
+      once after its merge, as before. No log was reverted or rewritten (commits
+      naming the Skill are only audit and prune edits). New this window, not a
+      failure: 284910bba1 (12-21T08:27Z, #4164, from
+      session_013zxzeSrdQvVL5cfGqUgqpD) makes scripts/github/merge-pr.ts refuse
+      a merge until the transcript shows close-session invoked after the PR
+      opened (merge-pr.ts:199-202; an unreadable transcript passes). The
+      long-open question of whether the Skill runs at PR open is therefore
+      machine-checked for merges after 12-21T08:34Z, assuming those runs used
+      merge-pr; no friction cites the guard, and the one merge-pr refusal
+      (#4239) concerned a missing code-review call. Single nit: the newest log
+      (session_013zxzeSLVSoXMhqTJf1Mdcx) has status completed and outcome PR
+      4259 merged, yet its summary still says the merge follows once CI is
+      green; the final log landed 19 seconds after the merge, so status is right
+      and the text is stale. Frictions: a regex scan over all 30 found none
+      caused by the Skill. Two bare uses of the term without Session caught by a
+      reviewer in session_013zxzeS2m5bdSkr5abusVyT are a known wording slip.
+      Late reads of the git and GitHub docs recur in about six logs; that is the
+      Skill's step 1 working and logged honestly. Eight moderate frictions
+      concern other Skills. Known repeat (twelve notes now): step 2's look-back
+      leaves no mark in any log, and the three frictionless logs (two 53-second
+      Glass Box curate no-ops and the Dependabot sweep) look identical to a
+      skipped look-back, so it is untestable in 30 of 30. A re-close after a
+      human merge was not exercised, since no run waited on a human. No silent
+      failure, no missed invocation. Grade stays essential. Idea (kept: it cuts
+      Skill text and adds one checkable line): fold step 2's bullets into one
+      sentence in step 1 and require the summary to end with Look-back: late
+      finds or none. Next focus: whether the merge-pr guard fires or is
+      bypassed, judged from transcripts of merges after 12-21T08:34Z, and
+      whether step 2 runs at all.
