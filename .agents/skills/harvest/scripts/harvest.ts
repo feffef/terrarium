@@ -3,7 +3,7 @@
 // yet, renders the `Harvested:` key lines a Seedling carries, and checks a body
 // before and after it is posted. Judgement (clustering, relevance) stays in the
 // Skill. State lives in the issues themselves: a key line on ANY issue body
-// (open or closed, whatever its title) marks an entry as harvested.
+// (open or closed, whatever its title), or in a comment, marks an entry as harvested.
 //
 // Usage:
 //   tsx .agents/skills/harvest/scripts/harvest.ts extract [--kind ideas|learnings] [--out PATH]
@@ -36,7 +36,7 @@ export const SKIPPED_TRIGGERS = new Set(['harvest', 'audit-skills'])
 
 /** The whole key line. Its alphabet holds none of `& < > " '`, so HTML-entity
  *  decoding cannot change it. A session id is `session_...` or a raw UUID. The
- *  `retro` form is the run's Seedling about the Skill itself (SKILL.md step 5). */
+ *  `retro` form is the run's Seedling about the Skill itself (SKILL.md step 6). */
 export const KEY_RE = /^Harvested: (\S+ (?:(?:idea|learning) [0-9a-f]{8}|retro))$/
 
 /** A session id in either form (`session_...` or a raw UUID): the owner cannot open one. */
@@ -268,10 +268,21 @@ export interface DigestSources {
   rulings: { file: string; text: string }[]
   issues: DigestIssue[]
   frictions: { file: string; summary: string }[]
+  /** What the harvest runs in the window dropped, so one lenient run can't file what an
+   *  earlier one refuted (#4062). */
+  pastRuns: { file: string; summary: string }[]
+}
+
+/** The summaries of the harvest runs that ended in the window. */
+export function pastRuns(logs: SessionLog[], since: number): DigestSources['pastRuns'] {
+  return logs
+    .filter(({ data }) => data.trigger === 'harvest' && new Date(data.endedAt as string | Date).getTime() >= since)
+    .map(({ file, data }) => ({ file, summary: flattenText(data.summary) }))
 }
 
 /** Everything step 3 judges clusters against, for the model to read whole: the owner's
- *  rulings, every issue title with its state and close reason, every Ledger summary.
+ *  rulings, every issue title with its state and close reason, every Ledger summary, and
+ *  what recent runs dropped.
  *  No keyword matching, so no cut can hide a hit (#3681). With `completedSince`, an issue
  *  closed `completed` before it is left out: the bulk of the tracker, and its topics are
  *  settled (#4005). */
@@ -290,6 +301,7 @@ export function digestReport(src: DigestSources, completedSince?: number): strin
       [...issues].sort((a, b) => b.number - a.number).map((i) => `#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`),
     ),
     ...section('ledger', src.frictions.map((f) => `${f.file}: ${f.summary}`)),
+    ...section('past harvest runs', src.pastRuns.map((r) => `${r.file}: ${r.summary}`)),
   ].join('\n')
 }
 
@@ -301,23 +313,30 @@ export function loadIssues<T>(extract: string | undefined, fetch: () => T[]): T[
   return extract && existsSync(issuesPath(extract)) ? (JSON.parse(readFileSync(issuesPath(extract), 'utf8')) as T[]) : fetch()
 }
 
-/** The tests of step 3, and the fields a cluster record carries. */
-const TESTS = ['unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifying', 'unacted'] as const
+/** The tests of steps 3 and 4 in order, and the fields a cluster record carries. */
+const TESTS = ['worth', 'unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifying', 'unacted', 'refuter'] as const
 
-/** The stop reasons step 2 allows; "list exhausted" is checked against the file. */
-const STOPS = ['quota', 'list exhausted']
+/** The most Seedlings one run files. */
+export const MAX_OPEN = 3
+
+/** The tests a cluster with this verdict must hold evidence for; undefined for a verdict
+ *  that is none of the four forms. */
+function neededTests(verdict: string, workflow: boolean): string[] | undefined {
+  const all = TESTS.filter((t) => t !== 'simplifying' || workflow)
+  if (verdict === 'open') return all
+  if (verdict === 'waiting') return all.filter((t) => t !== 'refuter')
+  if (/^adds #\d+$/.test(verdict)) return ['worth', 'unbuilt', 'unfiled']
+  const dropped = /^dropped (\w+)$/.exec(verdict)?.[1]
+  return dropped ? [dropped] : undefined
+}
 
 /** What is wrong with the per-cluster record (empty: fine). A cluster is a `## ` block of
- *  `field: value` lines. An open one holds evidence for every test (`simplifying` only
- *  when workflow); a dropped one holds the evidence of the test it failed. */
+ *  `field: value` lines. */
 export function checkClusters(text: string, sessionOf: Map<number, string>): string[] {
   const problems: string[] = []
-  const [preamble, ...blocks] = text.split(/^## /m)
+  const blocks = text.split(/^## /m).slice(1)
   if (!blocks.length) return ['no "## " cluster blocks']
-  // Without a recorded reason a run can quit clustering early unnoticed (#3396, #3729).
-  const stop = /^stopped:[ \t]*(.*\S)[ \t]*$/m.exec(preamble!)?.[1]
-  if (stop === undefined) problems.push('no "stopped:" reason line before the first cluster')
-  else if (!STOPS.includes(stop)) problems.push(`stopped: must be one of ${STOPS.join(' | ')}`)
+  const verdicts: string[] = []
   const covered = new Set<number>()
   blocks.forEach((block, i) => {
     const f = new Map<string, string>()
@@ -331,22 +350,28 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
     const ns = (f.get('entries') ?? '').split(',').map((n) => Number(n.trim()))
     if (!f.has('entries') || ns.some((n) => !sessionOf.has(n))) problems.push(`${at}: entries must be comma-separated entry numbers of the extract (e.g. "3, 7")`)
     else {
+      // Filing one cluster marks its entries taken, so a second one would lose them.
+      const twice = ns.filter((n) => covered.has(n))
+      if (twice.length) problems.push(`${at}: entries ${twice.join(', ')} are already in another cluster`)
       ns.forEach((n) => covered.add(n))
       const found = new Set(ns.map((n) => sessionOf.get(n))).size
       if (Number(f.get('sessions')) !== found) problems.push(`${at}: found ${found} distinct sessions behind the entries; sessions must be that count`)
     }
     const verdict = f.get('verdict') ?? ''
-    const dropped = /^dropped (\w+)$/.exec(verdict)?.[1]
-    if (verdict !== 'open' && !dropped) problems.push(`${at}: verdict must be "open" or "dropped <test>"`)
+    verdicts.push(verdict)
+    const need = neededTests(verdict, label === 'workflow')
+    const dropped = verdict.startsWith('dropped ') ? need?.[0] : undefined
+    if (!need) problems.push(`${at}: verdict must be "open", "waiting", "adds #<issue>" or "dropped <test>"`)
     else if (dropped && !(TESTS as readonly string[]).includes(dropped)) problems.push(`${at}: "${dropped}" is not a test (${TESTS.join(', ')})`)
     if (dropped === 'simplifying' && label === 'product') problems.push(`${at}: the simplifying test is for workflow clusters`)
-    const need = verdict === 'open' ? TESTS.filter((t) => t !== 'simplifying' || label === 'workflow') : dropped ? [dropped] : []
-    for (const t of need) if (!f.has(t)) problems.push(`${at}: no "${t}:" evidence`)
+    for (const t of need ?? []) if (!f.has(t)) problems.push(`${at}: no "${t}:" evidence`)
   })
-  if (stop === 'list exhausted') {
-    const missing = [...sessionOf.keys()].filter((n) => !covered.has(n))
-    if (missing.length) problems.push(`stopped: list exhausted, but no cluster holds entries ${missing.join(', ')}`)
-  }
+  const open = verdicts.filter((v) => v === 'open').length
+  if (open > MAX_OPEN) problems.push(`${open} open clusters; a run files at most ${MAX_OPEN}, the rest are waiting`)
+  if (open < MAX_OPEN && verdicts.includes('waiting')) problems.push(`a cluster is waiting while only ${open} of ${MAX_OPEN} places are taken`)
+  // A run that quits clustering early must not go unnoticed (#3396, #3729).
+  const missing = [...sessionOf.keys()].filter((n) => !covered.has(n))
+  if (missing.length) problems.push(`no cluster holds entries ${missing.join(', ')}`)
   return problems
 }
 
@@ -420,6 +445,14 @@ function listIssueBodies(): RawIssue[] {
   return listAll<RawIssue>(access, 'issues', { state: 'all' }).filter((i) => i.pull_request === undefined)
 }
 
+/** The conversation comments since `since`, each under its issue's number: a run adds a
+ *  near-copy to an open Seedling as a comment. Older ones only key entries already out of
+ *  the window. */
+function listRecentComments(since: number): IssueBody[] {
+  return listAll<{ issue_url: string; body: string | null }>(resolveAccess(root), 'issues/comments', { since: new Date(since).toISOString() })
+    .map((c) => ({ number: Number(c.issue_url.split('/').pop()), body: c.body }))
+}
+
 const DEFAULT_OUT = join(tmpdir(), 'harvest-extract.json')
 
 // A Map, not an object: `--kind constructor` must not find an inherited member.
@@ -439,7 +472,7 @@ function cmdExtract(argv: string[]): void {
   const since = Date.now() - WINDOW_DAYS * 86_400_000
   const kinds = parseKinds(argv)
   const issues = listIssueBodies()
-  const state = harvestedState(issues)
+  const state = harvestedState([...issues, ...listRecentComments(since)])
   const { entries, skippedHarvested } = buildEntries(readSessionLogs(root, { archived: true }), state, since, kinds)
   const out = flagValue(argv, '--out') ?? DEFAULT_OUT
   const count = (k: Kind) => entries.filter((e) => e.kind === k).length
@@ -472,7 +505,8 @@ function cmdDigest(argv: string[]): void {
   const ledger = 'layers/journal/content/current/frictions'
   const frictions = readdirSync(join(root, ledger)).map((f) => ({ file: `${ledger}/${f}`, summary: summaryOf(readFileSync(join(root, ledger, f), 'utf8')) }))
   const since = argv.includes('--all') ? undefined : Date.now() - DIGEST_COMPLETED_DAYS * 86_400_000
-  console.log(digestReport({ rulings, issues, frictions }, since))
+  const runs = pastRuns(readSessionLogs(root, { archived: true }), Date.now() - WINDOW_DAYS * 86_400_000)
+  console.log(digestReport({ rulings, issues, frictions, pastRuns: runs }, since))
 }
 
 function readExtract(path: string): { entries: Entry[] } {
