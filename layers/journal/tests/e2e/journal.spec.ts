@@ -302,6 +302,11 @@ describe('journal Tenant', async () => {
       expect(await $fetch<string>('/t/journal/current/skills')).toMatch(new RegExp(`${top.ideas} ideas? from \\d+ sessions? it started`))
     }
     expect(await $fetch<string>('/t/journal/current/skills')).toContain('about the last 7 days')
+    // A Skill with no ideas keeps its use count and drops the ideas line (#4116).
+    await withRendered('/t/journal/current/skills', async (page) => {
+      const bare = page.locator('.skill').filter({ has: page.locator('.uses'), hasNot: page.locator('.ideas-line') })
+      expect(await bare.count()).toBeGreaterThan(0)
+    })
   })
 
   // A per-Skill page exists only in `current`; the list links to it from "used in N sessions".

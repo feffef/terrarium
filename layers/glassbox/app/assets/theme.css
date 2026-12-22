@@ -322,7 +322,7 @@ body:has(.gb) { margin: 0; }
 }
 /* A plain fence's code scrolls, not its box, so the fade leaves the box and its ring whole. */
 .gb pre:not(.excerpt pre) > code { display: block; overflow-x: auto; }
-/* The ring sits on the box, inset: an Excerpt's `pre` scrolls itself, which would clip an outset one. */
+/* The ring sits on the box, inset: `.excerpt` hides overflow, which would clip an outset one. */
 .gb pre:focus-visible,
 .gb pre:has(> code:focus-visible) {
   outline: 2px solid var(--gb-accent);
