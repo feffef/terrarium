@@ -18,7 +18,6 @@ export type MiddenArtifactDoc = z.input<typeof artifactSchema> & { stem: string 
 
 export type MiddenProvenance = MiddenArtifactDoc['provenance']
 
-/** Ends a GitHub link's accessible name: the link opens a new tab. */
 export const MIDDEN_NEW_TAB = '(opens GitHub in a new tab)'
 
 // Deterministic, locale-independent date prose (no `toLocaleDateString`, whose

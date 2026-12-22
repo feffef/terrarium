@@ -276,7 +276,6 @@ describe('midden Tenant', async () => {
     const rows = html.match(/<p[^>]*midden-entry__(?:facts|remains)"[^>]*>[\s\S]*?<\/p>/g) ?? []
     const links = [...rows.join('').matchAll(/<a[^>]*target="_blank"[^>]*>([^<]*)<\/a>/g)]
     for (const [tag, text] of links) expect(tag).toContain(`aria-label="${text} (opens GitHub in a new tab)"`)
-    // All three kinds of link are on the page.
     const texts = links.map((m) => m[1]!)
     expect(texts.some((t) => t.startsWith('PR #'))).toBe(true)
     expect(texts.some((t) => /^removed in \w{7}$/.test(t))).toBe(true)
