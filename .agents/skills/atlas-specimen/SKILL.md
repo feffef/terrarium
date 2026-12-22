@@ -116,7 +116,8 @@ museum-label record. The full schema is authoritative in
 ```markdown
 ---
 title: Lumina fabulae            # the Latin binomial — rendered italic everywhere
-description: the lantern moth     # short; also the feed/index gloss
+# short; the feed/index gloss. Open with commonName and continue: the homepage card shows the common name nowhere else.
+description: the lantern moth; it was the light we noticed first.
 commonName: the lantern moth
 classification: glimmerwing       # invented "class"
 rarity: rare                      # the ladder is in tenant.config.ts
