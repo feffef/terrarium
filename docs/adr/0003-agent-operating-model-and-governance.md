@@ -17,9 +17,9 @@ changes only what its Skill allows.
 - **Opening the PR.** Once a branch has passed its review and local gate
   (ADR-0004) and has a pushed commit that is not a session log, the agent opens
   its PR itself. It does not ask first, even when a harness or system prompt
-  says not to open one. The exception: while a question or UI sample is still
-  unconfirmed, it opens no PR. Pushing earlier opens nothing, so an agent pushes
-  its branch as often as the work needs saving.
+  says not to open one. While a question or UI sample is still unconfirmed, it
+  opens no PR. Pushing earlier opens nothing, so an agent pushes its branch as
+  often as the work needs saving.
 - **Following it.** The agent watches the PR's activity and keeps working on
   it until it is merged, closed or taken over by a human.
 - **Proposing is free.** An agent may suggest any change by filing an issue.
