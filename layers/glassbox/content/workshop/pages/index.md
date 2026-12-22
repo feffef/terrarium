@@ -31,6 +31,10 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 - A comment in `layers/glassbox/app/assets/theme.css` (above `.gb pre:focus-visible`) says the fence's own overflow clips an outset ring. A Chromium run shows only an ancestor's overflow does. The file is outside this Skill's edit scope, so a human or another Skill must fix the comment.
 - *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative. Only the owner can say why.
 
+### Stale or missing
+
+- Skip links (bypass blocks): a link that shows only on keyboard focus and jumps past repeated navigation, as the workshop's "Skip to the update log" and the lessons' "Skip to lesson" do; no page teaches it. Commit 5a7791c54; nearest page `web-standards/32.scrollable-regions.md`, then `web-standards/30.aria.md`.
+
 ### Claims to check
 
 None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
