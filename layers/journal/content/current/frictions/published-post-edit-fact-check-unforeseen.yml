@@ -1,0 +1,16 @@
+name: published-post-edit-fact-check-unforeseen
+surface: safe
+summary: "A clear-backlog explore step did not foresee that editing a published Blog post triggers a whole-post fact-check, so stale claims outside the approved fix reached the owner late; see: drafts-caught-by-fact-check."
+cause: "Editing a published Blog post makes the blog-post fact-check cover the whole post, not just the approved change, and clear-backlog explore and planning do not say so; stale claims then surface after the PR is built as an interrupt question to the owner. Signals: 'whole-post fact-check', 'stale claims outside the approved fix', 'late interrupt question'. see: drafts-caught-by-fact-check."
+status: open
+related:
+  - entry: drafts-caught-by-fact-check
+    rule: That entry is a draft's wrong fact caught by the check; here planning did not foresee that the check covers the whole post.
+notes: |-
+  2026-12-22 design: add a one-line explore-prompt follow-up for published Blog post edits dropped: the only homes (blog-post and clear-backlog Skills, the explore workflow) sit under open Prune Trials, and the late owner question is cheap and by design; one occurrence
+occurrences:
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: moderate
+    description: "Explore did not foresee that editing a published Blog post triggers a whole-post fact-check, so stale claims outside the approved fix reached the owner as a late Q14 interrupt after the PR was built."
+    solution: "For a Blog post edit, have explore add a follow-up asking whether stale claims found by the blog-post step 9 fact-check are in scope."

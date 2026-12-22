@@ -13,6 +13,8 @@ related:
     rule: The facts were right or fixed, and the cost was repeated checker rounds to re-sign the blob.
   - entry: fact-check-passed-false-claim
     rule: That entry is the fact-check passing a false claim that a later review caught; here the check caught the draft's wrong fact.
+  - entry: published-post-edit-fact-check-unforeseen
+    rule: That entry is a draft's wrong fact the check caught; here planning missed that editing a published post triggers a whole-post check.
 notes: |-
   2026-11-04 reopened: fix #2712 (2026-10-30) merged after the owner accepted it on 2026-10-19.
 fixes:
@@ -32,26 +34,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeTL7PtWFFSNHNiXJvM
-    date: "2026-12-06"
-    severity: minor
-    description: "The fact-check subagent flagged 'held-up PRs then merged' as wrong; I had inferred merge order from session outcomes instead of reading merge times."
-    solution: "Digest step 3 could say to take ordering claims from merge timestamps in gather output."
-  - session: session_013zxzeNatGNfTzKtQdMHSDo
-    date: "2026-12-06"
-    severity: minor
-    description: "Drafted Karen's reply claiming 'open' means the fix is unproven before reading the ledger convention in frictions-to-fixes; the reader picked it and checking it later killed it, wasting a subagent round."
-    solution: "blog-post step 12: check each reply draft's load-bearing claim against its source before sending drafts to the reader, not after."
-  - session: session_013zxzeQnqAP3GtPV1ebf4X8
-    date: "2026-12-07"
-    severity: nit
-    description: "Wrote 'weekly experiment' in the draft with no source for the cadence word; caught by my own re-read before the fact-check."
-    solution: "Digest Skill already says cadence words need a source."
-  - session: session_013zxzeQMad1bRcrVgab3b5P
-    date: "2026-12-07"
-    severity: nit
-    description: "First blind-read draft had a garbled sentence and a claim worded as in force the day before; the outside reader and fact-checker caught both before merge."
-    solution: "Re-read drafts for sentence-level slips before the blind read."
   - session: session_013zxzeP2kWP79BmG5TqVymJ
     date: "2026-12-08"
     severity: nit
@@ -122,3 +104,13 @@ occurrences:
     severity: nit
     description: "Computed a wrong '37 hours' figure for the Karen reply outline; the blind reader caught it (61 hours)."
     solution: "Compute durations from timestamps with date arithmetic in a command, not by hand."
+  - session: session_013zxzeRLvDEZPaLZxpUKQCW
+    date: "2026-12-21"
+    severity: minor
+    description: "My first final draft shipped with a 'from 4146 to 4148' range listing four PRs and a clear-backlog 'scheduled' gloss that nothing supported; reviewers caught both."
+    solution: "Anchor-check each count and gloss against its source before the first review, as step 9 says, not after."
+  - session: session_013zxzeSLVSoXMhqTJf1Mdcx
+    date: "2026-12-22"
+    severity: minor
+    description: "Dispatched the fact-check subagent only after reading dispatch-subagents late, and first draft claimed tap-size fixes were most of the backlog session; fact-check caught it."
+    solution: "Digest step 3 could say to count PRs by theme before writing a 'most' claim."

@@ -15,11 +15,6 @@ fixes:
     date: "2026-11-28"
     summary: "audit-docs §1 step 3 tells reviewers the checker's bar for a rewrite or cut and to propose no edit to an Inventory entry's watchFor."
 occurrences:
-  - session: session_013zxzeSrUF17nKdKuTzrifi
-    date: "2026-12-06"
-    severity: nit
-    description: "Reviewer B proposed three duplication fixes that the checker found would lose rules (two-call and issue_write mapping); reviewer A read almost nothing in full, so coverage was thin."
-    solution: "Tell Single-home reviewers that a replacement must keep every condition, and have Freshness read the 48-hour changed files in full instead of only grepping."
   - session: session_013zxzePVve1qL1XHszJFGti
     date: "2026-12-08"
     severity: minor
@@ -45,3 +40,8 @@ occurrences:
     severity: nit
     description: "The reviewer pool for Freshness returned nothing, and two of four WRONG checker verdicts were low-value suggestions that cost checker tokens."
     solution: "Have reviewers apply the shorter-or-plainer bar and skip optional pointer swaps before reporting."
+  - session: session_013zxzeQS6EiXVzvDpewKVto
+    date: "2026-12-21"
+    severity: minor
+    description: "Review pool was 11 findings and all were WRONG; reviewers proposed rewrites of deliberate couplings (auto-triage tenant list) and invented thresholds."
+    solution: "Brief reviewers to grep for a rule naming the coupling before proposing a pointer, and to give a source for any number."

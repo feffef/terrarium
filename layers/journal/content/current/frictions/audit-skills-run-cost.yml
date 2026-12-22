@@ -8,6 +8,8 @@ ref: "Issue #3637: the owner accepts the cost (2026-11-24); the entry was pruned
 related:
   - entry: append-note-length-unchecked
     rule: That entry is note length the script does not check; here the cost is the number and size of per-Skill reports.
+  - entry: append-note-length-refusal-rework
+    rule: "That entry is the length refusal and trim cycle after #4142; here the cost is the number and size of per-Skill reports."
 fixes:
   - pr: 3377
     date: "2026-11-16"
@@ -56,3 +58,8 @@ occurrences:
     severity: moderate
     description: "Hand-wrote 13 observation notes of 300-500 words from 13 subagent hand-backs, then reworded a 516-word one; the largest cost of the run, and a repeat across the last four audits."
     solution: "End each behaviour brief with a ready draft note in the target format (kept as the audit-skills idea), so the parent edits instead of rewrites."
+  - session: session_013zxzeQtKZAmWHgbWrC8vKg
+    date: "2026-12-22"
+    severity: minor
+    description: "Condensed each subagent report into a scratch file by retyping, instead of saving the hand-backs with save-handback.ts; this risks drift from the originals."
+    solution: "Use scripts/session/save-handback.ts with each agent id, as dispatch-subagents section 3 says."

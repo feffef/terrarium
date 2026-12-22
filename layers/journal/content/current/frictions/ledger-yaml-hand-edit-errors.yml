@@ -39,11 +39,6 @@ fixes:
     date: "2026-12-10"
     summary: "audit-skills append-note.ts helper appends Skill Inventory notes with no hyphen-split fold"
 occurrences:
-  - session: session_013zxzeQVNBBbNZ2fSASp48S
-    date: "2026-12-07"
-    severity: minor
-    description: "First attempt to append Inventory notes used the yaml library, which reformatted every file (8934-line diff); I reverted and redid it as a targeted text edit."
-    solution: "Give audit-skills a script that appends a note and auditSummary textually, so the Skill need not hand-roll one each run."
   - session: session_013zxzeRjwJe2a9wcj7keW6R
     date: "2026-12-08"
     severity: nit

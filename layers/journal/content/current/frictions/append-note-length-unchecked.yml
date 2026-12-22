@@ -6,6 +6,8 @@ status: open
 related:
   - entry: audit-skills-run-cost
     rule: That entry is the cost of per-Skill reports and notes; here the harm is note length the script does not check.
+  - entry: append-note-length-refusal-rework
+    rule: "That entry is the refusal after #4142 and the hand trim; here the script did not check length."
 fixes:
   - pr: 4142
     date: "2026-12-16"

@@ -5,6 +5,7 @@ cause: "Observed twice: SendMessage could not resume workflow builders of a clea
 status: open
 notes: |-
   2026-12-12 survey: issue #4003 closed completed 2026-12-11T06:35:21Z; ref cleared. Nv9t (2026-12-11, minor, after #4042) still could not resume either clear-backlog builder with SendMessage and fell back to fresh plain Agents.
+  2026-12-22 survey: SrdQ (2026-12-21, minor, after #4146) again could not resume eight isolated builders; the refusal stays the harness's.
 fixes:
   - pr: 4042
     date: "2026-12-10"
@@ -43,3 +44,8 @@ occurrences:
     severity: moderate
     description: "SendMessage refused all seven isolated builders (\"worktree not recorded\"), as #4091 predicts; I wrote seven plain-Agent fallback briefs by hand."
     solution: "Merge #4146 so leads expect the refusal and take the entry from entry.json (which did exist in every branch folder)."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: minor
+    description: "SendMessage refused all eight isolated builders; the plain-Agent fallback worked but cost fresh agents with no memory, and two builders needed a second round."
+    solution: "Make builders resumable (record the worktree) or have the workflow script run the fix round itself."

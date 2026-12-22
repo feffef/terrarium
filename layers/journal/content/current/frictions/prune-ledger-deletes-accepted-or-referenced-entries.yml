@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "Default prune-friction-ledger run deleted accepted and tracked entries and stripped related back-links; I restored three entries and reverted three files by hand to pass the ledger spec."
     solution: "Fix #4119: the default prune should skip accepted, tracked and referenced entries and keep related links consistent."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: moderate
+    description: "prune-friction-ledger.ts deleted accepted, tracked and referenced entries and broke ledger-content.spec; I restored files, reran a two-minute test, then skipped the prune step."
+    solution: "Fix issue 4119 so the prune never deletes accepted, tracked or referenced entries; the Skill's step 5.3 should say to skip it until then."

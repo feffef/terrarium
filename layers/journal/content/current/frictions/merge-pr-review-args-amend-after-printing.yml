@@ -12,13 +12,13 @@ notes: |-
   2026-11-28 design: none dropped: pr-workflow.md already gives the follow-up form (all three sessions opened it) and sits in an open prune trial's territory; a verdict-line flag only saves typing a sha; revisit on a fourth occurrence
   2026-12-14 design: hint on git commit after review dropped: new Human-only hook for a rule pr-workflow.md already states; refusal message names the next step
 occurrences:
-  - session: session_013zxzeSok2tYyeaZHHFyqnm
-    date: "2026-12-05"
-    severity: minor
-    description: "I posted a verdict naming the post-fix head; merge-pr.ts refused because code-review ran on the earlier commit, so I had to post a second verdict with Reviewed and Own-read lines."
-    solution: "State in digest SKILL step 6 that a follow-up commit after review needs the Reviewed plus Own-read verdict form."
   - session: session_013zxzeRSbmc3gvgSSqquLPW
     date: "2026-12-13"
     severity: minor
     description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
     solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."
+  - session: session_013zxzeNa8cJbg8qYGrQsckr
+    date: "2026-12-21"
+    severity: minor
+    description: "Pushed review fixes after the first review, so the verdict line would have named an unreviewed head; needed a second two-agent code-review round."
+    solution: "Fold small review fixes into one commit and review once, or accept the extra round as the cost of the follow-up rule."

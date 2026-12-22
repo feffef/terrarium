@@ -78,3 +78,8 @@ occurrences:
     severity: nit
     description: "Followed-up review fixes were read by me instead of a second code-review; they only restore cut text, so own-read is judgement not a proven simple change."
     solution: "pr-workflow could say whether restoring review-found text counts as a simple follow-up."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: minor
+    description: "merge-pr.ts refused PR 4239 because my transcript held no code-review call naming its sha; I had run the two review axes as subagents myself, then had to call the Skill again."
+    solution: "frictions-to-fixes section 7 should say to make the code-review call per branch, one call each, before the subagent rounds."

@@ -49,11 +49,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeQnqAP3GtPV1ebf4X8
-    date: "2026-12-07"
-    severity: nit
-    description: "The brief for the fact-check had to be re-sent; the first wording also named a scratchpad folder only in prose, which I fixed on re-send."
-    solution: "None."
   - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
     date: "2026-12-08"
     severity: minor
@@ -94,3 +89,13 @@ occurrences:
     severity: minor
     description: "My brief-assembly script left a literal BLOCK placeholder in the two informed briefs; I caught it and pasted the briefs by hand instead, costing a script and a diff."
     solution: "visitor-loop SKILL.md step 2: ship a brief template with named access blocks, or a script that assembles the three briefs."
+  - session: session_013zxzeQS6EiXVzvDpewKVto
+    date: "2026-12-21"
+    severity: minor
+    description: "Reviewer briefs did not say what an open prune trial is, so Agent A treated proven true as closed and proposed an edit to trial-covered text; the checker had to catch it."
+    solution: "Have audit-docs tell reviewers a trial is open while its file exists in .agents/prune-trials/, whatever proven says."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: minor
+    description: "Retro, Standards reviewer: the re-check brief said to run vitest at the worktree but its cwd was the main checkout, so it reported a red result nobody could reproduce; two extra rounds and a withdrawn finding."
+    solution: "In clear-backlog-build.js, give the re-check brief one exact command with cd to the worktree and the spec list."

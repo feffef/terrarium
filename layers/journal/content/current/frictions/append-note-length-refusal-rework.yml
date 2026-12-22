@@ -1,0 +1,21 @@
+name: append-note-length-refusal-rework
+surface: safe
+summary: "audit-skills notes are first drafted over 500 words, so append-note.ts refuses them and each is trimmed by hand; see: append-note-length-unchecked, audit-skills-run-cost."
+cause: "Since PR #4142 append-note.ts refuses a note outside 300-500 words, so the original harm (no check) is gone, but the run still hand-writes 14 notes from long subagent hand-backs and several first drafts exceed 500 words, each costing a refusal, a trim and a word count. Signals: 'append-note calls were rejected for length', 'exceeded the 500-word limit', 'trimmed each by hand'. Needs the note-writing step to produce in-range text."
+status: tracked
+related:
+  - entry: append-note-length-unchecked
+    rule: That entry is note length the script did not check; here the script refuses and the first drafts still run over.
+  - entry: audit-skills-run-cost
+    rule: That entry is the cost of per-Skill reports and notes; here the harm is the length refusal and trim cycle.
+occurrences:
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: moderate
+    description: "Hand-wrote 14 observation notes of 300-500 words from the subagents' reports; six append-note calls were rejected for length (503 to 545 words) and redone."
+    solution: "Have each brief end with a ready note draft of about 450 words (append-note counts 5 to 10 percent above an eyeball), so the parent edits instead of rewriting."
+  - session: session_013zxzeQtKZAmWHgbWrC8vKg
+    date: "2026-12-22"
+    severity: moderate
+    description: "Hand-wrote 14 notes, and eight exceeded the 500-word limit on the first draft, so I trimmed each by hand and re-checked counts with wc."
+    solution: "A ready note skeleton from the scorecard (the draft-note idea earlier audits kept proposing) would stop the retyping and the length overruns."

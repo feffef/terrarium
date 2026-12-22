@@ -2,7 +2,7 @@ name: harvest-dropped-cluster-evidence-cost
 surface: safe
 summary: A harvest run spent many tokens writing per-test evidence for clusters it dropped.
 cause: "The harvest Skill's cluster file takes one block per cluster, and a dropped cluster needs only the failed test's evidence, yet runs wrote not-checked evidence lines for each (33 blocks on 2026-12-17, mostly dropped); the checker accepts the extra lines. Signals: 'not-checked evidence lines', 'writing 33 cluster blocks by hand', 'mostly dropped clusters'."
-status: open
+status: tracked
 notes: |-
   2026-12-18 design: no change: pair is weak (a slip against a clear rule, and one block per cluster the checker requires); wait for a third occurrence
 occurrences:
@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "Writing 33 cluster blocks by hand with per-test evidence for mostly dropped clusters cost many tokens."
     solution: "Allow dropped clusters to share one block per verdict."
+  - session: session_013zxzeS3xX7xgFn79cKNXXa
+    date: "2026-12-21"
+    severity: minor
+    description: "Writing per-test evidence for 26 dropped clusters and reading the 620-line digest cost many tokens (known Ledger entry)."
+    solution: "Covered by harvest-dropped-cluster-evidence-cost."

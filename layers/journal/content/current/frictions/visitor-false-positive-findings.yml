@@ -1,0 +1,17 @@
+name: visitor-false-positive-findings
+surface: safe
+summary: Visitors reported findings that were not defects (a region read as unlabelled, an empty state, a logo square), costing the lead a source or browser check each to drop.
+cause: "Visitor subagents judge from one narrow signal (only aria-label, not aria-labelledby; a page seen mid-load or an intended empty state) and report it as a defect, so the lead spends source reads and browser checks to rule it out. Signals: 'false positives', 'misread ... as unlabelled', 'cost source checks to drop'."
+status: tracked
+ref: "#4256, #4213 and #4137 (open Seedlings: Visitor-loop notes for known false findings; wait for a Trusted user's green light)"
+occurrences:
+  - session: session_013zxzeQAsgXDg7B564kS7Js
+    date: "2026-12-20"
+    severity: nit
+    description: "Visitors' accessibility findings misread an aria-labelledby region as unlabelled because they scanned only aria-label; I spent a source read and a browser check to rule it out."
+    solution: "Add to visitor-brief.md's measuring list: read the accessible name via aria-labelledby as well as aria-label."
+  - session: session_013zxzePU2Hr2hHw53rQqFZb
+    date: "2026-12-21"
+    severity: minor
+    description: "Visitors reported two false positives (Commons empty state, Glass Box logo square) that cost source checks to drop."
+    solution: "Ask visitors in the brief to wait for hydration before judging empty states and to read the component's title attribute before calling a mark broken."

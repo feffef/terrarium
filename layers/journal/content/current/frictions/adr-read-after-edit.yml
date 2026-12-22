@@ -17,21 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeSZW2sAob3anTJKhbh
-    date: "2026-12-06"
-    severity: nit
-    description: "Edited dispatch-subagents SKILL.md before reading ADR-0005 and ADR-0027; the post-edit hook asked for them. The edit was reverted anyway."
-    solution: "Read the governing ADRs before the first edit of a Skill."
-  - session: session_013zxzeSrUF17nKdKuTzrifi
-    date: "2026-12-06"
-    severity: minor
-    description: "Edited four governed files before their rules loaded; PostToolUse hooks then demanded reading ADR-0005/0015/0022/0027 after the fact, and the tenant-glossary guard blocked two edits."
-    solution: "Read the glossary and ADRs a file's rule names before the first Edit; a scheduled doc sweep touches many governed paths, so audit-docs could say so in its step 4."
-  - session: session_013zxzeQwypfHerNHtf6NsFT
-    date: "2026-12-07"
-    severity: minor
-    description: "ADR-0005, ADR-0027 and ADR-0028 full texts that hooks asked me to read after the Skill edits were not read; edits were small fact-checked cuts."
-    solution: "Read the ADRs named by the rule before editing a governed Skill."
   - session: session_013zxzeP3acRnkoViU5HqJo8
     date: "2026-12-08"
     severity: nit
@@ -127,3 +112,8 @@ occurrences:
     severity: nit
     description: "The ADR-0012 hook demanded the full ADR after writing a standalone post and again for the Karen reaction; I skipped the read, relying on the rule summary and validate:content, with no harm."
     solution: "Load the ADR-0012 hook hint only when the file has reactsTo or is under pingbacks."
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: nit
+    description: "The ADR-0015 full read came from a hook after the Inventory edits were already committed."
+    solution: "Read the ADR named by the rule summary before the first edit; the audit-skills Skill already tells readers the rule applies."
