@@ -160,7 +160,8 @@ bullet is checked.
 
 ### 5. Write
 
-An opus writer subagent writes every sentence that states a fact and quotes the `path:line` behind each one. Give it:
+An opus writer subagent writes every sentence that states a fact (review fixes
+aside, step 7.4) and quotes the `path:line` behind each one. Give it:
 - the focus, the reports from step 4 and the pages it will edit;
 - the limits `layers/glassbox/page-checks.ts` enforces: title, description and
   Why bullet lengths; a capitalised link's text is its target's title; a
@@ -223,14 +224,15 @@ every changed page.
    the glassbox-content rule, without the code-smell baseline; say the page
    checks already ran. If its Spec reviewer names a
    page the change needed read that `pagesRead` lacks, read it, recheck the
-   change against it and add it. A sentence changed for a review finding goes
-   back through steps 5 and 6.1 (changed sentences only) before the push; say so
-   in the run entry. Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>` to list them.
+   change against it and add it. Fix review findings yourself, without the
+   writer, and commit; then run step 6.1 on the lines
+   `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>`
+   lists, fixing what it rejects the same way until it passes.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
-**Done when** the PR is open on a reviewed, gated head and the memory page and
-run entry are current.
+**Done when** the PR is open on a reviewed, gated head with no guide text changed
+since it passed the claim check, and the memory page and run entry are current.
 
 ### 8. Next (Loop only)
 
@@ -256,7 +258,8 @@ Go through each PR you opened in this session that is still open:
 - **Checks green:** merge it with `pr-workflow.md`'s recipe. If rule 6 says it
   waits for the owner, leave it open for a human merge.
 - **Checks red:** if the cause is in your change, fix it on its branch, review
-  the fix (`pr-workflow.md`, "Review before opening the PR", step 4) and push.
+  the fix (`pr-workflow.md`, "Review before opening the PR", step 4),
+  claim-check the guide lines it changed (step 6.1) and push.
   If the cause isn't yours, leave it open for a human and name it in your final
   message.
 - **No checks appear:** it likely has a merge conflict. Merge `origin/main` into
