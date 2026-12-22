@@ -160,7 +160,8 @@ bullet is checked.
 
 ### 5. Write
 
-An opus writer subagent writes every sentence that states a fact and quotes the `path:line` behind each one. Give it:
+An opus writer subagent writes every sentence that states a fact (review fixes
+aside, step 7.4) and quotes the `path:line` behind each one. Give it:
 - the focus, the reports from step 4 and the pages it will edit;
 - the limits `layers/glassbox/page-checks.ts` enforces: title, description and
   Why bullet lengths; a capitalised link's text is its target's title; a
