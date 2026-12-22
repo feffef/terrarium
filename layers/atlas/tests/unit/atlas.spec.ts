@@ -2,7 +2,10 @@
 // The correctness-sensitive parts are the food-web reverse-edge derivation (both
 // directions from one authored fact, #71) and the wrap-past-midnight rhythm math
 // (#73) — a bug in either is invisible in a screenshot, so it's pinned here.
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { parse } from 'yaml'
 import {
   specimenActiveAt,
   rarityMeta,
@@ -167,5 +170,21 @@ describe('specimenByCommonName()', () => {
       { path: '/b', title: 'B b', commonName: 'The Lantern  Moth' },
     ]
     expect(specimenByCommonName('lantern-moth', twins)).toBeNull()
+  })
+})
+
+// The homepage card shows a specimen's description in place of its common name (#3972).
+describe('specimen descriptions', () => {
+  const content = join(import.meta.dirname, '../../content')
+  const specimens = readdirSync(content, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('.md') && !f.endsWith('index.md'))
+    .map((f) => ({ f, ...parse(readFileSync(join(content, f), 'utf8').split('---')[1]!) }))
+
+  it('open with the common name and continue', () => {
+    expect(specimens.length).toBeGreaterThan(0)
+    const bad = specimens.filter(
+      (s) => !s.description?.startsWith(s.commonName) || s.description.length <= s.commonName.length,
+    )
+    expect(bad.map((s) => s.f)).toEqual([])
   })
 })

@@ -815,7 +815,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   font-size: 0.92rem;
   line-height: 1.35;
 }
-/* Descriptions are written to follow the title, so they start in lowercase. */
+/* Specimen descriptions open with the common name, in lowercase. */
 .specimen-desc::first-letter {
   text-transform: uppercase;
 }
