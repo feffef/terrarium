@@ -8,6 +8,8 @@ role: >-
   half; a hook derives the rest and lands the log live on `main` (ADR-0009's
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
+watchFor:
+  - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
   date: "2026-12-22"
   text: >-

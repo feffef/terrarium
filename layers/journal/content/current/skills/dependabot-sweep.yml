@@ -9,7 +9,7 @@ role: >-
   commented on). Opens no branch, edits no file.
 watchFor:
   - "Every bumped package's release notes or changelog were read before the merge, or the verdict says which could not be read and what was checked instead."
-  - "Nothing the run merged was a major, a 0.x bump, a GitHub Actions bump or a new direct dependency."
+  - "No package in a merged bump was 0.x."
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
 observations:

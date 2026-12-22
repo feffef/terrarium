@@ -7,6 +7,10 @@ role: >-
   gate keeps the voices taking turns, a blind reader picks the best of three
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
+watchFor:
+  - "The post's main claim holds against its source, including session logs that contradict it."
+  - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
+  - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
   date: "2026-12-22"
   text: >-
