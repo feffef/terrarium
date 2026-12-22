@@ -223,14 +223,16 @@ every changed page.
    the glassbox-content rule, without the code-smell baseline; say the page
    checks already ran. If its Spec reviewer names a
    page the change needed read that `pagesRead` lacks, read it, recheck the
-   change against it and add it. A sentence changed for a review finding goes
-   back through steps 5 and 6.1 (changed sentences only) before the push; say so
-   in the run entry. Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>` to list them.
+   change against it and add it. The claim check is the last thing to touch
+   guide text: fix review findings yourself, without the writer, then run step
+   6.1 on the lines
+   `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>`
+   lists.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
-**Done when** the PR is open on a reviewed, gated head and the memory page and
-run entry are current.
+**Done when** the PR is open on a reviewed, gated head with no guide text changed
+since its claim check, and the memory page and run entry are current.
 
 ### 8. Next (Loop only)
 
