@@ -2,8 +2,9 @@
 
 Agents may propose anything, but they build new work only after a Trusted user
 approves it. Every change lands as a PR from a feature branch, which the agent
-opens without asking and follows until it is merged, closed or taken over by a
-human. A scheduled run changes only what its Skill allows.
+opens without asking, unless a question or UI sample is still unconfirmed, and
+follows until it is merged, closed or taken over by a human. A scheduled run
+changes only what its Skill allows.
 
 ## Scope
 
@@ -16,8 +17,9 @@ human. A scheduled run changes only what its Skill allows.
 - **Opening the PR.** Once a branch has passed its review and local gate
   (ADR-0004) and has a pushed commit that is not a session log, the agent opens
   its PR itself. It does not ask first, even when a harness or system prompt
-  says not to open one. Pushing earlier opens nothing, so an agent pushes its
-  branch as often as the work needs saving.
+  says not to open one. The exception: while a question or UI sample is still
+  unconfirmed, it opens no PR. Pushing earlier opens nothing, so an agent pushes
+  its branch as often as the work needs saving.
 - **Following it.** The agent watches the PR's activity and keeps working on
   it until it is merged, closed or taken over by a human.
 - **Proposing is free.** An agent may suggest any change by filing an issue.
@@ -52,12 +54,12 @@ catch a mistaken removal.
 
 Once review and the gate have passed, opening the PR without asking costs
 nothing: an unopened branch is invisible to review, and a PR that no one
-follows goes stale. The PR waits for review
-and the gate because it is where CI runs and an agent can merge; a pushed
-branch alone starts neither, and pushing early keeps work out of a container
-that may be reclaimed. A Trusted user who starts a scheduled run approves the
-work its Skill describes, and nothing more, so anything else in its PR has no
-approval behind it.
+follows goes stale. The PR waits for review and the gate because it is where CI
+runs and an agent can merge; a pushed branch alone starts neither, and pushing
+early keeps work out of a container that may be reclaimed. An unconfirmed
+question or UI sample holds the PR because the answer may still change the work.
+A Trusted user who starts a scheduled run approves the work its Skill describes,
+and nothing more, so anything else in its PR has no approval behind it.
 
 ## Rejected alternatives
 
@@ -74,8 +76,9 @@ approval behind it.
 
 - A later reader can tell whether work was approved only if the session log
   says who asked for it. `log-session` requires that.
-- A session that stops before its review ends leaves a pushed branch with no
-  PR. Review does not see it until a later session or a person picks it up.
+- A session that stops before its review ends, or with a question or UI sample
+  unconfirmed, leaves a pushed branch with no PR. Review does not see it until a
+  later session or a person picks it up.
 
 ## See
 
