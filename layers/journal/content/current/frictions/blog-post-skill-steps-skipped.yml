@@ -17,3 +17,8 @@ occurrences:
     severity: minor
     description: "Step 6 says re-run the step 4 overlap grep on the revised winner; I ran it only before drafting and never again on the revised text."
     solution: "Make step 6's done-line name the grep output, so a skip shows."
+  - session: session_013zxzePzXLnqffrG7N1EZe9
+    date: "2026-12-20"
+    severity: nit
+    description: "Step 12 asks for a drafted reply per other Persona; I wrote short outlines for David and Kevin rather than full drafts, so the reader judged outlines."
+    solution: "Say in blog-post step 12 that outlines suffice for the discarded replies, or require full drafts."

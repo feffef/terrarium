@@ -93,3 +93,8 @@ occurrences:
     severity: nit
     description: "visitor-brief.md uses 'no more than three of any one kind' without defining kind; two visitors said they guessed, and the context page list gives no kind per path."
     solution: "In .agents/skills/visitor-loop/scripts/context.ts label each path with its kind (lesson, walkthrough, subject index, workshop) and name the kinds in visitor-brief.md."
+  - session: session_013zxzePU2Hr2hHw53rQqFZb
+    date: "2026-12-21"
+    severity: moderate
+    description: "Visitor briefs name no part of the site, so all three visitors roamed every Tenant instead of the focus (homepage); the context file listed nine seeds."
+    solution: "Have fill-brief.ts (.agents/skills/visitor-loop/scripts/fill-brief.ts) name the focus and its entry path in each brief, and the context.ts output filter to it."

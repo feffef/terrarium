@@ -84,3 +84,8 @@ occurrences:
     severity: nit
     description: "The tenant-glossary guard blocked my first Write of the blog post until I read layers/blog/GLOSSARY.md; the blog-post Skill never lists that read, so it cost a retry."
     solution: "blog-post step 5 or 7: name layers/blog/GLOSSARY.md as a read before drafting."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: nit
+    description: "Retro, tap-area builder: the tenant-glossary hook blocked its first edit in layers/journal until it read the GLOSSARY, and the one-command-per-Bash-call rule clashed with 390px probes needing server start, eval and stop."
+    solution: "Add a read-the-GLOSSARY line to rules() in clear-backlog-build.js and allow a chained probe for UI checks."

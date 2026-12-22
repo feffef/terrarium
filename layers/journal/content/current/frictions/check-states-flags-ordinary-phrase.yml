@@ -50,3 +50,8 @@ occurrences:
     severity: nit
     description: "check-states flagged my own note's reference to #4109 near the word open (prose, not a state claim), so I reworded it and re-ran it."
     solution: "Known prose-misread class in check-states; none needed beyond the reword."
+  - session: session_013zxzeQtKZAmWHgbWrC8vKg
+    date: "2026-12-22"
+    severity: nit
+    description: "The state check flagged my own clear-backlog note for wording issue 4156 as merged; I reworded it before committing."
+    solution: "Run check-states --text on each note draft, not only on the diff at the end."

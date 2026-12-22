@@ -45,3 +45,8 @@ occurrences:
     severity: nit
     description: "The reviewer pool for Freshness returned nothing, and two of four WRONG checker verdicts were low-value suggestions that cost checker tokens."
     solution: "Have reviewers apply the shorter-or-plainer bar and skip optional pointer swaps before reporting."
+  - session: session_013zxzeQS6EiXVzvDpewKVto
+    date: "2026-12-21"
+    severity: minor
+    description: "Review pool was 11 findings and all were WRONG; reviewers proposed rewrites of deliberate couplings (auto-triage tenant list) and invented thresholds."
+    solution: "Brief reviewers to grep for a rule naming the coupling before proposing a pointer, and to give a source for any number."

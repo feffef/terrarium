@@ -161,3 +161,13 @@ occurrences:
     severity: nit
     description: "First fact-check subagent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents; one wasted call and a retry."
     solution: "The digest Skill's fact-check step could name the dispatch-subagents read before the Agent call."
+  - session: session_013zxzeScBzrEXLoQih3a49a
+    date: "2026-12-21"
+    severity: nit
+    description: "First Scout Agent call was blocked by the dispatch-read guard; I had not read dispatch-subagents before briefing, despite CLAUDE.md saying to."
+    solution: "Read dispatch-subagents at the step that names a subagent dispatch (glassbox-update step 3 already points to it)."
+  - session: session_013zxzeQtKZAmWHgbWrC8vKg
+    date: "2026-12-22"
+    severity: minor
+    description: "The first dispatch of 15 subagents was blocked by the dispatch-read guard; I had not read the dispatch-subagents Skill, and rewrote all 15 calls."
+    solution: "Read dispatch-subagents before the first brief, as CLAUDE.md says; the audit-skills Skill could name it at step 1/2."

@@ -115,3 +115,8 @@ occurrences:
     severity: minor
     description: "Survey report gave detail for few never-fixed candidates (most labels unconfirmed, 70 plus), so only two picks were possible and one design was dropped, little yield for a 10-pick cap."
     solution: "survey-brief step 3 should bound the number of labels to confirm, or the survey should rank never-fixed candidates first."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: minor
+    description: "Survey brief section 3.4 asks to confirm every never-fixed or regression label; the run had 25, which the survey agent reported as impossible."
+    solution: "Cut the 'confirm every' wording from the survey brief to match its own ranking rule."

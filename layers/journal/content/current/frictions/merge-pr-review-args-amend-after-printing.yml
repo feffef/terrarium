@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
     solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."
+  - session: session_013zxzeNa8cJbg8qYGrQsckr
+    date: "2026-12-21"
+    severity: minor
+    description: "Pushed review fixes after the first review, so the verdict line would have named an unreviewed head; needed a second two-agent code-review round."
+    solution: "Fold small review fixes into one commit and review once, or accept the extra round as the cost of the follow-up rule."

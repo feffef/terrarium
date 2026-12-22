@@ -369,3 +369,38 @@ occurrences:
     severity: nit
     description: "Wrote the verdict body file and ran gh api in one command; the provenance guard blocked it, though the earlier friction list already knew this rule."
     solution: "Write the body with the Write tool first, then gh api -F body=@path alone."
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: nit
+    description: "The provenance guard blocked two gh api calls, one with a shell-variable body path and one with the body file written in the same command."
+    solution: "Write the body first and pass a literal absolute path in a separate call, as github-integration.md says."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: minor
+    description: "Wrote a PR body file in the same Bash call as gh api (blocked twice by the provenance guard) and named a placeholder in a subagent brief (dispatch guard)."
+    solution: "The Skill could say to write each body with the Write tool before the gh call and to name placeholders without braces."
+  - session: session_013zxzeScBzrEXLoQih3a49a
+    date: "2026-12-21"
+    severity: nit
+    description: "code-review call args first omitted the head sha and the guard blocked it; the provenance guard also blocked a gh api body file written in the same command."
+    solution: "Run verdict-line.ts --review-call first; write body files in an earlier call."
+  - session: session_013zxzeRLvDEZPaLZxpUKQCW
+    date: "2026-12-21"
+    severity: nit
+    description: "First code-review Skill call and first PR-body gh api call were blocked by guards (missing head sha in args; body file not yet written)."
+    solution: "The blog-post Skill could say to paste verdict-line.ts --review-call whole and to write the PR body with Write first."
+  - session: session_013zxzeNa8cJbg8qYGrQsckr
+    date: "2026-12-21"
+    severity: nit
+    description: "Wrote the PR body file in the same command as gh api; the provenance guard blocked it and I had to Write the file first."
+    solution: "Write the body with the Write tool first, as github-integration.md says."
+  - session: session_013zxzeS3xX7xgFn79cKNXXa
+    date: "2026-12-21"
+    severity: minor
+    description: "First gh api issue post used a shell variable in the -F body path, so the provenance guard refused it and the call was redone with literal paths."
+    solution: "Harvest step 4 could say the body path must be typed literally, not built from a variable."
+  - session: session_013zxzeQtKZAmWHgbWrC8vKg
+    date: "2026-12-22"
+    severity: nit
+    description: "The provenance guard blocked a gh api body path built from a shell variable; I retried with a literal absolute path."
+    solution: "Skill text could say to use a literal absolute path for body files."

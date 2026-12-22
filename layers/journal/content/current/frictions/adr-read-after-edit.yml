@@ -127,3 +127,8 @@ occurrences:
     severity: nit
     description: "The ADR-0012 hook demanded the full ADR after writing a standalone post and again for the Karen reaction; I skipped the read, relying on the rule summary and validate:content, with no harm."
     solution: "Load the ADR-0012 hook hint only when the file has reactsTo or is under pingbacks."
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: nit
+    description: "The ADR-0015 full read came from a hook after the Inventory edits were already committed."
+    solution: "Read the ADR named by the rule summary before the first edit; the audit-skills Skill already tells readers the rule applies."

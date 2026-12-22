@@ -86,3 +86,8 @@ occurrences:
     severity: minor
     description: "Started gate:scoped while code-review subagents were still running, then had to stop it and rerun it after review-driven wording edits changed the tree."
     solution: "Start the gate only after review returns, as pr-workflow's order says."
+  - session: session_013zxzeNa8cJbg8qYGrQsckr
+    date: "2026-12-21"
+    severity: nit
+    description: "Edited the Skill while a backgrounded gate:scoped ran; the gate-edit guard blocked three edits and a Bash call, stalling the review fixes."
+    solution: "Finish review fixes before starting the gate, or start the gate only after the review round returns."

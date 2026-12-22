@@ -51,3 +51,8 @@ occurrences:
     severity: nit
     description: "Two check-body rejections for bare angle-bracket spans and two check-clusters rejections for wrong session counts cost reruns."
     solution: "check-clusters could print the expected count; write bodies without angle brackets."
+  - session: session_013zxzeS3xX7xgFn79cKNXXa
+    date: "2026-12-21"
+    severity: nit
+    description: "Wrote sessions: 2 for a cluster with one session, and check-clusters rejected it; one rerun."
+    solution: "None needed; the error named the right count."

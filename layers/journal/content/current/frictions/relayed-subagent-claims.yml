@@ -98,3 +98,8 @@ occurrences:
     severity: minor
     description: "Search subagent ranked the proxy rule by issue bodies, which I did not read myself, so the trial entry admits the issues are unverified."
     solution: "Have the prune-trial search brief return a short quote per failure issue so the orchestrator can cite it."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: nit
+    description: "A builder's decisions.md called harvest.ts Human-only, but list-human-only-paths.ts and the rule's paths say it is not; I used the script for the PR body."
+    solution: "Tell builders to take Human-only status from list-human-only-paths.ts, not from memory."

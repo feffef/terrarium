@@ -32,3 +32,8 @@ occurrences:
     severity: nit
     description: "Ran log-session after the merge without re-invoking close-session first; log-session refused a completed log until close-session ran again."
     solution: "The post-merge hook says invoke close-session; follow it before authoring, as the guard enforces."
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: nit
+    description: "Did not subscribe to PR activity until the Stop hook reminded me, though ADR-0003 asks for it on opening the PR."
+    solution: "Subscribe in the same turn as the PR open; add it to the audit-skills step 6 text or rely on the hook."

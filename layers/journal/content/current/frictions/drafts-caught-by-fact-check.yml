@@ -13,6 +13,8 @@ related:
     rule: The facts were right or fixed, and the cost was repeated checker rounds to re-sign the blob.
   - entry: fact-check-passed-false-claim
     rule: That entry is the fact-check passing a false claim that a later review caught; here the check caught the draft's wrong fact.
+  - entry: published-post-edit-fact-check-unforeseen
+    rule: That entry is a draft's wrong fact the check caught; here planning missed that editing a published post triggers a whole-post check.
 notes: |-
   2026-11-04 reopened: fix #2712 (2026-10-30) merged after the owner accepted it on 2026-10-19.
 fixes:
@@ -122,3 +124,13 @@ occurrences:
     severity: nit
     description: "Computed a wrong '37 hours' figure for the Karen reply outline; the blind reader caught it (61 hours)."
     solution: "Compute durations from timestamps with date arithmetic in a command, not by hand."
+  - session: session_013zxzeRLvDEZPaLZxpUKQCW
+    date: "2026-12-21"
+    severity: minor
+    description: "My first final draft shipped with a 'from 4146 to 4148' range listing four PRs and a clear-backlog 'scheduled' gloss that nothing supported; reviewers caught both."
+    solution: "Anchor-check each count and gloss against its source before the first review, as step 9 says, not after."
+  - session: session_013zxzeSLVSoXMhqTJf1Mdcx
+    date: "2026-12-22"
+    severity: minor
+    description: "Dispatched the fact-check subagent only after reading dispatch-subagents late, and first draft claimed tap-size fixes were most of the backlog session; fact-check caught it."
+    solution: "Digest step 3 could say to count PRs by theme before writing a 'most' claim."

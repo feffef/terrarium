@@ -60,3 +60,8 @@ occurrences:
     severity: minor
     description: "A one-sentence Skill edit took two full code-review rounds (four reviewer agents) plus two builder resumes, because the first wording left terms undefined."
     solution: "Give the impl brief the exact command and wording constraints (define every term, avoid separate definitions) so the first draft survives review."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: nit
+    description: "The build agent for the brief filler overran the stated size ceiling (+99 lines against ~80) without reporting back; ledger review also spent two agents on a ledger-only diff."
+    solution: "Brief should state the ceiling as a hard stop and the review skip for ledger-only diffs, if one is wanted."

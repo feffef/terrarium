@@ -211,3 +211,18 @@ occurrences:
     severity: nit
     description: "First code-review Skill call was blocked by the sha guard because I pasted the args without the head sha; the verdict-line --review-call output had it."
     solution: "Paste the printed args whole; no repo change."
+  - session: session_013zxzePzmy76Rc3GtB6EZmb
+    date: "2026-12-21"
+    severity: nit
+    description: "Skill-tool code-review call went out without the head sha even after I had printed it, and the review-call guard blocked it."
+    solution: "Paste the printed args into the call, as the doc says; nothing new needed."
+  - session: session_013zxzeScBzrEXLoQih3a49a
+    date: "2026-12-21"
+    severity: nit
+    description: "code-review call args first omitted the head sha and the guard blocked it; the provenance guard also blocked a gh api body file written in the same command."
+    solution: "Run verdict-line.ts --review-call first; write body files in an earlier call."
+  - session: session_013zxzeRLvDEZPaLZxpUKQCW
+    date: "2026-12-21"
+    severity: nit
+    description: "First code-review Skill call and first PR-body gh api call were blocked by guards (missing head sha in args; body file not yet written)."
+    solution: "The blog-post Skill could say to paste verdict-line.ts --review-call whole and to write the PR body with Write first."

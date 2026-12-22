@@ -108,3 +108,13 @@ occurrences:
     severity: nit
     description: "Typed a wrong session id into a commit-message file from memory and into a PR-body header before checking the trailer the hook added; corrected before anything was posted."
     solution: "Copy the id from the commit template or the hook trailer, never retype it."
+  - session: session_013zxzeRLvDEZPaLZxpUKQCW
+    date: "2026-12-21"
+    severity: nit
+    description: "I typed a wrong session id in the commit trailer and the commit-msg hook silently corrected it; I only noticed by reading the log."
+    solution: "Omit the trailer from commit messages and let the hook add it."
+  - session: session_013zxzeSLVSoXMhqTJf1Mdcx
+    date: "2026-12-22"
+    severity: nit
+    description: "Typed another session's id in the commit trailer; the commit-msg hook corrected it silently."
+    solution: "log-session.ts --pending could print this session's id and a ready trailer."

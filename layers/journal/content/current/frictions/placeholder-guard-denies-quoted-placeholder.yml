@@ -71,3 +71,8 @@ occurrences:
     severity: nit
     description: "First survey dispatch was denied because the brief held an unfilled placeholder name I only meant to mention; resent with the path inlined."
     solution: "Fill the brief's scratch path before dispatching."
+  - session: session_013zxzeSvXp1sJtLMEqqLnW2
+    date: "2026-12-21"
+    severity: minor
+    description: "Wrote a PR body file in the same Bash call as gh api (blocked twice by the provenance guard) and named a placeholder in a subagent brief (dispatch guard)."
+    solution: "The Skill could say to write each body with the Write tool before the gh call and to name placeholders without braces."

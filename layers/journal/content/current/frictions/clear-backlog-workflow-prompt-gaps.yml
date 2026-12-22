@@ -38,3 +38,8 @@ occurrences:
     severity: minor
     description: "Retro (builder, 4114): the workflow's rules() forbid heredocs and chained commands in a worktree, but screenshot and measurement work needs multi-line scripts; the builder broke the rule in 3 calls (no hook blocked it, unverified)."
     solution: "In rules() of .claude/workflows/clear-backlog-build.js carve out .throwaway/ and the scratchpad from the no-heredoc bullet."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: minor
+    description: "Retro, Spec reviewer: nothing in the brief said the unit vitest project uses isolate false, so a flaky new spec took diagnosis; it suggests running touched specs three times with a neighbour."
+    solution: "Add a one-line isolate false caveat and a run-three-times-with-a-neighbour step to reviewPrompt() in clear-backlog-build.js."

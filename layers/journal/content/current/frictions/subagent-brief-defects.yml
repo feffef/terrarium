@@ -94,3 +94,13 @@ occurrences:
     severity: minor
     description: "My brief-assembly script left a literal BLOCK placeholder in the two informed briefs; I caught it and pasted the briefs by hand instead, costing a script and a diff."
     solution: "visitor-loop SKILL.md step 2: ship a brief template with named access blocks, or a script that assembles the three briefs."
+  - session: session_013zxzeQS6EiXVzvDpewKVto
+    date: "2026-12-21"
+    severity: minor
+    description: "Reviewer briefs did not say what an open prune trial is, so Agent A treated proven true as closed and proposed an edit to trial-covered text; the checker had to catch it."
+    solution: "Have audit-docs tell reviewers a trial is open while its file exists in .agents/prune-trials/, whatever proven says."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: minor
+    description: "Retro, Standards reviewer: the re-check brief said to run vitest at the worktree but its cwd was the main checkout, so it reported a red result nobody could reproduce; two extra rounds and a withdrawn finding."
+    solution: "In clear-backlog-build.js, give the re-check brief one exact command with cd to the worktree and the spec list."

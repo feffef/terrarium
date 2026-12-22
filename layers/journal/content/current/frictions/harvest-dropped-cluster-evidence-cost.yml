@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "Writing 33 cluster blocks by hand with per-test evidence for mostly dropped clusters cost many tokens."
     solution: "Allow dropped clusters to share one block per verdict."
+  - session: session_013zxzeS3xX7xgFn79cKNXXa
+    date: "2026-12-21"
+    severity: minor
+    description: "Writing per-test evidence for 26 dropped clusters and reading the 620-line digest cost many tokens (known Ledger entry)."
+    solution: "Covered by harvest-dropped-cluster-evidence-cost."
