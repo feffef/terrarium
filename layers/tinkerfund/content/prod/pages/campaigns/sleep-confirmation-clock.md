@@ -221,6 +221,6 @@ to that question, not an upgrade to the old one.
 
 ## Risks and challenges
 
-- A dog on the mattress may receive a verdict intended for you.
+- A night spent on the sofa will not be confirmed, whatever you recall of it.
 - Two sleepers on one mattress must share a single verdict between them.
 - A verdict of Not Asleep may keep you awake the following night.

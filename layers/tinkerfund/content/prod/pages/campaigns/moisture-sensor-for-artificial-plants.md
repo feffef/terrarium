@@ -296,6 +296,6 @@ The Campaign opens in a few days. Follow it to be told when it does.
 
 ## Risks and challenges
 
-- A real plant placed in one of these pots will receive no help from the probe.
+- A real plant fitted with the probe will receive no help from it.
 - The housing is rated for splashes, not for a worried relative with a watering
   can.

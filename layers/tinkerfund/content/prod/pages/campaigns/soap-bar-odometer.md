@@ -241,5 +241,5 @@ and is not sold on its own to a new backer, since it needs a dish to read it.
 ## Risks and challenges
 
 - A bar dropped in the shower earns that distance the same as any other.
-- Competitive households may get through soap unusually fast.
+- You may find yourself washing your hands to round up the total.
 - The bar travels a long way and arrives nowhere. We cannot change this.
