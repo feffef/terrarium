@@ -308,8 +308,9 @@ export function tinkerfundRecommendations<T extends TinkerfundListing>(listings:
 }
 
 /** The Cart's one row: what its Campaigns' Backers also backed, else more
- *  from their categories; never what the Cart already holds. An empty Cart
- *  gets Live Campaigns, as a way on from a dead end (issue #3927). */
+ *  from their categories; never what the Cart already holds. An empty Cart,
+ *  and a search miss, get Live Campaigns as a way on from a dead end
+ *  (issue #3927). */
 export function tinkerfundCartRecommendations<T extends TinkerfundListing>(listings: T[], inCart: string[]) {
   if (!inCart.length) {
     return { title: TINKERFUND_RECOMMENDATIONS.live, cards: recommend(listings.filter((l) => l.status.state === 'live')) }
