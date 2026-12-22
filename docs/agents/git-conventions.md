@@ -46,7 +46,7 @@ refuse to answer from the truncated graph.
 misses the old one (#1443). `--no-renames` lists the delete and the add. The
 GitHub PR-files API has the same gap: read `previous_filename` too.
 
-- `git show <merge> -- <path>` prints nothing for a clean merge commit; use
+- `git show <merge> -- <path>` shows no diff for a clean merge commit; use
   `git diff <merge>^1 <merge> -- <path>`.
 
 ## Commit hygiene

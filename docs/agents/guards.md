@@ -69,7 +69,7 @@ until it passes. If it is wrong, say so on the guard's issue (roster below).
 ## Extending one
 
 Where a guard has a registry — an exported array at the top of its script
-(`FOREIGN_SIGNATURES`, `LOOP_ONLY_TOOLS`, `GITHUB_PROVENANCE_TOOLS`,
+(e.g. `FOREIGN_SIGNATURES`, `LOOP_ONLY_TOOLS`, `GITHUB_PROVENANCE_TOOLS`,
 `BASH_WRITE_SHAPES`) — add a row to it, and add the tool to that guard's
 `PreToolUse` matcher in `.claude/settings.json`. There, a newly observed
 confusion is a data row, never a logic change. Add the case to
