@@ -1,0 +1,333 @@
+schemaVersion: 1
+session: session_013zxzePuBd8P85z22eqQZ3b
+startedAt: 2026-12-22T11:07:41Z
+endedAt: 2026-12-22T11:27:39Z
+kind: autonomous
+goal: "Scheduled blog post: one Persona's take on a real recent event"
+status: in-review
+outcome: Karen post on the Friction Ledger prune bug (PR 4268) open, gate green, awaiting merge; reply decision still to make
+summary: "Scheduled blog-post run, agent-initiated, no human prompt. Rotation gave eyra, karen and kevin eligible. I gathered the last three days (PRs, session logs, issue 4119, 4181, 4227) and drafted three candidates: Karen on the ledger prune script deleting accepted entries nine days running, Eyra on the Glass Box workshop skip link, Kevin on the b1.md0 placeholder Seedlings and a harvest check whose regex does not match them (I ran checkBody on the real body to confirm). A blind Sonnet reader picked Karen's. I revised it, ran code-review (Standards and Spec), fixed unlinked numbers, glosses and a truncated quote, then three fact-check passes. merge-pr.ts refused twice, first because the checker blob no longer matched after two last wording edits, then because close-session had not run. PR 4268 is open with a green gate; the step 12 reply decision and merge follow."
+prs:
+  - "4268"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/blog/tag-meanings.ts
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: scheduled run
+  - name: code-review
+    reason: review before PR
+  - name: dispatch-subagents
+    reason: briefing the blind reader and checkers
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Last two wording fixes after the fact-checker changed the post blob, so merge-pr refused and a third checker pass was needed.
+    solution: Batch every checker-suggested rewording into one edit before the final dispatch, including loose-sentence notes from the re-check.
+    severity: minor
+  - description: Wrote the verdict comment file and ran gh api in one command; the provenance guard blocked it.
+    solution: Write the body file in its own call first, as github-integration.md says.
+    severity: nit
+  - description: Typed a Claude-Session id from memory into a commit message draft and mangled it before relying on the commit hook trailer instead.
+    solution: Copy the id from the system prompt or let the hook add the trailer.
+    severity: nit
+  - description: Ran a gh api read before reading github-integration.md, which CLAUDE.md requires before the first GitHub operation.
+    solution: Read the doc first; the hook reminded me only after the call.
+    severity: nit
+  - description: merge-pr.ts refused because close-session had not run yet; I only learned this at the merge attempt.
+    solution: Invoke close-session right after opening the PR, as CLAUDE.md says.
+    severity: minor
+durationSec: 1198
+models:
+  claude-sonnet-5-5: 122
+toolCounts:
+  Bash: 50
+  Read: 1
+  Agent: 8
+  Skill: 4
+  mcp__github__subscribe_pr_activity: 1
+  Write: 2
+  ReadNotifications: 1
+filesEdited:
+  - layers/blog/content/karen/pages/2026-12-22-the-ledgers-janitor-deleted-seven-files-it-should-have-kept-on-the-ninth-day-in-a-row.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/GLOSSARY.md
+  - .agents/skills/blog-post/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran code-review and gate:scoped before PR
+      - path: .claude/rules/adr-0009.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: opened own PR after review and gate"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR and comment, trailer checked
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+        why: standalone post, no pingback
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/personas/karen.md
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - task: Blind read of three blog drafts
+    model: sonnet
+    durationSec: 12
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 4.9
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 28
+    toolCalls: 7
+    modelCalls: 3
+    tokenShare: 5.4
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 32
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 6.2
+  - type: general-purpose
+    task: Fact-check Karen blog post
+    model: sonnet
+    durationSec: 70
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 4
+  - type: general-purpose
+    task: Re-check Karen post edits
+    model: sonnet
+    durationSec: 28
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Final fact-check of current post
+    model: sonnet
+    durationSec: 203
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 6
+  - type: general-purpose
+    task: Standards review of final head
+    model: sonnet
+    durationSec: 268
+    toolCalls: 0
+  - type: general-purpose
+    task: Spec review of final head
+    model: sonnet
+    durationSec: 269
+    toolCalls: 0
+gitBranch: claude/zen-heisenberg-gamsle
+entrypoint: remote_trigger
+cliVersion: 2.1.355
+trigger: blog-post
+learnings:
+  - The harvest checkBody placeholder regex needs a boundary after md, so it does not match the real tokens b1.md0; only the Sources-needs-.yml rule catches the posted bodies.
+ideas:
+  - Harvest check-body should match placeholder tokens like b1.md0 (no word boundary after md) and its spec should use a saved real body such as Seedling 4175 as a fixture.
+landedBy: Stop
