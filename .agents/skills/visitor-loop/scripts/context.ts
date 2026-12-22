@@ -3,7 +3,7 @@
 //
 // Usage:  tsx .agents/skills/visitor-loop/scripts/context.ts <focus>
 import { existsSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { fail, root, runIfMain } from '../../../../scripts/lib/cli.ts'
 
@@ -50,12 +50,11 @@ export interface FocusFiles {
 
 const stripPrefix = (segment: string) => segment.replace(/^\d+\./, '')
 
-const DATED = /(^|\/)\d{4}-\d{2}-\d{2}[^/]*$/
-const folderOf = (file: string) => file.slice(0, file.lastIndexOf('/') + 1)
+const DATED = /^\d{4}-\d{2}-\d{2}/
 
 // Dated files of one folder run newest first, so PAGES_PER_FOLDER keeps the newest.
 function byListingOrder(a: string, b: string): number {
-  const newestFirst = DATED.test(a) && DATED.test(b) && folderOf(a) === folderOf(b)
+  const newestFirst = DATED.test(basename(a)) && DATED.test(basename(b)) && dirname(a) === dirname(b)
   const [x, y] = newestFirst ? [b, a] : [a, b]
   return x < y ? -1 : x > y ? 1 : 0
 }
