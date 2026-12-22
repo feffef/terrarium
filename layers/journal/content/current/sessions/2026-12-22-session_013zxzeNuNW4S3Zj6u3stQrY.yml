@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNuNW4S3Zj6u3stQrY
 startedAt: 2026-12-22T13:08:43Z
-endedAt: 2026-12-22T13:20:29Z
+endedAt: 2026-12-22T13:24:14Z
 kind: autonomous
 goal: "Scheduled Prune Trial: judge open trials, prune one problem, open a trial"
-status: in-review
-outcome: pr-workflow trial judged held; github-integration.md pruned and trial opened; PR 4270 open, gate green
-summary: "Scheduled run, agent-initiated with no human prompt. Only the pr-workflow recipe trial was judgeable: 32 sessions since landing, all Frictions nit or minor, none traced to the cut; prepush-gate-review-skipped rose from 3/113 to 2/26 but both occurrences were not the cut's fault, so it held and its file was deleted and the ledger entry reset. For a new trial, a criterion-1 search subagent found only candidates pruned and held within 10 days or under about 200 removable words, so I chose by prose mass and rewrote docs/agents/github-integration.md plainly (1383 to 1296 words, every heading and rule kept), set two ledger entries on-trial and probed on Sonnet at 2ef8cf16a5 (7 of 7 correct). Two code-review rounds found dropped details and a stale hand-written line delta; I restored the details and fixed the delta, then the gate passed on 4d0d478248. PR 4270 is open; verdict comment and merge still to do. The file had already been rewritten plainly by PR 4112 on 12-14, which I learned only from a ledger note after choosing it."
+status: completed
+outcome: pr-workflow trial judged held; github-integration.md pruned and trial opened; PR 4270 merged
+summary: "Scheduled run, agent-initiated with no human prompt. Only the pr-workflow recipe trial was judgeable: 32 sessions since landing, all Frictions nit or minor, none traced to the cut; prepush-gate-review-skipped rose from 3/113 to 2/26 but both occurrences were not the cut's fault, so it held and its file was deleted and the ledger entry reset. For a new trial, a criterion-1 search subagent found only candidates pruned and held within 10 days or under about 200 removable words, so I chose by prose mass and rewrote docs/agents/github-integration.md plainly (1383 to 1296 words, every heading and rule kept), set two ledger entries on-trial and probed on Sonnet at 2ef8cf16a5 (7 of 7 correct). Two code-review rounds found dropped details and a stale hand-written line delta; I restored the details and fixed the delta, then the gate passed on 4d0d478248. PR 4270 merged green (5d0551ed5e) after an own-read of the last two-line trial-file fix. The file had already been rewritten plainly by PR 4112 on 12-14, which I learned only from a ledger note after choosing it."
 prs:
   - "4270"
 docsRead:
@@ -64,17 +64,19 @@ frictions:
   - description: The criterion-1 search subagent's five candidates were all already pruned and held or under the 200-word floor, so a whole subagent run and my verification reads produced no prune target.
     solution: Brief the search to skip files with a prune in git log in the last 10 days up front.
     severity: minor
-durationSec: 706
+durationSec: 931
 models:
-  claude-sonnet-5-5: 105
+  claude-sonnet-5-5: 123
 toolCounts:
-  Bash: 37
+  Bash: 43
   Read: 4
-  Skill: 5
+  Skill: 6
   Agent: 6
   ScheduleWakeup: 1
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - docs/agents/github-integration.md
   - .agents/prune-trials/2026-12-22-github-integration-doc.yml
@@ -277,42 +279,42 @@ subagents:
     durationSec: 127
     toolCalls: 17
     modelCalls: 16
-    tokenShare: 14.3
+    tokenShare: 12.8
   - type: general-purpose
     task: Sonnet probe of rewritten doc
     model: sonnet
     durationSec: 221
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of prune diff
     model: sonnet
     durationSec: 272
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 6.7
+    tokenShare: 6
   - type: general-purpose
     task: Spec review of prune diff
     model: sonnet
     durationSec: 275
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.7
+    tokenShare: 5.1
   - type: general-purpose
     task: Standards review of follow-up
     model: sonnet
     durationSec: 344
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.1
+    tokenShare: 4.5
   - type: general-purpose
     task: Spec review of follow-up
     model: sonnet
     durationSec: 334
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.7
+    tokenShare: 3.3
 gitBranch: claude/practical-rubin-6p21du
 entrypoint: remote_trigger
 cliVersion: 2.1.355
