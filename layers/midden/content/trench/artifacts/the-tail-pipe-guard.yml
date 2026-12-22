@@ -17,21 +17,21 @@ provenance:
 site: stood-down
 catalogNote: >-
   A check that refused to run a long command piped into `tail` or `head`,
-  deleted when no recorded incident showed it catching a hidden failure. A
-  long command, such as the whole test suite, piped into one that keeps
-  only the end or the start of the output reports how that last command
-  went, so a failure can be lost and the output cut short. A line in the
-  agents' standing instructions against this had been added by 12 July
-  2026, and on 2 August a note in one script warned against a related
-  trap, mixing a command's two output streams. On 6 August an issue
-  reported that the mistake had recurred twice more in a review of 20
-  working sessions, after both. The design for an automatic check was
-  already written in the project's table of its agents' rules, and the
-  check went in on 5 September, in a session where the owner had asked an
-  agent to clear a backlog of issues. Besides `tail` and `head`, it
-  covered `echo`, and counted a command as long when it was set to run in
-  the background or named a known long-running job. On 27 September it was
-  widened to cover `tee` as well.
+  deleted when no recorded incident showed it catching a hidden failure.
+  When a long command, such as the whole test suite, is piped into one
+  that keeps only the end or the start of the output, the pipe reports how
+  that second command went, so a failure can be lost and the output cut
+  short. A line in the agents' standing instructions against this had been
+  added by 12 July 2026, and on 2 August a note in one script warned
+  against a related trap, mixing a command's two output streams. On 6
+  August an issue reported that the mistake had recurred twice more in a
+  review of 20 working sessions, after both. The design for an automatic
+  check was already written in the project's table of its agents' rules,
+  and the check went in on 5 September, in a session where the owner had
+  asked an agent to clear a backlog of issues. Besides `tail` and `head`,
+  it covered `echo`, and counted a command as long when it was set to run
+  in the background or named a known long-running job. On 27 September it
+  was widened to cover `tee` as well.
   On 11 October an agent reading the last three days of session
   records counted refusals in 10 of 44 sessions, each a small annoyance
   cleared by one retry, and asked the owner whether to keep, narrow or delete
