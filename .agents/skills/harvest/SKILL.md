@@ -33,9 +33,11 @@ none, both.
 3. **Check relevance.** Write `<scratchpad>/harvest-checks.md`, one block per
    cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
    (comma-separated numbers), `sessions:` (a count), one `field: evidence` line
-   per test below (`unbuilt`, `unfiled`, `unrejected`, `ledger`, `unacted`, and
-   `simplifying` for a workflow cluster only) and `verdict:` `open` or
-   `dropped <test>`. A dropped cluster needs only the failed test's evidence.
+   per test below (`unbuilt`, `unfiled`, `unrejected`, `ledger`, `simplifying`
+   for a workflow cluster only, then `unacted`) and `verdict:` `open` or
+   `dropped <test>`. Run the tests in that order; at the first one a cluster
+   fails, write `verdict: dropped <test>` with that test's evidence and go on to
+   the next cluster.
    Evidence is what you read or ran; a search that printed nothing counts only
    once you know its pattern can match. Never filter script output with `head`
    or `tail`. Redirect `harvest digest --extract <extract.json>` to

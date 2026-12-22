@@ -173,18 +173,19 @@ Grade each Skill's importance by the definitions below, after reading its
   `{ date: <today, UTC>, note }` for a grade or role change, a finding
   (verified or unverified, say which) or an idea, or a clean check (name the
   run ids covered).
-  Write the note fresh, 300–500 words, so a reader who has not seen the runs
-  can follow it: what the audited runs did against what the `SKILL.md`
-  promises, which runs and sources the audit read and what it verified or
-  couldn't tell, the key evidence quoted with its ids (PRs, issues, sessions,
-  commits), and the reasoning behind the verdict, grade or idea. Write it
+  Edit the subagent's draft file into a 300–500 word note a reader who has
+  not seen the runs can follow, checking its grade, importance and every claim
+  against what the subagent verified: what the audited runs did against what
+  the `SKILL.md` promises, which runs and sources the audit read and what it
+  verified or couldn't tell, the key evidence quoted with its ids (PRs, issues,
+  sessions, commits), and the reasoning behind the verdict, grade or idea. Pipe it
   with `pnpm exec tsx .agents/skills/audit-skills/scripts/append-note.ts <skill> --note -`
   (note on stdin; optional `--summary`, `--role`); it rejects a note outside
   300–500 words. Then run
   `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts`,
   which removes entries past that window (git keeps the history), prints what
   it removed, and flags any such note of today as a backstop.
-  End each Skill's note with the subagent's `Focus:` line as
+  Append the subagent's report `Focus:` line to each Skill's note as
   `Next focus: <text>`; the next brief reads it.
 - **`auditSummary`** `{ date: <today, UTC>, text }` is the line the Skills page
   shows for each Skill: two plain sentences (about 40 words, no ids or jargon)
