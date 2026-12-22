@@ -53,11 +53,13 @@ from never-fixed candidates and idle open-already ones you take on, up to 10 or
 the Skill argument's lower count, preferring entries with a `major` or `blocker`
 occurrence.
 
-Skip only a lone low-severity one-off, anything an ADR defers, or an entry whose
-latest ledger note is a `design: … dropped` (or no-change) note with no
-occurrence newer than it. Any other candidate is picked until the cap: "rarely
-yields a fix" is not a reason to skip. Each pick names its ledger entry (or
-window friction), its sessions and one line on why it earns a fix.
+Skip anything an ADR defers, or an entry whose latest ledger note is a
+`design: … dropped` (or no-change) note with no occurrence newer than it. Pick,
+up to the cap, every other candidate with a `moderate`-or-worse occurrence
+(newer than its latest such note, if it has one), or say in the ledger PR's
+description why you skipped it; "rarely yields a fix" is not a reason. The rest
+are your choice. Each pick names its ledger entry (or window friction), its
+sessions and one line on why it earns a fix.
 
 ## 4. Design the picks
 
