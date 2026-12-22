@@ -152,7 +152,7 @@ export function installedSkills(skills: SkillDoc[]): SkillDoc[] {
   return skills.filter((s) => s.category !== 'platform-operation' && s.importance !== 'peripheral')
 }
 
-// Sessions that used each Skill — shown beside the grade, never instead of it
+// Sessions that used each Skill — shown beside the name, never instead of the grade
 // (ADR-0015: a grade is not a frequency).
 export function skillUseCounts(sessions: SessionDoc[]): Record<string, number> {
   const counts: Record<string, number> = {}

@@ -280,9 +280,15 @@ export function pastRuns(logs: SessionLog[], since: number): DigestSources['past
     .map(({ file, data }) => ({ file, summary: flattenText(data.summary) }))
 }
 
+/** The first paragraph under a body's `## The idea`, on one line; empty without one. */
+function ideaOf(body: string): string {
+  const under = body.split(/^## The idea[ \t\r]*$/m)[1] ?? ''
+  return flattenText(under.trim().split(/\r?\n\s*\n|^## /m)[0])
+}
+
 /** Everything step 3 judges clusters against, for the model to read whole: the owner's
- *  rulings, every issue title with its state and close reason, every Ledger summary, and
- *  what recent runs dropped.
+ *  rulings, every issue title with its state and close reason (an open Seedling with its
+ *  idea, which may take a cluster), every Ledger summary, and what recent runs dropped.
  *  No keyword matching, so no cut can hide a hit (#3681). With `completedSince`, an issue
  *  closed `completed` before it is left out: the bulk of the tracker, and its topics are
  *  settled (#4005). */
@@ -298,7 +304,10 @@ export function digestReport(src: DigestSources, completedSince?: number): strin
     ),
     ...section(
       'tracker',
-      [...issues].sort((a, b) => b.number - a.number).map((i) => `#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`),
+      [...issues].sort((a, b) => b.number - a.number).flatMap((i) => {
+        const idea = i.state === 'open' && i.title.startsWith('Seedling:') ? ideaOf(i.body ?? '') : ''
+        return [`#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`, ...(idea ? [`  ${idea}`] : [])]
+      }),
     ),
     ...section('ledger', src.frictions.map((f) => `${f.file}: ${f.summary}`)),
     ...section('past harvest runs', src.pastRuns.map((r) => `${r.file}: ${r.summary}`)),

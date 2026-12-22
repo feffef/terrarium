@@ -39,8 +39,9 @@ with none, both.
    or `tail`. Redirect `harvest digest --extract <extract.json>` to
    `<scratchpad>/harvest-digest.txt` once and read it all, about 200 lines a
    page (the owner's rulings, every issue title with state and close reason,
-   every Ledger summary, what the last scheduled runs dropped; issues closed `completed`
-   over 30 days ago are left out, `digest --all` adds them), and judge each
+   open Seedlings' idea text, every Ledger summary, what the last scheduled
+   runs dropped; issues closed `completed` over 30 days ago are left out,
+   `digest --all` adds them), and judge each
    cluster against it. What a past run dropped on `worth`, `unbuilt` or `refuter`
    stays dropped, unless a later session raised it again. A cluster passes when all of these
    hold:

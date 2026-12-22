@@ -444,6 +444,30 @@ describe('digestReport()', () => {
     )
   })
 
+  it("prints the whole first paragraph of 'The idea' under each open Seedling, and nothing for other issues", () => {
+    const body = (idea: string) => `Banner.\r\n\r\n## The idea\r\n\r\n${idea}\r\n\r\nSecond paragraph.\r\n\r\n## Why it matters\r\n\r\nText.`
+    const issues = [
+      { number: 1, title: 'Seedling: open', body: body('Add a feed.\r\nIt lists new pages.'), state: 'open' },
+      { number: 2, title: 'Seedling: closed', body: body('Closed idea.'), state: 'closed', state_reason: 'not_planned' },
+      { number: 3, title: 'Not one', body: body('Other idea.'), state: 'open' },
+      { number: 4, title: 'Seedling: no heading', body: 'Text.', state: 'open' },
+      { number: 5, title: 'Seedling: empty section', body: '## The idea\n\n## Why it matters\n\nText.', state: 'open' },
+    ]
+    const out = digestReport({ ...sources, issues })
+    expect(out.slice(out.indexOf('tracker:'), out.indexOf('ledger:'))).toBe(
+      [
+        'tracker:',
+        '#5 open: Seedling: empty section',
+        '#4 open: Seedling: no heading',
+        '#3 open: Not one',
+        '#2 closed not_planned: Seedling: closed',
+        '#1 open: Seedling: open',
+        '  Add a feed. It lists new pages.',
+        '',
+      ].join('\n'),
+    )
+  })
+
   it('prints no cap: 300 issues all appear', () => {
     const issues = Array.from({ length: 300 }, (_, i) => ({ number: i + 1, title: 't', body: null, state: 'open' }))
     expect(digestReport({ ...sources, issues }).split('\n').filter((l) => l.startsWith('#'))).toHaveLength(300)

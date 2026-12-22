@@ -354,8 +354,13 @@ describe('glassboxCapitalisedTerms', () => {
     expect(glassboxCapitalisedTerms('The gate runs. Gate checks come first: Tenant data stays apart.\n\n- **Gate.** A tenant waits.\n- Tenant pages load.\nSee :term[gate] and :term[Tenants]{id="tenant"}.\n', words)).toHaveLength(2)
   })
 
-  it('skips code, headings, link text, quotations, italic titles, :file and component lines', () => {
-    const body = ['## The Gate', '', 'Run `the Gate` or :file[Gate.ts] or [the Gate](/t/glassbox/guide/x) or the "Gate" or *Tenant Guide*.', '', '```ts', 'a Gate here', '```', '::lessons', 'a Gate here', '::', ''].join('\n')
+  it('reads headings, where the word that starts one, after its number, keeps its capital', () => {
+    const found = glassboxCapitalisedTerms('## Gate checks\n\n## 1. Tenant data\n\n### 10. A session hits a Gate\n', words)
+    expect(found).toEqual([expect.stringContaining('"Gate" in: ### 10. A session hits a Gate')])
+  })
+
+  it('skips code, link text, quotations, italic titles, :file and component lines', () => {
+    const body = ['Run `the Gate` or :file[Gate.ts] or [the Gate](/t/glassbox/guide/x) or the "Gate" or *Tenant Guide*.', '', '```ts', 'a Gate here', '```', '::lessons', 'a Gate here', '::', ''].join('\n')
     expect(glassboxCapitalisedTerms(body, words)).toEqual([])
   })
 
