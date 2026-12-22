@@ -304,7 +304,7 @@ describe('journal Tenant', async () => {
     expect(await $fetch<string>('/t/journal/current/skills')).toContain('about the last 7 days')
     // A Skill with no ideas keeps its use count and drops the ideas line (#4116).
     await withRendered('/t/journal/current/skills', async (page) => {
-      const bare = page.locator('.skill').filter({ has: page.locator('.uses'), hasNot: page.locator('.ideas-line') })
+      const bare = page.locator('.skill').filter({ has: page.locator('.uses', { hasText: /used in [1-9]/ }), hasNot: page.locator('.ideas-line') })
       expect(await bare.count()).toBeGreaterThan(0)
     })
   })
