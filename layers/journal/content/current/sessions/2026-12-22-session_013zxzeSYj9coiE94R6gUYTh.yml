@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSYj9coiE94R6gUYTh
 startedAt: 2026-12-22T07:32:39Z
-endedAt: 2026-12-22T07:54:34Z
+endedAt: 2026-12-22T07:57:52Z
 kind: autonomous
 goal: Scheduled sync of the Glass Box textbook with the code
-status: in-review
-outcome: PR 4266 opened with the guide re-pinned to the latest commit; gate green, merge pending
-summary: Scheduled glassbox-update run (agent-initiated by the routine, no human prompt). Re-pinned all 88 guide pages to 70268e5 with the script, flagged 35 pages, and hand-pinned the one page with an edited range (usability testing, now describing fill-brief.ts). Six sonnet claim checkers covered the flagged pages (scoped) and the five rotation pages (full) and found no false claims; I fixed two omissions of merge-pr.ts's new close-session refusal (pull requests, merge gate), moved publishedAt and teaches on the three pages whose claims changed, and added the Scout's one new topic (skip links) to the workshop notes. No lesson is over the soft word limit. Two checker reports of stale excerpt ranges were wrong because the script had already shifted them. The first gate run failed one e2e test because my new workshop note quoted the lesson skip-link text; reworded and rerun green. Reviewed twice with code-review (whole diff, then the follow-up commits), opened PR 4266, posted the verdict; merge via merge-pr.ts follows once CI is green.
+status: completed
+outcome: PR 4266 merged with the guide re-pinned to the latest commit; gate green
+summary: Scheduled glassbox-update run (agent-initiated by the routine, no human prompt). Re-pinned all 88 guide pages to 70268e5 with the script, flagged 35 pages, and hand-pinned the one page with an edited range (usability testing, now describing fill-brief.ts). Six sonnet claim checkers covered the flagged pages (scoped) and the five rotation pages (full) and found no false claims; I fixed two omissions of merge-pr.ts's new close-session refusal (pull requests, merge gate), moved publishedAt and teaches on the three pages whose claims changed, and added the Scout's one new topic (skip links) to the workshop notes. No lesson is over the soft word limit. Two checker reports of stale excerpt ranges were wrong because the script had already shifted them. The first gate run failed one e2e test because my new workshop note quoted the lesson skip-link text; reworded and rerun green. Reviewed twice with code-review (whole diff, then the follow-up commits), opened PR 4266, posted the verdict; merge via merge-pr.ts was done once CI was green.
 prs:
   - "4266"
 docsRead:
@@ -82,17 +82,19 @@ frictions:
   - description: Whole-PR and follow-up code-review (four subagents) on a mostly mechanical re-pin of 88 pages was heavy; the follow-up was four files and over the own-read caps.
     solution: Let a pin-only glassbox-update diff count as simple in the review rule, or review only the hand-edited files.
     severity: minor
-durationSec: 1315
+durationSec: 1513
 models:
-  claude-sonnet-5-5: 170
+  claude-sonnet-5-5: 178
 toolCounts:
-  Bash: 63
+  Bash: 65
   Read: 1
   Skill: 6
   Agent: 11
   ScheduleWakeup: 1
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/guide/pages/git-github/10.pull-requests.md
@@ -499,55 +501,55 @@ subagents:
     durationSec: 34
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 4.7
+    tokenShare: 4.5
   - task: Claim check group 1
     model: sonnet
     durationSec: 76
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 3.5
+    tokenShare: 3.4
   - task: Claim check group 2
     model: sonnet
     durationSec: 64
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 2.9
+    tokenShare: 2.8
   - task: Claim check group 3
     model: sonnet
     durationSec: 118
     toolCalls: 20
     modelCalls: 19
-    tokenShare: 7.1
+    tokenShare: 6.8
   - task: Claim check group 4
     model: sonnet
     durationSec: 141
     toolCalls: 26
     modelCalls: 23
-    tokenShare: 8.8
+    tokenShare: 8.5
   - task: Claim check group 5
     model: sonnet
     durationSec: 137
     toolCalls: 26
     modelCalls: 23
-    tokenShare: 7.5
+    tokenShare: 7.2
   - task: Claim check group 6
     model: sonnet
     durationSec: 217
     toolCalls: 41
     modelCalls: 35
-    tokenShare: 11.6
+    tokenShare: 11.2
   - task: "Review: Standards axis"
     model: sonnet
     durationSec: 55
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.2
+    tokenShare: 3.1
   - task: "Review: Spec axis"
     model: sonnet
     durationSec: 54
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 3.2
+    tokenShare: 3.1
   - task: "Review follow-up: Standards"
     model: sonnet
     durationSec: 832
@@ -559,7 +561,7 @@ subagents:
     durationSec: 833
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2.5
 gitBranch: claude/relaxed-einstein-wulu8x
 entrypoint: remote_trigger
 cliVersion: 2.1.355
