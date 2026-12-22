@@ -36,10 +36,8 @@ describe('glassbox Tenant', async () => {
     expect(html).toContain('How a change happens')
   })
 
-  it('explains the header brand mark and the sidebar Subject counts on hover', async () => {
+  it('explains the sidebar Subject counts on hover', async () => {
     const html = await $fetch<string>('/t/glassbox/guide')
-    expect(html).toMatch(/class="[^"]*gb-brand"[^>]*title="[^"]*logo/)
-    expect(html).toMatch(/class="[^"]*gb-brand"[^>]*aria-label="[^"]*logo/)
     expect(html).toMatch(/class="count[^"]*"[^>]*aria-label="\d+ lessons?"/)
     expect(html).toMatch(/class="count[^"]*"[^>]*title="\d+ lessons?"/)
   })
@@ -68,6 +66,12 @@ describe('glassbox Tenant', async () => {
       expect(await page.locator('.read').count()).toBe(0)
       expect(await page.locator(`.gb-next a[href="${layers}"]`).count()).toBe(1)
       expect(await page.evaluate("localStorage.getItem('glassbox:read')")).toBeNull()
+    })
+  })
+
+  it('draws the logo in the header', async () => {
+    await withRendered('/t/glassbox/guide', async (page) => {
+      expect(await page.evaluate("getComputedStyle(document.querySelector('.gb-brand'), '::before').maskImage")).toContain('url(')
     })
   })
 
