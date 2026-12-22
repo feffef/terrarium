@@ -1,0 +1,234 @@
+schemaVersion: 1
+session: session_013zxzeRswm8MmT5bMJwgfvW
+startedAt: 2026-12-22T17:05:29Z
+endedAt: 2026-12-22T17:12:16Z
+kind: autonomous
+goal: Weekly harvest of session ideas and learnings into Seedlings
+status: completed
+outcome: "Three Atlas Seedlings filed (#4295, #4296, #4297); 36 other clusters dropped, one waiting"
+summary: "Scheduled harvest Routine, no human prompt; all work agent-initiated under the harvest Skill. Extracted 54 entries (43 ideas, 11 learnings) from 21 sessions, read the whole list and the 630-line digest, and grouped every entry into 40 clusters. Checked each against code, issues, rulings and the Ledger. Three Atlas clusters passed and survived a refuter subagent each: the Relations list stacking on phones (#4295), carrying the chosen season on every Atlas link (#4296) and showing plate numbers in the wing catalogue (#4297). The refuter corrected one figure (193px, not 177px). A fourth, the rhythm band's unlabeled now-line, passed but waits since three places were taken. The other 36 were dropped as already built (history page, Captain Marvel, Blog and Midden neighbour links, Tinkerfund sold-out controls), already filed or completed, rejected by rulings or not_planned issues, held by Ledger entries, one-off, or not simplifying. check-clusters, check-body and check-posted passed for all three; posted through gh api since no GitHub MCP tools were present. Retro: three were filed, so no retro Seedling; candidates named below were not filed."
+prs: []
+docsRead:
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: harvest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Read github-integration.md and git-conventions.md only after the hints fired on my first gh and git commands, as CLAUDE.md requires reading before.
+    solution: The harvest Skill could name both docs beside its first gh and git steps so they are read first.
+    severity: nit
+  - description: harvest block prints the whole source session summary and frictions to stderr on every call; running it for three entries from one session printed that text three times.
+    solution: harvest block could print each session's authored fields once per call for several entries or only on a flag; candidate for the retro, held back because harvest-list-read-cost covers read cost.
+    severity: minor
+  - description: ScheduleWakeup was blocked by the loop-only guard when I tried to wait for refuter subagents; they self-notify, so it was unneeded.
+    solution: The harvest Skill step 4 could say the refuters report on their own and the turn just ends.
+    severity: nit
+durationSec: 407
+models:
+  claude-sonnet-5-5: 98
+toolCounts:
+  Bash: 44
+  Read: 9
+  Agent: 3
+  ScheduleWakeup: 1
+  Skill: 2
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/atlas/app/assets/theme.css
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/atlas/app/assets/theme.css
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/atlas/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/scripts/harvest.ts
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: ran no build; filed Seedlings only
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every body
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: .agents/skills/harvest/body-template.md
+  - by: Explore
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported: []
+  - by: Explore
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported: []
+  - by: Explore
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0013.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+subagents:
+  - type: Explore
+    task: Refute Atlas relations claim
+    durationSec: 34
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 4.8
+  - type: Explore
+    task: Refute Atlas day-carry claim
+    durationSec: 33
+    toolCalls: 8
+    modelCalls: 7
+    tokenShare: 5.7
+  - type: Explore
+    task: Refute Atlas catalogue claim
+    durationSec: 34
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 5
+gitBranch: claude/eager-cerf-99tc9p
+entrypoint: remote_trigger
+cliVersion: 2.1.355
+trigger: harvest
+learnings:
+  - harvest checkBody's placeholder regex needs a word boundary after md, so a token like b1.md0 slips past; the Sources .yml rule is what catches it today
+landedBy: Stop
