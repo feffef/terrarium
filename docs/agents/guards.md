@@ -3,8 +3,8 @@
 Rules that prose stopped holding are held by hooks. Each guard's rationale,
 detection contract and gaps live in **its own script header**; read it before
 changing one. This page is the index and the shared conventions.
-`scripts/hooks/hook-io.ts` holds the shared plumbing; a guard adds only its
-registry, a pure predicate and `formatGuardMessage`.
+`scripts/hooks/hook-io.ts` holds the shared plumbing; a guard adds its check
+and deny message, and some a registry.
 
 **A guard's deny message is the instruction.** Follow it; don't rephrase the call
 until it passes. If it is wrong, say so on the guard's issue (roster below).
@@ -68,11 +68,12 @@ until it passes. If it is wrong, say so on the guard's issue (roster below).
 
 ## Extending one
 
-Add a row to the guard's registry — an exported array at the top of its script
+Where a guard has a registry — an exported array at the top of its script
 (`FOREIGN_SIGNATURES`, `LOOP_ONLY_TOOLS`, `GITHUB_PROVENANCE_TOOLS`,
-`BASH_WRITE_SHAPES`) — and add the tool to that guard's `PreToolUse` matcher in
-`.claude/settings.json`. A newly observed confusion is a data row, never a logic
-change. Add the case to `tests/unit/<guard>.spec.ts` too.
+`BASH_WRITE_SHAPES`) — add a row to it, and add the tool to that guard's
+`PreToolUse` matcher in `.claude/settings.json`. There, a newly observed
+confusion is a data row, never a logic change. Add the case to
+`tests/unit/<guard>.spec.ts` too.
 
 ## Probed live, and still unknown
 
