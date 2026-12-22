@@ -300,6 +300,21 @@ describe('tinkerfund Tenant', async () => {
         expect(await links.count(), path).toBeGreaterThan(0)
         for (const h of await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))) expect(h, path).toBeGreaterThanOrEqual(24)
       }
+      // Each Inventor's card tallies and names their Campaigns (issue #3927).
+      await visit('/inventors')
+      const inventor = page.locator('main .card', { hasText: 'Goal-Exact Stapler' })
+      expect(await inventor.locator('.tf-label').textContent()).toMatch(/^5 Campaigns · 3 live\b/)
+      expect(await inventor.textContent()).toContain('Last-Minute Lamp')
+
+      // A phone keeps many figure thumbnails to one sideways row; qa's Campaigns have only two.
+      await page.goto(url('/t/tinkerfund/prod/campaigns/counterclockwise-mug'), { waitUntil: 'hydration' })
+      const thumbs = page.locator('.thumbs')
+      const tops = await thumbs.locator('button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
+      expect(tops).toHaveLength(7)
+      expect(new Set(tops).size).toBe(1)
+      expect(await thumbs.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+      expect(await scrollWidth(page)).toBeLessThanOrEqual(390)
+
       await visit('/discover')
       await page.getByRole('button', { name: 'Filters' }).click()
       const drawer = page.getByRole('dialog', { name: 'Filters' })
@@ -343,6 +358,13 @@ describe('tinkerfund Tenant', async () => {
       await field.press('Enter')
       await expect.poll(() => new URL(page.url()).pathname).toBe('/t/tinkerfund/qa/campaigns/last-minute-lamp')
 
+      // A miss offers Live Campaigns; an empty search offers none (issue #3927).
+      const liveNow = page.getByRole('list', { name: 'Live now' }).locator('h3')
+      await visit('/search?q=Sundial')
+      await expect.poll(() => liveNow.count()).toBe(4)
+      await visit('/search')
+      expect(await liveNow.count()).toBe(0)
+
       await page.setViewportSize({ width: 390, height: 844 })
       await visit('')
       await page.locator('.head').getByRole('link', { name: 'Search' }).click()
@@ -371,7 +393,11 @@ describe('tinkerfund Tenant', async () => {
       await visit('/cart')
       expect(await page.locator('.tf-empty').textContent()).toContain('Your Cart is empty')
       expect(await count.textContent()).toBe('0')
-      expect(await page.locator('.recommendations').count()).toBe(0)
+      // An empty Cart and an empty receipt both offer ways on (issue #3927).
+      expect(await page.getByRole('list', { name: 'Live now' }).locator('h3').count()).toBe(4)
+      await visit('/checkout/done')
+      await expect.poll(h1).toBe('No Pledge to show')
+      expect(await page.getByRole('link', { name: 'See your Pledges' }).getAttribute('href')).toMatch(/\/qa\/account$/)
       await visit('/checkout')
 
       await visit('/campaigns/one-button-keypad')

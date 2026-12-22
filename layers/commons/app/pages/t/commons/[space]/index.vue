@@ -66,6 +66,9 @@ useSeoMeta({ description: () => landing.value?.description })
   margin: 0 0 1.5rem;
 }
 .crumb a {
+  display: inline-block;
+  padding-block: 5px;
+  margin-block: -5px;
   color: inherit;
 }
 .crumb .sep {

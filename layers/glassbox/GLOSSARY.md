@@ -1,4 +1,4 @@
-# Glossary — Glass Box Tenant
+# Glossary — Glass Box tenant
 
 > The Glass Box glossary: its own vocabulary (lesson, walkthrough, subject,
 > excerpt, term) and its reason to exist. Platform terms it leans on (tenant,

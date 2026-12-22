@@ -41,7 +41,9 @@ export default defineConfig({
           name: 'unit',
           // Each file re-imported vue, nuxt utils and the scripts' dependency graph
           // in a fresh context, ~10 s of a 40 s run. A spec that touches
-          // process.env, PATH or globalThis must restore it itself.
+          // process.env, PATH or globalThis must restore it itself. Specs
+          // also share loaded modules, so a vi.mock can be ignored, and a mocked
+          // module can leak into the next spec: reset with vi.resetModules().
           isolate: false,
           include: ['tests/unit/**/*.spec.ts', 'layers/*/tests/unit/**/*.spec.ts', '.agents/skills/*/tests/unit/**/*.spec.ts'],
         },

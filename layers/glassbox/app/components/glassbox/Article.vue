@@ -316,7 +316,9 @@ const parts = computed(() => {
 .article :deep(a.seen:not(.file, .chip, .card, .gb-next a, .read a))::after { mask: var(--gb-check) center / contain no-repeat; }
 .article :deep(:is(.gb-lessons li, .lesson) > a:not(.file))::after { background: var(--gb-accent); }
 .article :deep(li > .gb-lessons), .article :deep(li > p > .gb-lessons) { display: inline; margin: 0; }
-.article :deep(li > .gb-lessons li), .article :deep(li > p > .gb-lessons li) { display: inline-block; margin: 3px 6px 3px 0; padding: 0 8px; font-size: 13px; }
+.article :deep(li > .gb-lessons li), .article :deep(li > p > .gb-lessons li) { display: inline-block; margin: 3px 6px 3px 0; padding: 0 8px; font-size: 13px; line-height: 22px; }
+/* The whole 24px chip, label included, taps its link (#3971). */
+.article :deep(li > .gb-lessons li > a)::before, .article :deep(li > p > .gb-lessons li > a)::before { content: ''; position: absolute; inset: -1px; }
 
 .article :deep(.gb-case) {
   margin-top: 36px;
