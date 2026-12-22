@@ -138,4 +138,5 @@ li a[aria-current='page'] .tick { color: inherit; }
   summary a { padding: 0 4px; }
   li a { min-height: 40px; display: flex; align-items: center; padding: 0 12px; font-size: 15px; }
 }
+.gb-label a { display: inline-block; padding-block: 5px; margin-block: -5px; }
 </style>

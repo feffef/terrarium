@@ -32,7 +32,10 @@ useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: 'Pledge confirmed' }))
       <section v-else-if="!receipts.length" class="tf-empty tf-panel">
         <h1 class="tf-h1">No Pledge to show</h1>
         <p>This receipt belongs to a tab that has since closed, or to a demo that was reset.</p>
-        <NuxtLink class="tf-btn primary" :to="link()">Back to the shop</NuxtLink>
+        <p class="actions">
+          <NuxtLink class="tf-btn primary" :to="link()">Back to the shop</NuxtLink>
+          <NuxtLink class="tf-btn" :to="link('/account')">See your Pledges</NuxtLink>
+        </p>
       </section>
 
       <template v-else>

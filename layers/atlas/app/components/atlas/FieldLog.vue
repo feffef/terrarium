@@ -68,3 +68,7 @@ const truncatable = computed(() => Boolean(props.limit) && props.observations.le
   </template>
   <p v-else class="atlas-log empty">No sightings recorded here yet; the season is young.</p>
 </template>
+
+<style scoped>
+button { min-height: 24px; }
+</style>

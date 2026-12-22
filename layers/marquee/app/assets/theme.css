@@ -169,3 +169,5 @@ body.mq-page {
   text-wrap: balance;
 }
 .mq .post-head .when { font-family: var(--mq-mono); font-size: 0.74rem; color: var(--mq-faint); margin-top: 0.5rem; }
+
+.mq .crumb a { display: inline-block; padding-block: 5px; margin-block: -5px; }

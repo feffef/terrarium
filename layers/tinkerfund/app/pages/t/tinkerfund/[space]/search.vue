@@ -8,6 +8,7 @@ const search = useTinkerfundSearch()
 const { space, link } = useTinkerfundSpace()
 const found = useAsyncData(`tinkerfund-search-${space}-${q}`, () => search(q))
 const [{ clock, cards }, { data: hits, status, error }] = await Promise.all([useTinkerfundCatalog(), found])
+const suggested = computed(() => tinkerfundCartRecommendations(cards.value, []))
 const results = computed(() => {
   const byPath = new Map(cards.value.map((c) => [c.path, c]))
   return (hits.value ?? []).flatMap((h) => byPath.get(h.path) ?? [])
@@ -40,6 +41,7 @@ useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: q ? `Search: ${q}` : '
       </template>
       <NuxtLink class="tf-btn" :to="link('/discover')">Discover Campaigns</NuxtLink>
     </div>
+    <TinkerfundBrowseRecommendations v-if="q && !results.length" style="margin-top: 20px" :title="suggested.title" :cards="suggested.cards" :clock="clock" />
     <ContentLoadErrorDialog :status="status" :error="error" />
   </TinkerfundShell>
 </template>

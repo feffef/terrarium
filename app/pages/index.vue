@@ -114,14 +114,15 @@ const tinkerfundEntries = [
 const { data: tinkerfund } = await useAsyncData('tinkerfund-showcase', async () => {
   const r = resolveSpaceRoute('tinkerfund', 'prod', undefined)
   if (!r) return null
-  const docs = await queryCollection(r.pagesKey).where('campaign', 'IS NOT NULL').select('path', 'title', 'campaign').all()
-  const campaigns = docs.flatMap((d) => (d.campaign ? [{ path: d.path, title: d.title, c: d.campaign }] : []))
+  const docs = await queryCollection(r.pagesKey).where('campaign', 'IS NOT NULL').select('path', 'title', 'description', 'campaign').all()
+  const campaigns = docs.flatMap((d) => (d.campaign ? [{ path: d.path, title: d.title, description: d.description, c: d.campaign }] : []))
   campaigns.sort((a, b) => a.path.localeCompare(b.path))
   const pick = pickOfTheDay(campaigns)
   return {
     campaign: pick && {
       url: tinkerfundCampaignPath('prod', tinkerfundSlug(pick.path)),
       title: pick.title,
+      description: pick.description,
       registry: pick.c.registry,
       figure: pick.c.figures[0]!.svg,
       percent: deriveCampaignStatus(pick.c, pick.c.pledged, Date.now()).percent,
@@ -386,6 +387,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
               <svg viewBox="0 0 400 300" aria-hidden="true" v-html="tinkerfund.campaign.figure" />
             </span>
             <span class="campaign-title">{{ tinkerfund.campaign.title }}</span>
+            <span class="campaign-desc">{{ tinkerfund.campaign.description }}</span>
             <span class="campaign-funded">{{ tinkerfund.campaign.percent }}% funded</span>
             <TinkerfundProgressBar :percent="tinkerfund.campaign.percent" aria-hidden="true" />
           </NuxtLink>
@@ -413,7 +415,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
               :binomial="spotlight.specimen.binomial"
               :conjectural="spotlight.specimen.plate?.conjectural"
             />
-            <span class="specimen-common">{{ spotlight.specimen.common }}</span>
+            <span class="specimen-common specimen-desc">{{ spotlight.specimen.blurb }}</span>
             <span class="specimen-where">{{ spotlight.biome.name }}</span>
           </NuxtLink>
         </HomeShowcase>
@@ -947,6 +949,9 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
   width: 100%;
   height: auto;
 }
+.campaign-desc { font-size: 0.85rem; line-height: 1.4; opacity: 0.72; }
+.specimen .specimen-desc { font-size: 0.92rem; line-height: 1.35; }
+.specimen-desc::first-letter { text-transform: uppercase; }
 .campaign-title {
   font: 700 1.2rem/1.15 var(--tf-font);
   font-stretch: 85%;

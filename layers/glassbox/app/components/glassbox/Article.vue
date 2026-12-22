@@ -356,4 +356,6 @@ const parts = computed(() => {
   .article :deep(.gb-next li) { grid-template-columns: 100px minmax(0, 1fr) auto; }
   .read li { grid-template-columns: 112px minmax(0, 1fr) auto; }
 }
+.article :deep(li > .gb-lessons li), .article :deep(li > p > .gb-lessons li) { padding: 0; min-height: 24px; }
+.article :deep(li > .gb-lessons li > a), .article :deep(li > p > .gb-lessons li > a) { display: inline-block; padding: 0 8px; line-height: 24px; }
 </style>

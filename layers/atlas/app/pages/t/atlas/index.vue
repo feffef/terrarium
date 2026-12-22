@@ -30,6 +30,8 @@ const daySuffix = computed(() => (almanac.day.value === almanac.today ? '' : `?d
 const { data } = await useAsyncData('atlas-front', async () => {
   const stats: Record<string, number> = {}
   const commonNames: Record<string, string[]> = {}
+  const art: Record<string, { svg: string; vars: Record<string, string> }> = {}
+  const PICK: Record<string, string> = { canopy: 'aranea-patiens', floor: 'formica-textrix', pool: 'luciola-mersa' }
   // Only what the dial reads travels in the payload (ADR-0028): each creature's
   // phase spans, not its prose.
   const creatures: { to: string; label: string; common?: string; wing: string; phases: { span: PhenologyPhase['span']; quiet?: boolean }[] }[] = []
@@ -46,9 +48,11 @@ const { data } = await useAsyncData('atlas-front', async () => {
     const docs = (
       await queryCollection(r.pagesKey)
         .where('path', '<>', '/')
-        .select('path', 'title', 'commonName', 'description', 'phenology')
+        .select('path', 'title', 'commonName', 'description', 'phenology', 'illustration', 'signature')
         .all()
     ).map(toSpecimenView)
+    const chosen = docs.find((d) => d.slug === PICK[b.slug]) ?? docs[0]
+    if (chosen?.illustration) art[b.slug] = { svg: chosen.illustration, vars: signatureVars(chosen.signature?.colors) }
     for (const s of docs) {
       if (s.phenology?.phases.length)
         creatures.push({
@@ -71,7 +75,7 @@ const { data } = await useAsyncData('atlas-front', async () => {
     commonNames[b.slug] = docs.map((s) => s.common).filter((c): c is string => Boolean(c))
   }
   recent.sort((a, b) => b.date.localeCompare(a.date))
-  return { stats, commonNames, creatures, observations, recent: recent.slice(0, SIGHTINGS_SHOWN) }
+  return { art, stats, commonNames, creatures, observations, recent: recent.slice(0, SIGHTINGS_SHOWN) }
 })
 
 const stats = computed(() => data.value?.stats ?? {})
@@ -125,6 +129,7 @@ useHead({ title: 'The Atlas of the Terrarium' })
             <span class="wing-char">{{ b.character }}</span>
             <span class="wing-blurb">{{ b.blurb }}</span>
           </span>
+          <svg v-if="data?.art[b.slug]" class="wing-art" viewBox="0 0 400 300" aria-hidden="true" :style="data.art[b.slug]!.vars" v-html="data.art[b.slug]!.svg" />
           <span class="wing-foot">
             <span class="swatch" :style="{ background: b.accent }" />
             <span class="swatch" :style="{ background: b.accent2 }" />
@@ -282,6 +287,8 @@ useHead({ title: 'The Atlas of the Terrarium' })
   line-height: 1;
 }
 .wing-body { grid-area: body; }
+.wing-art { grid-column: 3; grid-row: 1 / span 2; width: 180px; height: 135px; align-self: center; color: var(--atlas-ink); }
+@media (max-width: 640px) { .wing-art { grid-column: 2; grid-row: auto; justify-self: center; margin-top: 0.6rem; } }
 .wing-name { font-family: var(--atlas-display); font-size: 1.5rem; display: block; }
 .wing-char { font-family: var(--atlas-label); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--biome-accent); display: block; margin: 0.1rem 0 0.5rem; }
 .wing-blurb { color: var(--atlas-muted); font-size: 0.98rem; display: block; }
@@ -321,4 +328,5 @@ useHead({ title: 'The Atlas of the Terrarium' })
   .roster-astir li { grid-template-columns: 1fr; }
   .roster-astir .rcommon { text-align: left; }
 }
+.cover-wings a { display: inline-block; padding-block: 5px; margin-block: -5px; }
 </style>

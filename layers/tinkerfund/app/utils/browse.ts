@@ -309,6 +309,7 @@ export function tinkerfundRecommendations<T extends TinkerfundListing>(listings:
 /** The Cart's one row: what its Campaigns' Backers also backed, else more
  *  from their categories; never what the Cart already holds. */
 export function tinkerfundCartRecommendations<T extends TinkerfundListing>(listings: T[], inCart: string[]) {
+  if (!inCart.length) return { title: 'Live now', cards: recommend(listings) }
   const held = tinkerfundBySlug(listings, inCart)
   const fresh = (l: T) => !held.includes(l)
   const also = liveFirst(tinkerfundBySlug(listings, held.flatMap((l) => l.alsoBacked ?? [])).filter(fresh)).slice(0, RECOMMENDED)

@@ -115,4 +115,5 @@ useSeoMeta({ description: () => landing.value?.description })
   border-color: var(--co-accent);
   color: var(--co-card);
 }
+.crumb a { display: inline-block; padding-block: 5px; margin-block: -5px; }
 </style>

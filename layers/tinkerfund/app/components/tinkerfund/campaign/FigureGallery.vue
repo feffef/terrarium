@@ -50,6 +50,7 @@ figcaption { color: var(--tf-muted); font-size: 14px; }
 .small { padding: 4px; border-radius: var(--tf-radius); }
 .small .cap { position: static; display: block; font-size: 10px; }
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+@media (max-width: 719px) { .thumbs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84px; overflow-x: auto; padding-bottom: 4px; } }
 button {
   padding: 0;
   border: 2px solid transparent;

@@ -334,3 +334,11 @@ body:has(.gb) { margin: 0; }
 @media (prefers-color-scheme: dark) {
   .gb .shiki span { color: var(--shiki-dark); }
 }
+
+.gb pre:not(.excerpt pre) > code {
+  display: block;
+  overflow-x: auto;
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--gb-fade)), transparent);
+  animation: gb-scroll-cue linear both;
+  animation-timeline: scroll(self inline);
+}

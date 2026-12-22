@@ -43,3 +43,7 @@ defineProps<{
   </ul>
   <p v-else class="atlas-relations empty">No observed relations; the naturalists remain suspicious.</p>
 </template>
+
+<style scoped>
+a { display: inline-block; padding-block: 4px; margin-block: -4px; }
+</style>
