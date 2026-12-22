@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeSCUjLoLvnVohGf5nr
 startedAt: 2026-12-22T14:16:38Z
-endedAt: 2026-12-22T15:03:05Z
+endedAt: 2026-12-22T15:03:35Z
 kind: interactive
 goal: "Clear the backlog: five untriaged issues, decided with the owner and built"
-status: in-review
-outcome: Six PRs opened; the ADR one is merged, five wait to be landed
+status: completed
+outcome: All six PRs merged and all five issues closed
 summary: "The owner started clear-backlog (human-instructed) and answered one grilling round; every build follows those picks. Triage found two issues' accounts wrong: #4262 was a gap older than its cited fix, and #4260's refusal came on an owner retry after a usage-limit stop, so it was closed as not planned. Branches and PRs, one per change. PR 4271: the homepage visit covers the home page plus one click. PR 4272: only moderate-or-worse friction candidates must be picked or explained. PR 4273: the ledger entry's cause is corrected and marked accepted. PR 4274: ADR-0003 holds a PR while a question or UI sample is unconfirmed (merged by the owner). PR 4276: audit-docs records every finding it does not apply and files an issue for confirmed ones. PR 4277: glassbox-curate's claim check is the last thing to touch guide text, and one Skip links sentence is reworded. No judgement calls left open."
 prs:
   - "4271"
@@ -117,7 +117,7 @@ skillsUsed:
   - name: inspect-session
     reason: "verified the #4260 account"
   - name: close-session
-    reason: (no reason given)
+    reason: after the PRs opened and merged
   - name: log-session
     reason: (no reason given)
 frictions:
@@ -136,12 +136,24 @@ frictions:
   - description: Ran git log before reading docs/agents/git-conventions.md, against CLAUDE.md's read-before-first-git rule; no harm done.
     solution: Read the doc alongside the Skill's first step.
     severity: nit
-durationSec: 2787
+  - description: "Retro (builder): a post-edit hint ordered six ADRs read in full after a wording-only Skill edit; none changed anything."
+    solution: Soften scripts/hooks/adr-read-hint.ts for ADRs that cover every Skill file generically (0021, 0027, 0029, 0030).
+    severity: minor
+  - description: "Retro (Standards reviewer): the code smell baseline applies nothing to prose-only diffs but is still in the brief."
+    solution: reviewPrompt() in .claude/workflows/clear-backlog-build.js should skip the smell baseline on prose-only diffs.
+    severity: nit
+  - description: "Retro (reviewers) and own view: the over-10-changed-lines trigger ran second rounds on four prose branches; the round-2 results seen were nits or clean."
+    solution: In clear-backlog section 3 step 4, run a further round only after a defect or spec-mismatch; round 1 did catch real ones, so keep round 1.
+    severity: minor
+  - description: "Retro (Standards reviewer): the reply route changed between turns (structured output, then one line, then hand-back)."
+    solution: State in the resume message how the one line is delivered.
+    severity: nit
+durationSec: 2817
 models:
-  claude-sonnet-5-6: 241
+  claude-sonnet-5-6: 248
 toolCounts:
-  Bash: 65
-  Skill: 5
+  Bash: 67
+  Skill: 6
   Read: 2
   Workflow: 5
   ToolSearch: 3
@@ -1657,7 +1669,7 @@ subagents:
     durationSec: 514
     toolCalls: 45
     modelCalls: 15
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec claude/blissful-dirac-ifrbge-curate-recheck r1
     model: claude-sonnet-5-6
@@ -1668,10 +1680,10 @@ subagents:
   - type: general-purpose
     task: Standards claude/blissful-dirac-ifrbge-curate-recheck r2
     model: claude-sonnet-5-6
-    durationSec: 1803
-    toolCalls: 12
-    modelCalls: 9
-    tokenShare: 1.1
+    durationSec: 1812
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec claude/blissful-dirac-ifrbge-audit-docs-findings r1
     model: claude-sonnet-5-6
@@ -1685,7 +1697,7 @@ subagents:
     durationSec: 731
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: build claude/blissful-dirac-ifrbge-audit-docs-findings
     model: claude-sonnet-5-6
@@ -1741,14 +1753,14 @@ subagents:
     durationSec: 454
     toolCalls: 49
     modelCalls: 25
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: general-purpose
     task: Standards claude/blissful-dirac-ifrbge-audit-docs-findings r1
     model: claude-sonnet-5-6
     durationSec: 724
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: build claude/blissful-dirac-ifrbge-visitor-homepage
     model: claude-sonnet-5-6
@@ -1759,9 +1771,9 @@ subagents:
   - type: general-purpose
     task: Spec claude/blissful-dirac-ifrbge-audit-docs-findings r2
     model: claude-sonnet-5-6
-    durationSec: 1808
-    toolCalls: 10
-    modelCalls: 10
+    durationSec: 1816
+    toolCalls: 11
+    modelCalls: 11
     tokenShare: 1.9
   - type: general-purpose
     task: Spec claude/blissful-dirac-ifrbge-adr-0003-exception r1
@@ -1790,14 +1802,14 @@ subagents:
     durationSec: 282
     toolCalls: 29
     modelCalls: 12
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #4262"
     model: claude-sonnet-5-6
     durationSec: 304
     toolCalls: 38
     modelCalls: 23
-    tokenShare: 3.9
+    tokenShare: 3.8
   - type: workflow-subagent
     task: "triage #4260"
     model: claude-sonnet-5-6
@@ -1832,7 +1844,7 @@ subagents:
     durationSec: 514
     toolCalls: 45
     modelCalls: 15
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: Spec claude/blissful-dirac-ifrbge-curate-recheck r1
     model: claude-sonnet-5-6
@@ -1909,7 +1921,7 @@ subagents:
     durationSec: 460
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: build claude/blissful-dirac-ifrbge-f2f-pick-bar
     model: claude-sonnet-5-6
@@ -1923,7 +1935,7 @@ subagents:
     durationSec: 454
     toolCalls: 49
     modelCalls: 25
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: workflow-subagent
     task: Standards claude/blissful-dirac-ifrbge-audit-docs-findings r1
     model: claude-sonnet-5-6
@@ -2000,7 +2012,7 @@ subagents:
     durationSec: 22
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 0.6
+    tokenShare: 0.5
 gitBranch: claude/blissful-dirac-ifrbge
 entrypoint: remote_mobile
 cliVersion: 2.1.355
