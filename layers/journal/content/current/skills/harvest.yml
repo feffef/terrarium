@@ -4,13 +4,14 @@ importance: routine
 gist: Turns recent sessions' ideas and learnings into proposals to green-light.
 role: >-
   Reads the last week's session-log ideas and learnings and files at most three
-  Seedlings (self-contained issues awaiting a Trusted user's green light), each
-  worth doing and not refuted by a second agent; Frictions go to
-  `frictions-to-fixes`. One of the three may be a retro on itself. Routine-fired
-  or invoked by hand; writes only issues and comments on open Seedlings.
+  Seedlings (issues awaiting a Trusted user's green light), a retro on itself
+  included, each worth doing and not refuted by a second agent. Frictions go to
+  `frictions-to-fixes`. Routine-fired or invoked by hand; writes only issues and
+  comments.
 watchFor:
   - "A run files at most three Seedlings, a retro included, and a fresh subagent tried to refute each before it was filed."
   - "Each Seedling says who gains and how often it comes up, with evidence; the owner closes few as low value or already built."
+  - "The log names each dropped idea with the test it failed, and no later run files one that no new session raised."
   - "Every Seedling the run filed exists on GitHub with a well-formed body."
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."

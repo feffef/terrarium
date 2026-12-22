@@ -36,7 +36,7 @@ export const SKIPPED_TRIGGERS = new Set(['harvest', 'audit-skills'])
 
 /** The whole key line. Its alphabet holds none of `& < > " '`, so HTML-entity
  *  decoding cannot change it. A session id is `session_...` or a raw UUID. The
- *  `retro` form is the run's Seedling about the Skill itself (SKILL.md step 5). */
+ *  `retro` form is the run's Seedling about the Skill itself (SKILL.md step 6). */
 export const KEY_RE = /^Harvested: (\S+ (?:(?:idea|learning) [0-9a-f]{8}|retro))$/
 
 /** A session id in either form (`session_...` or a raw UUID): the owner cannot open one. */
@@ -268,10 +268,21 @@ export interface DigestSources {
   rulings: { file: string; text: string }[]
   issues: DigestIssue[]
   frictions: { file: string; summary: string }[]
+  /** What the harvest runs in the window dropped, so one lenient run can't file what an
+   *  earlier one refuted (#4062). */
+  pastRuns: { file: string; summary: string }[]
+}
+
+/** The summaries of the harvest runs that ended in the window. */
+export function pastRuns(logs: SessionLog[], since: number): DigestSources['pastRuns'] {
+  return logs
+    .filter(({ data }) => data.trigger === 'harvest' && new Date(data.endedAt as string | Date).getTime() >= since)
+    .map(({ file, data }) => ({ file, summary: flattenText(data.summary) }))
 }
 
 /** Everything step 3 judges clusters against, for the model to read whole: the owner's
- *  rulings, every issue title with its state and close reason, every Ledger summary.
+ *  rulings, every issue title with its state and close reason, every Ledger summary, and
+ *  what recent runs dropped.
  *  No keyword matching, so no cut can hide a hit (#3681). With `completedSince`, an issue
  *  closed `completed` before it is left out: the bulk of the tracker, and its topics are
  *  settled (#4005). */
@@ -290,6 +301,7 @@ export function digestReport(src: DigestSources, completedSince?: number): strin
       [...issues].sort((a, b) => b.number - a.number).map((i) => `#${i.number} ${i.state}${i.state_reason ? ` ${i.state_reason}` : ''}: ${i.title}`),
     ),
     ...section('ledger', src.frictions.map((f) => `${f.file}: ${f.summary}`)),
+    ...section('past harvest runs', src.pastRuns.map((r) => `${r.file}: ${r.summary}`)),
   ].join('\n')
 }
 
@@ -307,10 +319,19 @@ const TESTS = ['worth', 'unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifyi
 /** The most Seedlings one run files. */
 export const MAX_OPEN = 3
 
+/** The tests a cluster with this verdict must hold evidence for; undefined for a verdict
+ *  that is none of the four forms. */
+function neededTests(verdict: string, workflow: boolean): string[] | undefined {
+  const all = TESTS.filter((t) => t !== 'simplifying' || workflow)
+  if (verdict === 'open') return all
+  if (verdict === 'waiting') return all.filter((t) => t !== 'refuter')
+  if (/^adds #\d+$/.test(verdict)) return ['worth', 'unbuilt', 'unfiled']
+  const dropped = /^dropped (\w+)$/.exec(verdict)?.[1]
+  return dropped ? [dropped] : undefined
+}
+
 /** What is wrong with the per-cluster record (empty: fine). A cluster is a `## ` block of
- *  `field: value` lines. An open one holds evidence for every test (`simplifying` only
- *  when workflow), a waiting one for all but `refuter`, one that adds to a Seedling for
- *  the tests up to `unfiled`, and a dropped one for the test it failed. */
+ *  `field: value` lines. */
 export function checkClusters(text: string, sessionOf: Map<number, string>): string[] {
   const problems: string[] = []
   const blocks = text.split(/^## /m).slice(1)
@@ -329,23 +350,21 @@ export function checkClusters(text: string, sessionOf: Map<number, string>): str
     const ns = (f.get('entries') ?? '').split(',').map((n) => Number(n.trim()))
     if (!f.has('entries') || ns.some((n) => !sessionOf.has(n))) problems.push(`${at}: entries must be comma-separated entry numbers of the extract (e.g. "3, 7")`)
     else {
+      // Filing one cluster marks its entries taken, so a second one would lose them.
+      const twice = ns.filter((n) => covered.has(n))
+      if (twice.length) problems.push(`${at}: entries ${twice.join(', ')} are already in another cluster`)
       ns.forEach((n) => covered.add(n))
       const found = new Set(ns.map((n) => sessionOf.get(n))).size
       if (Number(f.get('sessions')) !== found) problems.push(`${at}: found ${found} distinct sessions behind the entries; sessions must be that count`)
     }
     const verdict = f.get('verdict') ?? ''
     verdicts.push(verdict)
-    const dropped = /^dropped (\w+)$/.exec(verdict)?.[1]
-    const adds = /^adds #\d+$/.test(verdict)
-    if (verdict !== 'open' && verdict !== 'waiting' && !adds && !dropped) problems.push(`${at}: verdict must be "open", "waiting", "adds #<issue>" or "dropped <test>"`)
+    const need = neededTests(verdict, label === 'workflow')
+    const dropped = verdict.startsWith('dropped ') ? need?.[0] : undefined
+    if (!need) problems.push(`${at}: verdict must be "open", "waiting", "adds #<issue>" or "dropped <test>"`)
     else if (dropped && !(TESTS as readonly string[]).includes(dropped)) problems.push(`${at}: "${dropped}" is not a test (${TESTS.join(', ')})`)
     if (dropped === 'simplifying' && label === 'product') problems.push(`${at}: the simplifying test is for workflow clusters`)
-    const all = TESTS.filter((t) => t !== 'simplifying' || label === 'workflow')
-    const need = verdict === 'open' ? all
-      : verdict === 'waiting' ? all.filter((t) => t !== 'refuter')
-        : adds ? all.slice(0, all.indexOf('unfiled') + 1)
-          : dropped ? [dropped] : []
-    for (const t of need) if (!f.has(t)) problems.push(`${at}: no "${t}:" evidence`)
+    for (const t of need ?? []) if (!f.has(t)) problems.push(`${at}: no "${t}:" evidence`)
   })
   const open = verdicts.filter((v) => v === 'open').length
   if (open > MAX_OPEN) problems.push(`${open} open clusters; a run files at most ${MAX_OPEN}, the rest are waiting`)
@@ -486,7 +505,8 @@ function cmdDigest(argv: string[]): void {
   const ledger = 'layers/journal/content/current/frictions'
   const frictions = readdirSync(join(root, ledger)).map((f) => ({ file: `${ledger}/${f}`, summary: summaryOf(readFileSync(join(root, ledger, f), 'utf8')) }))
   const since = argv.includes('--all') ? undefined : Date.now() - DIGEST_COMPLETED_DAYS * 86_400_000
-  console.log(digestReport({ rulings, issues, frictions }, since))
+  const runs = pastRuns(readSessionLogs(root, { archived: true }), Date.now() - WINDOW_DAYS * 86_400_000)
+  console.log(digestReport({ rulings, issues, frictions, pastRuns: runs }, since))
 }
 
 function readExtract(path: string): { entries: Entry[] } {

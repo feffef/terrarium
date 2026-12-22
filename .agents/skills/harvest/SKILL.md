@@ -5,8 +5,8 @@ argument-hint: "[ideas|learnings] (default: both)"
 disable-model-invocation: true
 ---
 
-Its approval covers only the steps below (ADR-0003): it files issues and
-changes nothing in the repo but its own session log.
+Its approval covers only the steps below (ADR-0003): it files issues, comments on
+open Seedlings and changes nothing in the repo but its own session log.
 
 Goal: from the last 7 days of ideas and learnings, file the few a Trusted user
 would be glad to have read, as Seedlings (GLOSSARY.md), at most 3 a run. Filing
@@ -20,7 +20,7 @@ with none, both.
    (add `--kind ideas` or `--kind learnings` for an argument). Redirect
    `harvest list <that file>` to `<scratchpad>/harvest-list.txt` and read all of
    it with Read, about 150 lines a page. Done when the last entry's number
-   equals the count `extract` printed.
+   equals the count `extract` printed; at 0, go to step 7.
 2. **Cluster.** Put every entry in a cluster, near-duplicates together, each
    labelled **product** (what a visitor or the owner sees or uses: a Tenant, its
    content, the UI) or **workflow** (how agents are instructed, fenced or
@@ -30,24 +30,26 @@ with none, both.
    cluster: a `## <name>` line, then `label:` (product or workflow), `entries:`
    (comma-separated numbers), `sessions:` (a count), one `field: evidence` line
    per test below (`worth`, `unbuilt`, `unfiled`, `unrejected`, `ledger`,
-   `simplifying` for a workflow cluster only, then `unacted`) and a `verdict:`.
-   Run the tests in that order; at the first one a cluster fails, write
-   `verdict: dropped <test>` with that test's evidence and go on to the next
-   cluster.
+   `simplifying` for a workflow cluster only, then `unacted`) and a `verdict:`,
+   which step 4 gives a cluster that passes them all. Run the tests in that
+   order; at the first one a cluster fails, write `verdict: dropped <test>` with
+   that test's evidence and go on to the next cluster.
    Evidence is what you read or ran; a search that printed nothing counts only
    once you know its pattern can match. Never filter script output with `head`
    or `tail`. Redirect `harvest digest --extract <extract.json>` to
    `<scratchpad>/harvest-digest.txt` once and read it all, about 200 lines a
    page (the owner's rulings, every issue title with state and close reason,
-   every Ledger summary; issues closed `completed` over 30 days ago are left
-   out, `digest --all` adds them), and judge each cluster against it. A cluster
-   passes when all of these hold:
+   every Ledger summary, what the last runs dropped; issues closed `completed`
+   over 30 days ago are left out, `digest --all` adds them), and judge each
+   cluster against it. What a past run dropped stays dropped, on the same test,
+   unless a later session raised it again. A cluster passes when all of these
+   hold:
    - **Worth it.** Say who gains and how often it comes up, from evidence: the
      sessions that hit it, a count you ran, the page it is on. Something new
      passes when a visitor to that page would notice it and you can say what they
-     would do with it. A learning passes when two sessions raised it or it cost
-     one a wrong turn. A wording nit, a one-off slip or polish nobody would miss
-     fails.
+     would do with it. A learning passes when two sessions raised it, or it cost
+     one a wrong turn others will take too. A wording nit, a one-off slip or
+     polish nobody would miss fails.
    - **Unbuilt.** Search the code for the visible behaviour the idea
      describes and read the whole component it would change. Run
      `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only` from its
@@ -58,7 +60,8 @@ with none, both.
      `completed` settles the cluster; `not_planned` rejects it; any other closed
      issue goes in the Seedling as the reason to reopen. An open Seedling on the
      same topic, even a wider or narrower one, takes the cluster: write
-     `verdict: adds #<number>`.
+     `verdict: adds #<number>` and skip the other tests. Any other open issue on
+     it drops the cluster.
    - **Unrejected.** No ruling, no `wontfix` issue, and not under an open Prune
      Trial (`pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts
      <files or words>`).
@@ -79,11 +82,11 @@ with none, both.
    what is missing or wrong, where, and who gains. Leave out your evidence and
    that you want it filed. It must try to prove the claim false by reading the
    whole page or component: the thing exists, the problem doesn't happen, or
-   nobody would notice. Check the proof it cites. A refuted cluster becomes
-   `verdict: dropped refuter` and the next best takes its place. One that stands
-   gets a `refuter:` line with what the subagent read, and `verdict: open`. Once
-   3 are open, the other passing clusters are `verdict: waiting`; a later run
-   finds them again.
+   nobody would notice. Check the proof it cites and write a `refuter:` line
+   with what it read. A cluster that stands is `verdict: open`; a refuted one is
+   `verdict: dropped refuter`, and the next best takes its place. Once 3 are
+   open, the other passing clusters are `verdict: waiting`: later runs see them
+   again until they leave the 7 days.
    Step 5 starts only when `harvest check-clusters <that file> --extract
    <extract.json>` passes.
 5. **File** one Seedling per open cluster. Learnings for one doc share one
@@ -103,19 +106,22 @@ with none, both.
      (or `gh api` updating that issue without the GitHub tools) and the
      file's full body (an update replaces the description) and check again; if
      it still fails, stop the run naming the issue.
-   For each `adds #<number>` cluster, comment on that Seedling: what these
-   sessions add to its case, in a few plain sentences, then the output of
-   `harvest block`.
-   Done when every filed issue's stored keys equal its file's keys and you have
-   listed every number.
+   For each `adds #<number>` cluster, comment on that Seedling: the ADR-0017
+   header, what these sessions add to its case in a few plain sentences, then the
+   output of `harvest block` unchanged.
+   Done when every filed issue's stored keys equal its file's keys, every
+   comment, read back, holds its cluster's key lines, and you have listed every
+   number.
 6. **Retro.** Read and follow `.agents/skills/retro/SKILL.md` (installed, never
    edited; read the file, the Skill tool refuses a model call of it), applied to
    this run and limited to this Skill's steps, `body-template.md` and the
    helper; problems elsewhere stay Frictions in the session log. Skip a
-   candidate an open issue or open Ledger entry holds, and name it. What passes
-   the worth test becomes one Seedling if fewer than 3 were filed, titled
+   candidate an open issue or open Ledger entry holds, and name it. If fewer than
+   3 were filed, what passes the worth test and step 4's refuter becomes one
+   Seedling, titled
    `Seedling: retro ...` and keyed `Harvested: <your session id> retro`
    (`check-body` accepts that key alone), written, checked, posted and verified
-   as in step 5; otherwise a Friction in the session log.
+   as in step 5. The rest are Frictions in the session log.
 7. **Close.** Invoke `close-session` once. Its summary counts the clusters
-   checked, passed, refuted and dropped.
+   checked, passed, refuted and dropped, and names each dropped idea in a few
+   words with the test it failed: the next runs' digest shows it.
