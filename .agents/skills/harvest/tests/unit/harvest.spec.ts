@@ -355,44 +355,47 @@ describe('retro key', () => {
 
 describe('checkClusters()', () => {
   const ns = new Map([[1, 'a'], [2, 'b'], [3, 'b']])
-  const check = (text: string, sessions: Map<number, string>) => checkClusters(`stopped: quota\n${text}`, sessions)
-  const open = (label: string, extra = '') =>
-    `## c\nlabel: ${label}\nentries: 1, 2\nsessions: 2\nunbuilt: read x.ts\nunfiled: no match, title filter\nunrejected: none\nledger: none\nunacted: prs empty\n${extra}verdict: open\n`
+  const passed = (label: string, extra = '') =>
+    `## c\nlabel: ${label}\nentries: 1, 2\nsessions: 2\nworth: two sessions hit it\nunbuilt: read x.ts\nunfiled: no match, title filter\nunrejected: none\nledger: none\nunacted: prs empty\n${extra}`
+  const open = (label: string, extra = '') => `${passed(label, extra)}refuter: read x.ts, it stands\nverdict: open\n`
+  const rest = '## d\nlabel: workflow\nentries: 3\nsessions: 1\nledger: entry z\nverdict: dropped ledger\n'
 
   it('accepts open product and workflow clusters, and a drop naming its failed test', () => {
-    const text = open('product') + open('workflow', 'simplifying: retires y\n') + '## d\nlabel: workflow\nentries: 3\nsessions: 1\nledger: entry z\nverdict: dropped ledger\n'
-    expect(check(text, ns)).toEqual([])
+    expect(checkClusters(open('product') + open('workflow', 'simplifying: retires y\n') + rest, ns)).toEqual([])
   })
 
   it('refuses a missing field, a drop with no test, an unknown entry and an empty record', () => {
-    expect(check(open('workflow'), ns)).toEqual(['cluster 1: no "simplifying:" evidence'])
-    expect(check('## d\nlabel: product\nentries: 1\nsessions: 1\nverdict: dropped\n', ns).join()).toContain('verdict must be')
-    expect(check(open('product').replace('1, 2', '9'), ns).join()).toContain('comma-separated entry numbers')
-    expect(check(open('product').replace('sessions: 2', 'sessions: 5'), ns).join()).toContain('found 2 distinct sessions')
-    expect(check('nothing', ns)).toEqual(['no "## " cluster blocks'])
+    expect(checkClusters(open('workflow') + rest, ns)).toEqual(['cluster 1: no "simplifying:" evidence'])
+    expect(checkClusters(rest.replace(' ledger\n', '\n'), ns).join()).toContain('verdict must be')
+    expect(checkClusters(open('product').replace('1, 2', '9'), ns).join()).toContain('comma-separated entry numbers')
+    expect(checkClusters(open('product').replace('sessions: 2', 'sessions: 5'), ns).join()).toContain('found 2 distinct sessions')
+    expect(checkClusters('nothing', ns)).toEqual(['no "## " cluster blocks'])
   })
 
   it('refuses a simplifying drop of a product cluster', () => {
-    expect(check('## d\nlabel: product\nentries: 1\nsessions: 1\nsimplifying: s\nverdict: dropped simplifying\n', ns).join()).toContain('for workflow clusters')
+    expect(checkClusters('## d\nlabel: product\nentries: 1\nsessions: 1\nsimplifying: s\nverdict: dropped simplifying\n', ns).join()).toContain('for workflow clusters')
   })
 
-  it('accepts a product cluster after a workflow one, so a mid-way stop covers both kinds', () => {
-    expect(check(open('workflow', 'simplifying: r\n') + open('product'), ns)).toEqual([])
+  it.each(['worth', 'refuter'])('refuses an open cluster with no %s evidence', (test) => {
+    const text = open('product').replace(new RegExp(`^${test}:.*\\n`, 'm'), '')
+    expect(checkClusters(text + rest, ns)).toEqual([`cluster 1: no "${test}:" evidence`])
   })
 
-  it('refuses a record with no stopped reason before the first cluster', () => {
-    expect(checkClusters(open('product'), ns)).toEqual(['no "stopped:" reason line before the first cluster'])
+  it('accepts an addition to an open Seedling on the tests up to unfiled', () => {
+    const adds = '## c\nlabel: product\nentries: 1, 2\nsessions: 2\nworth: w\nunbuilt: u\nunfiled: #12 covers it\nverdict: adds #12\n'
+    expect(checkClusters(adds + rest, ns)).toEqual([])
+    expect(checkClusters(adds.replace('worth: w\n', '') + rest, ns)).toEqual(['cluster 1: no "worth:" evidence'])
   })
 
-  it('accepts only the two stop forms', () => {
-    expect(checkClusters(`stopped: 30 clusters\n${open('product')}`, ns).join()).toContain('stopped: must be one of')
-    expect(checkClusters(`stopped: quota\n${open('product')}`, ns)).toEqual([])
+  it('allows three open clusters, and a waiting one only once they are taken', () => {
+    const waiting = `${passed('product')}verdict: waiting\n`
+    expect(checkClusters(open('product').repeat(3) + waiting + rest, ns)).toEqual([])
+    expect(checkClusters(open('product').repeat(4) + rest, ns).join()).toContain('4 open clusters')
+    expect(checkClusters(open('product').repeat(2) + waiting + rest, ns).join()).toContain('only 2 of 3 places')
   })
 
-  it('verifies "list exhausted" against every entry number of the extract', () => {
-    expect(checkClusters(`stopped: list exhausted\n${open('product')}`, ns)).toEqual(['stopped: list exhausted, but no cluster holds entries 3'])
-    const rest = '## d\nlabel: workflow\nentries: 3\nsessions: 1\nledger: entry z\nverdict: dropped ledger\n'
-    expect(checkClusters(`stopped: list exhausted\n${open('product')}${rest}`, ns)).toEqual([])
+  it('refuses a record that leaves an entry out', () => {
+    expect(checkClusters(open('product'), ns)).toEqual(['no cluster holds entries 3'])
   })
 })
 
