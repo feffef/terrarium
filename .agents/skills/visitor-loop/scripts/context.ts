@@ -28,7 +28,10 @@ const NOTES: Record<string, string[]> = {
     '/t/tinkerfund/qa is a component gallery, not a second shop',
     'the header search hides below 860px, its twin is in the menu: use input[type=search]:visible',
   ],
-  midden: ["the Midden Trench's active cause chip is a link marked aria-current"],
+  midden: [
+    "the Midden Trench's active cause chip is a link marked aria-current",
+    'the Stores page lists its seasons twice by design (see layers/midden SectionColumn.vue)',
+  ],
   blog: [
     'the Threads tab is /t/blog?view=threads; a wrong view silently shows the Latest list',
     'the index renders its tag list twice, one hidden by width: use only the visible one',
@@ -46,6 +49,16 @@ export interface FocusFiles {
 }
 
 const stripPrefix = (segment: string) => segment.replace(/^\d+\./, '')
+
+const DATED = /(^|\/)\d{4}-\d{2}-\d{2}[^/]*$/
+const folderOf = (file: string) => file.slice(0, file.lastIndexOf('/') + 1)
+
+// Dated files of one folder run newest first, so PAGES_PER_FOLDER keeps the newest.
+function byListingOrder(a: string, b: string): number {
+  const newestFirst = DATED.test(a) && DATED.test(b) && folderOf(a) === folderOf(b)
+  const [x, y] = newestFirst ? [b, a] : [a, b]
+  return x < y ? -1 : x > y ? 1 : 0
+}
 
 function pageUrl(tenant: string, space: string, file: string): string {
   const parts = file.replace(/\.md$/, '').split('/').map(stripPrefix)
@@ -73,7 +86,7 @@ export function contextPages(focus: string, files: FocusFiles): string[] {
   const urls = new Set<string>()
   for (const space of spaces) {
     urls.add(`/t/${focus}/${space}`)
-    for (const file of [...files.spaces[space]!].sort()) urls.add(pageUrl(focus, space, file))
+    for (const file of [...files.spaces[space]!].sort(byListingOrder)) urls.add(pageUrl(focus, space, file))
   }
   // Long folders (a Digest archive) bury the links a visit follows; `urls` stays whole for the de-dup below.
   const counts = new Map<string, number>()
