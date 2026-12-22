@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzePHWmQvijCvoqpX8wL
 startedAt: 2026-12-22T02:07:03Z
-endedAt: 2026-12-22T02:30:06Z
+endedAt: 2026-12-22T02:38:13Z
 kind: autonomous
 goal: "Scheduled run: turn recurring session Frictions into fixes"
-status: in-review
-outcome: Fix PR 4263 and ledger PR 4264 merged; closing ledger PR (records 4263) pushed and gating
-summary: Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 40 occurrences, opened four ledger entries and ranked candidates. I picked three never-fixed entries and sent them to a design agent. Two became one Sonnet-built doc branch (harvest step 3 stops at the first failed test; audit-skills subagents draft the note), reviewed by code-review and merged as PR 4263. The third (published Blog post fact-check, covered by open Prune Trials) got a dropped-design note, and I filed issue 4262 for the visitor-loop regression. The ledger prune deleted two accepted entries and one tracked entry that other entries cite (the known issue 4119), so I restored all seven deleted entries and their related links, reviewed the final head and merged ledger PR 4264. The closing ledger PR records 4263 as the fix for both entries and waits on its gate. All of it was agent-initiated under the Skill's own allowance; no human directed any step.
+status: completed
+outcome: Two Skill-doc fixes merged (PR 4263), regression issue 4262 filed, three ledger PRs merged (4264, 4265)
+summary: Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 40 occurrences, opened four ledger entries and ranked candidates. I picked three never-fixed entries and sent them to a design agent. Two became one Sonnet-built doc branch (harvest step 3 stops at the first failed test; audit-skills subagents draft the note), reviewed by code-review and merged as PR 4263. The third (published Blog post fact-check, covered by open Prune Trials) got a dropped-design note, and I filed issue 4262 for the visitor-loop regression. The ledger prune deleted two accepted entries and one tracked entry that other entries cite (the known issue 4119), so I restored all seven deleted entries and their related links, reviewed the final head and merged ledger PR 4264. The closing ledger PR 4265 recorded 4263 as the fix for both entries and merged. All of it was agent-initiated under the Skill's own allowance; no human directed any step.
 prs:
   - "4263"
   - "4264"
+  - "4265"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -97,18 +98,25 @@ frictions:
   - description: trial-territory.ts reports a workflow file as covered by a trial through a keyword match though the trial's paths name only SKILL.md; design brief does not say whether keywords count.
     solution: State in design-brief.md that a keyword hit counts as covered only when paths agree, or print the matched field.
     severity: nit
-durationSec: 1383
+  - description: merge-pr.ts refused three times for a missing close-session since the last PR open or merge, so every PR in a multi-PR run needed another close-session and log pass before merging.
+    solution: Have the Skill say to invoke close-session right after each PR opens, or let merge-pr accept the earlier invocation while the same PR is still open.
+    severity: minor
+  - description: The run opened three PRs in a row, each needing its own verdict comment, merge call and log refresh, about a third of the turns for a two-file status change.
+    solution: Fold the closing status-only ledger commit into the earlier ledger PR when the fix PR merges before it, or skip the second PR when the first ledger PR is still open.
+    severity: minor
+durationSec: 1870
 models:
-  claude-sonnet-5-5: 174
+  claude-sonnet-5-5: 205
 toolCounts:
   Read: 6
-  Bash: 57
-  Skill: 8
+  Bash: 65
+  Skill: 11
   Agent: 10
-  ReadNotifications: 5
-  Write: 9
+  ReadNotifications: 8
+  Write: 12
   SendMessage: 1
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  PushNotification: 1
 filesEdited:
   - .agents/skills/harvest/SKILL.md
   - .agents/skills/audit-skills/brief.md
@@ -509,56 +517,56 @@ subagents:
     durationSec: 295
     toolCalls: 24
     modelCalls: 22
-    tokenShare: 12.9
+    tokenShare: 11.1
   - type: general-purpose
     task: Design fixes for three picks
     durationSec: 432
     toolCalls: 16
     modelCalls: 16
-    tokenShare: 7.5
+    tokenShare: 6.4
   - type: general-purpose
     task: Build two Skill doc fixes
     model: sonnet
     durationSec: 380
     toolCalls: 30
     modelCalls: 18
-    tokenShare: 5.7
+    tokenShare: 4.9
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 55
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 2.9
+    tokenShare: 2.5
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 60
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 2.7
+    tokenShare: 2.3
   - type: general-purpose
     task: Standards review of doc fixes
     durationSec: 174
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of doc fixes
     durationSec: 166
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.7
+    tokenShare: 1.4
   - type: general-purpose
     task: Standards review of ledger head
     durationSec: 793
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 4
+    tokenShare: 3.4
   - type: general-purpose
     task: Spec review of ledger head
     durationSec: 807
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.2
+    tokenShare: 3.6
 gitBranch: claude/eager-ptolemy-wbr3be
 entrypoint: remote_trigger
 cliVersion: 2.1.354
