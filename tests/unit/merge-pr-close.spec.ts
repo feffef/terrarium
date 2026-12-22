@@ -1,5 +1,5 @@
 // mergePrWhenGreen refuses with `no-close` before any merge call (#4164).
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, describe, expect, it, vi } from 'vitest'
 
 const transcript = vi.hoisted(() => ({ text: '' }))
 vi.mock('../../scripts/lib/github-client.ts', async (orig) => ({
@@ -25,6 +25,10 @@ vi.mock('../../scripts/session/commit-trailer.ts', async (orig) => ({
 vi.mock('../../scripts/lib/git.ts', () => ({
   git: () => '---\nadr: x\npaths:\n  - "docs/adr/**"\n---\nbody\n',
 }))
+
+// The mocked modules stay loaded for the worker's next spec (isolate: false), where
+// review-proof.spec.ts then read a fake transcript.
+afterAll(() => vi.resetModules())
 
 const opened = JSON.stringify({
   type: 'assistant',
