@@ -7,6 +7,8 @@ role: >-
   page and term to a commit, flags possibly stale pages, fully re-checks the
   five oldest-checked pages, and lands a self-merging PR. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
+watchFor:
+  - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
   date: "2026-12-22"
   text: >-

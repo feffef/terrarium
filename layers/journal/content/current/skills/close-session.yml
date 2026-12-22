@@ -7,6 +7,8 @@ role: >-
   always-loaded rules, records a Friction for each broken rule, late find or
   detour, then writes the session log through log-session. Re-invoked at PR open
   and again after the merge.
+watchFor:
+  - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
   date: "2026-12-22"
   text: >-

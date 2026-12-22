@@ -7,6 +7,8 @@ role: >-
   use, the self-contained brief that survives this environment's guards, the check
   that no finished work is stranded, resuming a stopped agent, and how to talk to
   another session. Every rule was paid for by lost work.
+watchFor:
+  - "All work a run's subagents built is on main or in an open PR, or the log says why it was dropped; checked from GitHub's branches and PRs, not local worktrees."
 auditSummary:
   date: "2026-12-22"
   text: >-
