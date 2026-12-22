@@ -126,7 +126,7 @@ same words.
 
 Done when no two findings cover the same text.
 
-## 3. Fact-check every finding
+## 3. Fact-check the findings
 
 Goal: act only on findings an independent checker confirmed, never on your
 own inline check. A wrong finding acted on is new drift you wrote.
