@@ -1,7 +1,7 @@
 problem: >
   docs/agents/github-integration.md (1383 words) carried long restatements and
   incident wording around its GitHub tool traps. Plain rewrite, every rule and
-  heading kept (35 lines added, 45 deleted). Chosen after the criterion-1 search
+  heading kept (35 lines added, 45 deleted, before review fixes put a few details back; the numstat is in the PR). Chosen after the criterion-1 search
   subagent this run (tracker issue bodies, whole instruction corpus) found only
   candidates pruned and held within the last 10 days (glassbox-curate steps 7-8,
   frictions-to-fixes sections 2-3) or under 200 removable words (log-session
@@ -24,4 +24,5 @@ check: >
   or flooded its context with an unsliced result, because a sentence this
   rewrite cut was gone. NOT damage: a session that followed the doc and was
   blocked by a guard anyway, or a gap in text the rewrite left alone. Also
-  compare the share of sessions logging a Friction that names this doc.
+  compare the share of sessions hitting ledger entries deferred-tool-name-guessed
+  and gh-api-body-path-refused-by-provenance-guard, whose causes cite this doc.

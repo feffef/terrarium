@@ -11,7 +11,8 @@ guard denies it.
 
 ## Transient failures
 
-A 503 or other 5xx from a tool, a push or `merge-pr.ts` is usually transient:
+A 503 ("no server currently available") or other 5xx ("credential service
+temporarily unavailable") from a tool, a push or `merge-pr.ts` is usually transient:
 retry a few times with a short wait before calling it a failure.
 
 - If `issue_read` keeps flaking, `search_issues` scoped to the issue number works.
@@ -46,7 +47,8 @@ the URL's query string. Some cloud sessions lack `gh`; check with `which gh`.
 With the MCP tools, map the workflow docs' `gh` recipes like this:
 
 - **Create / edit / label / close an issue** → `issue_write`.
-  - Labeling a *PR* also goes through `issue_write`. Closing or reopening a PR
+  - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
+    number space). Closing or reopening a PR
     does not (`issue_write` rejects `state` on a PR number): use
     `update_pull_request`. A PR that needs both takes two calls.
   - A label update **replaces** the whole set: pass every label the issue should
@@ -64,8 +66,8 @@ With the MCP tools, map the workflow docs' `gh` recipes like this:
 ## Write traps
 
 **On a "you already have a pending review" error, stop and ask the user; don't
-`delete_pending` and retry.** Agent calls run under the human owner's connection
-(ADR-0017), so you can't tell your leftover from the maintainer's own
+`delete_pending` and retry.** It can come from `pull_request_review_write` or the raw review API. Agent calls
+run under the human owner's connection (ADR-0017), so you can't tell your leftover from the maintainer's own
 unsubmitted draft, and deleting the wrong one erases it for good.
 
 ## Overflow and precision traps
@@ -88,8 +90,8 @@ Large results overflow your context. Keep them small and read every hit.
 - **Some calls return huge output.** Save it to a file and slice it, or fetch a
   small tail. `actions_list` returns ~300KB: query by SHA. `get_job_logs` can
   return one enormous line that `Read`'s offset/limit can't slice. For sub-issue
-  linkage or a count, read `sub_issues_summary.total_count` (`get_sub_issues`
-  returns full bodies). For a long thread use `gh api --paginate
+  linkage or a count, use `list_issues` with `fields` that omit `body`, or read
+  `sub_issues_summary.total_count` (`get_sub_issues` returns full bodies). For a long thread use `gh api --paginate
   repos/{owner}/{repo}/issues/N/comments --jq '.[] | .body[:300]'`
   (`get_comments` can return ~250KB).
 
@@ -111,7 +113,8 @@ Large results overflow your context. Keep them small and read every hit.
   gates.
 - **Read a red check's annotations before its log:**
   `gh api repos/{owner}/{repo}/check-runs/{id}/annotations`, filtered to
-  `annotation_level: failure`. The REST job-log download 403s in the cloud.
+  `annotation_level: failure`. The REST job-log download 403s in the cloud; for
+  `get_job_logs`, see "Some calls return huge output" above.
 - **CI success is not delivered natively.** A green gate wakes a subscribed
   session only through the comment the gate action posts on green (its
   "doorbell", `.github/actions/gate/action.yml`; none on a fork PR). A new PR
