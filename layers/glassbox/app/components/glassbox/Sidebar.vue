@@ -63,7 +63,7 @@ const countOf = (subject: ReturnType<typeof glassboxDirectory>[number]) =>
 a { text-decoration: none; }
 a:hover { color: var(--gb-accent); }
 .gb-label { margin: 0; padding: 0 10px 8px; }
-.gb-label a { color: inherit; }
+.gb-label a { display: inline-block; padding-block: 5px; margin-block: -5px; color: inherit; }
 ul { list-style: none; margin: 0; padding: 0; }
 summary {
   display: flex;
