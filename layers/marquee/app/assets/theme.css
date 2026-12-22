@@ -62,7 +62,7 @@ body.mq-page {
   color: var(--mq-faint);
   margin: 0 0 2.5rem;
 }
-.mq .crumb a { color: var(--mq-faint); text-decoration: none; }
+.mq .crumb a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--mq-faint); text-decoration: none; }
 .mq .crumb a:hover { color: var(--mq-accent); }
 .mq .crumb .sep { margin: 0 0.4rem; opacity: 0.6; }
 .mq .crumb .here { color: var(--mq-muted); }

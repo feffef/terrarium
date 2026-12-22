@@ -367,6 +367,8 @@
 .atlas-relations .kind { font-family: var(--atlas-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--atlas-muted); padding-top: 0.15rem; }
 .atlas-relations .who { font-family: var(--atlas-display); font-style: italic; text-decoration: none; color: var(--atlas-ink); }
 .atlas-relations .who:hover { color: var(--biome-accent); }
+/* A 24px tap height that moves nothing (#3971). */
+.atlas-relations a.who { display: inline-block; padding-block: 4px; margin-block: -4px; }
 .atlas-relations .who .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.4ch; vertical-align: baseline; }
 .atlas-relations .rel-note { color: var(--atlas-muted); font-size: 0.92rem; }
 .atlas-relations .empty { color: var(--atlas-muted); font-style: italic; }
@@ -388,7 +390,9 @@
 .atlas-log-more { margin: 0; padding: 0.7rem 0 0; border-top: 1px solid var(--atlas-line); font-family: var(--atlas-data); font-size: 0.74rem; color: var(--atlas-muted); max-width: 34rem; line-height: 1.6; }
 /* The honest-count note's own reveal control (#450) — set in the note's type, so
    the count and the affordance read as one sentence. */
-.atlas-log-toggle { display: inline; margin-left: 0.4rem; padding: 0; background: none; border: 0; font: inherit; color: var(--biome-accent); border-bottom: 1px solid currentcolor; cursor: pointer; }
+.atlas-log-toggle { display: inline; position: relative; margin-left: 0.4rem; padding: 0; background: none; border: 0; font: inherit; color: var(--biome-accent); border-bottom: 1px solid currentcolor; cursor: pointer; }
+/* A 24px tap height; padding would push the underline, its border, down (#3971). */
+.atlas-log-toggle::before { content: ''; position: absolute; inset: -4px 0; }
 .atlas-log-toggle:hover { color: var(--atlas-ink); }
 .atlas-log-toggle:focus-visible { outline: 2px solid var(--biome-accent); outline-offset: 3px; border-radius: 2px; }
 

@@ -376,7 +376,7 @@ export function glassboxGlossaryWords(projectRoot = root): string[] {
   return [...new Set([...headings, ...names])].filter((w) => w && w !== w.toUpperCase() && !properNouns.has(w))
 }
 
-/** Each glossary word written capitalised mid-sentence in a body line's prose. Code, links, quotes and italic titles are skipped
+/** Each glossary word written capitalised mid-sentence in a body line's prose, headings included. Code, links, quotes and italic titles are skipped
  *  so a name that must keep its capital can wear one (writing-pages.md, Check). A `:term[…]` shows its text, so it is checked. */
 export function glassboxCapitalisedTerms(body: string, words: string[]): string[] {
   const found: string[] = []
@@ -384,12 +384,12 @@ export function glassboxCapitalisedTerms(body: string, words: string[]): string[
   let inBlock = false
   for (const line of readBody(body).prose.split('\n')) {
     if (line.startsWith('::')) inBlock = line.trim() !== '::'
-    if (inBlock || line.startsWith('::') || !line.trim() || /^#{1,6} /.test(line)) continue
+    if (inBlock || line.startsWith('::') || !line.trim()) continue
     const text = line.replace(/:file\[[^\]]*\](\{[^}]*\})?/g, '').replace(/:term\[([^\]]*)\](\{[^}]*\})?/g, '$1').replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/"[^"\n]*"/g, '').replace(/(?<![*\w])\*(?!\*)[^*\n]+\*(?![*\w])/g, '')
     for (const re of patterns) {
       for (const m of text.matchAll(re)) {
         if (m[0][0] === m[0][0]!.toLowerCase()) continue
-        const before = text.slice(0, m.index).replace(/^[\s>*\-\d.)]+|\*+|_/g, '').trim()
+        const before = text.slice(0, m.index).replace(/^[\s>#*\-\d.)]+|\*+|_/g, '').trim()
         if (!before || /[.!?]["')\]]*$/.test(before)) continue
         found.push(`${glassboxTermCaseWarning}: "${m[0]}" in: ${line.trim().slice(0, 100)}`)
       }

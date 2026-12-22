@@ -71,4 +71,7 @@ button[aria-expanded='true'] { color: var(--gb-accent); }
 .lesson span { color: var(--gb-muted); }
 .lesson span::after { content: ' · '; }
 .lesson a { color: var(--gb-ink); text-decoration: none; }
+/* In a list, the whole chip, label included, taps its link (#3971). */
+li .lesson { position: relative; min-height: 22px; }
+li .lesson a::before { content: ''; position: absolute; inset: -1px; }
 </style>
