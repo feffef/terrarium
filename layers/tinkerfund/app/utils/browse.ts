@@ -278,6 +278,7 @@ export const TINKERFUND_RECOMMENDATIONS = {
   also: 'Backers also backed',
   more: 'More from this category',
   similar: 'More like this',
+  live: 'Live now',
 } as const
 
 const RECOMMENDED = 4
@@ -307,8 +308,12 @@ export function tinkerfundRecommendations<T extends TinkerfundListing>(listings:
 }
 
 /** The Cart's one row: what its Campaigns' Backers also backed, else more
- *  from their categories; never what the Cart already holds. */
+ *  from their categories; never what the Cart already holds. An empty Cart
+ *  gets Live Campaigns, as a way on from a dead end (issue #3927). */
 export function tinkerfundCartRecommendations<T extends TinkerfundListing>(listings: T[], inCart: string[]) {
+  if (!inCart.length) {
+    return { title: TINKERFUND_RECOMMENDATIONS.live, cards: recommend(listings.filter((l) => l.status.state === 'live')) }
+  }
   const held = tinkerfundBySlug(listings, inCart)
   const fresh = (l: T) => !held.includes(l)
   const also = liveFirst(tinkerfundBySlug(listings, held.flatMap((l) => l.alsoBacked ?? [])).filter(fresh)).slice(0, RECOMMENDED)

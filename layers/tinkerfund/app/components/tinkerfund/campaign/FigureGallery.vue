@@ -58,4 +58,8 @@ button {
   cursor: pointer;
 }
 button[aria-pressed='true'] { border-color: var(--tf-ink); }
+/* Phones get one sideways row; the padding keeps the focus ring unclipped. */
+@media (max-width: 719px) {
+  .thumbs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84px; overflow-x: auto; margin: -4px; padding: 4px; }
+}
 </style>

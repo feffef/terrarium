@@ -272,7 +272,15 @@ describe('recommendations (issue #1387)', () => {
     const fallback = tinkerfundCartRecommendations(listings, ['rock', 'pea', 'lonely'])
     expect(fallback.title).toBe('More like this')
     expect(titles(fallback.cards)).toEqual(['plate', 'mug', 'knife', 'cup'])
-    expect(tinkerfundCartRecommendations(listings, []).cards).toEqual([])
+  })
+
+  it('offers the four Live Campaigns ending soonest to an empty Cart, and no others', () => {
+    const empty = tinkerfundCartRecommendations(listings, [])
+    expect(empty.title).toBe('Live now')
+    expect(titles(empty.cards)).toEqual(['plate', 'mug', 'rock', 'knife'])
+    // Upcoming and Ended ones don't fill the row when fewer than four are Live.
+    const few = listings.filter((l) => ['mug', 'pea', 'fork'].includes(l.title))
+    expect(titles(tinkerfundCartRecommendations(few, []).cards)).toEqual(['mug'])
   })
 })
 
