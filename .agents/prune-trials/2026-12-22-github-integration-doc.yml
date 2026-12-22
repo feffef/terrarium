@@ -1,7 +1,7 @@
 problem: >
   docs/agents/github-integration.md (1383 words) carried long restatements and
   incident wording around its GitHub tool traps. Plain rewrite, every rule and
-  heading kept (35 lines added, 45 deleted, before review fixes put a few details back; the numstat is in the PR). Chosen after the criterion-1 search
+  heading kept (38 lines added, 45 deleted; 1383 words became 1296). Chosen after the criterion-1 search
   subagent this run (tracker issue bodies, whole instruction corpus) found only
   candidates pruned and held within the last 10 days (glassbox-curate steps 7-8,
   frictions-to-fixes sections 2-3) or under 200 removable words (log-session
