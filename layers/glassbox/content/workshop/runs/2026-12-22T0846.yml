@@ -1,0 +1,21 @@
+session: session_013zxzeSiKLrgEqV7dHFDzTY
+mode: autonomous
+focus: "Stale or missing, skip links (bypass blocks): no page taught the link that shows only on keyboard focus and jumps past repeated navigation, as Glass Box's and Tinkerfund's do. It was the only item on the memory page and no open PR touched Glass Box. It needs a new Lesson, so its PR waits for the owner (rule 6)."
+writer: yes
+changes:
+  - "web-standards/34.skip-links | New Lesson: WCAG 2.4.1 Bypass Blocks and technique G1, hiding the link off-screen not with display none or visibility hidden (run in Chromium: Tab skips both), what focus does after the jump with and without tabindex -1 (run), landmarks and headings as other sufficient techniques, Glass Box's two links (lessons and the notebook) with their theme rules and e2e test, Tinkerfund's link, no tenant asked for one and no test covers Tinkerfund's, Glass Box's main wrapping its sidebar, outline none on the target, a Try it that was run. Placed in Web standards at 34 (waits for the owner, rule 6). The claim check found one wrong sentence (the Tab order of the sidebar, brand and menu button), one unsupported one (a long run of links on the notebook) and one too strong (the browser plugin for landmarks), all fixed by the smallest correction with no second claim check; it also moved a stray file citation after the sentence it belongs to. The code review then led to a reworded third Why bullet, the lede's 'main content' widened to 'content' (the notebook link goes to a heading), a pointer to Scrollable regions' focus ring and the new row second in ARIA's Where next; a second claim check of those sentences found one clause too strong ('a mouse user never sees it'), now narrowed. The fresh reader's wishes done: WCAG defined, the notebook introduced. Not done: Try it before In Terrarium (the contract fixes the order), a rule for which tabindex to pick and a Why alternative (no source states one), moving the watch items to an issue (they are consequences for a reader), a Where next reason per row (the contract has bare rows) | the memory page's gap: no page taught skip links"
+  - "web-standards/30.aria | Where next swaps the Linting row for the new Lesson | skip links are a keyboard-access neighbour; the page links nothing about linting"
+  - "web-standards/32.scrollable-regions | Where next lists the new Lesson | focus for keyboard users is the shared concept"
+  - "workshop/pages/index | The skip-links gap and its now-empty Stale or missing heading deleted; a soft decision on the new page's place added | solved"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/32.scrollable-regions
+  - web-standards/35.web-storage
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - verification/40.testing
+  - verification/80.headless-browser-checks
