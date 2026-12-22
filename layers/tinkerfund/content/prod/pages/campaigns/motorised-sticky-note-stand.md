@@ -257,3 +257,9 @@ a device that will be bumped.
 A cable management channel runs the length of the arm. The stand is powered
 over USB-C and has no other cable, so the channel is currently empty. The
 Inventor left it in for the day that changes.
+
+## Risks and challenges
+
+- A note that is always at eye level is hard to ignore. So is what it says.
+- The stand will follow a blank note with the same dedication as an urgent one.
+- Colleagues may write on the note. The stand has no way of checking.

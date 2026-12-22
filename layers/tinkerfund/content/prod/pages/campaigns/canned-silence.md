@@ -236,3 +236,10 @@ The first run is three rooms: a municipal library, the stairwell of a 1960s
 block and a church on a Monday. A field after snowfall is the first stretch
 goal, at €18,000. The Anechoic edition is limited to forty jars and is the
 quietest room we have been able to book.
+
+## Risks and challenges
+
+- Curiosity is the main threat to the contents. No lid can be rated against it.
+- An opened jar and a sealed one look much alike to guests. Please keep track.
+- The room you open it in may already be quiet. This makes results hard to
+  judge.

@@ -237,3 +237,9 @@ several more bars; it is rated for up to 30 before the seal is retired.
 
 The dish and one insert ship worldwide. A spare insert ships with a Pledge
 and is not sold on its own to a new backer, since it needs a dish to read it.
+
+## Risks and challenges
+
+- A bar dropped in the shower earns that distance the same as any other.
+- Competitive households may get through soap unusually fast.
+- The bar travels a long way and arrives nowhere. We cannot change this.

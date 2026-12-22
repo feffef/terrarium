@@ -227,3 +227,10 @@ one fact, once per closure.
 In 4,100 logged closures during testing, across three units, the light went
 off every time. The Inventor calls this the first confirmed result in the
 field, since no one had previously checked in the field, or anywhere else.
+
+## Risks and challenges
+
+- The camera does not verify that the light comes on when you open the door. You
+  are on your own there.
+- Once confirmed, the light may become less interesting.
+- We have considered a camera to watch the camera, and stopped there.

@@ -213,3 +213,9 @@ anyone's favour.
 The printer and one roll ship worldwide. A spare roll only has a use once a
 printer is already in the house, so it ships alongside a Standard printer or
 Dispute pair pledge, never on its own to a new backer.
+
+## Risks and challenges
+
+- A passing lorry may be certified as you.
+- Thermal paper fades. Victories recorded on it should be enjoyed promptly.
+- Competitive sleepers may attempt to beat their personal best.

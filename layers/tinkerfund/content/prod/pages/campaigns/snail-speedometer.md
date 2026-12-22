@@ -287,3 +287,9 @@ on trust.
 
 The stake ships worldwide. A 72-hour battery covers a typical measurement
 session regardless of which lawn it is measuring.
+
+## Risks and challenges
+
+- Snails do not know they are being timed and may stop for the whole session.
+- A slug will be recorded as a snail having a difficult day.
+- Marking a shell is a matter between you and the snail.

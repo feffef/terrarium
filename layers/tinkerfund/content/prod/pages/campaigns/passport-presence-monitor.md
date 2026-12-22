@@ -204,3 +204,8 @@ anything else.
 At €22,000 every Reward gains a second tag, for the boarding pass. The
 monitor alternates between the two and confirms each every three minutes.
 At €30,000 each monitor ships in a felt pouch cut to its exact size.
+
+## Risks and challenges
+
+- A flat cell and a missing passport feel exactly the same.
+- The monitor cannot confirm that the passport is yours, or in date.

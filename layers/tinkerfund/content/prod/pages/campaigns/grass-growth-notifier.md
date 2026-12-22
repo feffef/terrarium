@@ -277,3 +277,9 @@ notifications follow until the blade begins growing again.
 
 Every Pledge has shipped, including the Garden Sets, each paired to its
 app account and tested against a blade before packing.
+
+## Risks and challenges
+
+- The stake follows one blade. If that blade is eaten, progress will stall.
+- The rest of the lawn is unmonitored and may be growing at any rate it likes.
+- Waiting for the next notification is not a hobby we can recommend.

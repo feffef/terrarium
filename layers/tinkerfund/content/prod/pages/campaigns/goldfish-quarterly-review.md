@@ -216,3 +216,9 @@ a digital Reward and ships nowhere, for a household that already owns a
 compatible camera. The printed binder and desk nameplate ship with the next
 scheduled delivery; the second-fish tracking licence is a digital Add-on and
 ships nowhere.
+
+## Risks and challenges
+
+- The fish has not agreed to its objectives and cannot be asked to sign them.
+- Two fish of one colour may share a single performance. Neither will object.
+- Owners may start to judge their own week against the fish's. We advise not.

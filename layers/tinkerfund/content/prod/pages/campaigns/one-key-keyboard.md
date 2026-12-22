@@ -252,3 +252,8 @@ normal pace is roughly one working lifetime of agreeing to things.
 Production samples have passed drop, cable-pull and spill testing. The goal
 is close. If it is reached before the deadline, manufacturing begins the
 following week.
+
+## Risks and challenges
+
+- There is no undo. There is nowhere to put it.
+- A resting elbow can confirm almost anything.

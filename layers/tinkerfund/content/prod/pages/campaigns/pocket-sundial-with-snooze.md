@@ -241,3 +241,9 @@ is out.
 ## Delivered
 
 Every Pledge has shipped. Thank you for your patience with the brass.
+
+## Risks and challenges
+
+- Cloud can extend a snooze well past the advertised nine minutes.
+- Checking the time means going outside, which may be what you were avoiding.
+- Employers do not generally recognise the snooze.

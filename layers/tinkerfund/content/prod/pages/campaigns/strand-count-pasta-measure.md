@@ -237,3 +237,10 @@ resolution.
 The first units shipped roughly two months after the Campaign closed its
 books, once two factory runs cleared calibration on all fourteen shapes
 without a strand-count outside tolerance.
+
+## Risks and challenges
+
+- Knowing how many strands you have eaten may affect your enjoyment of them.
+- Cooked pasta weighs more. Weigh it late and you will be credited with strands
+  you never had.
+- A shape outside the fourteen will be counted as whichever one you select.

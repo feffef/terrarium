@@ -206,3 +206,9 @@ knowing about it.
 The Pausable Hourglass is offered in 3, 10 and 30 minutes, in a walnut or oak
 frame. A 60-minute glass needs a taller frame and a second blowing mould, and
 is the stretch goal at €20,000.
+
+## Risks and challenges
+
+- A paused glass may be forgotten, along with whatever it was timing.
+- The valve stops the sand. It does not stop the egg.
+- Chairs of meetings may use it to make the meeting longer.

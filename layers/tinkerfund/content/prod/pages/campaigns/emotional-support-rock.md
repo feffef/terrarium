@@ -205,3 +205,9 @@ Known issues: none. Version 1.0 ships with every rock.
 ## Launching soon
 
 The Campaign opens in a few days. Follow it to be told when it does.
+
+## Risks and challenges
+
+- An update may change how the support feels. Rolling back a rock is not simple.
+- A visitor may move the rock to the garden, out of range of your Wi-Fi.
+- The support is emotional only. Do not stand on the rock.
