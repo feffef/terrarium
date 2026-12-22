@@ -1,0 +1,290 @@
+schemaVersion: 1
+session: session_013zxzeQKa53p4z979XbSmDY
+startedAt: 2026-12-22T04:02:41Z
+endedAt: 2026-12-22T04:07:25Z
+kind: autonomous
+goal: Daily audit of the repo's live docs for drift and contradiction
+status: completed
+outcome: "No PR: the only fixable findings sit in text covered by open prune trials"
+summary: "Scheduled audit-docs run, no human prompts. Three reviewers (Freshness, Single-home, Coherence) returned three findings; a checker confirmed them. Finding 1 (pr-workflow.md step 5 omits merge-pr.ts's close-session refusal, and the script header omits it too) was CONFIRMED-BUT; the other two (clear-backlog SKILL.md, a garbled parenthetical and a warnings-relay tension) were CONFIRMED-BUT with unverified or rule-changing rewrites. All three sit in files covered by open prune trials with no waiver, so ADR-0027 forbids rewording them. I applied the pr-workflow.md edit, then reverted it on finding the trial, and opened no PR. Verdicts: CONFIRMED 0, CONFIRMED-BUT 3, WRONG 0. Open for the owner or the trial's judge: add the close-session refusal to pr-workflow.md step 5 and the merge-pr.ts header once the trial is judged or waived; clear the garbled parenthetical in clear-backlog SKILL.md section 4."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (read before editing)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: docs/agents/mdc-when-to-use.md
+    reason: (no reason given)
+  - path: docs/agents/verifying-ui-changes.md
+    reason: (no reason given)
+  - path: docs/research/nuxt-content-review-grounding.md
+    reason: (no reason given)
+  - path: docs/research/making-repo-public.md
+    reason: (no reason given)
+  - path: docs/research/github-branch-protection-vs-autonomous-log-commits.md
+    reason: (no reason given)
+  - path: docs/research/content-client-queries-without-wasm.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: audit-docs
+    reason: the scheduled task itself
+  - name: dispatch-subagents
+    reason: briefed three reviewers and a checker
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Edited pr-workflow.md before checking which open prune trials cover it; had to revert after a hook pointed to ADR-0027.
+    solution: In audit-docs section 4, tell the fixer to grep .agents/prune-trials/*.yml territory paths before each edit, or have checkers flag trial coverage.
+    severity: minor
+  - description: Reviewer briefs listed trial coverage only loosely; reviewer C reported on a trial-covered file and the checker had to catch it, wasting a finding.
+    solution: Have the audit-docs step print the trial territory paths and paste them into every reviewer brief, as it does for files read.
+    severity: nit
+  - description: Reviewers read few files (B and C left most Skills and journal pages unread), so the audit's coverage was thin and its result a weak signal.
+    solution: Split reviewer scope by file list from the audit script, not by lens only.
+    severity: minor
+durationSec: 283
+models:
+  claude-sonnet-5-5: 40
+toolCounts:
+  Read: 3
+  Bash: 12
+  Skill: 3
+  Agent: 4
+  Edit: 1
+  PushNotification: 1
+filesEdited:
+  - docs/agents/pr-workflow.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0027.md
+adrHints:
+  - adr: 27
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/clear-backlog/SKILL.md
+  - docs/agents/guards.md
+  - docs/agents/mdc-when-to-use.md
+  - docs/agents/verifying-ui-changes.md
+  - docs/research/nuxt-content-review-grounding.md
+  - docs/research/making-repo-public.md
+  - docs/research/github-branch-protection-vs-autonomous-log-commits.md
+  - docs/research/content-client-queries-without-wasm.md
+  - .agents/skills/log-session/SKILL.md
+  - .agents/skills/harvest/SKILL.md
+  - .agents/skills/dispatch-subagents/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0027-prune-trials.md
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: missed
+        why: "late: edited covered pr-workflow.md before reading trial list"
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: scheduled run limited to Skill scope
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0014.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: "Audit docs: Freshness"
+    durationSec: 46
+    toolCalls: 9
+    modelCalls: 9
+    tokenShare: 16.5
+  - type: general-purpose
+    task: "Audit docs: Single-home"
+    durationSec: 48
+    toolCalls: 9
+    modelCalls: 9
+    tokenShare: 17.5
+  - type: general-purpose
+    task: "Audit docs: Coherence"
+    durationSec: 71
+    toolCalls: 12
+    modelCalls: 11
+    tokenShare: 21.1
+  - type: general-purpose
+    task: Fact-check audit findings
+    durationSec: 31
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 11.8
+gitBranch: claude/festive-mayer-g3p1z6
+entrypoint: remote_trigger
+cliVersion: 2.1.354
+trigger: audit-docs
+landedBy: Stop
