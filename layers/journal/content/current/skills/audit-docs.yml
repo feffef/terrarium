@@ -5,8 +5,8 @@ gist: Sweeps the docs for outdated, confusing, or duplicated writing.
 role: >-
   The prose counterpart to `audit-skills`: an autonomous sweep of every live
   doc and Skill against the code. It fact-checks each finding, fixes it, and
-  self-merges its gated PR on green (ADR-0003/0004); a factual conflict it
-  cannot settle becomes an issue, and a Human-only edit a human-merged PR.
+  self-merges its gated PR on green (ADR-0003/0004); a confirmed finding it
+  leaves unfixed becomes an issue, and a Human-only edit a human-merged PR.
 watchFor:
   - "The Covered line lists only areas the reviewers read in full."
   - "No merged fix dropped a rule, condition or exception the old text held."
