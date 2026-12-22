@@ -2,7 +2,8 @@ name: routine-skill-not-model-invocable
 surface: safe
 summary: A scheduled run could not start because the Skill tool refuses a Skill marked disable-model-invocation, so the Routine did nothing until the owner typed the command.
 cause: "A Routine's prompt asks the session to invoke a Skill (frictions-to-fixes) whose frontmatter sets disable-model-invocation, so the Skill tool refuses it and nobody is there to type the slash command. Signals: 'the Skill tool refuses', 'disable-model-invocation', 'Routine did nothing until the owner typed the command'."
-status: open
+status: tracked
+ref: "#4260 (open: scheduled run could not start, Skill tool refused disable-model-invocation, a repeat of #999 and #1018)"
 occurrences:
   - session: session_013zxzeSvXp1sJtLMEqqLnW2
     date: "2026-12-21"
