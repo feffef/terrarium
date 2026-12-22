@@ -131,6 +131,27 @@ describe('L2 smoke render', async () => {
         // The --tf-* tokens resolve inside the tile only (theme.css's `.tf-tokens`).
         expect(await tile.evaluate((el) => getComputedStyle(el).getPropertyValue('--tf-accent'))).not.toBe('')
         expect(await page.locator('.root').evaluate((el) => getComputedStyle(el).getPropertyValue('--tf-accent'))).toBe('')
+        const shown = (await campaign.locator('.campaign-desc').textContent())!.trim()
+        await page.goto(url((await campaign.getAttribute('href'))!), { waitUntil: 'hydration' })
+        expect(shown).toBe(await page.locator('meta[name="description"]').getAttribute('content'))
+      } finally {
+        await page.close()
+      }
+    })
+
+    it('describes the Specimen of the day, its description opening with the common name', async () => {
+      const page = await createPage()
+      try {
+        await page.goto(url('/'), { waitUntil: 'hydration' })
+        const card = page.locator('.tile--atlas a.specimen')
+        const desc = card.locator('.specimen-desc')
+        const shown = (await desc.textContent())!.trim()
+        expect(await desc.evaluate((el) => getComputedStyle(el, '::first-letter').textTransform)).toBe('uppercase')
+        // The Specimen page's meta description is its common name.
+        await page.goto(url((await card.getAttribute('href'))!), { waitUntil: 'hydration' })
+        const common = (await page.locator('meta[name="description"]').getAttribute('content'))!
+        expect(shown.startsWith(common)).toBe(true)
+        expect(shown.length).toBeGreaterThan(common.length)
       } finally {
         await page.close()
       }
