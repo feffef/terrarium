@@ -1,7 +1,7 @@
 schemaVersion: 1
 session: session_013zxzePjrYQaTRmHUNgtpMM
 startedAt: 2026-12-22T15:24:18Z
-endedAt: 2026-12-22T16:29:27Z
+endedAt: 2026-12-22T16:35:08Z
 kind: interactive
 goal: Build all open Seedlings with clear-backlog
 status: in-review
@@ -14,6 +14,7 @@ prs:
   - "4288"
   - "4289"
   - "4290"
+  - "4291"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (read before editing)
@@ -262,11 +263,14 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-1, /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-6, /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-7, /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-9"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 3909
+  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-6, /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-7, /home/user/terrarium/.claude/worktrees/wf_1488279d-d8b-9"
+    solution: Push each, or remove it if its work is meant to be dropped.
+    severity: minor
+durationSec: 4250
 models:
-  claude-sonnet-5-6: 309
+  claude-sonnet-5-6: 333
 toolCounts:
-  Bash: 86
+  Bash: 92
   Workflow: 4
   Read: 13
   ToolSearch: 2
@@ -274,11 +278,11 @@ toolCounts:
   SendUserFile: 2
   MarkChapter: 1
   SendMessage: 35
-  Agent: 15
-  Write: 12
-  Skill: 9
-  mcp__claude-code-remote__subscribe_pr_activity: 6
-  ReadNotifications: 6
+  Agent: 17
+  Write: 15
+  Skill: 11
+  mcp__claude-code-remote__subscribe_pr_activity: 7
+  ReadNotifications: 8
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - docs/agents/git-conventions.md
@@ -858,6 +862,11 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
     reported: []
   - by: general-purpose
     subagent: 16
@@ -871,6 +880,8 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
       - rule: .claude/rules/adr-0027.md
         via: hint
     reported: []
@@ -900,6 +911,34 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
         via: native
         trigger: .agents/skills/code-review/SKILL.md
       - rule: .claude/rules/adr-0005.md
@@ -907,7 +946,7 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 19
+    subagent: 21
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -947,32 +986,6 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: general-purpose
-    subagent: 20
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: general-purpose
-    subagent: 21
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: general-purpose
     subagent: 22
     answered: false
     loads:
@@ -985,8 +998,34 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 23
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 24
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 25
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1012,38 +1051,6 @@ ruleUse:
       - rule: .claude/rules/adr-0029.md
         via: native
         trigger: .claude/rules/adr-0004-human-merge.md
-    reported: []
-  - by: general-purpose
-    subagent: 24
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-    reported: []
-  - by: general-purpose
-    subagent: 25
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: general-purpose
     subagent: 26
@@ -1077,8 +1084,40 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 28
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 29
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 30
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1121,71 +1160,6 @@ ruleUse:
       - rule: .claude/rules/glossary-terms.md
         via: native
         trigger: layers/atlas/GLOSSARY.md
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: docs/adr/0006-runtime-routing-path-prefix.md
-      - rule: .claude/rules/adr-0004-human-merge.md
-        via: native
-        trigger: docs/adr/0006-runtime-routing-path-prefix.md
-    reported: []
-  - by: general-purpose
-    subagent: 29
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 30
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-      - rule: .claude/rules/adr-0021.md
-        via: native
-        trigger: layers/tinkerfund/GLOSSARY.md
-      - rule: .claude/rules/tenant-glossary.md
-        via: native
-        trigger: layers/tinkerfund/GLOSSARY.md
-      - rule: .claude/rules/glossary-terms.md
-        via: native
-        trigger: layers/tinkerfund/GLOSSARY.md
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: docs/agents/git-conventions.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/tenant-layers.md
-        via: native
-        trigger: layers/tinkerfund/app/utils/browse.ts
-      - rule: .claude/rules/ui-verification.md
-        via: native
-        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
-      - rule: .claude/rules/adr-0006.md
-        via: native
-        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
-      - rule: .claude/rules/adr-0016.md
-        via: native
-        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
       - rule: .claude/rules/adr-0030.md
         via: native
         trigger: docs/adr/0006-runtime-routing-path-prefix.md
@@ -1224,6 +1198,71 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/tinkerfund/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/tinkerfund/app/utils/browse.ts
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/tinkerfund/app/pages/t/tinkerfund/[space]/search.vue
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0006-runtime-routing-path-prefix.md
+    reported: []
+  - by: general-purpose
+    subagent: 33
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 34
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
       - rule: .claude/rules/adr-0027.md
         via: native
         trigger: docs/agents/git-conventions.md
@@ -1244,7 +1283,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: general-purpose
-    subagent: 33
+    subagent: 35
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1257,7 +1296,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 34
+    subagent: 36
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1291,7 +1330,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 35
+    subagent: 37
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1352,7 +1391,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 36
+    subagent: 38
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1383,7 +1422,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: general-purpose
-    subagent: 37
+    subagent: 39
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1396,7 +1435,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 38
+    subagent: 40
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1424,7 +1463,7 @@ ruleUse:
         trigger: .agents/skills/implement/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 39
+    subagent: 41
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1461,32 +1500,6 @@ ruleUse:
         trigger: layers/midden/GLOSSARY.md
     reported: []
   - by: general-purpose
-    subagent: 40
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: general-purpose
-    subagent: 41
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 42
     answered: false
     loads:
@@ -1499,7 +1512,7 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
-  - by: workflow-subagent
+  - by: general-purpose
     subagent: 43
     answered: false
     loads:
@@ -1524,8 +1537,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: hint
     reported: []
   - by: workflow-subagent
     subagent: 45
@@ -1553,14 +1564,23 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
+        via: hint
     reported: []
   - by: workflow-subagent
     subagent: 47
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 48
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1579,7 +1599,26 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 48
+    subagent: 49
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 50
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1619,7 +1658,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 49
+    subagent: 51
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1636,32 +1675,6 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/code-review/SKILL.md
-    reported: []
-  - by: workflow-subagent
-    subagent: 50
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 51
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
     reported: []
   - by: workflow-subagent
     subagent: 52
@@ -1675,12 +1688,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 53
@@ -1694,21 +1701,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: docs/agents/git-conventions.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/implement/SKILL.md
-      - rule: .claude/rules/adr-0030.md
-        via: native
-        trigger: docs/adr/0005-skill-model.md
-      - rule: .claude/rules/adr-0004-human-merge.md
-        via: native
-        trigger: docs/adr/0005-skill-model.md
-      - rule: .claude/rules/adr-0029.md
-        via: native
-        trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
     subagent: 54
@@ -1741,6 +1733,21 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/implement/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0005-skill-model.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
     subagent: 56
@@ -1754,6 +1761,12 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 57
@@ -1767,12 +1780,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 58
@@ -1786,12 +1793,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 59
@@ -1805,9 +1806,47 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 60
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 61
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 62
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1858,7 +1897,7 @@ ruleUse:
         trigger: docs/adr/0006-runtime-routing-path-prefix.md
     reported: []
   - by: workflow-subagent
-    subagent: 61
+    subagent: 63
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1877,7 +1916,7 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 62
+    subagent: 64
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1923,7 +1962,7 @@ ruleUse:
         trigger: docs/adr/0006-runtime-routing-path-prefix.md
     reported: []
   - by: workflow-subagent
-    subagent: 63
+    subagent: 65
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1954,7 +1993,7 @@ ruleUse:
         trigger: layers/glassbox/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 64
+    subagent: 66
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -1967,7 +2006,7 @@ ruleUse:
         via: start
     reported: []
   - by: workflow-subagent
-    subagent: 65
+    subagent: 67
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2001,7 +2040,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 66
+    subagent: 68
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2062,7 +2101,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 67
+    subagent: 69
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2093,7 +2132,7 @@ ruleUse:
         trigger: .claude/rules/adr-0004-human-merge.md
     reported: []
   - by: workflow-subagent
-    subagent: 68
+    subagent: 70
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2121,7 +2160,7 @@ ruleUse:
         trigger: .agents/skills/implement/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 69
+    subagent: 71
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2158,33 +2197,33 @@ ruleUse:
         trigger: layers/midden/GLOSSARY.md
     reported: []
   - by: workflow-subagent
-    subagent: 70
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 71
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 72
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 73
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 74
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2203,7 +2242,7 @@ ruleUse:
         trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
-    subagent: 73
+    subagent: 75
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2219,32 +2258,6 @@ ruleUse:
         trigger: docs/agents/git-conventions.md
     reported: []
   - by: workflow-subagent
-    subagent: 74
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
-    subagent: 75
-    answered: false
-    loads:
-      - rule: .claude/rules/adr-0004.md
-        via: start
-      - rule: .claude/rules/adr-0009.md
-        via: start
-      - rule: .claude/rules/adr-0003.md
-        via: start
-      - rule: .claude/rules/adr-0017.md
-        via: start
-    reported: []
-  - by: workflow-subagent
     subagent: 76
     answered: false
     loads:
@@ -2256,12 +2269,6 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
-      - rule: .claude/rules/adr-0027.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
-      - rule: .claude/rules/adr-0005.md
-        via: native
-        trigger: .agents/skills/code-review/SKILL.md
     reported: []
   - by: workflow-subagent
     subagent: 77
@@ -2278,6 +2285,38 @@ ruleUse:
     reported: []
   - by: workflow-subagent
     subagent: 78
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/code-review/SKILL.md
+    reported: []
+  - by: workflow-subagent
+    subagent: 79
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: workflow-subagent
+    subagent: 80
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2319,7 +2358,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 79
+    subagent: 81
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2366,7 +2405,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 80
+    subagent: 82
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2411,7 +2450,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 81
+    subagent: 83
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2462,7 +2501,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 82
+    subagent: 84
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2491,7 +2530,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 83
+    subagent: 85
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2530,7 +2569,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 84
+    subagent: 86
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2579,7 +2618,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 85
+    subagent: 87
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2633,7 +2672,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 86
+    subagent: 88
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2673,7 +2712,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 87
+    subagent: 89
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2704,7 +2743,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 88
+    subagent: 90
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2743,7 +2782,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 89
+    subagent: 91
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2782,7 +2821,7 @@ ruleUse:
         via: hint
     reported: []
   - by: workflow-subagent
-    subagent: 90
+    subagent: 92
     answered: false
     loads:
       - rule: .claude/rules/adr-0004.md
@@ -2923,14 +2962,28 @@ subagents:
   - type: general-purpose
     task: "Gate #4116"
     model: sonnet
-    durationSec: 330
-    toolCalls: 6
-    modelCalls: 4
+    durationSec: 630
+    toolCalls: 9
+    modelCalls: 6
     tokenShare: 0.3
   - type: general-purpose
     task: "Gate #3907"
     model: sonnet
-    durationSec: 341
+    durationSec: 641
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 0.3
+  - type: general-purpose
+    task: "Gate #3972"
+    model: sonnet
+    durationSec: 681
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 0.3
+  - type: general-purpose
+    task: "Gate #4210"
+    model: sonnet
+    durationSec: 702
     toolCalls: 6
     modelCalls: 5
     tokenShare: 0.3
@@ -2961,14 +3014,14 @@ subagents:
     durationSec: 1815
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build claude/seedling-3911-4213-visitor-loop
     model: claude-sonnet-5-6
     durationSec: 159
     toolCalls: 44
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Standards claude/seedling-3972-home-descriptions r2
     model: claude-sonnet-5-6
@@ -2989,21 +3042,21 @@ subagents:
     durationSec: 1811
     toolCalls: 12
     modelCalls: 9
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build claude/seedling-3953-harvest-digest
     model: claude-sonnet-5-6
     durationSec: 154
     toolCalls: 42
     modelCalls: 15
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards claude/seedling-3927-tinkerfund-browsing r1
     model: claude-sonnet-5-6
     durationSec: 1809
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: general-purpose
     task: Spec claude/seedling-3972-home-descriptions r1
     model: claude-sonnet-5-6
@@ -3031,7 +3084,7 @@ subagents:
     durationSec: 710
     toolCalls: 74
     modelCalls: 20
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Standards claude/seedling-4136-doc-fixes r1
     model: claude-sonnet-5-6
@@ -3066,7 +3119,7 @@ subagents:
     durationSec: 848
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: build claude/seedling-3972-home-descriptions
     model: claude-sonnet-5-6
@@ -3080,14 +3133,14 @@ subagents:
     durationSec: 883
     toolCalls: 135
     modelCalls: 31
-    tokenShare: 3.1
+    tokenShare: 3
   - type: workflow-subagent
     task: build claude/seedling-4136-doc-fixes
     model: claude-sonnet-5-6
     durationSec: 138
     toolCalls: 38
     modelCalls: 14
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: general-purpose
     task: Spec claude/seedling-4210-tinkerfund-risks r2
     model: claude-sonnet-5-6
@@ -3171,7 +3224,7 @@ subagents:
     durationSec: 159
     toolCalls: 44
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: Standards claude/seedling-3953-harvest-digest r1
     model: claude-sonnet-5-6
@@ -3206,7 +3259,7 @@ subagents:
     durationSec: 154
     toolCalls: 42
     modelCalls: 15
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Standards claude/seedling-3927-tinkerfund-browsing r1
     model: claude-sonnet-5-6
@@ -3255,7 +3308,7 @@ subagents:
     durationSec: 710
     toolCalls: 74
     modelCalls: 20
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: Standards claude/seedling-4136-doc-fixes r1
     model: claude-sonnet-5-6
@@ -3297,14 +3350,14 @@ subagents:
     durationSec: 883
     toolCalls: 135
     modelCalls: 31
-    tokenShare: 3.1
+    tokenShare: 3
   - type: workflow-subagent
     task: build claude/seedling-4136-doc-fixes
     model: claude-sonnet-5-6
     durationSec: 138
     toolCalls: 38
     modelCalls: 14
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: build claude/seedling-4210-tinkerfund-risks
     model: claude-sonnet-5-6
@@ -3325,7 +3378,7 @@ subagents:
     durationSec: 77
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: Standards claude/seedling-4210-tinkerfund-risks r1
     model: claude-sonnet-5-6
@@ -3388,7 +3441,7 @@ subagents:
     durationSec: 204
     toolCalls: 28
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #3927"
     model: claude-sonnet-5-6
@@ -3437,7 +3490,7 @@ subagents:
     durationSec: 411
     toolCalls: 34
     modelCalls: 15
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #3953"
     model: claude-sonnet-5-6
@@ -3458,7 +3511,7 @@ subagents:
     durationSec: 368
     toolCalls: 39
     modelCalls: 26
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4229"
     model: claude-sonnet-5-6
