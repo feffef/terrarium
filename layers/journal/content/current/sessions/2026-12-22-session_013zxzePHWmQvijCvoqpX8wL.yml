@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePHWmQvijCvoqpX8wL
 startedAt: 2026-12-22T02:07:03Z
-endedAt: 2026-12-22T02:24:14Z
+endedAt: 2026-12-22T02:30:06Z
 kind: autonomous
 goal: "Scheduled run: turn recurring session Frictions into fixes"
 status: in-review
-outcome: Skill-doc fix PR 4263 merged; ledger PR 4264 open and waiting on CI; closing ledger PR still to do
-summary: Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 40 occurrences, opened four ledger entries and ranked candidates. I picked three never-fixed entries and sent them to a design agent. Two became one Sonnet-built doc branch (harvest step 3 stops at the first failed test; audit-skills subagents draft the note), reviewed by code-review and merged as PR 4263 after CI went green. The third (published Blog post fact-check, covered by open Prune Trials) got a dropped-design note, and I filed issue 4262 for the visitor-loop regression. The ledger prune deleted two accepted entries and one tracked entry that other entries cite (the known issue 4119), so I restored all seven deleted entries and their related links before opening ledger PR 4264, which now waits on CI. The closing ledger PR (recording 4263 as a fix) follows once 4264 merges. All of it was agent-initiated under the Skill's own allowance; no human directed any step.
+outcome: Fix PR 4263 and ledger PR 4264 merged; closing ledger PR (records 4263) pushed and gating
+summary: Scheduled frictions-to-fixes run, no human prompt. A survey subagent appended 40 occurrences, opened four ledger entries and ranked candidates. I picked three never-fixed entries and sent them to a design agent. Two became one Sonnet-built doc branch (harvest step 3 stops at the first failed test; audit-skills subagents draft the note), reviewed by code-review and merged as PR 4263. The third (published Blog post fact-check, covered by open Prune Trials) got a dropped-design note, and I filed issue 4262 for the visitor-loop regression. The ledger prune deleted two accepted entries and one tracked entry that other entries cite (the known issue 4119), so I restored all seven deleted entries and their related links, reviewed the final head and merged ledger PR 4264. The closing ledger PR records 4263 as the fix for both entries and waits on its gate. All of it was agent-initiated under the Skill's own allowance; no human directed any step.
 prs:
   - "4263"
   - "4264"
@@ -51,6 +51,10 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/audit-docs/SKILL.md
     reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
 skillsUsed:
   - name: frictions-to-fixes
     reason: the scheduled Skill this run executes
@@ -93,16 +97,16 @@ frictions:
   - description: trial-territory.ts reports a workflow file as covered by a trial through a keyword match though the trial's paths name only SKILL.md; design brief does not say whether keywords count.
     solution: State in design-brief.md that a keyword hit counts as covered only when paths agree, or print the matched field.
     severity: nit
-durationSec: 1031
+durationSec: 1383
 models:
-  claude-sonnet-5-5: 141
+  claude-sonnet-5-5: 174
 toolCounts:
   Read: 6
-  Bash: 44
-  Skill: 7
-  Agent: 8
-  ReadNotifications: 3
-  Write: 6
+  Bash: 57
+  Skill: 8
+  Agent: 10
+  ReadNotifications: 5
+  Write: 9
   SendMessage: 1
   mcp__Claude_Code_Remote__subscribe_pr_activity: 2
 filesEdited:
@@ -110,6 +114,7 @@ filesEdited:
   - .agents/skills/audit-skills/brief.md
   - .agents/skills/audit-skills/SKILL.md
   - layers/journal/content/current/frictions/append-note-length-refusal-rework.yml
+  - layers/journal/content/current/frictions/harvest-dropped-cluster-evidence-cost.yml
   - layers/journal/content/current/frictions/edit-leaves-contradicting-sibling.yml
   - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
   - layers/journal/content/current/frictions/github-mcp-tools-retired.yml
@@ -135,7 +140,6 @@ filesEdited:
   - layers/journal/content/current/frictions/glassbox-curate-steps-skipped.yml
   - layers/journal/content/current/frictions/governing-doc-read-after-draft.yml
   - layers/journal/content/current/frictions/harvest-check-clusters-errors-unclear.yml
-  - layers/journal/content/current/frictions/harvest-dropped-cluster-evidence-cost.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
   - layers/journal/content/current/frictions/ledger-yaml-hand-edit-errors.yml
   - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
@@ -192,6 +196,7 @@ docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
+  - .agents/skills/frictions-to-fixes/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -447,6 +452,54 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey frictions and update ledger
@@ -456,44 +509,56 @@ subagents:
     durationSec: 295
     toolCalls: 24
     modelCalls: 22
-    tokenShare: 16.9
+    tokenShare: 12.9
   - type: general-purpose
     task: Design fixes for three picks
     durationSec: 432
     toolCalls: 16
     modelCalls: 16
-    tokenShare: 9.7
+    tokenShare: 7.5
   - type: general-purpose
     task: Build two Skill doc fixes
     model: sonnet
     durationSec: 380
     toolCalls: 30
     modelCalls: 18
-    tokenShare: 7.5
+    tokenShare: 5.7
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 55
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.7
+    tokenShare: 2.9
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 60
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.5
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of doc fixes
     durationSec: 174
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of doc fixes
     durationSec: 166
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.2
+    tokenShare: 1.7
+  - type: general-purpose
+    task: Standards review of ledger head
+    durationSec: 793
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 4
+  - type: general-purpose
+    task: Spec review of ledger head
+    durationSec: 807
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 4.2
 gitBranch: claude/eager-ptolemy-wbr3be
 entrypoint: remote_trigger
 cliVersion: 2.1.354
