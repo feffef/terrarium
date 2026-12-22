@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePjrYQaTRmHUNgtpMM
 startedAt: 2026-12-22T15:24:18Z
-endedAt: 2026-12-22T16:41:52Z
+endedAt: 2026-12-22T16:46:02Z
 kind: interactive
 goal: Build all open Seedlings with clear-backlog
-status: in-review
-outcome: 13 Seedlings approved by the owner and built on 10 branches; the first PR is open
-summary: "The owner asked for clear-backlog on all open Seedlings (human-instructed). One triage agent per issue re-checked them; the owner had approved them earlier the same day, confirmed those scopes (accepting every pick) and approved six phone samples, asking for thicker lines on the Atlas engravings. Samples are on the pushed throwaway branch prototype/seedling-samples. clear-backlog-build built 10 branches with a fresh Standards and Spec review; fixes, re-checks and gates are running. PR #4285 (the harvest digest shows open Seedlings' idea text, #3953) is open. Nothing was agent-initiated beyond the Skill's own steps."
+status: completed
+outcome: All 13 open Seedlings built, merged and closed in 10 PRs
+summary: "The owner asked for clear-backlog on all open Seedlings (human-instructed), confirmed every scope and approved six phone samples, asking for thicker Atlas engraving lines. All work was owner-approved; none was agent-initiated. Merged: #4285 harvest digest shows idea text (#3953). #4286 Glass Box wording (#4229). #4287 guard examples and merge-diff doc note (#4136). #4288 visitor-loop newest-first and Stores note (#3911, #4213). #4289 bigger tap targets and thicker engravings (#3971, #4020); tap heights outside the Atlas were checked in a browser, not by a spec. #4290 Tinkerfund browsing fixes, empty-Cart suggestions replacing #1387 (#3927). #4291 Midden wording and link labels (#3907). #4292 home cards show descriptions (#3972). #4293 tab titles, focus and code fade (#4116, #4231); a pinned Glass Box page waits for glassbox-update. #4294 risk bullets on 29 Campaigns (#4210)."
 prs:
   - "4285"
   - "4286"
@@ -257,11 +257,35 @@ frictions:
   - description: Stop hook asked to push the throwaway prototype branch while the harness says push only the session branch.
     solution: "clear-backlog section 2: say whether sample branches are pushed."
     severity: nit
-durationSec: 4655
+  - description: A head that only merged main was refused by merge-pr until a reviewer re-read it; four extra resumes.
+    solution: "merge-pr.ts: accept review of the first parent when the merge commit has no combined diff, noting one-sided resolutions."
+    severity: minor
+  - description: close-session had to be re-run after each of ten merges and PR opens, repeating its text and log edits.
+    solution: "clear-backlog section 4: batch merges, or let the hook accept one close after the last merge."
+    severity: moderate
+  - description: merge-pr and log-session removed the worktree the shell stood in, so the next command failed.
+    solution: Run merge-pr with pnpm --dir from the main checkout.
+    severity: nit
+  - description: subscribe_pr_activity failed five times with 'Unable to verify repository access' before succeeding.
+    solution: Retry after a minute.
+    severity: nit
+  - description: "Retro, reviewer: show --cc hides a one-sided merge resolution, so the merge-head re-check proves little."
+    solution: "clear-backlog section 3: review merge heads with a diff against both parents."
+    severity: minor
+  - description: "Retro, builder: 'repeats no joke on the page' did not say comments and updates count; SVG made reads about 198KB."
+    solution: "clear-backlog-build rules(): define a content page as all it renders, read with SVG lines filtered."
+    severity: minor
+  - description: "Retro, reviewers and builders: the git-conventions hint fires late because rules() does not name the doc."
+    solution: "clear-backlog-build rules(): name git-conventions.md."
+    severity: nit
+  - description: A new e2e assertion passed on the old code; only the re-check caught it.
+    solution: "clear-backlog-build rules(): show each new test fails without its fix before review."
+    severity: minor
+durationSec: 4904
 models:
-  claude-sonnet-5-6: 385
+  claude-sonnet-5-6: 418
 toolCounts:
-  Bash: 105
+  Bash: 117
   Workflow: 4
   Read: 13
   ToolSearch: 2
@@ -270,11 +294,12 @@ toolCounts:
   MarkChapter: 1
   SendMessage: 42
   Agent: 17
-  Write: 19
-  Skill: 15
+  Write: 23
+  Skill: 19
   mcp__claude-code-remote__subscribe_pr_activity: 15
-  ReadNotifications: 10
+  ReadNotifications: 12
   mcp__claude-code-remote__send_later: 2
+  mcp__claude-code-remote__delete_trigger: 2
 filesEdited:
   - docs/agents/git-conventions.md
   - docs/agents/guards.md
@@ -527,7 +552,46 @@ ruleUse:
         via: hint
       - rule: .claude/rules/adr-0030.md
         via: hint
-    reported: []
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: clear-backlog opens PRs"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: in-scope
+      - path: .claude/rules/ui-verification.md
+        value: duplicate
+        why: "skill: prototype samples first"
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: in-scope
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: in-scope
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: logged after each merge
   - by: general-purpose
     subagent: 0
     answered: false
@@ -3052,7 +3116,7 @@ subagents:
     durationSec: 2041
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: Spec claude/seedling-3927-tinkerfund-browsing r1
     model: claude-sonnet-5-6
@@ -3143,14 +3207,14 @@ subagents:
     durationSec: 536
     toolCalls: 42
     modelCalls: 18
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: build claude/seedling-4116-4231-titles-focus-fade
     model: claude-sonnet-5-6
     durationSec: 883
     toolCalls: 135
     modelCalls: 31
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: workflow-subagent
     task: build claude/seedling-4136-doc-fixes
     model: claude-sonnet-5-6
@@ -3353,21 +3417,21 @@ subagents:
     durationSec: 38
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: build claude/seedling-3972-home-descriptions
     model: claude-sonnet-5-6
     durationSec: 536
     toolCalls: 42
     modelCalls: 18
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: build claude/seedling-4116-4231-titles-focus-fade
     model: claude-sonnet-5-6
     durationSec: 883
     toolCalls: 135
     modelCalls: 31
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: workflow-subagent
     task: build claude/seedling-4136-doc-fixes
     model: claude-sonnet-5-6
@@ -3430,7 +3494,7 @@ subagents:
     durationSec: 24
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.3
+    tokenShare: 0.2
   - type: workflow-subagent
     task: Standards claude/seedling-4210-tinkerfund-risks r2
     model: claude-sonnet-5-6
@@ -3479,7 +3543,7 @@ subagents:
     durationSec: 190
     toolCalls: 23
     modelCalls: 14
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: workflow-subagent
     task: "triage #4213"
     model: claude-sonnet-5-6
