@@ -63,7 +63,7 @@ next audit's depth target.
 
 Report in under 600 words plus 200 per finding, plus the idea. Give every
 count, id or attribution its source (command or file:line), or mark it
-unverified. Write your draft observation note (`SKILL.md` step 5), 400–480
-words, to `note-<skill>.txt` in your scratchpad subfolder and check it with
+unverified. Write your draft observation note (`SKILL.md` step 5), 450–470
+words without a `Next focus:` line, to `note-<skill>.txt` in your scratchpad subfolder, and check it with
 `wc -w`, the count `append-note.ts` uses. Your report stays short (findings,
 idea, `Focus:` line) plus that file's path.
