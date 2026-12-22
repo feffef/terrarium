@@ -39,10 +39,10 @@ with none, both.
    or `tail`. Redirect `harvest digest --extract <extract.json>` to
    `<scratchpad>/harvest-digest.txt` once and read it all, about 200 lines a
    page (the owner's rulings, every issue title with state and close reason,
-   every Ledger summary, what the last runs dropped; issues closed `completed`
+   every Ledger summary, what the last scheduled runs dropped; issues closed `completed`
    over 30 days ago are left out, `digest --all` adds them), and judge each
-   cluster against it. What a past run dropped stays dropped, on the same test,
-   unless a later session raised it again. A cluster passes when all of these
+   cluster against it. What a past run dropped on `worth`, `unbuilt` or `refuter`
+   stays dropped, unless a later session raised it again. A cluster passes when all of these
    hold:
    - **Worth it.** Say who gains and how often it comes up, from evidence: the
      sessions that hit it, a count you ran, the page it is on. Something new
@@ -121,7 +121,8 @@ with none, both.
    Seedling, titled
    `Seedling: retro ...` and keyed `Harvested: <your session id> retro`
    (`check-body` accepts that key alone), written, checked, posted and verified
-   as in step 5. The rest are Frictions in the session log.
+   as in step 5. One with no place left is a Friction in the session log.
 7. **Close.** Invoke `close-session` once. Its summary counts the clusters
-   checked, passed, refuted and dropped, and names each dropped idea in a few
-   words with the test it failed: the next runs' digest shows it.
+   checked, passed, refuted and dropped, and names each dropped cluster and
+   refuted retro candidate in a few words with the test it failed: the next runs'
+   digest shows it.
