@@ -1,36 +1,157 @@
 schemaVersion: 1
 session: session_013zxzeNjGnCoztrs63Z6NYY
 startedAt: 2026-12-22T15:05:03Z
-endedAt: 2026-12-22T15:06:44Z
-kind: delegated
-goal: Find regularly audited Skills that lack an owner checklist
-status: completed
-outcome: Seven of the 14 Skills in this week's audit scope have no watchFor checklist
-summary: "The owner asked which of our own Skills that audit-skills regularly covers have no watchFor property. Running the audit scorecard for the last 7 days gave 14 Skills due a behaviour check. Comparing them with the Skill Inventory left seven without the property: audit-skills, blog-post, close-session, dispatch-subagents, glassbox-update, log-session and visitor-loop. Human-instructed question only; no repo file was changed."
-prs: []
+endedAt: 2026-12-22T15:31:09Z
+kind: interactive
+goal: Give more Skills an owner checklist for the weekly Skill audit
+status: in-review
+outcome: Checklists added to seven Skills; PR 4280 is open and waiting for CI
+summary: "The owner asked which regularly audited Skills had no watchFor checklist (seven did), then asked for one on dependabot-sweep and, after several rounds, on six more Skills. All 14 items were worded in chat and confirmed by the owner; the build, review and PR #4280 were agent-run. The owner corrected the direction three times: some suggested items were already checked by scripts, the Skills had to be read in full first, and the audit may read git history, not only logs. That last point set the final rule: a checklist item belongs where a failure leaves no trace in a session log. Testing it found a glassbox-update run of 2026-12-03 that pushed two commits to claude/relaxed-einstein-wa09kx and left no PR and no log. That branch is untouched and still open for a decision. visitor-loop, auto-triage and rarely used Skills were left out on purpose. PR #4280 is open and will be merged by the agent once CI is green."
+prs:
+  - "4280"
 docsRead:
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/brief.md
+    reason: (no reason given)
+  - path: .agents/skills/inspect-session/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dependabot-sweep/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-walkthrough/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/atlas-specimen/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/guest-build/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/guest-intake/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/midden-catalogue/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/midden-survey/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/tinkerfund-campaign/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: docs/adr/0022-autonomous-triage-sweep.md
+    reason: (no reason given)
+  - path: .agents/skills/triage/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/adr/0009-session-logs-commit-directly-to-main.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: docs/adr/0023-guest-driven-demo-pipeline.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-docs/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
     reason: (no reason given)
 skillsUsed:
   - name: close-session
     reason: log a question-only session at its end
   - name: log-session
     reason: write the log
+  - name: code-review
+    reason: reviewed both commits before the PR
+  - name: dispatch-subagents
+    reason: read before briefing the four reviewers
 frictions:
   - description: A repo-wide search for watchFor listed dozens of archived session logs, noise for a question about Inventory entries.
     solution: Search only layers/journal/content/current/skills and the audit script.
     severity: nit
-durationSec: 101
+  - description: Suggested checklist items without checking which ones scripts already enforce; the owner had to ask, and one approved dependabot-sweep item turned out mostly redundant.
+    solution: Before proposing a check, grep merge-pr.ts and the gate for an existing one.
+    severity: moderate
+  - description: Recommended checklists for Skills from summaries and searches; the owner had to ask for the full SKILL.md files and related docs, which changed most of the recommendation.
+    solution: Read each SKILL.md in full before judging the Skill.
+    severity: moderate
+  - description: Ruled out Skills because logs can't show their failures, though audit-skills brief.md, already read, sends the audit to git and GitHub; the owner corrected it.
+    solution: Ask what git and GitHub can show before calling a behaviour unverifiable.
+    severity: moderate
+  - description: Skipped the overview read CLAUDE.md asks for before a review that spans several Skills; no known harm.
+    solution: Read layers/glassbox/content/guide/pages/index.md when a question widens to several Skills.
+    severity: nit
+  - description: A shell command ran awk with an empty file variable, waited on stdin and hit the 120s timeout.
+    solution: Check a looked-up path is not empty before passing it to awk.
+    severity: nit
+  - description: The Skill audit's orphan check only finds sessions that merged a PR or filed an issue, so a glassbox-update run that pushed a branch and stopped on 2026-12-03 went unnoticed.
+    solution: List remote branches with unmerged commits, no PR and no session log in scripts/session/audit-skills.ts.
+    severity: minor
+durationSec: 1566
 models:
-  claude-opus-5-6: 12
+  claude-opus-5-6: 142
 toolCounts:
-  Bash: 5
-  Skill: 2
+  Bash: 61
+  Skill: 6
+  Agent: 4
+  Read: 5
+  ToolSearch: 1
+  TaskStop: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  mcp__claude-code-remote__get_session: 1
+filesEdited:
+  - layers/journal/content/current/skills/audit-skills.yml
+  - layers/journal/content/current/skills/blog-post.yml
+  - layers/journal/content/current/skills/close-session.yml
+  - layers/journal/content/current/skills/dependabot-sweep.yml
+  - layers/journal/content/current/skills/dispatch-subagents.yml
+  - layers/journal/content/current/skills/glassbox-update.yml
+  - layers/journal/content/current/skills/log-session.yml
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0015.md
+  - .claude/rules/adr-0022.md
+adrHints:
+  - adr: 15
+    via: path
+    readAfter: true
+    by: main
+docsReadBySubagents:
+  - .agents/skills/audit-docs/SKILL.md
+  - .agents/skills/dispatch-subagents/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -44,29 +165,268 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0005.md
-        via: hint
+        via: native
+        trigger: .agents/skills/glassbox-update/SKILL.md
       - rule: .claude/rules/adr-0015.md
-        via: hint
+        via: native
+        trigger: .agents/skills/audit-skills/brief.md
       - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0015-audit-skills-and-conditional-importance.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/auto-triage/SKILL.md
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
         via: hint
     reported:
       - path: .claude/rules/adr-0009.md
         value: duplicate
         why: "claude-md: close once at the end"
       - path: .claude/rules/adr-0015.md
-        value: in-scope
+        value: steered
+        why: items need owner confirmation
       - path: .claude/rules/adr-0004.md
-        value: unrelated
+        value: duplicate
+        why: "claude-md: gate and review before PR"
       - path: .claude/rules/adr-0003.md
-        value: unrelated
+        value: steered
+        why: held the PR while a question was open
       - path: .claude/rules/adr-0017.md
-        value: unrelated
+        value: in-scope
       - path: .claude/rules/adr-0005.md
         value: unrelated
       - path: .claude/rules/adr-0027.md
-        value: unrelated
+        value: steered
+        why: left out checker passes, under trial
       - path: .agents/skills/audit-skills/SKILL.md
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/adr-0002.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/data-shapes.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0023.md
+        value: unrelated
+      - path: .agents/skills/audit-skills/brief.md
+      - path: .agents/skills/blog-post/SKILL.md
+      - path: .agents/skills/auto-triage/SKILL.md
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Standards review of checklist diff
+    durationSec: 385
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 4
+  - type: general-purpose
+    task: Spec review of checklist diff
+    durationSec: 384
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 4.2
+  - type: general-purpose
+    task: Standards review of watchFor lists
+    durationSec: 1154
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 7.7
+  - type: general-purpose
+    task: Spec review of watchFor lists
+    durationSec: 1160
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 7.2
 gitBranch: claude/stoic-hamilton-qb4656
 entrypoint: remote_mobile
 cliVersion: 2.1.355
+ideas:
+  - Have scripts/session/audit-skills.ts list every remote branch whose commits are not on main, have no PR and name a session without a log, so a run that stops early is found by the scorecard instead of a checklist item.
 landedBy: Stop
