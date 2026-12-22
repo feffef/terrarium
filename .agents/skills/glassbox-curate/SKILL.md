@@ -258,7 +258,7 @@ Go through each PR you opened in this session that is still open:
   waits for the owner, leave it open for a human merge.
 - **Checks red:** if the cause is in your change, fix it on its branch, review
   the fix (`pr-workflow.md`, "Review before opening the PR", step 4),
-  claim-check its guide lines as in step 7.4 and push.
+  claim-check the guide lines it changed (step 6.1) and push.
   If the cause isn't yours, leave it open for a human and name it in your final
   message.
 - **No checks appear:** it likely has a merge conflict. Merge `origin/main` into
