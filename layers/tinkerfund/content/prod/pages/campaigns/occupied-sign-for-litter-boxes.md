@@ -251,3 +251,8 @@ audience.
 
 The Occupied Sign and the two-sign pack ship to any of the three zones. The
 placement and care guide is a digital Reward and ships nowhere.
+
+## Risks and challenges
+
+- A cat that naps in the box will hold the sign at OCCUPIED for the duration.
+- Guests may take the sign to refer to the bathroom, and wait.

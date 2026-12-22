@@ -258,3 +258,8 @@ Both shells ship in charcoal or ivory. At €40,000 a third shell colour,
 signal orange, was unlocked for both the outer and inner case; it is
 available now on the Backup Suitcase Reward. At €50,000 a zip divider was
 added inside the inner case, sized for one pair of shoes, sole down.
+
+## Risks and challenges
+
+- The inner case has no backup. We have chosen not to discuss this with it.
+- Owners of two identical suitcases may forget which one they have lost.

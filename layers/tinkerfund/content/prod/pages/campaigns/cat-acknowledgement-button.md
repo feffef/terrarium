@@ -191,3 +191,10 @@ recorded both presses as valid and has proposed no change to the design.
 
 The button ships domestic only. No zone beyond it was added, on the grounds
 that a longer supply chain was not the constraint here.
+
+## Risks and challenges
+
+- Your cat may hear you and decline to comment. The button cannot tell this
+  apart from not hearing you.
+- You may check the counter more often than the cat has any reason to.
+- The adhesive pad keeps the button in place. It cannot do the same for the cat.

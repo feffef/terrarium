@@ -272,3 +272,9 @@ gap.
 
 The umbrella ships within Europe only. Outside Europe we cannot yet confirm
 that it rains in the same way.
+
+## Risks and challenges
+
+- The umbrella offers no view on tomorrow and will not be drawn on it.
+- A lawn sprinkler may qualify as rain. The umbrella sees no difference.
+- A flat phone leaves you with only the older methods of noticing.

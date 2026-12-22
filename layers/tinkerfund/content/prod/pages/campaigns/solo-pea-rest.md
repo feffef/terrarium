@@ -207,3 +207,9 @@ safe and stackable.
 
 A rest for several peas was considered and rejected. Peas kept together tend
 to roll. A single pea, properly seated, does not.
+
+## Risks and challenges
+
+- The pea may be fine where it is.
+- We have only tested with one pea. A second pea would void the premise.
+- Production depends on a single supplier of very small edges.

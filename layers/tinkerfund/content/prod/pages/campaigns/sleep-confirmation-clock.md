@@ -218,3 +218,9 @@ Tomasz Wróbel is the optics technician in Wrocław behind the Automatic Sheep
 Counter. That clock counts sheep all night and prints a total. Backers keep
 asking a different question: whether they slept at all. This is his answer
 to that question, not an upgrade to the old one.
+
+## Risks and challenges
+
+- A night spent on the sofa will not be confirmed, whatever you recall of it.
+- Two sleepers on one mattress must share a single verdict between them.
+- A verdict of Not Asleep may keep you awake the following night.

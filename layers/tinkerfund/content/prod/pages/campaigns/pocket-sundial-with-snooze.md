@@ -241,3 +241,9 @@ is out.
 ## Delivered
 
 Every Pledge has shipped. Thank you for your patience with the brass.
+
+## Risks and challenges
+
+- Holidays south of 35° N fall outside the dial's area of responsibility.
+- Checking the time means going outside, which may be what you were avoiding.
+- Employers do not generally recognise the snooze.

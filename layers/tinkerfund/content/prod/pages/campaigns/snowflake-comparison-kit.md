@@ -182,3 +182,10 @@ photograph both fields before they melt.
 The Observatory pair is for two observers in the same snowfall. Flakes cannot
 be compared between gardens, since neither survives the walk. Each observer
 keeps their own log book; results are combined at the end of the season.
+
+## Risks and challenges
+
+- We cannot promise snow.
+- Excitement is warm. Do not breathe on the evidence.
+- A match would overturn a very old claim. We are not prepared for the
+  attention.

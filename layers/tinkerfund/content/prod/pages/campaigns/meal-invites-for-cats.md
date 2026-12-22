@@ -248,3 +248,9 @@ subject line.
 
 The feeder ships worldwide. The second calendar account is a digital Reward
 and ships nowhere, since a calendar account has no address to send it to.
+
+## Risks and challenges
+
+- An invitation implies the meal could be rescheduled. Do not let the cat learn
+  this.
+- A cat that removes its collar has, for our purposes, declined.

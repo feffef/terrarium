@@ -227,3 +227,10 @@ its own.
 Tomasz Wróbel is an optics technician in Wrocław. He built the first
 prototype after losing count on the fourth night of trying to fall asleep the
 old way.
+
+## Risks and challenges
+
+- Some sleepers may start checking the counter's arithmetic. We advise against
+  it.
+- The sheep are projected, not housed. We cannot say where they go afterwards.
+- A ceiling with exposed beams may present the flock with obstacles.

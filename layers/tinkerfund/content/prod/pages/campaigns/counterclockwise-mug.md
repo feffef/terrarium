@@ -272,3 +272,9 @@ There is nothing to set up: fill the mug and it begins.
 
 Tooling for the stoneware body is complete. The drive has passed 2,000 hours
 of continuous stirring without a change of direction.
+
+## Risks and challenges
+
+- Your drink may already have been stirred clockwise. We cannot undo this.
+- Southern Hemisphere backers may experience no difference, or all of it.
+- The motor is committed to one direction and does not take feedback.

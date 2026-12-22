@@ -220,3 +220,9 @@ to stand off to the side to find it.
 The Delayed Mirror ships within the domestic zone and Europe only. The glass
 front is 8 mm thick and the unit weighs 24 kg fully assembled; we could not
 find a world-zone courier willing to quote a rate for it.
+
+## Risks and challenges
+
+- Do not shave, tweeze or apply eyeliner by the delayed image.
+- Users may learn to pose three seconds early. We consider this cheating.
+- Anyone who argues in front of the mirror will have to sit through it again.

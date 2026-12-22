@@ -202,3 +202,9 @@ At €30,000 the board gained a Departures mode, selected by a switch on the
 back. It uses the same flaps and the same timetable, offset by the average
 stay of 11 minutes. At €40,000, a two-tone chime will sound before each
 arrival.
+
+## Risks and challenges
+
+- The pigeons have not been sent the timetable.
+- A cat beside the feeder can cancel several services without notice.
+- Households may find themselves apologising to guests for delays.

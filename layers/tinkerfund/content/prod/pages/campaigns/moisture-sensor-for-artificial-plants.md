@@ -293,3 +293,9 @@ by name, as thriving. A plant cannot be marked otherwise from within the app.
 ## Launching soon
 
 The Campaign opens in a few days. Follow it to be told when it does.
+
+## Risks and challenges
+
+- A real plant fitted with the probe will receive no help from it.
+- The housing is rated for splashes, not for a worried relative with a watering
+  can.

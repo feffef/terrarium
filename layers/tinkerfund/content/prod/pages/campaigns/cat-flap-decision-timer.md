@@ -239,3 +239,8 @@ in the indoor direction, which is technically correct.
 
 The frame ships worldwide. The decision log export is a digital Reward and
 ships nowhere, since a spreadsheet has no address to send it to.
+
+## Risks and challenges
+
+- Watching the display may influence the cat. We cannot rule out stalling.
+- The frame records how long the cat took, not what it was weighing up.
