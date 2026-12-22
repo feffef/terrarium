@@ -33,7 +33,7 @@ Skill's argument wins. Otherwise take row
 | 3 | midden | `/t/midden` | `layers/midden/` | |
 | 4 | tinkerfund | `/t/tinkerfund` | `layers/tinkerfund/` | |
 | 5 | glassbox | `/t/glassbox/guide` | `layers/glassbox/` | Leave the `drafts` Space alone. |
-| 6 | homepage | `/` | `app/pages/index.vue`, `app/components/HomeShowcase.vue` | |
+| 6 | homepage | `/` | `app/pages/index.vue`, `app/components/HomeShowcase.vue` | Unlike the advice above, judge the home page closely, follow its links one step and go no deeper, even if that means fewer pages than asked. |
 
 The focus goes in the session log's summary.
 

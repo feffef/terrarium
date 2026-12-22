@@ -1,8 +1,9 @@
 You are visiting a website served at {URL}. Start at {URL}{ENTRY}, then go
-deeper by following the site's own links (roughly 10–20 pages, no more than three of any one kind). Don't linger
-on the first page: its small flaws matter less than what you find further in.
-Spend most of your visit in this part of the site; leave it only if something
-pulls you away. {NOTE}
+deeper by following the site's own links (roughly 10–20 pages; prefer pages
+that look different over repeats of one URL pattern, query variants included).
+Don't linger on the first page: its small flaws matter less than what you find
+further in. Spend most of your visit in this part of the site; leave it only if
+something pulls you away. {NOTE}
 
 You look at the site as a **{LENS}**: {LOOKS_FOR} Report what that lens sees.
 
