@@ -1,0 +1,344 @@
+schemaVersion: 1
+session: session_013zxzeSiKLrgEqV7dHFDzTY
+startedAt: 2026-12-22T08:45:59Z
+endedAt: 2026-12-22T09:03:29Z
+kind: autonomous
+goal: "Glass Box curate run: write the missing Skip links lesson"
+status: in-review
+outcome: New Skip links lesson opened as PR 4267, waiting for the owner's merge (new lesson); memory page backlog now empty
+summary: A scheduled glassbox-curate Loop run (agent-initiated, no human prompts). After reading the Skill's required docs, the guide index and the whole Web standards subject, it took the memory page's only item, the missing skip-link topic. An opus writer wrote the lesson with Chromium runs of the focus behaviour; a sonnet claim checker found one wrong, one unsupported and one too-strong sentence (fixed); a fresh reader and the Standards and Spec reviews gave small fixes (a Why bullet rewritten, lede widened, ARIA's Where next reordered). A second claim check covered the sentences changed after review. gate:scoped passed on the final head; PR 4267 is open and subscribed and waits for the owner's merge under rule 6. Step 2 then found nothing left to pick, so the 30-minute loop ended early.
+prs:
+  - "4267"
+docsRead:
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-3.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-3.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/web-standards/34.skip-links.md
+    reason: (read before editing)
+  - path: layers/glassbox/content/guide/pages/verification/40.testing.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/verification/80.headless-browser-checks.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: glassbox-curate
+    reason: the scheduled run's own Skill
+  - name: dispatch-subagents
+    reason: briefs for the writer and checkers
+  - name: code-review
+    reason: review of the commit before opening the PR
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Chained the commit of a review fix after a vitest run in one call, so a fix that failed the Why bullet word cap was committed before I read the result.
+    solution: "Run the page check alone, read its result, then commit in a separate call (git-conventions: keep git apart from steps that can fail)."
+    severity: nit
+  - description: Why bullet word cap (12-65 own words) failed twice after rewording; the cap is only visible by running the spec, not while editing.
+    solution: Have the writer brief and the review-fix step count a bullet's own words before saving, or print the cap beside the page-check command.
+    severity: nit
+  - description: First run entry was written with a session id copied from a commit I had just read instead of this session's id; caught and fixed before committing.
+    solution: orient.ts could print the session id in the run entry skeleton.
+    severity: nit
+  - description: The provenance guard blocked gh api when the PR body file was written in the same command, and the double-background guard blocked a stacked background call; each cost one retry.
+    solution: Already documented in github-integration.md; the skill text could remind that the body file must exist in an earlier call.
+    severity: nit
+durationSec: 1050
+models:
+  claude-sonnet-5-5: 116
+toolCounts:
+  Bash: 38
+  Read: 18
+  Skill: 4
+  Agent: 6
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+  PushNotification: 1
+filesEdited:
+  - layers/glassbox/content/guide/pages/web-standards/34.skip-links.md
+  - layers/glassbox/content/guide/pages/web-standards/30.aria.md
+  - layers/glassbox/content/workshop/runs/2026-12-22T0846.yml
+  - layers/glassbox/content/guide/pages/web-standards/32.scrollable-regions.md
+  - layers/glassbox/content/workshop/pages/index.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran gate:scoped and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: new Lesson PR left for the owner
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: PR body header; guard blocked a bad write
+      - path: .claude/rules/adr-0009.md
+        value: confirmed
+        why: "agreed: log goes to main, not the PR"
+      - path: .claude/rules/glassbox-content.md
+        value: confirmed
+        why: "agreed: no counts or diary style"
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: layers/glassbox/GLOSSARY.md
+      - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: .agents/skills/glassbox-lesson/owner-decisions.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Write Skip links lesson
+    model: opus
+    durationSec: 327
+    toolCalls: 24
+    modelCalls: 11
+    tokenShare: 12.4
+  - type: general-purpose
+    task: Fresh reader of Skip links
+    model: sonnet
+    durationSec: 25
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Claim-check Skip links page
+    model: sonnet
+    durationSec: 135
+    toolCalls: 22
+    modelCalls: 18
+    tokenShare: 7.9
+  - type: general-purpose
+    task: Standards review of skip-links diff
+    model: sonnet
+    durationSec: 31
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Spec review of skip-links diff
+    model: sonnet
+    durationSec: 26
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Claim-check changed sentences
+    model: sonnet
+    durationSec: 14
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.7
+gitBranch: claude/compassionate-bardeen-wdpv5j
+entrypoint: remote_trigger
+cliVersion: 2.1.355
+trigger: glassbox-curate
+landedBy: Stop
