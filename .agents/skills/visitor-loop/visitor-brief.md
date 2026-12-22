@@ -35,11 +35,16 @@ Rules:
     body as a string, since `tsx` breaks a function passed to it. Page
     overflow is `documentElement.scrollWidth`; clipped content is a
     per-element `getBoundingClientRect` scan plus a per-element
-    `scrollWidth > clientWidth` scan. Skip 0x0 hidden links in tap-target
-    scans. A layout may render a control or list twice and hide one by
+    `scrollWidth > clientWidth` scan; open every `<details>` before the
+    overflow scan. In tap-target scans, skip 0x0 hidden links and links
+    inside sentences, and judge a target by its real hit area (a wrapping
+    label or a stretched `::after`, which `getBoundingClientRect` on the link
+    misses). A layout may render a control or list twice and hide one by
     width: use `:visible` and expect a zero-height twin. Tinted backgrounds
     come back as `color(srgb ...)`, not `rgb()`; parse both in contrast
-    scripts. Read a closed `<details>` with `textContent` and hover text from
+    scripts. Judge a name by the computed accessible name (`aria-labelledby`,
+    a `<legend>`), not only `aria-label`. A text dump includes `aria-hidden`
+    art. Read a closed `<details>` with `textContent` and hover text from
     `title` attributes.
   - **What must be seen** (overlap, clipping, contrast, awkward wrapping,
     images, a first impression): screenshot it and look at the screenshot.

@@ -1,0 +1,224 @@
+schemaVersion: 1
+session: session_013zxzeRVZsPWFW9r5L9ZU6n
+startedAt: 2026-12-22T16:02:33Z
+endedAt: 2026-12-22T16:10:22Z
+kind: autonomous
+goal: Scheduled visitor loop over the Atlas
+status: completed
+outcome: Three visitors walked the Atlas; six reproduced faults filed as three issues
+summary: "Scheduled visitor-loop run, focus atlas, on a production build of origin/main 3a12d131ee. No human instruction beyond the Routine; all work was agent-initiated within the Skill's remit. Yield per lens (findings + ideas as reported): blind 8+3, content editor 6+3, UI tester 10+3. All filed bugs came from the UI tester: #4282 (season buttons jump off screen on phones; field-log collapse leaves the reader past the log), #4283 (wing names not headings, End ignored on the season dial, 6.5px rim text), #4284 (site footer text about 3.2:1). No comments on existing issues. Dropped: stale latest sightings (logged 2026-12-15), a sighting-of-the-night card (close to a logged card idea), back-to-today control (decisions.md, #3848), names on the phone food web (decisions.md, #1494), a plates gallery and a keepers page (cross-Biome root pages, #1984), the Textor \"one credited sighting\" gloss (not reproduced: the second ledger entry records nothing seen). No duplicate slipped through that was noticed. Visitor retros: blind and UI tester said nothing; the editor asked for the git-conventions doc to be named in the brief."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .claude/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/atlas/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: before dispatching the three visitors
+  - name: log-session
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+frictions:
+  - description: A throwaway ESM script could not import playwright by name; the first reproduction run failed.
+    solution: "docs/agents/verifying-ui-changes.md: say to load it with createRequire in .mjs scripts, if not already said."
+    severity: nit
+  - description: Ran list-open-issues.ts, a GitHub read, before reading docs/agents/github-integration.md.
+    solution: ".agents/skills/visitor-loop/SKILL.md step 2: point at the doc beside the command."
+    severity: nit
+  - description: Editor visitor read git history before git-conventions.md and got the late-read hint.
+    solution: Name docs/agents/git-conventions.md beside the git line in .agents/skills/visitor-loop/visitor-brief.md.
+    severity: nit
+durationSec: 469
+models:
+  claude-sonnet-5-6: 50
+toolCounts:
+  Bash: 18
+  Read: 6
+  Skill: 3
+  Agent: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/visitor-loop/decisions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+    reported:
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: remit forbids a PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: headed each issue body with the session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: confirmed
+        why: "n/a: wrote nothing under the layer"
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: in-scope
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/triage-labels.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 106
+    toolCalls: 17
+    modelCalls: 10
+    tokenShare: 14
+  - task: Informed content editor visitor
+    model: sonnet
+    durationSec: 106
+    toolCalls: 14
+    modelCalls: 11
+    tokenShare: 18.4
+  - task: Informed UI tester visitor
+    model: sonnet
+    durationSec: 268
+    toolCalls: 34
+    modelCalls: 22
+    tokenShare: 31.9
+gitBranch: claude/lucid-heisenberg-pem3yb
+entrypoint: remote_trigger
+cliVersion: 2.1.355
+trigger: visitor-loop
+learnings:
+  - "Atlas floor: the Textor gloss's 'one credited sighting' is consistent; of its two ledger entries only 2026-04-04 reports a paleness, 2026-08-04 records nothing seen"
+ideas:
+  - "[blind] /t/atlas: a season chosen on the dial is dropped by the wing cards, wing catalogue links and plate prev/next (only roster links carry ?day=). Carry ?day= on every Atlas link so the guide keeps pace as the foreword promises."
+  - "[blind] /t/atlas/<wing>/<plate>: the dial has no phase names or buttons, so reaching another phase means dragging blind, and 'turn the almanac' names nothing visible. Add one button per phase, as the landing has per season, and call it the dial."
+  - "[blind, content editor] /t/atlas/<wing>/<plate>: phase headers read 'day 318 → day 146 of the next year'. Show calendar dates ('14 November → 26 May') so a visitor knows when to return."
+  - "[content editor] /t/atlas: choosing a season lists who is abroad but shows its description only as dial hover text. Print the chosen season's description above the roster so touch readers see it."
+  - "[content editor] /t/atlas/<wing>: the catalogue key says plates are numbered and a missing number is undrawn, but no number shows on the catalogue. Add 'Plate XIV' to each row, or reword the sentence."
+  - "[content editor] /t/atlas/pool/vitrea-placida: the current phase says twice that the snail is fastened somewhere secret below the line. Merge the two sentences."
+  - "[content editor] /t/atlas/canopy: the wing intro lists moth, mold, leaf and weaver but omits the fifth creature, Umbra vacans. Add it, for example 'and a shadow we cannot account for'."
+  - "[content editor] /t/atlas/<wing>/<plate>: several current-phase texts open with 'Then ...' although the dial shows one phase at a time, so nothing precedes it. Open each on its season."
+  - "[content editor] /t/atlas/floor/driftophaga-vigilans (also Clathrina, Aranea, Nocturna): winter phases speak of cold while the season reads that the pipes run dry-warm. Align the wording or say once why nights are cold."
+  - "[blind] /t/atlas/pool: in the radiator months the roster says only that nothing is abroad. Add a line pointing to a season when the wing is busy, so it is not a dead end."
+  - "[blind, UI tester] /t/atlas/<wing>: the daily choreography bars carry an unexplained black line (the visitor's local hour). Label it, or add a line naming who is stirring at your hour."
+  - "[blind] /t/atlas/<wing>: a year chart with each creature's phases as rows and today marked would answer when to come back to see a creature."
+  - "[UI tester] /t/atlas/<wing>/<plate>: add a 'read the whole year' disclosure listing every phase with its dates, so phone and screen-reader users need not scrub the dial."
+  - "[UI tester] /t/atlas/<wing>/<plate> at 390px: the relations list keeps an 8.5rem label column, leaving 177px for notes that wrap into a tall strip. Stack label over note under 30rem."
+  - "[UI tester] /t/atlas at 390px: the food web and relations engravings are pale smudges. Darken or thicken them on phones, or let a tap on a medallion show its name, keeping the text-free overview."
+landedBy: Stop

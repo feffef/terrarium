@@ -108,4 +108,28 @@ describe('contextPages()', () => {
     expect(lines.filter((l) => l.startsWith('/t/journal/archived/digests/d'))).toHaveLength(10)
     expect(lines).toContain('/t/journal/archived/digests/… (+2 more pages)')
   })
+
+  it('lists a dated folder newest first, so the ten kept are the newest', () => {
+    const days = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']
+    const files = days.map((d) => `digests/2026-11-${d}.md`)
+    const lines = contextPages('journal', { spaces: { archived: files }, routes: [] })
+    expect(lines.filter((l) => l.startsWith('/t/journal/archived/digests/2026'))).toEqual(
+      ['12', '11', '10', '09', '08', '07', '06', '05', '04', '03'].map(
+        (d) => `/t/journal/archived/digests/2026-11-${d}`,
+      ),
+    )
+  })
+
+  it('keeps the order of a folder that is not dated', () => {
+    const lines = contextPages('atlas', {
+      spaces: { pool: ['fauna/20.b.md', 'fauna/10.a.md', 'fauna/index.md'] },
+      routes: [],
+    })
+    expect(lines).toEqual([
+      '/t/atlas/pool',
+      '/t/atlas/pool/fauna/a',
+      '/t/atlas/pool/fauna/b',
+      '/t/atlas/pool/fauna',
+    ])
+  })
 })

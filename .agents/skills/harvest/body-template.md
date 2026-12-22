@@ -18,7 +18,8 @@ Write these parts in order:
 3. `## The idea`: two or three plain sentences on what would be built or
    changed.
 4. `## Why it matters`: who benefits (a visitor, the owner, agents), how often it
-   comes up, and what is missing or costly today, with one concrete example.
+   comes up, and what is missing or costly today, with one concrete example you
+   read in the source, or a plain statement that there is none.
 5. `## Where it came from`: how many sessions raised it, what each was doing
    when it did (a sentence each), the entry's own words in a quote block, and
    how recent it is. Name related earlier issues or PRs in plain words.
