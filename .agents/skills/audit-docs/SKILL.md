@@ -133,9 +133,9 @@ own inline check. A wrong finding acted on is new drift you wrote.
 
 ### Instructions
 
-1. Dispatch independent checkers over the whole pool (split a large pool).
-   Point each at the pool folder to read; never retype findings into a
-   prompt.
+1. Dispatch independent checkers over the pool, less any finding you already
+   know you may not apply: it is unchecked. Split a large pool. Point each at
+   the pool folder to read; never retype findings into a prompt.
 2. Each checker re-derives every claim from its primary source (code,
    schemas, ADRs, git history) and returns **CONFIRMED**, **CONFIRMED-BUT**
    (with the corrected line or quote) or **WRONG**. For a rewrite or cut, it
@@ -144,31 +144,30 @@ own inline check. A wrong finding acted on is new drift you wrote.
    loses or changes one, or is not shorter or plainer, is **WRONG**. For
    Mis-location, it first reads any originating issue or PR the doc names or
    implies; a placement stated there wins.
-3. Drop every WRONG; apply every CONFIRMED-BUT correction except one you leave
+3. Apply no WRONG; apply every CONFIRMED-BUT correction except one you leave
    unfixed (§4).
 
-Done when every finding has a verdict or is unchecked (§4 step 1), and every
+Done when every finding has a verdict or is unchecked, and every
 CONFIRMED(-BUT) one has an accurate `file:line`.
 
 ## 4. Fix
 
-Goal: every confirmed finding fixed, without asking anyone.
+Goal: every confirmed finding fixed or filed, without asking anyone.
 
 ### Instructions
 
 1. Fix every surviving finding in place, using only the checker-confirmed
-   text. Don't ask. List every finding you don't apply under "Not applied", in
-   the sweep PR body, or in the session log summary when there is no sweep PR:
-   one bullet each, with its quoted text, its verdict or "unchecked", and why.
-   One you already know you may not apply is unchecked.
+   text. Don't ask. List every finding you don't apply under "Not applied"
+   (§6): one bullet each, with its quoted text, its verdict or "unchecked",
+   and why.
 2. Two ADRs that contradict each other: fix it in the escalation PR, keeping
    the more specific ADR unless git history or the code shows it is a
    leftover.
 3. File a `needs-triage` issue for each confirmed finding you leave unfixed,
    and for nothing else. Always leave unfixed a conflict between two sources
-   that no primary source settles (for two ADRs: neither history nor code),
-   and give both readings and your best guess. Search open issues first, then
-   file per `docs/agents/issue-tracker.md`'s "Filing an issue".
+   that no primary source settles (for two ADRs: neither history nor code);
+   its issue gives both readings and your best guess. Search open issues first,
+   then file per `docs/agents/issue-tracker.md`'s "Filing an issue".
 
 Done when every finding is fixed or listed as not applied, and every confirmed
 unfixed one has an issue.
