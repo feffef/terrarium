@@ -223,16 +223,15 @@ every changed page.
    the glassbox-content rule, without the code-smell baseline; say the page
    checks already ran. If its Spec reviewer names a
    page the change needed read that `pagesRead` lacks, read it, recheck the
-   change against it and add it. The claim check is the last thing to touch
-   guide text: fix review findings yourself, without the writer, then run step
-   6.1 on the lines
+   change against it and add it. Fix review findings yourself, without the
+   writer, and commit; then run step 6.1 on the lines
    `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>`
-   lists.
+   lists, fixing what it rejects the same way until it passes.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
 **Done when** the PR is open on a reviewed, gated head with no guide text changed
-since its claim check, and the memory page and run entry are current.
+since it passed the claim check, and the memory page and run entry are current.
 
 ### 8. Next (Loop only)
 
@@ -258,7 +257,8 @@ Go through each PR you opened in this session that is still open:
 - **Checks green:** merge it with `pr-workflow.md`'s recipe. If rule 6 says it
   waits for the owner, leave it open for a human merge.
 - **Checks red:** if the cause is in your change, fix it on its branch, review
-  the fix (`pr-workflow.md`, "Review before opening the PR", step 4) and push.
+  the fix (`pr-workflow.md`, "Review before opening the PR", step 4),
+  claim-check its guide lines as in step 7.4 and push.
   If the cause isn't yours, leave it open for a human and name it in your final
   message.
 - **No checks appear:** it likely has a merge conflict. Merge `origin/main` into
