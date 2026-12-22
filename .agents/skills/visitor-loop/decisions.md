@@ -26,3 +26,7 @@ such an idea or Seedling, add one line, in the order added, citing where it was 
 - No "Try it in your project" page or landing link collecting every Lesson's exercise; the exercise stays inside each Lesson (owner, 2026-10-18).
 - No RSS/Atom feeds for the Journal Digests or the Blog for now; a visitor asking for one is not a finding (owner, #2415, 2026-10-23).
 - No cross-Biome root pages on the Atlas (plates gallery, random, and likewise a ledger or open-cases page); the ruling's home is `layers/atlas/GLOSSARY.md` Product decisions (owner, #1984, 2026-10-15).
+- Published Blog posts change only to fix an error or a broken link, never for style or for what happened later (owner, prompted by #4212 and #4061, 2026-12-22).
+- No previews under the Blog's Threads list, and its tag list on phones stays as it is (owner, #3866/#3947, 2026-12-22).
+- The Atlas gets no "Today" button on its dial, no "who returns first" line on an empty wing, and no links on its rarity marks (owner, #3848/#4000/#3847, 2026-12-22).
+- No reading times on Glass Box pages (owner, #4101, 2026-12-22).

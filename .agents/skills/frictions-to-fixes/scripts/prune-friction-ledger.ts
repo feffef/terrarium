@@ -1,12 +1,15 @@
 // Prunes the Friction Ledger to its horizon (`LEDGER_HORIZON_DAYS`): drops
 // every occurrence dated before it and deletes an entry left with none, so the
-// ledger never carries history git already keeps.
+// ledger never carries history git already keeps. An `accepted`, `tracked` or
+// `on-trial` entry left with none keeps its occurrences: its status is a decision or
+// open work that outlives the horizon (issue #4119).
 //
 // Usage:
 //   tsx .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
 //     [--today YYYY-MM-DD]
 //   A bare run prunes `layers/journal/content/current/frictions/*.yml` in place
-//   and prints what it dropped. `--today` defaults to the current UTC date.
+//   and prints what it dropped, then each entry whose own text still names a
+//   deleted one, to reword by hand. `--today` defaults to the current UTC date.
 //   An unrecognised flag exits non-zero and edits nothing; `--help` prints usage.
 //   `--summary` edits nothing and prints one line per entry: name, state (the
 //   stored status, or with merged PRs and not `accepted` what the page shows:
@@ -77,6 +80,18 @@ function dropRelated(dir: string, deleted: string[]): void {
   }
 }
 
+const KEPT_STATUSES = ['accepted', 'tracked', 'on-trial']
+
+/** Entries whose own text names a deleted entry. An occurrence is skipped: it
+ *  is a session log's words, copied, so never reworded. */
+function danglingMentions(dir: string, deleted: string[]): string[] {
+  return readdirSync(dir).filter((n) => n.endsWith('.yml')).sort().flatMap((f) => {
+    const { occurrences: _, ...own } = parseYaml(readFileSync(join(dir, f), 'utf8'))
+    const words = new Set(JSON.stringify(own).replaceAll(/\\[nt]/g, ' ').match(/[a-z0-9]+(?:-[a-z0-9]+)*/g))
+    return deleted.filter((d) => words.has(d)).map((d) => `${f}: still names deleted ${d}; reword it`)
+  })
+}
+
 export function pruneLedger(today: string, cwd = root): string[] {
   const start = horizonStart(today)
   const dir = join(cwd, LEDGER_DIR)
@@ -84,8 +99,14 @@ export function pruneLedger(today: string, cwd = root): string[] {
   const deleted: string[] = []
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.yml')).sort()) {
     const path = join(dir, f)
-    const { text, dropped } = pruneEntry(readFileSync(path, 'utf8'), start)
+    const before = readFileSync(path, 'utf8')
+    const { text, dropped } = pruneEntry(before, start)
     if (text === null) {
+      const { status } = parseYaml(before) as Entry
+      if (KEPT_STATUSES.includes(status ?? '')) {
+        report.push(`${f}: kept (${status}, no occurrence since ${start})`)
+        continue
+      }
       rmSync(path)
       deleted.push(f.replace(/\.yml$/, ''))
       report.push(`${f}: deleted (no occurrence since ${start})`)
@@ -94,7 +115,10 @@ export function pruneLedger(today: string, cwd = root): string[] {
       report.push(`${f}: dropped ${dropped} occurrence(s) before ${start}`)
     }
   }
-  if (deleted.length) dropRelated(dir, deleted)
+  if (deleted.length) {
+    dropRelated(dir, deleted)
+    report.push(...danglingMentions(dir, deleted))
+  }
   return report
 }
 

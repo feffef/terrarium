@@ -22,7 +22,7 @@ export function ledgerSeverityExceeds(severity: Severity, ceiling: Severity): bo
 export type FixState = 'fix landed' | 'likely fixed' | 'still recurring'
 export type LedgerState = FixState | 'open' | 'tracked' | 'on trial' | 'accepted'
 
-/** Occurrences older than this many days are dropped (`prune-friction-ledger.ts`). */
+/** Occurrences older than this many days are dropped, except from an accepted, tracked or on-trial entry left with no newer one (`prune-friction-ledger.ts`). */
 export const LEDGER_HORIZON_DAYS = 14
 
 /** The window the page opens on: the last week, not the whole horizon. */

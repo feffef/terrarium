@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { candidateLabels, horizonStart, ledgerReport, lostOccurrences, moveInLedger, moveOccurrence, pruneEntry, pruneLedger, regressionCheck, routeReport, sharedFrictions, summarizeLedger } from '../../scripts/prune-friction-ledger.ts'
 import { LEDGER_DIR } from '../../../../../scripts/session/extract-frictions.ts'
 import { OUTPUT_FILE_THRESHOLD } from '../../../../../scripts/lib/cli.ts'
@@ -52,6 +52,40 @@ describe('pruneLedger()', () => {
     ])
     expect(existsSync(join(dir, 'old.yml'))).toBe(false)
     expect(readFileSync(join(dir, 'mixed.yml'), 'utf8')).not.toContain('2026-09-01')
+  })
+})
+
+describe('pruneLedger() entries that outlive the horizon', () => {
+  let cwd: string
+  let dir: string
+  beforeEach(() => {
+    cwd = mkdtempSync(join(tmpdir(), 'ledger-'))
+    dir = join(cwd, LEDGER_DIR)
+    mkdirSync(dir, { recursive: true })
+  })
+  afterEach(() => rmSync(cwd, { recursive: true, force: true }))
+
+  it.each(['accepted', 'tracked', 'on-trial'])('leaves a %s entry with only old occurrences, and links to it, as they are', (status) => {
+    const old = `${entry(['a', '2026-09-01']).replace('status: open', `status: ${status}`)}related:\n  - entry: live\n    rule: r\n`
+    const live = `${entry(['b', '2026-10-01'])}related:\n  - entry: old\n    rule: r\n`
+    writeFileSync(join(dir, 'old.yml'), old)
+    writeFileSync(join(dir, 'live.yml'), live)
+    expect(pruneLedger('2026-10-13', cwd)).toEqual([`old.yml: kept (${status}, no occurrence since 2026-09-29)`])
+    expect(readFileSync(join(dir, 'old.yml'), 'utf8')).toBe(old)
+    expect(readFileSync(join(dir, 'live.yml'), 'utf8')).toBe(live)
+  })
+
+  it("names each entry whose own text still points at a deleted one, not a longer name or an occurrence's copied text", () => {
+    writeFileSync(join(dir, 'old-entry.yml'), entry(['a', '2026-09-01']))
+    writeFileSync(join(dir, 'names-it.yml'), entry(['b', '2026-10-01']).replace('A cause.', 'A cause; see: old-entry.'))
+    writeFileSync(join(dir, 'names-it-on-a-new-line.yml'), entry(['b', '2026-10-01']).replace('status: open', 'status: open\nnotes: |-\n  see:\n  old-entry'))
+    writeFileSync(join(dir, 'longer.yml'), entry(['b', '2026-10-01']).replace('A cause.', 'A cause; see: old-entry-two.'))
+    writeFileSync(join(dir, 'quotes-it.yml'), entry(['b', '2026-10-01']).replace('severity: nit', 'severity: nit\n    description: old-entry was deleted'))
+    expect(pruneLedger('2026-10-13', cwd)).toEqual([
+      'old-entry.yml: deleted (no occurrence since 2026-09-29)',
+      'names-it-on-a-new-line.yml: still names deleted old-entry; reword it',
+      'names-it.yml: still names deleted old-entry; reword it',
+    ])
   })
 })
 
