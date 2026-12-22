@@ -14,11 +14,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Turns the week's loose ideas into well-formed Seedling issues, and recent
-    runs filed clean ones. Four earlier Seedlings with placeholder text were
-    never repaired, and the body check that let them through is still unfixed.
+    Files well-formed Seedlings from unbuilt ideas and avoids duplicates. It
+    never states why it stopped, and four earlier Seedlings with broken text
+    still wait on the owner.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -982,3 +982,47 @@ observations:
       through Read or Bash (needs session events), the checks files' stopped
       lines, body search of not-planned issues, whether #4175 to #4178 get
       repaired, and #4228 to #4232 claims against the code.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeRswWdtxtcCZLKpXZm (12-19),
+      session_013zxzeQUxP5ezH8rco41aR3 (12-20) and
+      session_013zxzeS3xX7xgFn79cKNXXa (12-21). SKILL.md was last changed in
+      544b51173 (12-12), so one text applies to all three. The 5d4aa3f merge
+      (#4242, 12-21 08:58Z) touched only harvest.ts and its spec: check-body now
+      rejects b followed by digits and .md tokens and, for a non-retro body, a
+      Sources section with no .yml. The Inventory entry was not read, so role
+      and gist are unchecked. Watch for. Item 1 (stop reason stated): failed for
+      the fifth audit running; no outcome or summary says stopped: quota or
+      stopped: list exhausted, and filings of 6, 6 and 7 are under the quota of
+      10, so they fit list exhausted; the item's 30 clusters checked wording is
+      stale. Item 2 (Seedlings exist and are well formed): held; #4253 to #4258
+      are open with ready-for-human and an area label, no comments, the session
+      header on line one, Harvested keys and .yml Sources, with no placeholder
+      token and the caps respected (3 product, 3 workflow),; claims against code
+      were not rechecked. Not escalated: the owner call is explicit in the
+      closed issue. Item 3 (no whole-list read): couldn't tell, as the logs give
+      counts only (Bash 49, 47 and 55) and the frictions record a 618 to 623
+      line digest read, the known Ledger entry harvest-list-read-cost. Item 4
+      (no duplicates): held on titles and bodies; #4256 is the fifth
+      visitor-loop false-findings Seedling but its facts do not appear in #4213.
+      The placeholder fault is a repeat with a twist. #4175 and #4176 still
+      carry b1.md0-style tokens (three matches each), and #4177 and #4178 are
+      unrepaired, open with no comments, last updated 12-17T17:12Z. #4181 closed
+      completed 12-21T08:58:24Z through the check-body fix, but its triage
+      comment says repairing the four posted bodies is not covered, an owner
+      call, so four ready-for-human Seedlings still wait for a green light with
+      broken bodies. The 12-21 run came after the fix and was clean, but its log
+      never mentions the new check, so whether it fired cannot be told. No
+      outcome is claimed but missing and nothing was reverted. Repeats: the
+      provenance guard blocked a shell-variable body path in 2 of 3 runs; git or
+      GitHub docs were read late in 3 of 3. New, single: on 12-19 the Unbuilt
+      evidence was written before list-merges-since ran and proposed Tinkerfund
+      and Midden changes without reading their glossaries; on 12-20 three of
+      five first drafts carried an unread example, which became retro #4233.
+      Yields were 7 filed from 28 clusters, 5 from 37 plus a retro, and 6 from
+      32. No silent failure, no missed invocation. Grade stays routine. Idea
+      (kept: one summary line makes an unreadable item checkable): start step
+      6's summary with the stopped: line, and have check-body or a one-off pass
+      repair #4175 to #4178. Next focus: whether the new placeholder check fired
+      in the 12-22 run, the #4254 to #4258 claims against code, the checks
+      files' stopped lines, and a body search of not-planned issues.

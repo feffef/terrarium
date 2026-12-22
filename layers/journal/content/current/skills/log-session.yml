@@ -9,11 +9,12 @@ role: >-
   bounded exception). Usually invoked by `close-session`; call it directly only
   to amend a written log.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Every audited session wrote a complete, honest log that landed on main, with
-    no human prompting. Occasional hand-typed session ids are the main slip, and
-    hooks have caught each one.
+    Reliably produces an honest log for every Session, with each claimed PR real
+    and each log landing after the last merge. Its guidance for typing the
+    Session id is thin, and a wrong id slips into commits more often than
+    before.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -981,4 +982,48 @@ observations:
       ready Claude-Session trailer line from the hook's own source, since 2 of
       30 logs typed the id from memory and a hook fixed it each time. Next
       focus: kind against human prompts in transcripts, and the minor and nit
+      frictions of the 12-19 to 12-20 runs, which were keyword-scanned only.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check across 30 runs (12-19T02:06Z to 12-22T00:15Z) plus one
+      session that did not use the Skill. The data file has no watchFor list and
+      no Changes; the latest commits to the Skill and to
+      scripts/session/log-session.ts are 5116c4b14 (12-11), fb80556e4 (12-10)
+      and 1df330176, all before the earliest run, so the 139-line SKILL.md
+      governs every run and role and gist were not re-checked. Delivery held in
+      30 of 30, judged by script from summaries and frictions, not transcripts.
+      Every log is on main with status completed, landedBy Stop and both
+      close-session and log-session in skillsUsed; 28 are autonomous and 2
+      interactive. Goals run 6 to 16 words and summaries 67 to 301 words, each
+      naming its initiator. Main-agent ruleUse has 32 entries across the 30 logs
+      and none with an empty reported field (the empty ones are subagent
+      entries), so the old loophole did not recur. The 38 claimed PRs, #4198 to
+      #4259, are all merged. In the 25 PR-listing runs the final log commit
+      followed the last merge by 12 to 88 seconds; the one exception is
+      session_013zxzePzmy76Rc3GtB6EZmb, whose log landed 21925 s after #4236
+      merged at the end of a 23082 s session (endedAt 07:11:38Z, log 07:11:41Z),
+      so its status is truthful. All 30 window logs are still under
+      current/sessions; five older ids named in earlier notes are gone, none in
+      this window. Nothing was reverted. Frictions total 142 (85 nit, 49 minor,
+      8 moderate, none major); none of the eight moderate ones is about
+      log-session. New finding: none, no silent failure and no missed
+      invocation. Borderline kind, unverified: session_013zxzeSvXp1sJtLMEqqLnW2
+      is logged interactive with entrypoint remote_trigger; its scheduled run
+      could not start and the owner typed /frictions-to-fixes once, which
+      SKILL.md lines 62 to 65 might call delegated, but whether the owner
+      prompted more than once is unknown. Known repeat, up from 2 to 3 of 30: a
+      wrong or foreign session id typed from memory
+      (session_013zxzeSLVSoXMhqTJf1Mdcx and session_013zxzeRLvDEZPaLZxpUKQCW in
+      a commit trailer, session_013zxzeNkLHhCsLC9hrg6M51 in a commit-message
+      file and PR header); the commit-msg hook corrected the first two silently,
+      and the Recovering the id paragraph covers only the log scratch. The
+      skipped-and-disclosed bullet appeared in 3 of 30 (down from 4), one a true
+      Skill-step skip and two hook-asked ADR reads. The non-user session,
+      session_013zxzeSesUkYXFXCBAgF6Am (12-15 visitor-loop), is ruled out: its
+      log is completed and its docsRead includes the Skill. Grade stays
+      essential. Idea (kept: it is the seventh note carrying it and nothing
+      built it): make log-session.ts --pending print this session's id and a
+      ready Claude-Session trailer line from the hook's own source. Next focus:
+      transcripts for kind (the two interactive logs and 28 autonomous logs were
+      judged from summaries and entrypoint only), and the minor and nit
       frictions of the 12-19 to 12-20 runs, which were keyword-scanned only.

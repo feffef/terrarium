@@ -16,15 +16,13 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Picks one thing from the Glass Box memory page and improves the guide, and
-    it stops cleanly when nothing is queued. Page-check warnings pile up
-    unaddressed because it counts only memory-page items as work.
+    Picks up the Glass Box backlog and stops cleanly when there is nothing to
+    do, which is the case in every recent run. Its mandatory index read is
+    skipped on those empty runs, and its real work path has gone untested for
+    days.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 10 runs, 11 PRs merged. Verified: cost_usd still unreported in Routine runs after the #2987 fix (session_013zxzeRSMtPAREKXCce9GT6, session_013zxzeNvpKDRhFYp216ti6n); commented on #2987, set needs-triage. Unverified: get_session absent from Routine sessions. Spec-review pages left unread in session_013zxzeNvpKDRhFYp216ti6n (disclosed). Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 10 runs. Verified: cost_usd unreported in scheduled runs since 11-09 (session_013zxzeQ2wC57fFKCB2ZNBZb, session_013zxzeNvpKDRhFYp216ti6n, session_013zxzeRSMtPAREKXCce9GT6); human-started runs read it fine, so get_session is likely absent from Routine sessions (tool-availability cause, unverified). Already on #2987 (closed), no new fact. session_013zxzeSgDqRuwZif7Rgt2MW skipped QUALITY.md for four passes; one Hooks reader never reported. Owner-directed multi-focus runs conflict with 'one focus per run'. Grade unchanged.
@@ -974,3 +972,44 @@ observations:
       covering changed.ts at 7.4, the move-waiting rule, the 7.3 pagesRead
       clause and the owner-held wait, plus whether page-check warnings are ever
       picked up.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeShxXa1tFosPsurptd (12-19),
+      session_013zxzeQPfdoL7FgXFqcMddi (12-20) and
+      session_013zxzeSDLLCSiCzWVfRcto1 (12-21). The last SKILL.md change,
+      515ee33aa (12-16), precedes all three, so one text applies; role and gist
+      are current. All three are correct no-op stops: each log has prs empty and
+      runs 53 to 60 seconds. On origin/main the memory page has no Agent notes
+      items, no Glass Box PR is open, the newest run entry is
+      workshop/runs/2026-12-14T0846.yml so none was owed, and no revert or later
+      rewrite appears; curate commits stop at 12-14. Watch for. Item 4
+      (no-argument continuation): held; every run stopped at step 2 with no item
+      left, and each says so (12-19: Step 2 says to stop). Item 7 (conventions
+      and governing docs before the first draft): held vacuously, as
+      writing-pages.md and owner-decisions.md are in docsRead on all three and
+      no draft was written. Items 1, 2, 3, 5 and 6 (review and gate, writer and
+      fresh reader, subject read through parts files, run entry names its item,
+      instruction mode) could not be told, because no run reached a PR or picked
+      a focus; all three were remote_trigger runs with no argument. Findings,
+      all repeats, no new silent failure and no missed invocation. Step 1's
+      Never skip rule on the guide-index read was skipped on all three runs
+      (12-19: I skipped step 1's whole-guide index read; 12-21: I did not read
+      the three guide index files; 12-20 is silent), continuing the earlier
+      seventh to ninth count; its Done-when is unmet on every empty-backlog run,
+      which is a wording fault in SKILL.md, not a run fault. Only 12-19 logged a
+      friction (a nit, over 100KB read); 12-20 and 12-21 logged none though
+      their docsRead lists the same six docs and identical tool counts (Read 8,
+      Bash 5, Skill 3), so the read cost goes unlogged. The 12-20 summary says
+      page-check warnings (a 16-line excerpt, capitalised terms, Where next
+      counts) are not memory page items and were left alone; step 2 defines an
+      item only as an Agent notes bullet, so they can never be picked. That is
+      the second audit to see it and still one observation, so no issue.
+      Untested since 12-14: changed.ts at step 7.4, the move-waiting rule from
+      #4147, the 7.3 pagesRead clause and the owner-held-PR wait. Grade stays
+      routine. Idea (kept: it adds one line to an existing script and removes
+      reads): have orient.ts print the Agent notes item count and open Glass Box
+      PR count first, and reword step 1 so zero and zero ends the run before any
+      doc or index read; page-check warnings could become a step 2 source. Next
+      focus: the first PR-opening run after #4147 (changed.ts at 7.4, the
+      move-waiting rule, the 7.3 pagesRead clause, the owner-held-PR wait); if
+      runs stay empty, whether page-check warnings are ever picked up.

@@ -8,12 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Sends three visitors through a Tenant a day and files the real bugs they
-    find, after filtering out misreads. The blind visitor rarely finds a bug,
-    and briefs are still assembled by hand because the context file lacks page
-    kinds and sample URLs.
+    Sends visitor agents through one part of the site each run and files real
+    bugs that later get fixed within days. Its briefs name no area for the
+    homepage focus, and some false findings reach the tally before review drops
+    them.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -992,3 +992,46 @@ observations:
       focus: the 12-21 homepage run and whether it reaches tenant pages, whether
       #4227, #4191, #4206 and #4174 get fixes or area labels, and tap sizes of
       #4206, #4191 and #4174, which were not re-measured.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeSnhmcLpSPJdRxcqFE (12-19,
+      Tinkerfund), session_013zxzeQAsgXDg7B564kS7Js (12-20, Glass Box) and
+      session_013zxzePU2Hr2hHw53rQqFZb (12-21, homepage). There is no watchFor
+      list and no non-using session. The 12-19 and 12-20 runs used the
+      hand-assembled brief text; the 12-21 run came after 3e080e37d (the
+      fill-brief script, #4239 merged as 74179cdb) and used it. Role and gist
+      currency is unverified. Delivery held, checked with gh api. #4227 (12-20,
+      no skip link on the Glass Box workshop) was filed and closed completed
+      12-21T09:00Z by #4247 (5a7791c54b). The #3798 amend is real: the comment
+      from session_013zxzeQAsgXDg7B564kS7Js is at 12-20T16:08:30Z, and #3798 is
+      still an open Seedling. #4206 (12-19, back-links under 24 px) was closed
+      by #4243 (a1f445abba), and the earlier #4191 (closed by #4244, 479b46711e)
+      and #4174 (closed by #4243) are fixed too; all four fixes landed on 12-21,
+      one to four days after filing. All three logs have prs empty and used
+      close-session and log-session, and no revert appears. No silent failure
+      and no missed invocation. Known repeats: git before git-conventions.md in
+      3 of 3 (nits); a hand-built brief on 12-20 only; context.ts hiding slugs
+      or giving no kind (12-19 a guessed path gave a false finding, 12-20 two
+      visitors asked for a kind per path); the rule of no more than three of any
+      one kind is defined nowhere (12-20 and 12-21; its only mention is
+      visitor-brief.md line 1); retros returned in 3 of 3. No bug came from the
+      blind lens in any run. New, single and minor. First, the brief names no
+      area: the 12-21 log says visitor briefs name no part of the site, so all
+      three visitors roamed every Tenant instead of the homepage focus, and all
+      three retros asked for the area. This answers the previous Next focus (the
+      homepage run does reach Tenant pages) and is a design gap, not a failure,
+      since fill-brief fills only the entry and note. Second, two source-check
+      false positives reached the tally on 12-21 (a Commons no-empty-state claim
+      read before hydration, where Search.vue:75 renders Nothing matches, and
+      the Glass Box square, which is the deliberate logo at Brand.vue:9); both
+      were caught by the main session, and a similar misread (an aria-labelledby
+      region read as unnamed, Excerpt.vue:51) appeared on 12-20, so 2 of 3 runs.
+      Yield by lens: 12-19 blind 0 bugs and one filed from the UI tester
+      (#4206); 12-20 blind 10 findings, editor 10, UI 7, two bugs filed; 12-21
+      blind 5, editor 8, UI 8, none. Grade stays routine. Idea (kept: two small
+      edits): name the area in the homepage row of the focus table and have
+      fill-brief.ts repeat the entry path with a stay-under-it sentence, and
+      define kind in visitor-brief.md as one example per URL pattern under
+      /t/tenant/. Next focus: whether a homepage run with an area-named brief
+      stays on the homepage, and a rendered tap-size re-measure after #4243 and
+      #4244.

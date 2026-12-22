@@ -12,15 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Writes an accurate daily Digest, with counts that match a recount and the
-    retention sweep landing each day. Drafts keep slipping in a cadence or
-    time-window word taken from a session goal, which review does not catch.
+    Writes one accurate catch-up page per finished day, with counts, links and
+    retention checking out against the data. Its first drafts often carry a
+    wrong schedule or quantity word that review has to catch.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 7 runs delivered. Unverified: 'weekly Skill check' and 'weekly cost table' cadence words in the 11-04, 11-05 and 11-09 digests. Dispatch-read guard blocked the first Agent call in 5 of 7 logs. Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 7 runs delivered, no revert. Cadence-word repeat verified again: session_013zxzeNkk5oEC8RnBdMeMEt wrote 'weekly' and 'runs daily'; its fact-check caught one. 'weekly' still on main in the 11-05 and 11-09 Digests (unverified as invented). Dispatch-read guard blocked the first Agent call in 6 of 7 logs; 4 logs propose naming dispatch-subagents in step 3. Grade unchanged.
@@ -949,3 +946,44 @@ observations:
       words, and compares the footer with gather. Next focus: recounts for 12-12
       to 12-17, whether the Blog files linked by the 12-20 Digest exist, and
       step 6's red-main path.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeP5xz5B8ikGGBm43kh (12-20, PR #4215,
+      the 12-19 Digest), session_013zxzeRuVmhZvsWpsu2GgZf (12-21, #4234, the
+      12-20 Digest) and session_013zxzeSLVSoXMhqTJf1Mdcx (12-22, #4259, the
+      12-21 Digest). e5f2dc7b3 (#4248, merged 12-21T08:57Z) rewrote step 3: the
+      cadence word, the window and scheduled are listed together, and a
+      session's kind, a PR body, or the job's own Skill doc or code may source
+      them, while a session goal, a PR title or Scheduled in a summary may not;
+      the fact-check clause was aligned. It landed after the 12-20 and 12-21
+      runs started, so only the 12-22 run used it. Role and gist are current.
+      Watch for. Item 1 (every closed UTC day has a Digest on main): held;
+      digest.ts list printed nothing, current holds 12-15 to 12-21, and #4259
+      merged 12-22T00:32:36Z. Item 2 (counts match a recount): held for 12-21;
+      digest.ts gather gives 11 sessions, 18 merged PRs and frictions of 30 nit,
+      19 minor and 5 moderate, and the footer reads Sessions: 11 (all
+      completed), Problems noted: 54 (5 moderate, 19 minor, 30 nit), with all 18
+      PRs listed; 12-19 and 12-20 were not recounted this time (the previous
+      note matched 12-20). Item 3 (retention): held; current holds seven Digests
+      and session logs for 12-15 to 12-21 (10, 11, 10, 10, 11, 10 and 11 files)
+      plus one 12-22 log, and #4259 is 12 files at +18/-0, consistent with one
+      Digest plus 11 renames. Delivery: the 12-21 Digest is on main and both
+      Blog links exist; the verdict comment carries the green gate line and
+      Reviewed: 812a523, equal to the merged Digest commit 812a523486, and says
+      the fact-check fixed two wrong claims. The prose has no cadence or window
+      word; its ten-issues, owner-merge and 32-second claims were not verified.
+      No revert. Repeats: git and GitHub docs read after the first command in 3
+      of 3; first drafts needed fixes in 2 of 3 (12-21 a wrong cadence word,
+      12-22 a most tap-size share and a summary count); the dispatch-subagents
+      Skill was read late or guard-blocked in 3 of 3. The 12-21 Digest, the
+      first written under the new step 3, has no window word; that is one clean
+      sample, not proof. New, single and minor: step 3 says nothing on
+      quantifiers such as most or half, so the same catch will recur. Not
+      exercised: step 6's red-main path and the rule on naming a merger, whose
+      12-21 owner merged claim was not checked. No silent failure, no missed
+      invocation. Grade stays routine. Idea (kept: one script replaces three
+      by-hand counts): a digest.ts check subcommand that prints prose word
+      count, flags cadence and window words and quantifiers, and diffs the
+      footer against gather. Next focus: the 12-21 Digest's owner-merged and
+      nine-closed-through-eight claims, step 6's red-main path, recounts for
+      12-19 and 12-20, and whether #4248 holds on the next two runs.

@@ -8,15 +8,13 @@ role: >-
   five oldest-checked pages, and lands a self-merging PR. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Keeps the Glass Box guide pinned to current code and merges its own PR, and
-    the rotation and scout counts check out against git. It has no helper that
-    prints the rotation, so each run computes it by hand.
+    Keeps the Glass Box guide pinned to current code and lands its own PR, with
+    the five-page rotation and scout counts checking out against git. One reader
+    could not check some claims because of blocked reads, and the new rotation
+    printout is yet to be used.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 8 PRs merged. Partial silent failure: session_013zxzePSj9Rpf6qCGowU7gi stamped checked on hooks/40 and index pages its own log says were not fully re-verified. Not issued (no damage, single). Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 8 PRs merged. Repeat of 11-11: session_013zxzePSj9Rpf6qCGowU7gi (PR #3030) stamped hooks/40 and index although its summary says they were not fully re-verified; update.yml holds only a date, so no partial check can be recorded (unverified cause). session_013zxzeS85pNBsS4oQSVQntp (PR #2922) skipped tool-doc fetches and was owner-merged; later runs self-merged. code-review replaced by own read in 3 large re-pins (#2472 family). Not issued (no damage). Grade unchanged.
@@ -977,3 +975,48 @@ observations:
       pages. Next focus: whether the Scout opens each diff after #4199 (needs a
       transcript), page-checks --long output, the flagged-page count (20 against
       21) and step 2 excerpt drift.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeQmhSkJhwLrfMqgPQR (12-19, #4202),
+      session_013zxzeNcB9AGikPetvpgD76 (12-20, #4223) and
+      session_013zxzeScBzrEXLoQih3a49a (12-21, #4240). The Skill sets
+      disable-model-invocation, so a missed invocation is impossible; there is
+      no watchFor list. 91072ddfe (the Scout-count text) landed 12-19T02:35Z
+      before all three runs. 73b683046 (#4238, merged 12-21T07:43:45Z) landed
+      after the 12-21 run started at 07:32:42Z, so that run was graded on the
+      old step 5 (rotation by hand). The subagent confirmed 12-21 delivery with
+      gh api and git; 12-19 and 12-20 rest on the earlier notes and on the git
+      log. 12-21 delivery held. #4240 merged 12-21T07:47:30Z as bda072d4b, 89
+      files at +182/-182 and one commit (c688a9a99). The verdict comment
+      (07:46:19Z) has the header and Reviewed: c688a9a9, and the green gate
+      comment (07:47:17Z) came before the merge. The rotation was recomputed
+      from the pre-merge update.yml (88 rows, undated first, ties by path): the
+      five oldest are pruning-instructions, protected-paths, cross-tenant-reads
+      (12-02), self-improvement-loop and skill-inventory (12-04), exactly the
+      five whose checked date the diff moved to 12-21, and the sixth,
+      outside-contributions, was correctly left out. The Scout reported 13 shas
+      read and git rev-list --no-merges --count 4b4abb4a5..f404fe742 -- .
+      :!layers/journal gives 13; whether it opened each diff is unverified (31
+      s, 7 calls). The single false claim found was a one-tenant grep -o in
+      cross-tenant-reads that drops the filename prefix; the grep -oH fix is the
+      only prose diff, every other page change is a revision or lines change,
+      and all 88 pages read revision 4b4abb4a5. Nothing was reverted; the 12-19
+      and 12-20 commits are on main (72f523a45 and e9ce314fc, b10d8a3ba and
+      7f9c528c3 and 621c21fad). The recurring friction that no helper prints the
+      rotation (12-19 nit, 12-20 minor) is resolved by #4238 (a5412251f), which
+      makes the report print rotation; whether the next run uses it is not yet
+      seen. Repeats from the logs: the dispatch-read guard denied the first
+      Scout call on 12-20 and 12-21 (2 of 3); a first code-review call without a
+      head sha and a provenance-guard block on 12-21, and three guard blocks on
+      12-19, all nits; on 12-20 the Reviewed plus Own-read pair cost a second
+      gate with review agents at 272 s each. New, single, minor: on 12-21 the
+      claim-check subagent could not read #1443 and #1942 because GraphQL
+      returned 403, so four Why-history claims on protected-paths stayed
+      unverified, which the PR body discloses. The role already names the five
+      oldest-checked rotation, so role and gist are current. No silent failure.
+      Grade stays routine. Idea (kept: one line in the claim-check brief): read
+      issues and PRs with gh api REST, never gh issue view, since GraphQL is
+      refused in cloud sessions and a reader lost calls on blocked reads. Next
+      focus: whether the Scout opens each diff (needs a transcript), the
+      page-checks.ts --long output, and whether the next run uses the new
+      rotation output.

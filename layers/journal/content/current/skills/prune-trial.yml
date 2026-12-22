@@ -12,15 +12,12 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Judges expired trials and opens new ones, and its merged PRs and ledger
-    entries hold up. A later review often restores text the first cut dropped,
-    and figures in the PR body can drift from the shipped diff.
+    Cuts and judges instructions on time and merges its own PRs without reverts.
+    Its PR text can disagree with what the run actually reviewed, and its
+    minimum-cut floor did not produce a cut of that size.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 7 runs delivered. Verified minor: session_013zxzePvPobQ2Cfg3UyUHSt left an unverified tracker claim in the ledger (#2472 and #2748 closed); the search brief names no tracker command. ADR-0027 read after the first edit in 3 of 7 logs. Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 7 runs delivered, deltas match git. Repeat: session_013zxzePvPobQ2Cfg3UyUHSt's unverified #2472 claim still sits in the ledger; ADR-0027 read after the first edit in 3 of 7 logs (3099 shows none). The 2939 close-session trial judged hold, rates re-run 0/57 after. Grade unchanged.
@@ -1016,3 +1013,47 @@ observations:
       environment-caveats verdict (friction-rates figures), the 12-22
       pr-workflow verdict, whether the 12-21 run avoids blog-post and
       pr-workflow, and checker-pass counts on later blog-post runs.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeQTGRaN3c45d71vxpK (12-19, #4205),
+      session_013zxzeQ8Z2vNF928jSQraA4 (12-20, #4226) and
+      session_013zxzeNa8cJbg8qYGrQsckr (12-21, #4252). All three PRs merged
+      (d35aa29, 0a3f9df22, 17b82d458 at 12-21T13:25:07Z) and nothing was
+      reverted. find-trial-window.ts shows three open trials: pr-workflow
+      (judgeable 12-22T12:21Z), blog-post (12-23T12:29Z) and clear-backlog
+      (12-24T12:25Z). The 200-removable-words floor in criterion 1 (SKILL.md:76,
+      ba1531541 and 5386ce983, 12-21 08:26 and 08:33Z) applied to the 12-21 run
+      only. Role and gist are current. Watch for. Item 1 (no open trial left
+      unjudged past its window): held 3 of 3; 12-19 had nothing judgeable, 12-20
+      judged and deleted the guards-doc trial (47a815e2d), and 12-21 judged
+      environment-caveats (42a632ee3). The PR says 31 of 32 sessions read it; a
+      rerun of extract-frictions.ts over 36 sessions finds only two frictions
+      mentioning caveats, proxy or network, neither damage, so held stands. Item
+      2 (probe on the pinned post-prune commit): held on timing and SHA (probe
+      rows 14, 13 and 7 s after the prune), but the shipped text drifted
+      afterwards on 12-20 (file 3056 to 3143 words, +28/-22 against main) and on
+      12-21 (cd50f4f36 restored two phrases at 13:16:05Z and was not re-probed).
+      Item 3 (no new trial overlaps one open at run start): held by path only;
+      keywords were not compared. New, minor, silent failure (12-21, probably
+      12-20): the PR body contradicts the log and the verdict. The #4252 body
+      says The follow-up diff is small, so I did not re-review it, but the
+      verdict comment (13:24:58Z) says code-review ran on the final head,
+      Reviewed: cd50f4f, and the log has two final-head review rows of 347 s and
+      345 s. On 12-20 the log friction says own-read of the fixes while the
+      subagent rows show final-head Standards and Spec reviews of 642 s and 664
+      s; which is true is unverified. Likely the body was written before the
+      second review round, the same class as the known PR-body drift. The new
+      floor did not deliver a cut of its size: git diff --word-diff on
+      clear-backlog SKILL.md shows 71 words removed and 39 added (2943 to 2906
+      words), and 12-19 removed 51 and added 9. The floor gates on the search
+      subagent's estimate, not the delivered cut. Territory re-selection
+      repeats: clear-backlog was pruned on 12-09 (47a5e9bf3, then dd307ab25
+      restored text the same day) and again on 12-21, because its ledger entry
+      carries no restore note for the skip clause to see. Reviewers also found
+      cut rules after the first prune on 12-20 and 12-21. Grade stays routine.
+      Idea (kept: it replaces an estimate with a measurement): compute removed
+      words with git diff --word-diff=porcelain, record them in the trial entry,
+      and open no trial when under about 100 are removed. Next focus: the 12-22
+      pr-workflow verdict, whether the 12-22 run avoids clear-backlog, blog-post
+      and pr-workflow, a keyword-level overlap check for item 3, and the 12-20
+      review-round discrepancy.

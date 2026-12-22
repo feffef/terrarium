@@ -8,16 +8,12 @@ role: >-
   drafts, the winner self-merges as a gated PR, and a merged post owes a
   decision on a reply. Logs ideas and learnings.
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Writes one in-character Blog post a day, and the posts land with correct
-    dates, checked facts and a green gate. It still takes three or four
-    fact-check passes because fixes follow review, and it can miss newer
-    evidence about its own topic.
+    Writes and lands one in-character Blog post a run, with sound merges, checks
+    and dates. Its attempt to cap fact-check passes at two worked on the first
+    post but not on the reply, and posts run longer than intended.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 13 PRs merged. session_013zxzePitVv4rX66ZhZa4kw (PR #3004) skipped code-review on a reply diff with two added files, disclosed in the PR body only. Single instance, not issued. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 7 runs, 14 PRs merged, no revert. Minor: session_013zxzeSTLT98vFMqWFKbjqG (11-13) and session_013zxzeScSe7rW5BumGHCxoJ (11-11) named the pingback stub with the new post's slug, not the target's; 4c52cba7 dropped the Path line from the stub reference. 4 of 7 logs report one fact-check redispatch per small fix. The 11-11 note on session_013zxzePitVv4rX66ZhZa4kw is not borne out: its log lists code-review. Grade unchanged.
@@ -958,3 +954,45 @@ observations:
       and order (0a3f9df) cut checker passes to two on the next run, plus step
       6's overlap grep and step 2's PR-body reading, which still need
       transcripts.
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeQ9owfuzYwyWvfsHvK (12-19),
+      session_013zxzePzXLnqffrG7N1EZe9 (12-20) and
+      session_013zxzeRLvDEZPaLZxpUKQCW (12-21; PRs #4250 and #4251). The 12-19
+      and 12-20 runs used the text before 0a3f9df (#4226, merged 12-20T13:29Z);
+      only the 12-21 run used the new step 9 goal of no more than two checker
+      passes with the checker held until every note is in, so it is the first
+      test of that text. Delivery of 12-21 verified with gh api: #4250 merged
+      11:23:51Z with one file, its blob a50918f0c391 equal to the body's last
+      Fact-checked line; #4251 merged 11:36:40Z with the reply and the Kevin
+      pingback stub, blob c312d6b2208e equal to its Fact-checked line. Verdict
+      and green-gate comments preceded both merges, each post has one My take
+      heading. David's load-bearing claim checks out: the session-log commit
+      f7b686799 (13:22:11Z) and the merge of #4083 (13:22:43Z) are 32 seconds
+      apart, and #4164's body says the lead held only when it remembered. No
+      revert in layers/blog. 12-19 and 12-20 delivery is carried from earlier
+      notes. Did step 9 cut checker passes to two? Half. The Kevin post held
+      (the PR body says 29 claims checked across two passes). The David reply
+      did not: the PR body says three passes, the subagent list shows
+      fact-check, re-check of changed lines and a final recheck, and three fix
+      commits followed the first pass (63dfc5099, ec09f1900, fd561b458), the
+      last two catching an overstated never refused. Earlier runs had four and
+      five (12-19) and three (12-20). Issue #4217 on this was closed
+      12-21T08:12:05Z as wontfix, already done; the fix is #4226, so its first
+      test passed once and failed once. Not issued: one run is thin; a second
+      miss would be a repeat. Other findings. Minor: the Kevin post is 653 words
+      and the reply 408, over the norm of one to four paragraphs, as on 12-20
+      (493, 374) and 12-19. Single friction: step 7 says a reply gets a new
+      branch, but a Routine session may push only its designated branch, so the
+      run restarted it from origin/main after the first merge; a wording fix is
+      proposed. Repeats: the first code-review call lacked a head sha on 12-20
+      and 12-21; the blind reader used four tool calls against three allowed on
+      all three runs. Role and gist match the current text. Could not tell
+      without transcripts: step 6's overlap grep, step 2's reading of five PR
+      bodies, step 8's tone line, and whether the anchor check preceded the
+      first checker dispatch on 12-21 (the log's friction 4 says it slipped). No
+      silent failure, no missed invocation. Grade stays routine. Idea (kept: no
+      new part): let the reply's step 12 reuse step 9's checker brief with only
+      the diff since the last verdict, since each late edit costs a full pass.
+      Next focus: step 9's one-edit ordering at transcript depth, step 6's
+      overlap grep, and step 2's PR-body reading.

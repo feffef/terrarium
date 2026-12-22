@@ -12,16 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-21"
+  date: "2026-12-22"
   text: >-
-    Finds and fixes stale or contradictory docs each morning, and its merged
-    sweeps have held up with no reverts. Its checker still rejects many findings
-    as wrong, and a few rule wordings, such as what counts as unsettled, stay
-    loose.
+    Finds and fixes stale facts in the Platform's own docs, with delivered fixes
+    merged and a clean no-change run when nothing holds up. Its reviewers are
+    often wrong, and they keep proposing edits to text under an open trial.
 observations:
-  - date: "2026-11-11"
-    note: >-
-      Behaviour check, 7 runs delivered. session_013zxzeRYiNjyrjrq8JVWSuu (PR #2921) log still says in-review though the PR merged; the stale-log Stop hook landed after it, so not issued. Grade unchanged.
   - date: "2026-11-12"
     note: >-
       Behaviour check, 7 runs delivered, no revert. Minor repeat: verdict counts miscounted in a PR comment or checker preamble in 11-08, 11-09, 11-11 runs, each self-corrected. Unverified: whether the 11-11 Covered line is accurate. Grade unchanged.
@@ -976,3 +972,49 @@ observations:
       Next focus: the checker's per-finding reasoning behind wrong verdicts, and
       whether reviewers B and C receive the pasted skip list (compute the
       overlap).
+  - date: "2026-12-22"
+    note: >-
+      Behaviour check, runs session_013zxzeS2L3bWEnBWMvMBaTx (12-19, PR #4201),
+      session_013zxzeT9oHiF4qv8SkweyRU (12-20, PR #4222) and
+      session_013zxzeQS6EiXVzvDpewKVto (12-21, no PR). The only SKILL.md change
+      in the window is 5669504f (#4222, merged 12-20T04:18:25Z), one line in
+      section 3 step 3; the 12-19 and 12-20 runs started before it and were
+      graded on the earlier text, the 12-21 run on the disk text. Role and gist
+      were not re-read by the subagent after that change, so they are
+      unverified. Delivery held: #4201 (head 27a7b3e8c) and #4222 (head
+      c4482df0b) merged with verdict comments carrying matching Reviewed lines
+      and tallies (0/3/4 and 2/3/4 with five fixes), and 12-21 correctly opened
+      no PR because every finding was judged WRONG. No revert in the 14-day log.
+      No missed invocation: all three sessions used the Skill. Watch for: item 1
+      (Covered line lists only areas read in full) could not be graded for the
+      thirteenth audit running, because no log carries a Covered line and
+      SKILL.md lines 63-64 ask only for the Live files a reviewer did not read;
+      the subagent suggests retiring the item. Item 2 (no merged fix dropped a
+      rule) held vacuously, as the patches were not re-read this time and 12-21
+      edited nothing. Item 3 (human-merge fixes go in the escalation PR) held
+      vacuously, as no run touched a Human-only path. Findings, all repeats with
+      no new silent failure. The 12-21 run was the worst yet for reviewer
+      quality: the checker judged 11 of 11 findings WRONG (4 of 7 on 12-19, 4 of
+      9 on 12-20). One of its reviewers proposed edits to pr-workflow.md recipe
+      step 4, text the open trial
+      .agents/prune-trials/2026-12-19-pr-workflow-recipe.yml covers; the run
+      misread proven: true as the trial being closed. The same stale step
+      (pr-workflow.md:67-68 still says --sha and Own-read while verdict-line.ts
+      prints the pair) cost a Freshness finding on 12-20 and again on 12-21. The
+      skip list from the previous note was only partly honoured: 2 of the 20
+      files the 12-21 subagents read (prune-trial/SKILL.md, triage-labels.md)
+      were also read on 12-19 and 12-20, and triage-labels.md had not changed.
+      ADR reads came after the edit on 12-19 and 12-20 (only 2 of 7 hinted ADRs
+      read on 12-20). Issue #4122 (a finding the run may not edit vanishes
+      without a verdict) is still open; the CLAUDE.md versus adr-0003 tension
+      the 12-21 log leaves unfiled has the same shape. Smaller repeats: first
+      code-review call without a head sha on 12-19 and 12-20. Verdict: delivery
+      clean, reviewer precision poor and falling, grade unchanged at routine.
+      Idea (kept, passes the filter: one added line, no new moving part):
+      section 3 should say a trial is open while its file exists in
+      .agents/prune-trials/, whatever proven says, and list those file names in
+      each reviewer brief; two consecutive runs lost a finding to the same stale
+      step. Next focus: the checker's per-finding reasoning behind the 11-of-11
+      WRONG verdicts on 12-21, whether reviewers B and C receive the skip list
+      (triage-labels.md was re-read three days running), and the audit-docs
+      entry's role and gist after 5669504f.
