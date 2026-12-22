@@ -23,6 +23,8 @@ export interface BiomeMeta {
   accent: string
   /** Secondary accent (dapple/rust/glass) — the wing's second swatch. */
   accent2: string
+  /** Specimen slug whose engraving stands on the front-door card (#4020). */
+  engraving: string
 }
 
 export const BIOMES: BiomeMeta[] = [
@@ -34,6 +36,7 @@ export const BIOMES: BiomeMeta[] = [
     blurb: 'The high green rooms, where light arrives in pieces and everything waits.',
     accent: '#4b7a4a',
     accent2: '#c8a53a',
+    engraving: 'aranea-patiens',
   },
   {
     slug: 'floor',
@@ -43,6 +46,7 @@ export const BIOMES: BiomeMeta[] = [
     blurb: 'The under-world of soil and litter, worked over ceaselessly and never quite still.',
     accent: '#9a5a2b',
     accent2: '#b3612f',
+    engraving: 'formica-textrix',
   },
   {
     slug: 'pool',
@@ -52,6 +56,7 @@ export const BIOMES: BiomeMeta[] = [
     blurb: 'The still water at the glass, where the light bends and the slow things live.',
     accent: '#3f7f8f',
     accent2: '#6fa3ad',
+    engraving: 'luciola-mersa',
   },
 ]
 
@@ -67,6 +72,7 @@ export function biomeMeta(slug: string): BiomeMeta {
       blurb: '',
       accent: '#6f6656',
       accent2: '#9a927e',
+      engraving: '',
     }
   )
 }

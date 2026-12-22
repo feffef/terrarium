@@ -199,6 +199,21 @@ describe('atlas Tenant', async () => {
     })
   }
 
+  // #4020: one hand-picked creature per wing, decorative inside the card's one link.
+  it('draws one creature on each wing\'s directory card', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      const drawings = new Set<string>()
+      for (const wing of ['canopy', 'floor', 'pool']) {
+        const art = page.locator(`.directory a[href="/t/atlas/${wing}"] > svg.wing-art`)
+        expect(await art.count()).toBe(1)
+        expect(await art.getAttribute('aria-hidden')).toBe('true')
+        expect(await art.locator('path').count()).toBeGreaterThan(0)
+        drawings.add(await art.innerHTML())
+      }
+      expect(drawings.size).toBe(3)
+    })
+  })
+
   it('names each wing\'s creatures on its directory card', async () => {
     await withRendered('/t/atlas', async (page) => {
       for (const wing of ['canopy', 'floor', 'pool']) {

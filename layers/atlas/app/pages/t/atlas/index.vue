@@ -30,6 +30,8 @@ const daySuffix = computed(() => (almanac.day.value === almanac.today ? '' : `?d
 const { data } = await useAsyncData('atlas-front', async () => {
   const stats: Record<string, number> = {}
   const commonNames: Record<string, string[]> = {}
+  // Only each card's own drawing ships, never every engraving (ADR-0028).
+  const drawings: Record<string, { svg: string; vars: Record<string, string> }> = {}
   // Only what the dial reads travels in the payload (ADR-0028): each creature's
   // phase spans, not its prose.
   const creatures: { to: string; label: string; common?: string; wing: string; phases: { span: PhenologyPhase['span']; quiet?: boolean }[] }[] = []
@@ -46,9 +48,11 @@ const { data } = await useAsyncData('atlas-front', async () => {
     const docs = (
       await queryCollection(r.pagesKey)
         .where('path', '<>', '/')
-        .select('path', 'title', 'commonName', 'description', 'phenology')
+        .select('path', 'title', 'commonName', 'description', 'phenology', 'illustration', 'signature')
         .all()
     ).map(toSpecimenView)
+    const drawn = docs.find((d) => d.slug === b.engraving)
+    if (drawn?.illustration) drawings[b.slug] = { svg: drawn.illustration, vars: signatureVars(drawn.signature?.colors) }
     for (const s of docs) {
       if (s.phenology?.phases.length)
         creatures.push({
@@ -71,9 +75,10 @@ const { data } = await useAsyncData('atlas-front', async () => {
     commonNames[b.slug] = docs.map((s) => s.common).filter((c): c is string => Boolean(c))
   }
   recent.sort((a, b) => b.date.localeCompare(a.date))
-  return { stats, commonNames, creatures, observations, recent: recent.slice(0, SIGHTINGS_SHOWN) }
+  return { drawings, stats, commonNames, creatures, observations, recent: recent.slice(0, SIGHTINGS_SHOWN) }
 })
 
+const drawings = computed(() => data.value?.drawings ?? {})
 const stats = computed(() => data.value?.stats ?? {})
 const commonNames = computed(() => data.value?.commonNames ?? {})
 const creatures = computed(() => data.value?.creatures ?? [])
@@ -125,6 +130,8 @@ useHead({ title: 'The Atlas of the Terrarium' })
             <span class="wing-char">{{ b.character }}</span>
             <span class="wing-blurb">{{ b.blurb }}</span>
           </span>
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <svg v-if="drawings[b.slug]" class="wing-art" viewBox="0 0 400 300" aria-hidden="true" :style="drawings[b.slug]!.vars" v-html="drawings[b.slug]!.svg" />
           <span class="wing-foot">
             <span class="swatch" :style="{ background: b.accent }" />
             <span class="swatch" :style="{ background: b.accent2 }" />
@@ -230,7 +237,7 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .cover-what { max-width: 30rem; margin: 0.2rem auto 0.9rem; color: var(--atlas-muted); font-size: 1rem; text-wrap: balance; }
 .cover-what a { color: inherit; }
 .cover-wings { font-family: var(--atlas-label); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--atlas-muted); margin: 0 0 0.4rem; }
-.cover-wings a { color: var(--biome-accent); text-decoration-color: var(--atlas-rule); text-underline-offset: 0.2em; }
+.cover-wings a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--biome-accent); text-decoration-color: var(--atlas-rule); text-underline-offset: 0.2em; }
 .cover-wings a:focus-visible { outline: 2px solid var(--biome-accent); outline-offset: 3px; border-radius: 2px; }
 
 .directory { margin-bottom: 3rem; }
@@ -260,8 +267,8 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .directory { display: grid; gap: 1rem; }
 .wing {
   display: grid;
-  grid-template-columns: 3.2rem 1fr;
-  grid-template-areas: "num body" "num foot";
+  grid-template-columns: 3.2rem 1fr auto;
+  grid-template-areas: "num body art" "num foot art";
   gap: 0.2rem 1rem;
   text-decoration: none;
   color: var(--atlas-ink);
@@ -282,6 +289,9 @@ useHead({ title: 'The Atlas of the Terrarium' })
   line-height: 1;
 }
 .wing-body { grid-area: body; }
+.wing-art { grid-area: art; width: 180px; height: 135px; align-self: center; color: var(--atlas-ink); }
+/* Plate strokes thin to hairlines at this size; unscaled, their widths are screen pixels. */
+.wing-art :deep(*) { vector-effect: non-scaling-stroke; }
 .wing-name { font-family: var(--atlas-display); font-size: 1.5rem; display: block; }
 .wing-char { font-family: var(--atlas-label); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--biome-accent); display: block; margin: 0.1rem 0 0.5rem; }
 .wing-blurb { color: var(--atlas-muted); font-size: 0.98rem; display: block; }
@@ -316,6 +326,10 @@ useHead({ title: 'The Atlas of the Terrarium' })
   .today-almanac { grid-template-columns: 1fr; justify-items: center; }
   .today-wheel { max-width: 20rem; }
   .today-roster { width: 100%; max-width: 30rem; }
+}
+@media (max-width: 640px) {
+  .wing { grid-template-columns: 3.2rem 1fr; grid-template-areas: "num body" "num foot" ". art"; }
+  .wing-art { justify-self: center; margin-top: 0.6rem; }
 }
 @media (max-width: 30rem) {
   .roster-astir li { grid-template-columns: 1fr; }
