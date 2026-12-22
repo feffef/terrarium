@@ -196,5 +196,5 @@ that a longer supply chain was not the constraint here.
 
 - Your cat may hear you and decline to comment. The button cannot tell this
   apart from not hearing you.
-- A person can press the button. The counter will take their word for it.
+- You may check the counter more often than the cat has any reason to.
 - The adhesive pad keeps the button in place. It cannot do the same for the cat.

@@ -255,4 +255,4 @@ placement and care guide is a digital Reward and ships nowhere.
 ## Risks and challenges
 
 - A cat that naps in the box will hold the sign at OCCUPIED for the duration.
-- The sensor detects presence, not species. A curious hand will be announced.
+- Guests may take the sign to refer to the bathroom, and wait.

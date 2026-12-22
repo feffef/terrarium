@@ -216,6 +216,6 @@ Dispute pair pledge, never on its own to a new backer.
 
 ## Risks and challenges
 
-- A passing lorry may be certified as you.
+- Being proved right at breakfast has not been shown to improve breakfast.
 - Thermal paper fades. Victories recorded on it should be enjoyed promptly.
 - Competitive sleepers may attempt to beat their personal best.

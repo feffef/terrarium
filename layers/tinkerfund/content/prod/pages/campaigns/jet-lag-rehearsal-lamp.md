@@ -220,5 +220,5 @@ than seven time zones. At €45,000 each lamp will ship in a padded case.
 ## Risks and challenges
 
 - If your flight is cancelled, you will be fully prepared for somewhere else.
-- Others in your household have not agreed to move to your destination's time.
+- Local bakeries do not open at your destination's breakfast time.
 - The lamp has no authority over your employer's working hours.

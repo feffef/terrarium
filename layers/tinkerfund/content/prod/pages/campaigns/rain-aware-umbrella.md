@@ -275,6 +275,6 @@ that it rains in the same way.
 
 ## Risks and challenges
 
-- An umbrella left at home can only speak for the hall cupboard.
+- The umbrella offers no view on tomorrow and will not be drawn on it.
 - A lawn sprinkler may qualify as rain. The umbrella sees no difference.
 - A flat phone leaves you with only the older methods of noticing.

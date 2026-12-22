@@ -206,5 +206,5 @@ arrival.
 ## Risks and challenges
 
 - The pigeons have not been sent the timetable.
-- Other birds may land at the listed time and accept the credit.
+- A cat beside the feeder can cancel several services without notice.
 - Households may find themselves apologising to guests for delays.
