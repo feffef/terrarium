@@ -1,0 +1,72 @@
+schemaVersion: 1
+session: session_013zxzeNjGnCoztrs63Z6NYY
+startedAt: 2026-12-22T15:05:03Z
+endedAt: 2026-12-22T15:06:44Z
+kind: delegated
+goal: Find regularly audited Skills that lack an owner checklist
+status: completed
+outcome: Seven of the 14 Skills in this week's audit scope have no watchFor checklist
+summary: "The owner asked which of our own Skills that audit-skills regularly covers have no watchFor property. Running the audit scorecard for the last 7 days gave 14 Skills due a behaviour check. Comparing them with the Skill Inventory left seven without the property: audit-skills, blog-post, close-session, dispatch-subagents, glassbox-update, log-session and visitor-loop. Human-instructed question only; no repo file was changed."
+prs: []
+docsRead:
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: close-session
+    reason: log a question-only session at its end
+  - name: log-session
+    reason: write the log
+frictions:
+  - description: A repo-wide search for watchFor listed dozens of archived session logs, noise for a question about Inventory entries.
+    solution: Search only layers/journal/content/current/skills and the audit script.
+    severity: nit
+durationSec: 101
+models:
+  claude-opus-5-6: 12
+toolCounts:
+  Bash: 5
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "claude-md: close once at the end"
+      - path: .claude/rules/adr-0015.md
+        value: in-scope
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .agents/skills/audit-skills/SKILL.md
+gitBranch: claude/stoic-hamilton-qb4656
+entrypoint: remote_mobile
+cliVersion: 2.1.355
+landedBy: Stop
