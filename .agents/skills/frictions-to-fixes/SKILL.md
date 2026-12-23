@@ -13,8 +13,8 @@ merge. Prefer a fix that deletes something over one that adds a mechanism.
 PRs: the **ledger PR** (§5, every run), **fix PRs** (§6–§7: one per code fix, one
 for all doc fixes) and the **closing ledger PR** (§8). Work on the session's
 branch until §6. Invoke `dispatch-subagents` before the first dispatch. For each
-brief, fill the `{…}` values in a scratchpad copy, check none is left, and
-dispatch: read `<copy>` in full and follow it exactly.
+brief, fill the `{…}` values in a scratchpad copy, check none is left, then
+dispatch with the prompt `Read <copy> in full and follow it exactly.`
 
 ## 1. Survey
 
@@ -112,8 +112,8 @@ Doc-only fixes (Markdown: CLAUDE.md, one of our Skills, a Skill Inventory entry)
 all go to **one** agent and branch; each code or config fix gets its own. Use
 `model: sonnet` and [`impl-brief.md`](impl-brief.md) with the fixes (problem,
 evidence, design) and `{SCRATCH_DIR}` filled, plus `dispatch-subagents` §3's
-lines. At most **two** agents run full gates at once; dispatch the next as one
-finishes.
+lines in the copy. At most **two** agents run full gates at once; dispatch the
+next as one finishes.
 
 ## 7. Review and merge
 
