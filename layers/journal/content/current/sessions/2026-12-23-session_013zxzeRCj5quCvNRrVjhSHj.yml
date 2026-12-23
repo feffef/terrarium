@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeRCj5quCvNRrVjhSHj
 startedAt: 2026-12-23T04:02:39Z
-endedAt: 2026-12-23T04:16:19Z
+endedAt: 2026-12-23T04:22:33Z
 kind: autonomous
 goal: Daily audit of the repo's docs
 status: in-review
-outcome: Docs sweep PR 4308 open; one ADR wording fix still to go to a human
-summary: "Scheduled audit-docs run. Three reviewers, two fact-checkers: 14 checked findings, 8 CONFIRMED, 6 CONFIRMED-BUT, 0 WRONG. 13 are in the sweep PR 4308. The ADR-0002 wording fix needs a human-merged PR, opened after the sweep merges so the session stays on its one branch. No issue filed. Not applied, unchecked: the merge-pr.ts header omits its close-session refusal, and two stale watchFor items (glassbox-curate, audit-docs) that only the owner may edit."
+outcome: Docs sweep merged; one ADR wording fix waits for a human merge
+summary: "Scheduled audit-docs run. Three reviewers, two fact-checkers: 14 checked findings, 8 CONFIRMED, 6 CONFIRMED-BUT, 0 WRONG. The sweep PR 4308 (13 findings) merged on green. The ADR-0002 wording fix is PR 4309, built on the same branch after the sweep merged, and waits for a human merge. No issue filed. Not applied, unchecked: the merge-pr.ts header omits its close-session refusal, and two stale watchFor items (glassbox-curate, audit-docs) that only the owner may edit."
 prs:
   - "4308"
+  - "4309"
 docsRead:
   - path: .agents/skills/dispatch-subagents/SKILL.md
     reason: (no reason given)
@@ -67,7 +68,7 @@ docsRead:
   - path: docs/adr/0001-single-container-baked-multitenancy.md
     reason: (no reason given)
   - path: docs/adr/0002-manifest-driven-config-generation.md
-    reason: (no reason given)
+    reason: (read before editing)
   - path: docs/adr/0003-agent-operating-model-and-governance.md
     reason: (no reason given)
   - path: docs/adr/0004-objective-safety-gate.md
@@ -214,17 +215,22 @@ frictions:
   - description: A confirmed pr-workflow addition contradicted 'its header lists each'; only the review caught it, costing a follow-up commit.
     solution: Apply a checker's related note along with the finding it qualifies.
     severity: nit
-durationSec: 820
+durationSec: 1194
 models:
-  claude-sonnet-5-6: 73
+  claude-sonnet-5-6: 113
 toolCounts:
-  Bash: 28
-  Agent: 10
+  Bash: 40
+  Agent: 12
   Read: 1
-  Skill: 3
+  Skill: 5
   ToolSearch: 1
-  mcp__github__subscribe_pr_activity: 1
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 3
+  mcp__Claude_Code_Remote__send_later: 1
+  PushNotification: 1
 filesEdited:
+  - .claude/rules/adr-0002.md
+  - docs/adr/0002-manifest-driven-config-generation.md
   - docs/agents/pr-workflow.md
   - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
@@ -712,6 +718,44 @@ ruleUse:
       - rule: .claude/rules/adr-0015.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Audit docs: freshness lens"
@@ -727,43 +771,55 @@ subagents:
     durationSec: 150
     toolCalls: 28
     modelCalls: 17
-    tokenShare: 14.2
+    tokenShare: 11.9
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 233
     toolCalls: 48
     modelCalls: 17
-    tokenShare: 19.7
+    tokenShare: 16.5
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 242
     toolCalls: 49
     modelCalls: 20
-    tokenShare: 23.3
+    tokenShare: 19.6
   - type: general-purpose
     task: Fact-check audit findings, part 1
     durationSec: 355
     toolCalls: 14
     modelCalls: 7
-    tokenShare: 5.3
+    tokenShare: 4.5
   - type: general-purpose
     task: Fact-check audit findings, part 2
     durationSec: 401
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 6.4
+    tokenShare: 5.4
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 480
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 5
+    tokenShare: 4.2
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 466
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 4.1
+    tokenShare: 3.5
+  - type: general-purpose
+    task: Standards review of ADR fix
+    durationSec: 1024
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.9
+  - type: general-purpose
+    task: Spec review of ADR fix
+    durationSec: 1027
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 3.3
 gitBranch: claude/festive-mayer-j7y2y4
 entrypoint: remote_trigger
 cliVersion: 2.1.357
