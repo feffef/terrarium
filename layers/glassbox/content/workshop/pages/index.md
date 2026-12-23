@@ -24,11 +24,19 @@ Each guide page is named by its title, then its file under `layers/glassbox/cont
 
 No missing topic is named now. A PR that adds a Lesson, changes a Subject or changes a Skill, the glassbox-lesson docs or the page checks waits for the owner's merge.
 
+### Stale or missing
+
+- No page teaches visible focus indicators (`:focus-visible`, WCAG 2.4.7) for links and scrollers (commits `8191bc0eb`, `cd6349750`); nearest: "Scrollable regions" (`web-standards/32.scrollable-regions.md`).
+- No page teaches page titles (WCAG 2.4.2, `useHead`, the site name in every tab) (commits `8191bc0eb`, `cd6349750`); nearest: "File routing" (`nuxt-vue/30.file-routing.md`).
+
+### Too long
+
+- "Testing" (`verification/40.testing.md`, 1722 words): split into *Unit testing* (keeps the file: units, Vitest projects, filtering, isolation, Tenant test layout, content-rule tests, Try it) and a new *End-to-end testing* (global setup, `setup()`, the shared build, the smoke spec, fixtures, flaky tests and the Heavy tier), with a new Try it and Where next and inbound links retargeted.
+
 ### Waiting for owner decision
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
-- The *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every lesson fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
-- A comment in `layers/glassbox/app/assets/theme.css` (above `.gb pre:focus-visible`) says the fence's own overflow clips an outset ring. A Chromium run shows only an ancestor's overflow does. The file is outside this Skill's edit scope, so a human or another Skill must fix the comment.
+- The *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every code fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
 - *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative. Only the owner can say why.
 
 ### Claims to check
@@ -38,7 +46,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
-- **Skip links sits in Web standards at 34, between Scrollable regions and Web storage.** It is a keyboard-access concept like the focusable scroller, and WCAG 2.4.1 is its own criterion, so ARIA keeps no section on it. ARIA's Where next gives its linting row to the new page, since the page links nothing about linting. Only Glass Box and Tinkerfund have a skip link; the page says so without counting tenants.
+- **Skip links sits in Web standards at 34, between Scrollable regions and Web storage.** It is a keyboard-access concept like the focusable scroller, and WCAG 2.4.1 is its own criterion, so ARIA keeps no section on it. ARIA's Where next gives its linting row to the new page, since the page links nothing about linting. The page says which tenants have a skip link without counting them.
 - **UTC timestamps sits in Verification at 65, after Zod refinements.** It builds on a refinement and the gate checks it; Nuxt Content is the other fair Subject, since the column types live there. A fresh reader found the timestamp half of Content validation a second topic. The pingback name rule stays there, since the gate script checks it beside the schemas. Content validation keeps one pointer to the new page.
 - **The pingback name check sits in Content validation, not a Blog or skill page.** The gate script checks a rule no schema can state, so the passage follows the schema check; the `blog-post` skill's own steps are a skill detail (a page would repeat the skill).
 - **Scrollable regions sits in Web standards at 32, beside ARIA.** It teaches focus, tabindex, role and name for an overflowing box; ARIA keeps a one-line pointer. ARIA's `publishedAt` moved because its teaching narrowed; its `revision` stays, since no remaining claim changed (fresh reader: scrollable regions were a fourth concept the intro never named).
