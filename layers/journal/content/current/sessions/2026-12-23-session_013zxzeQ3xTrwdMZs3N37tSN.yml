@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQ3xTrwdMZs3N37tSN
 startedAt: 2026-12-23T14:02:59Z
-endedAt: 2026-12-23T14:32:44Z
+endedAt: 2026-12-23T14:33:00Z
 kind: interactive
 goal: Clear every open issue
 status: in-review
-outcome: Three PRs open covering five issues; one issue stays blocked by a Prune Trial
-summary: "The owner asked to include absolutely every open issue (six). Human-instructed: the scope, every pick and the sample approval. Grilling settled: #4296 fixes only browser Back, #4297 cuts the plate-numbering sentence, #4295 stacks the relation label on phones, #4071 gets two instruction edits chosen from an Opus agent's suggestions, #4303 stays blocked. #4299 had already been decided. PR #4322 (blog-post step 13 re-reads each merged or escalated post's Take), #4323 (audit-docs pastes trial territory into briefs; frictions-to-fixes fills briefs in a checked copy), #4324 (Atlas: the three issues). Review round 1 found one spec-mismatch on #4322 and nits on #4323, all fixed and re-checked; #4324 was clean."
+outcome: Two PRs merged, the Atlas PR waits for CI, one issue stays blocked by a Prune Trial
+summary: "The owner asked to include absolutely every open issue (six). Human-instructed: the scope, every pick and the sample approval. Grilling settled: #4296 fixes only browser Back, #4297 cuts the plate-numbering sentence, #4295 stacks the relation label on phones, #4071 gets two instruction edits chosen from an Opus agent's suggestions, #4303 stays blocked. #4299 had already been decided. PR #4322 (blog-post step 13 re-reads each merged or escalated post's Take) and PR #4323 (audit-docs pastes trial territory into briefs; frictions-to-fixes fills briefs in a checked copy) are merged, closing #4299 and #4071. PR #4324 (Atlas: #4295, #4296, #4297) is open. Review round 1 found one spec-mismatch on #4322 and nits on #4323, all fixed and re-checked; #4324 was clean."
 prs:
   - "4322"
   - "4323"
@@ -140,13 +140,13 @@ frictions:
   - description: Edited Atlas theme.css for the sample without reading the Atlas glossary (tenant-glossary rule); the edit was reverted and added no prose.
     solution: Read the Tenant glossary before the first layer edit.
     severity: nit
-durationSec: 1785
+durationSec: 1801
 models:
-  claude-sonnet-5-6: 157
+  claude-sonnet-5-6: 161
 toolCounts:
   Read: 9
-  Skill: 4
-  Bash: 45
+  Skill: 5
+  Bash: 46
   Workflow: 2
   ToolSearch: 2
   PushNotification: 3
@@ -1116,7 +1116,7 @@ subagents:
     durationSec: 872
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: Standards claude/brief-instructions-4071 r1
     model: claude-sonnet-5-6
@@ -1130,7 +1130,7 @@ subagents:
     durationSec: 754
     toolCalls: 65
     modelCalls: 22
-    tokenShare: 5.5
+    tokenShare: 5.4
   - type: workflow-subagent
     task: build claude/blog-post-take-ideas-4299
     model: claude-sonnet-5-6
@@ -1186,7 +1186,7 @@ subagents:
     durationSec: 754
     toolCalls: 65
     modelCalls: 22
-    tokenShare: 5.5
+    tokenShare: 5.4
   - type: workflow-subagent
     task: build claude/blog-post-take-ideas-4299
     model: claude-sonnet-5-6
@@ -1207,7 +1207,7 @@ subagents:
     durationSec: 199
     toolCalls: 33
     modelCalls: 17
-    tokenShare: 5.7
+    tokenShare: 5.6
   - type: workflow-subagent
     task: "triage #4303"
     model: claude-sonnet-5-6
@@ -1221,7 +1221,7 @@ subagents:
     durationSec: 246
     toolCalls: 31
     modelCalls: 19
-    tokenShare: 4.9
+    tokenShare: 4.8
   - type: workflow-subagent
     task: "triage #4299"
     model: claude-sonnet-5-6
@@ -1235,14 +1235,14 @@ subagents:
     durationSec: 240
     toolCalls: 35
     modelCalls: 16
-    tokenShare: 4.5
+    tokenShare: 4.4
   - type: workflow-subagent
     task: "triage #4071"
     model: claude-sonnet-5-6
     durationSec: 231
     toolCalls: 26
     modelCalls: 19
-    tokenShare: 5.6
+    tokenShare: 5.5
 gitBranch: claude/ecstatic-feynman-p352ej
 entrypoint: remote_mobile
 cliVersion: 2.1.357
