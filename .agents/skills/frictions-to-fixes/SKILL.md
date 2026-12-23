@@ -21,8 +21,8 @@ Before any ledger write, read `layers/journal/GLOSSARY.md` in full.
 Goal: a ranked, screened candidate list with the ledger updated. The logs and
 tracker are too big for your context, so work only from a subagent's report.
 
-Dispatch **one** `general-purpose` subagent (it needs `tsx` and the GitHub MCP
-tools) with [`survey-brief.md`](survey-brief.md). It runs in your checkout: touch
+Dispatch **one** `general-purpose` subagent (it needs `tsx` and GitHub access)
+with [`survey-brief.md`](survey-brief.md). It runs in your checkout: touch
 no git state until it returns. Its one write is the ledger commit on your branch.
 Its report has six parts: **(a)** ranked candidates, **(b)** dropped list, **(c)**
 its own frictions, **(d)** ledger changes and their commit, **(e)** regressions,
