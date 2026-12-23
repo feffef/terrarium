@@ -12,7 +12,6 @@ const SIGHTINGS_SHOWN = 4
 
 interface Sighting { date: string; note?: string; name?: string; to?: string; biome: string }
 
-// Prerendered, so "today" is the build day — same as the wing dials.
 const day = useGlassToday()
 const season = seasonOf(day)
 const route = useRoute()
