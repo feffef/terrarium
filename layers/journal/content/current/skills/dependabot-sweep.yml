@@ -12,6 +12,11 @@ watchFor:
   - "No package in a merged bump was 0.x."
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
+auditSummary:
+  date: "2026-12-23"
+  text: >-
+    It updates dependencies safely and on its own. Once it vouched for release
+    notes it could only partly read.
 observations:
   - date: "2026-11-18"
     note: >-

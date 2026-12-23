@@ -13,7 +13,7 @@ watchFor:
 auditSummary:
   date: "2026-12-23"
   text: >-
-    Every session gets a complete, on-time log. Problems found in review and
+    Sessions reliably get an on-time log. Problems found in review and
     fixed before merging are often left out.
 observations:
   - date: "2026-11-14"
@@ -1066,7 +1066,7 @@ observations:
       trailers, but SKILL.md's recovering-the-id paragraph still speaks only of
       the log, not of commits, bodies or ledger run entries. New but not this
       Skill's: since the merge-pr close-session guard (#4245), runs report
-      repeating closure after each PR, moderate in
+      repeating close-session after each PR, moderate in
       session_013zxzePjrYQaTRmHUNgtpMM ("close-session had to be re-run after
       each of ten merges and PR opens, repeating its text and log edits"), minor
       or nit elsewhere. Kind against human prompts remains unchecked for want of

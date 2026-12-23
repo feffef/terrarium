@@ -12,8 +12,7 @@ watchFor:
 auditSummary:
   date: "2026-12-23"
   text: >-
-    Recent sessions all closed with a log, and the merge guard now catches a
-    missing one. Some older abandoned branches never got a log, and repeated
+    Recent sessions all closed with a log, and merging is now refused without one. Some older abandoned branches never got a log, and repeated
     closing costs effort.
 observations:
   - date: "2026-11-14"

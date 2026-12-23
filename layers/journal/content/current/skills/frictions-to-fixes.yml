@@ -1047,6 +1047,7 @@ observations:
       summary-from-narrow-evidence-span is a licensed skip by timestamp.
   - date: "2026-12-23"
     note: >-
+      Watch for: 1 failed, 2 held.
       Audit of the frictions-to-fixes runs on 12-20
       (session_013zxzeNkLHhCsLC9hrg6M51), 12-21
       (session_013zxzeSvXp1sJtLMEqqLnW2) and 12-22
@@ -1059,8 +1060,7 @@ observations:
       regression issue #4262 was filed correctly and closed as completed the
       same day. The 12-21 start failure did not recur on 12-22; #4260 is closed
       as not planned: a usage limit, not a Skill refusal as the 12-22 note said.
-      Watch for. Item 1 (top-three rule, skip only for a stated reason): failed
-      in part on 12-22. A throwaway rebuild at survey commit 0447b879d shows
+      Watch for. Item 1 (top-three rule, skip only for a stated reason): failed on 12-22. A throwaway rebuild at survey commit 0447b879d shows
       three picks of a cap of 10, leaving
       merge-pr-review-args-amend-after-printing (minor) and
       session-id-hand-typed (nit) unpicked with no reason, although each had an

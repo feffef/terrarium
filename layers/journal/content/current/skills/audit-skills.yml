@@ -15,7 +15,7 @@ auditSummary:
   date: "2026-12-23"
   text: >-
     It keeps grades and notes in step with real runs and files useful problems.
-    It has twice stated causes it could not see, which later proved wrong.
+    It has reported a cause and a skipped task that later checks showed to be wrong.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -1036,4 +1036,4 @@ observations:
       have step 2 require inspect-session before a cause the log cannot show
       goes into an issue, because #4260 was filed on such a guess and cost a
       triage and an owner decision. Filed as #4300. Next focus: read order of
-      rules against first edit, and the usage figures and closure signals.
+      rules against first edit, and the usage figures and step 3 signals.

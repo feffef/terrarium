@@ -1010,7 +1010,7 @@ observations:
       runs stay empty, whether page-check warnings are ever picked up.
   - date: "2026-12-23"
     note: >-
-      Watch for: 1 held vacuously, 2 partly held, 3-5 held, 6 couldn't tell, 7
+      Watch for: 1 held vacuously, 2 couldn't tell, 3-5 held, 6 couldn't tell, 7
       held. Behaviour check of session_013zxzeQPfdoL7FgXFqcMddi (12-20),
       session_013zxzeSDLLCSiCzWVfRcto1 (12-21) and
       session_013zxzeSiKLrgEqV7dHFDzTY (12-22, PR #4267); all three logs read in
@@ -1021,7 +1021,7 @@ observations:
       merged by the owner (rule 6) with a green CI gate; run entry and memory
       page are on main and the item is gone. Watch for. (1) Held vacuously for
       merging: the owner merged; code-review's two reviewers and the gate ran,
-      but no verdict comment or Reviewed line exists. (2) Partly held: writer,
+      but no verdict comment or Reviewed line exists. (2) Couldn't tell: writer,
       claim checker and fresh reader all ran for the new page; only one fresh
       reader is logged, so ARIA and Scrollable regions (one link row each)
       apparently got none. (3) Held: three subject parts files read. (4) Held:

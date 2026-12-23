@@ -12,8 +12,7 @@ watchFor:
 auditSummary:
   date: "2026-12-23"
   text: >-
-    Delegated work consistently lands and nothing has been left behind. Resuming
-    some workflow builders fails every time, so fresh ones are started instead.
+    Delegated work consistently lands and nothing has been left behind. Some finished helpers can never be resumed, so fresh ones are started instead.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -1032,6 +1031,7 @@ observations:
       dispatch-read guard.
   - date: "2026-12-23"
     note: >-
+      Watch for: 1 held.
       Audit of 31 runs, session_013zxzeNkLHhCsLC9hrg6M51 (12-20T02:06Z) to
       session_013zxzeRhpYwvx4beFngYa3Q (12-23T00:15Z), and 11 sessions that did
       not use the Skill. All 31 logs were read by field (goal, outcome, summary,
