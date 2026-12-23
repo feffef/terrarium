@@ -56,7 +56,7 @@ planned.
 
 ### Seedling
 An issue only the `harvest` Skill files, for an **Idea** or learning still
-worth acting on, or, at most once per run, for a retro on the Skill itself. Its title
+worth acting on, or for a retro on the Skill itself. Its title
 starts `Seedling:`, and it waits as `ready-for-human` for a Trusted user's green
 light before anyone builds it.
 Not a **Proposal**.

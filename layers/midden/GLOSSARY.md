@@ -123,8 +123,8 @@ procedure lives in `.agents/skills/midden-catalogue/`.
   record-fact formatters (provenance and removal line, season dates), shared by
   both renderers so they cannot drift.
 - **`.agents/skills/midden-survey/`** — the survey Skill that mechanizes
-  candidate *discovery* (deleted files / dropped dependencies via
-  its `scripts/midden-survey.ts`; PRs / branches via the GitHub tools) and
+  candidate *discovery* (deleted files, dropped dependencies and closed-unmerged
+  PRs via its `scripts/`; branches via the GitHub tools) and
   files a survey-report issue. The inclusion bar above is the judgment it applies;
   everything curatorial is left to the catalogue Skill below.
 - **`.agents/skills/midden-catalogue/`** — the catalogue Skill: turns a

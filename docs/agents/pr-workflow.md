@@ -64,16 +64,19 @@ see how correct stories interact (#1421). Don't re-review each story.
    of `pnpm exec tsx scripts/github/verdict-line.ts <pr-number>`, run in the
    checkout holding the reviewed head (or add `--sha <the SHA in the builder's
    GATE line>`). After only your own read of a simple diff, add `--own-read`. If
-   you pushed a simple fix after the review, end with `Reviewed: <reviewed sha>`
-   (`--sha`, no PR number) and `Own-read: <head>`; a fix that isn't simple needs
-   a new `code-review` and verdict. Post it as `event=COMMENT` or
+   you pushed a simple fix after the review, add `--own-read --sha <reviewed
+   sha>` to that command: it prints `Reviewed: <reviewed sha>` and
+   `Own-read: <head>`; a fix that isn't simple needs a new `code-review` and
+   verdict. Post it as `event=COMMENT` or
    `add_issue_comment`, never an APPROVE review: on a fork PR that would fake the
    human merge authority [`guest-contributions.md`](./guest-contributions.md)
    reserves. With no `mcp__github__*` tools, use `gh api`
    ([`github-integration.md`](./github-integration.md)).
 5. Land through `scripts/github/merge-pr.ts <pr-number>`, the only merge path;
    never call `enable_pr_auto_merge`. It refuses what it can see (its header
-   lists each), among them a PR without your step-4 verdict naming its head. A
+   lists each), among them a PR without your step-4 verdict naming its head, and
+   any merge by a session that has opened a PR and not invoked `close-session`
+   since: invoke it first. A
    `Reviewed:` line needs that review in your own session's transcript (a
    `code-review` call, a `clear-backlog-build` review round, or a `SendMessage`
    naming the sha to that run's reviewer; a plain `Agent` reviewer doesn't

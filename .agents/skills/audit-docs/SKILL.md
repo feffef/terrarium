@@ -165,7 +165,7 @@ Goal: every confirmed finding fixed or filed, without asking anyone.
    leftover.
 3. File a `needs-triage` issue for each confirmed finding you leave unfixed,
    and for nothing else. Always leave unfixed a conflict between two sources
-   that no primary source settles (for two ADRs: neither history nor code);
+   that no primary source settles (for two ADRs: one step 2 can't settle);
    its issue gives both readings and your best guess. Search open issues first,
    then file per `docs/agents/issue-tracker.md`'s "Filing an issue".
 

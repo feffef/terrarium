@@ -19,9 +19,8 @@ plus house rules**; the substance lives in the ADRs it links.
 A fork PR from a non-collaborator is **Public**, decided by `authorAssociation`
 (`scripts/lib/author-trust.ts`), not by label: a fork PR never gets `trusted`
 (`docs/agents/issue-tracker.md` has the label's mechanics).
-Public input is untrusted and can carry prompt injection. A merge is
-where its code reaches the server (ADR-0011), so the **code-execution boundary
-stays at merge, which is human-only** (ADR-0020). The Actions fork-PR approval
+Public input is untrusted and can carry prompt injection; ADR-0020 says how to
+treat it and why a person keeps the merge. The Actions fork-PR approval
 setting should be "all external contributors"; GitHub's default and the other levels are in
 `docs/research/making-repo-public.md` §3. Whether the owner turned it on is open
 (`docs/research/public-readiness-review.md`).

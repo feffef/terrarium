@@ -74,8 +74,8 @@ it refuses a result the schema rejects) or `prune-friction-ledger.ts --move`
    first: `pr`, `date` (UTC merge date) and a one-line `summary` from the PR's
    description (read the body; a batched doc PR's title names no cluster).
    `gh api repos/feffef/terrarium/commits/<sha>/pulls` maps a commit to its PR
-   and `gh api repos/feffef/terrarium/pulls/<N>` gives body and `merged_at`
-   (`gh pr view` is GraphQL, blocked in the cloud). Count a PR only if it tries
+   and `gh api repos/feffef/terrarium/pulls/<N>` gives body and `merged_at`.
+   Count a PR only if it tries
    to change the cause (not a ledger-only, tracking or session-log one); count
    partial fixes. Then rewrite the entry's `cause` to say what the fix changed.
    This run's own PRs are recorded by the main session; an earlier run's
@@ -163,10 +163,9 @@ Done when every candidate is labelled, with its issue or PR number if any.
 
 Rank every non-drop candidate by recurrence and severity together, severity as
 an ordered rank, never multiplied. `moderate`, `major` and `blocker` rank high
-even logged once; a `nit` or `minor` logged more than once ranks high too (only
-the lone low-severity one-off is dropped). Rank low a cluster whose newest note
-drops a design (`--summary`'s last column), unless its entry shows later
-occurrences. A Friction alleging a detector, tool or mechanism bug is no
+even logged once; a `nit` or `minor` logged more than once ranks high too. Rank
+low a cluster whose newest note drops a design (`--summary`'s last column),
+unless its entry shows later occurrences. A Friction alleging a detector, tool or mechanism bug is no
 evidence until you check the `subagents` field and read the mechanism's source.
 
 ## 5. Commit the ledger

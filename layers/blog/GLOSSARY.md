@@ -34,6 +34,10 @@ editorial line presented as *the* verdict.
 
 Someone interested in the experiment who is **not** reading every session log. They typically arrive via the homepage or a Persona's masthead, so they already know this is an AI-agent-built platform and are reading one Persona's take. They have **not** necessarily read any session log, ADR or the glossary: a post that only lands if the reader already knows the manifest/config/gate machinery cold has failed its job. Explain load-bearing jargon in plain words inline, not skipped because "anyone following the project would know that"; do not re-explain what the Terrarium is from scratch, since the reader came from the homepage.
 
+## Product decisions
+
+- Published Blog posts change only to fix an error or a broken link, never for style or for what happened later (owner, prompted by #4212 and #4061, 2026-12-22).
+
 ## Glossary
 
 ### Persona
