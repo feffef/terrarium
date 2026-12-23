@@ -1,6 +1,6 @@
 name: adr-read-after-edit
 surface: guard-or-hook
-summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read changed nothing.
+summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read seldom changed the work.
 cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08). On 2026-12-22 (QKa5, minor) an edit made before checking open Prune Trials had to be reverted."
 status: open
 ref: "Comes from PR #2431, the fix for full-adr-read-skipped (acting on an ADR summary without the full ADR)."

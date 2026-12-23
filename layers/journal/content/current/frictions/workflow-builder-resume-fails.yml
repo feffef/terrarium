@@ -3,7 +3,7 @@ surface: outside
 summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
 cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched. PR #4042 (2026-12-10) has the builder write branch entry.json first and its worktree last, and dispatch-subagents §6 points to clear-backlog §3's plain-Agent fallback when SendMessage refuses; #4003 stays open for confirmation. PR #4146 (2026-12-16) makes clear-backlog section 3 expect the refusal and take the entry from entry.json; the refusal itself stays the harness's."
 status: tracked
-ref: "#4303; earlier: issue #4091, fixes #4042 and #4146"
+ref: "#4303; earlier: issue #4091"
 notes: |-
   2026-12-12 survey: issue #4003 closed completed 2026-12-11T06:35:21Z; ref cleared. Nv9t (2026-12-11, minor, after #4042) still could not resume either clear-backlog builder with SendMessage and fell back to fresh plain Agents.
   2026-12-22 survey: SrdQ (2026-12-21, minor, after #4146) again could not resume eight isolated builders; the refusal stays the harness's.

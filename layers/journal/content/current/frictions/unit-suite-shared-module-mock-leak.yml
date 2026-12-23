@@ -5,7 +5,7 @@ surface: safe
 status: open
 related:
   - entry: flaky-e2e-matcher-timeouts
-    rule: An e2e matcher timed out.
+    rule: An e2e or timing test failed under load or slow rendering.
 fixes:
   - pr: 4245
     date: "2026-12-21"
