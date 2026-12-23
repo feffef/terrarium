@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- No page teaches visible focus indicators (`:focus-visible`, WCAG 2.4.7) for links and scrollers (commits `8191bc0eb`, `cd6349750`); nearest: "Scrollable regions" (`web-standards/32.scrollable-regions.md`).
 - No page teaches page titles (WCAG 2.4.2, `useHead`, the site name in every tab) (commits `8191bc0eb`, `cd6349750`); nearest: "File routing" (`nuxt-vue/30.file-routing.md`).
 
 ### Too long
@@ -46,6 +45,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 ### Soft decisions
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
+- **Focus indicators sits in Web standards at 31, before Scrollable regions and Skip links.** Both build on the ring it explains, and it is one concept (when a ring shows, how it looks, where it goes), so neither keeps a section on it beyond its own ring.
 - **Skip links sits in Web standards at 34, between Scrollable regions and Web storage.** It is a keyboard-access concept like the focusable scroller, and WCAG 2.4.1 is its own criterion, so ARIA keeps no section on it. ARIA's Where next gives its linting row to the new page, since the page links nothing about linting. The page says which tenants have a skip link without counting them.
 - **UTC timestamps sits in Verification at 65, after Zod refinements.** It builds on a refinement and the gate checks it; Nuxt Content is the other fair Subject, since the column types live there. A fresh reader found the timestamp half of Content validation a second topic. The pingback name rule stays there, since the gate script checks it beside the schemas. Content validation keeps one pointer to the new page.
 - **The pingback name check sits in Content validation, not a Blog or skill page.** The gate script checks a rule no schema can state, so the passage follows the schema check; the `blog-post` skill's own steps are a skill detail (a page would repeat the skill).
