@@ -23,6 +23,16 @@ const props = defineProps<{
 // wing's full ledger says nothing about another's.
 const expanded = ref(false)
 
+// Collapsing removes rows above the button, so scroll by as much as it moved
+// (#4282).
+async function toggle(e: MouseEvent) {
+  const button = e.currentTarget as HTMLElement
+  const top = button.getBoundingClientRect().top
+  expanded.value = !expanded.value
+  await nextTick()
+  window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' })
+}
+
 const rows = computed(() => {
   const sorted = [...props.observations].sort((a, b) => b.date.localeCompare(a.date))
   return props.limit && !expanded.value ? sorted.slice(0, props.limit) : sorted
@@ -62,7 +72,7 @@ const truncatable = computed(() => Boolean(props.limit) && props.observations.le
         type="button"
         class="atlas-log-toggle"
         :aria-expanded="expanded"
-        @click="expanded = !expanded"
+        @click="toggle"
       >{{ expanded ? `Show only the ${limit} most recent` : `Show all ${observations.length} sightings` }}</button>
     </p>
   </template>

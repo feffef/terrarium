@@ -9,8 +9,8 @@
 // The dial is the essay's SEASON SELECTOR (feedback rework): it is the one
 // control that turns the field note from season to season. A tap on a season
 // snaps the needle to that season's midpoint; a drag scrubs freely (the essay
-// still switches at each season boundary); the arrow/PageUp-Down/Home keys
-// step it; and every observation/sighting tick is clickable — a tap jumps the
+// still switches at each season boundary); the arrow/PageUp-Down/Home/End
+// keys step it; and every observation/sighting tick is clickable — a tap jumps the
 // needle straight to that day and asks the matching `::sighting` to scroll into
 // view (`focusDay`). The season the needle rides is lit on the rim so the link
 // between dial and prose is never in doubt. Position round-trips to `?day=` on
@@ -270,6 +270,9 @@ function onKeydown(e: KeyboardEvent) {
       break
     case 'Home':
       next = today
+      break
+    case 'End':
+      next = DAYS_PER_YEAR - 1
       break
     default:
       return

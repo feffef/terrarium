@@ -48,6 +48,54 @@ describe('atlas Tenant', async () => {
     })
   })
 
+  // #4282: a tap changes the roster's length or the log's, and must not carry the
+  // tapped button away. Only its height on screen is checked on a collapse: the
+  // text before it sets where it sits across the line.
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    it(`keeps a tapped season button in place at ${viewport.width}px`, async () => {
+      await withRendered('/t/atlas', async (page) => {
+        await page.setViewportSize(viewport)
+        for (const button of await page.locator('.today .season-picks button').all()) {
+          await button.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+          const before = (await button.boundingBox())!
+          await button.click()
+          const after = (await button.boundingBox())!
+          expect(after.x).toBeCloseTo(before.x, 0)
+          expect(after.y).toBeCloseTo(before.y, 0)
+        }
+      })
+    })
+
+    it(`keeps the field-log button in place on collapse at ${viewport.width}px`, async () => {
+      await withRendered('/t/atlas/canopy', async (page) => {
+        await page.setViewportSize(viewport)
+        const toggle = page.locator('.atlas-log-toggle')
+        await toggle.click()
+        await toggle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const before = (await toggle.boundingBox())!
+        await toggle.click()
+        expect(await toggle.getAttribute('aria-expanded')).toBe('false')
+        expect((await toggle.boundingBox())!.y).toBeCloseTo(before.y, 0)
+      })
+    })
+  }
+
+  // #4283
+  it('lists the three wings as headings on the front door', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      expect(await page.locator('.directory h2.wing-name').allTextContents())
+        .toEqual(['The Canopy', 'The Floor', 'The Pool'])
+    })
+  })
+
+  it('takes the season dial to the last day on End', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      const dial = page.locator('.today [role="slider"]')
+      await dial.press('End')
+      expect(await dial.getAttribute('aria-valuenow')).toBe('364')
+    })
+  })
+
   // issue #342: a prose-text check passes on an unclosed
   // `::almanac`/`::phase-note`/`::sighting` block, which still carries its text
   // once MDC degrades it to plain paragraphs — no console error either way. Assert

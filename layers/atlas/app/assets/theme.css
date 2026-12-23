@@ -445,6 +445,9 @@
   fill: var(--atlas-muted);
   transition: fill 0.15s ease;
 }
+@media (max-width: 30rem) {
+  .atlas-almanac .rim-label { font-size: 10px; letter-spacing: 0.06em; }
+}
 .atlas-almanac .rim-label.is-current { fill: var(--biome-accent); }
 .atlas-almanac .month-tick { stroke: var(--atlas-rule); stroke-width: 0.75; opacity: 0.8; }
 .atlas-almanac .newyear-tick { stroke: currentColor; stroke-width: 1.2; }

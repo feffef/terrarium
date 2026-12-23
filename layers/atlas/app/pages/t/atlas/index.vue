@@ -125,11 +125,11 @@ useHead({ title: 'The Atlas of the Terrarium' })
           :to="`/t/atlas/${b.slug}`"
         >
           <span class="wing-num">{{ b.numeral }}</span>
-          <span class="wing-body">
-            <span class="wing-name">{{ b.name }}</span>
+          <div class="wing-body">
+            <h2 class="wing-name">{{ b.name }}</h2>
             <span class="wing-char">{{ b.character }}</span>
             <span class="wing-blurb">{{ b.blurb }}</span>
-          </span>
+          </div>
           <!-- eslint-disable-next-line vue/no-v-html -->
           <svg v-if="drawings[b.slug]" class="wing-art" viewBox="0 0 400 300" aria-hidden="true" :style="drawings[b.slug]!.vars" v-html="drawings[b.slug]!.svg" />
           <span class="wing-foot">
@@ -167,17 +167,8 @@ useHead({ title: 'The Atlas of the Terrarium' })
         <p>Day {{ day }} of the Glass Year — {{ season.label }}<template v-if="season.gloss">, {{ season.gloss }}</template>.</p>
         <p class="today-note">We count the Glass Year from the first of January, so day {{ day }} falls on {{ dayToDateLabel(day) }}.</p>
         <div v-if="creatures.length" class="today-almanac">
-          <AtlasPhenologyWheel class="today-wheel" wing :observations="observations" />
-          <div class="today-roster">
-            <p class="roster-season" aria-live="polite">Abroad in {{ currentSeason.label }}</p>
-            <ul v-if="abroad.length" class="roster-astir">
-              <li v-for="a in abroad" :key="a.to">
-                <NuxtLink class="rname" :to="`${a.to}${daySuffix}`">{{ a.label }}</NuxtLink>
-                <span class="rcommon">{{ a.common ? `${a.common} · ` : '' }}{{ a.wing }}</span>
-              </li>
-            </ul>
-            <p v-else class="roster-none">Nothing is abroad; the glass keeps to itself.</p>
-            <p class="roster-hint">Turn the needle, or choose a season, to see who the glass holds then.</p>
+          <div class="today-dial">
+            <AtlasPhenologyWheel class="today-wheel" wing :observations="observations" />
             <div class="season-picks" role="group" aria-label="Seasons of the Glass Year">
               <button
                 v-for="s in GLASS_SEASONS"
@@ -187,6 +178,17 @@ useHead({ title: 'The Atlas of the Terrarium' })
                 @click="pickSeason(s)"
               >{{ s.label }}</button>
             </div>
+          </div>
+          <div class="today-roster">
+            <p class="roster-season" aria-live="polite">Abroad in {{ currentSeason.label }}</p>
+            <p class="roster-hint">Turn the needle, or choose a season, to see who the glass holds then.</p>
+            <ul v-if="abroad.length" class="roster-astir">
+              <li v-for="a in abroad" :key="a.to">
+                <NuxtLink class="rname" :to="`${a.to}${daySuffix}`">{{ a.label }}</NuxtLink>
+                <span class="rcommon">{{ a.common ? `${a.common} · ` : '' }}{{ a.wing }}</span>
+              </li>
+            </ul>
+            <p v-else class="roster-none">Nothing is abroad; the glass keeps to itself.</p>
           </div>
         </div>
         <template v-if="recent.length">
@@ -292,7 +294,7 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .wing-art { grid-area: art; width: 180px; height: 135px; align-self: center; color: var(--atlas-ink); }
 /* Plate strokes thin to hairlines at this size; unscaled, their widths are screen pixels. */
 .wing-art :deep(*) { vector-effect: non-scaling-stroke; }
-.wing-name { font-family: var(--atlas-display); font-size: 1.5rem; display: block; }
+.wing-name { font-family: var(--atlas-display); font-size: 1.5rem; font-weight: normal; margin: 0; }
 .wing-char { font-family: var(--atlas-label); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--biome-accent); display: block; margin: 0.1rem 0 0.5rem; }
 .wing-blurb { color: var(--atlas-muted); font-size: 0.98rem; display: block; }
 .wing-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.9rem; }
@@ -307,8 +309,10 @@ useHead({ title: 'The Atlas of the Terrarium' })
 @media (prefers-reduced-motion: reduce) {
   .cover-title { animation: none; }
 }
-.today-almanac { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.2rem 2.2rem; align-items: center; margin: 1.2rem 0 1.6rem; }
+.today-almanac { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.2rem 2.2rem; align-items: start; margin: 1.2rem 0 1.6rem; }
+.today-dial { width: 100%; }
 .today-wheel { width: 100%; }
+.today-dial .season-picks { justify-content: center; margin: 0.8rem 0 0; }
 .today-roster { min-width: 0; }
 .roster-season { font-family: var(--atlas-label); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--atlas-muted); margin: 0 0 0.7rem; }
 .roster-astir { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.5rem; }
@@ -317,14 +321,14 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .roster-astir .rname:hover { border-bottom-color: currentColor; }
 .roster-astir .rcommon { font-style: italic; font-size: 0.82rem; color: var(--atlas-muted); text-align: right; }
 .roster-none { color: var(--atlas-muted); font-style: italic; margin: 0 0 0.8rem; }
-.season-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
-.season-picks button { font-family: var(--atlas-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--atlas-ink); background: transparent; border: 1px solid var(--atlas-line); padding: 0.45rem 0.7rem; min-height: 2.75rem; cursor: pointer; }
+.season-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+.season-picks button { font-family: var(--atlas-label); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--atlas-ink); background: transparent; border: 1px solid var(--atlas-line); padding: 0.2rem 0.5rem; min-height: 2rem; cursor: pointer; }
 .season-picks button[aria-pressed="true"] { color: var(--atlas-ink); border-color: var(--atlas-ink); background: var(--atlas-paper-2); }
 .season-picks button:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
 .roster-hint { font-size: 0.85rem; color: var(--atlas-muted); margin: 0; }
 @media (max-width: 46rem) {
   .today-almanac { grid-template-columns: 1fr; justify-items: center; }
-  .today-wheel { max-width: 20rem; }
+  .today-dial, .today-wheel { max-width: 20rem; }
   .today-roster { width: 100%; max-width: 30rem; }
 }
 @media (max-width: 640px) {
