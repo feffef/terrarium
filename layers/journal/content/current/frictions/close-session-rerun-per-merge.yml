@@ -2,11 +2,14 @@ name: close-session-rerun-per-merge
 summary: "merge-pr.ts refused to merge until close-session had run again, so sessions lost a call to the refusal and repeated the log work for each pull request. see: close-session-reminded-by-stop-hook."
 cause: "Comes from the forgotten close-session (issue #4164) and PR #4245 (2026-12-21): merge-pr.ts returns a no-close refusal when the session opened a PR and no close-session followed the last opening. A run that opens or merges several PRs re-runs close-session and the log for each, and a session that forgot learns it only at the merge. Signals: 'no-close', 'merge-pr.ts refused because close-session had not run', 'close-session had to be re-run after each merge'."
 surface: guard-or-hook
-status: tracked
+status: accepted
+acceptedSeverity: moderate
 ref: "#4305; comes from close-session-reminded-by-stop-hook (issue #4164), fix PR #4245; covered the slip of merging with no log"
 related:
   - entry: close-session-reminded-by-stop-hook
     rule: The hook or the owner catches a forgotten close-session; no merge was refused.
+notes: |-
+  2026-12-23: accepted up to moderate, not built (#4305, closed as not planned): the proposed change would remove only a small part of the re-runs.
 occurrences:
   - session: session_013zxzePHWmQvijCvoqpX8wL
     date: "2026-12-22"
