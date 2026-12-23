@@ -12,7 +12,9 @@ merge. Prefer a fix that deletes something over one that adds a mechanism.
 
 PRs: the **ledger PR** (§5, every run), **fix PRs** (§6–§7: one per code fix, one
 for all doc fixes) and the **closing ledger PR** (§8). Work on the session's
-branch until §6. A brief goes to its agent verbatim with its `{…}` values filled.
+branch until §6. Invoke `dispatch-subagents` before the first dispatch. For each
+brief, fill the `{…}` values in a scratchpad copy, check none is left, and
+dispatch: read `<copy>` in full and follow it exactly.
 
 ## 1. Survey
 
@@ -104,7 +106,7 @@ evidence and design into §6's brief and the PR description.
 ## 6. Dispatch the builds
 
 Goal: each dispatched fix is a committed, gate-green, unpushed branch built by a
-Sonnet agent in its own worktree. Invoke `dispatch-subagents` first.
+Sonnet agent in its own worktree.
 
 Doc-only fixes (Markdown: CLAUDE.md, one of our Skills, a Skill Inventory entry)
 all go to **one** agent and branch; each code or config fix gets its own. Use
