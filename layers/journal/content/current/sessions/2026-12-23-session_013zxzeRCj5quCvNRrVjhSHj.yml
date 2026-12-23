@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRCj5quCvNRrVjhSHj
 startedAt: 2026-12-23T04:02:39Z
-endedAt: 2026-12-23T04:22:33Z
+endedAt: 2026-12-23T11:29:31Z
 kind: autonomous
 goal: Daily audit of the repo's docs
-status: in-review
-outcome: Docs sweep merged; one ADR wording fix waits for a human merge
-summary: "Scheduled audit-docs run. Three reviewers, two fact-checkers: 14 checked findings, 8 CONFIRMED, 6 CONFIRMED-BUT, 0 WRONG. The sweep PR 4308 (13 findings) merged on green. The ADR-0002 wording fix is PR 4309, built on the same branch after the sweep merged, and waits for a human merge. No issue filed. Not applied, unchecked: the merge-pr.ts header omits its close-session refusal, and two stale watchFor items (glassbox-curate, audit-docs) that only the owner may edit."
+status: completed
+outcome: Docs sweep and the ADR wording fix are both merged
+summary: "Scheduled audit-docs run. Three reviewers, two fact-checkers: 14 checked findings, 8 CONFIRMED, 6 CONFIRMED-BUT, 0 WRONG. The sweep PR 4308 (13 findings) merged on green. The ADR-0002 wording fix, PR 4309, was built on the same branch after the sweep merged and has since been merged too. No issue filed. Not applied, unchecked: the merge-pr.ts header omits its close-session refusal, and two stale watchFor items (glassbox-curate, audit-docs) that only the owner may edit."
 prs:
   - "4308"
   - "4309"
@@ -215,17 +215,20 @@ frictions:
   - description: A confirmed pr-workflow addition contradicted 'its header lists each'; only the review caught it, costing a follow-up commit.
     solution: Apply a checker's related note along with the finding it qualifies.
     severity: nit
-durationSec: 1194
+  - description: Read only the first 80 lines of github-integration.md before GitHub writes; CLAUDE.md asks to read it whole if possible.
+    solution: Read it whole before the first gh call.
+    severity: nit
+durationSec: 26812
 models:
-  claude-sonnet-5-6: 113
+  claude-sonnet-5-6: 140
 toolCounts:
-  Bash: 40
+  Bash: 45
   Agent: 12
   Read: 1
-  Skill: 5
+  Skill: 6
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  ReadNotifications: 8
   mcp__Claude_Code_Remote__send_later: 1
   PushNotification: 1
 filesEdited:
@@ -417,6 +420,7 @@ ruleUse:
         value: in-scope
       - path: docs/agents/pr-workflow.md
       - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
   - by: general-purpose
     subagent: 3
     answered: false
@@ -771,55 +775,55 @@ subagents:
     durationSec: 150
     toolCalls: 28
     modelCalls: 17
-    tokenShare: 11.9
+    tokenShare: 10.2
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 233
     toolCalls: 48
     modelCalls: 17
-    tokenShare: 16.5
+    tokenShare: 14.2
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 242
     toolCalls: 49
     modelCalls: 20
-    tokenShare: 19.6
+    tokenShare: 16.8
   - type: general-purpose
     task: Fact-check audit findings, part 1
     durationSec: 355
     toolCalls: 14
     modelCalls: 7
-    tokenShare: 4.5
+    tokenShare: 3.8
   - type: general-purpose
     task: Fact-check audit findings, part 2
     durationSec: 401
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 5.4
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 480
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.2
+    tokenShare: 3.6
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 466
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 3.5
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of ADR fix
     durationSec: 1024
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.9
+    tokenShare: 2.5
   - type: general-purpose
     task: Spec review of ADR fix
     durationSec: 1027
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3.3
+    tokenShare: 2.8
 gitBranch: claude/festive-mayer-j7y2y4
 entrypoint: remote_trigger
 cliVersion: 2.1.357
