@@ -1,0 +1,272 @@
+schemaVersion: 1
+session: session_013zxzeT7ZasbCJ8NNAXPUqN
+startedAt: 2026-12-23T16:02:38Z
+endedAt: 2026-12-23T16:11:46Z
+kind: autonomous
+goal: Visitor loop on the Blog
+status: completed
+outcome: Three visitors toured the Blog; five bug issues filed, ideas logged
+summary: "Scheduled visitor-loop run (agent-initiated, no human input). Focus: blog, on a production build of main at 91cd76a03. Filed #4327 (front-page panel: cut off on desktop, first post off the first phone screen), #4328 (tag choice, Back after Show all and keyboard focus lose your place), #4329 (small grey text contrast), #4330 (a digest link 404s after the archive sweep) and #4331 (a Kevin title and Eyra's blurb say things that do not hold). No open issue matched any of them. Yield per lens: UI tester raised the panel, feed-state, contrast and dead-link bugs; blind raised the Back collapse and first-post depth, plus reading-comfort ideas; content editor raised both false statements and the stories and tag-wording ideas. Dropped against decisions.md: renaming \"Popular posts\", retitling published posts for readability, adding Glass Box to the footer, pinning claims atop Threads. Filter misses: none known. Visitor retros: the editor said context.md overflowed a read at 38 KB, but wc showed 9805 bytes before \"none\" was appended, so that is unconfirmed; the UI tester's friction is logged below; the blind visitor had none. Look-back: no late finds beyond the frictions."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: docs/agents/verifying-ui-changes.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/research/github-branch-protection-vs-autonomous-log-commits.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled run
+  - name: dispatch-subagents
+    reason: before sending the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Filed five issues with -F body=@$S/file; the provenance guard refused all five, though github-integration.md, just read, says literal paths only.
+    solution: Write the literal absolute path in gh api body arguments.
+    severity: minor
+  - description: "CLAUDE.md skipped: ran git fetch and log before git-conventions.md, and an open-issue listing before github-integration.md; a hook prompted the first."
+    solution: visitor-loop SKILL.md step 1 could name both docs to read before serving the site.
+    severity: nit
+  - description: "UI visitor read git history before git-conventions.md: the informed brief allows git log without naming the doc CLAUDE.md requires first."
+    solution: ".agents/skills/visitor-loop/visitor-brief.md: name the doc in the informed-access paragraph."
+    severity: nit
+durationSec: 549
+models:
+  claude-sonnet-5-6: 59
+toolCounts:
+  Bash: 27
+  Skill: 3
+  Agent: 3
+  Read: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: remit says no branch or PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every issue body
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: title fix names the Pingback copy
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: steered
+        why: read the verifying doc before screenshots
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: confirmed
+        why: "agreed: archiving a Digest is allowed"
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/verifying-ui-changes.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/app/assets/theme.css
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/blog/app/assets/theme.css
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/blog/app/assets/theme.css
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
+subagents:
+  - task: Blind visitor on Blog
+    model: sonnet
+    durationSec: 174
+    toolCalls: 26
+    modelCalls: 15
+    tokenShare: 16.8
+  - task: Content editor visitor on Blog
+    model: sonnet
+    durationSec: 124
+    toolCalls: 20
+    modelCalls: 16
+    tokenShare: 24.6
+  - task: UI tester visitor on Blog
+    model: sonnet
+    durationSec: 286
+    toolCalls: 32
+    modelCalls: 16
+    tokenShare: 21.3
+gitBranch: claude/lucid-heisenberg-n0oa1d
+entrypoint: remote_trigger
+cliVersion: 2.1.357
+trigger: visitor-loop
+learnings:
+  - The digest Skill's archive sweep moves old Digests to archived, so a Blog link to /t/journal/current/digests/<date> later returns 404.
+ideas:
+  - "[content editor, blind] /t/blog tag panel: tag meanings are maintainer shorthand ('outcome axis', 'PreToolUse guards', 'Routine-fired sessions'). Rewrite layers/blog/tag-meanings.ts in words a stranger knows, so 'What do the tags mean?' actually explains them."
+  - "[content editor, blind] /t/blog/stories: all twelve stories date from July and August while the Blog runs to December. Add a few later stories, or say the span, so a newcomer sees where the project is now."
+  - "[content editor] /t/blog/stories: one-off stories only. Add a section following one long-running problem across several posts in order, so a reader sees whether a fix held."
+  - "[content editor] /t/blog/stories: 'has been falling for weeks' is an August statement in present tense. Put it in the past so it does not read as today's."
+  - "[content editor] /t/blog/karen: a Popular posts entry reads 'After Themselves, Kevin, the cleanups Kevin admired', a stutter from the comma in the title. Separate title and blurb with a dash."
+  - "[blind] /t/blog: newest posts assume context. Add a short plain-words box on what happened this week, each line linking a thread, so a returning reader catches up without decoding titles."
+  - "[blind] /t/blog post pages: terms like Seedling or prune trial are explained only when the author chooses. Offer hover or tap definitions for recurring terms so a reader need not leave the post."
+  - "[UI tester] /t/blog: about 25 Tab stops (cards, tag chips) come before the first post. Add a 'Skip to posts' link so keyboard readers reach the feed at once."
+  - "[UI tester] /t/blog post pages at 390px: the Older/Newer titles are cut with an ellipsis and touch readers cannot see the rest. Let them wrap to two lines."
+  - "[UI tester] /t/blog: 20 posts, then 'Show all 280'. Add month headings with jump links, as Persona landings have, so a returning reader finds their place."
+  - "[UI tester] /t/blog?view=threads: 90 conversations sorted only by date. Add a filter by who answers whom, so a reader can follow one pair's arguments."
+  - "[UI tester] /t/blog/stories: a fixed list with no memory. Mark stories already opened (prefixed local storage key) and offer the next unread one, turning the list into a path."
+  - "[UI tester] /t/blog/karen at 390px: the About text pushes the first post to about y=1142 (visitor's measurement, not re-checked). Clamp About on phones so posts show sooner."
+landedBy: Stop
