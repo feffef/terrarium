@@ -1,14 +1,17 @@
 name: run-timing-words-in-prose
 surface: safe
 summary: Prose that says when something runs (for example 'daily') broke a repo convention that the writer met only late.
-cause: "Text names a cadence ('daily') where the Glass Box content rule or the skill-cadence validator (scripts/gate/validate-skill-cadence.ts, a Routine's schedule lives outside git) allows only 'automatically'; found at a rule conflict or at validate:content time, not on writing. The same cadence slip recurs in Digests: a session goal's 'week' or 'Scheduled' is copied as a time-window word, the fact-check and the review disagree on whether it is sourced, and nothing mechanical checks it (digest Skill step 3; issue #4235)."
-status: tracked
-ref: "#4235 (open: a Digest's cadence word from a session goal survives review)"
+cause: "Text names a cadence ('daily') where the Glass Box content rule or the skill-cadence validator (scripts/gate/validate-skill-cadence.ts, a Routine's schedule lives outside git) allows only 'automatically'; found at a rule conflict or at validate:content time, not on writing. The same cadence slip recurs in Digests: a session goal's 'week' or 'Scheduled' is copied as a time-window word, the fact-check and the review disagree on whether it is sourced, and nothing mechanical checks it (digest Skill step 3; issue #4235). PR #4248 (2026-12-21) rewrote digest step 3 to bar session summaries, goals and PR titles as sources."
+status: open
 notes: |-
   2026-11-17 design: no change: validate-skill-cadence.ts is the mechanism and caught both in seconds; a doc line would land in a Human-only rule for a self-correcting nit.
   2026-12-10 survey: Sj1X (moderate): seven notes said 'daily' about Routines and failed validate-skill-cadence at the gate, costing a follow-up commit, a second gate run and a second code-review; same cause at higher cost, not a new one.
   2026-12-14 design: no change dropped: append-note.ts refuses cadence words since commit 99dcd3519 (2026-12-10); both occurrences predate or match that day
   2026-12-21 survey: digest instance (RuVm 2026-12-21; 12-18 to 12-20 Digests) tracked by open issue #4235; append-note.ts's refusal does not cover Digests.
+fixes:
+  - pr: 4248
+    date: "2026-12-21"
+    summary: "digest step 3 says which sources may support a window word or \"scheduled\" (#4235)."
 occurrences:
   - session: session_013zxzeSj1XBdFUyyZJAt1fL
     date: "2026-12-10"

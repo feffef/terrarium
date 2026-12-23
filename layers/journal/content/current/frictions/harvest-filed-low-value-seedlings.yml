@@ -1,0 +1,21 @@
+name: harvest-filed-low-value-seedlings
+summary: "harvest filed many Seedlings that were outdated, low value, duplicate or already built, and the owner had to have them culled. see: harvest-first-pass-shallow."
+cause: "harvest filed Seedlings against a quota without checking that the idea was worth it, unbuilt and not already tracked; a review of 95 open Seedlings closed 63. PR #4279 (2026-12-22) caps a run at 3, drops the quota, has a second agent try to disprove each and records drops; PR #4285 shows open Seedlings' idea text in the digest. A new occurrence is a low-value or already-built Seedling filed by a run after those merged."
+surface: safe
+status: open
+related:
+  - entry: harvest-first-pass-shallow
+    rule: The run stopped early, padded or skipped a step.
+fixes:
+  - pr: 4279
+    date: "2026-12-22"
+    summary: "harvest files at most 3 Seedlings, each shown worth doing and checked by a second agent; dropped ideas stay dropped."
+  - pr: 4285
+    date: "2026-12-22"
+    summary: "harvest digest prints each open Seedling's idea paragraph (#3953)."
+occurrences:
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: moderate
+    description: "Of 95 open Seedlings, 63 were closed as outdated, low value or duplicate; several asked for features the site had before they were filed."
+    solution: "Give harvest a value test, drop its quota, and have a fresh agent try to disprove that each idea is unbuilt."

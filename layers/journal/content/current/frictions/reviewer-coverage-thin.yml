@@ -11,11 +11,6 @@ fixes:
     date: "2026-10-31"
     summary: "audit-docs rotates coverage: reviewers B and C skip areas the last two runs' Covered line names, end replies with unread Live files, and are never resumed."
 occurrences:
-  - session: session_013zxzeRjwJe2a9wcj7keW6R
-    date: "2026-12-08"
-    severity: nit
-    description: "Scout subagent admitted reading mostly stat lines, not every commit diff, so its none result is weak coverage of step 3's read every commit."
-    solution: "Brief the scout to read each non-journal diff, or say the step accepts stat-level reads."
   - session: session_013zxzeSYSXFJdkLVTNoNYYB
     date: "2026-12-10"
     severity: minor
@@ -31,3 +26,8 @@ occurrences:
     severity: minor
     description: "All three reviewers left much of the Live set unread (research notes, most ADRs, many Skills); coverage per run is thin."
     solution: "Have the brief hand each reviewer a disjoint file list drawn from the prior runs' unread lists."
+  - session: session_013zxzeQKa53p4z979XbSmDY
+    date: "2026-12-22"
+    severity: minor
+    description: "Reviewers read few files (B and C left most Skills and journal pages unread), so the audit's coverage was thin and its result a weak signal."
+    solution: "Split reviewer scope by file list from the audit script, not by lens only."

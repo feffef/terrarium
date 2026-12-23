@@ -1,7 +1,7 @@
 name: adr-read-after-edit
 surface: guard-or-hook
-summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read changed nothing.
-cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08)."
+summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read seldom changed the work.
+cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08). On 2026-12-22 (QKa5, minor) an edit made before checking open Prune Trials had to be reverted."
 status: open
 ref: "Comes from PR #2431, the fix for full-adr-read-skipped (acting on an ADR summary without the full ADR)."
 related:
@@ -17,11 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeP3acRnkoViU5HqJo8
-    date: "2026-12-08"
-    severity: nit
-    description: "The ADR-0015 read was demanded by a hook after I had already edited the Inventory, though the Skill and the rule summary already stated its content."
-    solution: "None needed; the rule summary was enough."
   - session: session_013zxzeNter5wqDGmhVdEm8z
     date: "2026-12-09"
     severity: nit
@@ -117,3 +112,18 @@ occurrences:
     severity: nit
     description: "The ADR-0015 full read came from a hook after the Inventory edits were already committed."
     solution: "Read the ADR named by the rule summary before the first edit; the audit-skills Skill already tells readers the rule applies."
+  - session: session_013zxzeQKa53p4z979XbSmDY
+    date: "2026-12-22"
+    severity: minor
+    description: "Edited pr-workflow.md before checking which open prune trials cover it; had to revert after a hook pointed to ADR-0027."
+    solution: "In audit-docs section 4, tell the fixer to grep .agents/prune-trials/*.yml territory paths before each edit, or have checkers flag trial coverage."
+  - session: session_013zxzeNuNW4S3Zj6u3stQrY
+    date: "2026-12-22"
+    severity: nit
+    description: "Edited github-integration.md before reading ADR-0027, which governs it; the hook asked for the read afterward and nothing in the edit changed."
+    solution: "Read ADR-0027 before the first edit in a prune-trial run."
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: minor
+    description: "Retro (builder): a post-edit hint ordered six ADRs read in full after a wording-only Skill edit; none changed anything."
+    solution: "Soften scripts/hooks/adr-read-hint.ts for ADRs that cover every Skill file generically (0021, 0027, 0029, 0030)."

@@ -115,3 +115,8 @@ occurrences:
     severity: nit
     description: "Combined run_in_background with a trailing ampersand on the gate command; the double-background guard blocked it and the review-call output was lost with it."
     solution: "Pass run_in_background alone with a plain command."
+  - session: session_013zxzeSiKLrgEqV7dHFDzTY
+    date: "2026-12-22"
+    severity: nit
+    description: "The provenance guard blocked gh api when the PR body file was written in the same command, and the double-background guard blocked a stacked background call; each cost one retry."
+    solution: "Already documented in github-integration.md; the skill text could remind that the body file must exist in an earlier call."

@@ -1,12 +1,12 @@
 name: prune-ledger-deletes-accepted-or-referenced-entries
 surface: safe
-summary: "The ledger prune deleted entries the owner had accepted, that held recorded fixes (so regression detection lost them) or that other entries' text pointed to, with no warning; see: prune-ledger-script-default-prunes."
-cause: "prune-friction-ledger.ts pruneLedger() (the default run) deletes every entry with no occurrence inside the horizon whatever its status, so an accepted entry (the owner's ceiling) vanishes, and it removes only related links to a deleted entry, not a 'see:' left in another entry's summary. Signals: 'deleted accepted entries with no horizon occurrence', 'dangling see: to a deleted entry', a restored entry by hand. Distinct from the --help fall-through fixed in #4034: this is the intended default run."
-status: tracked
-ref: "#4119 (open Seedling: prune-friction-ledger keeps accepted entries; waits for a Trusted user's green light)"
-related:
-  - entry: prune-ledger-script-default-prunes
-    rule: That entry is a flagless or unknown-flag call falling into the default prune; here the intended default prune itself deleted an accepted or referenced entry.
+summary: "The ledger prune deleted entries the owner had accepted, that held recorded fixes (so regression detection lost them) or that other entries' text pointed to, with no warning."
+cause: "prune-friction-ledger.ts pruneLedger() (the default run) deletes every entry with no occurrence inside the horizon whatever its status, so an accepted entry (the owner's ceiling) vanishes, and it removes only related links to a deleted entry, not a 'see:' left in another entry's summary. Signals: 'deleted accepted entries with no horizon occurrence', 'dangling see: to a deleted entry', a restored entry by hand. Distinct from the --help fall-through fixed in #4034: this is the intended default run. PR #4275 (2026-12-22) keeps accepted, tracked and on-trial entries; an open entry that others cite can still be deleted, with its mentions listed."
+status: open
+fixes:
+  - pr: 4275
+    date: "2026-12-22"
+    summary: "Prune keeps accepted, tracked and on-trial entries and lists leftover mentions of a deleted entry (#4119)."
 occurrences:
   - session: session_013zxzeP6patWtWDz2oboPDS
     date: "2026-12-14"
@@ -48,3 +48,8 @@ occurrences:
     severity: moderate
     description: "prune-friction-ledger.ts deleted accepted, tracked and referenced entries and broke ledger-content.spec; I restored files, reran a two-minute test, then skipped the prune step."
     solution: "Fix issue 4119 so the prune never deletes accepted, tracked or referenced entries; the Skill's step 5.3 should say to skip it until then."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: moderate
+    description: "Skill step 5.3 runs the prune script, which deleted two accepted entries, one tracked entry and four others that survivors cite; I restored seven files, re-added five related links and reran the spec."
+    solution: "Fix issue 4119 so the prune skips accepted, tracked and referenced entries; until then the Skill should say to check the deletions before committing."

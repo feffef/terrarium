@@ -7,11 +7,6 @@ ref: "Prune Trial opened 2026-12-22 (.agents/prune-trials/2026-12-22-github-inte
 notes: |-
   2026-12-19 design: no change dropped: deferred-tool-guard.ts already covers Monitor/TaskCreate shapes; a hook cannot tell if the schema was loaded
 occurrences:
-  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
-    date: "2026-12-08"
-    severity: nit
-    description: "The first PushNotification call omitted the message because the deferred tool's schema was not loaded, and failed validation."
-    solution: "Load the schema with ToolSearch before the first deferred-tool call."
   - session: session_013zxzeT9zSMqC27A6M3A28H
     date: "2026-12-14"
     severity: nit

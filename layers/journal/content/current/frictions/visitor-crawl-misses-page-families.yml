@@ -1,7 +1,7 @@
 name: visitor-crawl-misses-page-families
 surface: safe
 summary: "A visitor's capped crawl followed the first links it found and never reached whole page families (campaign pages, archived Digests, session logs), because the context file hides them behind a count line or placeholder. see: visitor-context-file-noise (That entry is a context file listing too much; here the cap hides whole page families.)"
-cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts, since PR #3898, keeps 10 pages per folder and prints '(+19 more pages)' or '+149 more pages' and 'skills/NAME' placeholders for the rest, and visitor-brief.md does not tell a blind visitor to spread its pages across families. Signals: 'never reached a campaign', 'never reached archived digests or session logs', 'followed the first links', blind crawl capped at 16 to 18 pages."
+cause: "contextPages() in .agents/skills/visitor-loop/scripts/context.ts, since PR #3898, keeps 10 pages per folder and prints '(+19 more pages)' or '+149 more pages' and 'skills/NAME' placeholders for the rest, and visitor-brief.md does not tell a blind visitor to spread its pages across families. Signals: 'never reached a campaign', 'never reached archived digests or session logs', 'followed the first links', blind crawl capped at 16 to 18 pages. PR #4271 (2026-12-22) replaced the undefined three-of-a-kind cap. PR #4288 (2026-12-22) lists dated files newest first; the 10-per-folder cap stands."
 status: open
 related:
   - entry: visitor-context-file-noise
@@ -10,6 +10,12 @@ fixes:
   - pr: 4184
     date: "2026-12-18"
     summary: "visitor-brief caps the crawl at three pages of any one kind."
+  - pr: 4271
+    date: "2026-12-22"
+    summary: "visitor-brief replaces 'no more than three of any one kind' with a preference for pages that look different."
+  - pr: 4288
+    date: "2026-12-22"
+    summary: "context.ts lists date-named files in a folder newest first (#3911)."
 occurrences:
   - session: session_013zxzeQjB99rjPTkMCRNGA5
     date: "2026-12-17"
@@ -26,3 +32,8 @@ occurrences:
     severity: minor
     description: "The context file's pages list gives route patterns like qa/gallery/<section> with no real slugs; the UI tester guessed one and got a 404, which cost a false finding to check."
     solution: "In .agents/skills/visitor-loop/scripts/context.ts print one concrete URL per pattern."
+  - session: session_013zxzePU2Hr2hHw53rQqFZb
+    date: "2026-12-21"
+    severity: minor
+    description: "The blind brief's 'three of any one kind' is undefined; the blind visitor improvised, and the UI tester's first crawl burned its page budget on blog posts."
+    solution: "Define a kind as one example per URL pattern under /t/<tenant>/ in the brief template used by fill-brief.ts."

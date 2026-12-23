@@ -1,12 +1,14 @@
 name: close-session-reminded-by-stop-hook
-summary: A session merged a PR and went on without invoking close-session again, and the Stop hook for it reminded the session, costing a prompt.
-cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Since PR #3837 (2026-12-01) clear-backlog says to invoke close-session at PR open, and since PR #3836 the subscribe Stop hook counts a gh api PR creation. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'."
+summary: "A session merged a PR and went on without invoking close-session again, and the Stop hook for it reminded the session, costing a prompt. see: close-session-rerun-per-merge."
+cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Since PR #3837 (2026-12-01) clear-backlog says to invoke close-session at PR open, and since PR #3836 the subscribe Stop hook counts a gh api PR creation. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'. Since PR #4245 (2026-12-21) a merge with no close-session is refused, so that harm sits in close-session-rerun-per-merge; here only a turn ending without the log recurs."
 surface: guard-or-hook
 status: open
 ref: "Comes from close-session-bypassed-by-hand-log, fix PR #2937"
 related:
   - entry: stop-hook-demands-premature-action
     rule: That entry is the hook firing before the run could close; here the session forgot to invoke close-session after a merge.
+  - entry: close-session-rerun-per-merge
+    rule: That entry is the merge-pr.ts refusal and the repeated log work per PR.
 notes: |-
   2026-12-02 survey: issue #3824 closed completed 2026-12-01T10:30:24Z after PRs #3837 and #3836 (recorded in fixes); status reset from tracked.
 fixes:
@@ -16,6 +18,9 @@ fixes:
   - pr: 3836
     date: "2026-12-01"
     summary: "pr-subscribe-stop.ts counts a Bash 'gh api' POST to repos/<o>/<r>/pulls as a PR opened (issue #3824)."
+  - pr: 4245
+    date: "2026-12-21"
+    summary: "merge-pr.ts refuses a merge until close-session has run in a session that opened a PR (#4164)."
 occurrences:
   - session: session_013zxzeS92cN1J88D3JpcxMh
     date: "2026-12-09"
@@ -32,3 +37,8 @@ occurrences:
     severity: nit
     description: "Did not subscribe to PR activity until the Stop hook reminded me, though ADR-0003 asks for it on opening the PR."
     solution: "Subscribe in the same turn as the PR open; add it to the audit-skills step 6 text or rely on the hook."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: nit
+    description: "After PR #4278 merged I went on to the harvest rework and did not run close-session until the Stop hook blocked the turn."
+    solution: "Invoke close-session in the same turn as the merge, as ADR-0009 says; the hook caught it."

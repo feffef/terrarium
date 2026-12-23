@@ -69,3 +69,13 @@ occurrences:
     severity: minor
     description: "The Stop hook demanded a push of three branches mid-run, before their review and gate, against the Skill's push-after-gate order; I pushed early (ADR-0003 allows it)."
     solution: "Let the hook skip worktree branches named in an active clear-backlog run, or say in section 4 that early pushes are fine."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: nit
+    description: "Stop hook asked to push the throwaway prototype branch while the harness says push only the session branch."
+    solution: "clear-backlog section 2: say whether sample branches are pushed."
+  - session: session_013zxzeRhpYwvx4beFngYa3Q
+    date: "2026-12-23"
+    severity: nit
+    description: "Stop hook flagged two unpushed commits while the gate ran; CLAUDE.md asks to push the branch early."
+    solution: "Push right after the first commit."

@@ -33,11 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeP3acRnkoViU5HqJo8
-    date: "2026-12-08"
-    severity: minor
-    description: "I relayed subagent counts, quotes and verdicts into 14 notes without recounting them; only one review subagent spot-checked five facts."
-    solution: "Known repeat across runs; a derived-figures check or a recount step would remove it."
   - session: session_013zxzeNter5wqDGmhVdEm8z
     date: "2026-12-09"
     severity: minor
@@ -93,3 +88,8 @@ occurrences:
     severity: nit
     description: "A builder's decisions.md called harvest.ts Human-only, but list-human-only-paths.ts and the rule's paths say it is not; I used the script for the PR body."
     solution: "Tell builders to take Human-only status from list-human-only-paths.ts, not from memory."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "I told the owner 7 of 10 Tinkerfund Seedlings should close, copying a subagent's headline; its own verdicts said 6."
+    solution: "Count the verdicts before relaying a subagent's total, as CLAUDE.md's verify-before-you-state rule says."

@@ -1,6 +1,6 @@
 name: chained-git-step-fails-silently
 summary: >-
-  A failed git add or commit inside a chained command meant the commit never happened, and the agent reviewed or gated the wrong state.
+  A git add or commit chained with other commands can fail unseen, leaving the agent to review or gate the wrong state; chaining them is the slip even when the commit lands.
 cause: >-
   A git add with an ignored pathspec, or a commit given both -m and -F, errors; `&&` skips the commit (or the commit fails unseen) and the session carries on, reading an older HEAD or running the gate on an uncommitted tree. git-conventions.md covers only a branch rename or create chained with the commit. Signals: 'git add' error, 'HEAD stayed on an old commit', 'git log -1 showed an older commit', 'both -m and -F'.
 surface: safe
@@ -18,3 +18,13 @@ occurrences:
     severity: nit
     description: "Committed with both -m and -F; git failed, and I redid it. Cost one retry."
     solution: "Use only -F, as git-conventions says."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: nit
+    description: "I ran git ls-remote in the same call that first read git-conventions.md, and chained git add with git commit several times, which that doc rules out."
+    solution: "Read the doc in a call of its own first, and run each state-changing git command alone."
+  - session: session_013zxzeRhpYwvx4beFngYa3Q
+    date: "2026-12-23"
+    severity: nit
+    description: "Chained git add and git commit with other commands, against git-conventions.md's one state-changing command per call."
+    solution: "Keep each state-changing git call on its own."

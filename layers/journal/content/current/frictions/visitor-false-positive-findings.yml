@@ -1,9 +1,12 @@
 name: visitor-false-positive-findings
 surface: safe
 summary: Visitors reported findings that were not defects (a region read as unlabelled, an empty state, a logo square), costing the lead a source or browser check each to drop.
-cause: "Visitor subagents judge from one narrow signal (only aria-label, not aria-labelledby; a page seen mid-load or an intended empty state) and report it as a defect, so the lead spends source reads and browser checks to rule it out. Signals: 'false positives', 'misread ... as unlabelled', 'cost source checks to drop'."
-status: tracked
-ref: "#4213 (approved 2026-12-22: Visitor-loop notes for known false findings; takes in #4256, #4089 and #3931)"
+cause: "Visitor subagents judge from one narrow signal (only aria-label, not aria-labelledby; a page seen mid-load or an intended empty state) and report it as a defect, so the lead spends source reads and browser checks to rule it out. Signals: 'false positives', 'misread ... as unlabelled', 'cost source checks to drop'. PR #4288 (2026-12-22) added the Stores note only."
+status: open
+fixes:
+  - pr: 4288
+    date: "2026-12-22"
+    summary: "context.ts Midden notes mention the Stores (#4213)."
 occurrences:
   - session: session_013zxzeQAsgXDg7B564kS7Js
     date: "2026-12-20"

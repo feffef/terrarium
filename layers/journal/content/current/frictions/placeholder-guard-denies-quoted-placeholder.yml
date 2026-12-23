@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "The dispatch-read guard's deny message now says to reword the text if it only names the placeholder; the regex is unchanged."
 occurrences:
-  - session: session_013zxzeRwLeZjnuvNWDxLW3h
-    date: "2026-12-08"
-    severity: minor
-    description: "Naming the brief's scratch-directory placeholder in my own dispatch prompts tripped the placeholder guard twice (survey and design dispatches), costing two retries."
-    solution: "Skill briefs should say the value is passed as prose, or SKILL.md section 1 should say to refer to it without braces."
   - session: session_013zxzeP3n2eGFkdhKiRsKti
     date: "2026-12-09"
     severity: nit
@@ -66,3 +61,8 @@ occurrences:
     severity: minor
     description: "Wrote a PR body file in the same Bash call as gh api (blocked twice by the provenance guard) and named a placeholder in a subagent brief (dispatch guard)."
     solution: "The Skill could say to write each body with the Write tool before the gh call and to name placeholders without braces."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: nit
+    description: "First survey dispatch was blocked by the dispatch-read guard because my prompt quoted the placeholder text in curly braces; one retry."
+    solution: "Guard could ignore a placeholder named in prose, or the briefs could avoid curly braces for names."

@@ -1,10 +1,13 @@
 name: flaky-e2e-matcher-timeouts
 summary: >-
-  Browser or timing tests fail at random in a gate on diffs that do not touch them (Journal session-card tests, the shell-reads wall-clock ratio test), and pass on a rerun.
+  Browser or timing tests fail at random in a gate on diffs that do not touch them (Journal session-card tests, the shell-reads wall-clock ratio test), and pass on a rerun. see: unit-suite-shared-module-mock-leak.
 cause: >-
   The Journal accordion e2e test (journal.spec.ts, the session-card head toggle) times out in gate:scoped or CI on diffs that do not touch it and passes on re-run; raising expect.poll's timeout to 10 s (PR #1919) did not stop it. The sibling-collapse layout check (a displacement measured before the digest body renders, PR #2565) flakes the same way. Signals: 'Journal accordion e2e', journal.spec.ts:393, 'displacement ... < 30px', 'sibling-collapse', a gate red on an unrelated Journal test that passes on rerun. Most likely (issue #2231; not reproduced, 120 throttled Chromium runs passed, commit 19077ebc): the test clicked a session card while the digest it had just opened was still expanding, so the card moved under the click. Also tests/unit/shell-reads.spec.ts, whose wall-clock ratio assertion fails under load on unrelated or content-only diffs (signals: 'shell-reads.spec.ts', 'wall-clock ratio', 'timing test'); a rerun passes.
 surface: safe
 status: open
+related:
+  - entry: unit-suite-shared-module-mock-leak
+    rule: That entry is a unit spec failing on another spec's leftover mocks.
 fixes:
   - pr: 1919
     date: "2026-10-14"
@@ -16,11 +19,6 @@ fixes:
     date: "2026-10-26"
     summary: "The sibling-collapse e2e waits for the digest body to render before measuring."
 occurrences:
-  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
-    date: "2026-12-08"
-    severity: minor
-    description: "The first journal-qa-space gate failed on the timing test shell-reads.spec 'stays linear on heredocs' and passed on rerun, with five gates queued in parallel."
-    solution: "Loosen or de-flake that timing assertion; limit parallel gate agents to two."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: minor

@@ -1,8 +1,11 @@
 name: proposal-criterion-not-asked
-summary: An agent proposed checklist items against a criterion it chose itself, and the owner corrected it twice.
-cause: The agent drafts a proposal from its own reading of what the items should check, without asking the owner which criterion they follow; the owner then rewrites the criterion. Not the unanswered-reply boundary of misread-owner-instruction (#3919 closed it).
+summary: "An agent proposed checklist items against a criterion it chose itself, and the owner corrected it twice. see: misread-owner-instruction."
+cause: The agent drafts a proposal from its own reading of what the items should check, without asking the owner which criterion they follow; the owner then rewrites the criterion.
 surface: safe
 status: tracked
+related:
+  - entry: misread-owner-instruction
+    rule: That entry is an owner reply read as a choice it did not make.
 notes: |-
   2026-12-08 survey: split out of misread-owner-instruction (#3978); #3919 decided no new instruction, and a new occurrence on this boundary would justify reopening. Left tracked at moderate.
 occurrences:

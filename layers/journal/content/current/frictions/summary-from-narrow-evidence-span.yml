@@ -8,6 +8,7 @@ status: open
 notes: |-
   2026-11-17 survey: issue #3363 closed completed 2026-11-16 by PR #3376, a ledger-only split (not a fix); status reset from tracked.
   2026-11-29 design: ask-what-it-must-cover instruction or a Glass Box rule path for subjects.ts dropped: three occurrences have three different sources (Skill history, issue comments, Tenant structure), a generic line is what #3363 never built, and the Glass Box rule edit fixes one of three
+  2026-12-23 design: ask-what-it-must-cover instruction dropped: the newest occurrence (NjGn, 12-22) is a fourth source (SKILL.md files) under an already-loaded rule, and the blog-post step is under an open Prune Trial
 occurrences:
   - session: session_013zxzeSeVAoqqs6YoWVyhXk
     date: "2026-12-09"
@@ -19,3 +20,8 @@ occurrences:
     severity: moderate
     description: "Gathered material without reading the 18-19 December visitor-loop session logs; the Midden run's log (cap spent on three reports, reached 6 pages) surfaced only at step 12, after the first post said the cap helps."
     solution: "blog-post step 2: also grep window session logs for the key terms of a candidate topic (here the PR number) before ranking, so a story's sequel evidence is in hand when drafting."
+  - session: session_013zxzeNjGnCoztrs63Z6NYY
+    date: "2026-12-22"
+    severity: moderate
+    description: "Recommended checklists for Skills from summaries and searches; the owner had to ask for the full SKILL.md files and related docs, which changed most of the recommendation."
+    solution: "Read each SKILL.md in full before judging the Skill."

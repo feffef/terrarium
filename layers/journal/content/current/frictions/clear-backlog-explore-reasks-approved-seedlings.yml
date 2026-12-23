@@ -1,0 +1,15 @@
+name: clear-backlog-explore-reasks-approved-seedlings
+summary: "The clear-backlog explore step asked the owner to decide every Seedling again, although the owner had approved all of them hours earlier. see: clear-backlog-workflow-prompt-gaps."
+cause: "clear-backlog-explore.js returns grill, never build, for any issue titled 'Seedling: ...' or labelled ready-for-human and sets that label, without reading an earlier Trusted approval comment, so an approved set is asked about again. Signals: 'relabels every Seedling ready-for-human', 're-asks the owner', 'already approved'."
+surface: safe
+status: tracked
+ref: "#4306"
+related:
+  - entry: clear-backlog-workflow-prompt-gaps
+    rule: The workflow's build or review prompt text is thin.
+occurrences:
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: moderate
+    description: "Explore relabels every Seedling ready-for-human and re-asks the owner, though they had approved all 13 hours earlier."
+    solution: "clear-backlog-explore.js: treat a Trusted approval comment as settled and ask only about new facts."

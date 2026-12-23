@@ -1,0 +1,21 @@
+name: misread-owner-instruction
+summary: "An agent acted on an ambiguous owner reply as if it were a choice, and the build had to be stopped and restarted. see: proposal-criterion-not-asked."
+cause: "A reply that asks a question back, or answers no option, is read as picking one, against CLAUDE.md 'Ask before building'. Signals: 'ambiguous owner reply', 'without confirming', 'had to be stopped'."
+surface: safe
+status: tracked
+ref: "#4304; earlier: issues #3919 and #3978"
+related:
+  - entry: proposal-criterion-not-asked
+    rule: A first design proposal skipped a criterion the owner cares about.
+notes: |-
+  2026-12-23 survey: recreated for a moderate occurrence, above the minor ceiling the deleted entry had (issues #3919, #3978).
+fixes:
+  - pr: 3365
+    date: "2026-11-16"
+    summary: "CLAUDE.md 'Ask before building': an unanswered, option-less or deferred reply is not a yes; ask again or hold the step."
+occurrences:
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: moderate
+    description: "Acted on an ambiguous owner reply ('B aren't the instructions clear enough on that?') as option b without confirming; the combined build had to be stopped and restarted."
+    solution: "CLAUDE.md 'Ask before building' already says to ask again; a letter followed by a question is not an answer."

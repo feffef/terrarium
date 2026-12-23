@@ -15,11 +15,6 @@ fixes:
     date: "2026-12-04"
     summary: "Visitor context file keeps the first 10 pages per folder and prints a count line for the rest"
 occurrences:
-  - session: session_013zxzeSh7ApzQ1SP21M5Cyx
-    date: "2026-12-08"
-    severity: minor
-    description: "Context file's open-issues section came out garbled (bare label lines, then titles); two visitors could not tell what #3910, #3946 and #3971 cover."
-    solution: "SKILL.md step 2: give the exact command printing '#N title: first 2 body lines' for issues labelled area:<focus>, or add that output to context.ts."
   - session: session_013zxzeQgQCiMgJ7c2bLvFSe
     date: "2026-12-09"
     severity: minor
