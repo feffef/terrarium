@@ -1,0 +1,266 @@
+schemaVersion: 1
+session: session_013zxzeRkJdFrXjx3svAjKTn
+startedAt: 2026-12-23T17:05:40Z
+endedAt: 2026-12-23T17:12:33Z
+kind: autonomous
+goal: "Scheduled harvest: file the best ideas from the last week as Seedlings"
+status: completed
+outcome: "Three Seedlings filed (#4332 Blog neighbour titles, #4333 Blog tag meanings, #4334 Atlas hour mark); 62 other entries dropped"
+summary: "Scheduled harvest run, agent-initiated, no human prompt. Extracted 65 entries (53 ideas, 12 learnings) from 21 sessions, read the whole list and the 646-line digest, and put every entry in 30 clusters. Three product clusters passed all tests and each survived a read-only refuter: Blog Older/Newer titles that wrap on phones (#4332), Blog tag meanings in plain words (#4333) and an Atlas rhythm-band hour mark that says what it is (#4334, held back by last run). 27 clusters were dropped: already filed or rejected (Blog stories, index navigation, Atlas prose and dial ideas, Journal and Midden wording), open issues (#4327, #4328, #4330), built earlier (history page, Captain Marvel), Ledger-owned (fact-check re-signing, gh api body path), or not simplifying (prune-trial, visitor-loop, gate-check and digest ideas). A harvest check-body regex miss on the b1.md0 tokens was dropped on worth (no file emits them). check-clusters, check-body and check-posted passed; posted through gh api with a literal body path. Three filed so no retro Seedling; retro candidates (list read cost, body path refusal) sit in existing Ledger entries."
+prs: []
+docsRead:
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: layers/blog/tag-meanings.ts
+    reason: (no reason given)
+  - path: layers/blog/app/pages/t/blog/index.vue
+    reason: (no reason given)
+  - path: layers/blog/app/utils/tags.ts
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/atlas/app/components/atlas/RhythmBand.vue
+    reason: (no reason given)
+  - path: layers/atlas/app/pages/t/atlas/[space]/index.vue
+    reason: (no reason given)
+  - path: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+    reason: (no reason given)
+  - path: layers/blog/app/assets/theme.css
+    reason: (no reason given)
+  - path: layers/blog/tests/e2e/blog.spec.ts
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled run itself
+  - name: dispatch-subagents
+    reason: briefed three read-only refuters
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch before reading docs/agents/git-conventions.md and a gh api read before github-integration.md; hooks reminded me after the call.
+    solution: Read both docs at the start of the harvest run; harvest SKILL.md step 1 could name them.
+    severity: nit
+  - description: First gh api issue-create used a shell variable in the body path and the provenance guard refused it, so each post was redone with a literal path.
+    solution: harvest SKILL.md step 5 could say to write the literal absolute path in -F body=@; see ledger entry gh-api-body-path-refused-by-provenance-guard.
+    severity: minor
+  - description: A cd into layers/atlas inside a compound command moved the shell's working directory for later calls, so later relative paths needed care.
+    solution: Use subshell or absolute paths; see ledger entry bare-cd-moves-session-cwd.
+    severity: nit
+durationSec: 413
+models:
+  claude-sonnet-5-5: 89
+toolCounts:
+  Bash: 37
+  Read: 5
+  Agent: 3
+  ReadNotifications: 2
+  Skill: 2
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed Seedlings only, no build
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on every body
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log via close-session
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/github-integration.md
+  - by: Explore
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/[space]/[...slug].vue
+    reported: []
+  - by: Explore
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/tag-meanings.ts
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/app/pages/t/blog/index.vue
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+    reported: []
+  - by: Explore
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/atlas/app/components/atlas/RhythmBand.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/atlas/app/components/atlas/RhythmBand.vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/atlas/app/components/atlas/RhythmBand.vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/atlas/app/pages/t/atlas/[space]/index.vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/atlas/app/pages/t/atlas/[space]/index.vue
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+subagents:
+  - type: Explore
+    task: Refute Blog Older/Newer claim
+    durationSec: 28
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 4.7
+  - type: Explore
+    task: Refute Blog tag meanings claim
+    durationSec: 16
+    toolCalls: 6
+    modelCalls: 3
+    tokenShare: 4.1
+  - type: Explore
+    task: Refute Atlas now-line claim
+    durationSec: 26
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 5.2
+gitBranch: claude/eager-cerf-nxksy0
+entrypoint: remote_trigger
+cliVersion: 2.1.357
+trigger: harvest
+landedBy: Stop
