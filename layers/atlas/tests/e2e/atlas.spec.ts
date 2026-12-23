@@ -12,8 +12,19 @@
 // sweep above never reaches it and the Tenant tests it here (ADR-0016), in
 // the same `$fetch`-SSR-string style the other Tenant-specific checks use.
 import { describe, expect, it } from 'vitest'
+import type { Locator } from 'playwright-core'
 import { $fetch, createPage, fetch, url } from '@nuxt/test-utils/e2e'
 import { expectHydrated, setupL2, withRendered } from '../../../../tests/support/e2e.ts'
+
+// Centres the button, taps it and checks it is still at the same spot.
+async function expectStaysPut(button: Locator) {
+  await button.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const before = (await button.boundingBox())!
+  await button.click()
+  const after = (await button.boundingBox())!
+  expect(after.x).toBeCloseTo(before.x, 0)
+  expect(after.y).toBeCloseTo(before.y, 0)
+}
 
 describe('atlas Tenant', async () => {
   await setupL2()
@@ -54,14 +65,7 @@ describe('atlas Tenant', async () => {
     it(`keeps a tapped season button in place at ${viewport.width}px`, async () => {
       await withRendered('/t/atlas', async (page) => {
         await page.setViewportSize(viewport)
-        for (const button of await page.locator('.today .season-picks button').all()) {
-          await button.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-          const before = (await button.boundingBox())!
-          await button.click()
-          const after = (await button.boundingBox())!
-          expect(after.x).toBeCloseTo(before.x, 0)
-          expect(after.y).toBeCloseTo(before.y, 0)
-        }
+        for (const button of await page.locator('.today .season-picks button').all()) await expectStaysPut(button)
       })
     })
 
@@ -74,18 +78,21 @@ describe('atlas Tenant', async () => {
         await toggle.click()
         // Expanding leaves the newly revealed rows where the reader is looking.
         expect(await page.evaluate(() => window.scrollY)).toBe(scrolled)
-        await toggle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-        const before = (await toggle.boundingBox())!
-        await toggle.click()
+        await expectStaysPut(toggle)
         expect(await toggle.getAttribute('aria-expanded')).toBe('false')
-        const after = (await toggle.boundingBox())!
-        expect(after.x).toBeCloseTo(before.x, 0)
-        expect(after.y).toBeCloseTo(before.y, 0)
       })
     })
   }
 
   // #4283
+  it('enlarges the rim names on a phone', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      const label = page.locator('.today .rim-label').first()
+      expect(await label.evaluate((el) => getComputedStyle(el).fontSize)).toBe('10px')
+    })
+  })
+
   it('lists the three wings as headings on the front door', async () => {
     await withRendered('/t/atlas', async (page) => {
       expect(await page.locator('.directory h2.wing-name').allTextContents())

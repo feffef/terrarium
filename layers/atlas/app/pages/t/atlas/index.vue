@@ -311,7 +311,6 @@ useHead({ title: 'The Atlas of the Terrarium' })
 }
 .today-almanac { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.2rem 2.2rem; align-items: start; margin: 1.2rem 0 1.6rem; }
 .today-dial { width: 100%; }
-.today-wheel { width: 100%; }
 .today-roster { min-width: 0; }
 .roster-season { font-family: var(--atlas-label); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--atlas-muted); margin: 0 0 0.7rem; }
 .roster-astir { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.5rem; }
