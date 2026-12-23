@@ -296,10 +296,11 @@ the branch.
 
 ### 13. Log ideas and learnings
 
-Every run ends here, merged, escalated or with no reply. Put every idea for
-improving the Platform into the session log's `ideas`: those in the Take and
-any more. Put every learning into `learnings` (`log-session` says what
-qualifies). Write both when you invoke `close-session`.
+Every run ends here, merged, escalated or with no reply. Re-read the `## My take`
+of every post this run wrote, from the saved file, and put each idea there for
+improving the Platform, and any other you have, into the session log's `ideas`.
+Put every learning into `learnings` (`log-session` says what qualifies). Write
+both when you invoke `close-session`.
 
 Done when: the log's `ideas` and `learnings` hold each one, or the run had none.
 
