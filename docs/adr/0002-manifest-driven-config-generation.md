@@ -23,7 +23,7 @@ its manifest and nothing else.
   kind or a data Collection with neither a schema nor a kind fails at the
   manifest, with a
   message that names the field. The gate also type-checks every manifest.
-- **Adding a Tenant edits no shared config file** (ADR-0018). Its glossary
+- **Adding a Tenant edits no root config** (ADR-0018). Its glossary
   entries follow ADR-0021.
 
 ## Why
