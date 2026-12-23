@@ -1,9 +1,11 @@
 problem: >
-  Digest step 3 said its writing and time-window rules at length and twice
-  (writer and checker), and they still failed: invented cadence words (#3228,
-  #4235, ledger run-timing-words-in-prose). Chosen after a search subagent this
-  run (instruction corpus and tracker issue bodies) ranked it first. Step 3 now
+  Digest step 3 said its writing rules at length and pointed the checker back to
+  its time-window rule, after repeated cadence-word slips (#3228, #4235, ledger
+  run-timing-words-in-prose; both issues predate the last rewrite, PR #4248, so
+  that wording is untested). Chosen after a search subagent this run
+  (instruction corpus and tracker issue bodies) ranked it first. Step 3 now
   states the reader goal and one time-window rule, which the checker is given.
+  SKILL.md: +42 -54 lines.
 territory:
   paths:
     - .agents/skills/digest/SKILL.md

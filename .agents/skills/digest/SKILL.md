@@ -92,19 +92,21 @@ happened and why it matters.**
   `learnings` or `ideas` only if a reader would care.
 - Report the problems sessions hit, as a severity tally plus the worst 1-3: the
   Journal exists to show this.
-- **The first ~10 words of the opening paragraph have no backticks, links or
-  bold**: `digestBodySnippet()` in
-  `layers/journal/tests/e2e/journal.spec.ts` matches them as rendered text.
-- **Say how often a job runs, or what time window it covers, only if a PR body,
-  a session's kind, or the job's own Skill or code says so**; otherwise leave it
-  out. A session goal, a PR title or "Scheduled" in a session summary doesn't
+- **The first ~10 words of the opening paragraph are plain prose, with no
+  backticks, links, bold or italics**: `digestBodySnippet()` in
+  `layers/journal/tests/e2e/journal.spec.ts` matches them as rendered text
+  (issue #903).
+- **Say how often a job runs, that it is "scheduled", or what time window it
+  covers, only if a PR body, a session's kind, or the job's own Skill or code
+  says so**; otherwise leave it out. A session goal, a PR title or "Scheduled" in a session summary doesn't
   count.
 
 Issue and PR links can be built from numbers; issues active that day are
 optional extra material.
 
 **Then fact-check each Digest.** Spawn a fresh read-only subagent (`model:
-"sonnet"`) per saved Digest. Give it the path and the time-window rule above. It
+"sonnet"`) per saved Digest. Give it the path and the time-window rule above; a claim
+that breaks that rule is `wrong`, not `unverifiable`. It
 checks every factual claim against its primary source (merge diff, PR and linked
 issues, the day's commits; git alone if GitHub is unavailable) and returns claim
 · source · `ok` / `wrong` / `unverifiable`. Where a change landed follows the
