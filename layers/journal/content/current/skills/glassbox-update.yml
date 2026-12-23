@@ -10,16 +10,11 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Keeps the Glass Box guide pinned to current code and lands its own PR, with
-    the five-page rotation and scout counts checking out against git. One reader
-    could not check some claims because of blocked reads, and the new rotation
-    printout is yet to be used.
+    It keeps the guide current with the code and merges its updates. Full checks
+    have sometimes passed statements that were already wrong.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 8 PRs merged. Repeat of 11-11: session_013zxzePSj9Rpf6qCGowU7gi (PR #3030) stamped hooks/40 and index although its summary says they were not fully re-verified; update.yml holds only a date, so no partial check can be recorded (unverified cause). session_013zxzeS85pNBsS4oQSVQntp (PR #2922) skipped tool-doc fetches and was owner-merged; later runs self-merged. code-review replaced by own read in 3 large re-pins (#2472 family). Not issued (no damage). Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 9 runs (7 read), PRs merged, no revert. New, verified n=1: session_013zxzePP7cbXFfoqEXbKwKW (PR #3152) read 11 re-pin-only flagged pages only through readers' scoped reports, against step 4's whole-page re-check; session_013zxzeNbirdJSVYjNLe6nsJ logged that step 4 has no scoping for 53 flagged pages. Steps 4 and 5 may disagree on scope (unverified). Grade unchanged.
@@ -1022,3 +1017,47 @@ observations:
       focus: whether the Scout opens each diff (needs a transcript), the
       page-checks.ts --long output, and whether the next run uses the new
       rotation output.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 failed.
+      Behaviour check, runs session_013zxzeNcB9AGikPetvpgD76 (12-20, #4223),
+      session_013zxzeScBzrEXLoQih3a49a (12-21, #4240) and
+      session_013zxzeSYj9coiE94R6gUYTh (12-22, #4266). All three logs were read
+      for header, frictions and subagents; 12-22 in full. The Skill sets
+      disable-model-invocation, so a missed invocation is impossible. 73b683046
+      (merged 12-21T07:43:45Z) made step 5 take the rotation from the report;
+      only 12-22 ran wholly under it. Watch item (no later-corrected claim was
+      already wrong at the last full check): failed. The 12-21 run fully checked
+      self-improvement/50.skill-inventory and reported no false claim there, yet
+      the page said the skills page prints each session count beside the grade.
+      53f8e0274 (12-22) corrected it to beside the skill's name.
+      SkillInventory.vue had not changed between 11-28 and that correction, so
+      it was wrong when checked. The sentence cites no file, and step 5's brief
+      checks claims against the file a page cites; whether the reader saw it is
+      unverified. Older full checks also passed text later corrected:
+      cross-tenant-reads grep -o (checked 12-02, caught 12-21) and the
+      computedHash claim (checked 11-30, caught 12-19). Later changes to the
+      other pages fully checked on 12-20 to 12-22 were excerpt ranges, heading
+      wording, or nothing at all. 12-22 delivery held. #4266 merged 07:57:31Z as
+      29ce8f66a, three commits and 90 files (+206/-202), with the green gate
+      comment before the merge and a Reviewed line on the head. The rotation was
+      recomputed from the pre-merge update.yml (88 rows, 88 pages): the five
+      oldest are exactly the five dated 12-22, so the new report output works.
+      Two omissions of the close-session merge refusal were fixed, and one Scout
+      topic (skip links) reached the memory page, where glassbox-curate had
+      turned it into a lesson the same day. The dispatch-read guard did not
+      fire. The Scout reported 32 of 32 shas, matching git rev-list, but the PR
+      body says it read some by stat only (34 seconds, 9 calls). Step 3 asks for
+      git show on each sha, so the #4199 fix did not hold here; its count check
+      applies only to a none verdict, and this run returned a topic. This
+      answers the earlier question of whether the Scout opens each diff. No
+      revert of any of the three PRs was found. New nits on 12-22: a workshop
+      note quoted a UI string that an e2e test forbids, failing the first gate;
+      two claim checkers reported excerpt ranges the script had already shifted.
+      Repeats: heavy code review on a mostly mechanical re-pin (follow-up
+      reviewers about 830 seconds each). Not checked: step 3's per-page concept
+      read, which appears in no log. Role and gist are current. Grade stays
+      routine. Idea (new): have the claim-check brief verify each claim against
+      whatever implements it, cited or not, since an uncited claim about the
+      Journal's skills page survived a full check. Next focus: the per-page
+      concept read and the long-page check output.

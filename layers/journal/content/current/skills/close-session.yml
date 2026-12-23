@@ -10,11 +10,10 @@ role: >-
 watchFor:
   - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Reliably records every Session at its end, with logs landing right after
-    merges and no failures traced to it. Whether its look-back step ever runs
-    cannot be seen in any log.
+    Recent sessions all closed with a log, and merging is now refused without one. Some older abandoned branches never got a log, and repeated
+    closing costs effort.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -984,3 +983,48 @@ observations:
       finds or none. Next focus: whether the merge-pr guard fires or is
       bypassed, judged from transcripts of merges after 12-21T08:34Z, and
       whether step 2 runs at all.
+  - date: "2026-12-23"
+    note: >-
+      Watch item 1 (every session that pushed commits has a log, checked from
+      GitHub branches): held for 2026-12-20 to 12-22. The activity API gave 70
+      non-main pushed tips, deleted branches included, from 26 sessions; those
+      and the trailers on PR and main commits all have a log. Outside the window
+      it has failed: unmerged branches still on GitHub name 9 sessions that
+      never had a log on main. Four stopped without any PR
+      (pensive-hawking-metk9o, youthful-curie-i3ahnq, relaxed-einstein-e0j2j8,
+      and the already known relaxed-einstein-wa09kx, 11-11 to 12-03), three are
+      test-3009 branches with closed PRs, two date from July. Behaviour check of
+      the 34 runs from session_013zxzeNkLHhCsLC9hrg6M51 (12-20T02:06Z) to
+      session_013zxzeRhpYwvx4beFngYa3Q (12-23T00:15Z). All are completed with
+      close-session and log-session in skillsUsed; no log records a
+      human-prompted Session closure. 24 runs name 58 merged PRs, and each one's
+      last log commit follows its last merge. Re-close after an owner merge was
+      exercised and worked: session_013zxzeSiKLrgEqV7dHFDzTY logged in-review,
+      then completed 37 seconds after PR 4267 merged. Correction to earlier
+      notes: they say a log commit precedes first PR creation by 5 to 28
+      minutes. The sign was reversed. The first log commit follows creation in
+      23 of 24 PR runs, as expected when the Stop hook commits at turn end. 13
+      of 24 have a log commit between creation and first merge; the other 11
+      merged within the same turn, so git cannot show the PR-open call. The
+      merge-pr guard now fires: session_013zxzePuBd8P85z22eqQZ3b and
+      session_013zxzePHWmQvijCvoqpX8wL had merges refused for a missing
+      close-session, then complied. No bypass seen in logs; transcripts were not
+      read. Cost: session_013zxzePjrYQaTRmHUNgtpMM logged a moderate Friction
+      for re-running the Skill after each of ten PR opens and merges. The guard
+      itself asks only for one call after the latest PR open
+      (transcript-trace.ts openedPrWithoutClose), so the merge repeats come from
+      the Skill's re-invoke line. session_013zxzePEbPoywe1fosGHAQA closed late
+      after a merge until the Stop hook blocked it. Known repeat: step 2's
+      look-back leaves no mark, so it is untestable in 34 of 34. All PRs merged,
+      no revert or rewrite of the Skill in two weeks, no missed invocation (none
+      listed), no silent failure. Grade stays essential. SKILL.md was unchanged,
+      so role and gist were not re-checked. Method: one script over the 34 logs,
+      git log of origin/main per log file, and gh api for PR states, pushes and
+      commits. Outcome claims were spot-checked: 22 issues named by harvest,
+      visitor-loop, audit and frictions runs exist. The two runs with no
+      Friction are Glass Box curate no-ops of under a minute. The longest gap
+      from last merge to last log is session_013zxzePzmy76Rc3GtB6EZmb at about
+      six hours (a long session, not a missing log). Idea: replace the re-invoke
+      line with: in a multi-PR run, invoke once after the last PR opens and once
+      when the last one merges. Next focus: order of calls when a pull request
+      opens, and unlogged rule breaches.

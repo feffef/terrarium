@@ -12,15 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Writes one accurate catch-up page per finished day, with counts, links and
-    retention checking out against the data. Its first drafts often carry a
-    wrong schedule or quantity word that review has to catch.
+    Daily digests appear on time and their counts match the records. First
+    drafts usually need factual corrections before publishing.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 7 runs delivered, no revert. Cadence-word repeat verified again: session_013zxzeNkk5oEC8RnBdMeMEt wrote 'weekly' and 'runs daily'; its fact-check caught one. 'weekly' still on main in the 11-05 and 11-09 Digests (unverified as invented). Dispatch-read guard blocked the first Agent call in 6 of 7 logs; 4 logs propose naming dispatch-subagents in step 3. Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 7 runs delivered, no revert. Cadence-word repeat: session_013zxzeRxuQbrK3YcdGVkpU4 drafted a weekly job that had no schedule; its fact-check caught it. Fourth note on this, so filed #3228. Unverified: 'weekly' in the 11-09 and 11-11 Digests. Dispatch-read guard blocked the first Agent call in 5 of 6 logs. Grade unchanged.
@@ -987,3 +983,47 @@ observations:
       footer against gather. Next focus: the 12-21 Digest's owner-merged and
       nine-closed-through-eight claims, step 6's red-main path, recounts for
       12-19 and 12-20, and whether #4248 holds on the next two runs.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: all three items held. Behaviour check of the runs
+      session_013zxzeRuVmhZvsWpsu2GgZf (12-21, PR #4234, the 12-20 Digest),
+      session_013zxzeSLVSoXMhqTJf1Mdcx (12-22, #4259, the 12-21 Digest) and
+      session_013zxzeRhpYwvx4beFngYa3Q (12-23, #4298, the 12-22 Digest). All
+      three logs were read in full; transcripts were not read. SKILL.md step 3
+      changed in e5f2dc7b3 (#4248, 12-21T08:57Z), so the 12-21 run is graded on
+      the earlier text and the other two on the current one. Watch for. Item 1,
+      every closed UTC day with activity has a Digest on main: held. digest.ts
+      list printed nothing, and origin/main holds 12-16 to 12-22. Item 2, counts
+      match a recount: held for all four Digests recounted with digest.ts
+      gather. 12-19: 11 sessions, 45 problems. 12-20: 10 and 45. 12-21: 11 and
+      54. 12-22: 14 and 89. Each severity split equals its footer, and each
+      day's linked PRs equal gather's PR list. Item 3, retention: held. current
+      holds seven Digests and session logs for 12-16 to 12-22, plus the 12-23
+      run's own log, which landed after its sweep. Delivery of #4298: merged
+      2026-12-23T00:28:16Z; the gate comment is green on e155502a3; the verdict
+      carries Reviewed 1ccaeca4b and Own-read e155502a3, and the follow-up is a
+      two-line wording edit. Both Blog posts dated 12-22 are linked with their
+      exact titles, and the prose is about 200 words. The PR reports 37 claims
+      checked and 4 fixed. No revert or later rewrite of any of the three
+      Digests. Last audit's open questions. The 12-21 claim of nine issues
+      closed through eight PRs, two merged by the owner, holds against the
+      clear-backlog session log and the human-merge verdicts on #4244 and #4245.
+      #4248 has held on both runs since: neither the 12-21 nor the 12-22 prose
+      carries an unsourced cadence or window word. #4235 is closed. Step 6's
+      red-main path was not exercised. Not verified: most individual prose
+      claims in the 12-22 Digest, and the order of doc reads within each run,
+      which logs cannot show. Repeats: first drafts needed fact-check fixes in 3
+      of 3 runs (the latest called an existing hold-the-PR rule new, taking a PR
+      title at face value, although step 3 gives the diff command). No new
+      silent failure and no missed invocation. Role and gist are current. Grade
+      stays routine. Earlier idea retired: the digest.ts check subcommand kept
+      in previous notes was option (a) in the #4235 triage; the owner accepted
+      the recommended option (b), a wording fix, partly because footer counts
+      had never failed. Do not raise it again without new evidence. New idea:
+      make gather's default output file carry the date
+      (digest-gather-<date>.json). Today it is one fixed name in the temp dir
+      (digest.ts, OUTPUT_FILE_PATH), so the 12-23 log records a reviewer's
+      gather overwriting the run's own file, and a multi-day backfill would
+      overwrite it too. It is a one-line change plus the file name in step 3.
+      Next focus: individual claims against pull request diffs, and the red-main
+      path.

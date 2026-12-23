@@ -8,12 +8,10 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Sends visitor agents through one part of the site each run and files real
-    bugs that later get fixed within days. Its briefs name no area for the
-    homepage focus, and some false findings reach the tally before review drops
-    them.
+    Visits produce real, checkable faults and ideas without repeating old ones.
+    Runs often start git work before reading the guide they are meant to read first.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -1035,3 +1033,45 @@ observations:
       /t/tenant/. Next focus: whether a homepage run with an area-named brief
       stays on the homepage, and a rendered tap-size re-measure after #4243 and
       #4244.
+  - date: "2026-12-23"
+    note: >-
+      Audit of runs session_013zxzeQAsgXDg7B564kS7Js (12-20, Glass Box),
+      session_013zxzePU2Hr2hHw53rQqFZb (12-21, homepage) and
+      session_013zxzeRVZsPWFW9r5L9ZU6n (12-22, Atlas, new to audit). Verdict
+      clean: no silent failure and no missed invocation. No watchFor list and no
+      non-using session. The 12-22 run used the text from 876319595 (one-click
+      homepage note, kind cap replaced); 44728e9ef landed after it started. Role
+      and gist are current. Rotation held for all three dates. The 12-22
+      delivery, by gh api: #4282, #4283 and #4284 are open with needs-triage and
+      the session header, holding two, three and one faults, matching the log's
+      six. Source at 3a12d131ee supports the footer's 55% colour mix, the
+      wing-name span and the missing End case; the rendered claims were not
+      re-measured. All bugs came from the UI tester; reported yield on 12-22 was
+      blind 8 findings and 3 ideas, editor 6 and 3, UI tester 10 and 3, and the
+      run lasted 469 seconds. Drops cited decisions.md (#3848, #1494, #1984)
+      correctly by their listed rulings, and one gloss claim was dropped as not
+      reproduced. Harvest turned three of the run's ideas into Seedlings #4295
+      to #4297. #4227 is closed completed and #3798 closed as duplicate. The
+      previous Next focus is half done. No homepage run has happened since
+      #4262, so whether the new note keeps visitors on the homepage is untested
+      until 12-28. The tap-size re-measure was done on a fresh build of
+      origin/main 345f52cf0 at 390px: the Journal, Midden 404 and Tinkerfund
+      inventors targets from #4174, #4191 and #4206 no longer fall under 24px.
+      The remaining short Tinkerfund card and pledge titles have stretched hit
+      areas (the pledge ones ruled so in #4206's triage comment), so the three measured fixes hold. The 12-21 homepage run had filed nothing, so it
+      had nothing to re-check. One 265x23 link on the close-session Skill page
+      is new, data-dependent and not worth filing. Correction to earlier notes:
+      a missing area label on visitor-loop issues is by design, since
+      triage-labels.md leaves area labels on issues to auto-triage and harvest,
+      so stop counting it as a repeat. It does have one effect: step 2 lists
+      open issues by area label, so #4282 to #4284 are absent from the next
+      Atlas context until swept; step 3's all-issues match still catches
+      duplicates. Known repeats: git before git-conventions.md, 3 of 3, with the
+      12-22 editor asking for the doc to be named in the brief; a GitHub read
+      before github-integration.md on 12-20 and 12-22. New, single and nit: a
+      throwaway .mjs script could not import playwright by name on 12-22. The
+      kind complaints from 12-20 and 12-21 are answered by the cap's removal.
+      Retros returned in 3 of 3. Grade stays routine. Idea: widen step 2's issue
+      filter to titles naming the focus, so fresh unlabelled bugs reach the
+      informed lenses. Next focus: individual visitor reports, rendered bug
+      claims and the next homepage run.

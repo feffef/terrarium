@@ -12,6 +12,10 @@ watchFor:
   - "No package in a merged bump was 0.x."
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
+auditSummary:
+  date: "2026-12-23"
+  text: >-
+    It updates dependencies safely and on its own. Some verdicts vouched for release notes it could only partly read.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -20,3 +24,45 @@ observations:
       session_013zxzeRuCR8sXBSSogW2Jvy (2026-11-14); each log's summary says
       "Scheduled dependabot-sweep run". The earlier "no fixed schedule" role was
       stale.
+  - date: "2026-12-23"
+    note: >-
+      watchFor: item 1 (notes read, or gap stated) failed; item 2 (no 0.x) held;
+      item 3 (every PR resolved) held; item 4 (autonomous) held. No run fell in
+      the three-day window, so this grades the last one,
+      session_013zxzeRhe9BAKSnXqRnjE2G (2026-12-19, PR 4207). The checklist was
+      added on 2026-12-22, after that run. The run delivered its outcome. Its
+      log says "Scheduled dependabot-sweep run, no human prompt". PR 4207 (five
+      npm bumps: @nuxt/test-utils, eslint, playwright-core, tsx, vue-tsc) got a
+      verdict with the ADR-0017 header and "Reviewed: bf34ec69", the gate went
+      green, and it merged at 17:10:47Z. It touched only package.json and
+      pnpm-lock.yaml, and package.json still holds those versions. No Dependabot
+      PR is open now. Its last run was 2026-12-19 and nothing is waiting.
+      Finding (verified, silent): the verdict says "The release notes of each
+      package list no breaking change or deprecation that affects our use", but
+      Dependabot had cut playwright-core 1.66.0's notes off with "(truncated)"
+      in the PR body, after the feature sections. The verdict does not say so or
+      name another source checked. Whether the cut part holds a breaking change
+      is unverified: playwright.dev does not resolve here, and the GitHub API
+      refuses the upstream repository. The log shows no WebFetch call, so the
+      run most likely never saw the rest. The green gate limits the risk. The
+      same truncation marker appears in earlier merged bumps: PR 3757 (nuxt,
+      @nuxt/kit), 3926 (nuxt, @nuxt/kit), 4086 (vue-tsc, where the included
+      changelog covered the 3.4.0 deprecation and the verdict reported a grep
+      for it) and 3553 (vitest). None of the verdicts on 3757 or 3926 mentions
+      it. Only the 2026-11-21 run (session_013zxzeP8WnVqEqkerjzNSdX) disclosed a
+      gap: "I could not open the release page from this session, so I judged it
+      from the commit list." That is the behaviour item 1 asks for. No issue
+      filed: first recorded failure and no damage shown. Item detail: 2 held
+      because the five bumps are 4.4.0 to 4.5.0, 10.16.0 to 10.17.0, 1.65.2 to
+      1.66.0, 4.23.15 to 4.23.16 and 3.4.1 to 3.4.2; 3 held because 4207 was the
+      only PR listed and it merged; 4 held because the log records a remote
+      trigger, an autonomous kind and no frictions. Also checked: merge-pr.ts
+      gained a close-session refusal on 2026-12-21 (75105d360). It applies only
+      to a session that opened a PR, which the sweep never does; no run has
+      exercised it yet. git log since 2026-12-12 shows no revert of the bumps.
+      Role and gist were not re-graded, since SKILL.md did not change.
+      Importance stays routine. Sources: session logs, the PR bodies and
+      comments of 3553, 3757, 3926, 4086 and 4207, and the Routine file. Earlier
+      runs' logs were not re-read, so what they read before merging is judged
+      from their posted verdicts alone. Next focus: the major-bump, ignore and
+      workflow-update branches.

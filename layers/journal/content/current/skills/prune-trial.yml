@@ -12,15 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Cuts and judges instructions on time and merges its own PRs without reverts.
-    Its PR text can disagree with what the run actually reviewed, and its
-    minimum-cut floor did not produce a cut of that size.
+    It judges and starts trials on schedule with safeguards that hold. One
+    verdict misstated the evidence it had read.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 7 runs delivered, deltas match git. Repeat: session_013zxzePvPobQ2Cfg3UyUHSt's unverified #2472 claim still sits in the ledger; ADR-0027 read after the first edit in 3 of 7 logs (3099 shows none). The 2939 close-session trial judged hold, rates re-run 0/57 after. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 7 runs delivered, deltas match git except session_013zxzePvPobQ2Cfg3UyUHSt (ledger -2, merged diff -1: a review follow-up restored a line). Its #2472 tracker claim is still in the ledger. ADR-0027 read after the first edit in several logs. Session_013zxzeQfaLWV38YeNLH6Ezs judged a trial about 6 minutes before the 3-day floor, within the one-hour grace in find-trial-window.ts. Grade unchanged.
@@ -1057,3 +1053,49 @@ observations:
       pr-workflow verdict, whether the 12-22 run avoids clear-backlog, blog-post
       and pr-workflow, a keyword-level overlap check for item 3, and the 12-20
       review-round discrepancy.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 held, 2 held, 3 held.
+      Behaviour check, runs session_013zxzeQ8Z2vNF928jSQraA4 (12-20, #4226),
+      session_013zxzeNa8cJbg8qYGrQsckr (12-21, #4252) and
+      session_013zxzeNuNW4S3Zj6u3stQrY (12-22, #4270). The 12-22 run is new; the
+      other two were rechecked for the open points. All three merged, nothing
+      reverted. Role and gist are current. Watch for. Item 1 (no open trial left
+      unjudged past its window): held 3 of 3; on 12-22 only pr-workflow was
+      judgeable, and 2ef8cf16a deleted it. The blog-post trial falls due
+      12-23T12:29Z. Item 2 (probe on the pinned post-prune commit): held on SHA
+      3 of 3, with the known drift; on 12-22 f4e88a849 restored five details
+      without a re-probe (disclosed, shipped doc differs from probe by 10 added,
+      7 deleted). Item 3 (no overlap with an open trial): held; the
+      github-integration paths and keywords do not meet the three trials open at
+      run start (keywords compared by reading). New, silent failure, 12-22:
+      #4270 and its log say all Frictions since the pr-workflow landing were nit
+      or minor, but session logs started between 12-19T13:21 and 12-22T13:08
+      hold nine moderate Frictions in eight sessions (31 sessions). None traces
+      to the cut (the diff of bdd4831bb was read), so held stands, but the
+      stated evidence is false. Second, minor: the PR says auto-triage was
+      judged under 200 removable words by the run's own read, yet its SKILL.md
+      is in neither docsRead nor docsReadBySubagents, against section 2's
+      Read-backed claim rule. The delta, 38 added and 45 deleted, and 1383 to
+      1296 words, match git. The rewrite removed about 90 words net, under the
+      200-word floor, because prose mass bypasses it, and github-integration.md
+      had been rewritten and judged held on 12-14 to 12-17 (the run logged this
+      itself). The 12-20 review discrepancy is resolved: the verdict comment
+      shows code-review on d97f707dd and an own-read of fbc0f6fd8. Subagent
+      durationSec cannot time a probe: on 12-22 reviewers show 272 s although
+      their fixes were committed within 100 s of the prune, so the 12-17
+      probe-versus-proven contradiction is probably an artifact. The pr-workflow
+      rates rerun gives 2/103 before against the PR's 3/113, explained by the
+      moving ledger horizon. Grade stays routine. Idea: section 1 should have
+      the run list every moderate-or-worse Friction since landing with one line
+      on why it does not trace, and put that list in the PR; a counted list
+      cannot claim there were none. Earlier idea (measure removed words with git
+      diff) still stands. Unchecked: whether the 12-23 run judged the blog-post
+      trial on checker-pass counts, the PR's 32-session count.
+      validate-prune-trials.ts was run today against the current checkout, and
+      the three open ledger entries for the 12-21 and 12-22 trials read on-trial
+      with refs naming their trial files. The 12-22 run also waited with
+      ScheduleWakeup, which the loop-only guard blocked (logged as a nit), and
+      ran a gh read before github-integration.md, a repeat of the late-read
+      pattern in earlier notes. Next focus: the next verdict and how the run
+      filters the friction extract.

@@ -11,16 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Turns the Friction Ledger into merged fixes and keeps designs ending fixed,
-    filed or noted. It still skips some entries without a stated reason, its
-    ledger prune damages entries, and one scheduled run failed to start and
-    waited on the owner.
+    It turns recurring problems into merged fixes reliably. It has sometimes
+    passed over older problems without saying why.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 9 runs delivered. Verified: session_013zxzeNa1RNcdysLXBJAD5N filed #3047 'recurs after #2766' with occurrences dated before fix #3032 (merged 11-10, closed #3025); the ledger entry's fixes lacked #3032. Owner closed #3047 not planned. Section 2 still has no exclusion for owner-declined entries (also #2852, #2876, #2997). Not issued (single, no damage). Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 9 runs delivered (5 newest verified on GitHub), no revert. Repeat: section 2 top-three rule overridden by judgement again (session_013zxzeNdAgdKF5tpWTQLowx skipped an entry whose issue #3124 had closed). Section 5.4 simple-change review cannot work for the 92-file ledger PR; section 5.3 sets tracked with no ref against the schema comment. SKILL.md was rewritten 4 times this week, so briefs may have drifted. Grade unchanged.
@@ -1050,3 +1045,50 @@ observations:
       ranking and parts (b) and (e), which appear in no log; whether the 12-21
       start failure recurs on 12-22; and whether
       summary-from-narrow-evidence-span is a licensed skip by timestamp.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 failed, 2 held.
+      Audit of the frictions-to-fixes runs on 12-20
+      (session_013zxzeNkLHhCsLC9hrg6M51), 12-21
+      (session_013zxzeSvXp1sJtLMEqqLnW2) and 12-22
+      (session_013zxzePHWmQvijCvoqpX8wL). All three logs were read in full. All
+      started before the section 3 rewrite (747156994, merged 12-22 at 14:59Z,
+      #4272), so they are graded against the earlier text and the new rule is
+      still unexercised. Delivery is confirmed with gh api: #4219 to #4221,
+      #4237 to #4239, #4241 and #4263 to #4265 are all merged, nothing was
+      reverted, the harvest and audit-skills edits from #4263 are on main, and
+      regression issue #4262 was filed correctly and closed as completed the
+      same day. The 12-21 start failure did not recur on 12-22; #4260 is closed
+      as not planned: a usage limit, not a Skill refusal as the 12-22 note said.
+      Watch for. Item 1 (top-three rule, skip only for a stated reason): failed on 12-22. A throwaway rebuild at survey commit 0447b879d shows
+      three picks of a cap of 10, leaving
+      merge-pr-review-args-amend-after-printing (minor) and
+      session-id-hand-typed (nit) unpicked with no reason, although each had an
+      occurrence newer than its dropped note. Both would be allowed under the
+      new text. The rebuild compares dates rather than timestamps and reads open
+      entries without fixes as never-fixed, so it is approximate; whether the
+      survey labelled either one differently is unverified. The same rebuild at
+      4abdd2548 corrects the earlier 12-21 note: that run held, because its only
+      unlicensed leftover, summary-from-narrow-evidence-span, sits in the open
+      blog-post Prune Trial. The 12-20 partial failure stands (#4067, now
+      closed). Item 2 (designed clusters end fixed, issued or noted): held in
+      all three runs (12-20: #4220 and one note; 12-21: #4238, #4239 and three
+      notes; 12-22: #4263 and one note). No silent failure or missed invocation
+      was found; no sessions outside the Skill were listed. One small
+      inaccuracy: the 12-22 log outcome says three ledger PRs merged but names,
+      and GitHub shows, two. Repeats, each in 3 of 3 runs: the first survey
+      dispatch was denied by the placeholder guard; the provenance guard blocked
+      a body file; git or GitHub docs were read late; the survey could not
+      confirm every candidate label; the prune step damaged entries or was
+      skipped (#4119, fixed by #4275 after these runs, not yet exercised). The
+      12-22 run also restored seven pruned entries, had merge-pr.ts refuse three
+      times for a missing close-session, and spent review and gate time on a
+      ledger head it then edited. Durations were 1710 s, 20886 s (waiting on the
+      owner) and 1870 s. Role and gist are current after the section 3 change;
+      the first watch item's top-three wording now lags that rule, which only
+      the owner can edit. Grade stays routine. Idea: make
+      prune-friction-ledger.ts --candidates mark each entry section 3 now
+      requires picking or explaining (a moderate-or-worse occurrence newer than
+      its latest dropped note), replacing the earlier licensed-column idea and
+      sparing each audit a hand rebuild. Next focus: survey ranking and the
+      first run under the new selection rule.
