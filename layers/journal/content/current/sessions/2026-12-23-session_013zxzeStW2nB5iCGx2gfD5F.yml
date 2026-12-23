@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStW2nB5iCGx2gfD5F
 startedAt: 2026-12-23T11:31:32Z
-endedAt: 2026-12-23T13:55:51Z
+endedAt: 2026-12-23T14:00:44Z
 kind: interactive
 goal: Clear the open backlog of issues
-status: in-review
-outcome: Four pull requests merged, one open
-summary: "Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). PR 4321 (Atlas front door, field log, headings, keys, rim names) open. PR 4320 (footer contrast, fallback tab title) merged. PR 4319 (approved Seedlings build without a re-ask) was merged by the owner."
+status: completed
+outcome: Five pull requests merged, three issues closed as not planned, two waiting on open trials
+summary: "Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). PR 4321 (Atlas front door, field log, headings, keys, rim names) merged. PR 4320 (footer contrast, fallback tab title) merged. PR 4319 (approved Seedlings build without a re-ask) was merged by the owner."
 prs:
   - "4317"
   - "4318"
@@ -175,21 +175,21 @@ frictions:
   - description: First grilling round was 24 questions, more than the owner wanted to weigh; they delegated the unsure ones
     solution: Ask only questions whose pick is in real doubt and list the rest as picks to accept
     severity: minor
-durationSec: 8659
+durationSec: 8952
 models:
-  claude-sonnet-5-6: 286
+  claude-sonnet-5-6: 303
 toolCounts:
   Read: 20
-  Skill: 11
-  Bash: 90
+  Skill: 12
+  Bash: 95
   Workflow: 6
   Agent: 12
   ToolSearch: 2
   PushNotification: 4
   SendUserFile: 3
-  SendMessage: 13
+  SendMessage: 16
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  ReadNotifications: 5
+  ReadNotifications: 7
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - tests/unit/workflow-scripts.spec.ts
@@ -1879,14 +1879,14 @@ subagents:
     durationSec: 859
     toolCalls: 34
     modelCalls: 33
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Check claim behind issue 4305
     model: sonnet
     durationSec: 823
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Decide Atlas accessibility questions
     model: opus
@@ -1935,14 +1935,14 @@ subagents:
     durationSec: 1734
     toolCalls: 14
     modelCalls: 8
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Fix Atlas round 2 findings
     model: sonnet
-    durationSec: 2409
-    toolCalls: 13
-    modelCalls: 9
-    tokenShare: 1
+    durationSec: 3039
+    toolCalls: 14
+    modelCalls: 10
+    tokenShare: 1.6
   - type: general-purpose
     task: Standards claude/charming-hopper-hci7na-atlas r1
     model: claude-sonnet-5-6
@@ -1956,7 +1956,7 @@ subagents:
     durationSec: 1243
     toolCalls: 37
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: build claude/charming-hopper-hci7na-ledger
     model: claude-sonnet-5-6
@@ -1995,10 +1995,10 @@ subagents:
   - type: general-purpose
     task: Spec claude/charming-hopper-hci7na-atlas r2
     model: claude-sonnet-5-6
-    durationSec: 2430
-    toolCalls: 16
-    modelCalls: 10
-    tokenShare: 1.5
+    durationSec: 3040
+    toolCalls: 17
+    modelCalls: 11
+    tokenShare: 2.1
   - type: workflow-subagent
     task: build claude/charming-hopper-hci7na-footer-title
     model: claude-sonnet-5-6
@@ -2012,7 +2012,7 @@ subagents:
     durationSec: 1973
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: build claude/charming-hopper-hci7na-gate-read
     model: claude-sonnet-5-6
@@ -2030,66 +2030,66 @@ subagents:
   - type: general-purpose
     task: Standards claude/charming-hopper-hci7na-atlas r2
     model: claude-sonnet-5-6
-    durationSec: 2429
-    toolCalls: 11
-    modelCalls: 8
-    tokenShare: 1.2
+    durationSec: 3039
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4313"
     model: claude-sonnet-5-6
     durationSec: 237
     toolCalls: 25
     modelCalls: 17
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: "triage #4282"
     model: claude-sonnet-5-6
     durationSec: 730
     toolCalls: 30
     modelCalls: 20
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4299"
     model: claude-sonnet-5-6
     durationSec: 309
     toolCalls: 36
     modelCalls: 19
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: "triage #4302"
     model: claude-sonnet-5-6
     durationSec: 238
     toolCalls: 36
     modelCalls: 23
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: workflow-subagent
     task: "triage #4306"
     model: claude-sonnet-5-6
     durationSec: 237
     toolCalls: 35
     modelCalls: 15
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: "triage #4303"
     model: claude-sonnet-5-6
     durationSec: 420
     toolCalls: 80
     modelCalls: 62
-    tokenShare: 7.4
+    tokenShare: 7.2
   - type: workflow-subagent
     task: "triage #4305"
     model: claude-sonnet-5-6
     durationSec: 258
     toolCalls: 32
     modelCalls: 20
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: "triage #4283"
     model: claude-sonnet-5-6
     durationSec: 419
     toolCalls: 34
     modelCalls: 15
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: workflow-subagent
     task: "triage #4300"
     model: claude-sonnet-5-6
@@ -2103,14 +2103,14 @@ subagents:
     durationSec: 289
     toolCalls: 58
     modelCalls: 40
-    tokenShare: 5.7
+    tokenShare: 5.5
   - type: workflow-subagent
     task: "triage #4284"
     model: claude-sonnet-5-6
     durationSec: 523
     toolCalls: 24
     modelCalls: 16
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: Standards claude/charming-hopper-hci7na-footer-title r2
     model: claude-sonnet-5-6
@@ -2138,7 +2138,7 @@ subagents:
     durationSec: 26
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Standards claude/charming-hopper-hci7na-seedling r2
     model: claude-sonnet-5-6
@@ -2152,21 +2152,21 @@ subagents:
     durationSec: 59
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards claude/charming-hopper-hci7na-atlas r1
     model: claude-sonnet-5-6
     durationSec: 1624
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build claude/charming-hopper-hci7na-seedling
     model: claude-sonnet-5-6
     durationSec: 1243
     toolCalls: 37
     modelCalls: 13
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: build claude/charming-hopper-hci7na-ledger
     model: claude-sonnet-5-6
