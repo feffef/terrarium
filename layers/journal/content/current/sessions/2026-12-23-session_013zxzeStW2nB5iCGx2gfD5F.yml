@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStW2nB5iCGx2gfD5F
 startedAt: 2026-12-23T11:31:32Z
-endedAt: 2026-12-23T14:00:44Z
+endedAt: 2026-12-23T14:01:09Z
 kind: interactive
 goal: Clear the open backlog of issues
 status: completed
 outcome: Five pull requests merged, three issues closed as not planned, two waiting on open trials
-summary: "Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). PR 4321 (Atlas front door, field log, headings, keys, rim names) merged. PR 4320 (footer contrast, fallback tab title) merged. PR 4319 (approved Seedlings build without a re-ask) was merged by the owner."
+summary: "Merged branches: atlas (PR 4321), footer and fallback title (4320), gate-result rule (4317), ledger (4318), approved Seedlings (4319, merged by the owner). Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). PR 4321 (Atlas front door, field log, headings, keys, rim names) merged. PR 4320 (footer contrast, fallback tab title) merged. PR 4319 (approved Seedlings build without a re-ask) was merged by the owner."
 prs:
   - "4317"
   - "4318"
@@ -175,13 +175,22 @@ frictions:
   - description: First grilling round was 24 questions, more than the owner wanted to weigh; they delegated the unsure ones
     solution: Ask only questions whose pick is in real doubt and list the rest as picks to accept
     severity: minor
-durationSec: 8952
+  - description: "Retro: a replacement builder must rebuild the workflow's rules() from its JS template strings"
+    solution: clear-backlog-build.js should write the rendered rules to the branch folder
+    severity: minor
+  - description: "Retro: review briefs say approved sample but name no sample file, so a reviewer searched the scratchpad"
+    solution: reviewPrompt() in clear-backlog-build.js should list the approved sample paths
+    severity: minor
+  - description: "Retro: review round 2 re-read the whole branch diff and found only small things on Atlas"
+    solution: Consider having reviewPrompt() review only the diff since the last reviewed head from round 2 on
+    severity: minor
+durationSec: 8977
 models:
-  claude-sonnet-5-6: 303
+  claude-sonnet-5-6: 308
 toolCounts:
   Read: 20
   Skill: 12
-  Bash: 95
+  Bash: 96
   Workflow: 6
   Agent: 12
   ToolSearch: 2
@@ -191,6 +200,7 @@ toolCounts:
   mcp__claude-code-remote__subscribe_pr_activity: 5
   ReadNotifications: 7
   mcp__claude-code-remote__send_later: 1
+  mcp__claude-code-remote__delete_trigger: 1
 filesEdited:
   - tests/unit/workflow-scripts.spec.ts
   - layers/atlas/tests/e2e/atlas.spec.ts
@@ -1893,7 +1903,7 @@ subagents:
     durationSec: 80
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Decide clear-backlog tooling questions
     model: opus
@@ -2030,9 +2040,9 @@ subagents:
   - type: general-purpose
     task: Standards claude/charming-hopper-hci7na-atlas r2
     model: claude-sonnet-5-6
-    durationSec: 3039
-    toolCalls: 13
-    modelCalls: 10
+    durationSec: 3047
+    toolCalls: 14
+    modelCalls: 11
     tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4313"
