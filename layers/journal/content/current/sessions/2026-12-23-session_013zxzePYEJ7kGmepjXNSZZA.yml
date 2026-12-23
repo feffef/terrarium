@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePYEJ7kGmepjXNSZZA
 startedAt: 2026-12-23T08:45:59Z
-endedAt: 2026-12-23T09:25:00Z
+endedAt: 2026-12-23T11:34:15Z
 kind: autonomous
 goal: "Scheduled Glass Box curation: clear backlog items"
-status: in-review
-outcome: Two new lessons (Focus indicators, Page titles) wait for the owner's merge in PRs 4311 and 4312
-summary: Scheduled glassbox-curate run, all agent-initiated within the Skill. It took two memory page gaps, visible focus indicators and page titles, and wrote a new Lesson for each (PR 4311 and PR 4312). A new Lesson needs the owner's merge. An opus writer wrote both; claim checkers, fresh readers, Standards and Spec reviews and the full gate passed. The focus page was not screenshotted; the titles page was, before its last edits. Both PRs delete adjacent memory page bullets, so the second one merged will likely need main merged into it. A Commons 404 with no page title was filed as issue 4313. The run stopped on its 30-minute limit; the Testing split is still on the memory page.
+status: completed
+outcome: Two new lessons, Focus indicators and Page titles, merged (PRs 4311 and 4312)
+summary: Scheduled glassbox-curate run, agent-initiated within the Skill. It took two memory page gaps, visible focus indicators and page titles, and wrote a new Lesson for each. An opus writer wrote both; claim checkers, fresh readers, Standards and Spec reviews and the gate passed. The owner merged PR 4311, asked on PR 4312 to resolve the memory page conflict that merge caused, and had it merged once CI was green. The focus page was not screenshotted. A Commons 404 with no page title was filed as issue 4313. The run stopped on its 30-minute limit; the Testing split stays on the memory page.
 prs:
   - "4311"
   - "4312"
@@ -74,18 +74,24 @@ frictions:
   - description: A PR body written by heredoc in the same command as gh api was blocked twice by the provenance guard.
     solution: Write the body with the Write tool first, as the guard's message says.
     severity: nit
-durationSec: 2341
+  - description: Two PRs from one run edited adjacent memory page lines, so the second conflicted once the first merged and the owner had to ask.
+    solution: Base a run's branch on the previous open curate PR's memory page, or watch the second PR for conflicts when the first merges.
+    severity: minor
+  - description: Skipped pr-workflow.md's verdict comment on both owner-merge PRs, so the review left no trace on them.
+    solution: glassbox-curate Land step 5 could say to post the verdict line even when the owner merges.
+    severity: minor
+durationSec: 10096
 models:
-  claude-sonnet-5-6: 197
+  claude-sonnet-5-6: 232
 toolCounts:
-  Bash: 64
+  Bash: 74
   Read: 8
   Agent: 13
   ToolSearch: 1
   SendMessage: 9
   Skill: 5
   mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  ReadNotifications: 11
   Write: 2
   PushNotification: 1
 filesEdited:
@@ -457,91 +463,91 @@ subagents:
     durationSec: 7
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: "Fresh read: Skip links"
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Write Focus indicators lesson
     model: opus
     durationSec: 1727
     toolCalls: 57
     modelCalls: 37
-    tokenShare: 25.9
+    tokenShare: 20.8
   - type: general-purpose
     task: Claim check focus indicators
     model: sonnet
     durationSec: 516
     toolCalls: 38
     modelCalls: 22
-    tokenShare: 5.9
+    tokenShare: 4.8
   - type: general-purpose
     task: "Fresh read: Focus indicators"
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.7
   - type: general-purpose
     task: Re-read changed pages
     model: sonnet
     durationSec: 23
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 54
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.8
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 41
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1.6
+    tokenShare: 1.3
   - type: general-purpose
     task: "Fresh read: File routing"
     model: sonnet
     durationSec: 356
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: general-purpose
     task: Claim check page titles
     model: sonnet
     durationSec: 1006
     toolCalls: 24
     modelCalls: 18
-    tokenShare: 4.9
+    tokenShare: 3.9
   - type: general-purpose
     task: "Fresh read: Page titles"
     model: sonnet
     durationSec: 705
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 986
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 1.8
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 954
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 1
 gitBranch: claude/compassionate-bardeen-5244pz
 entrypoint: remote_trigger
 cliVersion: 2.1.357
