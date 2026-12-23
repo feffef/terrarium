@@ -190,8 +190,10 @@ describe('clear-backlog-explore', () => {
     sourcesRead: [{ source: 'f', learned: 'l' }], background, ...over,
   })
 
-  /** Runs the script on issue 1; its agent returns each of `results` in turn, the last one repeating. */
-  async function run(...results: object[]) {
+  const run = (...results: object[]) => runIssue({}, ...results)
+
+  /** Runs the script on issue 1 (mode 'full' unless `issue` says otherwise); its agent returns each of `results` in turn, the last one repeating. */
+  async function runIssue(issue: object, ...results: object[]) {
     const logs: string[] = []
     let calls = 0
     const globals: Record<string, unknown> = {
@@ -200,7 +202,7 @@ describe('clear-backlog-explore', () => {
       parallel: (fns: (() => unknown)[]) => Promise.all(fns.map((f) => f())),
       phase: () => {},
       log: (l: string) => logs.push(l),
-      args: { session: 'session_x', issues: [{ number: 1, mode: 'full' }] },
+      args: { session: 'session_x', issues: [{ number: 1, mode: 'full', ...issue }] },
     }
     const out = await new AsyncFunction(...GLOBALS, source)(...GLOBALS.map((g) => globals[g])) as { results: Record<string, unknown>; missing: number[] }
     return { r: out.results[1] as { outcome: string; question?: { pick: string } }, missing: out.missing, calls, logs }
@@ -215,6 +217,24 @@ describe('clear-backlog-explore', () => {
     const question = { choice: 'c', options: ['x', 'y'], pick: 'x', why: 'w', wouldChange: 'v' }
     expect((await run(found('build', 'seedling: lower case', { question }))).r).toMatchObject({ outcome: 'grill', question })
     expect((await run(found('build', 'Fix the typo'))).r.outcome).toBe('build')
+  })
+
+  const approved = { mode: 'ready-recheck' }
+
+  it('lets an approved seedling be built (#4306)', async () => {
+    expect((await runIssue(approved, found('build', 'Seedling: do a thing'))).r.outcome).toBe('build')
+  })
+
+  it.each(['blocked', 'close-done', 'close-duplicate'])('turns an approved seedling\'s %s result into a grill (#4306)', async (outcome) => {
+    expect((await runIssue(approved, found(outcome, 'Seedling: do a thing'))).r.outcome).toBe('grill')
+  })
+
+  it.each([
+    ['reserved', { reserved: true }, {}],
+    ['Public-authored', {}, { publicAuthor: true }],
+    ['ready-for-human', {}, { readyForHuman: true }],
+  ])('still grills an approved seedling that is %s (#4306)', async (_name, issue, over) => {
+    expect((await runIssue({ ...approved, ...issue }, found('build', 'Seedling: do a thing', over))).r.outcome).toBe('grill')
   })
 
   it('logs a pick that is not one of its options', async () => {

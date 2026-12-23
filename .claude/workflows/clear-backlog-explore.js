@@ -104,11 +104,12 @@ const MODE = {
 
 function brief(issue) {
   const list = issue.all.map(i => `#${i.number}`).join(', ')
+  const approved = issue.mode === 'ready-recheck'
   return `You triage issue #${issue.number} of feffef/terrarium for a clear-backlog run. Load GitHub tools with ToolSearch ("select:mcp__github__issue_read" and any others you need).
 
 ${MODE[issue.mode]}${issue.notes ? `\nNotes from the orchestrator: ${issue.notes}` : ''}
 
-In every mode: return grill, never build, for an issue labelled ready-for-human, titled "Seedling: …" (the owner decides every seedling, however determined it looks; still fact-check it fully, so the owner can discuss or reject it on facts) or authored by a Public user (ADR-0020; scripts/lib/author-trust.ts holds the associations)${issue.reserved ? ', and for this one, which the owner reserved: never label it ready-for-agent' : ''}. The owner decides those.
+In every mode: return grill, never build, for an issue labelled ready-for-human${approved ? '' : ', titled "Seedling: …" (the owner decides every unapproved seedling, however determined it looks; still fact-check it fully, so the owner can discuss or reject it on facts)'} or authored by a Public user (ADR-0020; scripts/lib/author-trust.ts holds the associations)${issue.reserved ? ', and for this one, which the owner reserved: never label it ready-for-agent' : ''}. The owner decides those.${approved ? ' A "Seedling: …" issue here is owner-approved, so it may return build; return grill where you would return blocked or a close.' : ''}
 
 Your goal: fully understand the background and history of the concepts the issue touches, so the owner can decide on facts and not on the issue's own account of them. Write that understanding in background; every other field serves it. A complicated issue takes about 2 minutes and 200k tokens; a simple one takes less.
 
@@ -133,7 +134,7 @@ Full pass:
 GitHub writes:
 - Comment only on a label change, a fact that changes the outcome, or an issue with no comments yet; at most one comment.${issue.uncommented ? ' This issue has no comments: post exactly one, whatever the outcome.' : ''} Every GitHub body starts with this exact first line: ${HEADER}
 - A label update replaces the set: pass the complete final set and keep every wayfinder:* label.
-- A result of grill sets ready-for-human and removes needs-triage in that final set.
+- A result of grill removes needs-triage in that final set and sets ready-for-human${approved && !issue.reserved ? '; but this issue is approved, so keep ready-for-agent when only a look or a detail is open, and set ready-for-human only if the premise fails or an earlier owner decision would be reversed' : ''}.
 - Return side findings (bugs or gaps outside this issue) in sideFindings instead of filing them, each with the primary source you checked or the word unverified plus what would verify it.
 
 The run's issue set is ${list}. In relatedTo, name only issues from that set that clearly belong in the same change as this one.
@@ -166,9 +167,9 @@ for (const [i, issue] of input.entries()) {
       r = null
     }
   }
-  // The owner decides every seedling (build, block or close), so only a grill survives for one.
+  // The owner decides every seedling (build, block or close): only a grill survives for one, or a build once approved (#4306).
   const seedling = /^\s*seedling\b/i.test(r?.title || '')
-  if (r && r.outcome !== 'grill' && (seedling || (r.outcome === 'build' && (issue.reserved || r.publicAuthor || r.readyForHuman)))) {
+  if (r && r.outcome !== 'grill' && ((seedling && !(issue.mode === 'ready-recheck' && r.outcome === 'build')) || (r.outcome === 'build' && (issue.reserved || r.publicAuthor || r.readyForHuman)))) {
     r.outcome = 'grill'
     r.question ||= { choice: 'Go ahead as the summary says?', options: ['yes', 'no'], pick: 'yes', why: 'Reserved, seedling, Public-authored or ready-for-human: the owner decides.' }
   }
