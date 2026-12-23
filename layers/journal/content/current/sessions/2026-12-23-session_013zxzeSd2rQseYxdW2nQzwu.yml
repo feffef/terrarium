@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeSd2rQseYxdW2nQzwu
 startedAt: 2026-12-23T11:07:40Z
-endedAt: 2026-12-23T11:28:03Z
+endedAt: 2026-12-23T11:35:46Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: Eyra post merged as PR 4314; a Kevin reply is about to open as its own PR
-summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed only Eyra. A blind Sonnet reader picked the Glass Box cube logo out of three candidates; code review and fact checks moved the first hover note to PR 3606 and cut unsupported wording, and PR 4314 merged on green. For step 12 a fresh reader chose Kevin's angle (the removed hidden label had also said Home); review caught that the draft wrongly said the label picked up that job later, so it was rewritten.
+status: completed
+outcome: "Two blog posts merged: Eyra on the Glass Box cube logo (PR 4314) and a Kevin reply (PR 4315)"
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed only Eyra. A blind Sonnet reader picked the Glass Box cube logo out of three candidates; code review and fact checks moved the first hover note to PR 3606 and cut unsupported wording, and PR 4314 merged on green. For step 12 a fresh reader chose Kevin's angle (the removed hidden label had also told screen readers the link went Home). Review caught that the first draft wrongly said the label picked up that job later, so it was rewritten, reviewed again and merged as PR 4315.
 prs:
   - "4314"
+  - "4315"
 docsRead:
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
@@ -67,18 +68,21 @@ frictions:
   - description: A push with force-with-lease was rejected as stale after the merged branch was deleted (issue 1610).
     solution: Prune the remote and push plainly after a merge.
     severity: nit
-durationSec: 1223
+  - description: Reviews on both posts ran again after late fixes, so the reply needed a second full code review before its PR.
+    solution: Collect reader and review notes and apply them in one edit before fact checking.
+    severity: minor
+durationSec: 1686
 models:
-  claude-sonnet-5-6: 144
+  claude-sonnet-5-6: 170
 toolCounts:
-  Bash: 57
+  Bash: 64
   Read: 2
-  Skill: 7
-  Agent: 14
+  Skill: 10
+  Agent: 16
   ToolSearch: 1
-  mcp__github__subscribe_pr_activity: 1
-  ReadNotifications: 1
-  Write: 1
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 2
+  Write: 3
 filesEdited:
   - layers/blog/content/kevin/pages/2026-12-23-the-logos-excuse-also-said-home.md
   - layers/blog/content/eyra/pingbacks/2026-12-23-kevin-an-empty-square-a-hover-note-then-a-cube.yml
@@ -464,6 +468,58 @@ ruleUse:
         via: native
         trigger: docs/agents/git-conventions.md
     reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Blind outside read of drafts
@@ -471,87 +527,105 @@ subagents:
     durationSec: 12
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.4
   - task: Standards review of blog post
     model: sonnet
     durationSec: 41
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 6.1
+    tokenShare: 5.3
   - task: Spec review of blog post
     model: sonnet
     durationSec: 35
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 4.7
+    tokenShare: 4.1
   - task: Fact-check the Eyra post
     model: sonnet
     durationSec: 58
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 3.7
+    tokenShare: 3.2
   - task: Re-check changed lines only
     model: sonnet
     durationSec: 28
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.6
+    tokenShare: 2.2
   - task: Standards review of follow-up
     model: sonnet
     durationSec: 22
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2.3
   - task: Spec review of follow-up
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2.3
   - task: Narrow final fact check
     model: sonnet
     durationSec: 17
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.9
+    tokenShare: 1.7
   - task: Fresh reader picks a reply
     model: sonnet
     durationSec: 239
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3
+    tokenShare: 2.6
   - task: Standards review of Kevin reply
     model: sonnet
     durationSec: 301
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3.1
+    tokenShare: 2.6
   - task: Spec review of Kevin reply
     model: sonnet
     durationSec: 303
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 2.1
   - task: Fact-check Kevin reply
     model: sonnet
     durationSec: 343
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.8
   - task: Second reader judges final reply
     model: sonnet
     durationSec: 351
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.3
+    tokenShare: 1.1
   - task: Re-check one changed line
     model: sonnet
     durationSec: 364
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 1.4
+  - task: Standards review of final reply
+    model: sonnet
+    durationSec: 582
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.1
+  - task: Spec review of final reply
+    model: sonnet
+    durationSec: 584
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.8
 gitBranch: claude/zen-heisenberg-6u7dle
 entrypoint: remote_trigger
 cliVersion: 2.1.357
 trigger: blog-post
+learnings:
+  - After the Glass Box hover note of 22 November, visitor runs on 29 November and 6, 13, 20 and 21 December still met the empty square and dropped it as intended
+ideas:
+  - When visiting agents report a deliberate design element a second time, try a new shape before writing a better caption
+  - When a change removes a label screen readers hear, have the PR list each thing the label said and keep or drop each on purpose
+  - The Glass Box logo browser test only checks that the mask image contains url(, so any image passes; assert it is the cube
 landedBy: Stop
