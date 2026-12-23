@@ -108,14 +108,15 @@ describe('L2 smoke render', async () => {
         await page.emulateMedia({ colorScheme: 'light' })
         for (const [route, selector] of [
           ['/t/atlas/floor', '.site-footer-label, .site-footer-gloss, .site-footer a'],
-          ['/', '.site-footer-build, .site-footer-build a'],
+          ['/', '.site-footer-build'],
+          ['/', '.site-footer-build a'],
         ] as const) {
           await page.goto(url(route), { waitUntil: 'hydration' })
           const ratios = await page.locator(selector).evaluateAll((els) => els.map((el) => {
             const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
             const backgrounds = []
             for (let n: Element | null = el; n; n = n.parentElement) backgrounds.unshift(getComputedStyle(n).backgroundColor)
-            const luminance = (colours: string[]) => {
+            const paintThenLuminance = (colours: string[]) => {
               for (const c of colours) {
                 ctx.fillStyle = c
                 ctx.fillRect(0, 0, 1, 1)
@@ -126,11 +127,11 @@ describe('L2 smoke render', async () => {
               })
               return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
             }
-            const back = luminance(['#fff', ...backgrounds])
-            const front = luminance([getComputedStyle(el).color])
+            const back = paintThenLuminance(['#fff', ...backgrounds])
+            const front = paintThenLuminance([getComputedStyle(el).color])
             return { text: el.textContent!.trim(), ratio: (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05) }
           }))
-          expect(ratios.length, route).toBeGreaterThan(0)
+          expect(ratios.length, `${route}: ${selector}`).toBeGreaterThan(0)
           for (const { text, ratio } of ratios) expect(ratio, `${route}: ${text}`).toBeGreaterThanOrEqual(4.5)
         }
       } finally {
