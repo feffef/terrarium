@@ -73,8 +73,8 @@ see how correct stories interact (#1421). Don't re-review each story.
    reserves. With no `mcp__github__*` tools, use `gh api`
    ([`github-integration.md`](./github-integration.md)).
 5. Land through `scripts/github/merge-pr.ts <pr-number>`, the only merge path;
-   never call `enable_pr_auto_merge`. It refuses what it can see (its header
-   lists each), among them a PR without your step-4 verdict naming its head, and
+   never call `enable_pr_auto_merge`. It refuses what it can see (see its
+   header), among them a PR without your step-4 verdict naming its head, and
    any merge by a session that has opened a PR and not invoked `close-session`
    since: invoke it first. A
    `Reviewed:` line needs that review in your own session's transcript (a
