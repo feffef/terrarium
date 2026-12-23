@@ -19,11 +19,6 @@ fixes:
     date: "2026-10-26"
     summary: "The sibling-collapse e2e waits for the digest body to render before measuring."
 occurrences:
-  - session: session_013zxzeQ6Zz4bpDPTq7eJcTE
-    date: "2026-12-08"
-    severity: minor
-    description: "The first journal-qa-space gate failed on the timing test shell-reads.spec 'stays linear on heredocs' and passed on rerun, with five gates queued in parallel."
-    solution: "Loosen or de-flake that timing assertion; limit parallel gate agents to two."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: minor

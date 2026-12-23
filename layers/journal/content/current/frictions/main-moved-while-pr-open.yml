@@ -10,16 +10,6 @@ related:
 notes: |-
   2026-12-04 survey: issue #3878 closed not planned 2026-12-03: the owner keeps merge-pr.ts's Reviewed: rule exact and accepts the re-review cost of a clean main merge into a reviewed PR.
 occurrences:
-  - session: session_013zxzeQhdsWeoE6Sds2rzZE
-    date: "2026-12-05"
-    severity: minor
-    description: "Merging main into the PR branch at the owner's ask changed the head, so merge-pr.ts refused the old verdict and the review and verdict had to be redone."
-    solution: "Accepted cost; a merge-from-main commit that leaves the PR diff unchanged could reuse the earlier review."
-  - session: session_013zxzeQvp7tSpnAEgxZtun5
-    date: "2026-12-05"
-    severity: minor
-    description: "Merging main into the PR branch added other sessions' files, so merge-pr.ts refused my own-read verdict and I had to run a full code-review again."
-    solution: "Merge main before the code-review call, or plan on a full re-review after a merge that brings in files."
   - session: session_013zxzePjrYQaTRmHUNgtpMM
     date: "2026-12-22"
     severity: minor

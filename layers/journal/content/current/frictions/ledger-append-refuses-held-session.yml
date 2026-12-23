@@ -16,11 +16,6 @@ fixes:
     date: "2026-11-17"
     summary: "print-ledger-occurrence --append --skip-held skips sessions the entry already holds and prints each skip"
 occurrences:
-  - session: session_013zxzeRwLeZjnuvNWDxLW3h
-    date: "2026-12-08"
-    severity: minor
-    description: "The survey agent's --append --skip-held silently dropped two held occurrences without naming them, so it had to infer skips from git diff."
-    solution: "Have print-ledger-occurrence.ts list each skipped session when --skip-held is set."
   - session: session_013zxzeNkLHhCsLC9hrg6M51
     date: "2026-12-20"
     severity: minor

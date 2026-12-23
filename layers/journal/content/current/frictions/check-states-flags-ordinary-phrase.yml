@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeP3acRnkoViU5HqJo8
-    date: "2026-12-08"
-    severity: nit
-    description: "check-states flagged a note saying a ledger entry was open as if it were an issue state, and later a label remark as a state claim; both needed rewording, and validate-skill-cadence flagged the word daily."
-    solution: "Run validate:content and check-states on the notes file before writing it into the YAML."
   - session: session_013zxzeSj1XBdFUyyZJAt1fL
     date: "2026-12-10"
     severity: nit

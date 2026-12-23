@@ -16,11 +16,6 @@ notes: |-
   2026-12-15 design: add 'reason' to prune-trial plain-rewrite keep-list dropped: one reason-specific occurrence, review catches it; revisit if reasons drop again
   2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
 occurrences:
-  - session: session_013zxzeStyYa9hgHFKjtFCKS
-    date: "2026-12-08"
-    severity: minor
-    description: "First prune dropped four rule fragments (never the branch name, whatever the brief says, nested dispatch, later fixes); only the code-review round caught them after the probe passed."
-    solution: "Diff old and new text for every imperative clause before committing; the probe only tests a situation, not every clause."
   - session: session_013zxzePRnbCWsqizQ7188xC
     date: "2026-12-10"
     severity: minor

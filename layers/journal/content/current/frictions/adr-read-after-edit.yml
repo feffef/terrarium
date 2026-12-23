@@ -17,11 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeP3acRnkoViU5HqJo8
-    date: "2026-12-08"
-    severity: nit
-    description: "The ADR-0015 read was demanded by a hook after I had already edited the Inventory, though the Skill and the rule summary already stated its content."
-    solution: "None needed; the rule summary was enough."
   - session: session_013zxzeNter5wqDGmhVdEm8z
     date: "2026-12-09"
     severity: nit

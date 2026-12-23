@@ -26,16 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeP3acRnkoViU5HqJo8
-    date: "2026-12-08"
-    severity: minor
-    description: "The first batch of 15 Agent calls was denied by the dispatch-read guard because I had not read dispatch-subagents, though CLAUDE.md names that trigger; all 15 were re-sent unchanged."
-    solution: "The Skill's own step 1 could say to read dispatch-subagents before the first dispatch, as the guard demands."
-  - session: session_013zxzeRwLeZjnuvNWDxLW3h
-    date: "2026-12-08"
-    severity: nit
-    description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents; the Skill says nothing the brief needed, so the read changed nothing."
-    solution: "Have frictions-to-fixes SKILL.md name dispatch-subagents before the survey dispatch in section 1, not only in section 6."
   - session: session_013zxzeNter5wqDGmhVdEm8z
     date: "2026-12-09"
     severity: minor
