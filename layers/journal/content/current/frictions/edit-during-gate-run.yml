@@ -91,3 +91,13 @@ occurrences:
     severity: nit
     description: "Edited the Skill while a backgrounded gate:scoped ran; the gate-edit guard blocked three edits and a Bash call, stalling the review fixes."
     solution: "Finish review fixes before starting the gate, or start the gate only after the review round returns."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: minor
+    description: "Started the ledger gate in the background right after the review call, then killed it and reran after the review found real problems and I edited, so about ten minutes of gate time were wasted."
+    solution: "Run the review first and start the gate only on the final head, as pr-workflow says."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "Three full gate runs were started on a head that review then changed, so each was stopped and started again."
+    solution: "Start the gate after the review when the diff is mostly prose, since its findings nearly always change the text."

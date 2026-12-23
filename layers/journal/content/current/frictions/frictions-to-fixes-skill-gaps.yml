@@ -1,6 +1,6 @@
 name: frictions-to-fixes-skill-gaps
 summary: "The frictions-to-fixes SKILL.md leaves recurring situations unspecified, so the run asks the owner or improvises."
-cause: "SKILL.md (not the survey or design briefs or the scripts) leaves some recurring situations unspecified: what a skipped cluster needs recorded, how a ledger ref names a PR that does not exist yet, or that the owner's start approves the run's picks; the user is asked or the run improvises. Regression counting, an existing open issue and severity ranking are specified now (#2149, #2197, #2548, #2970). PR #2735 (2026-10-31) moved a not-planned close to accepted and made since count in-horizon occurrences. Signals: 'the Skill says ... but not what to do', 'had to ask the user how many'. On 2026-12-08 (RwLe, after #2970) a 51-file ledger-only PR failed the simple-change test and cost two code-review agents (about 170k tokens, moderate), and §2's top-three regression rule filed issue #3978 though the ledger notes showed an owner decision (#3919, accepted at minor). PR #4040 (2026-12-10) made merge-pr.ts's simple-change caps ignore frictions/*.yml edits and deleted prune-trial files, mirrored in pr-workflow.md."
+cause: "SKILL.md (not the survey or design briefs or the scripts) leaves some recurring situations unspecified: what a skipped cluster needs recorded, how a ledger ref names a PR that does not exist yet, or that the owner's start approves the run's picks; the user is asked or the run improvises. Regression counting, an existing open issue and severity ranking are specified now (#2149, #2197, #2548, #2970). PR #2735 (2026-10-31) moved a not-planned close to accepted and made since count in-horizon occurrences. Signals: 'the Skill says ... but not what to do', 'had to ask the user how many'. On 2026-12-08 (RwLe, after #2970) a 51-file ledger-only PR failed the simple-change test and cost two code-review agents (about 170k tokens, moderate), and §2's top-three regression rule filed issue #3978 though the ledger notes showed an owner decision (#3919, accepted at minor). PR #4040 (2026-12-10) made merge-pr.ts's simple-change caps ignore frictions/*.yml edits and deleted prune-trial files, mirrored in pr-workflow.md. On 2026-12-22 (PHWm, minor) a 53-file ledger diff with deleted entries still cost two review agents."
 surface: safe
 status: open
 related:
@@ -60,3 +60,8 @@ occurrences:
     severity: minor
     description: "frictions-to-fixes SKILL.md section 5 contradicts sections 3 and 7 on whether a dispatched fix has an issue, but an open prune trial covers the text, so the audit cannot fix it."
     solution: "Let the f2f-skill-picks trial's next verdict or the owner resolve it; the Skill's own run should reword section 5 when the trial closes."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: minor
+    description: "Two review agents on a ledger-only diff of 53 files cost tokens; their one real finding was the prune deletion I could have checked myself with git diff --name-status."
+    solution: "Check name-status deletions before dispatching review of a ledger PR."

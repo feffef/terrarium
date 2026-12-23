@@ -23,3 +23,13 @@ occurrences:
     severity: nit
     description: "Retro (Spec reviewer): the brief asked for a structured result while a harness note demanded a hand-off tool, so it answered twice; briefs name no single hand-off channel."
     solution: "State the single hand-off tool in reviewPrompt() in clear-backlog-build.js."
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: nit
+    description: "Retro (Standards reviewer): the reply route changed between turns (structured output, then one line, then hand-back)."
+    solution: "State in the resume message how the one line is delivered."
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: nit
+    description: "Retro, Both reviewer: the standards-source and glossary reads in reviewPrompt() are boilerplate for a 13-line one-file prose diff; the hand-off tool instruction also changed between turns."
+    solution: "Add a small-diff skip clause to reviewPrompt() and name the hand-off tool once in the brief."

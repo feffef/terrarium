@@ -49,3 +49,13 @@ occurrences:
     severity: minor
     description: "SendMessage refused all eight isolated builders; the plain-Agent fallback worked but cost fresh agents with no memory, and two builders needed a second round."
     solution: "Make builders resumable (record the worktree) or have the workflow script run the fix round itself."
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: moderate
+    description: "All six workflow builders refused SendMessage resume (isolated worktree not recorded), so each needed a fresh agent for its fixes."
+    solution: "Have clear-backlog-build create worktrees the orchestrator can resume into, or go straight to the plain-Agent fallback."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: minor
+    description: "SendMessage refused all ten isolated builders (worktree not recorded), so each fix and gate needed a fresh agent."
+    solution: "clear-backlog SKILL.md section 3: dispatch plain agents as the normal path, or record the worktree."

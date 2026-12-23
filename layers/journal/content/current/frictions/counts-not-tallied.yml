@@ -53,3 +53,8 @@ occurrences:
     severity: minor
     description: "The standards reviewer caught two bare closure uses and a wrong PR count in my notes that my own pass missed."
     solution: "Grep new notes for bare closure and recount lists before append-note."
+  - session: session_013zxzeNuNW4S3Zj6u3stQrY
+    date: "2026-12-22"
+    severity: minor
+    description: "First rewrite dropped details (error strings, review trigger, list_issues alternative) and a hand-counted line delta went stale; both caught by code-review and cost a follow-up commit, a second review round and gate wait."
+    solution: "Diff old and new for dropped details before the first review, and take the line delta from numstat only after the last edit."

@@ -360,3 +360,28 @@ occurrences:
     severity: nit
     description: "The provenance guard blocked a gh api body path built from a shell variable; I retried with a literal absolute path."
     solution: "Skill text could say to use a literal absolute path for body files."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: nit
+    description: "Called code-review without the head sha and was blocked by the review-call guard; a gh api body file written in the same Bash call was also blocked."
+    solution: "Print the review-call args first and paste them whole; write bodies in an earlier call, as the docs say."
+  - session: session_013zxzeSiKLrgEqV7dHFDzTY
+    date: "2026-12-22"
+    severity: nit
+    description: "The provenance guard blocked gh api when the PR body file was written in the same command, and the double-background guard blocked a stacked background call; each cost one retry."
+    solution: "Already documented in github-integration.md; the skill text could remind that the body file must exist in an earlier call."
+  - session: session_013zxzePuBd8P85z22eqQZ3b
+    date: "2026-12-22"
+    severity: nit
+    description: "Wrote the verdict comment file and ran gh api in one command; the provenance guard blocked it."
+    solution: "Write the body file in its own call first, as github-integration.md says."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "The provenance guard refuses a variable body path, so 95 issue comments needed 95 hand-written literal commands."
+    solution: "Offer a small script that posts a folder of checked comment files, each verified to start with the ADR-0017 header."
+  - session: session_013zxzeQg47n6nUFfB6TWkRg
+    date: "2026-12-23"
+    severity: minor
+    description: "Provenance guard blocked the PR verdict twice, first for a shell-variable body path, then a same-command heredoc file."
+    solution: "Write the body with the Write tool and pass its literal path."

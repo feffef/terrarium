@@ -93,3 +93,8 @@ occurrences:
     severity: nit
     description: "A builder's decisions.md called harvest.ts Human-only, but list-human-only-paths.ts and the rule's paths say it is not; I used the script for the PR body."
     solution: "Tell builders to take Human-only status from list-human-only-paths.ts, not from memory."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "I told the owner 7 of 10 Tinkerfund Seedlings should close, copying a subagent's headline; its own verdicts said 6."
+    solution: "Count the verdicts before relaying a subagent's total, as CLAUDE.md's verify-before-you-state rule says."

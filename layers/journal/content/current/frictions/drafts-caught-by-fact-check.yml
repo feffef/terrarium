@@ -114,3 +114,8 @@ occurrences:
     severity: minor
     description: "Dispatched the fact-check subagent only after reading dispatch-subagents late, and first draft claimed tap-size fixes were most of the backlog session; fact-check caught it."
     solution: "Digest step 3 could say to count PRs by theme before writing a 'most' claim."
+  - session: session_013zxzeRhpYwvx4beFngYa3Q
+    date: "2026-12-23"
+    severity: minor
+    description: "First Digest draft called an existing hold-the-PR rule new, taking the PR title at face value; the fact-check caught it."
+    solution: "Read the merge diff of a rule change before saying what is new."

@@ -2,8 +2,11 @@ name: glassbox-update-reader-cost
 surface: safe
 summary: A glassbox-update run spent hundreds of thousands of tokens on page-reader subagents whose reports found nothing to fix or only unverifiable claims.
 cause: "glassbox-update step 5 sends every flagged page and the oldest rotation pages to sonnet readers (16 to 29 pages, four readers about 550k tokens on 2026-12-17) and has them report every checked claim, not only contradictions, so the main session re-checks anecdotes and hedged limits for fixes of a few phrases. Signals: 'checking cost many tokens for five pages', 'four readers cost about 550k tokens', 'fan-out for 29 pages although the reports found nothing'."
-status: tracked
-ref: "#4162 (open Seedling: glassbox-update flags readers only where claims could change; waits for a Trusted user's green light)"
+status: accepted
+acceptedSeverity: minor
+ref: "Issue #4162 closed not planned on 2026-12-22 in the owner-requested Seedling review; its comment says the owner had not read it."
+notes: |-
+  2026-12-23 survey: #4162 closed not planned (low value as written); status reset from tracked.
 occurrences:
   - session: session_013zxzeQmLcCUgtejDEMfTeg
     date: "2026-12-16"

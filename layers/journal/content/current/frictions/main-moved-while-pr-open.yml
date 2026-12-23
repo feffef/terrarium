@@ -20,3 +20,8 @@ occurrences:
     severity: minor
     description: "Merging main into the PR branch added other sessions' files, so merge-pr.ts refused my own-read verdict and I had to run a full code-review again."
     solution: "Merge main before the code-review call, or plan on a full re-review after a merge that brings in files."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: minor
+    description: "A head that only merged main was refused by merge-pr until a reviewer re-read it; four extra resumes."
+    solution: "merge-pr.ts: accept review of the first parent when the merge commit has no combined diff, noting one-sided resolutions."

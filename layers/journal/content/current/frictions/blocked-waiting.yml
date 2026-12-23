@@ -127,3 +127,13 @@ occurrences:
     severity: nit
     description: "ScheduleWakeup was refused by the loop-only guard when I tried to schedule a fallback wait; the harness already notifies on subagent completion."
     solution: "Do not reach for ScheduleWakeup outside /loop; end the turn."
+  - session: session_013zxzeNuNW4S3Zj6u3stQrY
+    date: "2026-12-22"
+    severity: nit
+    description: "Called ScheduleWakeup to wait for a subagent; the loop-only guard blocked it."
+    solution: "Skill could say a subagent hand-back wakes the run, so end the turn."
+  - session: session_013zxzeRswm8MmT5bMJwgfvW
+    date: "2026-12-22"
+    severity: nit
+    description: "ScheduleWakeup was blocked by the loop-only guard when I tried to wait for refuter subagents; they self-notify, so it was unneeded."
+    solution: "The harvest Skill step 4 could say the refuters report on their own and the turn just ends."

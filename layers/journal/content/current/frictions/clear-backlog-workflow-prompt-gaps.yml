@@ -1,6 +1,6 @@
 name: clear-backlog-workflow-prompt-gaps
 surface: safe
-summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed."
+summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed, clear-backlog-explore-reasks-approved-seedlings."
 cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073)."
 status: open
 related:
@@ -8,6 +8,8 @@ related:
     rule: That entry is a brief with a wrong path, value or placeholder; here the saved workflow's own rules() and reviewPrompt() text is thin or unclear.
   - entry: reviewer-return-channel-mixed
     rule: That entry is two contradictory return channels; here the prompt names none or repeats itself.
+  - entry: clear-backlog-explore-reasks-approved-seedlings
+    rule: That entry is the explore workflow re-asking about issues already approved.
 fixes:
   - pr: 4073
     date: "2026-12-12"
@@ -43,3 +45,13 @@ occurrences:
     severity: minor
     description: "Retro, Spec reviewer: nothing in the brief said the unit vitest project uses isolate false, so a flaky new spec took diagnosis; it suggests running touched specs three times with a neighbour."
     solution: "Add a one-line isolate false caveat and a run-three-times-with-a-neighbour step to reviewPrompt() in clear-backlog-build.js."
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: nit
+    description: "Retro (Standards reviewer): the code smell baseline applies nothing to prose-only diffs but is still in the brief."
+    solution: "reviewPrompt() in .claude/workflows/clear-backlog-build.js should skip the smell baseline on prose-only diffs."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: minor
+    description: "Retro, builder: 'repeats no joke on the page' did not say comments and updates count; SVG made reads about 198KB."
+    solution: "clear-backlog-build rules(): define a content page as all it renders, read with SVG lines filtered."

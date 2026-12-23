@@ -46,3 +46,13 @@ occurrences:
     severity: minor
     description: "Three first drafts of Seedling bodies carried an example, a paragraph count or a reader scenario I had not read, because the template asks for one concrete example. I caught them on re-read."
     solution: "Word the template's example request as an example read in the sources, or none (filed as #4233)."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "I proposed stopping harvest at 15 open Seedlings without checking that unfiled ideas expire after 7 days, so good ones would have been lost; the owner caught it."
+    solution: "Run a proposed rule through a few consecutive runs first, as CLAUDE.md's Question the premise rule says."
+  - session: session_013zxzeNjGnCoztrs63Z6NYY
+    date: "2026-12-22"
+    severity: moderate
+    description: "Suggested checklist items without checking which ones scripts already enforce; the owner had to ask, and one approved dependabot-sweep item turned out mostly redundant."
+    solution: "Before proposing a check, grep merge-pr.ts and the gate for an existing one."

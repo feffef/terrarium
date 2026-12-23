@@ -196,3 +196,8 @@ occurrences:
     severity: nit
     description: "First code-review Skill call and first PR-body gh api call were blocked by guards (missing head sha in args; body file not yet written)."
     solution: "The blog-post Skill could say to paste verdict-line.ts --review-call whole and to write the PR body with Write first."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: nit
+    description: "Called code-review without the head sha and was blocked by the review-call guard; a gh api body file written in the same Bash call was also blocked."
+    solution: "Print the review-call args first and paste them whole; write bodies in an earlier call, as the docs say."

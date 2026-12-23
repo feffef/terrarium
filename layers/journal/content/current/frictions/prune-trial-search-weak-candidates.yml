@@ -1,12 +1,15 @@
 name: prune-trial-search-weak-candidates
 surface: safe
 summary: The prune-trial candidate search returned picks that were already minimal, ranked on titles alone, or repeated a cut the owner had reversed, so a run opened no trial or chose on unverified evidence.
-cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'."
+cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'. PR #4246 (2026-12-21) added a floor of 200 removable words."
 status: open
 fixes:
   - pr: 4184
     date: "2026-12-18"
     summary: "prune-trial §2 criterion 1: brief the search to read issue bodies and skip rules whose ledger notes record a restored prune."
+  - pr: 4246
+    date: "2026-12-21"
+    summary: "prune-trial search subagent skips candidates under 200 removable words (#4216)."
 occurrences:
   - session: session_013zxzePJSLALVFRGTgnRMv3
     date: "2026-12-16"
@@ -28,3 +31,8 @@ occurrences:
     severity: minor
     description: "The criterion 1 search surfaced only single-bullet rules or already-pruned text, so the real prune was small (-4 lines) after a full probe and review cycle."
     solution: "Let the Skill say when a candidate under about 60 words is not worth a trial."
+  - session: session_013zxzeNuNW4S3Zj6u3stQrY
+    date: "2026-12-22"
+    severity: minor
+    description: "Picked github-integration.md by prose mass, then found from a ledger note that PR 4112 had plainly rewritten it five days earlier, so the cut was a second pass with little left to cut (6% fewer words)."
+    solution: "prune-trial section 2 could have the search subagent list each candidate's last prune from git log."

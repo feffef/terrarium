@@ -99,3 +99,8 @@ occurrences:
     severity: minor
     description: "Retro, Standards reviewer: the re-check brief said to run vitest at the worktree but its cwd was the main checkout, so it reported a red result nobody could reproduce; two extra rounds and a withdrawn finding."
     solution: "In clear-backlog-build.js, give the re-check brief one exact command with cd to the worktree and the spec list."
+  - session: session_013zxzeQKa53p4z979XbSmDY
+    date: "2026-12-22"
+    severity: nit
+    description: "Reviewer briefs listed trial coverage only loosely; reviewer C reported on a trial-covered file and the checker had to catch it, wasting a finding."
+    solution: "Have the audit-docs step print the trial territory paths and paste them into every reviewer brief, as it does for files read."

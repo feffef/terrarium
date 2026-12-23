@@ -14,3 +14,8 @@ occurrences:
     severity: minor
     description: "I wrote a status line almost every turn while agents worked, against clear-backlog's rule of no per-agent news; the harness had to prompt me."
     solution: "End a waiting turn with at most one short line, or nothing, when no question is open."
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: minor
+    description: "clear-backlog says a waiting turn ends with no text, but the harness repeatedly asked for visible progress, causing many filler replies."
+    solution: "Let the clear-backlog Skill allow one short status line per waiting turn."

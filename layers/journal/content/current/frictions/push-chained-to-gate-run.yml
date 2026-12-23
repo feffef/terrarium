@@ -2,16 +2,17 @@ name: push-chained-to-gate-run
 summary: >-
   Agents put a push or commit in the same command as a check run, so a failed check could still be pushed.
 cause: >-
-  git-conventions.md forbids a push or other state-changing git later in the same Bash command as a gate or test run, and says to read the exit status in its own step; sessions chain git commit, --amend or git push with gate:scoped or with reading the gate log, or read the exit code of a backgrounded command that ends in tail as the gate's own, so a red gate reaches CI or reads as green. Signals: GATE_EXIT or EXIT=1 printed by the command that pushed, 'in the same command as git commit --amend', 'chained', the exit code of tail taken for the gate's.
+  git-conventions.md forbids a push or other state-changing git later in the same Bash command as a gate or test run, and says to read the exit status in its own step; sessions chain git commit, --amend or git push with gate:scoped or with reading the gate log, or read the exit code of a backgrounded command that ends in tail as the gate's own, so a red gate reaches CI or reads as green. Signals: GATE_EXIT or EXIT=1 printed by the command that pushed, 'in the same command as git commit --amend', 'chained', the exit code of tail taken for the gate's. On 2026-12-22 (PEbP, moderate) an echo and tee wrapper around a background gate reported exit 0, and a PR was opened saying a failed gate had passed.
 surface: guard-or-hook
-status: accepted
-acceptedSeverity: minor
+status: open
 ref: "Issue #2752 closed not planned on 2026-11-14: the owner accepts the nit-level cost. The prune trial on git-conventions.md was judged and deleted on 2026-11-13: no major or blocker Friction."
 related:
   - entry: chained-git-step-fails-silently
     rule: A failed git step inside a chained command was missed.
   - entry: edit-during-gate-run
     rule: Files were edited or committed while gate:scoped ran.
+notes: |-
+  2026-12-23: reopened, a moderate occurrence is above the accepted minor.
 fixes:
   - pr: 2359
     date: "2026-10-21"
@@ -35,3 +36,13 @@ occurrences:
     severity: nit
     description: "I chained the follow-up commit with the background gate run in one Bash call, against git-conventions."
     solution: "Commit in its own call, check it landed, then start the gate."
+  - session: session_013zxzeSiKLrgEqV7dHFDzTY
+    date: "2026-12-22"
+    severity: nit
+    description: "Chained the commit of a review fix after a vitest run in one call, so a fix that failed the Why bullet word cap was committed before I read the result."
+    solution: "Run the page check alone, read its result, then commit in a separate call (git-conventions: keep git apart from steps that can fail)."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: moderate
+    description: "I opened PR #4279 saying the gate had passed when one test had failed: the notification's exit code 0 came from my own echo and tee wrapper."
+    solution: "Let the background command exit with the gate's own code, and open the PR only in a call after the one that read the result."

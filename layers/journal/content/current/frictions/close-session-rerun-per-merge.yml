@@ -1,0 +1,25 @@
+name: close-session-rerun-per-merge
+summary: "merge-pr.ts refused to merge until close-session had run again, so sessions lost a call to the refusal and repeated the log work for each pull request. see: close-session-reminded-by-stop-hook."
+cause: "Comes from the forgotten close-session (issue #4164) and PR #4245 (2026-12-21): merge-pr.ts returns a no-close refusal when the session opened a PR and no close-session followed the last opening. A run that opens or merges several PRs re-runs close-session and the log for each, and a session that forgot learns it only at the merge. Signals: 'no-close', 'merge-pr.ts refused because close-session had not run', 'close-session had to be re-run after each merge'."
+surface: guard-or-hook
+status: open
+ref: "Comes from close-session-reminded-by-stop-hook (issue #4164), fix PR #4245; covered the slip of merging with no log."
+related:
+  - entry: close-session-reminded-by-stop-hook
+    rule: The hook or the owner catches a forgotten close-session; no merge was refused.
+occurrences:
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: minor
+    description: "merge-pr.ts refused three times for a missing close-session since the last PR open or merge, so every PR in a multi-PR run needed another close-session and log pass before merging."
+    solution: "Have the Skill say to invoke close-session right after each PR opens, or let merge-pr accept the earlier invocation while the same PR is still open."
+  - session: session_013zxzePuBd8P85z22eqQZ3b
+    date: "2026-12-22"
+    severity: minor
+    description: "merge-pr.ts refused because close-session had not run yet; I only learned this at the merge attempt."
+    solution: "Invoke close-session right after opening the PR, as CLAUDE.md says."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: moderate
+    description: "close-session had to be re-run after each of ten merges and PR opens, repeating its text and log edits."
+    solution: "clear-backlog section 4: batch merges, or let the hook accept one close after the last merge."

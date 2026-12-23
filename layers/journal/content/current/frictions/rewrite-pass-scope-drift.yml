@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "The first prune dropped provenance pointers and three qualifiers (autonomous, full, registered/alive/intact); only code-review caught them."
     solution: "Diff the old and new doc bullet by bullet for dropped qualifiers before committing a plain rewrite."
+  - session: session_013zxzeNuNW4S3Zj6u3stQrY
+    date: "2026-12-22"
+    severity: minor
+    description: "First rewrite dropped details (error strings, review trigger, list_issues alternative) and a hand-counted line delta went stale; both caught by code-review and cost a follow-up commit, a second review round and gate wait."
+    solution: "Diff old and new for dropped details before the first review, and take the line delta from numstat only after the last edit."

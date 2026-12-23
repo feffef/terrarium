@@ -103,3 +103,18 @@ occurrences:
     severity: nit
     description: "Typed another session's id in the commit trailer; the commit-msg hook corrected it silently."
     solution: "log-session.ts --pending could print this session's id and a ready trailer."
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: nit
+    description: "Typed this session's id from memory into the first issue-body draft and got it wrong; I caught it before posting and recopied it from the guard's message."
+    solution: "Have the guard or a script print the header line for pasting."
+  - session: session_013zxzeSiKLrgEqV7dHFDzTY
+    date: "2026-12-22"
+    severity: nit
+    description: "First run entry was written with a session id copied from a commit I had just read instead of this session's id; caught and fixed before committing."
+    solution: "orient.ts could print the session id in the run entry skeleton."
+  - session: session_013zxzePuBd8P85z22eqQZ3b
+    date: "2026-12-22"
+    severity: nit
+    description: "Typed a Claude-Session id from memory into a commit message draft and mangled it before relying on the commit hook trailer instead."
+    solution: "Copy the id from the system prompt or let the hook add the trailer."

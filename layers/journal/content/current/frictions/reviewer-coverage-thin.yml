@@ -31,3 +31,8 @@ occurrences:
     severity: minor
     description: "All three reviewers left much of the Live set unread (research notes, most ADRs, many Skills); coverage per run is thin."
     solution: "Have the brief hand each reviewer a disjoint file list drawn from the prior runs' unread lists."
+  - session: session_013zxzeQKa53p4z979XbSmDY
+    date: "2026-12-22"
+    severity: minor
+    description: "Reviewers read few files (B and C left most Skills and journal pages unread), so the audit's coverage was thin and its result a weak signal."
+    solution: "Split reviewer scope by file list from the audit script, not by lens only."

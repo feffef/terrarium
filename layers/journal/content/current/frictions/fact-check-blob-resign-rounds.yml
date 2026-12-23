@@ -67,3 +67,8 @@ occurrences:
     severity: minor
     description: "Fact-check needed three passes on the first post and two on the reply: each wording fix after code-review changed the blob and needed a re-sign, repeating a known ledger cluster."
     solution: "Run code-review before the step 9 fact-check so review fixes and fact fixes land in one edit and one re-check."
+  - session: session_013zxzePuBd8P85z22eqQZ3b
+    date: "2026-12-22"
+    severity: minor
+    description: "Last two wording fixes after the fact-checker changed the post blob, so merge-pr refused and a third checker pass was needed."
+    solution: "Batch every checker-suggested rewording into one edit before the final dispatch, including loose-sentence notes from the re-check."

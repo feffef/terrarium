@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "Pushed review fixes after the first review, so the verdict line would have named an unreviewed head; needed a second two-agent code-review round."
     solution: "Fold small review fixes into one commit and review once, or accept the extra round as the cost of the follow-up rule."
+  - session: session_013zxzePuBd8P85z22eqQZ3b
+    date: "2026-12-22"
+    severity: minor
+    description: "Needed a second full code-review round on the final head because the follow-up edits changed the head merge-pr checks; the first review named an earlier sha."
+    solution: "Make all fixes, then run the one code-review on the final head, as the Skill implies."

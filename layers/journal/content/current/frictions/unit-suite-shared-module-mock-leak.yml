@@ -1,0 +1,26 @@
+name: unit-suite-shared-module-mock-leak
+summary: "A unit test failed at random because another test file left its fake modules loaded in the shared test worker. see: flaky-e2e-matcher-timeouts."
+cause: "The unit vitest project runs with isolate: false, so vi.mock state from one spec (merge-pr-close.spec.ts) stays in the module cache for the worker's next spec (review-proof.spec.ts), and failures depend on file order. PR #4245 reset modules in the new spec; PR #4279 (2026-12-22) added afterAll(() => vi.resetModules()) to it. Signals: 'failed at random', 'multi-file vitest run', 'isolate: false'. The 2026-12-21 multi-file failure is taken to be this cause by inference."
+surface: safe
+status: open
+related:
+  - entry: flaky-e2e-matcher-timeouts
+    rule: An e2e matcher timed out.
+fixes:
+  - pr: 4245
+    date: "2026-12-21"
+    summary: "The new merge-pr-close spec resets modules and imports merge-pr.ts after its mocks."
+  - pr: 4279
+    date: "2026-12-22"
+    summary: "merge-pr-close.spec.ts resets modules in afterAll, so mocks no longer leak to the next spec."
+occurrences:
+  - session: session_013zxzeSrdQvVL5cfGqUgqpD
+    date: "2026-12-21"
+    severity: minor
+    description: "A Standards reviewer reported a failing spec caused by its own multi-file vitest run, and it withdrew the finding; the Spec reviewer's flaky report was real. I reproduced both before acting."
+    solution: "Tell reviewers to run a failing spec alone and with its neighbours before reporting a defect."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: moderate
+    description: "review-proof.spec.ts failed at random because merge-pr-close.spec.ts left mocked modules loaded for the worker's next spec (isolate: false)."
+    solution: "Fixed in PR #4279 with afterAll(() => vi.resetModules()); a lint rule could require it beside every vi.mock in the unit project."
