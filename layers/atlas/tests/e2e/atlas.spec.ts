@@ -12,8 +12,19 @@
 // sweep above never reaches it and the Tenant tests it here (ADR-0016), in
 // the same `$fetch`-SSR-string style the other Tenant-specific checks use.
 import { describe, expect, it } from 'vitest'
+import type { Locator } from 'playwright-core'
 import { $fetch, createPage, fetch, url } from '@nuxt/test-utils/e2e'
 import { expectHydrated, setupL2, withRendered } from '../../../../tests/support/e2e.ts'
+
+// Centres the button, taps it and checks it is still at the same spot.
+async function expectStaysPut(button: Locator) {
+  await button.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const before = (await button.boundingBox())!
+  await button.click()
+  const after = (await button.boundingBox())!
+  expect(after.x).toBeCloseTo(before.x, 0)
+  expect(after.y).toBeCloseTo(before.y, 0)
+}
 
 describe('atlas Tenant', async () => {
   await setupL2()
@@ -45,6 +56,55 @@ describe('atlas Tenant', async () => {
       expect(await page.locator('.today .season-picks button[aria-pressed="true"]').count()).toBe(1)
       expect(await page.locator('.today .roster-season').textContent()).toContain(label.replace(/^the /, ''))
       expect(page.url()).toMatch(/[?&]day=\d+/)
+    })
+  })
+
+  // #4282: a tap changes the roster's length or the log's, and must not carry the
+  // tapped button away.
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    it(`keeps a tapped season button in place at ${viewport.width}px`, async () => {
+      await withRendered('/t/atlas', async (page) => {
+        await page.setViewportSize(viewport)
+        for (const button of await page.locator('.today .season-picks button').all()) await expectStaysPut(button)
+      })
+    })
+
+    it(`keeps the field-log button in place on collapse at ${viewport.width}px`, async () => {
+      await withRendered('/t/atlas/canopy', async (page) => {
+        await page.setViewportSize(viewport)
+        const toggle = page.locator('.atlas-log-toggle')
+        await toggle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const scrolled = await page.evaluate(() => window.scrollY)
+        await toggle.click()
+        // Expanding leaves the newly revealed rows where the reader is looking.
+        expect(await page.evaluate(() => window.scrollY)).toBe(scrolled)
+        await expectStaysPut(toggle)
+        expect(await toggle.getAttribute('aria-expanded')).toBe('false')
+      })
+    })
+  }
+
+  // #4283
+  it('enlarges the rim names on a phone', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      const label = page.locator('.today .rim-label').first()
+      expect(await label.evaluate((el) => getComputedStyle(el).fontSize)).toBe('10px')
+    })
+  })
+
+  it('lists the three wings as headings on the front door', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      expect(await page.locator('.directory h2.wing-name').allTextContents())
+        .toEqual(['The Canopy', 'The Floor', 'The Pool'])
+    })
+  })
+
+  it('takes the season dial to the last day on End', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      const dial = page.locator('.today [role="slider"]')
+      await dial.press('End')
+      expect(await dial.getAttribute('aria-valuenow')).toBe('364')
     })
   })
 

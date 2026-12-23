@@ -389,9 +389,9 @@
 .atlas-log .obs .who:hover { color: var(--biome-accent); }
 .atlas-log .empty { color: var(--atlas-muted); font-style: italic; }
 .atlas-log-more { margin: 0; padding: 0.7rem 0 0; border-top: 1px solid var(--atlas-line); font-family: var(--atlas-data); font-size: 0.74rem; color: var(--atlas-muted); max-width: 34rem; line-height: 1.6; }
-/* The honest-count note's own reveal control (#450) — set in the note's type, so
-   the count and the affordance read as one sentence. */
-.atlas-log-toggle { display: inline; position: relative; margin-left: 0.4rem; padding: 0; background: none; border: 0; font: inherit; color: var(--biome-accent); border-bottom: 1px solid currentcolor; cursor: pointer; }
+/* The honest-count note's own reveal control (#450), set in the note's type. On
+   its own line, so the text above can't move it sideways (#4282). */
+.atlas-log-toggle { display: block; width: fit-content; position: relative; margin-top: 0.3rem; padding: 0; background: none; border: 0; font: inherit; color: var(--biome-accent); border-bottom: 1px solid currentcolor; cursor: pointer; }
 /* A 24px tap height; padding would push the underline, its border, down (#3971). */
 .atlas-log-toggle::before { content: ''; position: absolute; inset: -4px 0; }
 .atlas-log-toggle:hover { color: var(--atlas-ink); }
@@ -444,6 +444,9 @@
   text-transform: uppercase;
   fill: var(--atlas-muted);
   transition: fill 0.15s ease;
+}
+@media (max-width: 30rem) {
+  .atlas-almanac .rim-label { font-size: 10px; letter-spacing: 0.06em; }
 }
 .atlas-almanac .rim-label.is-current { fill: var(--biome-accent); }
 .atlas-almanac .month-tick { stroke: var(--atlas-rule); stroke-width: 0.75; opacity: 0.8; }
