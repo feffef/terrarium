@@ -23,8 +23,9 @@ session-log commit, and a Skill whose own steps review the diff before the PR
    sha in your transcript, recipe step 5). A simple change gets your own read of
    its full diff instead.
 4. Fix the findings, and review each fix as in step 3.
-5. Run `pnpm gate:scoped` on the final head; edit nothing while it runs. Then
-   push that head and open the PR.
+5. Run `pnpm gate:scoped` on the final head; edit nothing while it runs. Read
+   its result in a call of its own, and only once that shows
+   `✓ all planned steps passed` push that head and open the PR.
 
 The gate skips `test`, `build` and `test:e2e` for some Markdown-only changes
 (`scripts/gate/gate.ts` has the exact paths), so a unit test that reads a

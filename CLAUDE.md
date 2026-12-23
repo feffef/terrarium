@@ -108,9 +108,9 @@ tests/                    Platform tests; each Tenant keeps its own in its layer
   spec (`pnpm exec vitest run <file>`) before `pnpm gate:scoped`, so a caller
   or test that contradicts the edit fails in about a minute, not after a gate run.
 - **Run anything that can take over 2 minutes** (`pnpm gate:scoped`, a build,
-  e2e) with `run_in_background: true` and a log file; a foreground call dies at
-  600s. In the main session, end your turn: its completion notification wakes
-  you. Never wait with `pgrep -f`, which matches itself. Dispatched subagents:
+  e2e) with `run_in_background: true`; a foreground call dies at 600s. In the
+  main session, end your turn: its completion notification wakes you. Never
+  wait with `pgrep -f`, which matches itself. Dispatched subagents:
   `dispatch-subagents` §3.
 - **Never use `pkill`,** and never chain a kill with `&&` or `;` (the commands
   after it can silently not run). Stop a preview or dev server with
