@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStW2nB5iCGx2gfD5F
 startedAt: 2026-12-23T11:31:32Z
-endedAt: 2026-12-23T13:51:51Z
+endedAt: 2026-12-23T13:53:27Z
 kind: interactive
 goal: Clear the open backlog of issues
 status: in-review
-outcome: Two pull requests merged, two open, one build in its gate
-summary: "Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). Still in flight: Atlas fixes and PR 4320 (footer contrast, fallback tab title) open. PR 4319 (approved Seedlings build without a re-ask) waits for the owner to merge."
+outcome: Three pull requests merged, one open, one build in its gate
+summary: "Human-instructed: the owner ran clear-backlog. Triage covered 11 issues and the owner delegated the unsure picks to Opus agents, approved UI samples and chose one branch and PR per build. Closed as not planned: 4300, 4304, 4305. Waiting on open prune trials: 4299, 4303. PR 4317 merged (read the gate result in its own call before opening a PR). PR 4318 merged (Friction Ledger accepts two frictions). Still in flight: Atlas fixes and PR 4320 (footer contrast, fallback tab title) open. PR 4319 (approved Seedlings build without a re-ask) was merged by the owner."
 prs:
   - "4317"
   - "4318"
@@ -183,13 +183,13 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/wf_b197cc77-888-1"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 8419
+durationSec: 8515
 models:
-  claude-sonnet-5-6: 263
+  claude-sonnet-5-6: 272
 toolCounts:
   Read: 20
-  Skill: 9
-  Bash: 81
+  Skill: 10
+  Bash: 82
   Workflow: 6
   Agent: 12
   ToolSearch: 2
@@ -197,7 +197,7 @@ toolCounts:
   SendUserFile: 3
   SendMessage: 13
   mcp__claude-code-remote__subscribe_pr_activity: 4
-  ReadNotifications: 1
+  ReadNotifications: 4
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - tests/unit/workflow-scripts.spec.ts
@@ -1880,7 +1880,7 @@ subagents:
     durationSec: 829
     toolCalls: 18
     modelCalls: 17
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Check claim behind issue 4304
     model: sonnet
@@ -1985,7 +1985,7 @@ subagents:
     durationSec: 1595
     toolCalls: 62
     modelCalls: 22
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: Spec claude/charming-hopper-hci7na-seedling r1
     model: claude-sonnet-5-6
@@ -2111,7 +2111,7 @@ subagents:
     durationSec: 289
     toolCalls: 58
     modelCalls: 40
-    tokenShare: 5.8
+    tokenShare: 5.7
   - type: workflow-subagent
     task: "triage #4284"
     model: claude-sonnet-5-6
@@ -2125,7 +2125,7 @@ subagents:
     durationSec: 25
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Spec claude/charming-hopper-hci7na-footer-title r2
     model: claude-sonnet-5-6
@@ -2202,7 +2202,7 @@ subagents:
     durationSec: 1595
     toolCalls: 62
     modelCalls: 22
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Spec claude/charming-hopper-hci7na-ledger r1
     model: claude-sonnet-5-6
