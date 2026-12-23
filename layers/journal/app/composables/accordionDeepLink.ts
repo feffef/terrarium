@@ -42,8 +42,11 @@ export function useAccordionDeepLink(path: () => string): AccordionDeepLink {
   // triggers the browser's native jump-to-anchor scroll — we scroll deliberately
   // instead: pinTopAcrossTransition() on a click-triggered open, scrollToOpen()
   // on a deep-link load (see each for why they differ).
+  // vue-router's `history.state.current` moves with it: its next `push()` rewrites
+  // this entry to that URL, and a stale one would drop the hash on Back (#4296).
   const syncHash = (anchor: string | null) => {
-    history.replaceState(history.state, '', anchor ? `${path()}#${anchor}` : path())
+    const current = anchor ? `${path()}#${anchor}` : path()
+    history.replaceState({ ...history.state, current }, '', current)
   }
 
   const toggle = (anchor: string) => {

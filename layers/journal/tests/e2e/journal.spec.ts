@@ -757,6 +757,18 @@ describe('journal Tenant', async () => {
     })
   })
 
+  it('keeps the open digest after browser Back', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      await openAndAwaitPin(page, page.locator('.digest .drow').first(), page.locator('.digest-body').first())
+      const opened = page.url()
+      await page.locator('a[href="/t/journal/current/skills"]').first().click()
+      await page.waitForURL(/\/skills$/)
+      await page.goBack()
+      await page.locator('.digest-body').first().waitFor()
+      expect(page.url()).toBe(opened)
+    })
+  })
+
   it('filters the Recent activity cards by session kind', async () => {
     await withRendered('/t/journal/current', async (page) => {
       const shown = () => page.locator('.feed .card:visible').count()
