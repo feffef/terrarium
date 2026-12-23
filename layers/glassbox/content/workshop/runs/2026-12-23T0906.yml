@@ -6,7 +6,19 @@ focus: "Stale or missing, page titles: no page teaches the title each page gives
   and it needs no page that PR touches. It needs a new Lesson, so its PR waits
   for the owner (rule 6)."
 writer: yes
-changes: []
+changes:
+  - "web-standards/38.page-titles | New Lesson: what the title element is for,
+    WCAG 2.4.2, useHead, useSeoMeta and titleTemplate, the route announcer, each
+    tenant's titles and not-found titles, the few tests that read one, a Try it.
+    Placed in Web standards at 38 (waits for the owner, rule 6). The claim check
+    found seven wrong or too-strong sentences or teaches items, fixed by the
+    writer | the memory page's gap: no page taught page titles"
+  - "nuxt-vue/30.file-routing | Where next lists the new Lesson; fresh-reader
+    wording fixes (layer, useSpace, path and keys explained) | neighbour page"
+  - "web-standards/30.aria | Where next swaps Minimum target size for the new
+    Lesson | accessible names are the neighbour"
+  - "workshop/pages/index | The page-titles gap deleted; a soft decision on the
+    new page's place added | solved"
 pagesRead:
   - web-standards/10.css-custom-properties
   - web-standards/15.responsive-layout
@@ -19,3 +31,7 @@ pagesRead:
   - web-standards/50.colour-contrast
   - web-standards/55.minimum-target-size
   - nuxt-vue/30.file-routing
+  - web-standards/38.page-titles
+  - nuxt-vue/70.data-fetching
+  - nuxt-vue/80.hydration
+  - verification/40.testing
