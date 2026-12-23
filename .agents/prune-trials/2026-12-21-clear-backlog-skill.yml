@@ -24,3 +24,8 @@ check: >
   (held by Stop hooks, unchanged text) or a gap in text left unchanged.
   Compare the share of sessions in clear-backlog-chat-rules-slips
   before and after landing.
+waived:
+  - "PR for #4306, 2026-12-23, clear-backlog-explore.js lets an approved
+    Seedling return build and says which label an approved issue keeps when
+    asked about; the owner agreed to the pick 'I waive it'; the design was
+    chosen by an agent under the owner's delegation"
