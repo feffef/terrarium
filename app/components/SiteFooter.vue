@@ -44,10 +44,10 @@ const sites = computed(() => SITES.filter((s) => s.to.split('/')[2] !== route.pa
   font-size: 0.8rem;
   letter-spacing: 0.01em;
 }
-.site-footer-label { color: color-mix(in srgb, currentColor 55%, transparent); }
+.site-footer-label { color: color-mix(in srgb, currentColor 70%, transparent); }
 .site-footer-links { display: inline-flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; }
 .site-footer-item { display: inline-flex; gap: 0.45rem; align-items: baseline; white-space: nowrap; }
-.site-footer-gloss { color: color-mix(in srgb, currentColor 55%, transparent); }
+.site-footer-gloss { color: color-mix(in srgb, currentColor 70%, transparent); }
 .site-footer-sep { color: color-mix(in srgb, currentColor 35%, transparent); }
 .site-footer a {
   color: color-mix(in srgb, currentColor 70%, transparent);
@@ -60,7 +60,8 @@ const sites = computed(() => SITES.filter((s) => s.to.split('/')[2] !== route.pa
   margin-block: -0.4rem;
 }
 .site-footer-source { margin-left: auto; }
-.site-footer-build { flex-basis: 100%; color: color-mix(in srgb, currentColor 55%, transparent); }
+.site-footer-build { flex-basis: 100%; color: color-mix(in srgb, currentColor 70%, transparent); }
+.site-footer-build a { color: inherit; }
 .site-footer a:hover { color: currentColor; text-decoration-color: currentColor; }
 @media (max-width: 480px) {
   .site-footer-label { flex-basis: 100%; }

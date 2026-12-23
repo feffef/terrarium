@@ -96,6 +96,48 @@ describe('L2 smoke render', async () => {
       }
     })
 
+    it('titles a missing document’s tab with the Tenant (#4313)', async () => {
+      const html = await (await fetch('/t/commons/search/nope', { headers: { accept: 'text/html' } })).text()
+      expect(html).toContain('<title>Not found · Commons</title>')
+    })
+
+    // WCAG 1.4.3 (#4284). Colours are composited on a canvas, which reads any CSS colour syntax.
+    it('keeps the shared footer’s text at 4.5:1 contrast or better in light mode', async () => {
+      const page = await createPage()
+      try {
+        await page.emulateMedia({ colorScheme: 'light' })
+        for (const [route, selector] of [
+          ['/t/atlas/floor', '.site-footer-label, .site-footer-gloss, .site-footer a'],
+          ['/', '.site-footer-build, .site-footer-build a'],
+        ] as const) {
+          await page.goto(url(route), { waitUntil: 'hydration' })
+          const ratios = await page.locator(selector).evaluateAll((els) => els.map((el) => {
+            const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+            const backgrounds = []
+            for (let n: Element | null = el; n; n = n.parentElement) backgrounds.unshift(getComputedStyle(n).backgroundColor)
+            const luminance = (colours: string[]) => {
+              for (const c of colours) {
+                ctx.fillStyle = c
+                ctx.fillRect(0, 0, 1, 1)
+              }
+              const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
+                const s = v / 255
+                return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+              })
+              return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+            }
+            const back = luminance(['#fff', ...backgrounds])
+            const front = luminance([getComputedStyle(el).color])
+            return { text: el.textContent!.trim(), ratio: (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05) }
+          }))
+          expect(ratios.length, route).toBeGreaterThan(0)
+          for (const { text, ratio } of ratios) expect(ratio, `${route}: ${text}`).toBeGreaterThanOrEqual(4.5)
+        }
+      } finally {
+        await page.close()
+      }
+    })
+
     it('links each showcase card to its Tenant front door, in order', async () => {
       const page = await createPage()
       try {

@@ -24,6 +24,9 @@ const { data, status, error } = await useAsyncData(route.path, async () => {
 })
 if (!data.value?.page && !atRoot && !error.value) setResponseStatus(404)
 
+const tenantName = tenant.charAt(0).toUpperCase() + tenant.slice(1)
+useHead({ title: () => `${data.value?.page?.title || 'Not found'} · ${tenantName}` })
+
 // Show only authored fields — drop Nuxt Content's built-in/page fields.
 const HIDDEN = new Set([
   'id', 'stem', 'extension', 'meta', 'path', 'title', 'description', 'seo', 'body', 'navigation',
