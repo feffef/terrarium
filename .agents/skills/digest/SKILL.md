@@ -50,12 +50,9 @@ the PRs `prs` lists.
 Above ~20,000 characters `gather` writes the JSON to a file instead (default
 `digest-gather-output.json` in the temp dir; `--out PATH` overrides) and prints
 its path; Read that file.
-**A dry run must call `gather` for its numbers too** — never re-derive a day's
-session set by reading session-log files and filtering on the filename's date.
-`gather` cuts each day by a session's own UTC `endedAt`, which can silently
-disagree with a filename-date filter and change the count. Author a
-short catch-up from it and save to
-`layers/journal/content/current/pages/digests/<date>.md`:
+Take a day's numbers from `gather`, in a dry run too, never from session-log
+filenames: it cuts days by each session's UTC `endedAt`. Write a short catch-up
+and save it to `layers/journal/content/current/pages/digests/<date>.md`:
 
 ```markdown
 ---
@@ -76,56 +73,45 @@ PRs as [#22](https://github.com/feffef/terrarium/pull/22), issues as
 **Sessions:** 3 (all completed) · **Problems noted:** 5 (2 minor, 3 nit) — worst: <one line>.
 ```
 
-The **Blog** line lists each Blog post whose file is dated `<date>`: one link
-per post, `Persona — post title` (the persona's name and the post's
-front-matter `title`), URL `/t/blog/<persona>/<file name without
-.md>`. Take the set from the Blog files that day's PRs touched
-(`layers/blog/content/<persona>/pages/<date>-*.md`), not from PR titles, so the
-fact-check can verify it. Omit the line on a day with no Blog post. Keep it out
-of the opening paragraph.
+The **Blog** line links each post whose file is dated `<date>` and was touched
+by that day's PRs (`layers/blog/content/<persona>/pages/<date>-*.md`), labelled
+with the Persona's name and the post's front-matter `title`, at
+`/t/blog/<persona>/<file name without .md>`. No post, no line. Keep Blog posts
+out of the opening paragraph.
 
-Write in **plain English for someone who knows software but not this
-project**: they should understand what actually happened without the glossary.
-Name things by what they do ("the docs check"). A cadence word (weekly, daily,
-"runs every…"), a window ("the week's", "past 7 days") or "scheduled" needs a
-source in the day's material: a PR body, a session's kind, or the job's own
-Skill doc or code that names it (`harvest`'s SKILL.md, `WINDOW_DAYS = 7` in its
-`harvest.ts`). A session goal, a PR title or the word "Scheduled" in a session
-summary is not one. No source, omit it. Avoid project names (`audit-docs`,
-Tenant, prune trial, Friction); leave out file, script and ADR names and git
-commands. The `summary` headline matters most — it must read
-clearly on its own. Lead with narrative, not a changelog; keep it to 100–250
-words of prose: about 100 for a quiet day of scheduled jobs, up to 250 for a
-busy day when it stays interesting. Fold the counts into the footer. The prose tells only the interesting
-work; routine PRs (yesterday's digest, a scheduled clean-up with nothing
-notable) go in **Also shipped** instead, never both. A session's
-`learnings` or `ideas` earn a sentence only when a reader would find them
-genuinely interesting. **Keep the
-opening paragraph's first ~10 words plain prose — no backticks, links, or bold**:
-`layers/journal/tests/e2e/journal.spec.ts`'s `digestBodySnippet()` literal-matches the first
-six rendered words against the rendered HTML, and MDC renders inline markdown
-(e.g. a backtick code span) as an HTML tag, breaking that match (issue #903).
-**Include
-the problems the sessions ran into** (their logged frictions) — visible
-self-improvement is the Journal's point — as a severity tally
-plus the 1–3 worst, never a dump of every small one. Issue/PR links
-are constructable from numbers; optionally enrich with issues active that day via
-the GitHub MCP, but degrade gracefully to git-only when it is unavailable.
+**Goal: someone who knows software but not this project understands what
+happened and why it matters.**
+
+- Plain English. Name things by what they do ("the docs check"), not by project
+  names (`audit-docs`, Tenant, prune trial, Friction), files, scripts, ADRs or
+  git commands.
+- 100 to 250 words of narrative, not a changelog; about 100 for a quiet day.
+  The `summary` must read clearly on its own.
+- Each PR appears once: interesting work in the prose, routine work (yesterday's
+  digest, an uneventful clean-up) in **Also shipped**. Include a session's
+  `learnings` or `ideas` only if a reader would care.
+- Report the problems sessions hit, as a severity tally plus the worst 1-3: the
+  Journal exists to show this.
+- **The first ~10 words of the opening paragraph have no backticks, links or
+  bold**: `digestBodySnippet()` in
+  `layers/journal/tests/e2e/journal.spec.ts` matches them as rendered text.
+- **Say how often a job runs, or what time window it covers, only if a PR body,
+  a session's kind, or the job's own Skill or code says so**; otherwise leave it
+  out. A session goal, a PR title or "Scheduled" in a session summary doesn't
+  count.
+
+Issue and PR links can be built from numbers; issues active that day are
+optional extra material.
 
 **Then fact-check each Digest.** Spawn a fresh read-only subagent (`model:
-"sonnet"`) per saved Digest. It lists every factual claim and checks each
-against its primary source — the PR's diff (`git show --stat` of its merge
-commit), description and linked issues, and the day's commits; git alone when
-GitHub is unavailable. *Where* a change landed is settled by the files it
-touched, never by a label in a PR title or session goal (a "(homepage)" focus
-tag once became "the homepage gained…" for a Journal page). A cadence word,
-window or "scheduled" without a source the paragraph above allows is `wrong`.
-Whether a human or an agent opened or merged a PR is settled by its authorship
-marker (ADR-0017), not the owner login; a count, by the command that produces
-it. It returns one row per claim: claim · source checked · verdict `ok` /
-`wrong` / `unverifiable`.
-It ends with the standard asks (CLAUDE.md, "Every subagent brief").
-Fix every `wrong` claim; keep an `unverifiable` one.
+"sonnet"`) per saved Digest. Give it the path and the time-window rule above. It
+checks every factual claim against its primary source (merge diff, PR and linked
+issues, the day's commits; git alone if GitHub is unavailable) and returns claim
+· source · `ok` / `wrong` / `unverifiable`. Where a change landed follows the
+files touched, not a title or goal; human or agent follows the authorship marker
+(ADR-0017), not the login; a count follows the command that produces it. End the
+brief with the standard asks (CLAUDE.md, "Every subagent brief"). Fix every
+`wrong` claim; keep an `unverifiable` one.
 
 Done when every listed day has a `<date>.md` whose `summary` is set, whose body
 leads with narrative and carries the skim footer, and whose fact-check has no

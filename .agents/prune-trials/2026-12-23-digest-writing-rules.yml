@@ -1,0 +1,22 @@
+problem: >
+  Digest step 3 said its writing and time-window rules at length and twice
+  (writer and checker), and they still failed: invented cadence words (#3228,
+  #4235, ledger run-timing-words-in-prose). Chosen after a search subagent this
+  run (instruction corpus and tracker issue bodies) ranked it first. Step 3 now
+  states the reader goal and one time-window rule, which the checker is given.
+territory:
+  paths:
+    - .agents/skills/digest/SKILL.md
+  keywords:
+    - digest step 3
+    - cadence word
+    - Digest fact-check
+opened: 2026-12-23
+proven: false
+check: >
+  Damage is a major or blocker Friction where a Digest shipped a wrong claim, a
+  broken Blog link, a failed first-words e2e match or an unreadable page because
+  text this rewrite cut was gone. Also compare the rate of
+  run-timing-words-in-prose and drafts-caught-by-fact-check occurrences from
+  digest runs. NOT damage: the fact-check or review catching a slip the rules
+  still name.
