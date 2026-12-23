@@ -49,8 +49,7 @@ describe('atlas Tenant', async () => {
   })
 
   // #4282: a tap changes the roster's length or the log's, and must not carry the
-  // tapped button away. Only its height on screen is checked on a collapse: the
-  // text before it sets where it sits across the line.
+  // tapped button away.
   for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
     it(`keeps a tapped season button in place at ${viewport.width}px`, async () => {
       await withRendered('/t/atlas', async (page) => {
@@ -70,12 +69,18 @@ describe('atlas Tenant', async () => {
       await withRendered('/t/atlas/canopy', async (page) => {
         await page.setViewportSize(viewport)
         const toggle = page.locator('.atlas-log-toggle')
+        await toggle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const scrolled = await page.evaluate(() => window.scrollY)
         await toggle.click()
+        // Expanding leaves the newly revealed rows where the reader is looking.
+        expect(await page.evaluate(() => window.scrollY)).toBe(scrolled)
         await toggle.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
         const before = (await toggle.boundingBox())!
         await toggle.click()
         expect(await toggle.getAttribute('aria-expanded')).toBe('false')
-        expect((await toggle.boundingBox())!.y).toBeCloseTo(before.y, 0)
+        const after = (await toggle.boundingBox())!
+        expect(after.x).toBeCloseTo(before.x, 0)
+        expect(after.y).toBeCloseTo(before.y, 0)
       })
     })
   }

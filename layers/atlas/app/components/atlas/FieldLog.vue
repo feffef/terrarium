@@ -29,6 +29,7 @@ async function toggle(e: MouseEvent) {
   const button = e.currentTarget as HTMLElement
   const top = button.getBoundingClientRect().top
   expanded.value = !expanded.value
+  if (expanded.value) return
   await nextTick()
   window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' })
 }

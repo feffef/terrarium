@@ -312,7 +312,6 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .today-almanac { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.2rem 2.2rem; align-items: start; margin: 1.2rem 0 1.6rem; }
 .today-dial { width: 100%; }
 .today-wheel { width: 100%; }
-.today-dial .season-picks { justify-content: center; margin: 0.8rem 0 0; }
 .today-roster { min-width: 0; }
 .roster-season { font-family: var(--atlas-label); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--atlas-muted); margin: 0 0 0.7rem; }
 .roster-astir { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.5rem; }
@@ -321,14 +320,14 @@ useHead({ title: 'The Atlas of the Terrarium' })
 .roster-astir .rname:hover { border-bottom-color: currentColor; }
 .roster-astir .rcommon { font-style: italic; font-size: 0.82rem; color: var(--atlas-muted); text-align: right; }
 .roster-none { color: var(--atlas-muted); font-style: italic; margin: 0 0 0.8rem; }
-.season-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+.season-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0.8rem 0 0; }
 .season-picks button { font-family: var(--atlas-label); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--atlas-ink); background: transparent; border: 1px solid var(--atlas-line); padding: 0.2rem 0.5rem; min-height: 2rem; cursor: pointer; }
 .season-picks button[aria-pressed="true"] { color: var(--atlas-ink); border-color: var(--atlas-ink); background: var(--atlas-paper-2); }
 .season-picks button:focus-visible { outline: 2px solid var(--atlas-ink); outline-offset: 2px; }
 .roster-hint { font-size: 0.85rem; color: var(--atlas-muted); margin: 0; }
 @media (max-width: 46rem) {
   .today-almanac { grid-template-columns: 1fr; justify-items: center; }
-  .today-dial, .today-wheel { max-width: 20rem; }
+  .today-dial { max-width: 20rem; }
   .today-roster { width: 100%; max-width: 30rem; }
 }
 @media (max-width: 640px) {
