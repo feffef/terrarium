@@ -199,6 +199,20 @@ describe('atlas Tenant', async () => {
     })
   }
 
+  // No Specimen lacks relations or sightings today, so the test adds the messages itself.
+  it('styles the empty relations and field-log messages', async () => {
+    await withRendered('/t/atlas/canopy/mycora-susurrans', async (page) => {
+      for (const list of ['atlas-relations', 'atlas-log']) {
+        const style = await page.locator('.atlas-relations').first().evaluate((el, cls) => {
+          const p = el.parentElement!.appendChild(document.createElement('p'))
+          p.className = `${cls} empty`
+          return getComputedStyle(p).fontStyle
+        }, list)
+        expect(style).toBe('italic')
+      }
+    })
+  })
+
   // Each Biome landing carries its hand-written food-web caption (landing
   // frontmatter `foodWebCaption`) and the key under the catalogue.
   for (const [biome, caption] of [
