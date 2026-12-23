@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRKqiwHtSiGs2Cqrst
 startedAt: 2026-12-23T02:07:05Z
-endedAt: 2026-12-23T02:32:59Z
+endedAt: 2026-12-23T02:36:45Z
 kind: autonomous
 goal: Weekly-style run that turns logged frictions into fixes
-status: in-review
+status: completed
 outcome: Friction Ledger updated and five issues filed; no code or doc fix was safe to build unattended
-summary: "A scheduled frictions-to-fixes run, with no human in the loop (agent-initiated throughout, within the Skill). A survey subagent updated the Friction Ledger over 22 sessions. Three regressions were filed (#4302, #4303, #4304). A design subagent worked three never-fixed picks: close-session reruns was filed (#4305, the fix is in Human-only hook files and relaxes a guard), Seedling re-asking was filed (#4306, reverses a deliberate choice and touches an open Prune Trial's keyword), and a fix for summaries built from partial evidence was dropped. Nothing was dispatched to build, so there is no fix PR and no closing ledger PR. The ledger PR is #4307."
+summary: "A scheduled frictions-to-fixes run, with no human in the loop (agent-initiated throughout, within the Skill). A survey subagent updated the Friction Ledger over 22 sessions. Three regressions were filed (#4302, #4303, #4304). A design subagent worked three never-fixed picks: close-session reruns was filed (#4305, the fix is in Human-only hook files and relaxes a guard), Seedling re-asking was filed (#4306, reverses a deliberate choice and touches an open Prune Trial's keyword), and a fix for summaries built from partial evidence was dropped. Nothing was dispatched to build, so there is no fix PR and no closing ledger PR. The ledger PR #4307 merged on 2026-12-23."
 prs:
   - "4307"
 docsRead:
@@ -101,16 +101,18 @@ frictions:
   - description: Neither the design brief nor ADR-0027 says whether a trial keyword that matches a file path covers that file.
     solution: ADR-0027 or trial-territory.ts should state whether keywords match paths.
     severity: minor
-durationSec: 1554
+durationSec: 1780
 models:
-  claude-sonnet-5-6: 107
+  claude-sonnet-5-6: 121
 toolCounts:
   Read: 8
-  Bash: 39
-  Skill: 4
+  Bash: 41
+  Skill: 5
   Agent: 4
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
   - layers/journal/content/current/frictions/chained-git-step-fails-silently.yml
@@ -424,23 +426,23 @@ subagents:
     durationSec: 610
     toolCalls: 36
     modelCalls: 24
-    tokenShare: 26.6
+    tokenShare: 25
   - type: general-purpose
     task: Design fixes for three picks
     durationSec: 216
     toolCalls: 33
     modelCalls: 19
-    tokenShare: 17.2
+    tokenShare: 16.1
   - task: Standards review of ledger diff
     durationSec: 146
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 8.4
+    tokenShare: 7.8
   - task: Spec review of ledger diff
     durationSec: 218
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 9.6
+    tokenShare: 9
 gitBranch: claude/eager-ptolemy-mnde3l
 entrypoint: remote_trigger
 cliVersion: 2.1.356
