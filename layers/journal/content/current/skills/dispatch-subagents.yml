@@ -10,15 +10,11 @@ role: >-
 watchFor:
   - "All work a run's subagents built is on main or in an open PR, or the log says why it was dropped; checked from GitHub's branches and PRs, not local worktrees."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Gets delegated work landed with nothing stranded, and its fallback when a
-    builder cannot be resumed works. Its resume advice contradicts that
-    fallback, and briefs still omit working directory details.
+    Delegated work consistently lands and nothing has been left behind. Resuming
+    some workflow builders fails every time, so fresh ones are started instead.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 10 runs. Repeat of 11-11, now filed as #3121: Stop hook and lead commit while shared-checkout writers still edit (session_013zxzeSgDqRuwZif7Rgt2MW, session_013zxzeQ2wC57fFKCB2ZNBZb); no lasting damage. Brief values not checked at source: session_013zxzeShqaQAEUkXf1Hwnd6 (nonexistent SHA), session_013zxzeRVjHExXhciv5BwiTB (brief named an installed Skill; builder edited it, reverted in PR #3095). Stranded wf_* worktrees in two runs (#3043). Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 6 newest runs, all PRs merged. Repeat of 11-09: session_013zxzeNbirdJSVYjNLe6nsJ dispatched a brief with unfilled PAGES_PLACEHOLDER; filed #3227. Verified, n=1: session_013zxzeSiYFQ3mgaCyMXicwp resumed a workflow build agent while its run was live, so two writers shared a worktree and the workflow failed (section 6 already forbids it). Stranded wf_* worktrees are on #3229. Grade unchanged.
@@ -1034,3 +1030,51 @@ observations:
       focus: sections 2 and 7 from raw events, whether the SendMessage-resumed
       builders on 12-19 were isolated, and whether a Skill-tool load clears the
       dispatch-read guard.
+  - date: "2026-12-23"
+    note: >-
+      Audit of 31 runs, session_013zxzeNkLHhCsLC9hrg6M51 (12-20T02:06Z) to
+      session_013zxzeRhpYwvx4beFngYa3Q (12-23T00:15Z), and 11 sessions that did
+      not use the Skill. All 31 logs were read by field (goal, outcome, summary,
+      frictions, learnings, subagent list, counts), not raw events, so run
+      claims are self-reported. SKILL.md last landed in ab7d23785 (12-17),
+      before every run; role and gist are current. The watchFor item held: all
+      58 PR numbers the runs claim appear in git log origin/main subjects,
+      GitHub lists no open PR, the only unmerged branch with a commit since
+      12-19 is prototype/seedling-samples (a sample branch, not meant to merge),
+      and no commit subject since 12-19 starts with revert. Two runs
+      (session_013zxzeSDLLCSiCzWVfRcto1, session_013zxzeQPfdoL7FgXFqcMddi)
+      dispatched nothing. Non-users: ten ran no Agent call;
+      session_013zxzeRswm8MmT5bMJwgfvW (harvest) ran three refuters with
+      SKILL.md in docsRead, so no missed invocation. No new silent failure.
+      Builds from the non-clear-backlog runs also landed: frictions-to-fixes PRs
+      4263, 4238, 4239 and 4220, and the curate writer's lesson in 4267.
+      Resolved from the last focus: a Skill-tool load does clear the
+      dispatch-read guard (scripts/hooks/dispatch-read-guard.ts allows when
+      skillsUsed names the Skill). All 31 runs list it, only 14 have SKILL.md in
+      docsRead, so a docsRead gap means nothing. Repeats. SendMessage refused
+      every isolated clear-backlog builder in all three runs of clear-backlog
+      (session_013zxzePjrYQaTRmHUNgtpMM ten, session_013zxzeSCUjLoLvnVohGf5nr
+      six, session_013zxzeSrdQvVL5cfGqUgqpD eight), and each fell back to fresh
+      agents as section 6 says, at the cost of their memory. Ledger entry
+      workflow-builder-resume-fails is still open, and two of the three runs
+      proposed making plain agents the normal path or recording the worktree.
+      Those runs still merged all their PRs (4285 to 4294, 4271 to 4277 bar
+      4275, and 4242 to 4249), so the fallback works and nothing was stranded.
+      The guard denied a first dispatch in 7 of 31 runs: four had not read the
+      Skill (one had written 15 briefs), three only named a placeholder in
+      prose. Retyping hand-backs, against section 3, recurred in the 12-22
+      audit-skills run (14 notes, eight over length); the 12-21 one hand-wrote
+      14 too. One digest run skipped the scratchpad subfolders section 3 asks
+      for and a reviewer overwrote a shared output. A builder overran its size
+      ceiling without reporting back, and a markdown-only builder skipped pnpm
+      install and failed the gate. Smaller points: a claim checker without a gh
+      api fallback left four history claims unverified, and an audit-docs run
+      found its reviewers read few files and proposed text covered by open prune
+      trials, both brief gaps. Sections 1, 2 and 7 still cannot be graded: this
+      audit had no event access, and logs record no isolation choice or
+      cross-session exchange. Grade stays essential. Idea: open section 6 with
+      the common case: workflow-built isolated builders refuse SendMessage, so
+      go straight to clear-backlog section 3's plain-Agent fallback; SendMessage
+      everyone else, and drop never re-dispatch from the heading. Next focus:
+      isolation choices, cross-session exchanges and the standard brief
+      requests.

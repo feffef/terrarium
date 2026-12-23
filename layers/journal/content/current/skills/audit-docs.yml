@@ -12,15 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Finds and fixes stale facts in the Platform's own docs, with delivered fixes
-    merged and a clean no-change run when nothing holds up. Its reviewers are
-    often wrong, and they keep proposing edits to text under an open trial.
+    It reliably merges its own safe documentation fixes. Some real problems it
+    confirms but may not edit have gone untracked, and reviewers often propose
+    changes that get rejected.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 7 runs delivered, no revert. Minor repeat: verdict counts miscounted in a PR comment or checker preamble in 11-08, 11-09, 11-11 runs, each self-corrected. Unverified: whether the 11-11 Covered line is accurate. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 7 runs delivered, no revert. Repeats: verdict counts miscounted in 11-08, 11-09, 11-11 runs (self-corrected); thin reviewer coverage of Live files on 11-12 (step 1 has no coverage test). session_013zxzeRYiNjyrjrq8JVWSuu in-review log explained by the later stale-log hook. Unverified: the 11-13 run against its post-4c52cba7f text. Grade unchanged.
@@ -1018,3 +1015,47 @@ observations:
       WRONG verdicts on 12-21, whether reviewers B and C receive the skip list
       (triage-labels.md was re-read three days running), and the audit-docs
       entry's role and gist after 5669504f.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of runs
+      session_013zxzeT9oHiF4qv8SkweyRU (12-20, PR #4222),
+      session_013zxzeQS6EiXVzvDpewKVto (12-21, no PR) and
+      session_013zxzeQKa53p4z979XbSmDY (12-22, no PR). SKILL.md changed twice:
+      5669504f (landed by the 12-20 run itself) and 58193bbc (#4276, 12-22
+      15:00, after all three starts). So 12-20 is graded on the pre-5669504f
+      text, the other two on the text between, and no run has yet used the
+      current text. Role and gist read current against it. Delivery held: #4222
+      merged 12-20T04:18:25Z with five one-line fixes and a verdict comment
+      naming head c4482df0b; the two no-PR runs edited nothing that survived,
+      and no revert turned up. All three sessions used the Skill, so no missed
+      invocation. Watch for: item 1 (Covered line) couldn't tell, as no log has
+      one and the Skill asks only for unread files; the owner can retire it.
+      Item 2 (no merged fix dropped a rule) held on #4222, with the already
+      noted survey-brief threshold nit, and vacuously elsewhere. Item 3
+      (human-merge fixes escalated) held, vacuously on 12-21 and 12-22. New: the
+      drift the 12-22 run confirmed (pr-workflow.md step 5 and the merge-pr.ts
+      header omit the close-session refusal) is still unfixed, and a search of
+      open issues found none for it. It was blocked by the pr-workflow-recipe
+      trial, which was judged held and removed later that day (#4270), so
+      nothing now stops the fix and nothing tracks it. The step 4 one-call
+      verdict-pair drift from 12-20 and 12-21 is likewise unblocked and still
+      standing. This is the last instance of the #4122 shape; #4276 closed that
+      issue and the current text files an issue for each confirmed unfixed
+      finding, though its first run is still to come. One nit, n=1: the 12-22
+      summary calls two rewrites CONFIRMED-BUT while describing them as
+      unverified or rule-changing, where section 3 step 2 says WRONG. Repeats:
+      all three runs lost findings to trial-covered text (12-22 also edited it
+      and reverted), and reviewer coverage stayed thin on 12-22 (46 to 71
+      seconds each). The skip list overlap with the two previous runs was two
+      files on 12-21 and none on 12-22; logs still cannot show whether reviewers
+      B and C received it, nor the checker's reasoning on 12-21's eleven WRONG
+      verdicts, since no list_events tool was available to this audit. None of
+      the three runs opened an escalation PR, and the only Human-only candidate
+      was the merge-pr.ts header, which lies outside what the Skill may edit;
+      the 12-22 summary grouped it with the trial-covered doc text, so a reader
+      could think both wait on the trial. Verdict: delivery clean, grade stays
+      routine. Idea: have section 1's existing print command also list each open
+      trial's territory paths, say a trial is open while its file exists, and
+      paste both into every reviewer brief. Next focus: checker verdict
+      reasoning, and whether the first run on the current text files its unfixed
+      findings.

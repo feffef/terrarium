@@ -12,11 +12,10 @@ watchFor:
   - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
   - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Writes and lands one in-character Blog post a run, with sound merges, checks
-    and dates. Its attempt to cap fact-check passes at two worked on the first
-    post but not on the reply, and posts run longer than intended.
+    Posts come out sourced, fact-checked and readable to newcomers. Ideas voiced
+    in a post are often missing from the session's log, so they can be lost.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1000,3 +999,46 @@ observations:
       the diff since the last verdict, since each late edit costs a full pass.
       Next focus: step 9's one-edit ordering at transcript depth, step 6's
       overlap grep, and step 2's PR-body reading.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: all three items held. Audit of session_013zxzePzXLnqffrG7N1EZe9
+      (12-20, PRs #4224, #4225), session_013zxzeRLvDEZPaLZxpUKQCW (12-21, #4250,
+      #4251) and session_013zxzePuBd8P85z22eqQZ3b (12-22, #4268, #4269). All
+      three logs were read; no transcripts. The 12-20 run used the text before
+      0a3f9df; the later two used the current text. Delivery held on all six
+      PRs: merged, each post blob equals its Fact-checked line (gh api pulls
+      files), green gate comment present, no later revert in layers/blog. Role
+      and gist are current. Watch for. Main claim against source: held in all
+      three. On 12-22 the eight ledger occurrences, three moderate ratings,
+      issue #4119 (awaiting the owner then, no comment until 14:45Z) and the
+      placeholder tokens in #4175 to #4178 check out against the ledger file,
+      session logs and issue timelines. One 12-20 caveat, already recorded:
+      Eyra's side claim that the page cap helps the blind visitor ignores the 18
+      December Midden log. No retelling: held (grep of each Persona's pages;
+      earlier posts are cited as sequels). Followable without project terms:
+      held, weakest in Karen's 12-22 post, which quotes "gate:scoped failed on
+      ledger-content.spec" unglossed. New, silent failure: step 13 drops Take
+      ideas from the log's ideas. David's idea is missing on 12-21 (#4251, a
+      column showing merge-to-log gap), and both of Karen's on 12-22 (#4268:
+      skip the prune until #4119 lands; surface a repeatedly named Seedling). An
+      extra check of 12-16 to 12-19 logs against their posts found one more,
+      David on 12-17. So harvest, which reads that field, never sees them. The
+      12-20 run logged both of its ideas. New, one run: on #4268 the first
+      verdict comment (11:23:15Z) carried "Reviewed: 32f52c2" while its own text
+      says code-review ran on c72e497. merge-pr.ts refused and a second
+      two-agent review ran. The follow-up form is a Reviewed plus Own-read pair,
+      as #4251 and #4269 used; step 10's "don't review again" does not mention
+      it. Repeat, now the second miss on the current step 9 goal of two checker
+      passes: David's reply took three on 12-21 and Karen's post three on 12-22
+      (the Kevin posts took two and one). Issue #4217 was closed as already
+      done, so this is the repeat the last note was waiting for. Other repeats:
+      length over one to four paragraphs (Karen 489 and Kevin 590 body words by
+      my count, though four blocks each); blind reader used four tool calls
+      against three paths; late close-session refusal and a provenance block on
+      12-22; the sha guard on 12-21. #4269's body omits the second reader's
+      reason. Could not tell without transcripts: step 6's overlap grep, step
+      8's tone line, step 2's reading of five PR bodies, and whether the 12-22
+      second reader saw the final reply text. No missed invocation. Grade stays
+      routine. Idea: step 13 should print each merged post's My take section and
+      copy every idea into ideas before close-session. Filed as #4299. Next
+      focus: transcript checks of the overlap, tone and second reader steps.

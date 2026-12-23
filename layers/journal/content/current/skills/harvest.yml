@@ -16,11 +16,10 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Files well-formed Seedlings from unbuilt ideas and avoids duplicates. It
-    never states why it stopped, and four earlier Seedlings with broken text
-    still wait on the owner.
+    It now files only a few proposals, each challenged first. A filed proposal
+    can still carry a wrong fact, and dropped ideas are not all named.
 observations:
   - date: "2026-11-13"
     note: >-
@@ -1028,3 +1027,47 @@ observations:
       repair #4175 to #4178. Next focus: whether the new placeholder check fired
       in the 12-22 run, the #4254 to #4258 claims against code, the checks
       files' stopped lines, and a body search of not-planned issues.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 held, 2 failed, 3 failed, 4 held, 5 couldn't tell, 6 held for
+      12-22. Audit of runs session_013zxzeQUxP5ezH8rco41aR3 (12-20),
+      session_013zxzeS3xX7xgFn79cKNXXa (12-21) and
+      session_013zxzeRswm8MmT5bMJwgfvW (12-22), logs read in full. Only the
+      12-22 run is graded on the at-most-three, refute-each text (2b366bd and
+      13fcf46, landed before it). Role and gist are current. The 12-20 and 12-21
+      runs delivered under the older text: five plus a retro, and six, all still
+      found on GitHub. Watch for. (1) Held: #4295, #4296 and #4297, no retro,
+      one Explore refuter each. (2) Failed for the older runs: the owner's 12-22
+      review of 23 Seedlings filed 12-18 to 12-21 (not only these runs) left
+      four closed completed, fourteen not planned and five duplicate, many as
+      low value; the three new ones are open and unjudged. (3) Failed: the 12-22
+      summary groups its 36 dropped clusters by reason with a few examples
+      instead of naming each with its test, and ends on "candidates named below"
+      with nothing below; the next digest shows only that summary, so drops
+      cannot stick. (4) Held: all three exist with header, key, labels and yml
+      Sources; the twelve older ones also exist. (5) Couldn't tell; the item
+      conflicts with step 3, which makes the run read a digest listing every
+      issue title. (6) Held for 12-22 by body search; failed for 12-20 and
+      12-21, where the owner closed #4232, #4253, #4256 and #4257 into other
+      issues. New silent failures, 12-22. #4296 says wing catalogue links
+      already carry the chosen season and cites index.vue:120, which is the year
+      roster. The catalogue rows are SpecimenIndex.vue:32 and carry none, so the
+      idea's one correct part was "refuted" and the scope omits the main route
+      to a plate (line 148 too). The refuter's proof did not list that file.
+      #4295 and #4297 state "no Atlas merge since the session", but #4289, #4292
+      and #4293 merged Atlas files between the source session's 16:02Z start and
+      the 17:05Z run. Also verified with node: check-body's placeholder pattern
+      misses b1.md0, the token behind #4181, because of the trailing word
+      boundary; the 12-22 log noted it as a learning. All three new bodies list
+      the three open questions unanswered, which step 5's wording allows; 12-19
+      bodies answered them. The 12-22 run filed nothing for the fourth passing
+      cluster, the rhythm band's now-line, which it marked waiting as the text
+      asks. Repeats: GitHub or git docs read late in 3 of 3 runs. The other
+      12-22 claims checked held: the relations grid rule, the missing number in
+      catalogue rows and the canopy plate numbers; line numbers elsewhere were
+      not all rechecked. Outcomes match GitHub for all three runs. No revert, no
+      missed invocation. Grade stays routine. Idea: have step 4's refuter also
+      check every "What I checked" and "What would change" statement of the
+      drafted claim, opening each file a link or component resolves to.
+      Correction posted on #4296. Next focus: refuter briefs and code claims in
+      earlier proposals.

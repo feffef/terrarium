@@ -12,15 +12,11 @@ watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that an earlier note already records has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Keeps the Skill Inventory and Routine run costs current from session logs,
-    with notes inside the length limits and issues filed when warranted. Its
-    notes are still written by hand each run, which is slow and error-prone.
+    It keeps grades and notes in step with real runs and files useful problems.
+    It has twice stated causes it could not see, which later proved wrong.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 7 runs delivered, all PRs merged. Verified: the 11-10 run recorded a repeat as an observation only (cost_usd on #2987); comment landed 11-11 (closed-thread gap, see 11-09). orphanScan counts missing from the 11-08 and 11-09 summaries (repeat of earlier notes). check-states --text skipped before #2987 (known). Orphan scan this run: 188 PRs, 80 issues, 0 orphans. Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 7 runs delivered, all PRs merged. Verified, n=1: session_013zxzeTKpnXCQm75L92QGhL read its own 22-file Inventory diff (PR #3122) in place of code-review and disclosed it; its friction says pr-workflow does not say whether a data-only Inventory PR counts as simple. Runs of 11-06 to 11-11 ran code-review. Unverified: check-states --text before #3121. Grade unchanged.
@@ -998,3 +994,46 @@ observations:
       glossary and ADR-0015 reads against the first Inventory edit, and whether
       validate:content ran locally before the commit), and whether a long
       session is a post-merge re-invocation or a stall.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) failed; item 2 (repeated verified findings have an issue or a
+      reason) failed. Runs read: session_013zxzePzmy76Rc3GtB6EZmb (12-21, PR
+      #4236) and session_013zxzeQtKZAmWHgbWrC8vKg (12-22, PR #4261). Both
+      predate the checklist, added 12-22 in 3e5a188b5, and the 862c18a03 change
+      to SKILL.md, so they are graded on the earlier text. Only the 12-22 run is
+      new since the previous note. Delivery of 12-22 held. #4261 merged
+      12-22T01:11:18Z as b34d02112 with 25 files, 10 under routines and 15 under
+      skills, nothing else. A script over that commit found 14 Skills with one
+      12-22 note and a 12-22 auditSummary each, every grade unchanged line
+      matching importance; 10 Routine run lines were added. No revert since.
+      Item 1 and a silent failure. The 12-22 run filed #4260, saying the 12-21
+      frictions-to-fixes Routine failed because the Skill tool refused its flag,
+      repeating #999 and #1018, and guessed the Routine's prompt had changed.
+      Triage read that session's events: the 02:06 firing stopped on the usage
+      limit, the refusal came on an owner retry at 07:09, and it was not the
+      #999 failure. It was closed as not planned, and the ledger cause was
+      corrected. The audit had cited only the log and git, neither of which
+      shows why a firing failed. A comment on #4067 also corrects the 12-21 and
+      12-22 audits for counting summary-from-narrow-evidence-span as skipped
+      without a licence, when an open Prune Trial covered it. The
+      frictions-to-fixes observation of 12-22 still carries the wrong cause, so
+      the next run that reads it should treat #4260 and that note as superseded
+      by the triage. The evidence that would have revealed both errors was
+      available: the session events and the trial files in the repo. Item 2.
+      Hand-writing the notes was recorded for a sixth run with no issue and no
+      stated reason; #4263 then had subagents draft them, so that one is fixed.
+      The harvest stop-reason item was recorded as failed for a fifth audit
+      running, after #3729 had closed as completed, and no new issue or reason
+      followed. The owner replaced that checklist later on 12-22. Other points.
+      The journal glossary leads docsRead on 12-22, so it was read first;
+      whether validate:content ran before the commit cannot be told from the
+      log. Known repeats on 12-22: dispatch-subagents unread until the guard
+      blocked the first call, git and GitHub docs read late, and a
+      shell-variable body path blocked. New, single: hand-backs were retyped
+      instead of saved with save-handback.ts. Role and gist are current after
+      862c18a03. Grade stays routine, since scheduled sessions run it. Idea:
+      have step 2 require inspect-session before a cause the log cannot show
+      goes into an issue, because #4260 was filed on such a guess and cost a
+      triage and an owner decision. Filed as #4300. Next focus: read order of
+      rules against first edit, and the usage figures and closure signals.

@@ -11,12 +11,10 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Reliably produces an honest log for every Session, with each claimed PR real
-    and each log landing after the last merge. Its guidance for typing the
-    Session id is thin, and a wrong id slips into commits more often than
-    before.
+    Every session gets a complete, on-time log. Problems found in review and
+    fixed before merging are often left out.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1029,3 +1027,50 @@ observations:
       transcripts for kind (the two interactive logs and 28 autonomous logs were
       judged from summaries and entrypoint only), and the minor and nit
       frictions of the 12-19 to 12-20 runs, which were keyword-scanned only.
+  - date: "2026-12-23"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, narrowly. Audit of the 34 runs from
+      session_013zxzeNkLHhCsLC9hrg6M51 (12-20T02:06Z) to
+      session_013zxzeRhpYwvx4beFngYa3Q (12-23), the last 14 new since the
+      previous note, against origin/main 345f52cf0. Every log was parsed and its
+      goal, summary and frictions read; no transcripts were read. GitHub showed
+      no failed or cancelled workflow run since 12-20 and no PR closed unmerged,
+      so red CI and abandoned PRs gave nothing to omit; local gate failures
+      cannot be seen there. Fixes after review are the gap. In three runs the PR
+      verdict comment or follow-up commit shows a defect found by review that
+      neither summary nor frictions record: session_013zxzeSCUjLoLvnVohGf5nr
+      (#4272, #4276, #4277; the last verdict says "the defects and the spec
+      mismatch are fixed"; the log only notes that round one "did catch real
+      ones"), session_013zxzeSvXp1sJtLMEqqLnW2 (#4237, a hard Standards finding
+      on two ledger summaries) and session_013zxzePEbPoywe1fosGHAQA (#4275, a
+      deleted entry's name at line start was missed). Other runs do record such
+      fixes (session_013zxzeSrdQvVL5cfGqUgqpD names what review caught,
+      session_013zxzeNuNW4S3Zj6u3stQrY logs the dropped details), so the rule is
+      applied unevenly, although SKILL.md grades a mistake caught before landing
+      as nit or minor and therefore expects it to be listed. The loss matters
+      because the Friction Ledger counts recurrence from these entries alone.
+      Likely cause, unverified: a finding fixed before merge reads as the normal
+      loop, not as friction, above all when a subagent wrote the code. Delivery
+      otherwise held in 34 of 34: status completed, landed by Stop, all 58
+      listed PRs merged, and in the 24 runs that list PRs the final log commit
+      followed the last merge (12 to 88 seconds, except 21925 s for
+      session_013zxzePzmy76Rc3GtB6EZmb, a long session noted before). No revert
+      commit since 12-20, and the Skill's text is unchanged since 12-11. No
+      non-user session was listed. No missed invocation. The 34 logs hold 183
+      frictions, 18 of them moderate and none worse; the 14 new runs hold 90, 12
+      moderate. Repeat: a session id typed or copied wrongly appears in 6 of 34
+      logs, 3 of the 14 new ones (session_013zxzePuBd8P85z22eqQZ3b,
+      session_013zxzeSiKLrgEqV7dHFDzTY, session_013zxzePHWmQvijCvoqpX8wL), all
+      caught before landing. The 12-22 note counted 3 of 30. The hook corrects
+      trailers, but SKILL.md's recovering-the-id paragraph still speaks only of
+      the log, not of commits, bodies or ledger run entries. New but not this
+      Skill's: since the merge-pr close-session guard (#4245), runs report
+      repeating closure after each PR, moderate in
+      session_013zxzePjrYQaTRmHUNgtpMM ("close-session had to be re-run after
+      each of ten merges and PR opens, repeating its text and log edits"), minor
+      or nit elsewhere. Kind against human prompts remains unchecked for want of
+      transcripts. Grade stays essential. Idea: add to the friction bullet "A
+      defect that review or the gate found in your branch is a friction, whoever
+      wrote the code." Next focus: transcripts, for session kind and local
+      failures.

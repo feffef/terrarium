@@ -4,8 +4,8 @@ importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
   Improves the Glass Box guide from its memory page's backlog: one reviewed,
-  gated PR per item until nothing is left or 30 minutes pass, waiting on any PR
-  its rule 6 holds for the owner. With an instruction it researches the topic
+  gated PR per item until nothing is left or 30 minutes pass, leaving open for
+  the owner any PR its rule 6 holds. With an instruction it researches the topic
   and builds it. Merges on green otherwise.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
@@ -16,16 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Picks up the Glass Box backlog and stops cleanly when there is nothing to
-    do, which is the case in every recent run. Its mandatory index read is
-    skipped on those empty runs, and its real work path has gone untested for
-    days.
+    It adds guide material carefully and stops cleanly when nothing is left.
+    Some corrections reach the guide without being checked again.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 10 runs. Verified: cost_usd unreported in scheduled runs since 11-09 (session_013zxzeQ2wC57fFKCB2ZNBZb, session_013zxzeNvpKDRhFYp216ti6n, session_013zxzeRSMtPAREKXCce9GT6); human-started runs read it fine, so get_session is likely absent from Routine sessions (tool-availability cause, unverified). Already on #2987 (closed), no new fact. session_013zxzeSgDqRuwZif7Rgt2MW skipped QUALITY.md for four passes; one Hooks reader never reported. Owner-directed multi-focus runs conflict with 'one focus per run'. Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 10 runs (6 read), all PRs merged. Repeat after #3001: session_013zxzeRxyNcwt53TXLHjTsg (PR #3225) read only the pages it edited, not the Subject; its focus was a topic list, so the Subject had no clear extent (unverified cause). Filed #3226. cost_usd was reported in PRs #3225 and #3211; other bodies unread. Scout skipped in session_013zxzeT2YDMzAWKoi2AC98c and session_013zxzeRo4piyeogCXsijcHx (disclosed). Grade unchanged.
@@ -1013,3 +1008,46 @@ observations:
       focus: the first PR-opening run after #4147 (changed.ts at 7.4, the
       move-waiting rule, the 7.3 pagesRead clause, the owner-held-PR wait); if
       runs stay empty, whether page-check warnings are ever picked up.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 held vacuously, 2 partly held, 3-5 held, 6 couldn't tell, 7
+      held. Behaviour check of session_013zxzeQPfdoL7FgXFqcMddi (12-20),
+      session_013zxzeSDLLCSiCzWVfRcto1 (12-21) and
+      session_013zxzeSiKLrgEqV7dHFDzTY (12-22, PR #4267); all three logs read in
+      full, no transcripts. All ran on the text before 7608a2515 (#4277,
+      12-22T15:02Z). The first two are correct 53-second no-op stops: the only
+      memory page item arrived with glassbox-update at 993d8f8a4 (12-22T07:39Z).
+      Neither opened a PR or run entry. Delivery on 12-22: the Skip links lesson
+      merged by the owner (rule 6) with a green CI gate; run entry and memory
+      page are on main and the item is gone. Watch for. (1) Held vacuously for
+      merging: the owner merged; code-review's two reviewers and the gate ran,
+      but no verdict comment or Reviewed line exists. (2) Partly held: writer,
+      claim checker and fresh reader all ran for the new page; only one fresh
+      reader is logged, so ARIA and Scrollable regions (one link row each)
+      apparently got none. (3) Held: three subject parts files read. (4) Held:
+      stopped with no item left. (5) Held. (6) Couldn't tell, no instruction.
+      (7) Held for writing-pages and owner-decisions; glassbox-content loaded by
+      hint only. The watchFor item 4 wording (stop on full context) is stale
+      since 7a75970e8 (#3634, 11-30): step 8 stops on nothing to pick or 30
+      minutes; owner's to edit. Findings. The second claim check's rejected
+      claim reached main after a word-cap shortening with no further check;
+      already triaged on #3876, reworded and the rule fixed by #4277. New: step
+      6 says check findings go back through step 5 and the claim checker must
+      pass, yet the first check's three corrections (one wrong, one unsupported,
+      one too strong) were made without the writer and, per the run entry, got
+      no second claim check; #4277 did not touch step 6's wording. Whether any
+      is false is unverified. New, n=1: the post-review fix commits 2a41dc1b0
+      and 7c5f0b4db, not simple changes, got no code-review of their own
+      (pr-workflow review step 4). Known repeat: 12-21 skipped step 1's
+      never-skip index read (12-20 silent; its docsRead shows none). The 12-22
+      run's four nit frictions (commit chained after a test, Why bullet word cap
+      seen only from the spec, a session id copied from a commit, two guard
+      blocks) are recorded and none blocked delivery. Its session stayed open
+      until the owner merged at 14:15Z, though the PR was open and gated by
+      09:07Z and the Loop had nothing left to pick. No missed invocation. Role's
+      "waiting on any PR its rule 6 holds" is loose against step 8 (leaves it
+      open); gist current. Grade stays routine. Idea: state one invariant in
+      step 6 covering 6.1 findings and review fixes alike (no guide sentence
+      lands that differs from what a claim check passed), and have changed.ts
+      run against the last checked commit before the push. Next focus:
+      transcripts, and the first run that opens a pull request on the new text.

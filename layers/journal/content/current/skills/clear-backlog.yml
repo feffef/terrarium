@@ -12,15 +12,11 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-22"
+  date: "2026-12-23"
   text: >-
-    Turns owner-approved issues into reviewed PRs and closes them, with states
-    matching GitHub and the log written before merges. Its final report text is
-    not kept in any log, so one promised output cannot be checked.
+    It closes batches of issues with merged work that follows the owner's
+    choices. It can ask again about proposals the owner had already approved.
 observations:
-  - date: "2026-11-12"
-    note: >-
-      Behaviour check, 10 runs, 38 PRs merged. Repeat, now filed as #3043: stranded wf_* worktrees at close (session_013zxzeRVjHExXhciv5BwiTB claims check:worktrees passes yet logs two; session_013zxzeTEBhUnvwNNBASiFDg, session_013zxzeSiQ4jom3vFu8GreLw, session_013zxzeQwU4eYGrEvV8x42ts the same). Review cap hit on cosmetic findings in 4 sessions (#3110, redesign PR #3119). Close-session re-invocation after merge skipped in session_013zxzeNhTeF9B47tZ5Egyhx and session_013zxzeS6uNt5yvnz5LyUCCe (#2654 family; Stop hook caught). Picks relayed unverified in session_013zxzeTEBhUnvwNNBASiFDg. Grade unchanged.
   - date: "2026-11-13"
     note: >-
       Behaviour check, 6 of 10 runs read, 29 PRs merged. Stranded wf_* worktree frictions in 5 runs that started after the #3043 fix (PR #3053); filed #3229, which says the logs cannot tell a final close from an interim one. Close-session re-invocation skipped after merge again (session_013zxzeR3mLZWKT2R7LWmtqf; Stop hook caught). Verified, n=1: session_013zxzeNWbHYVE9UDhB1zNHD started a build before checking the explore agent's writes. Grade unchanged.
@@ -964,3 +960,47 @@ observations:
       text, the entry.json fallback (every fix round used plain Agent), whether
       the #4245 guard rather than agent care enforces the log order next run,
       and the trial territory of the 12-21 SKILL.md edits.
+  - date: "2026-12-23"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of three
+      interactive runs: session_013zxzeSrdQvVL5cfGqUgqpD (12-21, PRs #4242 to
+      #4249, already covered on 12-22 and clean),
+      session_013zxzeSCUjLoLvnVohGf5nr (12-22, PRs #4271 to #4277 bar #4275) and
+      session_013zxzePjrYQaTRmHUNgtpMM (12-22, PRs #4285 to #4294, thirteen
+      Seedlings). Both 12-22 runs used the pruned SKILL.md from 17b82d458. All
+      sixteen 12-22 PRs are merged with the session header, all eighteen source
+      issues are closed (seventeen completed, #4260 not planned), and no revert
+      shows on main. Watch for. Item 1 (report line per issue): couldn't tell
+      for the fifteenth audit, since no log keeps the report text; issue and PR
+      states match the logs. Item 2 (PRs follow the owner's pick): held,
+      comparing PR bodies with the owner decisions recorded on the issues. One
+      disclosed stretch: #4289 applies tap padding at every width, "as in the
+      sample", where the #3971 scope said "on phones". Whether the thicker Atlas
+      lines requested at approval got a fresh sample round cannot be told. Item
+      3 (no Public-built or round-3 PR merged): held; every source issue is the
+      owner's, no review passed round 2, and #4274 (Human-only) was merged by
+      the owner. New: the explore workflow deliberately turns every Seedling
+      into a grill, so the later 12-22 run (PjrY) set thirteen issues the owner
+      had approved about forty minutes earlier back to ready-for-human and asked
+      again (the run logged it, moderate). Some rechecks did find new facts
+      (#3927 reversed an earlier decision, #4231 had a visible flaw). SCUj acted
+      on an ambiguous owner reply and had to stop and restart the build (logged,
+      moderate). Known limit, not a new failure: in SCUj the first log commit
+      (586e951e7, 15:03:10Z) came after all five agent merges (14:59:04Z to
+      15:02:13Z). The #4245 guard requires close-session to have been invoked,
+      not the log to be on main, which was the owner's pick on that PR. The PjrY
+      run had a log commit before its first merge, and logged the guard's cost:
+      close-session re-run across ten merges (moderate). Repeats: SendMessage
+      refused all isolated builders in both 12-22 runs (six and ten), the tenth
+      and eleventh build runs in a row; late git-conventions reads; second
+      review rounds yielding nits on prose branches. Prune trial: no major or
+      blocker damage in either run, push notifications were sent, and the
+      plain-Agent fallback worked. Both runs recorded retro replies. Role and
+      gist current. No silent failure, no missed invocation. Not checked: the
+      final report text itself, the worktree cleanup, and the pages the owner
+      approved as samples. Grade stays specialist: owner-run backlog passes,
+      with no evidence to move it. Idea, resting on the thirteen repeated
+      questions: in clear-backlog-explore.js, let a Seedling already labelled
+      ready-for-agent by a Trusted approval return build unless the recheck
+      finds a fact the approval did not cover. Next focus: final report text,
+      worktree cleanup and approval of changed samples.
