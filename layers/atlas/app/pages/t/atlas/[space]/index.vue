@@ -88,7 +88,6 @@ useHead({ title: `${meta.name} · The Atlas of the Terrarium` })
         <p class="catalogue-key">
           The dots before each name are its colour signature; those after it, its rarity,
           read against the scale <a href="#on-rarity">on rarity</a> below.
-          The plates are numbered as the draughtsman drew them; a missing number is a plate not yet drawn.
         </p>
       </section>
 

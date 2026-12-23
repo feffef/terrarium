@@ -165,12 +165,14 @@ export function useGlassToday(): number {
 }
 
 /** Mirror the needle's day into `?day=` (shareable, zero new routes). Parked at
- *  today, the default, the param comes off. `history.state` is passed through so
- *  vue-router's state survives. */
+ *  today, the default, the param comes off. vue-router's `history.state` is kept,
+ *  with `current` updated: its next `push()` rewrites this entry to that URL, and
+ *  a stale one would drop `?day=` (#4296). */
 export function writeAlmanacDayToUrl(day: number, today: number) {
   if (import.meta.server) return
   const url = new URL(window.location.href)
   if (day === today) url.searchParams.delete('day')
   else url.searchParams.set('day', String(day))
-  history.replaceState(history.state, '', url.toString())
+  const current = url.pathname + url.search + url.hash
+  history.replaceState({ ...history.state, current }, '', url.toString())
 }

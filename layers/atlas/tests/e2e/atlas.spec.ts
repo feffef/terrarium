@@ -166,18 +166,51 @@ describe('atlas Tenant', async () => {
     expect(html).not.toContain('/t/atlas/random')
   })
 
+  // #4296: browser Back returns a page to the season it was left on.
+  for (const [route, link, arrived] of [
+    ['/t/atlas', '.directory a[href="/t/atlas/canopy"]', '.almanac-section'],
+    ['/t/atlas/canopy', '.atlas-crumb a[href="/t/atlas"]', '.today'],
+    ['/t/atlas/canopy/lumina-fabulae', '.atlas-crumb a[href="/t/atlas/canopy"]', '.almanac-section'],
+  ] as const) {
+    it(`keeps the season on ${route} after browser Back`, async () => {
+      await withRendered(route, async (page) => {
+        const dial = page.locator('[role="slider"]')
+        await dial.press('PageUp')
+        const day = await dial.getAttribute('aria-valuenow')
+        await page.locator(link).click()
+        await page.locator(arrived).waitFor()
+        await page.goBack()
+        await page.locator(arrived).waitFor({ state: 'detached' })
+        expect(await dial.getAttribute('aria-valuenow')).toBe(day)
+        expect(page.url()).toContain(`?day=${day}`)
+      })
+    })
+  }
+
+  // #4295: on a phone the relation label sits above the name and note.
+  for (const [width, columns] of [[390, 1], [1280, 2]] as const) {
+    it(`lays a relation row in ${columns} column(s) at ${width}px`, async () => {
+      await withRendered('/t/atlas/canopy/mycora-susurrans', async (page) => {
+        await page.setViewportSize({ width, height: 844 })
+        const row = page.locator('.atlas-relations li').first()
+        const template = await row.evaluate((el) => getComputedStyle(el).gridTemplateColumns)
+        expect(template.split(' ')).toHaveLength(columns)
+      })
+    })
+  }
+
   // Each Biome landing carries its hand-written food-web caption (landing
-  // frontmatter `foodWebCaption`) and the plate-numbering note under the catalogue key.
+  // frontmatter `foodWebCaption`) and the key under the catalogue.
   for (const [biome, caption] of [
     ['canopy', 'The weaver keeps the top of the web'],
     ['floor', 'The grey lattice keeps the gate'],
     ['pool', 'The pool keeps no apex'],
   ]) {
-    it(`captions the ${biome} food web and explains plate gaps`, async () => {
+    it(`captions the ${biome} food web and keys its catalogue`, async () => {
       const html = await $fetch(`/t/atlas/${biome}`)
       expect(html).toContain('class="foodweb-caption"')
       expect(html).toContain(caption)
-      expect(html).toContain('a missing number is a plate not yet drawn')
+      expect(html).toContain('The dots before each name are its colour signature')
       expect(html).toMatch(/<h2 class="atlas-eyebrow"/)
     })
   }

@@ -373,6 +373,9 @@
 .atlas-relations .who .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.4ch; vertical-align: baseline; }
 .atlas-relations .rel-note { color: var(--atlas-muted); font-size: 0.92rem; }
 .atlas-relations .empty { color: var(--atlas-muted); font-style: italic; }
+@media (max-width: 30rem) {
+  .atlas-relations li { grid-template-columns: 1fr; }
+}
 
 /* ── Field log (#72) ───────────────────────────────────────────────────────*/
 .atlas-log { list-style: none; margin: 0; padding: 0; }
