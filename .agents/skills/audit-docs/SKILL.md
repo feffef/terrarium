@@ -58,8 +58,9 @@ lenses.
 3. Tell every agent the finding format: the file plus the exact sentence,
    quoted whole with its line breaks, plus replacement text. No line ranges
    (reviewers get them wrong). A finding outside its own lenses is still
-   reported, named by its lens, and joins the pool like any other. Tell them
-   to skip text an open trial in `.agents/prune-trials/` covers (ADR-0027).
+   reported, named by its lens, and joins the pool like any other. Paste the
+   `territory:` block of every file in `.agents/prune-trials/` into each brief
+   as text to skip (ADR-0027).
    Tell each to end its reply with the Live files it did not read. Tell them
    the bar in §3 step 2 for a rewrite or cut, and to propose no edit to an
    Inventory entry's `watchFor` (ADR-0015).
