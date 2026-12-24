@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePHUHekotfmMGQfp5Z
 startedAt: 2026-12-24T00:15:34Z
-endedAt: 2026-12-24T00:22:25Z
+endedAt: 2026-12-24T00:26:26Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-23 and archive aged-out content
-status: in-review
-outcome: PR 4335 open with the 2026-12-23 Digest and the archive moves; local gate green
-summary: Scheduled digest run, no human prompt. Wrote the 2026-12-23 Digest; a fresh fact-check found two problems (two blog PRs not cited by number, footer text called darker when dark themes make it lighter), both fixed. The sweep moved one Digest and 11 session logs to archived. Standards and Spec review had no hard findings. The Digest and sweep went into PR 4335, waiting for CI before merge.
+status: completed
+outcome: The 2026-12-23 Digest and archive moves merged in PR 4335; gate green
+summary: Scheduled digest run, no human prompt. Wrote the 2026-12-23 Digest; a fresh fact-check found two problems (two blog PRs not cited by number, footer text called darker when dark themes make it lighter), both fixed. The sweep moved one Digest and 11 session logs to archived. Standards and Spec review had no hard findings. The Digest and sweep merged in PR 4335 on a green gate.
 prs:
   - "4335"
 docsRead:
@@ -45,16 +45,18 @@ frictions:
   - description: Digest draft left two blog PRs uncited by number and called dark-theme footer text darker; fact-check caught both.
     solution: Cite every gathered PR by number, blog posts too; check both colour schemes before naming a colour change.
     severity: minor
-durationSec: 411
+durationSec: 653
 models:
-  claude-sonnet-5-6: 46
+  claude-sonnet-5-6: 59
 toolCounts:
-  Bash: 20
+  Bash: 23
   Agent: 4
   Read: 1
-  Skill: 3
-  ToolSearch: 1
+  Skill: 4
+  ToolSearch: 2
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__github__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/journal/content/archived/pages/digests/2026-12-16.md
   - layers/journal/content/archived/sessions/2026-12-16-session_013zxzePJSLALVFRGTgnRMv3.yml
@@ -221,19 +223,19 @@ subagents:
     durationSec: 80
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 21.9
+    tokenShare: 19.1
   - type: general-purpose
     task: Standards review of digest diff
     durationSec: 134
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 11.4
+    tokenShare: 10
   - type: general-purpose
     task: Spec review of digest diff
     durationSec: 131
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 9.1
+    tokenShare: 7.9
 gitBranch: claude/compassionate-lovelace-6nmu0v
 entrypoint: remote_trigger
 cliVersion: 2.1.357
