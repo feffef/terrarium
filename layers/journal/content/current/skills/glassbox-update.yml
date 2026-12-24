@@ -10,14 +10,11 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
     It keeps the guide current with the code and merges its updates. Full checks
-    have sometimes passed statements that were already wrong.
+    have repeatedly passed statements that were already wrong.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 9 runs (7 read), PRs merged, no revert. New, verified n=1: session_013zxzePP7cbXFfoqEXbKwKW (PR #3152) read 11 re-pin-only flagged pages only through readers' scoped reports, against step 4's whole-page re-check; session_013zxzeNbirdJSVYjNLe6nsJ logged that step 4 has no scoping for 53 flagged pages. Steps 4 and 5 may disagree on scope (unverified). Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 9 runs delivered, no revert. Issue #3294: step 4's whole-page re-check against step 5's needsReader scoping, now n=3 (session_013zxzePP7cbXFfoqEXbKwKW, session_013zxzeNbirdJSVYjNLe6nsJ, session_013zxzePSF8TMPrem83fkCmA). Repeat: session_013zxzePSj9Rpf6qCGowU7gi stamped two partly-checked pages. Step 3 'every commit read' still met by grep (session_013zxzeShUkKqUQT1kYCw5UK). Grade unchanged.
@@ -1061,3 +1058,51 @@ observations:
       whatever implements it, cited or not, since an uncited claim about the
       Journal's skills page survived a full check. Next focus: the per-page
       concept read and the long-page check output.
+  - date: "2026-12-24"
+    note: >-
+      Behaviour check, runs session_013zxzeScBzrEXLoQih3a49a (12-21, #4240),
+      session_013zxzeSYj9coiE94R6gUYTh (12-22, #4266) and
+      session_013zxzeRJ7YLyvNVatrnsn2E (12-23, #4310). The 12-23 log was read
+      whole; the other two for header, frictions and subagent table. The Skill
+      sets disable-model-invocation, so a missed invocation is impossible.
+      73b683046 landed after the 12-21 run started; 12-22 and 12-23 ran under
+      the current text. Watch item (no later-corrected claim was already wrong
+      at the last full check): failed, on three claims the 12-23 run corrected.
+      web-standards/55 said only its listed e2e tests measure targets, yet
+      tests/e2e/smoke.spec.ts already asserted 24px when
+      session_013zxzeQmLcCUgtejDEMfTeg checked the page on 12-16.
+      web-standards/10 said Blog and Atlas tokens all carry a prefix, yet
+      --biome-accent sat unprefixed on the Atlas :root when
+      session_013zxzeRjwJe2a9wcj7keW6R checked it on 12-08. walkthroughs/10 said
+      merge-pr.ts refuses a PR a person must merge, yet its refusals on 12-06
+      (session_013zxzeNttjVmCuv1NnYem9Z) could not see cases such as untested
+      behaviour. All three are "only", "each" or blanket claims that one cited
+      file cannot disprove. The 12-23 delivery held. #4310 merged 07:51:26Z as
+      4b5c3372c (three commits, 91 files), after the green gate comment at
+      07:51:11Z and a verdict with Reviewed plus Own-read lines. The rotation
+      recomputed from the pre-merge update.yml (88 rows, then 89 with the new
+      skip-links page) matches: skip-links undated first, then linting,
+      zod-refinements, schema-evolution and headless-browser-checks. Review
+      found defects in the run's own edits, fixed before merge (Ledger pruning
+      sentence, harvest cap counts written into prose, a missing Journal skip
+      link on the fully checked skip-links page). The two Scout topics became
+      lessons the same day through glassbox-curate, and no revert was found.
+      Unverified: the Scout's read count, which neither the PR body nor the log
+      states this time (git rev-list gives 65 shas; the Scout ran 66 seconds, 18
+      calls), and step 3's per-page concept read, which leaves one trace,
+      walkthroughs/10 flagged by prose alone. The Testing split reader ran 8
+      seconds with 3 calls; its bullet is on the memory page. Nits on 12-23:
+      pages edited during gate:scoped forced a rerun, two provenance-guard
+      refusals, and github-integration.md was read only after the PR opened.
+      Repeats: review cost on a mostly mechanical re-pin, dispatch-read guard
+      denial on 12-21. Role and gist are current after both SKILL.md changes
+      (73b683046, 91072ddfe). Earlier deliveries still stand: #4240 (bda072d4b)
+      and #4266 (29ce8f66a) are on main with no revert found. The 12-23 summary
+      and PR body both disclose the flagged pages, five full checks, Scout
+      topics and the split, which step 8 asks for. Glassbox-curate later
+      reworded the scrollable-regions page the run had edited, mostly for
+      plainness; whether any of that was a factual fix is unverified. Grade
+      stays routine. No new silent failure. Idea: have the claim-check brief
+      require a repo-wide search for a counter-example to every claim saying
+      only, every, each or never, cited file or not. Filed as #4336. Next focus:
+      the per-page concept read and the Scout's read depth, from transcripts.

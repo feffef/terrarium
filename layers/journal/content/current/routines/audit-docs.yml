@@ -1,13 +1,5 @@
 name: audit-docs
 runs:
-  - session: session_013zxzeRZHMEnUJhXdAbEh4G
-    startedAt: 2026-11-23T04:02:52Z
-    durationSeconds: 958
-    inputTokens: 446
-    outputTokens: 105549
-    cacheReadTokens: 25957899
-    cacheWriteTokens: 802168
-    costUsd: 5.8327109
   - session: session_013zxzeQqSgD4eRH99VvRtLc
     startedAt: 2026-11-24T04:03:11Z
     durationSeconds: 850
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 5031959
     cacheWriteTokens: 475991
     costUsd: 2.1629639
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    startedAt: 2026-12-23T04:02:39Z
+    durationSeconds: 26812
+    inputTokens: 353
+    outputTokens: 157917
+    cacheReadTokens: 24529949
+    cacheWriteTokens: 1768541
+    costUsd: 8.9676554

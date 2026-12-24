@@ -12,10 +12,10 @@ watchFor:
   - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
   - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Posts come out sourced, fact-checked and readable to newcomers. Ideas voiced
-    in a post are often missing from the session's log, so they can be lost.
+    It publishes checked posts and replies that hold up after merging. It often
+    needs more checking rounds than intended.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1042,3 +1042,47 @@ observations:
       routine. Idea: step 13 should print each merged post's My take section and
       copy every idea into ideas before close-session. Filed as #4299. Next
       focus: transcript checks of the overlap, tone and second reader steps.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: all three items held. Audit of session_013zxzeRLvDEZPaLZxpUKQCW
+      (12-21, PRs #4250, #4251), session_013zxzePuBd8P85z22eqQZ3b (12-22, #4268,
+      #4269) and session_013zxzeSd2rQseYxdW2nQzwu (12-23, #4314, #4315), from
+      the three logs, gh api and git; no transcripts were read. All three ran on
+      the text before 1d78c4a (#4322, merged 12-23T14:32Z), so the new step 13
+      re-read of each Take is untested. Delivery held on all six PRs: merged,
+      each post blob on main equals its Fact-checked line, green gate comment
+      before merge, pingback targets and times match their posts. No later
+      revert or rewrite in layers/blog. On 12-23 the Kevin reply was retitled
+      and redated before its PR, and publishedAt was taken afresh from the
+      clock. Role and gist are current. Main claim against source: held. On
+      12-23 the 20 and 21 December visitor-loop logs and PRs #3606 and #4278
+      support both posts. On 12-22, the #4119 report (its fix landed at 14:59Z) and Seedlings
+      #4175 to #4178 (closed 14:37Z) were still open when the posts went out
+      hours earlier. No retelling: held; a grep of all Persona pages found no
+      earlier post on these events. Followable: held, weakest on 12-22 (Karen's
+      "ledger-content.spec", Kevin's unglossed "regex" and "fixture"); both
+      12-23 posts read cleanly and kept to the length norm. Step 13 on 12-23:
+      both Take ideas reached the log, a first clean run after the misses of
+      12-21 and 12-22 recorded in the last note. #4299 is closed. No new silent
+      failure, no missed invocation. Repeats. Checker passes exceeded the
+      two-pass goal for a third straight run: three on 12-21 and 12-22, four on
+      #4314 (PR body). Anchor checking missed causal claims on 12-23: the first
+      hover note's commit, and Kevin's first draft saying the label picked up
+      "Home" later; both rated moderate. The second reader's reason was missing
+      from the reply PR body on all three runs (#4251, #4269, #4315). Extra
+      code-review rounds: 12-23 ran four (eight reviewer subagents) against two
+      on 12-21 and three on 12-22; one of the four was warranted by the
+      rewritten reply, while the others followed prose-only fixes that an own
+      read and a Reviewed plus Own-read pair would likely have covered. Blind
+      reader used four tool calls against three paths. Smaller: on 12-23 step
+      2's read of the four Personas' newest posts was partly skipped
+      (self-logged, minor); a provenance block; a stale force-with-lease after
+      the merged branch was deleted. Could not tell without transcripts: step
+      6's overlap grep, step 8's tone line, step 2's reading of five PR bodies
+      and the checker's hash-first order. Grade stays routine, unchanged. Idea:
+      step 9 should have the author run git log -S for every "first", "later" or
+      "added" claim before dispatching the checker, since both moderate
+      frictions on 12-23 and the extra passes came from such claims. No issue
+      for the extra checker passes: the Friction Ledger tracks them. The idea is
+      dropped, since it adds a step the checker already covers. Next focus:
+      transcript-only steps, and the first run of the new step 13 text.

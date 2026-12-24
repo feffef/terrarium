@@ -16,14 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It adds guide material carefully and stops cleanly when nothing is left.
-    Some corrections reach the guide without being checked again.
+    It turns notes into new lessons that hold up. Late hand edits sometimes skip
+    the usual checking loop.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 10 runs (6 read), all PRs merged. Repeat after #3001: session_013zxzeRxyNcwt53TXLHjTsg (PR #3225) read only the pages it edited, not the Subject; its focus was a topic list, so the Subject had no clear extent (unverified cause). Filed #3226. cost_usd was reported in PRs #3225 and #3211; other bodies unread. Scout skipped in session_013zxzeT2YDMzAWKoi2AC98c and session_013zxzeRo4piyeogCXsijcHx (disclosed). Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 10 runs, 30 PRs merged, no revert. Repeats: Subject-wide read skipped (session_013zxzeSYMKya1mzpFJhAcSk, session_013zxzeRxyNcwt53TXLHjTsg, session_013zxzePDpmX3Lq9AEQGGTTW; #3226 closed wontfix); Scout skipped (session_013zxzeS6AE1WUN124PHnm4b, session_013zxzeRo4piyeogCXsijcHx, session_013zxzeT2YDMzAWKoi2AC98c); cost unreported while get_session worked (session_013zxzeSdKDZBdqz6vRp3xW1). Unverified: PR #3210 merge. Grade unchanged.
@@ -1051,3 +1048,46 @@ observations:
       lands that differs from what a claim check passed), and have changed.ts
       run against the last checked commit before the push. Next focus:
       transcripts, and the first run that opens a pull request on the new text.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1 held vacuously, 2 couldn't tell, 3-5 held, 6 couldn't tell, 7
+      held. Behaviour check of session_013zxzePYEJ7kGmepjXNSZZA (12-23, PRs
+      #4311 and #4312), the first PR-opening run on the text after #4277;
+      session_013zxzeSiKLrgEqV7dHFDzTY (12-22) and
+      session_013zxzeSDLLCSiCzWVfRcto1 (12-21) were reread for the baseline.
+      Logs, run entries, commits and GitHub were read, not transcripts (no tool
+      for them). Delivery on 12-23: two new Lessons, Focus indicators and Page
+      titles, merged by the owner with green safety-gate comments on both heads,
+      run entries on main, and no later change to the seven touched guide pages
+      up to a8adb8b65. Watch for. (1) No run merged its own PR; two Standards
+      and two Spec reviewers ran and both PR bodies report the gate, but neither
+      PR has a verdict comment (logged). (2) One opus writer, two claim checkers
+      and fresh readers ran. No separately launched reader re-read File routing
+      after its wording fixes, or ARIA's Where next; whether a resumed or shared
+      reader covered them can't be told. (3) Four subject parts files read. (4)
+      Held against step 8: it stopped on the 30-minute limit with the Testing
+      split left; the watchFor wording about full context stays stale. (5) Both
+      entries name their item, and the memory page went from three items to one.
+      (6) No instruction. (7) Held. Step 1's guide-index read, skipped on
+      earlier empty runs, was done. Known repeats, second audit each. Guide text
+      changed outside the writer and the check loop: b0ffce87a is a hand
+      precision fix (friction: it broke a Why bullet's word cap, partly reverted
+      in 5aed4a709), apparently before code review, so changed.ts would not list
+      the sentence that stayed; whether a claim checker saw it is unverified.
+      Post-review fixes got no code review of their own: 48a68c498 adds a
+      sentence, and only one Standards and one Spec reviewer ran per PR
+      (30b90bafa is a one-line lead). Whether step 6.1 ran on either fix is
+      unverified. Improvement: claim-check findings on both Lessons went back to
+      the writer, per the run entry. New, minor: the Page titles Lesson says the
+      shared catch-all sets no title; #4320 (7dd1eaca3) gave it one two hours
+      after the merge without touching the Lesson. The page is pinned earlier,
+      so this is glassbox-update's to refresh, not a run fault. Role and gist
+      are current; the earlier loose wording on held PRs is gone. The 12-23 log
+      records seven frictions, none above minor, including the memory-page
+      conflict between its own two PRs that the owner asked it to resolve. The
+      12-21 run remains a correct no-op stop. No missed invocation. Grade stays
+      routine. Idea: have changed.ts take the last claim-checked commit, not the
+      reviewed one, and run it before every PR, so hand edits before and after
+      review are both listed. No issue for the repeats: no harm to a delivered
+      page is verified. Next focus: transcripts, for what the claim checkers saw
+      after late edits.

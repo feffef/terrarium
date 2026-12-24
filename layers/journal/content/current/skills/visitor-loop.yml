@@ -8,14 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Visits produce real, checkable faults and ideas without repeating old ones.
-    Runs often start git work before reading the guide they are meant to read first.
+    Visitors find real problems that get fixed. A few reported measurements are
+    filed without being re-checked.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Possible stop (unverified): the Routine file's last run is 2026-11-03 and the window has no scheduled run. One owner-invoked run delivered (session_013zxzeS36fzX6FB2vAr7yRR, PRs #2994 and #2995, not re-checked). Grade kept at routine: one windowed session is below the two a change needs. A later run with still no scheduled run should regrade.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 5 runs, no missed invocation. Evidence against the 11-13 possible-stop note: session_013zxzeQkoNR2Xn8JcaSEbxY ran scheduled on 11-13 with no owner message; Routine file not checked. Minor: its retro says no frictions while its log lists 2; session_013zxzeQpVcWQaKyrR36MwpN retro says 8 ideas, log has 9. 76a1172d6 removed the Update checks list #2994 delivered; owner instruction unverified. Grade unchanged.
@@ -1075,3 +1072,46 @@ observations:
       filter to titles naming the focus, so fresh unlabelled bugs reach the
       informed lenses. Next focus: individual visitor reports, rendered bug
       claims and the next homepage run.
+  - date: "2026-12-24"
+    note: >-
+      Audit of runs session_013zxzePU2Hr2hHw53rQqFZb (12-21, homepage),
+      session_013zxzeRVZsPWFW9r5L9ZU6n (12-22, Atlas) and
+      session_013zxzeT7ZasbCJ8NNAXPUqN (12-23, Blog, new to audit). Verdict
+      clean: no silent failure and no missed invocation. No watchFor list and no
+      non-using session. SKILL.md changed in 3e080e37d and on 12-22 (03e9a30e4,
+      1b7dab2b6): the 12-21 and 12-22 runs ran on text already covered, and
+      12-23 on the current text with 44728e9ef. Role and gist are current. The
+      12-23 delivery, by gh api: #4327 to #4331 are open, one day old, with
+      needs-triage and the session header, matching the log's five. No comments
+      or fix PR yet. Source supports #4330 (the Digest sits under archived, the
+      David post still links current), #4331's placeholder claim (#4175 to #4178
+      read b1.md2 to b4.md2) and its Eyra line, and #4328's plain showAllPosts
+      refs. Rendered claims were not re-measured. #4327 and #4329 each carry one
+      visitor measurement the run says it did not re-check, although step 3 asks
+      every bug to be checked at the source and in the rendered page. Both are
+      disclosed sub-claims inside a checked group, so a nit. The 12-23 summary
+      names which lens raised what but gives no per-lens counts, unlike earlier
+      runs. Earlier filings stand: #4282 and #4283 were fixed by #4321 and #4284
+      by #4320, all closed on 12-23. Triage of #4282 re-measured it on a dev
+      server, confirmed both faults and found the season jump at 1280px too,
+      which the run had not reported. Harvest filed #4332 to #4334 on 12-23 an
+      hour after the Blog run: #4332 and #4333 match its ideas (neighbour
+      titles, tag meanings) and #4334 an idea of the 12-22 Atlas run (the
+      unexplained hour line). No revert of anything a run delivered appears in
+      the git log for the Skill's name since these runs; the only content hits
+      are Blog wording edits that link to it and session logs. Previous Next
+      focus: individual visitor reports were not read, because this audit had no
+      list_events tool; rendered bug claims are covered only by the #4282 triage
+      comment; the next homepage run is 12-28, so the one-click note is still
+      untested. Known repeats: git before git-conventions.md in 3 of 3 (the main
+      session on 12-21 and 12-23, a visitor on 12-22 and 12-23); a GitHub read
+      before github-integration.md on 12-22 and 12-23; the provenance guard
+      refusing body files on 12-23, all five filings at first, from a $S path.
+      Retros returned in 3 of 3; the 12-23 editor's context-overflow claim did
+      not hold by the run's own wc. Grade stays routine. Idea: the informed
+      brief invites git history, which triggers the doc-first rule for visitors
+      who only need the context file's merged-PR list; cut git history and log
+      from visitor-brief.md and leave show. No open prune trial file mentions
+      the Skill, so the cut is free to make. No issue for the late doc reads:
+      the Friction Ledger counts them. Next focus: individual visitor reports,
+      rendered re-checks, and the next homepage run.

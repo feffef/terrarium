@@ -11,10 +11,10 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It turns recurring problems into merged fixes reliably. It has sometimes
-    passed over older problems without saying why.
+    It picks the right recurring problems and files or fixes them. A proposed
+    fix can remove less of the problem than it claims.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1092,3 +1092,49 @@ observations:
       its latest dropped note), replacing the earlier licensed-column idea and
       sparing each audit a hand rebuild. Next focus: survey ranking and the
       first run under the new selection rule.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1 held, 2 held, both on 12-23. Audit of the frictions-to-fixes
+      runs session_013zxzeSvXp1sJtLMEqqLnW2 (12-21),
+      session_013zxzePHWmQvijCvoqpX8wL (12-22) and
+      session_013zxzeRKqiwHtSiGs2Cqrst (12-23). The 12-23 run is new and is the
+      first under the rewritten selection rule (747156994); the first two were
+      audited before and only their summaries, frictions and subagents were
+      reread. Item 1: a date-based rebuild of the ledger at survey commit
+      d1e3a24d4 found exactly three open, never-fixed entries with a
+      moderate-or-worse occurrence newer than their latest dropped note
+      (close-session-rerun-per-merge,
+      clear-backlog-explore-reasks-approved-seedlings,
+      summary-from-narrow-evidence-span), and all three were picked. The one
+      stated skip, published-post-edit-fact-check-unforeseen, uses a reason the
+      rule gives. The regression step also held: #4302 to #4304 were filed, and
+      the fourth moderate one, skill-step-hand-scripted, is listed in PR #4307
+      (the minor and nit list was not recomputed). Item 2: #4305 and #4306 were
+      filed and the third design has a dated dropped note. Delivery: #4307
+      merged 12-23 at 02:36:27Z after both review axes, a posted verdict and a
+      green gate; no later revert was found. No fix PR, so no closing PR, as the
+      Skill says. The scheduled start worked on 12-22 and 12-23. The prune,
+      first exercise of the #4275 change, deleted five unfixed entries; the run
+      reworded four survivors that still named them. One new finding, a minor
+      silent failure in design quality. The #4305 body says its design is
+      verified in source, but triage showed it would remove only a small part of
+      the re-runs; this audit confirmed that log-session.ts still refuses a
+      completed log after a later merge, which the design does not touch. #4306
+      also saves less than it implies, by the triage agent's own judgement.
+      #4305 was closed as not planned and #4306 built, so nothing wrong landed.
+      Triage also corrected facts in the regression issues #4302 and #4304 (not
+      rechecked here). The likely cause is that design-brief.md asks to explore
+      the source a fix would change, not every path that causes the harm. No
+      missed invocation; no sessions outside the Skill were listed. Repeats
+      across these three runs: the provenance guard blocked a body file, git or
+      GitHub docs were read late, the survey could not confirm every candidate
+      label, and ledger-only review was called costly, each 3 of 3; the first
+      survey dispatch was denied 2 of 3 (not on 12-23); prune damage 2 of 3.
+      Changes 983299b4 and 8b485910 landed after the 12-23 run and are
+      unexercised. The 12-23 run took 1780 s with four subagents and no build,
+      after 1870 s on 12-22 and 20886 s (mostly waiting for the owner) on 12-21.
+      Role and gist are current. Grade stays routine. Idea: in design-brief.md,
+      have the design agent name every code path that produces the harm and show
+      which ones the design removes before recommending it. No issue for the
+      single design fault; the repeats are Friction Ledger material. Next focus:
+      the survey agent's ranking and report parts that no log shows.

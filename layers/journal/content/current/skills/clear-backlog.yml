@@ -12,14 +12,11 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It closes batches of issues with merged work that follows the owner's
-    choices. It can ask again about proposals the owner had already approved.
+    It works through the backlog and lands what the owner picks. Small parts of
+    a recorded decision can get lost on the way.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 6 of 10 runs read, 29 PRs merged. Stranded wf_* worktree frictions in 5 runs that started after the #3043 fix (PR #3053); filed #3229, which says the logs cannot tell a final close from an interim one. Close-session re-invocation skipped after merge again (session_013zxzeR3mLZWKT2R7LWmtqf; Stop hook caught). Verified, n=1: session_013zxzeNWbHYVE9UDhB1zNHD started a build before checking the explore agent's writes. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 5 of 10 runs read, PRs merged. New, n=1 (log only): session_013zxzeP5Vhec86YSiybqM8g treated silence on grilling questions Q4 and Q12 as acceptance and built; section 2 has no handling for a partial answer. Repeats: close-session re-invoke after merge skipped (session_013zxzePiaeVXJsUcoKh7LFv, session_013zxzeR3mLZWKT2R7LWmtqf); stranded wf_* worktree frictions (session_013zxzeNjAbKXTy5zKs2fg8r, session_013zxzeR3mLZWKT2R7LWmtqf), tracked by #3229. Grade unchanged.
@@ -1004,3 +1001,48 @@ observations:
       ready-for-agent by a Trusted approval return build unless the recheck
       finds a fact the approval did not cover. Next focus: final report text,
       worktree cleanup and approval of changed samples.
+  - date: "2026-12-24"
+    note: >-
+      Behaviour check of five interactive runs: session_013zxzeStW2nB5iCGx2gfD5F
+      (12-23, PRs #4317 to #4321) and session_013zxzeQ3xTrwdMZs3N37tSN (12-23,
+      PRs #4322 to #4326) were graded fresh; session_013zxzeSrdQvVL5cfGqUgqpD,
+      session_013zxzeSCUjLoLvnVohGf5nr and session_013zxzePjrYQaTRmHUNgtpMM were
+      already covered. All ten 12-23 PRs are merged with the session header, the
+      logs
+      and GitHub agree on issue states and reasons, #4303 still waits (blocked on the open clear-backlog trial), and no revert shows on
+      main. Watch for. Item 1 (report line per issue): couldn't tell for the
+      sixteenth audit, since no log keeps the report text; issue and PR states
+      match the logs. Item 2 (PRs follow the owner's pick): failed narrowly in
+      StW, held elsewhere as far as checked. StW's decision comment on #4302
+      said to record the PR under the ledger entry's fixes; #4317 says no ledger
+      edit and the entry lists only #2359 and #2407. The #4313 decision said to
+      update the Page titles Lesson; #4320 disclosed that it left the pinned
+      page, which now says wrongly that the catch-all sets no title. Both main
+      choices were built. The owner had delegated unsure picks to Opus agents,
+      and the comments say so. Item 3 (no Public-built or round-3 PR merged):
+      held under the Skill's meaning. All issues are the owner's. #4321 was
+      merged after three rounds with one comment nit left, which section 3
+      allows although the checklist wording is broader. #4319 waited for the
+      owner. Also: the Q3x log first reached main at 14:32:48Z, after #4322 and
+      #4323 had merged, the known limit of the close-session guard. StW's
+      approved-Seedling change (#4306) landed under an owner waiver of the open
+      trial, which answers the 12-23 idea. StW and SCUj both asked about pushing
+      per-group branches only after grilling or building had started, because
+      the session was pinned to one branch (logged, minor). StW's builder
+      changed a button's look without asking (logged, moderate). SendMessage
+      refused isolated builders in both 12-23 runs. PjrY's thicker Atlas lines
+      were requested in the approval itself and the prototype branch holds no
+      later sample commit, so a fresh round cannot be shown. Delivery also
+      checked outside the PRs: Q3x's summary says seven turned-down Seedlings
+      were marked not planned (#3186, #3276, #3382, #3384, #3432, #3499, #3656),
+      and all seven now read so on GitHub. The Q3x owner-directed follow-ups
+      (#4325, #4326) have merge verdict comments. StW's ledger change (#4318)
+      and both runs' retro Frictions are recorded. Role and gist read current
+      after the 12-21 prune. One new silent failure (the unrecorded ledger fix),
+      no missed invocation. Not checked: report text, worktree cleanup, the
+      rule-use blocks. Grade stays specialist: owner-run backlog passes, with no
+      evidence to move it. Idea: have clear-backlog-build.js give the Spec
+      reviewer each issue's recorded Decision comment verbatim, so every clause
+      is built or listed under judgement calls. Both missed clauses are filed as
+      #4338. Next focus: the final report text from session events, and worktree
+      cleanup.

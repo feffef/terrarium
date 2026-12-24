@@ -13,9 +13,11 @@ watchFor:
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It updates dependencies safely and on its own. Some verdicts vouched for release notes it could only partly read.
+    It clears dependency updates on its own. One run did not read or report
+    missing release notes, and its handling of major updates has never been
+    exercised.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -66,3 +68,44 @@ observations:
       runs' logs were not re-read, so what they read before merging is judged
       from their posted verdicts alone. Next focus: the major-bump, ignore and
       workflow-update branches.
+  - date: "2026-12-24"
+    note: >-
+      watchFor: all four items are couldn't tell for this window, because no run
+      fell in the three days to 2026-12-24. The last grade stands, from
+      session_013zxzeRhe9BAKSnXqRnjE2G (2026-12-19, PR 4207): item 1 (notes
+      read, or gap stated) failed, items 2 (no 0.x), 3 (every PR resolved) and 4
+      (autonomous) held. That is one failure, already recorded on 2026-12-23,
+      not a second one. Current state, checked on GitHub: no Dependabot PR is
+      open, so nothing is waiting on the sweep. The Routine file lists seven
+      runs, one a week from 2026-11-07 to 2026-12-19. A week without a run
+      inside this window is therefore expected and is no sign that the Routine
+      stopped. Whether its timer is still set cannot be read from the repo. No
+      commit since 4207 merged has touched package.json or pnpm-lock.yaml, so
+      its bumps stand. The one change in the window's list, merge-pr.ts refusing
+      a merge until close-session has run (75105d360), applies only to a session
+      that opened a PR. The sweep opens none. No run has exercised it. Extra
+      depth on the previous focus, the major, ignore and workflow-update
+      branches: none of them has ever been exercised by this Skill. Every
+      Dependabot PR created since the Skill landed on 2026-10-19 (8656ffcfb) is
+      an npm minor or patch bump. The earlier major bumps (1635, 1636, 1637, and
+      the actions/cache major 1906) and the actions update 1634 date from before
+      it. So there is no evidence either way on the issue a major should
+      produce, the ignore comment, or leaving an actions bump to a human. One
+      unverified risk in the ignore branch. The Skill requires every GitHub body
+      to start with the ADR-0017 header line, so its `@dependabot ignore`
+      command would sit below that line. The only ignore commands found in the
+      repository's comments, on 1636 and 1637, were bare comments with the
+      command first, and Dependabot answered both. No comment with a header
+      followed by a command was found, so whether Dependabot obeys one is
+      unknown. If it does not, the run could count a major as ignored while the
+      PR stays open. Listing open Dependabot PRs would show it again the
+      following week, so the likely cost is small. This is a hypothesis, not a
+      finding, and no issue was filed. SKILL.md has not changed in a way that
+      affects the role or gist, so they were not re-graded. Importance stays
+      routine. Sources: the Routine file, the data file, the list of all
+      Dependabot PRs, comments on 1634, 1635, 1636, 1637, 1906, 2744 and 2947, a
+      search of repository issue comments, git log, and merge-pr.ts. No session
+      log of a sweep run was re-read, since none fell in the window. Idea: in
+      the ignore step, have the run confirm Dependabot's reply or the closed PR
+      before counting a major as ignored. Next focus: the runs before the first
+      scheduled one, and the earliest two run logs.

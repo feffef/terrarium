@@ -3,20 +3,19 @@ category: platform-operation
 importance: routine
 gist: Sweeps the docs for outdated, confusing, or duplicated writing.
 role: >-
-  The prose counterpart to `audit-skills`: an autonomous sweep of every live
-  doc and Skill against the code. It fact-checks each finding, fixes it, and
-  self-merges its gated PR on green (ADR-0003/0004); a confirmed finding it
-  leaves unfixed becomes an issue, and a Human-only edit a human-merged PR.
+  The prose counterpart to audit-skills: an autonomous sweep of a rotating part
+  of the live docs and Skills against the code. It fact-checks findings, fixes
+  confirmed ones and merges its gated PR on green; an unfixed confirmed finding
+  becomes an issue, a Human-only edit a human-merged PR.
 watchFor:
   - "The Covered line lists only areas the reviewers read in full."
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It reliably merges its own safe documentation fixes. Some real problems it
-    confirms but may not edit have gone untracked, and reviewers often propose
-    changes that get rejected.
+    It sweeps the docs and lands fixes cleanly. Drift it finds in code it may
+    not edit can stay recorded in a pull request but tracked nowhere.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1059,3 +1058,47 @@ observations:
       paste both into every reviewer brief. Next focus: checker verdict
       reasoning, and whether the first run on the current text files its unfixed
       findings.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of runs
+      session_013zxzeQS6EiXVzvDpewKVto (12-21, no PR),
+      session_013zxzeQKa53p4z979XbSmDY (12-22, no PR) and
+      session_013zxzeRCj5quCvNRrVjhSHj (12-23, PRs #4308 and #4309). All three
+      logs were read; no transcripts. The first two ran on the text between
+      5669504f and 58193bbc, the third on 58193bbc, before 8b485910 (landed by
+      itself) and 983299b4 (#4071, paste each trial's territory into briefs),
+      which no run has used yet. Delivery held: sweep #4308 merged
+      12-23T04:19:47Z with its head named in the verdict and a green gate
+      comment, and its Not applied list quotes three unchecked findings with
+      reasons. The ADR-0002 fix went to #4309, merged by a human 12-23T11:29Z.
+      No revert turned up. All three sessions used the Skill, so no missed
+      invocation. Watch for: item 1 (Covered line) couldn't tell, since no log
+      has one and the Skill no longer asks; the 12-23 run itself says so in
+      #4308, and the owner can retire it. Item 2 (no merged fix dropped a rule)
+      held. The one removed rule, survey-brief's drop of a lone low-severity
+      one-off, is a leftover of the owner's #4067 decision already applied to
+      the Skill in #4272; the other cuts keep their fact at its home. Item 3
+      (human-merge fixes escalated) held: #4308 touches no Human-only path.
+      Repeats, much improved on 12-23: verdicts were 8 CONFIRMED, 6
+      CONFIRMED-BUT, 0 WRONG against 11 of 11 WRONG on 12-21; reviewers ran 150
+      to 242 seconds against 46 to 71 on 12-22; no trial-covered text was
+      edited. The merge-pr.ts header still omits the close-session refusal and
+      has no issue, although the 12-22 checker confirmed it. The 12-23 run
+      listed it as unchecked because it may not edit code, so section 4 step 3,
+      which files only confirmed findings, never reached it. That is allowed by
+      section 3 step 1, so it is a design gap and no silent failure, but it
+      keeps part of the #4122 shape: traceable now in a merged PR body, tracked
+      nowhere. The pr-workflow step 4 and 5 drifts noted last time are fixed by
+      #4308. Smaller, n=1: the 12-23 log records briefs written before reading
+      dispatch-subagents (guard blocked all three), and two PRs from one branch,
+      which the Skill does not address. Filing by the current text is still
+      untested, as no confirmed finding was left unfixed. Of the files subagents
+      read on 12-23, 15 were also in the previous two runs' lists and 11 of
+      those had not changed; the log does not split them by agent, so whether
+      Freshness alone read them cannot be told. Role read stale on one point
+      (says every live doc; the Skill audits a rotating part); gist current.
+      Verdict: delivery clean, grade stays routine. Idea: check and file
+      confirmed drift in code the run may not edit, leaving only watchFor items
+      unchecked. No issue for the header gap: the Skill's own rules allow it.
+      Next focus: whether the first run on the newest text pastes trial
+      territory into briefs and files unfixed findings.
