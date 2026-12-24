@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeT7NvmFbN1NGqZ7hAe
 startedAt: 2026-12-24T08:53:29Z
-endedAt: 2026-12-24T10:05:49Z
+endedAt: 2026-12-24T10:10:27Z
 kind: interactive
 goal: Clear the issue backlog
-status: in-review
-outcome: Fourteen issues triaged and decided with the owner; one closed as done, five pull requests merged, six waiting for the owner to merge
-summary: "The owner started a clear-backlog run and answered the one grilling round (accepting most picks, declining samples, and waiving the open Prune Trial for issues 4342 and 4303). Every branch builds something the owner approved there. Fourteen issues were explored; 4338 was closed as already done. Eleven branches cover the rest: Blog contrast and feed fixes, a redirect for swept Digest addresses, corrected Blog lines, and wording or script fixes to the harvest, audit-skills, glassbox-update, log-session and clear-backlog Skills. The first round of review found one defect and three missing tests across ten branches; the rest were nits. The surprise was that no builder could be resumed, because the harness refuses messages to an agent started in an isolated worktree. A small probe showed that agents which make their own worktree can be resumed, alone and two at once, and that result is now the plan for issue 4303. Merged: 4355 (4330, a redirect for swept Digest addresses), 4356 (4331, corrected Blog lines), 4357 (4327 and 4329, a shorter Blog side panel and readable grey text), 4358 (4343, a Friction Ledger entry set to accepted) and 4362 (4328, the Blog feed keeps the reader's place). 4362 skips two nits, one being that clicking the selected tag still does nothing. Six wait for the owner, because they change Skill wording no test covers: 4352 (4340), 4353 (4337), 4354 (4342), 4359 (4339 and 4344), 4361 (4336) and 4360 (4303, resumable builders, which stacks on 4354 and had a defect in review round 3, since fixed)."
+status: completed
+outcome: Fourteen issues triaged and decided with the owner; one closed as done, the other thirteen landed in eleven merged pull requests
+summary: "The owner started a clear-backlog run and answered the one grilling round (accepting most picks, declining samples, and waiving the open Prune Trial for issues 4342 and 4303). Every branch builds something the owner approved there. Fourteen issues were explored; 4338 was closed as already done. Eleven branches cover the rest: Blog contrast and feed fixes, a redirect for swept Digest addresses, corrected Blog lines, and wording or script fixes to the harvest, audit-skills, glassbox-update, log-session and clear-backlog Skills. The first round of review found one defect and three missing tests across ten branches; the rest were nits. The surprise was that no builder could be resumed, because the harness refuses messages to an agent started in an isolated worktree. A small probe showed that agents which make their own worktree can be resumed, alone and two at once, and that result is now the plan for issue 4303. Merged: 4355 (4330, a redirect for swept Digest addresses), 4356 (4331, corrected Blog lines), 4357 (4327 and 4329, a shorter Blog side panel and readable grey text), 4358 (4343, a Friction Ledger entry set to accepted) and 4362 (4328, the Blog feed keeps the reader's place). 4362 skips two nits, one being that clicking the selected tag still does nothing. The owner merged six that change Skill wording no test covers: 4352 (4340), 4353 (4337), 4354 (4342), 4359 (4339 and 4344), 4361 (4336) and 4360 (4303, resumable builders, which stacks on 4354 and had a defect in review round 3, since fixed)."
 prs:
   - "4352"
   - "4353"
@@ -189,20 +189,20 @@ frictions:
   - description: Each GitHub event on eleven watched PRs woke the main session for a turn of its own, though nearly all only confirmed a green gate or a post it had just made
     solution: Subscribe only to PRs that wait for a human; merge-pr.ts already polls CI for the ones the session merges (docs/agents/pr-workflow.md, clear-backlog section 4)
     severity: minor
-durationSec: 4340
+durationSec: 4618
 models:
-  claude-opus-5-6: 413
+  claude-opus-5-6: 436
 toolCounts:
-  Bash: 115
+  Bash: 119
   Workflow: 9
   ToolSearch: 3
-  Skill: 10
+  Skill: 11
   PushNotification: 2
   Write: 12
   SendMessage: 59
   Agent: 11
   mcp__claude-code-remote__subscribe_pr_activity: 11
-  ReadNotifications: 24
+  ReadNotifications: 31
 filesEdited:
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/prune-trials/2026-12-21-clear-backlog-skill.yml
@@ -3149,7 +3149,7 @@ subagents:
     durationSec: 155
     toolCalls: 16
     modelCalls: 12
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: general-purpose
     task: Spec claude/accept-fact-check-rounds r1
     model: claude-opus-5-6
@@ -3163,7 +3163,7 @@ subagents:
     durationSec: 723
     toolCalls: 16
     modelCalls: 12
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: build claude/resumable-builders
     model: claude-sonnet-5-6
@@ -3219,7 +3219,7 @@ subagents:
     durationSec: 1114
     toolCalls: 86
     modelCalls: 33
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: build claude/blog-wrong-lines
     model: claude-sonnet-5-6
@@ -3289,7 +3289,7 @@ subagents:
     durationSec: 1787
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: Standards claude/harvest-true-merge-claims r1
     model: claude-opus-5-6
@@ -3317,7 +3317,7 @@ subagents:
     durationSec: 77
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: Spec claude/blog-front-panel-contrast r2
     model: claude-opus-5-6
@@ -3450,7 +3450,7 @@ subagents:
     durationSec: 1114
     toolCalls: 86
     modelCalls: 33
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: build claude/blog-wrong-lines
     model: claude-sonnet-5-6
@@ -3569,7 +3569,7 @@ subagents:
     durationSec: 661
     toolCalls: 26
     modelCalls: 15
-    tokenShare: 1.1
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #4331"
     model: claude-sonnet-5-6
