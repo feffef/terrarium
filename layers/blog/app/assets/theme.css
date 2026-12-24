@@ -313,7 +313,6 @@ body.bl-page {
   .bl.bl--front .bl-network .net-card-tagline,
   .bl.bl--front .bl-network .net-card-latest { display: none; }
   .bl.bl--front .bl-network .net-cards a { height: auto; padding: 0.5rem 0.65rem; }
-  /* One line, so the first post's title stays on the first screen. */
   .bl.bl--front .start-here { margin-top: 0.9rem; padding-block: 0.6rem; }
   .bl.bl--front .start-here-more { display: none; }
   .bl.bl--front .net-tags summary { cursor: pointer; margin: -4px 0; }
