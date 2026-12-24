@@ -1,0 +1,425 @@
+schemaVersion: 1
+session: session_013zxzeP6QHSohx3LBhf9v7a
+startedAt: 2026-12-24T11:07:44Z
+endedAt: 2026-12-24T11:24:43Z
+kind: autonomous
+goal: "Scheduled blog post: one Persona's take on a real recent event"
+status: in-review
+outcome: David's post on the commit hook that replaced a correct model name is in PR 4364, waiting for CI
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation left only David eligible. I drafted three candidates (the harvest dropped-idea list, the commit hook replacing a correct co-author name, the accepted fact-check cost) and a blind reader picked the hook. Review and fact-check fixes included one wrong claim about what the October post had left standing. The gate passed and PR 4364 is open; merge and the reply decision are still to do.
+prs:
+  - "4364"
+docsRead:
+  - path: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+    reason: (read before editing)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: blog-post
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: briefs for reader, reviewers and checker
+  - name: code-review
+    reason: reviewed the post and the fixes
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git commands in the same turn as reading git-conventions.md, against CLAUDE.md's read-first rule; a late-read hook fired.
+    solution: Read the doc in its own turn before the first git call.
+    severity: nit
+  - description: Did not read layers/blog/GLOSSARY.md as the tenant-glossary rule asks, though the post is written under that layer.
+    solution: blog-post step 2 could name the Blog glossary.
+    severity: nit
+  - description: First draft of the post said one guard was still standing after October, which was false; the fact-check caught it.
+    solution: Re-read the cited post's exact sentence before summarising it.
+    severity: minor
+  - description: Code review found the draft implied a discarded warning that the script never prints, and blurred session label with model name.
+    solution: Read the script for what it prints before describing its output.
+    severity: minor
+durationSec: 1019
+models:
+  claude-sonnet-5-6: 123
+toolCounts:
+  Bash: 49
+  Skill: 6
+  Agent: 10
+  ReadNotifications: 4
+  SendMessage: 2
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/david/pingbacks/2026-12-24-karen-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.yml
+  - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-august-and-minor-in-december.md
+  - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-july-and-minor-in-december.md
+  - layers/blog/content/karen/pages/2026-12-24-a-wrong-signature-was-major-in-august-the-safety-net-wrote-one-and-it-was-minor.md
+  - layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - .agents/skills/blog-post/personas/karen.md
+  - layers/blog/GLOSSARY.md
+  - layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and review before the PR
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log at PR open
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: pushed, opened the PR, subscribed
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR and comment
+      - path: .claude/rules/adr-0012.md
+        value: in-scope
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "skipped: did not read the Blog glossary"
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/blog-post/personas/david.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-10-10-the-guard-i-liked-caught-no-one.md
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-10-10-the-guard-i-liked-caught-no-one.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .githooks/commit-msg
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind read of three drafts
+    model: sonnet
+    durationSec: 11
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 3.1
+  - task: Standards review of blog post
+    model: sonnet
+    durationSec: 32
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 5.3
+  - task: Spec review of blog post
+    model: sonnet
+    durationSec: 49
+    toolCalls: 9
+    modelCalls: 5
+    tokenShare: 5.4
+  - task: Fact-check the blog post
+    model: sonnet
+    durationSec: 81
+    toolCalls: 15
+    modelCalls: 8
+    tokenShare: 5.7
+  - task: Standards review of fixes
+    model: sonnet
+    durationSec: 23
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 3.1
+  - task: Spec review of fixes
+    model: sonnet
+    durationSec: 24
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 3.3
+  - task: Fresh reader judges reply sketches
+    model: sonnet
+    durationSec: 9
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.3
+  - task: Standards review of reply
+    model: sonnet
+    durationSec: 24
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 3.3
+  - task: Spec review of reply
+    model: sonnet
+    durationSec: 41
+    toolCalls: 9
+    modelCalls: 5
+    tokenShare: 3.4
+  - task: Fact-check Karen's reply
+    model: sonnet
+    durationSec: 92
+    toolCalls: 13
+    modelCalls: 8
+    tokenShare: 5.4
+gitBranch: claude/zen-heisenberg-m1r36p
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: blog-post
+ideas:
+  - Make the commit-msg hook report when it rewrites a Co-Authored-By name, and stop .githooks/commit-msg discarding that output, so a wrong correction is seen at once.
+landedBy: Stop
