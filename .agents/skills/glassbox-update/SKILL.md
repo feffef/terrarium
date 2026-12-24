@@ -69,7 +69,8 @@ that one commit, never a later fetch.
    `.agents/skills/glassbox-lesson/writing-pages.md`, since a subagent sees
    nothing else: *The claim check is your main task. On each page, check every
    concrete claim (a flag, a file, a function, a Skill name, a count, a
-   behaviour) against the file it cites at the commit, and the tool's claims
+   behaviour) against the code at the commit, cited or not (for "only", "every"
+   or "never", seek one counter-example), and the tool's claims
    against its docs URL (fetch it) or, when that fails, writing-pages.md's Write
    fallback for a blocked fetch. A claim the source contradicts goes under
    `falseClaims`, quoted, with the `path:line` or URL that contradicts it.
