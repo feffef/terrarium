@@ -164,11 +164,11 @@ branches in one message, except gates (`dispatch-subagents` §3 caps them). Each
 agent replies with one line; check its claim with
 `git -C <worktree> log --oneline -3`. If `SendMessage` refuses one, or a restart
 lost it, dispatch a plain `Agent` with the same message, the branch's
-`entry.json` (in its folder under `<dir>`; the builder adds `worktree` last),
-any later `answer`, `dir`, this session's id and, for a reviewer, its findings
-file. Tell it to read `.claude/workflows/clear-backlog-build.js` and follow
-`rules()` (a builder) or `reviewPrompt()` (a reviewer) as if called with that
-entry and `args`. It takes that role from then on.
+`entry.json` (in its folder under `<dir>`), any later `answer`, `dir`, this
+session's id and, for a reviewer, its findings file. Tell it to read
+`.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
+`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes
+that role from then on.
 
 Act on each branch's `status`:
 
@@ -176,8 +176,7 @@ Act on each branch's `status`:
   `question` in the running `Q` numbering. The rest
   keep going. With the answer, resume the builder to go on, run the fast
   checks, commit, and reply with one line: `BUILT <HEAD sha>`. Then run the
-  workflow on that branch with `review: true` and `round: 1`. A builder
-  with no `worktree` yet re-runs instead, with its `question` and the `answer`.
+  workflow on that branch with `review: true` and `round: 1`.
 - `failed`: read the journal for the cause, then fix the brief and re-run the
   branch, or report it.
 - `reviewed`: the loop below.
