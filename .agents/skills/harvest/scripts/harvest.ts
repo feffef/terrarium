@@ -339,20 +339,36 @@ function neededTests(verdict: string, workflow: boolean): string[] | undefined {
   return dropped ? [dropped] : undefined
 }
 
-/** What is wrong with the per-cluster record (empty: fine). A cluster is a `## ` block of
- *  `field: value` lines. */
+/** A cluster is a `## <name>` block of `field: value` lines. */
+function parseClusters(text: string): { name: string; fields: Map<string, string> }[] {
+  return text.split(/^## /m).slice(1).map((block) => {
+    const [name, ...rest] = block.split(/\r?\n/)
+    const fields = new Map<string, string>()
+    for (const l of rest) {
+      const m = /^([a-z]+):\s*(.*\S)\s*$/.exec(l)
+      if (m) fields.set(m[1]!, m[2]!)
+    }
+    return { name: name!.trim(), fields }
+  })
+}
+
+/** For the run summary, which the next runs' digest reads: a hand-written one grouped
+ *  clusters instead of naming them (#4337). */
+export function droppedList(text: string): string[] {
+  return parseClusters(text).flatMap(({ name, fields }) => {
+    const verdict = fields.get('verdict') ?? ''
+    return verdict.startsWith('dropped ') ? [`- ${name}: ${verdict}`] : []
+  })
+}
+
+/** What is wrong with the per-cluster record (empty: fine). */
 export function checkClusters(text: string, sessionOf: Map<number, string>): string[] {
   const problems: string[] = []
-  const blocks = text.split(/^## /m).slice(1)
+  const blocks = parseClusters(text)
   if (!blocks.length) return ['no "## " cluster blocks']
   const verdicts: string[] = []
   const covered = new Set<number>()
-  blocks.forEach((block, i) => {
-    const f = new Map<string, string>()
-    for (const l of block.split(/\r?\n/).slice(1)) {
-      const m = /^([a-z]+):\s*(.*\S)\s*$/.exec(l)
-      if (m) f.set(m[1]!, m[2]!)
-    }
+  blocks.forEach(({ fields: f }, i) => {
     const at = `cluster ${i + 1}`
     const label = f.get('label')
     if (label !== 'product' && label !== 'workflow') problems.push(`${at}: label must be product or workflow`)
@@ -420,7 +436,7 @@ export function checkBody(body: string, emitted: Set<string>, title?: string): s
   if (retro.length && !/^Seedling: retro\b/.test(title ?? '')) problems.push('a retro Seedling needs --title starting "Seedling: retro"')
   for (const key of keys) if (!emitted.has(key) && !retro.includes(key)) problems.push(`key not emitted by this run's extract: ${key}`)
   // Unfilled template placeholders (#4181); a retro has no session logs to name. Sources is the last section, so scan to the end.
-  if (/\bb\d+\.md\b/.test(body)) problems.push('names a placeholder file like b1.md: name the real file')
+  if (/\bb\d+\.md\d*\b/.test(body)) problems.push('names a placeholder file like b1.md: name the real file')
   if (!retro.length && sources >= 0 && !ls.slice(sources).some((l) => /\.yml\b/.test(l))) problems.push('Sources names no session log (.yml file)')
   const note = ls.indexOf(NOTE)
   if (note < 0) problems.push(`missing the line "${NOTE}"`)
@@ -547,9 +563,10 @@ function main(): void {
     const [file] = argv
     const extract = flagValue(argv, '--extract')
     if (!file || !extract) fail('usage: check-clusters <harvest-checks.md> --extract <extract.json>')
-    const problems = checkClusters(readFileSync(file, 'utf8'), new Map(readExtract(extract).entries.map((e) => [e.n, e.session] as const)))
+    const text = readFileSync(file, 'utf8')
+    const problems = checkClusters(text, new Map(readExtract(extract).entries.map((e) => [e.n, e.session] as const)))
     if (problems.length) fail(problems.join('\n'))
-    return console.log('check-clusters: ok')
+    return console.log(['check-clusters: ok', ...droppedList(text)].join('\n'))
   }
   if (cmd === 'check-body') {
     const [file] = argv
