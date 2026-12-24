@@ -122,7 +122,8 @@ every issue or PR state it writes must match GitHub now; reword a flag that
 misreads ordinary prose (#1627, #1720).
 
 Done when every finding is either an issue (filed or commented on) or headed
-for step 5 as an observation.
+for step 5 as an observation; the note on a repeated one left without an issue
+says why (such as "the Friction Ledger counts it").
 
 ## 5. Tune the Inventory
 
@@ -182,9 +183,10 @@ Grade each Skill's importance by the definitions below, after reading its
   with `pnpm exec tsx .agents/skills/audit-skills/scripts/append-note.ts <skill> --note -`
   (note on stdin; optional `--summary`, `--role`); it rejects a note outside
   300–500 words. Then run
-  `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts`,
+  `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts --scorecard <dir>/scorecard.json`,
   which removes entries past that window (git keeps the history), prints what
-  it removed, and flags any such note of today as a backstop.
+  it removed, and, as a backstop, flags any such note of today and each
+  `behaviourChecks` Skill with none.
   Append the subagent's report `Focus:` line to each Skill's note as
   `Next focus: <text>`; the next brief reads it.
 - **`auditSummary`** `{ date: <today, UTC>, text }` is the line the Skills page
@@ -193,8 +195,8 @@ Grade each Skill's importance by the definitions below, after reading its
   not only the latest: how well it does what its `role` says, and where it falls
   short. Weigh repeated, verified findings above single or unverified ones. Use
   words a site reader knows, and no counts unless one is the evidence. Pass it
-  as `--summary` for every Skill with runs in the window; leave it for one with
-  none, so its `date` ages and the page dims it.
+  as `--summary` for each Skill in `behaviourChecks`; leave it for every other,
+  so its `date` ages and the page dims it.
 - **Routine runs**: run
   `pnpm exec tsx scripts/session/prune-routine-runs.ts --append <dir>/usage.jsonl --scorecard <dir>/scorecard.json`.
   It appends each step 1 run to its Routine's file, prunes old rows and

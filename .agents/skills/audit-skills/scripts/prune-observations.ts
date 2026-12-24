@@ -4,10 +4,13 @@
 // the cutoff (today minus 40 days, UTC) go. An entry whose date can't be read
 // is kept and reported, so a typo never silently deletes a note.
 //
-// Usage: tsx .agents/skills/audit-skills/scripts/prune-observations.ts [--today YYYY-MM-DD]
+// Usage: tsx .agents/skills/audit-skills/scripts/prune-observations.ts
+//   [--scorecard <scorecard.json>] [--today YYYY-MM-DD]
 //   Edits `layers/journal/content/current/skills/*.yml` in place and prints
-//   each removed entry. `--today` replays a past run.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+//   each removed entry. `--scorecard` also lists each `behaviourChecks` Skill
+//   with no note of today: a run script can drop one silently. `--today`
+//   replays a past run.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isMap, isSeq, parseDocument } from 'yaml'
 import { fail, flagValue, root, runIfMain } from '../../../../scripts/lib/cli.ts'
@@ -62,6 +65,16 @@ export function shortNotes(text: string, today: string): number[] {
     .filter((n) => n < NOTE_WORDS.min || n > NOTE_WORDS.max)
 }
 
+export function missingNotes(scorecardJson: string, today: string, cwd = root): string[] {
+  const { behaviourChecks } = JSON.parse(scorecardJson) as { behaviourChecks: string[] }
+  return behaviourChecks.flatMap((skill) => {
+    const path = join(cwd, INVENTORY_DIR, `${skill}.yml`)
+    const obs = existsSync(path) ? parseDocument(readFileSync(path, 'utf8')).get('observations') : undefined
+    const noted = isSeq(obs) && obs.items.some((i) => isMap(i) && String(i.get('date')) === today)
+    return noted ? [] : [`${skill}.yml  no note of ${today}`]
+  })
+}
+
 export function pruneInventory(today: string, cwd = root): string[] {
   const dir = join(cwd, INVENTORY_DIR)
   const cutoff = cutoffFor(today)
@@ -78,9 +91,12 @@ export function pruneInventory(today: string, cwd = root): string[] {
 }
 
 function main(): void {
-  const today = flagValue(process.argv.slice(2), '--today') ?? new Date().toISOString().slice(0, 10)
+  const argv = process.argv.slice(2)
+  const today = flagValue(argv, '--today') ?? new Date().toISOString().slice(0, 10)
   if (!ISO_DATE.test(today)) fail(`--today must be YYYY-MM-DD, got ${today}`)
+  const scorecard = flagValue(argv, '--scorecard')
   const report = pruneInventory(today)
+  if (scorecard) report.push(...missingNotes(readFileSync(scorecard, 'utf8'), today))
   console.log(report.length ? report.join('\n') : `prune-observations: nothing older than ${OBSERVATION_DAYS} days (before ${cutoffFor(today)})`)
 }
 
