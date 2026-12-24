@@ -1,0 +1,271 @@
+schemaVersion: 1
+session: session_013zxzePGxXeTrasGAcyQnHb
+startedAt: 2026-12-24T16:02:39Z
+endedAt: 2026-12-24T16:11:58Z
+kind: autonomous
+goal: Visitor loop on the Journal
+status: completed
+outcome: Three visitors toured the Journal; seven confirmed bugs filed as three issues
+summary: 'Scheduled visitor-loop run, focus journal; nothing was human-instructed beyond the Routine. Built origin/main and sent three sonnet visitors (blind, content editor, UI tester). Filed #4367 (deep links: a swept Digest hash finds nothing, and a session past the first 10 lands mid-screen), #4368 (accessibility: tooltip Escape, links inside role=button, tab roles on page links, 19px pager links) and #4369 (the Suggestions tile calls ideas and learnings "Proposals ... to apply by hand"). No open journal issue matched, so no comment was added. Yield: blind 8 findings and 3 ideas (the only lens to catch the deep-link scroll); editor 9 and 3 (best on wording); UI tester 9 and 3 (most of the confirmed bugs, including the swept hash). Dropped: the history page ending 11 November (already logged this week). No filter misses found. Visitor retros: blind and editor NOTHING; UI tester asked for the brief to say write scripts with the Write tool.'
+prs: []
+docsRead:
+  - path: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/claude-handoff/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: before briefing the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: "The ADR-0017 guard blocked issue filing twice: first a body built in a shell loop, then body files written in the same blocked call."
+    solution: Write body files in an earlier call, then run one literal gh api call each, as docs/agents/github-integration.md already says.
+    severity: minor
+  - description: A visitor's Bash heredoc holding a Playwright script was blocked by the subagent background guard, apparently for an ampersand in the script.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md, tell visitors to write scripts with the Write tool.
+    severity: nit
+  - description: The UI-tester subagent ran git log before reading docs/agents/git-conventions.md, against CLAUDE.md.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md, name the doc to read beside the allowed git commands.
+    severity: nit
+durationSec: 559
+models:
+  claude-sonnet-5-6: 60
+toolCounts:
+  Bash: 30
+  ToolSearch: 1
+  Agent: 3
+  Skill: 1
+  Write: 1
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-ui/a11y.ts
+  - .throwaway/visitor-ui/links.ts
+  - .throwaway/visitor-ui/last.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/log-session/SKILL.md
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: filed issues only, no branch or PR
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: session header on each issue body
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes through log-session
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0015.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: in-scope
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0006.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0016.md
+        via: native
+        trigger: layers/journal/app/pages/t/journal/[space]/[...slug].vue
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
+subagents:
+  - task: "Journal visit: blind visitor"
+    model: sonnet
+    durationSec: 253
+    toolCalls: 19
+    modelCalls: 11
+    tokenShare: 15.5
+  - task: "Journal visit: content editor"
+    model: sonnet
+    durationSec: 104
+    toolCalls: 20
+    modelCalls: 13
+    tokenShare: 18.6
+  - task: "Journal visit: UI tester"
+    model: sonnet
+    durationSec: 231
+    toolCalls: 39
+    modelCalls: 18
+    tokenShare: 23.2
+gitBranch: claude/lucid-heisenberg-wz598h
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+learnings:
+  - Many audit-skills session logs share the goal 'Weekly check of the Platform's own Skills', which is the example text in .agents/skills/log-session/SKILL.md, not a fact about how often it runs.
+ideas:
+  - "[content editor, blind] /t/journal/current/frictions: cluster causes show internal ids ('see: append-note-length-unchecked, ...'). Render them as 'Related:' links titled with each cluster's sentence, or drop them, so a reader is not handed slugs."
+  - "[content editor, blind] /t/journal/archived: the list says 'newest 1000 of 1957 session logs' and offers no way to the rest. Add month paging or a link to where the older logs live, since the page says they are kept."
+  - "[content editor, UI tester] /t/journal/current/digests/2026-12-17 and /t/journal/archived/digests/2026-12-16: the day pager stops at the current/archived boundary. Link 'older in archived' and 'newer in current' so day-by-day reading continues."
+  - "[content editor] /t/journal/current/skills: the home tile counts 27 installed Skills but the page lists 17, saying only that marginal ones are left out. Say '17 of 27 shown' so the numbers reconcile."
+  - "[content editor] /t/journal/current/skills/claude-handoff: the role says it is 'directly relevant to scheduled Routine runs', but the Skill sets disable-model-invocation, so a person starts it. Reword the Inventory role to say what it does and who starts it."
+  - "[content editor] /t/journal/archived: the intro says 'Older Journal entries', a retired term. Say 'Older session logs and daily digests, kept as they were written'."
+  - "[content editor, UI tester] /t/journal/current/digests/2026-12-24 and other missing paths: the page says 'No document at /... in journal/...'. Say plainly there is no page or no Digest for that day yet, and link back to the Journal."
+  - "[content editor, UI tester] /t/journal/current/routines: the cost charts lead nowhere. Link each Routine to its Skill page and each run's bar to its session log, so an expensive run can be explained."
+  - "[content editor] /t/journal/current/skills/atlas-specimen and other Skill pages: a visitor reported they show little more than a one-liner and session titles. Check what the Inventory holds and add a link to read the Skill itself."
+  - "[content editor] /t/journal/archived: closed months are bare lists of dates. Give each month a two-line recap so a newcomer can skim the history without opening dozens of days."
+  - "[content editor] /t/journal/current/history: the long essay closes with 'That's the short version'. Say it is the story up to 11 November."
+  - "[UI tester] /t/journal/archived: the page is about 15.8 MB of uncompressed HTML because up to 1000 session cards ship hidden. Load fewer and fetch the rest on demand, so it opens fast on a phone."
+  - "[UI tester] /t/journal/current/skills/close-session: the breadcrumb shows 'skills' as plain text though the list page exists. Link it."
+  - "[UI tester] /t/journal/current: the session list filters only by kind. Add a text filter over goal, outcome, PR number and Skill, so someone arriving from a PR finds its session."
+  - "[UI tester] /t/journal/current: the 'Frictions per session, by day' bars are static. Make a day open that day's sessions, worst friction first."
+  - "[blind] /t/journal/current: the plain explanation of the Journal sits below the tiles and both start-here cards, off a phone's first screen, and 'friction' and 'Routine' appear before it. Move it under the title and define friction there."
+  - "[blind] /t/journal/current/skills/close-session: the folded audit notes are dense paragraphs of session ids and shorthand. Give each a one-line plain verdict and fold the detail."
+  - "[blind] /t/journal/current: add a short 'this week in three stories' strip (a fix that worked, a problem that keeps returning, an owner decision), each linked, so a newcomer has a reason to care before the numbers."
+  - "[blind] /t/journal/current/frictions: offer a per-cluster timeline (first hit, fix PR, recurrence) in plain words, so a reader can see whether the self-improvement loop works."
+landedBy: Stop
