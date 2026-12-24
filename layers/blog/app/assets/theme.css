@@ -10,9 +10,10 @@
   --bl-surface: #ffffff;
   --bl-ink: #1c1b19;
   --bl-muted: #6b6862;
-  --bl-faint: #9a968e;
+  --bl-faint: var(--bl-muted);
   --bl-line: #e7e3db;
   --bl-accent: #4f6f8f;
+  --bl-on-accent: #ffffff;
   /* Glass-pane highlights (the About panel + network "tank"). */
   --bl-glass-edge: rgba(255, 255, 255, 0.7);
   --bl-glass-shine: rgba(255, 255, 255, 0.55);
@@ -27,9 +28,9 @@
     --bl-surface: #1e1d1a;
     --bl-ink: #ece9e3;
     --bl-muted: #a8a49b;
-    --bl-faint: #726e66;
     --bl-line: #2c2a26;
     --bl-accent: #86a7c6;
+    --bl-on-accent: #161513;
     --bl-glass-edge: rgba(255, 255, 255, 0.07);
     --bl-glass-shine: rgba(255, 255, 255, 0.045);
     --bl-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 36px -28px rgba(0, 0, 0, 0.9);
@@ -279,8 +280,8 @@ body.bl-page {
 
 /* Front door (`/t/blog`) sidebar: the aside itself carries NO box of its own
    here (`.about--plain` strips the "About me" panel's chrome) — the Blogger
-   Network component is the one visible box, sticky in the same `.about` grid
-   area the Persona landing uses. */
+   Network component is the one visible box, in the same `.about` grid area the
+   Persona landing uses. */
 /* Extra specificity (three classes, not two) so this reliably beats
    `.bl--landing .about`'s box styling regardless of rule order in the file —
    with equal specificity, source order would decide, and that base rule is
@@ -305,12 +306,15 @@ body.bl-page {
   .bl.bl--front .net-tags--wide { display: none; }
   .bl.bl--front .net-tags--narrow { display: block; margin-top: 0.8rem; padding-top: 0.7rem; }
   .bl.bl--front .bl-network .net-label { margin-bottom: 0.6rem; }
-  /* Names only, two by two: the taglines are on each Persona's own page, and
-     four stacked blurbs pushed the first post a screen and a half down. */
+  /* Name and epithet, two by two: the taglines and latest titles are a tap
+     away, and four stacked blurbs pushed the first post a screen and a half
+     down. */
   .bl.bl--front .bl-network .net-cards { gap: 0.45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bl.bl--front .bl-network .net-card-tagline { display: none; }
+  .bl.bl--front .bl-network .net-card-tagline,
+  .bl.bl--front .bl-network .net-card-latest { display: none; }
   .bl.bl--front .bl-network .net-cards a { height: auto; padding: 0.5rem 0.65rem; }
-  .bl.bl--front .start-here { margin-top: 0.9rem; }
+  .bl.bl--front .start-here { margin-top: 0.9rem; padding-block: 0.6rem; }
+  .bl.bl--front .start-here-more { display: none; }
   .bl.bl--front .net-tags summary { cursor: pointer; margin: -4px 0; }
   .bl.bl--front .net-tags[open] summary { margin-bottom: calc(0.6rem - 4px); }
 }
@@ -329,8 +333,8 @@ body.bl-page {
   margin: -4px 0 calc(0.6rem - 4px);
 }
 .bl .tag-directory { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.bl .tag-directory .tag-chip.active { color: #fff; background: var(--bl-accent); border-color: var(--bl-accent); }
-.bl .tag-count { opacity: 0.65; font-size: 0.9em; }
+.bl .tag-directory .tag-chip.active { color: var(--bl-on-accent); background: var(--bl-accent); border-color: var(--bl-accent); }
+.bl .tag-count { font-size: 0.9em; }
 .bl .feed .who {
   font-family: var(--bl-mono);
   font-size: 0.72rem;
@@ -342,7 +346,7 @@ body.bl-page {
 /* Landing layout — the intro lives in an "About me" panel. In the DOM it sits
    between the masthead and the feed, so a narrow (single-column) viewport reads
    slogan → About → posts. On a wide viewport the grid areas float it into a
-   sticky panel at the top-right, letting the feed rise beside it. */
+   panel at the top-right, letting the feed rise beside it. */
 .bl--landing { position: relative; }
 /* The About panel is a pane of the tank: surface glass with a diagonal shine,
    an accent top edge, and a faint accent-tinted drop shadow. */
@@ -388,8 +392,6 @@ body.bl-page {
   .bl--landing .landing-feed { grid-area: feed; }
   .bl--landing .about {
     grid-area: about;
-    position: sticky;
-    top: 1.5rem;
     margin: 0;
   }
 }
@@ -535,5 +537,5 @@ body.bl-page {
 .bl .tag-meanings-toggle { display: block; margin: -6px 0 calc(0.6rem - 6px); padding: 6px 0; background: none; border: 0; cursor: pointer; font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-accent); text-decoration: underline; text-align: left; }
 .bl .tag-directory--meanings { flex-direction: column; flex-wrap: nowrap; gap: 0.4rem; }
 .bl .tag-directory--meanings .tag-chip { display: block; border-radius: 10px; padding: 0.4rem 0.7rem; text-align: left; font-size: 0.72rem; }
-.bl .tag-directory--meanings .tag-meaning { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.35; opacity: 0.85; white-space: normal; }
+.bl .tag-directory--meanings .tag-meaning { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.35; white-space: normal; }
 .bl .feed-filter-meaning { display: block; color: var(--bl-muted); }
