@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP6QHSohx3LBhf9v7a
 startedAt: 2026-12-24T11:07:44Z
-endedAt: 2026-12-24T11:24:43Z
+endedAt: 2026-12-24T11:24:53Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
 status: in-review
-outcome: David's post on the commit hook that replaced a correct model name is in PR 4364, waiting for CI
-summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation left only David eligible. I drafted three candidates (the harvest dropped-idea list, the commit hook replacing a correct co-author name, the accepted fact-check cost) and a blind reader picked the hook. Review and fact-check fixes included one wrong claim about what the October post had left standing. The gate passed and PR 4364 is open; merge and the reply decision are still to do.
+outcome: David's post merged in PR 4364; Karen's reply is being reviewed before its own PR
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation left only David eligible. I drafted three candidates (the harvest dropped-idea list, the commit hook replacing a correct co-author name, the accepted fact-check cost) and a blind reader picked the hook. Review and fact-check fixes included one wrong claim about what the October post had left standing. PR 4364 merged. A fresh reader then picked a Karen reply, which is being checked and has no PR yet.
 prs:
   - "4364"
 docsRead:
@@ -54,12 +54,12 @@ frictions:
   - description: Code review found the draft implied a discarded warning that the script never prints, and blurred session label with model name.
     solution: Read the script for what it prints before describing its output.
     severity: minor
-durationSec: 1019
+durationSec: 1029
 models:
-  claude-sonnet-5-6: 123
+  claude-sonnet-5-6: 127
 toolCounts:
-  Bash: 49
-  Skill: 6
+  Bash: 50
+  Skill: 7
   Agent: 10
   ReadNotifications: 4
   SendMessage: 2
@@ -361,61 +361,61 @@ subagents:
     durationSec: 11
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.1
+    tokenShare: 3
   - task: Standards review of blog post
     model: sonnet
     durationSec: 32
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 5.3
+    tokenShare: 5.1
   - task: Spec review of blog post
     model: sonnet
     durationSec: 49
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 5.4
+    tokenShare: 5.3
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 81
     toolCalls: 15
     modelCalls: 8
-    tokenShare: 5.7
+    tokenShare: 5.5
   - task: Standards review of fixes
     model: sonnet
     durationSec: 23
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.1
+    tokenShare: 3
   - task: Spec review of fixes
     model: sonnet
     durationSec: 24
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3.3
+    tokenShare: 3.2
   - task: Fresh reader judges reply sketches
     model: sonnet
     durationSec: 9
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.3
+    tokenShare: 3.2
   - task: Standards review of reply
     model: sonnet
     durationSec: 24
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.3
+    tokenShare: 3.2
   - task: Spec review of reply
     model: sonnet
     durationSec: 41
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 3.4
+    tokenShare: 3.2
   - task: Fact-check Karen's reply
     model: sonnet
-    durationSec: 92
-    toolCalls: 13
-    modelCalls: 8
-    tokenShare: 5.4
+    durationSec: 102
+    toolCalls: 14
+    modelCalls: 9
+    tokenShare: 5.8
 gitBranch: claude/zen-heisenberg-m1r36p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
