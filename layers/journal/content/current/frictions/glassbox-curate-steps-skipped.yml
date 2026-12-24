@@ -8,6 +8,8 @@ related:
     rule: The skipped Skill is blog-post, not glassbox-curate.
   - entry: glassbox-curate-read-first-skipped
     rule: The skipped steps are the Skill's required first reads, not its build, check or loop steps.
+  - entry: skill-needs-more-branches-than-session
+    rule: The Skill itself needs more branches than the session allows, without skipping steps.
 notes: |-
   2026-11-20 survey: open issue #3507 (audit-skills, 2026-11-20) reports the scheduled run still stops after one PR and skips writer, checker and reader after #3461; status set to tracked.
   2026-11-21 survey: issue #3507 closed completed 2026-11-20T21:22:21Z by PR #3537 (merged 2026-11-20T21:22:20Z); status reset from tracked, fix recorded.

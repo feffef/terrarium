@@ -55,3 +55,13 @@ occurrences:
     severity: minor
     description: "SendMessage refused all ten isolated builders (worktree not recorded), so each fix and gate needed a fresh agent."
     solution: "clear-backlog SKILL.md section 3: dispatch plain agents as the normal path, or record the worktree."
+  - session: session_013zxzeStW2nB5iCGx2gfD5F
+    date: "2026-12-23"
+    severity: moderate
+    description: "SendMessage refused to resume all five isolated workflow builders (issue 4303), so fix agents and gates were redone by hand"
+    solution: "Build 4303 once the clear-backlog prune trial is judged"
+  - session: session_013zxzeQ3xTrwdMZs3N37tSN
+    date: "2026-12-23"
+    severity: minor
+    description: "SendMessage refused all three isolated workflow builders (#4303), so three fresh agents re-read rules and entry files to fix and gate."
+    solution: "Covered by #4303's agreed probe once the clear-backlog Prune Trial is judged."

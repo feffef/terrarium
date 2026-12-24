@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "First rewrite dropped details (error strings, review trigger, list_issues alternative) and a hand-counted line delta went stale; both caught by code-review and cost a follow-up commit, a second review round and gate wait."
     solution: "Diff old and new for dropped details before the first review, and take the line delta from numstat only after the last edit."
+  - session: session_013zxzeNYhYB8FkstFkQdGwx
+    date: "2026-12-23"
+    severity: moderate
+    description: "My first digest rewrite silently narrowed the time-window rule (dropped 'scheduled', allowed italics); review caught it, costing a second review round and probe."
+    solution: "Before committing a prune, list each old rule's covered cases and tick each against the new text."

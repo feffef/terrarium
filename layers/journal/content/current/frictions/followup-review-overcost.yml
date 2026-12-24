@@ -65,3 +65,23 @@ occurrences:
     severity: minor
     description: "Retro (reviewers) and own view: the over-10-changed-lines trigger ran second rounds on four prose branches; the round-2 results seen were nits or clean."
     solution: "In clear-backlog section 3 step 4, run a further round only after a defect or spec-mismatch; round 1 did catch real ones, so keep round 1."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: minor
+    description: "A two-axis code review of a ledger-only diff of 66 files used about 290k subagent tokens and found mostly wording points."
+    solution: "Let a ledger-only PR take one reviewer, or rely on the ledger spec."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: minor
+    description: "Reviews on both posts ran again after late fixes, so the reply needed a second full code review before its PR."
+    solution: "Collect reader and review notes and apply them in one edit before fact checking."
+  - session: session_013zxzeStW2nB5iCGx2gfD5F
+    date: "2026-12-23"
+    severity: minor
+    description: "Retro: review round 2 re-read the whole branch diff and found only small things on Atlas"
+    solution: "Consider having reviewPrompt() review only the diff since the last reviewed head from round 2 on"
+  - session: session_013zxzeP9qAJd2yZYH4ToRn8
+    date: "2026-12-24"
+    severity: minor
+    description: "Review wording fixes exceeded the two-file simple-change cap, so a second two-agent code-review ran on ten lines of prose."
+    solution: "Exempt Inventory yml from the caps as ledger files are."

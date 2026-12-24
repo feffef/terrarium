@@ -109,3 +109,23 @@ occurrences:
     severity: minor
     description: "First Digest draft called an existing hold-the-PR rule new, taking the PR title at face value; the fact-check caught it."
     solution: "Read the merge diff of a rule change before saying what is new."
+  - session: session_013zxzePEbPoywe1fosGHAQA
+    date: "2026-12-22"
+    severity: minor
+    description: "My ruling's citation said the owner closed two Seedlings that I had closed; a second review caught it and the running gate had to be restarted."
+    solution: "Check who did an action before citing it as the owner's."
+  - session: session_013zxzePYEJ7kGmepjXNSZZA
+    date: "2026-12-23"
+    severity: minor
+    description: "New Lesson's first draft had four wrong or too-strong claims and a diary-style Why bullet; fixing them took further claim-check rounds."
+    solution: "Writer brief should ask for a self-check of behaviour claims and forbid narrating who found a problem."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: moderate
+    description: "The draft credited the first hover note to the wrong commit and overstated two claims; fact checking took four passes against a two-pass goal."
+    solution: "Check who first added a thing with git log -S before drafting a causal sentence."
+  - session: session_013zxzePHUHekotfmMGQfp5Z
+    date: "2026-12-24"
+    severity: minor
+    description: "Digest draft left two blog PRs uncited by number and called dark-theme footer text darker; fact-check caught both."
+    solution: "Cite every gathered PR by number, blog posts too; check both colour schemes before naming a colour change."

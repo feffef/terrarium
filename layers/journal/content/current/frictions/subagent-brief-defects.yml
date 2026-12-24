@@ -2,10 +2,9 @@ name: subagent-brief-defects
 summary: >-
   Briefs for helper agents carried a wrong path, value or unfilled placeholder that the orchestrator wrote from memory, which cost a wasted run or a review catch.
 cause: >-
-  Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script.
+  Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script. PR #4323 (2026-12-23) has audit-docs paste open trial territory into reviewer briefs and frictions-to-fixes fill each brief in a scratchpad copy checked for placeholders.
 surface: safe
-status: tracked
-ref: "#4071"
+status: open
 related:
   - entry: placeholder-guard-denies-quoted-placeholder
     rule: The guard denied a prompt that only quoted the placeholder token while explaining it.
@@ -42,6 +41,9 @@ fixes:
   - pr: 3250
     date: "2026-11-13"
     summary: "dispatch-read-guard.ts also denies a bare all-caps token ending in _PLACEHOLDER (multi-word names too) in an Agent prompt or SendMessage message; a ${X_PLACEHOLDER} template literal stays allowed."
+  - pr: 4323
+    date: "2026-12-23"
+    summary: "audit-docs pastes open Prune Trial territory into reviewer briefs; frictions-to-fixes fills each brief in a copy checked for leftover placeholders."
 notes: |-
   2026-10-23 re-cluster: 01Fay2Gi (a check grepping failure-only output), 013RCsUF (dated content not excluded), 011RZgGT (explore triage schema lacks the ADR-0004 exception), 011xvPjJ (audit-skills ids, PR 2318), 01XWMuHG (auth research boundary), 01WxHaU2 (workflow agent asked to dispatch), 0135hcUf and 01VH74k3 (frictions-to-fixes Skill briefs) each need their own fix; left here as single low-severity strays.
   2026-11-13 survey: Le6nsJ (2026-11-12) dispatched PAGES_PLACEHOLDER and FULL_PLACEHOLDER unfilled; the #3064 guard pattern (@@NAME@@ or braces) does not match that form. Issue #3227 (audit-skills, opened 2026-11-13) tracks unfilled placeholders.
@@ -99,3 +101,8 @@ occurrences:
     severity: nit
     description: "Reviewer briefs listed trial coverage only loosely; reviewer C reported on a trial-covered file and the checker had to catch it, wasting a finding."
     solution: "Have the audit-docs step print the trial territory paths and paste them into every reviewer brief, as it does for files read."
+  - session: session_013zxzeRhpYwvx4beFngYa3Q
+    date: "2026-12-23"
+    severity: nit
+    description: "Did not create subagent scratchpad subfolders before dispatch (dispatch-subagents section 3); a reviewer's gather also overwrote the shared default output in /tmp."
+    solution: "Create the folders first and pass gather an --out path in briefs."

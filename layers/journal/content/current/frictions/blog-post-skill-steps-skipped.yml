@@ -2,11 +2,12 @@ name: blog-post-skill-steps-skipped
 surface: safe
 summary: A blog-post run skipped a Skill step (the reaction step, the read of other Personas' newest posts) on a scope limit it invented, and the owner had to ask why.
 cause: "blog-post SKILL.md steps 2 and 12 are skipped on the agent's own reading of the ask ('the owner asked for one post'), noted in the PR body or log but never put to the owner, so the owner finds the gap afterwards. Signals: 'skipped blog-post step 12', 'a scope limit I invented', 'grepping post names instead of reading the newest posts'."
-status: on-trial
-ref: "Prune Trial opened 2026-12-20 (.agents/prune-trials/2026-12-20-blog-post-skill.yml): territory .agents/skills/blog-post/SKILL.md"
+status: open
 related:
   - entry: glassbox-curate-steps-skipped
     rule: The skipped Skill is glassbox-curate, not blog-post.
+notes: |-
+  2026-12-24 survey: the blog-post Prune Trial was judged held and deleted by PR #4316; status reset from on-trial.
 fixes:
   - pr: 3329
     date: "2026-11-15"
@@ -22,3 +23,8 @@ occurrences:
     severity: nit
     description: "Step 12 asks for a drafted reply per other Persona; I wrote short outlines for David and Kevin rather than full drafts, so the reader judged outlines."
     solution: "Say in blog-post step 12 that outlines suffice for the discarded replies, or require full drafts."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: minor
+    description: "Skipped part of blog-post step 2, not reading the newest three posts of every Persona before picking topics."
+    solution: "Read them with one command at step 2, before drafting."

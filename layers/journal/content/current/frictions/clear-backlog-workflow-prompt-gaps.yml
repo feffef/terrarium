@@ -1,7 +1,7 @@
 name: clear-backlog-workflow-prompt-gaps
 surface: safe
 summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed, clear-backlog-explore-reasks-approved-seedlings."
-cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073)."
+cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073). On 2026-12-23 (StW2) review briefs said 'approved sample' without naming the sample file, and a replacement builder had to rebuild rules() from the script's template strings."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -10,6 +10,8 @@ related:
     rule: That entry is two contradictory return channels; here the prompt names none or repeats itself.
   - entry: clear-backlog-explore-reasks-approved-seedlings
     rule: That entry is the explore workflow re-asking about issues already approved.
+  - entry: builder-changed-ui-without-asking
+    rule: A visible change outside the approved sample was made without returning needs-owner.
 fixes:
   - pr: 4073
     date: "2026-12-12"
@@ -55,3 +57,8 @@ occurrences:
     severity: minor
     description: "Retro, builder: 'repeats no joke on the page' did not say comments and updates count; SVG made reads about 198KB."
     solution: "clear-backlog-build rules(): define a content page as all it renders, read with SVG lines filtered."
+  - session: session_013zxzeStW2nB5iCGx2gfD5F
+    date: "2026-12-23"
+    severity: minor
+    description: "Retro: review briefs say approved sample but name no sample file, so a reviewer searched the scratchpad"
+    solution: "reviewPrompt() in clear-backlog-build.js should list the approved sample paths"

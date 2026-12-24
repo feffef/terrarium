@@ -1,7 +1,7 @@
 name: run-timing-words-in-prose
 surface: safe
 summary: Prose that says when something runs (for example 'daily') broke a repo convention that the writer met only late.
-cause: "Text names a cadence ('daily') where the Glass Box content rule or the skill-cadence validator (scripts/gate/validate-skill-cadence.ts, a Routine's schedule lives outside git) allows only 'automatically'; found at a rule conflict or at validate:content time, not on writing. The same cadence slip recurs in Digests: a session goal's 'week' or 'Scheduled' is copied as a time-window word, the fact-check and the review disagree on whether it is sourced, and nothing mechanical checks it (digest Skill step 3; issue #4235). PR #4248 (2026-12-21) rewrote digest step 3 to bar session summaries, goals and PR titles as sources."
+cause: "Text names a cadence ('daily') where the Glass Box content rule or the skill-cadence validator (scripts/gate/validate-skill-cadence.ts, a Routine's schedule lives outside git) allows only 'automatically'; found at a rule conflict or at validate:content time, not on writing. The same cadence slip recurs in Digests: a session goal's 'week' or 'Scheduled' is copied as a time-window word, the fact-check and the review disagree on whether it is sourced, and nothing mechanical checks it (digest Skill step 3; issue #4235). PR #4248 (2026-12-21) rewrote digest step 3 to bar session summaries, goals and PR titles as sources. PR #4316 (2026-12-23) cut digest step 3 to a reader goal and one time-window rule that is also given to the checker (a Prune Trial)."
 status: on-trial
 ref: "Prune Trial opened 2026-12-23 (.agents/prune-trials/2026-12-23-digest-writing-rules.yml): territory .agents/skills/digest/SKILL.md"
 notes: |-
@@ -13,6 +13,9 @@ fixes:
   - pr: 4248
     date: "2026-12-21"
     summary: "digest step 3 says which sources may support a window word or \"scheduled\" (#4235)."
+  - pr: 4316
+    date: "2026-12-23"
+    summary: "Digest step 3 states one time-window rule, which the fact-checker is given (Prune Trial)."
 occurrences:
   - session: session_013zxzeSj1XBdFUyyZJAt1fL
     date: "2026-12-10"

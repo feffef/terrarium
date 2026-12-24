@@ -91,3 +91,8 @@ occurrences:
     severity: minor
     description: "Three full gate runs were started on a head that review then changed, so each was stopped and started again."
     solution: "Start the gate after the review when the diff is mostly prose, since its findings nearly always change the text."
+  - session: session_013zxzeRJ7YLyvNVatrnsn2E
+    date: "2026-12-23"
+    severity: minor
+    description: "Edited pages while gate:scoped was running, so it aborted after the build and had to be rerun."
+    solution: "Collect the review findings before starting the gate."

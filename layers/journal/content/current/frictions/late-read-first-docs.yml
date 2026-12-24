@@ -463,3 +463,23 @@ occurrences:
     severity: nit
     description: "Ran git status, log and fetch before reading git-conventions.md."
     solution: "Read it first; the Skill's first command block does not remind the run."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: nit
+    description: "Ran git fetch and a gh api read in the same batch as reading git-conventions.md and github-integration.md, so CLAUDE.md's read-first rule was broken."
+    solution: "Read the doc in its own turn before the first such command."
+  - session: session_013zxzeRJ7YLyvNVatrnsn2E
+    date: "2026-12-23"
+    severity: minor
+    description: "Broke CLAUDE.md \"read docs/agents/github-integration.md before your first GitHub operation\"; read it only after the PR was created."
+    solution: "Read it when starting the Land step, before any gh call."
+  - session: session_013zxzeT7ZasbCJ8NNAXPUqN
+    date: "2026-12-23"
+    severity: nit
+    description: "CLAUDE.md skipped: ran git fetch and log before git-conventions.md, and an open-issue listing before github-integration.md; a hook prompted the first."
+    solution: "visitor-loop SKILL.md step 1 could name both docs to read before serving the site."
+  - session: session_013zxzeRkJdFrXjx3svAjKTn
+    date: "2026-12-23"
+    severity: nit
+    description: "Ran git fetch before reading docs/agents/git-conventions.md and a gh api read before github-integration.md; hooks reminded me after the call."
+    solution: "Read both docs at the start of the harvest run; harvest SKILL.md step 1 could name them."

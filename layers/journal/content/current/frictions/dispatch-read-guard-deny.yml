@@ -146,3 +146,13 @@ occurrences:
     severity: minor
     description: "The first dispatch of 15 subagents was blocked by the dispatch-read guard; I had not read the dispatch-subagents Skill, and rewrote all 15 calls."
     solution: "Read dispatch-subagents before the first brief, as CLAUDE.md says; the audit-skills Skill could name it at step 1/2."
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    date: "2026-12-23"
+    severity: nit
+    description: "Wrote subagent briefs before reading dispatch-subagents; the guard blocked all three dispatches."
+    solution: "audit-docs step 1 could name dispatch-subagents beside its dispatch instruction."
+  - session: session_013zxzePHUHekotfmMGQfp5Z
+    date: "2026-12-24"
+    severity: nit
+    description: "Briefed a fact-check subagent before reading the dispatch-subagents Skill; the guard blocked the call."
+    solution: "Have the digest Skill's fact-check step name dispatch-subagents, so it is read before briefing."

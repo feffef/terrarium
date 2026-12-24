@@ -2,7 +2,7 @@ name: edit-leaves-contradicting-sibling
 summary: >-
   An edit to a doc, Skill or rule left other statements or references that contradicted it or pointed at removed text, caught only by review; see: rewrite-pass-scope-drift.
 cause: >-
-  After adding, changing, moving or cutting a section, rule, field or test, the author did not grep the same file and its consumers (docs, Skills, scripts, tests, typechecked callers, code comments, cross-references) for statements it overrides or references it breaks. Signals: a leftover line contradicting a new section, a dangling section reference, callers pointing at a removed section, a required field breaking another spec's typecheck, a test assertion built on a matcher or order the suite lacks; caught by code-review or the gate.
+  After adding, changing, moving or cutting a section, rule, field or test, the author did not grep the same file and its consumers (docs, Skills, scripts, tests, typechecked callers, code comments, cross-references) for statements it overrides or references it breaks. Signals: a leftover line contradicting a new section, a dangling section reference, callers pointing at a removed section, a required field breaking another spec's typecheck, a test assertion built on a matcher or order the suite lacks; caught by code-review or the gate. New content can also break a sibling test: a Glass Box note quoting text an e2e test asserts is absent (2026-12-22).
 surface: safe
 status: accepted
 acceptedSeverity: moderate
@@ -25,3 +25,13 @@ occurrences:
     severity: minor
     description: "Checker confirmed the auto-triage Tenant-list cut without finding tests/unit/area-labels.spec.ts, so the gate failed and a gate run was wasted."
     solution: "Tell checkers to grep tests for any text a finding removes before verdict; audit-docs section 3 step 2."
+  - session: session_013zxzeSYj9coiE94R6gUYTh
+    date: "2026-12-22"
+    severity: minor
+    description: "My new workshop note quoted the lesson skip-link text, which an e2e test asserts the workshop page lacks; the first gate:scoped failed after a 90s run."
+    solution: "Have the update Skill or writing-pages warn that workshop prose must not repeat UI strings that e2e tests assert on."
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    date: "2026-12-23"
+    severity: nit
+    description: "A confirmed pr-workflow addition contradicted 'its header lists each'; only the review caught it, costing a follow-up commit."
+    solution: "Apply a checker's related note along with the finding it qualifies."

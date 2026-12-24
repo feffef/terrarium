@@ -21,3 +21,18 @@ occurrences:
     severity: nit
     description: "A Bash cd into a content folder carried to later calls, changing the working directory until the harness reset it."
     solution: "Use absolute paths and git -C instead of cd."
+  - session: session_013zxzePjrYQaTRmHUNgtpMM
+    date: "2026-12-22"
+    severity: nit
+    description: "merge-pr and log-session removed the worktree the shell stood in, so the next command failed."
+    solution: "Run merge-pr with pnpm --dir from the main checkout."
+  - session: session_013zxzeQ3xTrwdMZs3N37tSN
+    date: "2026-12-23"
+    severity: minor
+    description: "Running cd into a worktree in the lead session repeatedly moved its primary directory, so the log scratch once landed in the worktree."
+    solution: "Use pnpm --dir and git -C from the main checkout."
+  - session: session_013zxzeRkJdFrXjx3svAjKTn
+    date: "2026-12-23"
+    severity: nit
+    description: "A cd into layers/atlas inside a compound command moved the shell's working directory for later calls, so later relative paths needed care."
+    solution: "Use subshell or absolute paths; see ledger entry bare-cd-moves-session-cwd."

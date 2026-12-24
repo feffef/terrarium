@@ -84,3 +84,13 @@ occurrences:
     severity: nit
     description: "Skipped the overview read CLAUDE.md asks for before a review that spans several Skills; no known harm."
     solution: "Read layers/glassbox/content/guide/pages/index.md when a question widens to several Skills."
+  - session: session_013zxzeSYj9coiE94R6gUYTh
+    date: "2026-12-22"
+    severity: nit
+    description: "The memory page's Stale or missing section format lives in glassbox-curate, which I did not read; I wrote the item from the page's other sections."
+    solution: "Have the glassbox-update step name the item format or link the curate section that defines it."
+  - session: session_013zxzeQ3xTrwdMZs3N37tSN
+    date: "2026-12-23"
+    severity: nit
+    description: "Skipped CLAUDE.md's overview read before planning work across several Tenants and Skills; no impact seen."
+    solution: "clear-backlog section 1 could name the overview doc."

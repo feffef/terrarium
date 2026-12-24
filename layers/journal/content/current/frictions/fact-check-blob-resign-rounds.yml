@@ -2,8 +2,7 @@ name: fact-check-blob-resign-rounds
 surface: safe
 summary: Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round.
 cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check. Since PR #4226 (2026-12-20) blog-post step 9 states the goal (at most two checker passes, every note collected first) in place of the one-edit batching rule (a Prune Trial); a run started after that with more than two passes is a new occurrence."
-status: on-trial
-ref: "Prune Trial opened 2026-12-20 (.agents/prune-trials/2026-12-20-blog-post-skill.yml): territory .agents/skills/blog-post/SKILL.md"
+status: open
 related:
   - entry: drafts-caught-by-fact-check
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
@@ -14,6 +13,7 @@ notes: |-
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
   2026-12-14 design: one sentence in blog-post step 9 dropped: blog-post SKILL.md is open Prune Trial territory (2026-12-12-blog-pingback-naming.yml); revisit when it closes
   2026-12-15 design: relax merge-pr blob re-sign or edit blog-post step 9 dropped: merge-pr.ts is Human-only and guards #2370; blog-post SKILL.md is open trial territory; rounds are cheap
+  2026-12-24 survey: the blog-post Prune Trial was judged held and deleted by PR #4316; status reset from on-trial.
 fixes:
   - pr: 4184
     date: "2026-12-18"
@@ -72,3 +72,8 @@ occurrences:
     severity: minor
     description: "Last two wording fixes after the fact-checker changed the post blob, so merge-pr refused and a third checker pass was needed."
     solution: "Batch every checker-suggested rewording into one edit before the final dispatch, including loose-sentence notes from the re-check."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: moderate
+    description: "The draft credited the first hover note to the wrong commit and overstated two claims; fact checking took four passes against a two-pass goal."
+    solution: "Check who first added a thing with git log -S before drafting a causal sentence."

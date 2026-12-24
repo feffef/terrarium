@@ -28,3 +28,8 @@ occurrences:
     severity: nit
     description: "Chained git add and git commit with other commands, against git-conventions.md's one state-changing command per call."
     solution: "Keep each state-changing git call on its own."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: nit
+    description: "Chained state-changing git commands with other commands, against git-conventions; an edit after git add was left out of the first commit."
+    solution: "One git command per call, and check status after editing."

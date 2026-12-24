@@ -11,6 +11,8 @@ related:
     rule: The hook counted commits inherited from main as unpushed.
   - entry: stop-hook-demands-premature-action
     rule: That entry is a repo Stop hook demanding close-session or a subscription too early; here the harness nag asks to commit and push while checks run.
+  - entry: push-early-skipped
+    rule: The session had simply not pushed as ADR-0003 asks and the hook caught it.
 notes: |-
   2026-11-04 reopened: fix #2828 (2026-11-04) merged after the owner accepted it on 2026-10-19; ref's condition (pr-workflow.md prune trial judged) is the owner's call to confirm.
 fixes:

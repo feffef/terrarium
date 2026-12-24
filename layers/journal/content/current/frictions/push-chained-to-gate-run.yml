@@ -2,10 +2,9 @@ name: push-chained-to-gate-run
 summary: >-
   Agents put a push or commit in the same command as a check run, so a failed check could still be pushed.
 cause: >-
-  git-conventions.md forbids a push or other state-changing git later in the same Bash command as a gate or test run, and says to read the exit status in its own step; sessions chain git commit, --amend or git push with gate:scoped or with reading the gate log, or read the exit code of a backgrounded command that ends in tail as the gate's own, so a red gate reaches CI or reads as green. Signals: GATE_EXIT or EXIT=1 printed by the command that pushed, 'in the same command as git commit --amend', 'chained', the exit code of tail taken for the gate's. On 2026-12-22 (PEbP, moderate) an echo and tee wrapper around a background gate reported exit 0, and a PR was opened saying a failed gate had passed.
+  git-conventions.md forbids a push or other state-changing git later in the same Bash command as a gate or test run, and says to read the exit status in its own step; sessions chain git commit, --amend or git push with gate:scoped or with reading the gate log, or read the exit code of a backgrounded command that ends in tail as the gate's own, so a red gate reaches CI or reads as green. Signals: GATE_EXIT or EXIT=1 printed by the command that pushed, 'in the same command as git commit --amend', 'chained', the exit code of tail taken for the gate's. On 2026-12-22 (PEbP, moderate) an echo and tee wrapper around a background gate reported exit 0, and a PR was opened saying a failed gate had passed. PR #4317 (2026-12-23) dropped CLAUDE.md's ask for a log file and has pr-workflow.md step 5 read the gate result in its own call before pushing and opening the PR (text only).
 surface: guard-or-hook
-status: tracked
-ref: "#4302; earlier: issue #2752, closed not planned"
+status: open
 related:
   - entry: chained-git-step-fails-silently
     rule: A failed git step inside a chained command was missed.
@@ -20,6 +19,9 @@ fixes:
   - pr: 2407
     date: "2026-10-22"
     summary: "git-conventions.md's chaining rule now forbids a push or other state-changing git only when it comes later in the same command as a gate or test run."
+  - pr: 4317
+    date: "2026-12-23"
+    summary: "CLAUDE.md no longer asks for a gate log file and pr-workflow.md step 5 reads the gate result in its own call before the PR opens."
 occurrences:
   - session: session_013zxzeTERLiCU7Gzxs92yCL
     date: "2026-12-09"

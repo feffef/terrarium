@@ -6,6 +6,8 @@ status: open
 related:
   - entry: counts-not-tallied
     rule: That entry is a number written from an estimate or memory; here the counting method differs between agents and the checker.
+  - entry: glassbox-why-bullet-cap-found-at-test
+    rule: The cap is found only when the Glass Box page spec runs; no second count is involved.
 notes: |-
   2026-12-18 design: no change: the append-note half is fixed by b1d080a20; the digest count disagreement is one nit with no refusal
 occurrences:

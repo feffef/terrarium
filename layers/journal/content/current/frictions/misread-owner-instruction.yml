@@ -8,6 +8,8 @@ ref: "#4304; earlier: issues #3919 and #3978"
 related:
   - entry: proposal-criterion-not-asked
     rule: A first design proposal skipped a criterion the owner cares about.
+  - entry: builder-changed-ui-without-asking
+    rule: No owner reply was involved; the builder never asked.
 notes: |-
   2026-12-23 survey: recreated for a moderate occurrence, above the minor ceiling the deleted entry had (issues #3919, #3978).
   2026-12-23: accepted up to moderate as a rare cost, no instruction changed (#4304, closed as not planned).

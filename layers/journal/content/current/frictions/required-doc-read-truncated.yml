@@ -35,3 +35,13 @@ occurrences:
     severity: minor
     description: "Post-edit hooks said read ADR-0021, 0004, 0005, 0027 in full; I ran cat piped to wc -l and never read them, then moved on."
     solution: "Read the named ADRs, or skip them knowingly; a piped cat is not a read. Hook could say 'read, not count'."
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    date: "2026-12-23"
+    severity: nit
+    description: "Read only the first 80 lines of github-integration.md before GitHub writes; CLAUDE.md asks to read it whole if possible."
+    solution: "Read it whole before the first gh call."
+  - session: session_013zxzeNYhYB8FkstFkQdGwx
+    date: "2026-12-23"
+    severity: nit
+    description: "Ran gh api issue reads after reading only the head of github-integration.md, though CLAUDE.md asks for it before the first GitHub operation."
+    solution: "Read the doc whole before the first gh call."
