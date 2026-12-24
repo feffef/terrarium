@@ -629,6 +629,39 @@ describe('journal Tenant', async () => {
     }
   })
 
+  // The retention sweep moves old Digests to `archived`, so their `current`
+  // address follows them (#4330).
+  const newestArchivedDate = () =>
+    readdirSync(join(repoRoot, ARCHIVED_DIGESTS_DIR)).sort().at(-1)!.slice(0, -'.md'.length)
+
+  it('redirects a swept Digest address to the archived page, and no other miss', async () => {
+    const date = newestArchivedDate()
+    const [from, to] = ['current', 'archived'].map((s) => `/t/journal/${s}/digests/${date}`)
+    await expectRedirect(from!, to!)
+    await expectRedirect(from!, to!) // the second answer comes from the page cache
+    const nowhere = await fetch('/t/journal/current/digests/2000-01-01')
+    expect(nowhere.status).toBe(404)
+    expect(new URL(nowhere.url).pathname).toBe('/t/journal/archived/digests/2000-01-01')
+    expect((await fetch('/t/journal/current/no-such-page', { redirect: 'manual' })).status).toBe(404)
+  })
+
+  it('redirects a swept Digest address on in-app navigation', async () => {
+    const date = newestArchivedDate()
+    await withRendered('/t/journal/current/history', async (page, requests) => {
+      // What a NuxtLink click does; no page is sure to link a swept day.
+      await page.evaluate((to) => {
+        type App = Element & { __vue_app__: { config: { globalProperties: { $router: { push(to: string): void } } } } }
+        document.querySelector<App>('#__nuxt')!.__vue_app__.config.globalProperties.$router.push(to)
+      }, `/t/journal/current/digests/${date}`)
+      await page.waitForURL(`**/t/journal/archived/digests/${date}`)
+      await page.locator('.digest-nav').waitFor()
+      // Payloads alone served it: no content database in the browser (ADR-0028).
+      expect(requests.filter((r) => r.includes('__nuxt_content'))).toEqual([])
+      await page.goBack() // the dead address leaves no history entry
+      await page.waitForURL('**/t/journal/current/history')
+    })
+  })
+
   // The on-ramp pages end in a numbered step, in the landing's card order.
   it('ends each on-ramp page with a numbered Read-next step', async () => {
     const landing = await $fetch<string>('/t/journal/current')
