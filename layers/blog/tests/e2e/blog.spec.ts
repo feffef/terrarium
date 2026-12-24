@@ -540,4 +540,177 @@ describe('blog Tenant', async () => {
       await page.close()
     }
   })
+
+  // The reader's place in a feed (#4328).
+  describe('the feed keeps the reader\'s place', () => {
+    const scrollY = async (page: Page) => (await page.evaluate('window.scrollY')) as number
+    const topOf = (page: Page, selector: string) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top)
+    const hidden = (page: Page) => page.locator('.feed > li:not(.feed-month):not(:visible)').count()
+    // Clicks without Playwright scrolling the target into view first.
+    const clickInPlace = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => (el as HTMLElement).click())
+    const allChip = '.net-tags--wide a.tag-chip[href="/t/blog"]'
+
+    async function withFeed(path: string, run: (page: Page) => Promise<void>): Promise<void> {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 1280, height: 600 })
+        await page.goto(url(path), { waitUntil: 'hydration' })
+        await run(page)
+      } finally {
+        await page.close()
+      }
+    }
+
+    /** The most-used tag: the first chip after "all". */
+    const topTag = async (page: Page) =>
+      (await page.locator('.net-tags--wide a.tag-chip').nth(1).getAttribute('href'))!.split('=')[1]!
+
+    it('jumps to the "posts tagged" line after a tag choice far down the feed', async () => {
+      await withFeed('/t/blog', async (page) => {
+        const tag = await topTag(page)
+        await page.locator('.feed > li:visible .tag-chip', { hasText: new RegExp(`^${tag}$`) }).last().click()
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
+        // Clearing from far down jumps to the top of the feed.
+        await page.evaluate('window.scrollBy(0, 900)')
+        await clickInPlace(page, allChip)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
+        await expect.poll(async () => Math.abs(await topOf(page, '.landing-feed'))).toBeLessThan(2)
+      })
+    })
+
+    it('jumps to the line when it is below the window', async () => {
+      await withFeed('/t/blog', async (page) => {
+        // Narrow: the tag directory stacks above the feed.
+        await page.setViewportSize({ width: 390, height: 500 })
+        const tag = await topTag(page)
+        await page.locator('.net-tags--narrow summary').click()
+        expect(await topOf(page, '.landing-feed')).toBeGreaterThan(500)
+        await clickInPlace(page, `.net-tags--narrow a.tag-chip[href="/t/blog?tag=${tag}"]`)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
+      })
+    })
+
+    it('does not move when the line is already on screen', async () => {
+      await withFeed('/t/blog', async (page) => {
+        await page.evaluate('window.scrollTo(0, 40)')
+        await clickInPlace(page, `.net-tags--wide a.tag-chip[href="/t/blog?tag=${await topTag(page)}"]`)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await page.waitForTimeout(300)
+        expect(await scrollY(page)).toBe(40)
+      })
+    })
+
+    it('does not jump on Back or Forward', async () => {
+      await withFeed('/t/blog', async (page) => {
+        await clickInPlace(page, `.net-tags--wide a.tag-chip[href="/t/blog?tag=${await topTag(page)}"]`)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await page.evaluate('window.scrollTo(0, 900)')
+        await clickInPlace(page, allChip)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
+        await page.evaluate('window.scrollTo(0, 1200)')
+        await page.goBack()
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await page.waitForTimeout(300)
+        expect(await topOf(page, '.feed-filter')).toBeLessThan(-100)
+        await page.goForward()
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
+        await page.waitForTimeout(300)
+        expect(await scrollY(page)).toBe(1200)
+      })
+    })
+
+    it.each(['/t/blog', '/t/blog/david'])('keeps "Show all" open on %s across Back, Forward and reload, not a fresh visit', async (path) => {
+      await withFeed(path, async (page) => {
+        await page.locator('.show-all-posts').click()
+        expect(await hidden(page)).toBe(0)
+        const later = page.locator('.feed .post-link').nth(29)
+        await later.scrollIntoViewIfNeeded()
+        const before = await scrollY(page)
+        await later.click()
+        await page.locator('.post-head').waitFor()
+        await page.goBack()
+        await expect.poll(() => scrollY(page)).toBe(before)
+        expect(await hidden(page)).toBe(0)
+        await page.goForward()
+        await page.locator('.post-head').waitFor()
+        await page.goBack()
+        await expect.poll(() => page.locator('.feed').count()).toBe(1)
+        await expect.poll(() => hidden(page)).toBe(0)
+
+        const errors: string[] = []
+        page.on('console', (message) => { if (/hydration/i.test(message.text())) errors.push(message.text()) })
+        await page.reload()
+        await page.waitForFunction('window.useNuxtApp?.().isHydrating === false')
+        await expect.poll(() => hidden(page)).toBe(0)
+        expect(errors).toEqual([])
+
+        // A fresh in-app visit to the same address starts capped again.
+        await page.locator('.post-link').first().click()
+        await page.locator('.post-head').waitFor()
+        await page.locator(`.crumb a[href="${path}"]`).click()
+        await expect.poll(() => page.locator('.show-all-posts').count()).toBe(1)
+        expect(await hidden(page)).toBeGreaterThan(0)
+      })
+    })
+
+    it('starts a newly chosen tag at 20 posts, and Back reopens the list', async () => {
+      await withFeed('/t/blog', async (page) => {
+        const tag = await topTag(page)
+        await page.locator('.show-all-posts').click()
+        await clickInPlace(page, `.net-tags--wide a.tag-chip[href="/t/blog?tag=${tag}"]`)
+        await expect.poll(() => page.locator('.show-all-posts').count()).toBe(1)
+        expect(await hidden(page)).toBeGreaterThan(0)
+        await page.goBack()
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
+        await expect.poll(() => hidden(page)).toBe(0)
+      })
+    })
+
+    it.each(['/t/blog', '/t/blog/david'])('moves focus to the 21st post on %s after "Show all"', async (path) => {
+      await withFeed(path, async (page) => {
+        await page.locator('.show-all-posts').press('Enter')
+        const next = page.locator('.feed .post-link').nth(20)
+        await expect.poll(() => next.evaluate((el) => el === document.activeElement)).toBe(true)
+      })
+    })
+  })
+
+  // How tall the side panel is (#4327).
+  describe('side panel', () => {
+    it('leaves the first post title on the first phone screen', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+        const title = await page.locator('.feed h2').first().boundingBox()
+        expect(title!.y + title!.height).toBeLessThanOrEqual(844)
+        expect(await page.locator('.net-card-latest').first().isVisible()).toBe(false)
+        const banner = page.getByRole('link', { name: 'New here? Twelve stories →' })
+        expect(await banner.getAttribute('href')).toBe('/t/blog/stories')
+        // One line: a wrapped label or text would make the banner taller.
+        expect((await banner.boundingBox())!.height).toBeLessThan(60)
+      } finally {
+        await page.close()
+      }
+    })
+
+    it('scrolls away with the page on desktop', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 1280, height: 800 })
+        for (const path of ['/t/blog', '/t/blog/david', '/t/blog/karen', '/t/blog/kevin', '/t/blog/eyra']) {
+          await page.goto(url(path), { waitUntil: 'hydration' })
+          const position = await page.locator('.about').evaluate((el) => getComputedStyle(el).position)
+          expect(position, path).toBe('static')
+        }
+        // The cards' Latest line is hidden on phones only.
+        await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+        expect(await page.locator('.net-card-latest').first().isVisible()).toBe(true)
+      } finally {
+        await page.close()
+      }
+    })
+  })
 })

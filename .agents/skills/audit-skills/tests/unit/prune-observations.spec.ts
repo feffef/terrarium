@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest'
-import { cutoffFor, pruneObservations, shortNotes } from '../../scripts/prune-observations.ts'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { INVENTORY_DIR } from '../../../../../scripts/session/audit-skills.ts'
+import { cutoffFor, missingNotes, pruneObservations, shortNotes } from '../../scripts/prune-observations.ts'
 
 const entry = `name: x
 role: >-
@@ -61,5 +65,20 @@ describe('shortNotes', () => {
   })
   it('does not flag a 300-word note', () => {
     expect(shortNotes(day(300), '2026-10-24')).toEqual([])
+  })
+})
+
+describe('missingNotes', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'notes-'))
+  afterAll(() => rmSync(cwd, { recursive: true, force: true }))
+  mkdirSync(join(cwd, INVENTORY_DIR), { recursive: true })
+  const write = (skill: string, date: string) => writeFileSync(join(cwd, INVENTORY_DIR, `${skill}.yml`), `observations:\n  - date: "${date}"\n    note: n\n`)
+  write('noted', '2026-10-24')
+  write('stale', '2026-10-23')
+  write('unchecked', '2026-10-23')
+
+  it('lists each behaviour-checked Skill without a note dated today, with or without an entry', () => {
+    const scorecard = JSON.stringify({ behaviourChecks: ['noted', 'stale', 'uninventoried'] })
+    expect(missingNotes(scorecard, '2026-10-24', cwd)).toEqual(['stale.yml  no note of 2026-10-24', 'uninventoried.yml  no note of 2026-10-24'])
   })
 })

@@ -1,8 +1,8 @@
 // audit-skills step 5 writes prose into a Skill Inventory entry; hand-folded
 // text broke `validate:content` (a line ending in `word-`) and re-stringifying
 // the document re-flows every other folded note. This appends the new
-// `observations` entry, and optionally replaces `auditSummary` and `role`, by
-// editing only those ranges of the source text.
+// `observations` entry, and optionally sets `auditSummary` (added if missing)
+// and replaces `role`, by editing only those ranges of the source text.
 // Refuses a result the Inventory schema rejects or `validate-skill-cadence`
 // would (a Routine's schedule restated), or a note outside 300-500 words;
 // nothing is written then. The summary is not cadence-checked, as in that
@@ -75,7 +75,12 @@ export function appendNote(text: string, changes: Changes): string {
     const end = obs.range[2]
     result = text.slice(0, end) + (text[end - 1] === '\n' ? '' : '\n') + item + text.slice(end)
   } else result = replacePair(text, 'observations', `observations:\n${item}`)
-  if (summary !== undefined) result = replacePair(result, 'auditSummary', `auditSummary:\n  date: "${today}"\n  text: >-\n${fold(summary, 4)}`)
+  if (summary !== undefined) {
+    const block = `auditSummary:\n  date: "${today}"\n  text: >-\n${fold(summary, 4)}`
+    result = parseDocument(result).has('auditSummary')
+      ? replacePair(result, 'auditSummary', block)
+      : result.replace(/^observations:/m, (key) => block + key)
+  }
   if (role !== undefined) result = replacePair(result, 'role', field('role', role))
 
   const parsed = skillSchema.safeParse(parseDocument(result).toJS())

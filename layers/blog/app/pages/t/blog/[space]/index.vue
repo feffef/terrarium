@@ -39,8 +39,8 @@ const postsByMonth = computed(() =>
 )
 
 // Same 20 + "Show all" cap as the front door.
-const POSTS_VISIBLE = 20
-const showAllPosts = ref(false)
+const feed = useTemplateRef<HTMLElement>('feed')
+const { showAllPosts, showAll } = useBlogFeedPlace(feed)
 
 const title = computed(() => landing.value?.title ?? `${meta.name}'s blog`)
 const tagline = computed(() => landing.value?.description ?? '')
@@ -71,7 +71,7 @@ useSeoMeta({ description: () => tagline.value })
 
       <!-- The intro sits between the masthead and the feed in the DOM, so on
            narrow viewports it stacks slogan → About → posts. On wide viewports
-           the grid areas float it into a sticky panel at the top-right. -->
+           the grid areas float it into a panel at the top-right. -->
       <aside v-if="landing" class="about" aria-label="About me">
         <p class="about-label">About me</p>
         <div class="prose about-prose">
@@ -79,15 +79,15 @@ useSeoMeta({ description: () => tagline.value })
         </div>
       </aside>
 
-      <div class="landing-feed">
+      <div ref="feed" class="landing-feed">
         <ul v-if="posts.length" class="feed">
           <template v-for="({ post, month }, i) in postsByMonth" :key="post.path">
             <!-- Hidden with its posts, so "Show all" never leaves an empty heading. -->
-            <li v-if="month" v-show="showAllPosts || i < POSTS_VISIBLE" class="feed-month">
+            <li v-if="month" v-show="showAllPosts || i < BLOG_POSTS_VISIBLE" class="feed-month">
               <h2>{{ month }}</h2>
             </li>
             <BlogFeedItem
-              v-show="showAllPosts || i < POSTS_VISIBLE"
+              v-show="showAllPosts || i < BLOG_POSTS_VISIBLE"
               :post="post"
               :link-prefix="space"
             />
@@ -95,10 +95,10 @@ useSeoMeta({ description: () => tagline.value })
         </ul>
         <p v-else class="empty">No posts here yet.</p>
         <button
-          v-if="posts.length > POSTS_VISIBLE && !showAllPosts"
+          v-if="posts.length > BLOG_POSTS_VISIBLE && !showAllPosts"
           type="button"
           class="show-all-posts"
-          @click="showAllPosts = true"
+          @click="showAll"
         >
           Show all {{ posts.length }} posts
         </button>

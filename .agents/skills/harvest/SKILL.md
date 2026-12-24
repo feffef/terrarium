@@ -53,8 +53,9 @@ with none, both.
      polish nobody would miss fails.
    - **Unbuilt.** Search the code for the visible behaviour the idea
      describes and read the whole component it would change. Run
-     `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only` from its
-     session's `started` time. For a learning, grep `CLAUDE.md`,
+     `git fetch origin main`, then `git log --first-parent --format='%h %cI %s'
+     --since=<its session's started> origin/main --
+     <the files it would change>`. For a learning, grep `CLAUDE.md`,
      `.claude/rules/`, `docs/agents/` and the Skills for the fact itself.
    - **Unfiled.** Read the issues behind entries the list marks "same session
      in issues": they may be reworded. A digest issue on the topic closed
@@ -124,6 +125,6 @@ with none, both.
    (`check-body` accepts that key alone), written, checked, posted and verified
    as in step 5. One with no place left is a Friction in the session log.
 7. **Close.** Invoke `close-session` once. Its summary counts the clusters
-   checked, passed, refuted and dropped, and names each dropped cluster and
-   refuted retro candidate in a few words with the test it failed: the next runs'
-   digest shows it.
+   checked, passed, refuted and dropped, holds the dropped list `check-clusters`
+   printed, pasted as is, and names each refuted retro candidate with the test
+   it failed: the next runs' digest shows it.

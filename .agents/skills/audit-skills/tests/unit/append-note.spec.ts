@@ -84,6 +84,12 @@ observations:
     expect(() => appendNote(entry.replace(/role: >-\n {2}A role.\n/, ''), { today, note: 'n', role: 'R.' })).toThrow(/no `role`/)
   })
 
+  it('creates a missing auditSummary', () => {
+    const bare = entry.replace(/auditSummary:[\s\S]*(?=observations:)/, '')
+    const out = appendNote(bare, { today, note: 'n', summary: 'Costs $& more.' })
+    expect(out).toContain('  A role.\nauditSummary:\n  date: "2026-10-24"\n  text: >-\n    Costs $& more.\nobservations:\n')
+  })
+
   it('refuses a result the schema rejects', () => {
     expect(() => appendNote(entry, { today, note: 'see session_01ABC for details' })).toThrow(/schema refuses/)
     expect(() => appendNote(entry, { today: 'soon', note: 'n' })).toThrow(/YYYY-MM-DD/)

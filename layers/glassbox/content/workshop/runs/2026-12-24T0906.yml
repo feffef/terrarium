@@ -1,0 +1,25 @@
+session: session_013zxzeRJkF9hua4YHnnCs1U
+mode: autonomous
+focus: "Stale or missing, keeping a tapped control in place when content around it changes: no page teaches it, though the Atlas and the Journal both do it. View state in the URL, listed before it, is in PR 4350. It needs a new Lesson, so its PR waits for the owner (rule 6)."
+writer: "yes"
+changes:
+  - "web-standards/17.scroll-anchoring | New Lesson: browser scroll anchoring and overflow-anchor, why it misses a button whose tap removes rows above it, three ways to hold a control, the Atlas's field log and season buttons, the Journal's per-frame hold, a Try it that was run. Placed in Web standards at 17 (waits for the owner, rule 6). The claim check found three too-strong sentences and the fresh reader five stumbles; the writer fixed them and dropped an off-topic Why bullet | the memory page's gap: no page taught keeping a tapped control in place"
+  - "web-standards/15.responsive-layout | Where next swaps CSS custom properties for the new Lesson | neighbour page"
+  - "web-standards/55.minimum-target-size | Where next swaps ARIA for the new Lesson | neighbour page"
+  - "workshop/pages/index | The tapped-control gap deleted; a soft decision on the new page's place added | solved"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/17.scroll-anchoring
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - verification/40.testing
+  - verification/80.headless-browser-checks

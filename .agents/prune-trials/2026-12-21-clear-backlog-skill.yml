@@ -29,3 +29,9 @@ waived:
     Seedling return build and says which label an approved issue keeps when
     asked about; the owner agreed to the pick 'I waive it'; the design was
     chosen by an agent under the owner's delegation"
+  - "PR for #4342, 2026-12-24, SKILL.md §2 asks in the first round whether each
+    group may have its own branch, and the builder's needs-owner list gains an
+    undescribed visible change; the owner waived the trial for both"
+  - "PR for #4303, 2026-12-24, clear-backlog-build.js builders make their own
+    worktree, and SKILL.md §3 and §4 follow: a builder is resumed with
+    SendMessage, with the plain Agent as fallback; the owner waived the trial"

@@ -48,10 +48,10 @@ describe('clear-backlog-build (#3110)', () => {
 
   /** Runs the script on one branch; the build returns `build`, and each reviewer its axis's entry of `reviews`. */
   async function run(branch: object, build: unknown = built, reviews: Record<string, unknown> = { Standards: review('nit'), Spec: review('defect') }) {
-    const calls: { label: string; prompt: string; model?: string }[] = []
+    const calls: { label: string; prompt: string; model?: string; isolation?: string }[] = []
     const globals: Record<string, unknown> = {
-      agent: async (prompt: string, o: { label: string; model?: string }) => {
-        calls.push({ label: o.label, prompt, model: o.model })
+      agent: async (prompt: string, o: { label: string; model?: string; isolation?: string }) => {
+        calls.push({ label: o.label, prompt, model: o.model, isolation: o.isolation })
         return o.label.startsWith('build') ? build : reviews[o.label.split(' ')[0]!]
       },
       pipeline: (items: unknown[], ...stages: ((x: unknown, i: unknown) => unknown)[]) =>
@@ -82,11 +82,30 @@ describe('clear-backlog-build (#3110)', () => {
     for (const t of ['flock -w 540 /d/e2e.lock', 'E2E_FRESH_BUILD=1', 'layers/*/tests/e2e/*.spec.ts', '> /d/fix-1-x/e2e.log 2>&1; echo EXIT=$? >> /d/fix-1-x/e2e.log']) expect(p).toContain(t)
   })
 
-  it('has the builder write the branch entry first and add its worktree last (#4003)', async () => {
+  it('has the builder write the branch entry first and add its worktree once it has one (#4003)', async () => {
     const p = (await run({ picks: ['p'], small: true })).calls[0]!.prompt
     expect(p).toContain('Before anything else')
     expect(p).toContain('```json\n{"name":"fix/1-x","issues":[1],"brief":"b","picks":["p"],"small":true}\n```')
-    expect(p).toContain('last step before replying, add `"worktree": "<your worktree root>"` to /d/fix-1-x/entry.json')
+    expect(p).toContain('before any stop, add `"worktree": "<its absolute path>"` to /d/fix-1-x/entry.json')
+  })
+
+  // SendMessage refuses to resume an isolated workflow agent (#4303).
+  it('has the builder make its own worktree, so it can be resumed', async () => {
+    const { calls } = await run({})
+    expect(calls[0]!.isolation).toBeUndefined()
+    const p = calls[0]!.prompt
+    for (const args of ['<worktree> fix/1-x', '-b fix/1-x <worktree> origin/main', '<worktree> worktree-fix-1-x', '-b worktree-fix-1-x <worktree> fix/1-x']) expect(p).toContain(`\`git -C <repo> worktree add ${args}\``)
+    for (const t of ['<repo>/.claude/worktrees/fix-1-x', 'write repo files only inside your worktree']) expect(p).toContain(t)
+  })
+
+  // A builder that asks before its first commit is resumed, so its worktree is still reported.
+  it('reviews no branch without commits, and keeps the worktree of a builder that asks before one', async () => {
+    const asked = await run({}, { status: 'needs-owner', commits: [], question: 'q?', worktree: '/wt' })
+    expect(asked.r).toMatchObject({ status: 'needs-owner', worktree: '/wt' })
+    expect(asked.calls[0]!.prompt).toContain('once you have made it, commits or not')
+    const empty = await run({}, { status: 'done', commits: [], worktree: '/wt' })
+    expect(empty.r).toMatchObject({ status: 'failed', reason: 'no worktree with commits to review' })
+    expect(empty.calls).toHaveLength(1)
   })
 
   it('points the builder and the reviewers at one decisions file in the branch folder', async () => {
