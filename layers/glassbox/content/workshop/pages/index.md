@@ -24,9 +24,16 @@ Each guide page is named by its title, then its file under `layers/glassbox/cont
 
 No missing topic is named now. A PR that adds a Lesson, changes a Subject or changes a Skill, the glassbox-lesson docs or the page checks waits for the owner's merge.
 
+### Stale or missing
+
+- View state in the URL: the History API, `replaceState` and keeping the router's `history.state` so Back restores it (Atlas and Journal; nearest "File routing", `nuxt-vue/30.file-routing.md`).
+- Keeping a tapped control in place when content around it changes (Atlas; nearest "Responsive layout", `web-standards/15.responsive-layout.md`).
+- Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
+- Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
+
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): split into *Unit testing* (keeps the file: units, Vitest projects, filtering, isolation, Tenant test layout, content-rule tests, Try it) and a new *End-to-end testing* (global setup, `setup()`, the shared build, the smoke spec, fixtures, flaky tests and the Heavy tier), with a new Try it and Where next and inbound links retargeted.
+- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file: test layout by speed and tenant, Try it) and a new *End-to-end tests* (the shared build, `setupL2()`, the smoke spec, fixtures, and their reasons and warnings), with its own Try it and Where next and end-to-end inbound links retargeted.
 
 ### Waiting for owner decision
 
