@@ -54,9 +54,9 @@ with none, both.
    - **Unbuilt.** Search the code for the visible behaviour the idea
      describes and read the whole component it would change. Run
      `git fetch origin main`, then `git log --first-parent --format='%h %cI %s'
-     --since=<its session's started> origin/main -- <the files it would change>`.
-     For a learning, grep `CLAUDE.md`, `.claude/rules/`, `docs/agents/` and the
-     Skills for the fact itself.
+     --since=<its session's started> origin/main --
+     <the files it would change>`. For a learning, grep `CLAUDE.md`,
+     `.claude/rules/`, `docs/agents/` and the Skills for the fact itself.
    - **Unfiled.** Read the issues behind entries the list marks "same session
      in issues": they may be reworded. A digest issue on the topic closed
      `completed` settles the cluster; `not_planned` rejects it; any other closed
