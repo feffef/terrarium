@@ -105,6 +105,8 @@ on any pick you could not verify. Where its format differs, this list wins:
 - Include Public issues (a Trusted user's yes is the approval ADR-0020
   requires) and proposals to close an issue as obsolete or superseded. Close
   only on a yes.
+- If the session may push only its own branch, the first round asks whether
+  each group may have its own branch (`docs/agents/issue-tracker.md`).
 - Answers may raise new questions. Keep each follow-up round to those alone.
 
 The answers are the owner's confirmation. Record an answer on its issue
