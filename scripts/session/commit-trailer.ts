@@ -62,7 +62,7 @@ export const FALLBACK_MODEL = 'Claude'
 
 /** A current-generation display name (#797), matched by shape: a list of names
  *  went stale at each release, and the hook then replaced correct ones. */
-const MODEL_NAME = /^Claude (?:(?:Opus|Sonnet|Haiku|Fable) (?:[5-9]|[1-9]\d)(?:\.\d+)?|Haiku 4\.5)$/
+const MODEL_NAME = /^Claude (?:(?:Opus|Sonnet|Haiku|Fable) [5-9](?:\.\d+)?|Haiku 4\.5)$/
 
 /** True when `name` is a recognized `Co-Authored-By:` model name, or the
  *  generic `FALLBACK_MODEL` this file writes when no transcript names a model. */
@@ -78,7 +78,7 @@ export function isKnownModelName(name: string): boolean {
 const COAUTHOR_LINE = /^Co-Authored-By:.*<noreply@anthropic\.com>/m
 
 /** The model name a `Co-Authored-By:` line names, or `null` if `text` carries
- *  none — the extraction half of the issue #797 allowlist check, mirroring
+ *  none — the extraction half of the issue #797 model-name check, mirroring
  *  `trailerSessionId`'s shape for the session half. */
 function coAuthorModelName(text: string): string | null {
   const match = text.match(/^Co-Authored-By:\s*(.+?)\s*<noreply@anthropic\.com>/m)

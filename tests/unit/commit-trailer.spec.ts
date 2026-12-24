@@ -133,7 +133,7 @@ describe('model-name check (issue #797)', () => {
     (name) => expect(isKnownModelName(name)).toBe(true),
   )
 
-  it.each(['Claude Opus 5.5', 'Claude Sonnet 5.6'])(
+  it.each(['Claude Opus 5.5', 'Claude Sonnet 5.5', 'Claude Haiku 5.5', 'Claude Fable 5.1', 'Claude Sonnet 5.6'])(
     'leaves a harness-reminder trailer naming %s exactly as written (issue #1652)',
     (name) => {
       const reminder = `subject\n\nCo-Authored-By: ${name} <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_ABC`
