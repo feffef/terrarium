@@ -166,9 +166,9 @@ agent replies with one line; check its claim with
 lost it, dispatch a plain `Agent` with the same message, the branch's
 `entry.json` (in its folder under `<dir>`; the builder adds `worktree` last),
 any later `answer`, `dir`, this session's id and, for a reviewer, its findings
-file. Tell it to read
-`.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
-`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes that role from then on.
+file. Tell it to read `.claude/workflows/clear-backlog-build.js` and follow
+`rules()` (a builder) or `reviewPrompt()` (a reviewer) as if called with that
+entry and `args`. It takes that role from then on.
 
 Act on each branch's `status`:
 

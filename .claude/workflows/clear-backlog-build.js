@@ -78,7 +78,7 @@ ${picks.length ? `\n## Owner's agreed picks (binding)\n${picks.map(p => `- ${p}`
 function rules(b) {
   const dir = folder(b)
   return `## Rules
-- You start in the main checkout, which others share: write only inside your worktree and ${args.dir}, by absolute path.
+- You start in the main checkout, which others share and which may be on other code: read, search and write repo files only inside your worktree, by absolute path; outside it, write only under ${args.dir}. Open them with Read: a piped or multi-file Bash read there loads no path rules.
 - One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains.
 - Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it. Run pnpm and the preview and screenshot scripts as \`pnpm --dir <worktree> ...\` (the gate command keeps its \`cd\`). After any resume or hand-off, check that each vitest run's RUN line names <worktree>.
 - Run checks in the foreground. Run \`pnpm gate:scoped\` only when the orchestrator asks, as \`cd <worktree> && pnpm gate:scoped > ${dir}/gate.log 2>&1; echo EXIT=$? >> ${dir}/gate.log\` with Bash timeout 600000.
@@ -117,7 +117,14 @@ ${rules(b)}`
 
 function fresh(b) {
   const side = `worktree-${slug(b)}`
-  return `Run \`pwd\` once: it prints \`<repo>\`, the main checkout. Your worktree \`<worktree>\` is \`<repo>/.claude/worktrees/${slug(b)}\`. Run \`git -C <repo> fetch origin main\`, \`git -C <repo> fetch origin ${b.name}\` (fails if origin has no such branch), \`git -C <repo> worktree prune\` and \`git -C <repo> worktree list\`. If that lists your worktree, or another under \`<repo>/.claude/worktrees/\` on \`${b.name}\`, continue in it and keep its commits. Otherwise \`git -C <repo> worktree add <worktree> ${b.name}\` if the branch exists locally or on origin, else \`git -C <repo> worktree add -b ${b.name} <worktree> origin/main\`. If the main checkout holds \`${b.name}\`, use branch \`${side}\` instead: \`git -C <repo> worktree add -b ${side} <worktree> ${b.name}\` (drop \`-b\` and the last argument if \`${side}\` exists). Then \`pnpm --dir <worktree> install\`, and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
+  const add = '`git -C <repo> worktree add'
+  return `Run \`pwd\` once: it prints \`<repo>\`, the main checkout. Your worktree \`<worktree>\` is \`<repo>/.claude/worktrees/${slug(b)}\`. Run \`git -C <repo> fetch origin main\`, \`git -C <repo> fetch origin ${b.name}\` (fails if origin has no such branch), \`git -C <repo> worktree prune\` and \`git -C <repo> worktree list\`. Then take the first case that applies:
+   - The list has your worktree, or another under \`<repo>/.claude/worktrees/\` on \`${b.name}\`: continue in it and keep its commits.
+   - The main checkout holds \`${b.name}\` and branch \`${side}\` exists: ${add} <worktree> ${side}\`.
+   - The main checkout holds \`${b.name}\`: ${add} -b ${side} <worktree> ${b.name}\`.
+   - \`${b.name}\` exists locally or on origin: ${add} <worktree> ${b.name}\`.
+   - Otherwise: ${add} -b ${b.name} <worktree> origin/main\`.
+   Then \`pnpm --dir <worktree> install\`, and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
 }
 
 function reviewPrompt(b, axis, wt, round) {

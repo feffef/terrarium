@@ -19,9 +19,8 @@ no pilot.
 ## 2. Pick the isolation
 
 - **A subagent that touches git:** pass `isolation: 'worktree'`. Parallel agents
-  in one checkout race on branches. Exception, to this and to the last bullet: a
-  workflow builder that must be resumed makes its own worktree
-  (`clear-backlog-build.js`).
+  in one checkout race on branches. Exception: a workflow builder that must be
+  resumed runs `git worktree add` itself (`clear-backlog-build.js`).
 - **Edit-only writers sharing your checkout:** commit only your own files by
   path, never `git add -A`.
 - **`EnterWorktree`/`ExitWorktree`** moves your whole session; use only when the

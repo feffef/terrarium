@@ -94,7 +94,8 @@ describe('clear-backlog-build (#3110)', () => {
     const { calls } = await run({})
     expect(calls[0]!.isolation).toBeUndefined()
     const p = calls[0]!.prompt
-    for (const t of ['<repo>/.claude/worktrees/fix-1-x', 'git -C <repo> worktree add <worktree> fix/1-x', 'git -C <repo> worktree add -b fix/1-x <worktree> origin/main', 'worktree-fix-1-x', 'write only inside your worktree']) expect(p).toContain(t)
+    for (const args of ['<worktree> fix/1-x', '-b fix/1-x <worktree> origin/main', '<worktree> worktree-fix-1-x', '-b worktree-fix-1-x <worktree> fix/1-x']) expect(p).toContain(`\`git -C <repo> worktree add ${args}\``)
+    for (const t of ['<repo>/.claude/worktrees/fix-1-x', 'write repo files only inside your worktree']) expect(p).toContain(t)
   })
 
   it('points the builder and the reviewers at one decisions file in the branch folder', async () => {
