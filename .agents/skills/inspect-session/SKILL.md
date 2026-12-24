@@ -18,9 +18,9 @@ never reads it.
    Only the log reliably records rule loads (`ruleUse`; `rulesLoaded` and
    `rulesLoadedBySubagents` before #3019), what workflow agents read
    (`docsReadBySubagents`) and each subagent's cost (`subagents[]`: `tokenShare`,
-   duration and calls; absent before #2393). Workflow agents' turns are not in events at all: answer
-   questions about them from the log, never by paging. No log yet means these
-   are unknown: say so.
+   `durationSec`, `toolCalls`, `modelCalls`; absent before #2393). Workflow
+   agents' turns are not in events at all: answer questions about them from the
+   log, never by paging. No log yet means these are unknown: say so.
 2. **`get_session`** (about 2k characters: status, summary, usage) and
    **`list_events` with `kinds:["result"]`, `limit 100`** (each turn's final
    reply and cost, about 3k characters per turn). These answer how the session
@@ -39,7 +39,7 @@ never reads it.
      9999);
    - else: full read.
 
-A **partial read** is one subagent paging newest-first until the question is
+A **partial read** (the default) is one subagent paging newest-first until the question is
 answered or it hits the page limit. A **full read** fetches every page in
 parallel.
 
@@ -188,7 +188,7 @@ floods your context.
 
 ## Scripts
 
-Run from the repo root over saved pages or flattened events. Each prints a
+Run from the repo root over saved pages or flattened events, never over MCP. Each prints a
 `COVERAGE` line: the events held and where the blind spots come from.
 
 - `scripts/flatten.ts --session <id> --out <dir> [--page-limit <N>] <pages…>`:

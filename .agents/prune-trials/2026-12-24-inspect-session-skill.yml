@@ -1,7 +1,8 @@
 problem: >
   inspect-session SKILL.md said how to answer a question about another session
   at low cost to the caller's context, with a separate word list and repeated
-  asides. Plain rewrite, every rule, step number and subagent brief kept.
+  asides. Plain rewrite (SKILL.md +40 -54 lines), every rule, step number and
+  subagent brief kept.
   Chosen after the criterion-1 search subagent this run (instruction corpus,
   tracker issue bodies, Friction Ledger) reported no candidate clearing the
   bar; this file is long and that search found no earlier trial of it.
