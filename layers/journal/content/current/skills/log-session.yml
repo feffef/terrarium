@@ -11,10 +11,10 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Sessions reliably get an on-time log. Problems found in review and
-    fixed before merging are often left out.
+    Every run leaves a log that lands on time. Fixes made after review are often
+    missing from it.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1074,3 +1074,51 @@ observations:
       defect that review or the gate found in your branch is a friction, whoever
       wrote the code." Next focus: transcripts, for session kind and local
       failures.
+  - date: "2026-12-24"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, narrowly. Audit of the 36 runs from
+      session_013zxzeSvXp1sJtLMEqqLnW2 (12-21T02:06Z) to
+      session_013zxzePHUHekotfmMGQfp5Z (12-24), 12 of them new since the
+      previous note, against origin/main a8adb8b65. Every log's goal, summary
+      and frictions were read; no transcripts. GitHub showed no non-success
+      check run on any commit of the 69 listed PRs, no PR closed unmerged since
+      12-21 and no revert. The one clear new omission is
+      session_013zxzeRJ7YLyvNVatrnsn2E: #4310's verdict says two code-review
+      rounds found defects (a Journal skip link, caps in prose, publishedAt),
+      fixed in fb6621cd2, and neither summary nor frictions record them.
+      session_013zxzeStW2nB5iCGx2gfD5F may have a second, smaller one (1c307d7de
+      addresses review on #4319). The RJ7Y log's only trace is a solution line,
+      'Collect the review findings before starting the gate', attached to a gate
+      abort. Other new runs with a review fix record it at least in part, for
+      example session_013zxzeNYhYB8FkstFkQdGwx, which grades its narrowed digest
+      rule moderate. The three omissions the previous note named all fall inside
+      this window and are counted there, not again. Delivery held in 36 of 36:
+      status completed, landed by Stop, close-session and log-session in
+      skillsUsed, all 69 PRs merged, and in the 27 runs listing PRs the final
+      log commit followed the last merge by 14 to 88 seconds. No non-user
+      session was listed, so no missed invocation; the Skill's text did not
+      change in the window. New: one setback logged twice in other words.
+      session_013zxzePYEJ7kGmepjXNSZZA carries two minor frictions about the
+      Lessons' wrong first-draft claims, and session_013zxzeQ3xTrwdMZs3N37tSN
+      two about cd into a worktree moving the lead session's directory; git
+      history of both logs shows the second wording arriving in a later pass.
+      mergeAuthored keys on exact description and severity, and the report after
+      --author does not show what is already held. The first pair describes the
+      same Lessons once without and once with the Page titles count, and both
+      are graded minor. No ledger entry cites either session yet, so the effect
+      on recurrence counts is unverified. The 36 logs hold 207 frictions, 22
+      moderate and none worse, none moderate about log-session; the 12 new runs
+      hold 69, 6 moderate. Repeat: a wrong or foreign session id typed or copied
+      for this session appears in 5 of 36 (session_013zxzeRLvDEZPaLZxpUKQCW,
+      session_013zxzeSLVSoXMhqTJf1Mdcx, session_013zxzePHWmQvijCvoqpX8wL,
+      session_013zxzeSiKLrgEqV7dHFDzTY, session_013zxzePuBd8P85z22eqQZ3b), all
+      caught, and in none of the 12 new runs. Kind matched entrypoint in every
+      log: remote_trigger runs say autonomous except
+      session_013zxzeSvXp1sJtLMEqqLnW2, which the owner started by hand, and
+      mobile runs say interactive. Human prompts themselves and local failures
+      remain unchecked, since this audit had no transcript tool. Grade stays
+      essential. Idea: have log-session.ts --author print the merged friction
+      list, so a reworded repeat shows before it lands. Filed as #4340. Next
+      focus: transcripts for session kind and local failures, and whether
+      duplicated frictions reach the Ledger twice.

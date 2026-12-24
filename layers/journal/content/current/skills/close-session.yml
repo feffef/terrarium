@@ -10,10 +10,10 @@ role: >-
 watchFor:
   - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Recent sessions all closed with a log, and merging is now refused without one. Some older abandoned branches never got a log, and repeated
-    closing costs effort.
+    Sessions reliably leave a log when they close. Some checks, such as looking
+    back over the session, leave no trace that they happened.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1028,3 +1028,47 @@ observations:
       line with: in a multi-PR run, invoke once after the last PR opens and once
       when the last one merges. Next focus: order of calls when a pull request
       opens, and unlogged rule breaches.
+  - date: "2026-12-24"
+    note: >-
+      Watch item 1 (every session that pushed commits has a log, checked from
+      GitHub): held. The activity API for the week 2026-12-17T00:58Z to
+      12-24T00:26Z gave 135 non-main pushes, whose commit trailers name 56
+      sessions; every one has a log on main. One Dependabot tip has no trailer.
+      Among the 281 current non-main branches, unmerged commits still name the
+      same 9 older sessions without a log (two from July, seven from November to
+      12-03); no new one. Behaviour check of the 36 runs from
+      session_013zxzeSvXp1sJtLMEqqLnW2 (12-21T02:06Z) to
+      session_013zxzePHUHekotfmMGQfp5Z (12-24T00:15Z), 12 of them new since the
+      last note. All are completed with close-session and log-session in
+      skillsUsed, and no log carries the human-prompted closure marker. 27 runs
+      name 69 PRs, all merged, each body headed with its session id, and every
+      final log commit follows the last merge. The 36 logs have 91 log commits;
+      intermediate versions lost no authored Friction, only the automatic
+      linked-worktree entry once worktrees were cleaned. Last focus, order at PR
+      open: in every PR run but one the first log commit follows the first PR's
+      creation, as expected of a commit made at turn end; the exception,
+      session_013zxzeNjGnCoztrs63Z6NYY, closed after an answered question and
+      re-closed per PR. Order of calls inside a turn stays unverified (no
+      transcripts). Last focus, unlogged breaches: all six logs with a denied
+      subagent dispatch also record it as a Friction. Five owner-merged PRs
+      carry no verdict comment (4267, 4274, 4311, 4312, 4319) and only
+      session_013zxzePYEJ7kGmepjXNSZZA logged that; whether pr-workflow step 4
+      binds on a human merge is unclear, so it is not counted as a miss.
+      Re-close after an owner merge worked: session_013zxzeSiKLrgEqV7dHFDzTY
+      logged in-review, waited about five hours for PR 4267, and logged
+      completed 37 seconds after the merge. The Skill's done check (fetch, then
+      find the hook's commit in a later turn) leaves no trace in authored
+      fields, so it is unverified, though every log landed. Re-run cost: issue
+      4305 is closed as not planned and the cost accepted, so the earlier idea
+      of cutting the re-invoke line should be dropped; its triage comment shows
+      the Stop hook also demands a close after a merge. Known repeat: step 2's
+      look-back leaves no mark, with only session_013zxzeT7ZasbCJ8NNAXPUqN
+      stating one. No revert or rewrite of the Skill in two weeks, no missed
+      invocation (none listed), no silent failure. Grade stays essential.
+      Method: authored fields of every log read, not the mechanical traces;
+      scripts over git log of origin/main and gh api. New: 20 of 36 logs record
+      a late read of the git or GitHub doc as a Friction, though the hint and
+      the accepted ledger entry late-read-first-docs say a late read that clears
+      the call is not one. Idea: say so in step 1. No issue for the look-back
+      repeat: no harm is shown. Next focus: order of calls within a turn, and
+      whether the done check ever runs.

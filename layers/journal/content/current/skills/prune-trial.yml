@@ -12,10 +12,10 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It judges and starts trials on schedule with safeguards that hold. One
-    verdict misstated the evidence it had read.
+    It trims instructions and judges the trims on schedule. A first cut often
+    drops a rule that review has to restore.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -1099,3 +1099,46 @@ observations:
       ran a gh read before github-integration.md, a repeat of the late-read
       pattern in earlier notes. Next focus: the next verdict and how the run
       filters the friction extract.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1, 2 and 3 held. Behaviour check, runs session_013zxzeNa8cJbg8qYGrQsckr (12-21, #4252),
+      session_013zxzeNuNW4S3Zj6u3stQrY (12-22, #4270) and
+      session_013zxzeNYhYB8FkstFkQdGwx (12-23, #4316). The 12-23 run is new; the
+      other two were rechecked from logs, PR bodies and git. All three merged
+      and no revert shows in git. Role and gist are current. Watch for. Item 1
+      (no open trial left unjudged past its window): held 3 of 3; on 12-23 only
+      blog-post was due and it was judged held and deleted, while clear-backlog
+      falls due 12-24T12:25Z and github-integration 12-25T12:23Z. Item 2 (probe
+      on the pinned post-prune commit): held 3 of 3. On 12-23 review restored
+      the narrowed time-window rule in 221c6934d, the run probed again, and the
+      shipped digest SKILL.md equals the probed text; 12-21 and 12-22 keep their
+      known drift. Item 3 (no overlap with a trial open at run start): held; on
+      12-23 the digest paths and keywords do not meet the blog-post,
+      clear-backlog or github-integration trials (compared by reading). New,
+      minor, silent failure, 12-23: the blog-post trial's check says to compare
+      checker passes per run, which should fall to about 2. PR #4316 gives no
+      tally. It names the 12-23 four passes and the 12-22 third pass, but omits
+      the three passes on the 12-21 reply (session_013zxzeRLvDEZPaLZxpUKQCW).
+      All three blog runs since landing had a post with three or more passes.
+      The held verdict may still be right, since by my reading of the logs three
+      of the six posts needed two passes or fewer, but the PR does not show that
+      weighing and filed no issue. The friction-rates shares hold on rerun
+      (after: 0/29, 1/29, 3/29); the before windows shrank from 114 to 102
+      sessions as the ledger horizon moved. Variant of the known re-selection
+      pattern, 12-23: the run pruned digest step 3 two days after #4248 rewrote
+      it for #4235, and its own trial file says no cadence slip is recorded
+      since. Criterion 1 allows this literally, as an issue was filed, but the
+      text that failed was already replaced. The verdict on this trial will mix
+      the #4248 fix with the compression. Whole-file words went 1393 to 1201,
+      under the 200 floor net, though gross removal by word-diff was 427.
+      Repeats: the first cut dropped rules that review caught (3 of 3 runs); a
+      gh read before github-integration.md (12-22, 12-23). PR #4316's line delta
+      matches numstat, so no PR-body drift this time. The 12-24 digest run,
+      first under the new text, logged one minor fact-check friction (blog PRs
+      uncited by number, a colour claim), below the trial's damage bar. Grade
+      stays routine. Idea: criterion 1's search brief should skip a rule
+      rewritten since its ledger entry's newest occurrence, as that failure is
+      not evidence against the current text. Unchecked: how the 12-23 run
+      filtered the friction extract, since its log does not record the commands
+      it ran. No issue: the verdict may still be right. Next focus: how runs
+      filter the friction extract, and the next verdict due.

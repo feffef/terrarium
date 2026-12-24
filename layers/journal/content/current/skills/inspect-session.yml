@@ -9,8 +9,11 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-04"
-  text: "Used rarely and only on request, so there is little recent evidence, and it answers from logs first when it runs. Its heavy-read path has not been exercised in weeks."
+  date: "2026-12-24"
+  text: >-
+    It answers questions about other sessions from their events, and has
+    corrected claims made from logs alone. Some uses cannot be checked from
+    logs.
 observations:
   - date: "2026-11-14"
     note: >-
@@ -118,3 +121,47 @@ observations:
       mislabel. Next focus: SBrXP's rule-trigger lines 269 to 309 and PkHq's
       page-rate ambiguity were only grepped, not opened, and whether any session
       needs a parent-level heavy read.
+  - date: "2026-12-24"
+    note: >-
+      Behaviour check of the three runs in the three-day window, all
+      clear-backlog sessions: session_013zxzeSCUjLoLvnVohGf5nr (12-22),
+      session_013zxzePjrYQaTRmHUNgtpMM (12-22) and
+      session_013zxzeStW2nB5iCGx2gfD5F (12-23). No Watch for section, no listed
+      Changes. No silent failure and no missed invocation. This is the first
+      window with real event reads after several with none. session_013zxzeSCUjLoLvnVohGf5nr dispatched a
+      "Verify #4260 events" subagent (16 tool calls); the parent holds no
+      list_events or get_event call, as the Skill intends. Its answer, posted on
+      #4260, overturned the account filed from a session log: a usage limit
+      stopped the unattended firing, and the Skill refusal came on an owner
+      retry. PR 4273 recorded that cause in the ledger (568d74553, on main).
+      session_013zxzeStW2nB5iCGx2gfD5F posted on #4304 "Checked against the session's events" with a timed
+      sequence, and on #4305 a list_events count of five close-session calls
+      that corrected the logged refusal count from three to two. Both led to
+      ledger entries now marked accepted at moderate (3475db2bf). A subagent in
+      session_013zxzeSCUjLoLvnVohGf5nr and two in session_013zxzeStW2nB5iCGx2gfD5F loaded SKILL.md. The event timestamps and counts
+      themselves were not re-derived, since the auditor had no list_events tool,
+      and subagent tool counts are not logged, so whether flatten.ts or
+      search.ts ran is unverified. session_013zxzeStW2nB5iCGx2gfD5F has no dispatch with a partial-read
+      brief in its task list, so its triage agents probably paged the events
+      themselves, which keeps them out of the parent either way. session_013zxzePjrYQaTRmHUNgtpMM lists the
+      Skill with no reason and a subagent read SKILL.md, but no log line or
+      issue comment found shows an event read; what it was used for is
+      unverified. Non-users: all 75 listed sessions were scanned for event and
+      session tools, SKILL.md reads and phrases about other sessions. 65 had no
+      hit. The rest are audit-skills runs with their own get_session calls,
+      audit-docs runs reading SKILL.md as a target, and single incidental
+      mentions, none with a question about another session left unanswered.
+      Subagent tool calls are invisible to that scan. Known, one line each: the
+      12-22 audit filed #4260 on the log's account alone, raised as #4300 and
+      closed not planned under the owner's delegation, to be reopened if the
+      matching watch item fails; the get_session cost lag did not recur; no
+      full-read fetcher dispatch appears by task description in any session log.
+      Persistence: the git log by name and by content since 12-10 shows no
+      revert. Grade stays specialist: the window shows the Skill changing what
+      was known on three triage issues (#4260, #4304, #4305) when its case
+      arose, which is what specialist describes. Idea: cut the Full read section
+      and ranges.ts, and let step 4 use a partial read with a high page limit
+      for long sessions; no run in the current logs shows the Haiku cursor walk
+      in use, and the partial read already reaches any page. SKILL.md is
+      unchanged, so role and gist were not rechecked. Next focus: raw events
+      behind the three triage claims, and the unexplained use in one run.

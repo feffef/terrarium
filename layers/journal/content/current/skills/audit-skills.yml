@@ -12,14 +12,12 @@ watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that an earlier note already records has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It keeps grades and notes in step with real runs and files useful problems.
-    It has reported a cause and a skipped task that later checks showed to be wrong.
+    It audits the Skills and records its evidence carefully. It has let repeated
+    findings pass without an issue or a reason, and some Skills that run often
+    get no summary.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 7 runs delivered, all PRs merged. Verified, n=1: session_013zxzeTKpnXCQm75L92QGhL read its own 22-file Inventory diff (PR #3122) in place of code-review and disclosed it; its friction says pr-workflow does not say whether a data-only Inventory PR counts as simple. Runs of 11-06 to 11-11 ran code-review. Unverified: check-states --text before #3121. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 7 runs delivered, all PRs merged, no revert. Verified: the 11-10 run (session_013zxzePXTf8YZ6THtADS4yY) left a repeat as an observation because no open issue matched; b09dd4702 now covers closed issues. Repeat n=2: session_013zxzeTKpnXCQm75L92QGhL read its own diff instead of code-review for a data-only Inventory PR; pr-workflow is unclear whether that counts as simple. Unverified: check-states --text before several issues. Grade unchanged.
@@ -1037,3 +1035,44 @@ observations:
       goes into an issue, because #4260 was filed on such a guess and cost a
       triage and an owner decision. Filed as #4300. Next focus: read order of
       rules against first edit, and the usage figures and step 3 signals.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) held; item 2 (repeated verified findings have an issue or a
+      reason) failed. New run audited: session_013zxzeQg47n6nUFfB6TWkRg (12-23,
+      PR #4301), the first after the checklist and the 862c18a03 change. The
+      12-22 run, session_013zxzeQtKZAmWHgbWrC8vKg, was reread and is covered by
+      the previous note. Delivery held. #4301 merged 12-23T01:09:55Z as
+      d8373baad with 26 files, only Inventory and Routine files. It added 15
+      notes of 459 to 489 words, each with a Next focus line, 15 summaries of 18
+      to 30 words, ten Routine cost rows and a tightened glassbox-curate role.
+      Every stated grade matches its entry. #4299 and #4300 were filed and a
+      correction posted on Seedling #4296. No revert since. A visitor-loop note
+      silently lost by a failed batch script was caught by code review before
+      merge (logged, moderate). Item 1: the notes mostly say couldn't tell where
+      logs cannot show something, and the positive verdicts sampled rest on pull
+      requests, the activity API, commits or log fields. Only the watch grading
+      and selected claims were checked, not every sentence. Item 2: two repeats
+      ended as observations with no issue and no reason. The audit-docs note
+      says the omitted merge refusal in pr-workflow.md is still unfixed and
+      "nothing tracks it"; the 12-23 audit-docs sweep fixed the pr-workflow.md
+      part about three hours later (ff2d749c1). The blog-post note calls the
+      third checker pass "the repeat the last note was waiting for", after #4217
+      closed as already done. An open Prune Trial on blog-post may justify that,
+      but the note does not say so. Silent failure: #4300 says both the 12-21
+      and 12-22 runs counted a trial-covered entry as unlicensed. The 12-21 note
+      on frictions-to-fixes names three other entries, so only 12-22 did; triage
+      corrected it. The claim came from a comment on #4067 and was not checked
+      against the note, though step 2 asks for that. #4300 closed as not
+      planned, to reopen if a later run fails the matching watch item. Known
+      repeat since 11-21, logged again by this run as a minor friction: step 5
+      asks for a summary for every Skill with runs, but seven without a
+      behaviour check got none, code-review among them with 51 sessions. Also
+      checked: the journal glossary was read first and ADR-0015 loaded with the
+      brief, before any edit; git-conventions was read late. A scorecard rerun a
+      day later shows a clean orphan scan and empty suppression and nudge lists.
+      The 12-22 usage row for this Skill matches get_session exactly; the other
+      nine rows were not checked. Role and gist are current. Grade stays
+      routine. Idea: have brief.md require each repeated finding in the draft
+      note to end with its open issue number, or no issue and why. Both item 2 repeats, and the summary omission, are now tracked in #4339. Next focus: the other nine usage rows, the
+      landing steps, and claims beyond the watch verdicts.

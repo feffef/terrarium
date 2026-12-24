@@ -12,14 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Daily digests appear on time and their counts match the records. First
-    drafts usually need factual corrections before publishing.
+    It writes accurate daily digests whose counts match the logs. First drafts
+    still need fact-check fixes.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 7 runs delivered, no revert. Cadence-word repeat: session_013zxzeRxuQbrK3YcdGVkpU4 drafted a weekly job that had no schedule; its fact-check caught it. Fourth note on this, so filed #3228. Unverified: 'weekly' in the 11-09 and 11-11 Digests. Dispatch-read guard blocked the first Agent call in 5 of 6 logs. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 7 runs delivered, no revert. Cadence words: 8bb55ab8c (#3251) now requires a source and the 11-14 run dropped an unsourced one; #3228 tracks it. Unverified: 'meant to run weekly' in the 11-11 Digest (line 8). Dispatch-read guard blocked the first Agent call in 5 of 7 logs; step 3 still does not name dispatch-subagents. Grade unchanged.
@@ -1027,3 +1024,45 @@ observations:
       overwrite it too. It is a one-line change plus the file name in step 3.
       Next focus: individual claims against pull request diffs, and the red-main
       path.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1, 2 and 3 held. Behaviour check of the runs session_013zxzeSLVSoXMhqTJf1Mdcx (12-22,
+      #4259, the 12-21 Digest), session_013zxzeRhpYwvx4beFngYa3Q (12-23, #4298,
+      the 12-22 Digest) and session_013zxzePHUHekotfmMGQfp5Z (12-24, #4335, the
+      12-23 Digest). All three logs were read in full; transcripts were not.
+      Only the 12-24 run is new and the only one under 24375c1ad (#4316), the
+      prune trial that cut step 3; the other two started before it landed. Watch
+      for. Item 1, every closed UTC day with activity has a Digest on main:
+      held; digest.ts list printed nothing and current holds 12-17 to 12-23.
+      Item 2, counts match a recount: held for 12-21 (11 sessions, 54 Frictions),
+      12-22 (14, 89) and 12-23 (12, 70), each severity split equal to gather and
+      every gathered PR (18, 31, 21) linked exactly once. Item 3, retention:
+      held; each run's head holds seven Digests and seven log dates. A dry run
+      now lists the 12-17 logs only because the 12-24 log landed after the
+      sweep, as expected. Delivery of #4335: merged 2026-12-24T00:26:08Z, 13
+      files, +18/-0, safety-gate green, Reviewed sha equal to the head. Under
+      the pruned text the Digest keeps to 100 to 250 words, has no cadence word,
+      and its Blog titles match the files. No revert or later rewrite of the
+      three Digests. This is one clean sample for the open prune trial, not
+      proof either way. Checked against PR bodies and file lists, not full
+      diffs: the main 12-23 claims hold, with one broad sentence (ideas the
+      owner approved can now be built without asking again, where #4319 changes
+      only approved Seedlings and keeps exceptions). The PR body says about 30
+      claims checked, where step 6 asks for a count. New to these notes, not a
+      broken promise: the archive sweep breaks inbound links. Issue #4330, filed
+      12-23 by a visitor-loop run and still open, shows a Blog post linking a
+      current Digest that was since moved to archived; my search of layer
+      content found no other such Digest or dated session link. Repeats: first
+      drafts needed fixes in 3 of 3 runs; the dispatch-subagents Skill was read
+      late or guard-blocked on 12-22 and 12-24; a commit sat unpushed until the
+      Stop hook on 12-23 and 12-24. Step 6's red-main path was not exercised.
+      Not verified: the order of doc reads within each run, and what the
+      fact-check brief contained, since logs show neither. No silent failure and
+      no missed invocation. Role and gist are current. Grade stays routine.
+      Idea: fix #4330 where the page is served, redirecting a missing current
+      Digest or session page to its archived path. Repointing links from the
+      sweep would put Blog files in the run's PR, which step 6 does not allow it
+      to self-merge. The earlier idea, dating gather's default output file,
+      stands. No issue for the late doc reads: the Friction Ledger counts them.
+      Next focus: the red-main path, and claims against full diffs while the
+      trial is open.

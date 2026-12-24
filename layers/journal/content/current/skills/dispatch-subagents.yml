@@ -10,13 +10,11 @@ role: >-
 watchFor:
   - "All work a run's subagents built is on main or in an open PR, or the log says why it was dropped; checked from GitHub's branches and PRs, not local worktrees."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    Delegated work consistently lands and nothing has been left behind. Some finished helpers can never be resumed, so fresh ones are started instead.
+    Work handed to helpers reliably lands. Runs sometimes meet the guard for not
+    reading the Skill first, and resuming a stopped builder can fail.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Behaviour check, 6 newest runs, all PRs merged. Repeat of 11-09: session_013zxzeNbirdJSVYjNLe6nsJ dispatched a brief with unfilled PAGES_PLACEHOLDER; filed #3227. Verified, n=1: session_013zxzeSiYFQ3mgaCyMXicwp resumed a workflow build agent while its run was live, so two writers shared a worktree and the workflow failed (section 6 already forbids it). Stranded wf_* worktrees are on #3229. Grade unchanged.
   - date: "2026-11-14"
     note: >-
       Behaviour check, 10 runs, PRs merged, no stranded work. Repeat of 11-10, filed as #3295: save-handback skipped for read-only agents (session_013zxzeP357BagrJREfWSJ6U) and agents' reported GitHub writes accepted unchecked (session_013zxzeP5Vhec86YSiybqM8g, session_013zxzeS6uNt5yvnz5LyUCCe). Minor: scratch folder names reused across rounds (session_013zxzeSvCUWdcpBdHi4sdX2). Grade unchanged.
@@ -1078,3 +1076,52 @@ observations:
       everyone else, and drop never re-dispatch from the heading. Next focus:
       isolation choices, cross-session exchanges and the standard brief
       requests.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1 held. Audit of 33 runs, session_013zxzeSvXp1sJtLMEqqLnW2
+      (12-21T02:06Z) to session_013zxzePHUHekotfmMGQfp5Z (12-24T00:15Z), and 10
+      sessions that did not use the Skill. The eleven runs newer than the last
+      audit, from session_013zxzeQg47n6nUFfB6TWkRg on, were read by outcome,
+      summary, frictions and subagent list; older ones by script over the same
+      fields. No raw events were read, so run claims are self-reported. SKILL.md
+      last landed in ab7d23785 (12-17), before every run; role and gist are
+      current. The watchFor item held: all 67 PR numbers the runs claim appear
+      in git log origin/main, GitHub lists no open PR, and the only unmerged
+      branch with a commit since 12-20 is prototype/seedling-samples (a sample
+      branch). The older stranded branch claude/relaxed-einstein-wa09kx (12-03)
+      predates the window; session_013zxzeNjGnCoztrs63Z6NYY found it and landed
+      its one fix in PR 4281. Runs with no PR built no code with their
+      subagents. Non-users: eight dispatched nothing;
+      session_013zxzePYEJ7kGmepjXNSZZA (glassbox-curate, 13 agents, PRs 4311 and
+      4312) and session_013zxzeRswm8MmT5bMJwgfvW (harvest, three refuters) had
+      SKILL.md in docsRead, so no missed invocation. No new silent failure.
+      Repeats. SendMessage again refused every isolated clear-backlog builder
+      (session_013zxzeStW2nB5iCGx2gfD5F five, session_013zxzeQ3xTrwdMZs3N37tSN
+      three); fresh agents delivered all the PRs (4317 to 4324), so section 6's
+      fallback works, and issue 4303 is open for it. The dispatch guard denied a
+      first dispatch in 6 of 33 runs: four had not read the Skill (session_013zxzePHUHekotfmMGQfp5Z, session_013zxzeRCj5quCvNRrVjhSHj,
+      session_013zxzeQtKZAmWHgbWrC8vKg, session_013zxzeScBzrEXLoQih3a49a), two named a placeholder in prose (session_013zxzePHWmQvijCvoqpX8wL, session_013zxzeSvXp1sJtLMEqqLnW2). One new small
+      point, inferred from one run: in session_013zxzeQ3xTrwdMZs3N37tSN the lead
+      cd'd into builder worktrees, and a replacement builder reported that its
+      environment named another branch's worktree as primary. Section 5 asks
+      only to cd back; the Friction Ledger already tracks the drift
+      (bare-cd-moves-session-cwd). Last focus, from raw logs only: no run's tool
+      counts show a message to another session, so section 7 had nothing to
+      grade; isolation choices and the standard brief requests are not recorded
+      in logs and stay unverified. Brief gaps still surface in the new runs,
+      mostly in other Skills' briefs: review briefs that named no
+      approved-sample file (session_013zxzeStW2nB5iCGx2gfD5F), an informed
+      visitor brief that allowed git log without naming the doc required first
+      (session_013zxzeT7ZasbCJ8NNAXPUqN), and a design brief that omitted which
+      fixes must not be dispatched (session_013zxzeRKqiwHtSiGs2Cqrst). All were
+      logged nit or minor, and no run lost work to them. Commit ae2e846ac
+      (12-23, issue 4071) added the invoke-before-first-dispatch line to
+      frictions-to-fixes and made audit-docs paste trial territory into briefs;
+      no run has followed it yet. Grade stays essential. Idea (dropped, see below): the digest,
+      audit-docs and audit-skills dispatch steps lack that same line; add it,
+      since session_013zxzePHUHekotfmMGQfp5Z and session_013zxzeRCj5quCvNRrVjhSHj both lost a dispatch to the guard and asked for it in
+      their logs. The line may not be enough alone: glassbox-update already
+      names this Skill, yet session_013zxzeScBzrEXLoQih3a49a was denied on
+      12-21. The idea is dropped: it adds text, and naming the Skill has not
+      always prevented the denial. No issue beyond #4303 for the resume failure.
+      Next focus: isolation choices and brief contents from raw events.

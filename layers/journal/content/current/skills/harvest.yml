@@ -16,14 +16,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-23"
+  date: "2026-12-24"
   text: >-
-    It now files only a few proposals, each challenged first. A filed proposal
-    can still carry a wrong fact, and dropped ideas are not all named.
+    It files a few challenged proposals each run. Some have repeated a rejected
+    idea or stated something untrue.
 observations:
-  - date: "2026-11-13"
-    note: >-
-      Coverage gap: new Skill, 5 uses in the window, no entry until now. Behaviour check, 5 runs delivered: Seedlings #3086, #3103, #3129 and #3178 were built and closed by merged PRs; #3172 and #3186 wait. Graded specialist: only this Skill files Seedlings (session_013zxzeS6gV5rfHembHQYP6K, session_013zxzeNrvAWHmAPYsSy8u7x), and no scheduled session runs it yet. Minor: 2 runs filtered script output against step 3 (self-caught).
   - date: "2026-11-14"
     note: >-
       Behaviour check, 6 runs delivered; Seedlings exist on GitHub. Repeat n=5 of 6, minor: git and GitHub read before git-conventions.md and github-integration.md; step 3 names neither. 9 of the fetched Seedlings were closed not planned (the share is unverified). Whole-list read costs 33k to 90k tokens in 3 runs. Grade unchanged.
@@ -1071,3 +1068,47 @@ observations:
       drafted claim, opening each file a link or component resolves to.
       Correction posted on #4296. Next focus: refuter briefs and code claims in
       earlier proposals.
+  - date: "2026-12-24"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 failed, 4 held, 5 failed as worded,
+      6 held for 12-23 and failed for 12-22. Audit of runs
+      session_013zxzeS3xX7xgFn79cKNXXa (12-21), session_013zxzeRswm8MmT5bMJwgfvW
+      (12-22) and session_013zxzeRkJdFrXjx3svAjKTn (12-23), logs read in full;
+      the first two were audited before, so the new material is 12-23 and the
+      later fate of 12-22's filings. The 12-22 and 12-23 runs share one text
+      (13fcf46 last); 12-21 ran under the older one. Role and gist are current.
+      12-23 delivered: #4332, #4333 and #4334 are open, ready-for-human with
+      area labels, header, key and Sources; three Explore refuters, no retro,
+      from 65 entries in 30 clusters. The rhythm-band cluster that waited on
+      12-22 was filed as #4334. Watch for. (1) Held. (2) The three new ones say
+      who gains and are unjudged; 12-22's #4295 to #4297 were all closed
+      completed after the owner chose a fix (PR 4324), for #4296 and #4297 not
+      the proposed one. (3) Failed again: the 12-23 summary groups 27 dropped
+      clusters by reason with examples; the second half held, nothing
+      earlier-dropped was refiled. (4) Held. (5) The log says it read the
+      646-line digest, which lists the tracker, as step 3 requires; the item and
+      the step conflict. (6) 12-23: title search found no open or not-planned
+      duplicate. New silent failures, 12-22. #4297 refiled #3656, the same
+      catalogue-numbers proposal, which the owner had closed with the comment
+      "Hard to understand"; it then showed completed, which step 3 says settles a
+      cluster. The new body also wrongly said #3656 added the key's sentence (a triage
+      comment says #3431 did). The owner re-marked #3656 not planned on 12-23
+      and cut the sentence. #4295's body says the refuter corrected the
+      visitor's 177px to 193px; the triage session's render measured 177px, so a
+      computed figure replaced a measured one. Repeat, now 2 runs: a false
+      no-merge claim. #4334 says no merge since 22 December touched its files,
+      but #4321, #4324 and #4326 (all before the 17:05Z run) and #4289 and #4293
+      changed them; the missing caption itself still holds. #4332's version of
+      the claim is true. Other repeats: GitHub or git docs read late in 3 of 3
+      runs; the provenance guard refused a shell-variable body path on 12-21 and
+      12-23. #4334 and #4333 pass over completed issues #3655 and #3460 as
+      narrower gaps, disclosed in the bodies. The 12-17 placeholder Seedlings
+      #4175 to #4178 are now closed not planned. Line numbers in the three 12-23
+      bodies were only partly rechecked, and nothing was rendered. Refuter
+      briefs could not be checked: logs hold only task names. The CSS and
+      template claims in #4332 and the quoted tag strings in #4333 held. No
+      revert, no missed invocation. Grade stays routine. Idea: check-body lists
+      the merges since the source session that touch files the body cites. Filed
+      as #4337. No issue for watch item 5: the checklist conflicts with the
+      Skill, an owner call. Next focus: refuter briefs, and the code claims
+      behind the newest proposals.
