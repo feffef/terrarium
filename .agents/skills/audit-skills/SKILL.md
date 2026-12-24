@@ -185,8 +185,8 @@ Grade each Skill's importance by the definitions below, after reading its
   300–500 words. Then run
   `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts --scorecard <dir>/scorecard.json`,
   which removes entries past that window (git keeps the history), prints what
-  it removed, and, as a backstop, flags any such note of today and each
-  `behaviourChecks` Skill with none.
+  it removed, and, as a backstop, flags each note of today outside that length
+  and each `behaviourChecks` Skill with no note of today.
   Append the subagent's report `Focus:` line to each Skill's note as
   `Next focus: <text>`; the next brief reads it.
 - **`auditSummary`** `{ date: <today, UTC>, text }` is the line the Skills page

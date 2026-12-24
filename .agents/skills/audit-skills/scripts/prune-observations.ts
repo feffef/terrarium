@@ -8,8 +8,7 @@
 //   [--scorecard <scorecard.json>] [--today YYYY-MM-DD]
 //   Edits `layers/journal/content/current/skills/*.yml` in place and prints
 //   each removed entry. `--scorecard` also lists each `behaviourChecks` Skill
-//   with no note of today: a run script can drop one silently. `--today`
-//   replays a past run.
+//   a run script left without a note of today. `--today` replays a past run.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isMap, isSeq, parseDocument } from 'yaml'
@@ -55,13 +54,15 @@ export function pruneObservations(text: string, cutoff: string): Pruned {
 export const NOTE_WORDS = { min: 300, max: 500 }
 export const wordCount = (note: string): number => (note.match(/\S+/g) ?? []).length
 
+function notesOn(text: string, date: string) {
+  const obs = parseDocument(text).get('observations')
+  return isSeq(obs) ? obs.items.filter(isMap).filter((i) => String(i.get('date')) === date) : []
+}
+
 /** Today's notes outside NOTE_WORDS; print-only, a backstop to append-note's refusal. */
 export function shortNotes(text: string, today: string): number[] {
-  const obs = parseDocument(text).get('observations')
-  if (!isSeq(obs)) return []
-  return obs.items
-    .filter((i) => isMap(i) && String(i.get('date')) === today)
-    .map((i) => wordCount(String((i as { get(k: string): unknown }).get('note') ?? '')))
+  return notesOn(text, today)
+    .map((i) => wordCount(String(i.get('note') ?? '')))
     .filter((n) => n < NOTE_WORDS.min || n > NOTE_WORDS.max)
 }
 
@@ -69,8 +70,7 @@ export function missingNotes(scorecardJson: string, today: string, cwd = root): 
   const { behaviourChecks } = JSON.parse(scorecardJson) as { behaviourChecks: string[] }
   return behaviourChecks.flatMap((skill) => {
     const path = join(cwd, INVENTORY_DIR, `${skill}.yml`)
-    const obs = existsSync(path) ? parseDocument(readFileSync(path, 'utf8')).get('observations') : undefined
-    const noted = isSeq(obs) && obs.items.some((i) => isMap(i) && String(i.get('date')) === today)
+    const noted = existsSync(path) && notesOn(readFileSync(path, 'utf8'), today).length > 0
     return noted ? [] : [`${skill}.yml  no note of ${today}`]
   })
 }
@@ -95,6 +95,7 @@ function main(): void {
   const today = flagValue(argv, '--today') ?? new Date().toISOString().slice(0, 10)
   if (!ISO_DATE.test(today)) fail(`--today must be YYYY-MM-DD, got ${today}`)
   const scorecard = flagValue(argv, '--scorecard')
+  if (argv.includes('--scorecard') && !scorecard) fail('--scorecard needs a path')
   const report = pruneInventory(today)
   if (scorecard) report.push(...missingNotes(readFileSync(scorecard, 'utf8'), today))
   console.log(report.length ? report.join('\n') : `prune-observations: nothing older than ${OBSERVATION_DAYS} days (before ${cutoffFor(today)})`)
