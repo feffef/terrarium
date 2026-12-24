@@ -422,7 +422,7 @@ describe('droppedList()', () => {
   it('names each dropped cluster with the test it failed, and no other verdict', () => {
     const c = (name: string, verdict: string) => `## ${name}\nlabel: product\nverdict: ${verdict}\n`
     const text = `# Checks\n${c('Glow on hover', 'dropped unbuilt')}${c('Feed', 'open')}${c('Dark mode', 'adds #12')}${c('Typo', 'dropped worth')}`
-    expect(droppedList(text)).toEqual(['Glow on hover: dropped unbuilt', 'Typo: dropped worth'])
+    expect(droppedList(text)).toEqual(['- Glow on hover: dropped unbuilt', '- Typo: dropped worth'])
   })
 })
 

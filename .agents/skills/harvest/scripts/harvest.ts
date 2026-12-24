@@ -357,7 +357,7 @@ function parseClusters(text: string): { name: string; fields: Map<string, string
 export function droppedList(text: string): string[] {
   return parseClusters(text).flatMap(({ name, fields }) => {
     const verdict = fields.get('verdict') ?? ''
-    return verdict.startsWith('dropped ') ? [`${name}: ${verdict}`] : []
+    return verdict.startsWith('dropped ') ? [`- ${name}: ${verdict}`] : []
   })
 }
 
