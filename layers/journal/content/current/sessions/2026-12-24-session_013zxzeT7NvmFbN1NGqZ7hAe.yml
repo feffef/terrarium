@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeT7NvmFbN1NGqZ7hAe
 startedAt: 2026-12-24T08:53:29Z
-endedAt: 2026-12-24T10:01:37Z
+endedAt: 2026-12-24T10:05:49Z
 kind: interactive
 goal: Clear the issue backlog
 status: in-review
-outcome: Fourteen issues triaged and decided with the owner; one closed as done, eleven pull requests opened, six of them waiting for the owner to merge
-summary: "The owner started a clear-backlog run and answered the one grilling round (accepting most picks, declining samples, and waiving the open Prune Trial for issues 4342 and 4303). Every branch builds something the owner approved there. Fourteen issues were explored; 4338 was closed as already done. Eleven branches cover the rest: Blog contrast and feed fixes, a redirect for swept Digest addresses, corrected Blog lines, and wording or script fixes to the harvest, audit-skills, glassbox-update, log-session and clear-backlog Skills. The first round of review found one defect and three missing tests across ten branches; the rest were nits. The surprise was that no builder could be resumed, because the harness refuses messages to an agent started in an isolated worktree. A small probe showed that agents which make their own worktree can be resumed, alone and two at once, and that result is now the plan for issue 4303. Merged: 4355 (4330, a redirect for swept Digest addresses), 4356 (4331, corrected Blog lines), 4357 (4327 and 4329, a shorter Blog side panel and readable grey text) and 4358 (4343, a Friction Ledger entry set to accepted). 4362 (4328, the Blog feed keeps the reader's place) merges on a green gate; it skips two nits, one being that clicking the selected tag still does nothing. Six wait for the owner, because they change Skill wording no test covers: 4352 (4340), 4353 (4337), 4354 (4342), 4359 (4339 and 4344), 4361 (4336) and 4360 (4303, resumable builders, which stacks on 4354 and had a defect in review round 3, since fixed)."
+outcome: Fourteen issues triaged and decided with the owner; one closed as done, five pull requests merged, six waiting for the owner to merge
+summary: "The owner started a clear-backlog run and answered the one grilling round (accepting most picks, declining samples, and waiving the open Prune Trial for issues 4342 and 4303). Every branch builds something the owner approved there. Fourteen issues were explored; 4338 was closed as already done. Eleven branches cover the rest: Blog contrast and feed fixes, a redirect for swept Digest addresses, corrected Blog lines, and wording or script fixes to the harvest, audit-skills, glassbox-update, log-session and clear-backlog Skills. The first round of review found one defect and three missing tests across ten branches; the rest were nits. The surprise was that no builder could be resumed, because the harness refuses messages to an agent started in an isolated worktree. A small probe showed that agents which make their own worktree can be resumed, alone and two at once, and that result is now the plan for issue 4303. Merged: 4355 (4330, a redirect for swept Digest addresses), 4356 (4331, corrected Blog lines), 4357 (4327 and 4329, a shorter Blog side panel and readable grey text), 4358 (4343, a Friction Ledger entry set to accepted) and 4362 (4328, the Blog feed keeps the reader's place). 4362 skips two nits, one being that clicking the selected tag still does nothing. Six wait for the owner, because they change Skill wording no test covers: 4352 (4340), 4353 (4337), 4354 (4342), 4359 (4339 and 4344), 4361 (4336) and 4360 (4303, resumable builders, which stacks on 4354 and had a defect in review round 3, since fixed)."
 prs:
   - "4352"
   - "4353"
@@ -171,20 +171,38 @@ frictions:
   - description: Opened PR 4352 before re-reading docs/agents/pr-workflow.md after the context was summarized, although CLAUDE.md asks for it before opening a PR
     solution: clear-backlog section 4 could name pr-workflow.md before the open step, not only before landing
     severity: nit
-durationSec: 4089
+  - description: The commit hook replaced a builder's correct Sonnet 5.6 co-author line with the main session's Opus 5.6, because KNOWN_MODEL_NAMES in scripts/session/commit-trailer.ts lists no 5.6 model
+    solution: Add the 5.6 names, or accept any well-formed Claude name so a model release needs no edit
+    severity: minor
+  - description: clear-backlog reviewPrompt() fixes the diff base to origin/main...HEAD, so both reviewers of a stacked branch had to reconcile it with the range in their brief
+    solution: Give a branch entry an optional base that reviewPrompt() uses in .claude/workflows/clear-backlog-build.js
+    severity: minor
+  - description: Standards and Spec reviewers reported the same findings on issue 4303, four of five in round 1 and one in each later round, mostly wording
+    solution: In reviewPrompt(), give the simplicity focus to Standards and Both only; keep the fresh rounds, since round 3 caught a real defect made by a round 2 fix
+    severity: minor
+  - description: reviewPrompt() orders git commands without naming docs/agents/git-conventions.md, so the hint reached both reviewers after their first git call; one never read the doc
+    solution: Name the doc in reviewPrompt(), or exempt the read-only diff it orders
+    severity: nit
+  - description: A builder that edited through Python scripts got the ADR hints for its files only after its first commit
+    solution: In rules() of clear-backlog-build.js, ask for the Edit tool on repo files (that this fixes it is unverified)
+    severity: nit
+  - description: Each GitHub event on eleven watched PRs woke the main session for a turn of its own, though nearly all only confirmed a green gate or a post it had just made
+    solution: Subscribe only to PRs that wait for a human; merge-pr.ts already polls CI for the ones the session merges (docs/agents/pr-workflow.md, clear-backlog section 4)
+    severity: minor
+durationSec: 4340
 models:
-  claude-opus-5-6: 390
+  claude-opus-5-6: 413
 toolCounts:
-  Bash: 110
+  Bash: 115
   Workflow: 9
   ToolSearch: 3
-  Skill: 9
-  PushNotification: 1
+  Skill: 10
+  PushNotification: 2
   Write: 12
   SendMessage: 59
   Agent: 11
   mcp__claude-code-remote__subscribe_pr_activity: 11
-  ReadNotifications: 19
+  ReadNotifications: 24
 filesEdited:
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/prune-trials/2026-12-21-clear-backlog-skill.yml
@@ -2971,13 +2989,13 @@ subagents:
     durationSec: 2962
     toolCalls: 42
     modelCalls: 33
-    tokenShare: 1.7
+    tokenShare: 1.6
   - task: Fix digest-archive-redirect
     model: sonnet
     durationSec: 2125
     toolCalls: 18
     modelCalls: 15
-    tokenShare: 1
+    tokenShare: 0.9
   - task: Fix blog-wrong-lines
     model: sonnet
     durationSec: 2134
@@ -3019,13 +3037,13 @@ subagents:
     durationSec: 2481
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Fix resumable-builders
     model: sonnet
-    durationSec: 1186
-    toolCalls: 44
-    modelCalls: 29
+    durationSec: 1194
+    toolCalls: 45
+    modelCalls: 30
     tokenShare: 1.8
   - type: workflow-subagent
     task: build claude/accept-fact-check-rounds
@@ -3163,10 +3181,10 @@ subagents:
   - type: general-purpose
     task: Standards claude/resumable-builders r3
     model: claude-opus-5-6
-    durationSec: 810
-    toolCalls: 12
-    modelCalls: 9
-    tokenShare: 0.9
+    durationSec: 821
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec claude/audit-skills-notes r1
     model: claude-opus-5-6
@@ -3222,14 +3240,14 @@ subagents:
     durationSec: 1345
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: general-purpose
     task: Spec claude/resumable-builders r3
     model: claude-opus-5-6
-    durationSec: 811
-    toolCalls: 14
-    modelCalls: 9
-    tokenShare: 0.8
+    durationSec: 816
+    toolCalls: 15
+    modelCalls: 10
+    tokenShare: 1.1
   - type: general-purpose
     task: Spec claude/blog-wrong-lines r1
     model: claude-opus-5-6
@@ -3369,7 +3387,7 @@ subagents:
     durationSec: 384
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.3
+    tokenShare: 0.2
   - type: workflow-subagent
     task: build claude/blog-feed-keeps-place
     model: claude-sonnet-5-6
@@ -3404,7 +3422,7 @@ subagents:
     durationSec: 708
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Spec claude/audit-skills-notes r1
     model: claude-opus-5-6
@@ -3460,7 +3478,7 @@ subagents:
     durationSec: 400
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 0.3
+    tokenShare: 0.2
   - type: workflow-subagent
     task: Standards claude/log-review-catches r1
     model: claude-opus-5-6
@@ -3523,21 +3541,21 @@ subagents:
     durationSec: 347
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.3
+    tokenShare: 0.2
   - type: workflow-subagent
     task: Spec claude/digest-archive-redirect r1
     model: claude-opus-5-6
     durationSec: 1156
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: "triage #4327"
     model: claude-sonnet-5-6
     durationSec: 632
     toolCalls: 37
     modelCalls: 18
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: workflow-subagent
     task: "triage #4330"
     model: claude-sonnet-5-6
@@ -3572,14 +3590,14 @@ subagents:
     durationSec: 300
     toolCalls: 53
     modelCalls: 38
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: workflow-subagent
     task: "triage #4337"
     model: claude-sonnet-5-6
     durationSec: 342
     toolCalls: 53
     modelCalls: 36
-    tokenShare: 3
+    tokenShare: 2.9
   - type: workflow-subagent
     task: "triage #4343"
     model: claude-sonnet-5-6
@@ -3593,7 +3611,7 @@ subagents:
     durationSec: 255
     toolCalls: 47
     modelCalls: 30
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4303"
     model: claude-sonnet-5-6
@@ -3614,7 +3632,7 @@ subagents:
     durationSec: 294
     toolCalls: 54
     modelCalls: 37
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: "triage #4329"
     model: claude-sonnet-5-6
@@ -3670,7 +3688,7 @@ subagents:
     durationSec: 80
     toolCalls: 14
     modelCalls: 6
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: workflow-subagent
     task: build claude/resumable-builders
     model: claude-sonnet-5-6
@@ -3733,14 +3751,14 @@ subagents:
     durationSec: 26
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.3
+    tokenShare: 0.2
   - type: workflow-subagent
     task: probe 3
     model: claude-sonnet-5-6
     durationSec: 24
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.3
+    tokenShare: 0.2
 gitBranch: claude/laughing-thompson-45a0x8
 entrypoint: remote_mobile
 cliVersion: 2.1.358
