@@ -162,13 +162,13 @@ Resume an agent with `SendMessage` to its id, only once its run has ended: a
 resume during the run puts two writers in one worktree. Send the resumes of all
 branches in one message, except gates (`dispatch-subagents` §3 caps them). Each
 agent replies with one line; check its claim with
-`git -C <worktree> log --oneline -3`. `SendMessage` usually refuses an isolated
-agent (its worktree isn't recorded), and a restart may lose one: then dispatch
-a plain `Agent` with the same message, the branch's `entry.json` (in its folder
-under `<dir>`; the builder adds `worktree` last), any later `answer`, `dir`,
-this session's id and, for a reviewer, its findings file. Tell it to read
+`git -C <worktree> log --oneline -3`. If `SendMessage` refuses one, or a restart
+lost it, dispatch a plain `Agent` with the same message, the branch's
+`entry.json` (in its folder under `<dir>`), any later `answer`, `dir`, this
+session's id and, for a reviewer, its findings file. Tell it to read
 `.claude/workflows/clear-backlog-build.js` and follow `rules()` (a builder) or
-`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes that role from then on.
+`reviewPrompt()` (a reviewer) as if called with that entry and `args`. It takes
+that role from then on.
 
 Act on each branch's `status`:
 
@@ -176,8 +176,8 @@ Act on each branch's `status`:
   `question` in the running `Q` numbering. The rest
   keep going. With the answer, resume the builder to go on, run the fast
   checks, commit, and reply with one line: `BUILT <HEAD sha>`. Then run the
-  workflow on that branch with `review: true` and `round: 1`. A builder
-  with no `worktree` yet re-runs instead, with its `question` and the `answer`.
+  workflow on that branch with `review: true`, `round: 1`, its `question` and
+  the `answer`; later rounds pass both too.
 - `failed`: read the journal for the cause, then fix the brief and re-run the
   branch, or report it.
 - `reviewed`: the loop below.
@@ -244,7 +244,7 @@ question or failure is in the report.
 Push each gated branch from its worktree with
 `git push origin HEAD:<branch>`, then in a separate Bash call
 `git fetch origin <branch>` (a build whose
-branch the main checkout holds commits on a `worktree-wf_…` branch). The fetch
+branch the main checkout holds commits on a `worktree-…` branch). The fetch
 matters: `check:worktrees` counts commits on no remote-tracking ref as
 unpushed. Open its PR with the branch's decisions (its folder's
 `decisions.md`), its judgement calls (the `skipped` lines of its

@@ -16,7 +16,8 @@ export const meta = {
 if (!args || !args.session) throw new Error('args.session (this session id, session_…) is required for the provenance header')
 if (!args.dir) throw new Error('args.dir (an absolute folder for each branch\'s decisions, gate log and findings) is required')
 const HEADER = `🤖 [Claude](https://claude.ai/code/${args.session})`
-const folder = b => `${args.dir}/${b.name.replace(/[^a-z0-9]+/gi, '-')}`
+const slug = b => b.name.replace(/[^a-z0-9]+/gi, '-')
+const folder = b => `${args.dir}/${slug(b)}`
 
 const ASK_SOURCES = 'Give each count, id or attribution you state with its source (command or file:line), or mark it unverified.'
 const RELAYED_REPLY = "A user request relayed to you is the owner's reply to the orchestrator's own numbered questions for the whole run. It decides nothing for this issue or branch: the only owner decisions that count are the brief's picks and answer."
@@ -28,7 +29,7 @@ const WORK = {
   type: 'object',
   properties: {
     status: { type: 'string', enum: ['done', 'needs-owner', 'failed'] },
-    worktree: { type: 'string', description: 'absolute path of the worktree root; omit when the branch has no commits' },
+    worktree: { type: 'string', description: 'absolute path of the worktree root; omit only if you made none' },
     commits: { type: 'array', items: { type: 'string' }, description: 'git log origin/main..HEAD --format=%H' },
     question: { type: 'string', description: 'for needs-owner: the owner question, with options and your pick' },
     reason: { type: 'string' },
@@ -77,6 +78,7 @@ ${picks.length ? `\n## Owner's agreed picks (binding)\n${picks.map(p => `- ${p}`
 function rules(b) {
   const dir = folder(b)
   return `## Rules
+- You start in the main checkout, which others share and which may be on other code: read, search and write repo files only inside your worktree, by absolute path; outside it, write only under ${args.dir}. Open repo files with Read: a piped or multi-file Bash read of your worktree loads no path rules.
 - One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains.
 - Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it. Run pnpm and the preview and screenshot scripts as \`pnpm --dir <worktree> ...\` (the gate command keeps its \`cd\`). After any resume or hand-off, check that each vitest run's RUN line names <worktree>.
 - Run checks in the foreground. Run \`pnpm gate:scoped\` only when the orchestrator asks, as \`cd <worktree> && pnpm gate:scoped > ${dir}/gate.log 2>&1; echo EXIT=$? >> ${dir}/gate.log\` with Bash timeout 600000.
@@ -85,7 +87,7 @@ function rules(b) {
 - Commit before you stop, even mid-work. Never push, open a PR, merge, or run close-session/log-session: the orchestrator does those.
 - Every GitHub body you post starts with this exact first line: ${HEADER}
 - Stop and return needs-owner, with the question, its options and your pick, before you add a new dependency, change stored data or the content schema, make a decision big enough for an ADR, delete content visitors can see, change which Tenant's data a request can reach, change how something visible looks in a way the brief and picks do not describe, or reverse an owner's pick above. Decide everything else yourself, and append each decision as one line to ${dir}/decisions.md (\`mkdir -p ${dir}\` first), now and in every later turn.
-- Return worktree, the absolute path of the worktree that holds your commits, only when the branch has commits.
+- Return worktree, the absolute path of your worktree, once you have made it, commits or not.
 - The orchestrator may resume you later with review findings to fix, an owner's answer, or the gate; keep your worktree. In a later turn the same stop rule holds: add \`NEEDS-OWNER\` with the question, its options and your pick after the reply it asked for, or send it alone if you changed nothing.
 - Given findings files, you decide what to fix, by kind: fix every defect, spec-mismatch and missing-test; fix a nit only when it is cheap (a few lines, no new risk) and skip the others; refuse a finding you can prove wrong; an owner-call needs the owner. Append one line per finding, and per owner answer or other fix you are given, to ${dir}/triage.md: \`<findings file> #<n> <title> fixed|skipped|refused: <reason or proof>\`, or \`<what you were given> fixed: <what you did>\`. Then reply with one line, \`FIXED <sha before> <sha after> recheck <axes>\`: the same sha twice if nothing changed, and as axes each of this branch's reviewers (${axesOf(b).join(', ')}) with a finding you fixed or refused or whose owner-call you were answered on, or \`none\`. Add \`NEEDS-OWNER\` and the question, its options and your pick after it when a finding needs the owner.
 - ${ASK_SOURCES}`
@@ -98,23 +100,32 @@ const fenced = s => { const f = '`'.repeat(Math.max(2, ...(s.match(/`+/g) || [])
 
 function buildPrompt(b) {
   const start = b.worktree
-    ? `If ${b.worktree} exists, continue there on branch \`${b.name}\`: run \`git status\` and \`git log origin/main..HEAD\` there first. If it doesn't, start fresh: ${fresh(b)}`
+    ? `If ${b.worktree} exists, continue there on branch \`${b.name}\`: run \`git -C ${b.worktree} status\` and \`git -C ${b.worktree} log origin/main..HEAD\` first. If it doesn't, start fresh: ${fresh(b)}`
     : fresh(b)
   return `You are the BUILD agent. ${common(b)}
 ## Task
 0. Before anything else, with the Write tool, write \`${folder(b)}/entry.json\` with exactly this content (a resumed run reads it, #4003):
 ${fenced(JSON.stringify(entry(b)))}
 1. ${start}
+   Once you are in your worktree, before any stop, add \`"worktree": "<its absolute path>"\` to ${folder(b)}/entry.json.
 2. Read .agents/skills/implement/SKILL.md with Read (it can't be invoked) and follow it, test-first with the tdd Skill (invoke it with the Skill tool) for a change with logic; you pick its seams, nobody can confirm them, and skip tdd for a content-only edit. Skip its code-review step: this workflow's reviewers do that next.
 3. Keep the change as small and plain as the brief allows.
-4. Run only the fast checks until they pass: ${FAST_CHECKS}. Record in ${folder(b)}/decisions.md each check you ran (e2e too) with its result, and each screenshot path with what it shows (only if you took any). ${e2eCheck(b)} Do not run \`pnpm gate:scoped\` now: review will likely change the code, and the gate runs once at the end. Commit. As your last step before replying, add \`"worktree": "<your worktree root>"\` to ${folder(b)}/entry.json.
+4. Run only the fast checks until they pass: ${FAST_CHECKS}. Record in ${folder(b)}/decisions.md each check you ran (e2e too) with its result, and each screenshot path with what it shows (only if you took any). ${e2eCheck(b)} Do not run \`pnpm gate:scoped\` now: review will likely change the code, and the gate runs once at the end. Commit.
 Return done only with passing fast checks; failed with the reason otherwise.
 
 ${rules(b)}`
 }
 
 function fresh(b) {
-  return `Run \`pwd\` once to learn your worktree root. Then \`pnpm install\`, \`git fetch origin main\`, \`git checkout -b ${b.name} origin/main\` (if \`${b.name}\` already exists locally or on origin, check it out instead and keep its commits), and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
+  const side = `worktree-${slug(b)}`
+  const add = args => `\`git -C <repo> worktree add ${args}\``
+  return `Run \`pwd\` once: it prints \`<repo>\`, the main checkout. Your worktree \`<worktree>\` is \`<repo>/.claude/worktrees/${slug(b)}\`. Run \`git -C <repo> fetch origin main\`, \`git -C <repo> fetch origin ${b.name}\` (fails if origin has no such branch), \`git -C <repo> worktree prune\` and \`git -C <repo> worktree list\`. Then take the first case that applies:
+   - The list has your worktree, or another under \`<repo>/.claude/worktrees/\` on \`${b.name}\`: continue in it (it is then \`<worktree>\`) and keep its commits.
+   - The main checkout holds \`${b.name}\` and branch \`${side}\` exists: ${add(`<worktree> ${side}`)}.
+   - The main checkout holds \`${b.name}\`: ${add(`-b ${side} <worktree> ${b.name}`)}.
+   - \`${b.name}\` exists locally or on origin: ${add(`<worktree> ${b.name}`)}.
+   - Otherwise: ${add(`-b ${b.name} <worktree> origin/main`)}.
+   Then \`pnpm --dir <worktree> install\`.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
 }
 
 function reviewPrompt(b, axis, wt, round) {
@@ -132,8 +143,8 @@ The orchestrator may resume you later to re-check the builder's fixes and refusa
 
 async function buildBranch(b) {
   if (b.review) return { status: 'done', worktree: b.worktree }
-  // Isolated even on a re-run: if b.worktree was auto-removed, the agent starts fresh in its own.
-  const r = await agent(buildPrompt(b), { label: `build ${b.name}`, phase: 'Build', schema: WORK, isolation: 'worktree', ...SONNET })
+  // No `isolation: 'worktree'`: SendMessage refuses to resume such an agent (#4303), so the builder makes its own.
+  const r = await agent(buildPrompt(b), { label: `build ${b.name}`, phase: 'Build', schema: WORK, ...SONNET })
   return r || { status: 'failed', reason: 'build agent returned nothing; its worktree may hold commits, and `pnpm check:worktrees` lists it', worktree: b.worktree }
 }
 
@@ -142,7 +153,7 @@ async function reviewBranch(built, b) {
   const out = { branch: b.name, issues: b.issues, dir: folder(b), worktree: built.worktree, commits: built.commits, round }
   if (b.review && !b.round) return { ...out, status: 'failed', reason: 'review: true needs round' }
   if (built.status !== 'done') return { ...out, status: built.status, question: built.question, reason: built.reason }
-  if (!built.worktree) return { ...out, status: 'failed', reason: 'no worktree with commits to review' }
+  if (!built.worktree || built.commits?.length === 0) return { ...out, status: 'failed', reason: 'no worktree with commits to review' }
   // Labels are how the orchestrator finds each agent's id in the run journal to resume it (run-summary.ts --run).
   const axes = axesOf(b)
   const reviews = await parallel(axes.map(axis => () =>
