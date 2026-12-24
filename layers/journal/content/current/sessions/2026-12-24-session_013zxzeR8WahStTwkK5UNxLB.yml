@@ -1,0 +1,220 @@
+schemaVersion: 1
+session: session_013zxzeR8WahStTwkK5UNxLB
+startedAt: 2026-12-24T17:05:32Z
+endedAt: 2026-12-24T17:12:45Z
+kind: autonomous
+goal: Scheduled harvest of the week's ideas and learnings into Seedlings
+status: completed
+outcome: "Three Journal Seedlings filed (#4370, #4371, #4372); 33 other clusters dropped, one waiting"
+summary: "Scheduled harvest Routine, no human prompt; all work agent-initiated under the harvest Skill. Extracted 82 entries (70 ideas, 12 learnings) from 23 sessions, read the whole list and the 665-line digest, and put every entry in 37 clusters. Three product clusters passed every test and each survived a read-only refuter: the archived Journal page's 1000-log cap with no way to older logs (#4370), the Digest pager that stops at the current/archived boundary plus its bare missing-page text (#4371), and raw 'see: slug' text in Friction Ledger rows (#4372). One cluster passed and waits (Blog skip-to-posts link). The other 33 were dropped as built, filed, rejected by rulings or issues, Ledger-owned, one-off or not simplifying; several 'built' or 'filed' drops (history page, Midden prev/next, Tinkerfund sold-out) rest on earlier harvest runs' digest lines and issue titles, not on a fresh code read. check-clusters, check-body and check-posted passed; posted with gh api. Three were filed, so no retro Seedling; retro candidates (list read cost, gh api body path refusal) sit in existing Ledger entries (harvest-list-read-cost, gh-api-body-path-refused-by-provenance-guard). Dropped clusters - - Journal wording nits - dropped worth - Journal history essay ends 11 November - dropped unbuilt - Journal newcomer framing and frictions timeline - dropped unfiled - Journal Skill page detail - dropped unfiled - Journal one-visitor features - dropped worth - Blog stories threads and index ideas - dropped unfiled - Blog month headings - dropped unfiled - Blog small copy and layout - dropped worth - Atlas phone and dial ideas - dropped unrejected - Atlas prose slips - dropped unfiled - Marquee Captain Marvel claim - dropped unfiled - Midden prev next report links - dropped unbuilt - Midden report glosses - dropped unfiled - Tinkerfund sold-out controls - dropped unfiled - Glass Box right-now card - dropped unrejected - Blog digest link 404 after sweep - dropped unfiled - Single-session workflow learnings - dropped worth - Harvest check-body placeholder regex - dropped worth - Fact-check re-sign and published-post edit - dropped ledger - Visitor false-finding notes - dropped unfiled - Ledger prune keeps accepted entries - dropped unfiled - Prune trial and ledger tooling ideas - dropped simplifying - Glass Box update tooling - dropped simplifying - Visitor-loop report tooling - dropped simplifying - Commit-msg hook reporting - dropped simplifying - Glass Box logo test and PR label rules - dropped simplifying - Gate check for future publishedAt - dropped unrejected - Branch scan and Seedling digest - dropped simplifying No retro candidate was refuted; none was filed."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled run itself
+  - name: dispatch-subagents
+    reason: briefed three read-only refuters
+  - name: retro
+    reason: step 6 read; three filed so no retro Seedling
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch before reading docs/agents/git-conventions.md, which CLAUDE.md requires first; a hook reminded me after the call.
+    solution: Read the doc when the harvest step names git fetch; the Skill could name it beside the Unbuilt test.
+    severity: nit
+  - description: 'SHELL-READ-DETECTION: cat docs/agents/issue-tracker.md | head -80; grep -n -i "area" -A12 docs/agents/triage-labels.md; I read only the area part of docs/agents/triage-labels.md, though CLAUDE.md and harvest step 5 say to read it, and the issue-tracker through head.'
+    solution: Read both docs whole with the Read tool before the first filing, as step 5 says.
+    severity: moderate
+  - description: First three gh api posts were blocked by the provenance guard because the body path used a shell variable; redone with a literal absolute path.
+    solution: The harvest Skill step 5 could say the -F body path must be literal (already a Ledger entry).
+    severity: minor
+  - description: Several drops (history page, Midden prev/next, Tinkerfund sold-out, Captain Marvel) rested on earlier runs' digest lines or issue titles, not a fresh code read, against the Unbuilt test.
+    solution: Grep each dropped cluster's component before dropping on unbuilt; a one-line grep per cluster is cheap.
+    severity: moderate
+  - description: Reading the 108-line list and 665-line digest in pages cost about 60,000 tokens before any cluster was checked.
+    solution: Already held by Ledger entry harvest-list-read-cost.
+    severity: minor
+durationSec: 433
+models:
+  claude-sonnet-5-5: 79
+toolCounts:
+  Bash: 32
+  Read: 6
+  Agent: 3
+  ReadNotifications: 1
+  Skill: 2
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on each Seedling body
+      - path: .claude/rules/adr-0003.md
+        value: confirmed
+        why: "agreed: filed issues only, no PR"
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes to main, not a branch
+      - path: .claude/rules/adr-0027.md
+        value: confirmed
+        why: "agreed: checked trial territory first"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/github-integration.md
+  - by: Explore
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0013.md
+        via: hint
+    reported: []
+  - by: Explore
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: Explore
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+subagents:
+  - type: Explore
+    task: Refute archived cap claim
+    durationSec: 42
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 8.5
+  - type: Explore
+    task: Refute digest pager claim
+    durationSec: 22
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 4.7
+  - type: Explore
+    task: Refute frictions slugs claim
+    durationSec: 23
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 4.4
+gitBranch: claude/eager-cerf-dedp0k
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: harvest
+landedBy: Stop
