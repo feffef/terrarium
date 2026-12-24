@@ -8,7 +8,7 @@
 //   [--scorecard <scorecard.json>] [--today YYYY-MM-DD]
 //   Edits `layers/journal/content/current/skills/*.yml` in place and prints
 //   each removed entry. `--scorecard` also lists each `behaviourChecks` Skill
-//   a run script left without a note of today. `--today` replays a past run.
+//   with no note of today. `--today` replays a past run.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isMap, isSeq, parseDocument } from 'yaml'
