@@ -19,7 +19,6 @@ import {
   FALLBACK_MODEL,
   hasProvenanceFooter,
   isKnownModelName,
-  KNOWN_MODEL_NAMES,
   provenanceFooter,
   reconstructFooterValues,
   sessionUrlFor,
@@ -30,10 +29,9 @@ import { runTsx } from '../support/run-script.ts'
 
 const scriptPath = resolve(dirname(fileURLToPath(import.meta.url)), '../../scripts/session/commit-trailer.ts')
 
-// A known-good model name (an allowlisted `KNOWN_MODEL_NAMES` entry) so the
-// existing-footer fixtures below only exercise the axis each test is about
-// (session id vs. model name) — see the `model-name allowlist (issue #797)`
-// describe block for the allowlist-specific fixtures.
+// A known-good model name, so the existing-footer fixtures below only exercise
+// the axis each test is about (session id vs. model name) — see the `model-name
+// check (issue #797)` describe block for the model-name fixtures.
 const FOOTERED = [
   'a real commit subject',
   '',
@@ -129,15 +127,13 @@ describe('computeFooterAction() — the decision matrix', () => {
   })
 })
 
-describe('model-name allowlist (issue #797)', () => {
-  it('isKnownModelName accepts every KNOWN_MODEL_NAMES entry and the generic FALLBACK_MODEL', () => {
-    for (const name of KNOWN_MODEL_NAMES) {
-      expect(isKnownModelName(name)).toBe(true)
-    }
-    expect(isKnownModelName(FALLBACK_MODEL)).toBe(true)
-  })
+describe('model-name check (issue #797)', () => {
+  it.each(['Claude Opus 5', 'Claude Haiku 4.5', 'Claude Sonnet 5.6', 'Claude Fable 5.2', 'Claude Opus 6', FALLBACK_MODEL])(
+    'isKnownModelName accepts %s',
+    (name) => expect(isKnownModelName(name)).toBe(true),
+  )
 
-  it.each(['Claude Opus 5.5', 'Claude Sonnet 5.5', 'Claude Haiku 5.5', 'Claude Fable 5.1'])(
+  it.each(['Claude Opus 5.5', 'Claude Sonnet 5.5', 'Claude Haiku 5.5', 'Claude Fable 5.1', 'Claude Sonnet 5.6'])(
     'leaves a harness-reminder trailer naming %s exactly as written (issue #1652)',
     (name) => {
       const reminder = `subject\n\nCo-Authored-By: ${name} <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_ABC`
@@ -145,9 +141,10 @@ describe('model-name allowlist (issue #797)', () => {
     },
   )
 
-  it('isKnownModelName rejects an unrecognized model name', () => {
-    expect(isKnownModelName('Claude Nonexistent 9')).toBe(false)
-  })
+  it.each(['Claude Nonexistent 9', 'Claude Opus 4.8', 'Claude Sonnet 4.5', 'Claude Opus', 'claude-opus-5-6', 'Claude Opus 5.6 (1M context)'])(
+    'isKnownModelName rejects %s',
+    (name) => expect(isKnownModelName(name)).toBe(false),
+  )
 
   it('computeFooterAction no-ops when the Co-Authored-By model name is already known and the session id matches', () => {
     expect(computeFooterAction(FOOTERED, 'https://claude.ai/code/session_ABC', 'Claude')).toEqual({ action: 'noop' })

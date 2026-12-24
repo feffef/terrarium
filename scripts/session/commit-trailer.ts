@@ -23,7 +23,7 @@
 // `Co-Authored-By:` line's model name: it was previously matched loosely (any
 // name, pinned only to the `noreply@anthropic.com` address), so a wrong model
 // name never got caught mechanically. `computeFooterAction` now also compares
-// the existing name against `KNOWN_MODEL_NAMES` and, on a miss, corrects that
+// the existing name with `isKnownModelName` and, on a miss, corrects that
 // line too — the same auto-correct treatment (never a hard commit failure) the
 // session-id mismatch above already gets, generalized so a `correct` action can
 // carry either or both trailer lines.
@@ -60,28 +60,14 @@ import {
  *  The trailer still needs a value (ADR-0017). */
 export const FALLBACK_MODEL = 'Claude'
 
-/** The current Claude model family display names a `Co-Authored-By:` line is
- *  expected to name (issue #797) — the single named list a future model
- *  release updates, rather than a literal buried inside the validation logic.
- *  Sourced from this harness's own commit-footer template; keep in sync with
- *  it as new models ship. `isKnownModelName` also accepts `FALLBACK_MODEL`
- *  itself, since that's this file's own legitimate stand-in when no transcript
- *  is available to name a specific model. */
-export const KNOWN_MODEL_NAMES: readonly string[] = [
-  'Claude Opus 5',
-  'Claude Sonnet 5',
-  'Claude Fable 5',
-  'Claude Haiku 4.5',
-  'Claude Opus 5.5',
-  'Claude Sonnet 5.5',
-  'Claude Haiku 5.5',
-  'Claude Fable 5.1',
-]
+/** A current-generation display name (#797), matched by shape: a list of names
+ *  went stale at each release, and the hook then replaced correct ones. */
+const MODEL_NAME = /^Claude (?:(?:Opus|Sonnet|Haiku|Fable) [5-9](?:\.\d+)?|Haiku 4\.5)$/
 
-/** True when `name` is a recognized `Co-Authored-By:` model name — a
- *  `KNOWN_MODEL_NAMES` entry, or the generic `FALLBACK_MODEL`. */
+/** True when `name` is a recognized `Co-Authored-By:` model name, or the
+ *  generic `FALLBACK_MODEL` this file writes when no transcript names a model. */
 export function isKnownModelName(name: string): boolean {
-  return name === FALLBACK_MODEL || KNOWN_MODEL_NAMES.includes(name)
+  return name === FALLBACK_MODEL || MODEL_NAME.test(name)
 }
 
 /** The `Co-Authored-By:` half of the ADR-0017 footer — matched loosely (any
@@ -92,7 +78,7 @@ export function isKnownModelName(name: string): boolean {
 const COAUTHOR_LINE = /^Co-Authored-By:.*<noreply@anthropic\.com>/m
 
 /** The model name a `Co-Authored-By:` line names, or `null` if `text` carries
- *  none — the extraction half of the issue #797 allowlist check, mirroring
+ *  none — the extraction half of the issue #797 model-name check, mirroring
  *  `trailerSessionId`'s shape for the session half. */
 function coAuthorModelName(text: string): string | null {
   const match = text.match(/^Co-Authored-By:\s*(.+?)\s*<noreply@anthropic\.com>/m)
@@ -190,7 +176,7 @@ export type FooterAction =
  *  never a false-positive rewrite.
  *
  *  Issue #797 adds the same treatment for the `Co-Authored-By:` line's model
- *  name: an existing name not in `KNOWN_MODEL_NAMES` also earns a `correct`,
+ *  name: an existing name `isKnownModelName` rejects also earns a `correct`,
  *  replaced with `modelName` (the resolved ground truth, same as the append
  *  path uses). Both checks run independently and their corrected lines are
  *  combined into one `correct` action when both fire, so a footer wrong on
