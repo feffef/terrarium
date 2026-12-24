@@ -43,7 +43,8 @@ is ruled in or out.
 If the data file's "Changes" list touches `SKILL.md`, read the current
 `SKILL.md` and the Inventory entry's `gist` and `role`
 (`layers/journal/content/current/skills/<name>.yml`); report "role/gist current"
-or "stale: <replacement>", within the `role` limits in `SKILL.md` step 5.
+or "stale: <replacement>", within the `role` limits in
+`.agents/skills/audit-skills/SKILL.md` step 5.
 
 Report every new finding labelled silent failure or missed invocation, with
 its session ids, quoted evidence, what the Skill promised against what
@@ -63,7 +64,10 @@ next audit's depth target.
 
 Report in under 600 words plus 200 per finding, plus the idea. Give every
 count, id or attribution its source (command or file:line), or mark it
-unverified. Write your draft observation note (`SKILL.md` step 5), 450–470
-words without a `Next focus:` line, to `note-<skill>.txt` in your scratchpad subfolder, and check it with
-`wc -w`, the count `append-note.ts` uses. Your report stays short (findings,
-idea, `Focus:` line) plus that file's path.
+unverified. Write your draft observation note (what
+`.agents/skills/audit-skills/SKILL.md` step 5 asks of one), 450–470 words
+without a `Next focus:` line, opening with one verdict per Watch for item if you
+have any and citing sessions by full id, to `note-<skill>.txt` in your
+scratchpad subfolder, and check it with `wc -w`, the count `append-note.ts`
+uses. Your report stays short (findings, idea, `Focus:` line) plus that file's
+path.
