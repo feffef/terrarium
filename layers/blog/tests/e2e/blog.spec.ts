@@ -544,7 +544,7 @@ describe('blog Tenant', async () => {
   // The reader's place in a feed (#4328).
   describe('the feed keeps the reader\'s place', () => {
     const scrollY = async (page: Page) => (await page.evaluate('window.scrollY')) as number
-    const lineTop = (page: Page) => page.locator('.feed-filter').evaluate((el) => el.getBoundingClientRect().top)
+    const topOf = (page: Page, selector: string) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top)
     const hidden = (page: Page) => page.locator('.feed > li:not(.feed-month):not(:visible)').count()
     // Clicks without Playwright scrolling the target into view first.
     const clickInPlace = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => (el as HTMLElement).click())
@@ -570,12 +570,25 @@ describe('blog Tenant', async () => {
         const tag = await topTag(page)
         await page.locator('.feed > li:visible .tag-chip', { hasText: new RegExp(`^${tag}$`) }).last().click()
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
-        await expect.poll(async () => Math.abs(await lineTop(page))).toBeLessThan(2)
+        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
         // Clearing from far down jumps to the top of the feed.
         await page.evaluate('window.scrollBy(0, 900)')
         await clickInPlace(page, allChip)
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
-        await expect.poll(async () => Math.abs(await page.locator('.landing-feed').evaluate((el) => el.getBoundingClientRect().top))).toBeLessThan(2)
+        await expect.poll(async () => Math.abs(await topOf(page, '.landing-feed'))).toBeLessThan(2)
+      })
+    })
+
+    it('jumps to the line when it is below the window', async () => {
+      await withFeed('/t/blog', async (page) => {
+        // Narrow: the tag directory stacks above the feed.
+        await page.setViewportSize({ width: 390, height: 500 })
+        const tag = await topTag(page)
+        await page.locator('.net-tags--narrow summary').click()
+        expect(await topOf(page, '.landing-feed')).toBeGreaterThan(500)
+        await clickInPlace(page, `.net-tags--narrow a.tag-chip[href="/t/blog?tag=${tag}"]`)
+        await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
+        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
       })
     })
 
@@ -600,7 +613,7 @@ describe('blog Tenant', async () => {
         await page.goBack()
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
         await page.waitForTimeout(300)
-        expect(await lineTop(page)).toBeLessThan(-100)
+        expect(await topOf(page, '.feed-filter')).toBeLessThan(-100)
         await page.goForward()
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(0)
         await page.waitForTimeout(300)

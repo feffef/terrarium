@@ -10,23 +10,23 @@ export function useBlogFeedPlace(feed: Readonly<Ref<HTMLElement | null>>) {
 
   // Kept per history entry: Back, Forward and reload find the mark, a fresh
   // visit has none. Returns whether the entry is new.
-  function visit(): boolean {
-    const kept = history.state?.blogFeed as { showAll: boolean } | undefined
-    showAllPosts.value = kept?.showAll ?? false
-    if (!kept) keep()
-    return !kept
+  function enterHistoryEntry(): boolean {
+    const kept: boolean | undefined = history.state?.blogShowAll
+    showAllPosts.value = kept ?? false
+    if (kept === undefined) keep()
+    return kept === undefined
   }
   function keep() {
-    history.replaceState({ ...history.state, blogFeed: { showAll: showAllPosts.value } }, '')
+    history.replaceState({ ...history.state, blogShowAll: showAllPosts.value }, '')
   }
 
   // Not in setup: the server can't know the mark, so hydration would mismatch.
-  onMounted(visit)
+  onMounted(enterHistoryEntry)
 
   // A query change keeps this page mounted and the scroll position, so a newly
   // chosen tag can look like it did nothing.
   watch([() => route.fullPath, () => route.query.tag], async ([, tag], [, oldTag]) => {
-    if (!visit() || tag === oldTag) return
+    if (!enterHistoryEntry() || tag === oldTag) return
     await nextTick()
     const top = feed.value?.getBoundingClientRect().top
     if (top !== undefined && (top < 0 || top >= window.innerHeight)) feed.value?.scrollIntoView()
@@ -37,7 +37,7 @@ export function useBlogFeedPlace(feed: Readonly<Ref<HTMLElement | null>>) {
     showAllPosts.value = true
     keep()
     await nextTick()
-    feed.value?.querySelectorAll('.feed > li:not(.feed-month)')[BLOG_POSTS_VISIBLE]?.querySelector('a')?.focus()
+    feed.value?.querySelectorAll<HTMLElement>('.post-link')[BLOG_POSTS_VISIBLE]?.focus()
   }
 
   return { showAllPosts, showAll }
