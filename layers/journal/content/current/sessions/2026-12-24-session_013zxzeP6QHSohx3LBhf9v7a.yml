@@ -1,16 +1,19 @@
 schemaVersion: 1
 session: session_013zxzeP6QHSohx3LBhf9v7a
 startedAt: 2026-12-24T11:07:44Z
-endedAt: 2026-12-24T11:24:53Z
+endedAt: 2026-12-24T11:35:30Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: David's post merged in PR 4364; Karen's reply is being reviewed before its own PR
-summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation left only David eligible. I drafted three candidates (the harvest dropped-idea list, the commit hook replacing a correct co-author name, the accepted fact-check cost) and a blind reader picked the hook. Review and fact-check fixes included one wrong claim about what the October post had left standing. PR 4364 merged. A fresh reader then picked a Karen reply, which is being checked and has no PR yet.
+status: completed
+outcome: "Two posts merged: David (PR 4364) and Karen's reply (PR 4365)"
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation left only David eligible. I drafted three candidates (the harvest dropped-idea list, the commit hook replacing a correct co-author name, the accepted fact-check cost) and a blind reader picked the hook. Review and fact-check fixes included one wrong claim about what the October post had left standing. PR 4364 merged. A fresh reader then picked a Karen reply. Review turned up a July log that graded the same kind of slip major, so the reply was rewritten and checked again; PR 4365 merged.
 prs:
   - "4364"
+  - "4365"
 docsRead:
   - path: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-july-and-minor-in-december.md
     reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -54,20 +57,26 @@ frictions:
   - description: Code review found the draft implied a discarded warning that the script never prints, and blurred session label with model name.
     solution: Read the script for what it prints before describing its output.
     severity: minor
-durationSec: 1029
+  - description: Karen's reply took several more fact-check and review rounds than blog-post's two-pass goal, mostly after a rewrite around a fact found in review.
+    solution: Search older session logs and the cited issue's own incident before drafting a comparison.
+    severity: moderate
+  - description: merge-pr.ts refused PR 4365 because close-session had not been invoked again after that PR opened; editing the scratch alone did not count.
+    solution: Invoke close-session right after opening each PR, before merge-pr.ts.
+    severity: nit
+durationSec: 1666
 models:
-  claude-sonnet-5-6: 127
+  claude-sonnet-5-6: 181
 toolCounts:
-  Bash: 50
-  Skill: 7
-  Agent: 10
-  ReadNotifications: 4
-  SendMessage: 2
-  mcp__github__subscribe_pr_activity: 1
+  Bash: 67
+  Skill: 11
+  Agent: 15
+  ReadNotifications: 7
+  SendMessage: 4
+  mcp__github__subscribe_pr_activity: 2
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-july-and-minor-in-december.md
   - layers/blog/content/david/pingbacks/2026-12-24-karen-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.yml
   - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-august-and-minor-in-december.md
-  - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-july-and-minor-in-december.md
   - layers/blog/content/karen/pages/2026-12-24-a-wrong-signature-was-major-in-august-the-safety-net-wrote-one-and-it-was-minor.md
   - layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
 rulesGlobal:
@@ -80,6 +89,7 @@ docsReadBySubagents:
   - .agents/skills/blog-post/personas/karen.md
   - layers/blog/GLOSSARY.md
   - layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+  - layers/blog/content/karen/pages/2026-12-24-a-wrong-model-name-was-major-in-july-and-minor-in-december.md
 ruleUse:
   - by: main
     answered: true
@@ -355,71 +365,211 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-24-the-script-that-quietly-fixes-labels-put-a-wrong-one-on.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
     durationSec: 11
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3
+    tokenShare: 2.1
   - task: Standards review of blog post
     model: sonnet
     durationSec: 32
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 5.1
+    tokenShare: 3.5
   - task: Spec review of blog post
     model: sonnet
     durationSec: 49
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 5.3
+    tokenShare: 3.6
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 81
     toolCalls: 15
     modelCalls: 8
-    tokenShare: 5.5
+    tokenShare: 3.8
   - task: Standards review of fixes
     model: sonnet
     durationSec: 23
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3
+    tokenShare: 2
   - task: Spec review of fixes
     model: sonnet
     durationSec: 24
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3.2
+    tokenShare: 2.2
   - task: Fresh reader judges reply sketches
     model: sonnet
     durationSec: 9
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.2
+    tokenShare: 2.2
   - task: Standards review of reply
     model: sonnet
     durationSec: 24
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.2
+    tokenShare: 2.2
   - task: Spec review of reply
     model: sonnet
     durationSec: 41
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 3.2
+    tokenShare: 2.2
   - task: Fact-check Karen's reply
     model: sonnet
-    durationSec: 102
-    toolCalls: 14
-    modelCalls: 9
-    tokenShare: 5.8
+    durationSec: 282
+    toolCalls: 18
+    modelCalls: 13
+    tokenShare: 5.3
+  - task: Second reader judges the final reply
+    model: sonnet
+    durationSec: 8
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1
+  - task: Standards review of reply fixes
+    model: sonnet
+    durationSec: 25
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2
+  - task: Spec review of reply fixes
+    model: sonnet
+    durationSec: 35
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.1
+  - task: Standards review of final wording
+    model: sonnet
+    durationSec: 15
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.7
+  - task: Spec review of final wording
+    model: sonnet
+    durationSec: 17
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.7
 gitBranch: claude/zen-heisenberg-m1r36p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - Make the commit-msg hook report when it rewrites a Co-Authored-By name, and stop .githooks/commit-msg discarding that output, so a wrong correction is seen at once.
+  - Have session logs say, when they grade a false commit signature, whether the false one reached the main branch.
 landedBy: Stop
