@@ -27,7 +27,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - View state in the URL: the History API, `replaceState` and keeping the router's `history.state` so Back restores it (Atlas and Journal; nearest "File routing", `nuxt-vue/30.file-routing.md`).
-- Keeping a tapped control in place when content around it changes (Atlas; nearest "Responsive layout", `web-standards/15.responsive-layout.md`).
 - Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
 - Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
 
@@ -49,6 +48,7 @@ None now. A claim a run could not fix goes here; each may be true, so a later ru
 
 Decisions agents made (run, review, claim check). Not rules: the owner or a later agent may overrule one with evidence, or drop it once changed content makes it obsolete. Write each here as it is made, with what decided it. Only what the owner settled in a session goes in `owner-decisions.md`; when the owner confirms one of these, move it there.
 - **Focus indicators sits in Web standards at 31, before Scrollable regions and Skip links.** Both build on the ring it explains, and it is one concept (when a ring shows, how it looks, where it goes), so neither keeps a section on it beyond its own ring.
+- **Scroll anchoring sits in Web standards at 17, after Responsive layout.** It is browser layout behaviour shared by the Atlas and the Journal, and one concept with the ways to hold a control where anchoring can't, so no other page keeps a section on it.
 - **Page titles sits in Web standards at 38, not Nuxt & Vue.** Its full reference is WCAG 2.4.2 and Nuxt is only the means.
 - **Skip links sits in Web standards at 34, between Scrollable regions and Web storage.** It is a keyboard-access concept like the focusable scroller, and WCAG 2.4.1 is its own criterion, so ARIA keeps no section on it. ARIA's Where next gives its linting row to the new page, since the page links nothing about linting. The page says which tenants have a skip link without counting them.
 - **UTC timestamps sits in Verification at 65, after Zod refinements.** It builds on a refinement and the gate checks it; Nuxt Content is the other fair Subject, since the column types live there. A fresh reader found the timestamp half of Content validation a second topic. The pingback name rule stays there, since the gate script checks it beside the schemas. Content validation keeps one pointer to the new page.
