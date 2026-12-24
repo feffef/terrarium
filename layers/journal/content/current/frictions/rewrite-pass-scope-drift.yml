@@ -15,6 +15,7 @@ notes: |-
   2026-12-14 design: removed-imperatives script dropped: review round already catches every slip; new script plus prose for a caught nit
   2026-12-15 design: add 'reason' to prune-trial plain-rewrite keep-list dropped: one reason-specific occurrence, review catches it; revisit if reasons drop again
   2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
+  2026-12-24 design: no change dropped: review caught all 7 (all prune-trial runs) before merge, none shipped; review-before-probe saves only a re-probe; revisit if drift ships past review
 occurrences:
   - session: session_013zxzePRnbCWsqizQ7188xC
     date: "2026-12-10"
@@ -46,3 +47,8 @@ occurrences:
     severity: minor
     description: "First rewrite dropped details (error strings, review trigger, list_issues alternative) and a hand-counted line delta went stale; both caught by code-review and cost a follow-up commit, a second review round and gate wait."
     solution: "Diff old and new for dropped details before the first review, and take the line delta from numstat only after the last edit."
+  - session: session_013zxzeNYhYB8FkstFkQdGwx
+    date: "2026-12-23"
+    severity: moderate
+    description: "My first digest rewrite silently narrowed the time-window rule (dropped 'scheduled', allowed italics); review caught it, costing a second review round and probe."
+    solution: "Before committing a prune, list each old rule's covered cases and tick each against the new text."

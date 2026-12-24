@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-10"
     summary: "Claim-check briefs now say a behaviour claim is run, not read from a comment, and human vs agent is settled by the authorship marker (ADR-0017), not the owner login."
 occurrences:
-  - session: session_013zxzeSeVAoqqs6YoWVyhXk
-    date: "2026-12-09"
-    severity: moderate
-    description: "A writer and a claim checker both passed a Watch bullet saying a scrolling box clips its own focus ring; it was false and only a Standards reviewer's doubt led me to test it."
-    solution: "Brief claim checkers to run any browser-behaviour claim in Chromium, and writers to test a mechanism they copy from a code comment before stating it."
   - session: session_013zxzeQks5htGTjjgVMTUhM
     date: "2026-12-10"
     severity: minor

@@ -1,11 +1,13 @@
 name: word-count-methods-disagree
 surface: safe
-summary: "Agents counted a text's words differently from the checker or from each other, so text near a word cap was rewritten after the check disagreed. see: counts-not-tallied (a number written from an estimate)."
+summary: "Agents counted a text's words differently from the checker or from each other, so text near a word cap was rewritten after the check disagreed. see: counts-not-tallied (a number written from an estimate); glassbox-why-bullet-cap-found-at-test."
 cause: "A Skill sets a word cap (Digest prose, audit-skills notes) but names no counting method; the agent, its subagents and the checker (prune-observations, append-note.ts) each count differently, so a text that passes the author's count fails the checker's (245 vs 289 vs 250; seven of 15 notes over 500 by the checker's count) and is rewritten and re-appended. Signals: 'disagreed on prose word count', 'my own word count disagreed with the checker's', 'ran over 500 words by' the checker. see: counts-not-tallied."
 status: open
 related:
   - entry: counts-not-tallied
     rule: That entry is a number written from an estimate or memory; here the counting method differs between agents and the checker.
+  - entry: glassbox-why-bullet-cap-found-at-test
+    rule: The cap is found only when the Glass Box page spec runs; no second count is involved.
 notes: |-
   2026-12-18 design: no change: the append-note half is fixed by b1d080a20; the digest count disagreement is one nit with no refusal
 occurrences:

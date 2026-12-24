@@ -1,0 +1,22 @@
+name: audit-skills-step5-skipped-without-behaviour-check
+summary: "audit-skills runs skipped the summary and grade review for Skills that had runs but no behaviour check. see: skill-step-hand-scripted."
+cause: "audit-skills SKILL.md step 5 asks a summary for every Skill with runs, but Skills with no behaviour check get no subagent report and append-note.ts cannot write a summary without a note, so the run leaves them out. Signals: 'step 5', 'no behaviour check', 'append-note cannot write a summary alone', 'mentionedIn'."
+surface: safe
+status: tracked
+ref: "#4339"
+related:
+  - entry: skill-step-hand-scripted
+    rule: The agent wrote its own script for a missing helper.
+notes: |-
+  2026-12-24 decision: open-already in the third comment of #4339; designed fix: audit-skills SKILL.md step 5 asks a summary and regrade only for Skills in behaviourChecks
+occurrences:
+  - session: session_013zxzeQg47n6nUFfB6TWkRg
+    date: "2026-12-23"
+    severity: minor
+    description: "Skipped part of audit-skills step 5 for Skills with runs but no behaviour check (code-review, grilling, inspect-session and others), writing no summary or grade review."
+    solution: "Either limit step 5's summary rule to behaviour-checked Skills or have the scorecard list the rest with their evidence."
+  - session: session_013zxzeP9qAJd2yZYH4ToRn8
+    date: "2026-12-24"
+    severity: minor
+    description: "audit-skills step 5 summaries skipped for Skills with runs but no behaviour check; append-note cannot write a summary alone."
+    solution: "Let append-note.ts take a summary without a note, or narrow step 5 (commented on #4339)."

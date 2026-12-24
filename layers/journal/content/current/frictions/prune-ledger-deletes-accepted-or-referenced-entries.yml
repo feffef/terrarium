@@ -53,3 +53,8 @@ occurrences:
     severity: moderate
     description: "Skill step 5.3 runs the prune script, which deleted two accepted entries, one tracked entry and four others that survivors cite; I restored seven files, re-added five related links and reran the spec."
     solution: "Fix issue 4119 so the prune skips accepted, tracked and referenced entries; until then the Skill should say to check the deletions before committing."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: minor
+    description: "The ledger prune deleted five entries and left four others naming them, each reworded by hand."
+    solution: "Have prune-friction-ledger.ts drop the dangling see: mention when it deletes an entry."

@@ -20,18 +20,18 @@ fixes:
     date: "2026-10-28"
     summary: "CLAUDE.md says to read a required doc whole if you can, no longer in one Read call: partial reads are encouraged against, not required."
 occurrences:
-  - session: session_013zxzeTERLiCU7Gzxs92yCL
-    date: "2026-12-09"
-    severity: nit
-    description: "I read only the first 80 lines of github-integration.md before my first gh api call, though CLAUDE.md says read it whole."
-    solution: "Read the whole file at once; it is short."
-  - session: session_013zxzeP3n2eGFkdhKiRsKti
-    date: "2026-12-09"
-    severity: minor
-    description: "Filed an issue after reading triage-labels.md only through a head -300 pipe that cut it off, so the doc was not fully read before the GitHub write."
-    solution: "Read each required doc with the Read tool, not a concatenating cat piped through head."
   - session: session_013zxzeQLimocxtVF6X386Ub
     date: "2026-12-11"
     severity: minor
     description: "Post-edit hooks said read ADR-0021, 0004, 0005, 0027 in full; I ran cat piped to wc -l and never read them, then moved on."
     solution: "Read the named ADRs, or skip them knowingly; a piped cat is not a read. Hook could say 'read, not count'."
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    date: "2026-12-23"
+    severity: nit
+    description: "Read only the first 80 lines of github-integration.md before GitHub writes; CLAUDE.md asks to read it whole if possible."
+    solution: "Read it whole before the first gh call."
+  - session: session_013zxzeNYhYB8FkstFkQdGwx
+    date: "2026-12-23"
+    severity: nit
+    description: "Ran gh api issue reads after reading only the head of github-integration.md, though CLAUDE.md asks for it before the first GitHub operation."
+    solution: "Read the doc whole before the first gh call."

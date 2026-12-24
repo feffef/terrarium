@@ -22,26 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeNter5wqDGmhVdEm8z
-    date: "2026-12-09"
-    severity: nit
-    description: "A gh api call passed the body file through a shell variable and the provenance guard blocked it; I resent it with the literal path."
-    solution: "audit-skills step 4 could say to write the body file first and pass its literal absolute path."
-  - session: session_013zxzeP3n2eGFkdhKiRsKti
-    date: "2026-12-09"
-    severity: minor
-    description: "gh api issue create with the body file written in the same command was blocked by the provenance guard; nothing ran, so I rewrote and reran."
-    solution: "github-integration.md says it, but the pointer is easy to miss; a hint at the first gh api write would help."
-  - session: session_013zxzeS92cN1J88D3JpcxMh
-    date: "2026-12-09"
-    severity: nit
-    description: "Wrote the PR body file and ran gh api in one Bash call; the provenance guard blocked it (\"does not exist yet\"), costing one retry."
-    solution: "Write bodies with the Write tool before the gh api call; blog-post step 11 could say so."
-  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
-    date: "2026-12-09"
-    severity: nit
-    description: "The provenance guard blocked gh api twice: body files were fine but I passed the path via a shell variable. Needed a literal absolute path in the same call."
-    solution: "Add 'literal absolute path, no variable' to the -F body=@ line in docs/agents/github-integration.md."
   - session: session_013zxzeSkiiLHBcDvEgeXDhV
     date: "2026-12-10"
     severity: nit
@@ -362,3 +342,38 @@ occurrences:
     severity: minor
     description: "Provenance guard blocked the PR verdict twice, first for a shell-variable body path, then a same-command heredoc file."
     solution: "Write the body with the Write tool and pass its literal path."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: minor
+    description: "Provenance guard refused a gh api call: the body file was written in the same command and its path sat in a shell variable, though github-integration.md says not to."
+    solution: "Write the body in one call and post it with a literal path in the next."
+  - session: session_013zxzeRJ7YLyvNVatrnsn2E
+    date: "2026-12-23"
+    severity: minor
+    description: "The PR body was refused twice by the provenance guard because the body file came from the same or a blocked command."
+    solution: "Read docs/agents/github-integration.md first; write the body file in its own call."
+  - session: session_013zxzePYEJ7kGmepjXNSZZA
+    date: "2026-12-23"
+    severity: nit
+    description: "A PR body written by heredoc in the same command as gh api was blocked twice by the provenance guard."
+    solution: "Write the body with the Write tool first, as the guard's message says."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: nit
+    description: "The provenance guard blocked PR creation because the body path used a shell variable."
+    solution: "Pass a literal absolute path to -F body=@."
+  - session: session_013zxzeT7ZasbCJ8NNAXPUqN
+    date: "2026-12-23"
+    severity: minor
+    description: "Filed five issues with -F body=@$S/file; the provenance guard refused all five, though github-integration.md, just read, says literal paths only."
+    solution: "Write the literal absolute path in gh api body arguments."
+  - session: session_013zxzeRkJdFrXjx3svAjKTn
+    date: "2026-12-23"
+    severity: minor
+    description: "First gh api issue-create used a shell variable in the body path and the provenance guard refused it, so each post was redone with a literal path."
+    solution: "harvest SKILL.md step 5 could say to write the literal absolute path in -F body=@; see ledger entry gh-api-body-path-refused-by-provenance-guard."
+  - session: session_013zxzeP9qAJd2yZYH4ToRn8
+    date: "2026-12-24"
+    severity: minor
+    description: "Provenance guard blocked issue bodies twice: a shell-variable path, then a file written in the same command."
+    solution: "Write the body file first and pass a literal absolute path."

@@ -43,11 +43,6 @@ fixes:
     date: "2026-12-10"
     summary: "harvest digest prints issues closed completed only from the last 30 days (--all for the rest), step 3 runs list-merges-since with --merges-only, and check-clusters accepts only three verified stop forms."
 occurrences:
-  - session: session_013zxzeSsL5jfFiLj8HoFmXk
-    date: "2026-12-09"
-    severity: minor
-    description: "The digest was 1,593 lines (about 8 pages), mostly closed tracker titles, and only a few dozen bore on any cluster; the full read dominated the run's reading cost."
-    solution: "Tracked by open issue #4005; no new fix proposed."
   - session: session_013zxzeT4czDWs8QJwB5Q76J
     date: "2026-12-13"
     severity: nit

@@ -1,8 +1,12 @@
 name: skill-step-hand-scripted
 surface: safe
-summary: A Skill step needed a bulk read or edit that no named script does (or the agent missed the one that exists), so the session hand-wrote a one-off script or loop.
+summary: "A Skill step needed a bulk read or edit that no named script does (or the agent missed the one that exists), so the session hand-wrote a one-off script or loop; see: audit-skills-step5-skipped-without-behaviour-check."
 cause: "Skills whose step handles many issues, observations or ledger rows (harvest, clear-backlog auto-triage, audit-skills) name no script for it, or the script exists but was missed, so the session wrote its own loop (gh api and awk over 18 issue bodies; a fetch of 43 issues' comments with authorship tests; a script appending 14 observations and replacing 14 auditSummary blocks as text). Signals: 'hand loop', 'wrote my own script', 'step names no script', 'one-off script'. PR #4285 (2026-12-22) closed the harvest instance. On 2026-12-23 an audit-skills batch append script failed twice and dropped a note."
-status: open
+status: tracked
+ref: "#4344"
+related:
+  - entry: audit-skills-step5-skipped-without-behaviour-check
+    rule: The step was left undone for Skills with no behaviour check.
 notes: |-
   2026-12-21 design: glassbox-update rotation helper and visitor-loop fill-brief script dispatched; harvest instance stays on #3953
 fixes:
@@ -16,11 +20,6 @@ fixes:
     date: "2026-12-22"
     summary: "harvest digest prints each open Seedling's idea paragraph (#3953)."
 occurrences:
-  - session: session_013zxzeQgQCiMgJ7c2bLvFSe
-    date: "2026-12-09"
-    severity: minor
-    description: "Visitor briefs are long and filled per lens by hand; I wrote a throwaway python filler and passed each visitor a file path instead of pasting the brief."
-    solution: "Ship a fill-brief script in .agents/skills/visitor-loop/scripts/ that writes the three filled briefs."
   - session: session_013zxzeS4bDjXEodLw3g5pqK
     date: "2026-12-11"
     severity: minor
@@ -71,3 +70,8 @@ occurrences:
     severity: moderate
     description: "My batch append script failed midway twice, and the rewritten run silently dropped the visitor-loop note until code review found it."
     solution: "Have the run compare the Skills in behaviourChecks against today's notes before committing."
+  - session: session_013zxzeP9qAJd2yZYH4ToRn8
+    date: "2026-12-24"
+    severity: nit
+    description: "Ad hoc scripts reading the scorecard crashed twice on a guessed field name."
+    solution: "Print the keys first."

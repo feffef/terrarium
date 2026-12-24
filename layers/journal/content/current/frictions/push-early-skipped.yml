@@ -1,0 +1,34 @@
+name: push-early-skipped
+summary: "Agents committed without pushing until the Stop hook flagged the unpushed commits, although pushing early is the rule. see: stop-hook-nag."
+cause: "ADR-0003 says to push the branch early and often, but sessions commit, start a gate or review, and push only when the harness Stop hook names unpushed commits. Signals: 'pushed only when the Stop hook flagged', 'committed but did not push', 'sat unpushed during review'."
+surface: safe
+status: open
+related:
+  - entry: stop-hook-nag
+    rule: The hook asked for a push while checks were still running and the session was right to wait.
+occurrences:
+  - session: session_013zxzeRCj5quCvNRrVjhSHj
+    date: "2026-12-23"
+    severity: nit
+    description: "Pushed only when the Stop hook flagged unpushed commits, not as ADR-0003's 'push early' asks."
+    solution: "Push right after the first commit."
+  - session: session_013zxzeSd2rQseYxdW2nQzwu
+    date: "2026-12-23"
+    severity: nit
+    description: "Pushed only when the Stop hook flagged unpushed commits, though ADR-0003 says push early."
+    solution: "Push right after the first commit."
+  - session: session_013zxzeNYhYB8FkstFkQdGwx
+    date: "2026-12-23"
+    severity: nit
+    description: "Committed a trial-file fix and started the gate without pushing; the Stop hook flagged the unpushed commit."
+    solution: "Push in the call after each commit."
+  - session: session_013zxzePHUHekotfmMGQfp5Z
+    date: "2026-12-24"
+    severity: nit
+    description: "Committed the Digest but did not push until the Stop hook flagged the unpushed commit during the gate run."
+    solution: "Push right after committing (ADR-0003: push early)."
+  - session: session_013zxzeP9qAJd2yZYH4ToRn8
+    date: "2026-12-24"
+    severity: nit
+    description: "Three commits sat unpushed during review until the Stop hook flagged them."
+    solution: "Push right after the first commit."

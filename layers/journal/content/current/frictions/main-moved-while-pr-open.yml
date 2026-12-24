@@ -1,7 +1,7 @@
 name: main-moved-while-pr-open
 surface: safe
 summary: "A PR waited open while main moved, so merging main in raised a conflict or a new head, and the review and gate ran again on an identical diff. see: merge-pr-review-args-amend-after-printing (the head moved by the author's own amend or rename)."
-cause: "Between a branch's review and its merge, main gains commits (another PR, a session log, a second trial entry at the same file end); the owner's merge ask or a conflict forces a merge of main, merge-pr.ts sees a head with no review in the transcript or a diff that no longer fits an Own-read, and the full two-agent review and a gate run repeat, or a hand-resolved conflict takes two rounds. Signals: 'merge of main made a new head', 'no review in my transcript', 'the PR sat two days', 'main moved twice', 'merging main added a 337-line session log'."
+cause: "Between a branch's review and its merge, main gains commits (another PR, a session log, a second trial entry at the same file end); the owner's merge ask or a conflict forces a merge of main, merge-pr.ts sees a head with no review in the transcript or a diff that no longer fits an Own-read, and the full two-agent review and a gate run repeat, or a hand-resolved conflict takes two rounds. Signals: 'merge of main made a new head', 'no review in my transcript', 'the PR sat two days', 'main moved twice', 'merging main added a 337-line session log'. The other PR can be the same run's own: two PRs editing adjacent lines of one page, so the second conflicts once the first merges."
 status: accepted
 acceptedSeverity: minor
 related:
@@ -15,3 +15,8 @@ occurrences:
     severity: minor
     description: "A head that only merged main was refused by merge-pr until a reviewer re-read it; four extra resumes."
     solution: "merge-pr.ts: accept review of the first parent when the merge commit has no combined diff, noting one-sided resolutions."
+  - session: session_013zxzePYEJ7kGmepjXNSZZA
+    date: "2026-12-23"
+    severity: minor
+    description: "Two PRs from one run edited adjacent memory page lines, so the second conflicted once the first merged and the owner had to ask."
+    solution: "Base a run's branch on the previous open curate PR's memory page, or watch the second PR for conflicts when the first merges."

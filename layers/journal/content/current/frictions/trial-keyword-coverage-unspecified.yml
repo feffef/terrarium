@@ -1,0 +1,19 @@
+name: trial-keyword-coverage-unspecified
+summary: "Nothing says whether a Prune Trial keyword that matches a file's path covers that file, so a design run could not tell if a fix was blocked. see: frictions-to-fixes-briefs-mismatch."
+cause: "trial-territory.ts counts a keyword that is a substring of a path as covering it (a workflow file matched the clear-backlog keyword though the trial paths name only SKILL.md); neither ADR-0027 nor frictions-to-fixes design-brief.md says whether that counts. Signals: 'keyword match', 'trial-territory', 'do keywords count'."
+surface: safe
+status: tracked
+related:
+  - entry: frictions-to-fixes-briefs-mismatch
+    rule: The brief is wrong or out of date on anything but keyword coverage.
+occurrences:
+  - session: session_013zxzePHWmQvijCvoqpX8wL
+    date: "2026-12-22"
+    severity: nit
+    description: "trial-territory.ts reports a workflow file as covered by a trial through a keyword match though the trial's paths name only SKILL.md; design brief does not say whether keywords count."
+    solution: "State in design-brief.md that a keyword hit counts as covered only when paths agree, or print the matched field."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: minor
+    description: "Neither the design brief nor ADR-0027 says whether a trial keyword that matches a file path covers that file."
+    solution: "ADR-0027 or trial-territory.ts should state whether keywords match paths."

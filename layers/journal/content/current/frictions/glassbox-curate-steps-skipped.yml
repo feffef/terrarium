@@ -1,6 +1,6 @@
 name: glassbox-curate-steps-skipped
 surface: safe
-summary: "A glassbox-curate run skipped Skill steps or ended its loop with budget left, on its own judgement, and the owner had to ask why. see: blog-post-skill-steps-skipped (the same slip in a blog-post run); glassbox-curate-read-first-skipped (the skipped steps are the required first reads)."
+summary: "A glassbox-curate run skipped Skill steps or ended its loop with budget left, on its own judgement, and the owner had to ask why. see: blog-post-skill-steps-skipped (the same slip in a blog-post run); glassbox-curate-read-first-skipped (the skipped steps are the required first reads); skill-needs-more-branches-than-session."
 cause: "The glassbox-curate Skill listed Scout, writer, claim checker, fresh reader, code-review and the gate per run and a Loop step; runs skipped most of them as too large for the change ('by judgement not rule', 'calling it budget') or ended the turn mid-loop with budget left, and the owner found the gap afterwards. PR #3461 (2026-11-18) dropped the budget wording; PR #3537 (2026-11-20) rewrote the Skill as two modes with numbered steps and a stop only at full context; PR #3593 (2026-11-22) has each run push its own branch, because runs had stopped after one PR on a belief they could push only the harness branch. PR #3805 (2026-11-30) changed step 8 to stop the Loop only at nothing-to-pick or 30 minutes and added a rename-only and a cut-only lane that skip the whole-Subject read by rule. PR #3838 (2026-12-01T09:49Z) sends sentences edited after review back through the writer and claim check. PR #4046 (2026-12-10) adds changed.ts, which lists the guide lines changed since the review so step 7.4 can send exactly those sentences back. A skip or stop in a session started after 2026-11-30T08:01Z is a new occurrence. Signals: 'skipped the Scout, writer, claim checker', 'ended the turn mid-loop', 'I stopped mid run', 'user had to ask why', 'may push only one assigned branch'. PR #4277 (2026-12-22) merged the 7.4 re-check into one rule."
 status: open
 related:
@@ -8,6 +8,8 @@ related:
     rule: The skipped Skill is blog-post, not glassbox-curate.
   - entry: glassbox-curate-read-first-skipped
     rule: The skipped steps are the Skill's required first reads, not its build, check or loop steps.
+  - entry: skill-needs-more-branches-than-session
+    rule: The Skill itself needs more branches than the session allows, without skipping steps.
 notes: |-
   2026-11-20 survey: open issue #3507 (audit-skills, 2026-11-20) reports the scheduled run still stops after one PR and skips writer, checker and reader after #3461; status set to tracked.
   2026-11-21 survey: issue #3507 closed completed 2026-11-20T21:22:21Z by PR #3537 (merged 2026-11-20T21:22:20Z); status reset from tracked, fix recorded.

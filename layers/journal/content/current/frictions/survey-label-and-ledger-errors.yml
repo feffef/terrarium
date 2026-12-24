@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "Design brief's counts (39, 7 in horizon) differed from entry file counts (43, 8), and the survey's 'open trial territory' claim for blog-post was stale; design agent re-verified."
     solution: "Have the survey run trial-territory.ts before citing a trial."
+  - session: session_013zxzeRKqiwHtSiGs2Cqrst
+    date: "2026-12-23"
+    severity: minor
+    description: "Survey agent mistyped a session prefix, so its first ledger script stopped part-way and had to be rerun."
+    solution: "Copy ids from the extracted JSON instead of retyping short prefixes."

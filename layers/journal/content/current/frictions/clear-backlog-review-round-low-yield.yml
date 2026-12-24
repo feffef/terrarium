@@ -26,3 +26,8 @@ occurrences:
     severity: nit
     description: "Retro (Both reviewer, 4091): on a one-file, 16-line prose diff, round 1 found two wording nits and nothing that mattered; the Both reviewer also noted the Standards/Spec split adds nothing for a one-sentence Skill edit."
     solution: "Keep the review (it caught a defect on 4125 and a regression on 4114); for diffs under about 20 lines of prose the small flag already gives one reviewer, so make it the default for Skill prose edits."
+  - session: session_013zxzeQ3xTrwdMZs3N37tSN
+    date: "2026-12-23"
+    severity: nit
+    description: "Retro (both reviewers): on the one-paragraph blog-post diff, Standards and Spec reported the same single defect; the second reviewer added nothing."
+    solution: "clear-backlog-build.js could give a single-file instruction-only diff one combined reviewer; weigh against what two reviewers catch."

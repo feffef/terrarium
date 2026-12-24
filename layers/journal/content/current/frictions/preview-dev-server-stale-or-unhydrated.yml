@@ -19,3 +19,8 @@ occurrences:
     severity: minor
     description: "The dev server served stale CSS; my first after-sample showed find provenance links 8px taller, which sent me chasing a rule I had already fixed before a restart showed it was stale."
     solution: "verifying-ui-changes.md should say to restart the dev server before measuring after any CSS edit, not only to expect stale layer CSS."
+  - session: session_013zxzeStW2nB5iCGx2gfD5F
+    date: "2026-12-23"
+    severity: minor
+    description: "Dev preview served a stale page after patch swaps, so one layout sample was identical to the other and had to be reshot"
+    solution: "Restart the dev server between sample variants"
