@@ -11,9 +11,6 @@ Run `git fetch origin main`. Set `revision` to `origin/main`'s commit and
 `revisionDate` to the date part of `git show -s --format=%cI <revision>`. Read
 every file you cite as it is at that commit (`git show <revision>:<path>`): the
 page describes `main` at `revision`, and work not yet merged can't be cited.
-If the integration branch already changes a file you cite, word the page so it
-stays true after that change lands (diff the file between `revision` and the
-integration tip).
 
 Set `publishedAt` to now (`date -u +%Y-%m-%dT%H:%M:%SZ`) when you write a page,
 move it to the guide, or change what it teaches; it puts the page on the
@@ -113,8 +110,8 @@ link fails the Glass Box page checks (`link ... resolves to no page`).
   `definition` in Glass Box's own words, and `lesson`, the site path of the
   Lesson that teaches it; with none, `source`, the glossary that defines it, if
   one does. Check the definition against that glossary's
-  entry, not your memory of it. First check the Glass Box integration branch
-  and open Glass Box PRs for the same id, and reuse one you find.
+  entry, not your memory of it. First check open Glass Box PRs for the same id,
+  and reuse one you find.
 
 ## Diagrams
 

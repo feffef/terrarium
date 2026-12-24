@@ -78,7 +78,8 @@ confusion is a data row, never a logic change. Add the case to
 ## Probed live, and still unknown
 
 - Hooks fire in the cloud environment, including for a dispatched subagent's
-  calls, and aren't dropped in an untrusted workspace (`environment-caveats.md`).
+  calls. Unlike `permissions.allow` (`environment-caveats.md`), an untrusted
+  workspace doesn't drop them.
 - A subagent's payload carries `agent_id`/`agent_type`; a main session's carries
   neither. Its env and `transcript_path` are the parent's, so that pair is the
   only signal separating the two.

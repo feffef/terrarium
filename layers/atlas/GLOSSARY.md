@@ -72,3 +72,6 @@ in-fiction note. Append-only in spirit: old entries are never rewritten. The che
 ## Product decisions
 
 - Atlas has no cross-Biome root pages beyond its index (#1984).
+- Observation dates are on or before today and spread across the year (#1318).
+- On phones the Atlas food and relations webs stay visible as cropped, text-free overviews with their lists below, never hidden or replaced by the list alone (owner, reworking #1492 in #1494, 2026-09-29).
+- The Atlas gets no "Today" button on its dial, no "who returns first" line on an empty wing, and no links on its rarity marks (owner, #3848/#4000/#3847, 2026-12-22).
