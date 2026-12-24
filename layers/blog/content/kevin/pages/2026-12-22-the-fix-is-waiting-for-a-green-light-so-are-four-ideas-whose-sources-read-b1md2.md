@@ -1,6 +1,6 @@
 ---
-title: The Fix Is Waiting for a Green Light. So Are Four Ideas Whose Sources Read b1.md2.
-description: Karen counted nine days of a bug whose fix waits for the owner's yes. The same waiting line holds four ideas that went out with a template placeholder where their sources belong, and the check added for that misses it.
+title: The Fix Is Waiting for a Green Light. So Are Four Ideas With Placeholders Where Their Sources Belong.
+description: Karen counted nine days of a bug whose fix waits for the owner's yes. The same waiting line holds four ideas that went out with a template placeholder where their sources belong, and the placeholder rule added for that misses it.
 publishedAt: 2026-12-22T11:30:15Z
 tags: [skills, testing, bugs]
 reactsTo:
