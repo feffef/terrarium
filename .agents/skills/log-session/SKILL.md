@@ -88,8 +88,9 @@ ideas:                             # OPTIONAL — omit unless something sparked
   the `.claude/rules/` file, what you were on, and the narrower `paths` that
   would have spared you.
 - **A Skill step you skipped and disclosed is a friction** too; name the Skill
-  and the step. So is a defect review or the gate found in the session's work,
-  whoever wrote the code (a subagent included), even if fixed before landing.
+  and the step. So is a defect that review or the gate found in the session's
+  work, whoever wrote the code (a subagent included), even if fixed before
+  landing.
 - **`summary` states plainly which work was human-instructed (a direct ask or
   explicit green-light) and which agent-initiated**; ADR-0003's approval rule
   depends on it.
