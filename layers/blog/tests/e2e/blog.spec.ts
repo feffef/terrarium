@@ -553,12 +553,8 @@ describe('blog Tenant', async () => {
         expect(await page.locator('.net-card-latest').first().isVisible()).toBe(false)
         const banner = page.getByRole('link', { name: 'New here? Twelve stories →' })
         expect(await banner.getAttribute('href')).toBe('/t/blog/stories')
-        // One line: the label and the text share a row.
-        const label = await banner.locator('.start-here-label').boundingBox()
-        const text = await banner.locator('.start-here-text').boundingBox()
-        expect(label!.y).toBeLessThan(text!.y + text!.height)
-        expect(text!.y).toBeLessThan(label!.y + label!.height)
-        expect(text!.height).toBeLessThan(40)
+        // One line: a wrapped label or text would make the banner taller.
+        expect((await banner.boundingBox())!.height).toBeLessThan(60)
       } finally {
         await page.close()
       }
@@ -573,6 +569,9 @@ describe('blog Tenant', async () => {
           const position = await page.locator('.about').evaluate((el) => getComputedStyle(el).position)
           expect(position, path).toBe('static')
         }
+        // The cards' Latest line is hidden on phones only.
+        await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+        expect(await page.locator('.net-card-latest').first().isVisible()).toBe(true)
       } finally {
         await page.close()
       }

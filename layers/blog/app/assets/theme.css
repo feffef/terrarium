@@ -13,7 +13,7 @@
   --bl-faint: var(--bl-muted);
   --bl-line: #e7e3db;
   --bl-accent: #4f6f8f;
-  --bl-on-accent: #fff;
+  --bl-on-accent: #ffffff;
   /* Glass-pane highlights (the About panel + network "tank"). */
   --bl-glass-edge: rgba(255, 255, 255, 0.7);
   --bl-glass-shine: rgba(255, 255, 255, 0.55);
@@ -306,8 +306,9 @@ body.bl-page {
   .bl.bl--front .net-tags--wide { display: none; }
   .bl.bl--front .net-tags--narrow { display: block; margin-top: 0.8rem; padding-top: 0.7rem; }
   .bl.bl--front .bl-network .net-label { margin-bottom: 0.6rem; }
-  /* Names only, two by two: the taglines and latest titles are a tap away, and
-     four stacked blurbs pushed the first post a screen and a half down. */
+  /* Name and epithet, two by two: the taglines and latest titles are a tap
+     away, and four stacked blurbs pushed the first post a screen and a half
+     down. */
   .bl.bl--front .bl-network .net-cards { gap: 0.45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bl.bl--front .bl-network .net-card-tagline,
   .bl.bl--front .bl-network .net-card-latest { display: none; }

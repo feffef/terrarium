@@ -22,9 +22,8 @@ function hex(v: Vars, name: string): string {
 }
 
 function luminance(colour: string): number {
-  const full = colour.length === 4 ? colour.replace(/[0-9a-f]/gi, '$&$&') : colour
   const [r, g, b] = [1, 3, 5].map((i) => {
-    const s = parseInt(full.slice(i, i + 2), 16) / 255
+    const s = parseInt(colour.slice(i, i + 2), 16) / 255
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
@@ -50,5 +49,14 @@ describe.each([['light', light], ['dark', dark]] as const)('blog %s theme text',
 describe('the selected Tag chip', () => {
   it('takes its text colour from --bl-on-accent', () => {
     expect(css).toMatch(/\.tag-chip\.active \{ color: var\(--bl-on-accent\);/)
+  })
+})
+
+// A fade lowers the rendered contrast below what the tokens promise.
+describe('tag counts and meanings', () => {
+  it.each(['tag-count', 'tag-meaning'])('.%s is not faded', (name) => {
+    const rules = [...css.matchAll(new RegExp(`\\.${name} \\{[^}]*\\}`, 'g'))]
+    expect(rules.length).toBeGreaterThan(0)
+    for (const [rule] of rules) expect(rule).not.toContain('opacity')
   })
 })
