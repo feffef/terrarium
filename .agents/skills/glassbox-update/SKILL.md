@@ -69,16 +69,16 @@ that one commit, never a later fetch.
    `.agents/skills/glassbox-lesson/writing-pages.md`, since a subagent sees
    nothing else: *The claim check is your main task. On each page, check every
    concrete claim (a flag, a file, a function, a Skill name, a count, a
-   behaviour) against the code at the commit, cited or not (for "only", "every"
-   or "never", seek one counter-example), and the tool's claims
-   against its docs URL (fetch it) or, when that fails, writing-pages.md's Write
-   fallback for a blocked fetch. A claim the source contradicts goes under
-   `falseClaims`, quoted, with the `path:line` or URL that contradicts it.
-   Report the claims you checked on each page (`claims`, one short line each)
-   and the docs URL or fallback you used (`docs`).* For a page that is only
-   flagged, the brief names the report's `changedFiles` and limits it to claims
-   citing them; it still fetches the docs URL for any of those claims that
-   rests on a tool's docs.
+   behaviour) against the code at the commit, whether or not the page cites the
+   file, and the tool's claims against its docs URL (fetch it) or, when that
+   fails, writing-pages.md's Write fallback for a blocked fetch. For an "only",
+   "every" or "never" claim, seek one counter-example. A claim the source
+   contradicts goes under `falseClaims`, quoted, with the `path:line` or URL
+   that contradicts it. Report the claims you checked on each page (`claims`,
+   one short line each) and the docs URL or fallback you used (`docs`).* For a
+   page that is only flagged, the brief names the report's `changedFiles` and
+   limits it to claims citing them; it still fetches the docs URL for any of
+   those claims that rests on a tool's docs.
 
    Confirm each reported contradiction in the source yourself, then make the
    smallest correction of the false claim: no retitle, restructuring or style
