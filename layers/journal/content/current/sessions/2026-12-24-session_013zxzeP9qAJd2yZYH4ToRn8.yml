@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeP9qAJd2yZYH4ToRn8
 startedAt: 2026-12-24T00:46:38Z
-endedAt: 2026-12-24T01:07:28Z
+endedAt: 2026-12-24T01:11:24Z
 kind: autonomous
 goal: Weekly check of whether the Platform's own Skills do their job
-status: in-review
-outcome: Audited 16 Skills, filed five issues about broken promises, opened the Inventory PR
-summary: "Scheduled audit-skills run, all of it agent-initiated under the Routine. One behaviour checker per Skill (16). Filed #4336 (glassbox-update), #4337 (harvest), #4338 (clear-backlog), #4339 (audit-skills) and #4340 (log-session), commented on #4339, and opened PR 4341 with observation notes, summaries, one role rewrite and Routine run costs; no grade changes. Closure completeness: orphan scan ran (since 2026-12-17T00:46:58Z, 111 merged PRs, 140 issues, 250 with a session) with no orphaned session, no suppression, no human-prompted and no manually rescued closure. Not done: summaries for Skills with runs but no behaviour check, and a mentionedIn-based grade review for them."
+status: completed
+outcome: Audited 16 Skills, filed five issues about broken promises, merged the Inventory PR
+summary: "Scheduled audit-skills run, all of it agent-initiated under the Routine. One behaviour checker per Skill (16). Filed #4336 (glassbox-update), #4337 (harvest), #4338 (clear-backlog), #4339 (audit-skills) and #4340 (log-session), commented on #4339, and merged PR 4341 with observation notes, summaries, one role rewrite and Routine run costs; no grade changes. The owner got one push notification, sent before #4340 was filed. Closure completeness: orphan scan ran (since 2026-12-17T00:46:58Z, 111 merged PRs, 140 issues, 250 with a session) with no orphaned session, no suppression, no human-prompted and no manually rescued closure. Not done: summaries for Skills with runs but no behaviour check, and a mentionedIn-based grade review for them."
 prs:
   - "4341"
 docsRead:
@@ -111,17 +111,20 @@ frictions:
   - description: Ad hoc scripts reading the scorecard crashed twice on a guessed field name.
     solution: Print the keys first.
     severity: nit
-durationSec: 1250
+durationSec: 1486
 models:
-  claude-sonnet-5-6: 171
+  claude-sonnet-5-6: 190
 toolCounts:
-  Bash: 58
-  Skill: 5
+  Bash: 63
+  Skill: 6
   Agent: 21
   PushNotification: 1
-  Write: 4
+  Write: 6
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__send_later: 2
+  mcp__Claude_Code_Remote__delete_trigger: 1
 filesEdited:
   - .throwaway/sub-close-session/watch.mjs
   - layers/journal/content/current/skills/audit-skills.yml
@@ -820,119 +823,119 @@ subagents:
     durationSec: 18
     toolCalls: 13
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Check audit-docs Skill
     model: sonnet
     durationSec: 148
     toolCalls: 23
     modelCalls: 15
-    tokenShare: 4.6
+    tokenShare: 4.4
   - type: general-purpose
     task: Check audit-skills Skill
     model: sonnet
     durationSec: 186
     toolCalls: 28
     modelCalls: 14
-    tokenShare: 5.3
+    tokenShare: 5.1
   - type: general-purpose
     task: Check blog-post Skill
     model: sonnet
     durationSec: 150
     toolCalls: 18
     modelCalls: 12
-    tokenShare: 3.7
+    tokenShare: 3.6
   - type: general-purpose
     task: Check clear-backlog Skill
     model: sonnet
     durationSec: 184
     toolCalls: 23
     modelCalls: 17
-    tokenShare: 4.7
+    tokenShare: 4.5
   - type: general-purpose
     task: Check close-session Skill
     model: sonnet
     durationSec: 589
     toolCalls: 23
     modelCalls: 17
-    tokenShare: 5.1
+    tokenShare: 4.9
   - type: general-purpose
     task: Check dependabot-sweep Skill
     model: sonnet
     durationSec: 140
     toolCalls: 13
     modelCalls: 11
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Check digest Skill
     model: sonnet
     durationSec: 148
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 3.2
+    tokenShare: 3.1
   - type: general-purpose
     task: Check dispatch-subagents Skill
     model: sonnet
     durationSec: 167
     toolCalls: 28
     modelCalls: 21
-    tokenShare: 5.6
+    tokenShare: 5.4
   - type: general-purpose
     task: Check frictions-to-fixes Skill
     model: sonnet
     durationSec: 161
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 4.3
+    tokenShare: 4.1
   - type: general-purpose
     task: Check glassbox-curate Skill
     model: sonnet
     durationSec: 144
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 3.3
+    tokenShare: 3.1
   - type: general-purpose
     task: Check glassbox-update Skill
     model: sonnet
     durationSec: 125
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 3.9
+    tokenShare: 3.7
   - type: general-purpose
     task: Check harvest Skill
     model: sonnet
     durationSec: 184
     toolCalls: 25
     modelCalls: 13
-    tokenShare: 3.6
+    tokenShare: 3.5
   - type: general-purpose
     task: Check inspect-session Skill
     model: sonnet
     durationSec: 194
     toolCalls: 25
     modelCalls: 18
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: general-purpose
     task: Check log-session Skill
     model: sonnet
     durationSec: 362
     toolCalls: 23
     modelCalls: 17
-    tokenShare: 5.7
+    tokenShare: 5.5
   - type: general-purpose
     task: Check prune-trial Skill
     model: sonnet
     durationSec: 154
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 3.1
+    tokenShare: 2.9
   - type: general-purpose
     task: Check visitor-loop Skill
     model: sonnet
     durationSec: 115
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of Inventory diff
     model: sonnet
@@ -946,7 +949,7 @@ subagents:
     durationSec: 416
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 3.7
+    tokenShare: 3.6
   - type: general-purpose
     task: Review follow-up wording commit
     model: sonnet
