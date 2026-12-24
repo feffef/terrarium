@@ -540,4 +540,42 @@ describe('blog Tenant', async () => {
       await page.close()
     }
   })
+
+  // How tall the side panel is (#4327).
+  describe('side panel', () => {
+    it('leaves the first post title on the first phone screen', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+        const title = await page.locator('.feed h2').first().boundingBox()
+        expect(title!.y + title!.height).toBeLessThanOrEqual(844)
+        expect(await page.locator('.net-card-latest').first().isVisible()).toBe(false)
+        const banner = page.getByRole('link', { name: 'New here? Twelve stories →' })
+        expect(await banner.getAttribute('href')).toBe('/t/blog/stories')
+        // One line: the label and the text share a row.
+        const label = await banner.locator('.start-here-label').boundingBox()
+        const text = await banner.locator('.start-here-text').boundingBox()
+        expect(label!.y).toBeLessThan(text!.y + text!.height)
+        expect(text!.y).toBeLessThan(label!.y + label!.height)
+        expect(text!.height).toBeLessThan(40)
+      } finally {
+        await page.close()
+      }
+    })
+
+    it('scrolls away with the page on desktop', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 1280, height: 800 })
+        for (const path of ['/t/blog', '/t/blog/david', '/t/blog/karen', '/t/blog/kevin', '/t/blog/eyra']) {
+          await page.goto(url(path), { waitUntil: 'hydration' })
+          const position = await page.locator('.about').evaluate((el) => getComputedStyle(el).position)
+          expect(position, path).toBe('static')
+        }
+      } finally {
+        await page.close()
+      }
+    })
+  })
 })
