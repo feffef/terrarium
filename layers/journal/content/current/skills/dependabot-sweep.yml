@@ -15,8 +15,7 @@ watchFor:
 auditSummary:
   date: "2026-12-24"
   text: >-
-    It clears dependency updates on its own. One run did not read or report
-    missing release notes, and its handling of major updates has never been
+    It clears dependency updates on its own. One run neither read some release notes nor said they were missing, and its handling of major updates has never been
     exercised.
 observations:
   - date: "2026-11-18"

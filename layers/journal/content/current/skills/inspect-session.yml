@@ -128,22 +128,22 @@ observations:
       session_013zxzePjrYQaTRmHUNgtpMM (12-22) and
       session_013zxzeStW2nB5iCGx2gfD5F (12-23). No Watch for section, no listed
       Changes. No silent failure and no missed invocation. This is the first
-      window with real event reads after several with none. SCUj dispatched a
+      window with real event reads after several with none. session_013zxzeSCUjLoLvnVohGf5nr dispatched a
       "Verify #4260 events" subagent (16 tool calls); the parent holds no
       list_events or get_event call, as the Skill intends. Its answer, posted on
       #4260, overturned the account filed from a session log: a usage limit
       stopped the unattended firing, and the Skill refusal came on an owner
       retry. PR 4273 recorded that cause in the ledger (568d74553, on main).
-      StW2 posted on #4304 "Checked against the session's events" with a timed
+      session_013zxzeStW2nB5iCGx2gfD5F posted on #4304 "Checked against the session's events" with a timed
       sequence, and on #4305 a list_events count of five close-session calls
       that corrected the logged refusal count from three to two. Both led to
       ledger entries now marked accepted at moderate (3475db2bf). A subagent in
-      SCUj and two in StW2 loaded SKILL.md. The event timestamps and counts
+      session_013zxzeSCUjLoLvnVohGf5nr and two in session_013zxzeStW2nB5iCGx2gfD5F loaded SKILL.md. The event timestamps and counts
       themselves were not re-derived, since the auditor had no list_events tool,
       and subagent tool counts are not logged, so whether flatten.ts or
-      search.ts ran is unverified. StW2 has no dispatch with a partial-read
+      search.ts ran is unverified. session_013zxzeStW2nB5iCGx2gfD5F has no dispatch with a partial-read
       brief in its task list, so its triage agents probably paged the events
-      themselves, which keeps them out of the parent either way. PjrY lists the
+      themselves, which keeps them out of the parent either way. session_013zxzePjrYQaTRmHUNgtpMM lists the
       Skill with no reason and a subagent read SKILL.md, but no log line or
       issue comment found shows an event read; what it was used for is
       unverified. Non-users: all 75 listed sessions were scanned for event and

@@ -1099,8 +1099,8 @@ observations:
       (session_013zxzeStW2nB5iCGx2gfD5F five, session_013zxzeQ3xTrwdMZs3N37tSN
       three); fresh agents delivered all the PRs (4317 to 4324), so section 6's
       fallback works, and issue 4303 is open for it. The dispatch guard denied a
-      first dispatch in 6 of 33 runs: four had not read the Skill (PHUH, RCj5,
-      QtKZ, ScBz), two named a placeholder in prose (PHWm, SvXp). One new small
+      first dispatch in 6 of 33 runs: four had not read the Skill (session_013zxzePHUHekotfmMGQfp5Z, session_013zxzeRCj5quCvNRrVjhSHj,
+      session_013zxzeQtKZAmWHgbWrC8vKg, session_013zxzeScBzrEXLoQih3a49a), two named a placeholder in prose (session_013zxzePHWmQvijCvoqpX8wL, session_013zxzeSvXp1sJtLMEqqLnW2). One new small
       point, inferred from one run: in session_013zxzeQ3xTrwdMZs3N37tSN the lead
       cd'd into builder worktrees, and a replacement builder reported that its
       environment named another branch's worktree as primary. Section 5 asks
@@ -1117,9 +1117,9 @@ observations:
       logged nit or minor, and no run lost work to them. Commit ae2e846ac
       (12-23, issue 4071) added the invoke-before-first-dispatch line to
       frictions-to-fixes and made audit-docs paste trial territory into briefs;
-      no run has followed it yet. Grade stays essential. Idea: the digest,
+      no run has followed it yet. Grade stays essential. Idea (dropped, see below): the digest,
       audit-docs and audit-skills dispatch steps lack that same line; add it,
-      since PHUH and RCj5 both lost a dispatch to the guard and asked for it in
+      since session_013zxzePHUHekotfmMGQfp5Z and session_013zxzeRCj5quCvNRrVjhSHj both lost a dispatch to the guard and asked for it in
       their logs. The line may not be enough alone: glassbox-update already
       names this Skill, yet session_013zxzeScBzrEXLoQih3a49a was denied on
       12-21. The idea is dropped: it adds text, and naming the Skill has not
