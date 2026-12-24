@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- View state in the URL: the History API, `replaceState` and keeping the router's `history.state` so Back restores it (Atlas and Journal; nearest "File routing", `nuxt-vue/30.file-routing.md`).
 - Keeping a tapped control in place when content around it changes (Atlas; nearest "Responsive layout", `web-standards/15.responsive-layout.md`).
 - Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
 - Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
@@ -38,7 +37,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Waiting for owner decision
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
-- The *Scrollable regions* Lesson (`web-standards/32.scrollable-regions.md`) waits for the owner's merge. Its Why bullet records that every code fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
+- *Scrollable regions* (`web-standards/32.scrollable-regions.md`): its Why bullet records that every code fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
 - *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative. Only the owner can say why.
 
 ### Claims to check
@@ -64,6 +63,7 @@ Decisions agents made (run, review, claim check). Not rules: the owner or a late
 - **A file name follows its page's title, but may drop what its folder already says or a long tail.** A name may omit the tool word its Subject folder gives (`skills`, `hooks`, `layers`), spell a camelCase title with hyphens (`query-collection`), or keep a phrase's key words (`attribution`, `pnpm-lockfile`, `human-in-the-loop`). A run need not rename these; it renames a name that is a different word from the title's.
 - **Guide titles.** Every title has been weighed against 2 to 4 alternatives; owner rulings are in owner-decisions.md. Closest rivals that lost: *Required status checks* for *Merge gate*, *Claude Code workflows* for *Workflow scripts*.
 - **Minimum target size sits in the guide, not drafts.** Four tenants size small links to 24px and test it, so the topic is central.
+- **History API sits in Web standards at 36, not Nuxt & Vue.** Its full reference is MDN's and Vue Router is only what it has to live beside, so *File routing* links it rather than teaching it.
 - **Web Storage sits in the guide, not drafts.** Glass Box, the Journal and Tinkerfund all keep browser state in it, so the topic is central (a new Lesson goes to drafts only when it is not central).
 - **Wayfinder defines its terms in the list after its example.** HITL and AFK, frontier and Not yet specified (fog) each have a plain gloss in that list, and the lede and example come first, so a rewrite would only reorder the page (read in full by a curate run, with a fresh reader's pass on the neighbouring Engineering skills).
 - **No `v-bind()` in CSS on *CSS custom properties*.** Terrarium uses it nowhere (`git grep` at the pin), so the page leaves it out.
