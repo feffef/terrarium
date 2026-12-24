@@ -4,7 +4,7 @@ summary: Each wording edit after a fact-check changed the blob the checker had s
 cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check. Since PR #4226 (2026-12-20) blog-post step 9 states the goal (at most two checker passes, every note collected first) in place of the one-edit batching rule (a Prune Trial); a run started after that with more than two passes is a new occurrence."
 status: accepted
 acceptedSeverity: moderate
-ref: "The owner accepted the cost of extra fact-check rounds on 2026-12-24 (clear-backlog session_013zxzeT7NvmFbN1NGqZ7hAe) and #4343 closes with this: all three blog runs since PR #4226 needed three or four passes on one post (PR bodies #4251, #4268, #4314), against a goal of two, and the rounds are what the merge-pr.ts fact-check guard costs."
+ref: "#4343: the owner accepted the cost of extra fact-check rounds on 2026-12-24 (clear-backlog session_013zxzeT7NvmFbN1NGqZ7hAe), which closes it. All three blog runs since PR #4226 needed three or four passes on one post (PR bodies #4251, #4268, #4314); the rounds are what the merge-pr.ts guard costs."
 related:
   - entry: drafts-caught-by-fact-check
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
