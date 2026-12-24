@@ -22,14 +22,14 @@ import { JOURNAL_SESSIONS_LOADED } from '../../app/utils/dashboard.ts'
 // Only a cloud `session_…` id gets a link; a local CLI's bare UUID has no claude.ai page.
 const SESSION_URL = /^https:\/\/claude\.ai\/code\/session_/
 
-// The `current` Space's Digest dates, oldest first — read live rather than
+// A Space's Digest dates (default `current`), oldest first — read live rather than
 // hardcoded so these assertions stay valid regardless of which dates
 // .agents/skills/digest/scripts/archive-journal-content.ts has moved out to `archived` (issue: the
 // retention sweep ages a hardcoded date like 2026-07-04 out of `current` over
 // time).
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
-function currentDigestDates(): string[] {
-  return readdirSync(join(repoRoot, DIGESTS_DIR))
+function digestDates(dir = DIGESTS_DIR): string[] {
+  return readdirSync(join(repoRoot, dir))
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
     .map((f) => f.slice(0, -'.md'.length))
     .sort()
@@ -44,7 +44,7 @@ function currentSessions(): Record<string, unknown>[] {
 
 // Pick one `external: true` session's `goal` text (if any) and one ordinary
 // session's, live from `current`, rather than hardcoding a specific session id
-// — the same "read live" fix as currentDigestDates() above, for the same
+// — the same "read live" fix as digestDates() above, for the same
 // reason: the retention sweep (.agents/skills/digest/scripts/archive-journal-content.ts) can move
 // any given session out to `archived`. `external` is genuinely rare (only
 // created when a fork PR lands, ADR-0009) and can age out of the
@@ -590,7 +590,7 @@ describe('journal Tenant', async () => {
   // Digests expand inline on the landing (like the session cards): the body is
   // preloaded for zero-request expansion, and the standalone page route still works.
   it('shows daily digests inline and keeps the digest route', async () => {
-    const newest = currentDigestDates().at(-1)!
+    const newest = digestDates().at(-1)!
     const html = await $fetch('/t/journal/current')
     expect(html).toContain('Daily digests')
     expect(html).toContain('id="digests"')
@@ -608,7 +608,7 @@ describe('journal Tenant', async () => {
     const hrefs = [...list.matchAll(/href="([^"]*)"/g)].map((m) => m[1]!)
     const firstCard = /<article id="(session-[^"]*)"/.exec(html)![1]!
     expect(hrefs).toEqual([
-      `#digest-${currentDigestDates().at(-1)!}`,
+      `#digest-${digestDates().at(-1)!}`,
       `#${firstCard}`,
       ...['skills', 'frictions', 'ideas', 'routines'].map((p) => `/t/journal/current/${p}`),
     ])
@@ -619,7 +619,7 @@ describe('journal Tenant', async () => {
   // unstyled catch-all. Assert the `.jd` wrapper + breadcrumb are present so it
   // can't silently regress to the generic renderer.
   it('renders standalone journal documents in the Tenant theme', async () => {
-    const newest = currentDigestDates().at(-1)!
+    const newest = digestDates().at(-1)!
     for (const url of ['/t/journal/current/history', `/t/journal/current/digests/${newest}`]) {
       const html = await $fetch(url)
       expect(html).toMatch(/class="jd[\s"]/) // themed wrapper, not system-ui catch-all
@@ -627,6 +627,37 @@ describe('journal Tenant', async () => {
       expect(html).toContain('jd-prose')
       expect(html).not.toMatch(/No document at <code[\s>]/)
     }
+  })
+
+  // The retention sweep moves old Digests to `archived`, so their `current`
+  // address follows them (#4330).
+  it('redirects a swept Digest address to the archived page, and no other miss', async () => {
+    const date = digestDates(ARCHIVED_DIGESTS_DIR).at(-1)!
+    const from = `/t/journal/current/digests/${date}`
+    const to = `/t/journal/archived/digests/${date}`
+    await expectRedirect(from, to)
+    await expectRedirect(from, to) // the second answer comes from the page cache
+    const nowhere = await fetch('/t/journal/current/digests/2000-01-01')
+    expect(nowhere.status).toBe(404)
+    expect(new URL(nowhere.url).pathname).toBe('/t/journal/archived/digests/2000-01-01')
+    expect((await fetch('/t/journal/current/no-such-page', { redirect: 'manual' })).status).toBe(404)
+  })
+
+  it('redirects a swept Digest address on in-app navigation', async () => {
+    const date = digestDates(ARCHIVED_DIGESTS_DIR).at(-1)!
+    await withRendered('/t/journal/current/history', async (page, requests) => {
+      // What a NuxtLink click does; no page is sure to link a swept day.
+      await page.evaluate((to) => {
+        type App = Element & { __vue_app__: { config: { globalProperties: { $router: { push(to: string): void } } } } }
+        document.querySelector<App>('#__nuxt')!.__vue_app__.config.globalProperties.$router.push(to)
+      }, `/t/journal/current/digests/${date}`)
+      await page.waitForURL(`**/t/journal/archived/digests/${date}`)
+      await page.locator('.digest-nav').waitFor()
+      // Payloads alone served it: no content database in the browser (ADR-0028).
+      expect(requests.filter((r) => r.includes('__nuxt_content'))).toEqual([])
+      await page.goBack() // the dead address leaves no history entry
+      await page.waitForURL('**/t/journal/current/history')
+    })
   })
 
   // The on-ramp pages end in a numbered step, in the landing's card order.
@@ -638,7 +669,7 @@ describe('journal Tenant', async () => {
     const last = await $fetch('/t/journal/current/history')
     expect(last).toContain('Start here · 2 of 2')
     expect(last).toContain('back to the Journal')
-    const digest = await $fetch(`/t/journal/current/digests/${currentDigestDates().at(-1)!}`)
+    const digest = await $fetch(`/t/journal/current/digests/${digestDates().at(-1)!}`)
     expect(digest).not.toContain('Start here ·')
   })
 
@@ -942,7 +973,7 @@ describe('journal Tenant', async () => {
   // scrolling rather than being coincidentally already visible. The `<li>`'s id
   // is the anchor, so the deep-linked digest body is scoped by id here.
   it('opens the item named in the URL hash on load and scrolls it into view (deep-link)', async () => {
-    const oldest = currentDigestDates()[0]!
+    const oldest = digestDates()[0]!
     const anchorId = `digest-${oldest}`
     const route = `/t/journal/current#${anchorId}`
     await withRendered(route, async (page) => {
@@ -972,10 +1003,7 @@ describe('journal Tenant', async () => {
   // The archived Space groups Digests under UTC month headings: the newest month open, the rest
   // closed but still in the HTML, and a link into a closed month opens it.
   it('groups archived Digests by month and opens a closed month for a deep link', async () => {
-    const dates = readdirSync(join(repoRoot, ARCHIVED_DIGESTS_DIR))
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f))
-      .map((f) => f.slice(0, -'.md'.length))
-      .sort()
+    const dates = digestDates(ARCHIVED_DIGESTS_DIR)
     const oldest = dates[0]!
     expect(oldest.slice(0, 7)).not.toBe(dates.at(-1)!.slice(0, 7)) // else nothing is closed to open
     const html = await $fetch<string>('/t/journal/archived')

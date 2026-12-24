@@ -29,8 +29,6 @@ const crumbs = computed(() =>
     .filter((s): s is string => Boolean(s)),
 )
 
-if (!page.value && !error.value) setResponseStatus(404)
-
 const { data: tour } = await useAsyncData(`${route.path}:onramp`, async () =>
   page.value?.onramp == null
     ? []
@@ -45,6 +43,19 @@ const { data: tour } = await useAsyncData(`${route.path}:onramp`, async () =>
 // A Digest permalink steps to the days either side and back to the list, so it
 // isn't a dead end.
 const digestDate = computed(() => path.match(/^\/digests\/(\d{4}-\d{2}-\d{2})$/)?.[1] ?? null)
+
+// An in-app click reads `_payload.json` (ADR-0028), which can't answer with a
+// redirect: it ships the miss and the browser redirects.
+const forPayload = import.meta.server && useRequestEvent()?.node.req.originalUrl?.includes('/_payload.json')
+
+if (!page.value && !error.value) {
+  // The retention sweep moves old Digests to `archived` (ADR-0010). Redirect
+  // without checking the page exists there: a page reads only its own Space
+  // (ADR-0006). Temporary (302), as a day not yet written gets its page here later.
+  if (space !== 'current' || !digestDate.value) setResponseStatus(404)
+  else if (!forPayload) await navigateTo(`/t/journal/archived${path}`, { replace: true })
+}
+
 const { data: digestNav } = await useAsyncData(`${route.path}:digest-nav`, async () => {
   if (!digestDate.value) return null
   const days = (await queryCollection(pagesKey).where('path', 'LIKE', '/digests/%').select('path').all())
