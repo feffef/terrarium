@@ -1,5 +1,5 @@
 name: misread-owner-instruction
-summary: "An agent acted on an ambiguous owner reply as if it were a choice, and the build had to be stopped and restarted. see: proposal-criterion-not-asked."
+summary: "An agent acted on an ambiguous owner reply as if it were a choice, and the build had to be stopped and restarted. see: proposal-criterion-not-asked; builder-changed-ui-without-asking."
 cause: "A reply that picks an option and asks a question back is acted on as a settled choice. Signals: 'ambiguous owner reply', 'without confirming', 'had to be stopped'."
 surface: safe
 status: accepted

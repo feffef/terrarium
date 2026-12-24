@@ -9,7 +9,7 @@ related:
 fixes:
   - pr: 4319
     date: "2026-12-23"
-    summary: "clear-backlog-explore may return build for a Seedling the owner already approved, and an approved issue asked about again keeps ready-for-agent."
+    summary: "clear-backlog-explore may return build for a Seedling the owner already approved, and an approved issue asked about again keeps ready-for-agent unless its premise fails or an earlier owner decision would be reversed."
 occurrences:
   - session: session_013zxzePjrYQaTRmHUNgtpMM
     date: "2026-12-22"

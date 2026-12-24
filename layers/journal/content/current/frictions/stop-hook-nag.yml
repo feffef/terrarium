@@ -1,6 +1,6 @@
 name: stop-hook-nag
 summary: >-
-  An end-of-turn reminder told agents to commit and push while checks were still running.
+  An end-of-turn reminder told agents to commit and push while checks were still running; see: push-early-skipped.
 cause: >-
   The Stop hook demands commit and push on every turn while a gate, build or fact-check subagent is still running, against ADR-0004's push-after-gate rule. Since PR #2828 (2026-11-04) ADR-0003 and ADR-0004 let agents push their branch early and often (a push opens nothing) and open the PR only after code-review and the gate, so a pushed commit on the Stop hook's ask no longer breaks a rule.
 surface: outside
