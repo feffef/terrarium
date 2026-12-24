@@ -23,11 +23,6 @@ fixes:
     date: "2026-12-23"
     summary: "CLAUDE.md no longer asks for a gate log file and pr-workflow.md step 5 reads the gate result in its own call before the PR opens."
 occurrences:
-  - session: session_013zxzeTERLiCU7Gzxs92yCL
-    date: "2026-12-09"
-    severity: nit
-    description: "I chained a git commit with a backgrounded gate run in one Bash call, against git-conventions; the commit landed and nothing broke."
-    solution: "Commit in its own call and check it before starting the gate."
   - session: session_013zxzeRegYFWpMZktYgL9Bb
     date: "2026-12-15"
     severity: nit

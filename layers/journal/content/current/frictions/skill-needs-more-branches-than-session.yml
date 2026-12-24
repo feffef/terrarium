@@ -2,10 +2,13 @@ name: skill-needs-more-branches-than-session
 summary: "A scheduled or batch Skill assumes one branch per group or per PR, but the session is restricted to one branch, so the question reaches the owner late or a second PR has to wait. see: glassbox-curate-steps-skipped."
 cause: "clear-backlog SKILL.md groups work into a branch per group and audit-docs opens up to two PRs, while a session can be limited to pushing its own branch; neither raises this up front. Signals: 'one branch', 'per-group branches', 'permission to push', 'the escalation PR must wait'."
 surface: safe
-status: open
+status: tracked
+ref: "#4342"
 related:
   - entry: glassbox-curate-steps-skipped
     rule: A run stopped early on a belief that it could push only one branch goes here only if it skipped steps.
+notes: |-
+  2026-12-24 design: no change for the audit-docs half dropped: the RCj5 wait cost minutes and git-conventions.md already covers reusing the branch
 occurrences:
   - session: session_013zxzeSCUjLoLvnVohGf5nr
     date: "2026-12-22"

@@ -15,6 +15,7 @@ notes: |-
   2026-12-14 design: removed-imperatives script dropped: review round already catches every slip; new script plus prose for a caught nit
   2026-12-15 design: add 'reason' to prune-trial plain-rewrite keep-list dropped: one reason-specific occurrence, review catches it; revisit if reasons drop again
   2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
+  2026-12-24 design: no change dropped: review caught all 7 (all prune-trial runs) before merge, none shipped; review-before-probe saves only a re-probe; revisit if drift ships past review
 occurrences:
   - session: session_013zxzePRnbCWsqizQ7188xC
     date: "2026-12-10"

@@ -13,11 +13,6 @@ fixes:
     date: "2026-11-28"
     summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
-  - session: session_013zxzeSeVAoqqs6YoWVyhXk
-    date: "2026-12-09"
-    severity: minor
-    description: "Reading the three guide index files (112 KB) plus the whole Subject (100 KB) was needed for one small focus and cost a lot of context."
-    solution: "Let a cut-only or one-section run read the focus page and neighbours only, or have orient.ts print a shorter index."
   - session: session_013zxzeTHDGXw9P4WMr5JcEN
     date: "2026-12-11"
     severity: minor

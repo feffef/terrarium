@@ -17,16 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeNter5wqDGmhVdEm8z
-    date: "2026-12-09"
-    severity: nit
-    description: "ADR-0015 was read in full only after I had edited the Inventory entries; the hook flagged it as read-after. Its content matched what I had done."
-    solution: "None needed: the rule summary already stated the limits."
-  - session: session_013zxzeQXG2XCj3PZVM27zu3
-    date: "2026-12-09"
-    severity: nit
-    description: "Edited the audit-docs Skill before reading the ADRs governing it; the post-edit hook then listed eight ADRs to read in full."
-    solution: "Read the governing ADRs before editing a Skill; the edit was still right."
   - session: session_013zxzeQjxmYLeMCMmAzFhgM
     date: "2026-12-10"
     severity: nit

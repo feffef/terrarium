@@ -2,7 +2,8 @@ name: builder-changed-ui-without-asking
 summary: "A clear-backlog builder changed how a button looked to meet a placement request without asking, so the owner was asked late. see: clear-backlog-workflow-prompt-gaps, misread-owner-instruction."
 cause: "clear-backlog-build.js rules() lists when a builder must return needs-owner (dependencies, stored data, ADR-size choices, deleted content, reversed picks) but not a visible change outside the approved sample. Signals: 'changed the look', 'without stopping to ask', 'approved sample'."
 surface: safe
-status: open
+status: tracked
+ref: "#4342"
 related:
   - entry: clear-backlog-workflow-prompt-gaps
     rule: Other gaps in the builder or reviewer prompts.

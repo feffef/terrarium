@@ -33,11 +33,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeNter5wqDGmhVdEm8z
-    date: "2026-12-09"
-    severity: minor
-    description: "Several subagent reports gave truncated session ids; I had to check every id in the 14 notes against the sessions folder before writing them."
-    solution: "audit-skills brief.md should ask for full session ids, not tails."
   - session: session_013zxzeSj1XBdFUyyZJAt1fL
     date: "2026-12-10"
     severity: minor

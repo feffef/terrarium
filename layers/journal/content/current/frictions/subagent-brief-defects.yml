@@ -51,11 +51,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeRXkq3ETgbUJeYmYeP
-    date: "2026-12-09"
-    severity: minor
-    description: "First claim-check brief went out with the literal placeholder $PAGES unfilled; the reader stopped and a corrected message crossed its report."
-    solution: "Fill briefs from a generated file before dispatch, and re-read the brief for placeholders as dispatch-subagents section 3 says."
   - session: session_013zxzeQjxmYLeMCMmAzFhgM
     date: "2026-12-10"
     severity: nit

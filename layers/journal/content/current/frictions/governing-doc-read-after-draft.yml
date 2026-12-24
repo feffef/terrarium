@@ -34,11 +34,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeSsL5jfFiLj8HoFmXk
-    date: "2026-12-09"
-    severity: minor
-    description: "Judged Blog and Atlas clusters Unbuilt from grep and file reads without reading layers/blog/GLOSSARY.md or layers/atlas/GLOSSARY.md whole; the tenant-glossary rule loaded only on later reads."
-    solution: "Have harvest step 3 name the Tenant glossary as a read before the Unbuilt test on a Tenant cluster."
   - session: session_013zxzeSTpU37km2jcGXpCeu
     date: "2026-12-10"
     severity: nit

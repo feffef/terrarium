@@ -2,7 +2,7 @@ name: audit-skills-step5-skipped-without-behaviour-check
 summary: "audit-skills runs skipped the summary and grade review for Skills that had runs but no behaviour check. see: skill-step-hand-scripted."
 cause: "audit-skills SKILL.md step 5 asks a summary for every Skill with runs, but Skills with no behaviour check get no subagent report and append-note.ts cannot write a summary without a note, so the run leaves them out. Signals: 'step 5', 'no behaviour check', 'append-note cannot write a summary alone', 'mentionedIn'."
 surface: safe
-status: open
+status: tracked
 related:
   - entry: skill-step-hand-scripted
     rule: The agent wrote its own script for a missing helper.

@@ -11,11 +11,6 @@ fixes:
     date: "2026-11-29"
     summary: "check-clusters errors now say entries are comma-separated and print the computed distinct-session count; Skill step 3 names the comma separator; parser unchanged."
 occurrences:
-  - session: session_013zxzeSsL5jfFiLj8HoFmXk
-    date: "2026-12-09"
-    severity: nit
-    description: "Hand-written harvest block output needed a rewrite twice: check-body rejected a session id inside a pasted quote and a bare angle-bracket span; both were caught before posting."
-    solution: "Mention in body-template.md that quotes with ids or angle brackets need rewording or fencing."
   - session: session_013zxzeNeMcKVFnz1y5Q3Lyj
     date: "2026-12-12"
     severity: nit
