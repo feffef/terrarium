@@ -105,8 +105,8 @@ changes what the PR does.
 
 ## Who merges
 
-`frictions-to-fixes`, `guest-build` and `midden-catalogue` narrow ADR-0004's
-rule in their SKILL.md. Dependabot PRs go through `dependabot-sweep`.
+A Skill's SKILL.md may hold more for a human than ADR-0004 does. Dependabot PRs
+go through `dependabot-sweep`.
 
 ## Closing a scheduled run's PR
 

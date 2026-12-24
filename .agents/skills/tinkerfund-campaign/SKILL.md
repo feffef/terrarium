@@ -28,7 +28,8 @@ the tests a new Campaign disturbs.
    written down.
 2. **Write the page** at `layers/tinkerfund/content/prod/pages/campaigns/<slug>.md`
    in the voice below: title, a one-line `description`, a Story body of 3–5 short
-   `##` sections, and a Specifications table that reads like a datasheet. Done
+   `##` sections then `## Risks and challenges` (2–3 bullets, none repeating a
+   joke on the page), and a Specifications table that reads like a datasheet. Done
    when every sentence would survive on a serious shop.
 3. **Set the numbers** under Numbers below. Done when `crowd.mjs` on the new file
    prints `ok` and the % funded matches the intended state.

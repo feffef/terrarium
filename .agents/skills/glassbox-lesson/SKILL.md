@@ -20,8 +20,9 @@ titles and wording.
    run, skip the script and read the files its orientation named. Done when
    every index file is read whole.
 2. **Place it.** Choose the Subject from the index: the one whose Lessons sit
-   beside the new one. Take the topic's concept, Terrarium files and official
-   docs from the [topic inventory](https://github.com/feffef/terrarium/issues/1966#issuecomment-6176385964),
+   beside the new one. For a topic the
+   [topic inventory](https://github.com/feffef/terrarium/issues/1966#issuecomment-6176385964)
+   lists, take its concept, Terrarium files and official docs from there,
    including its Corrections. The file is
    `layers/glassbox/content/guide/pages/<subject>/NN.<slug>.md`: `<subject>` a
    slug in `glassboxSubjects` (`layers/glassbox/app/utils/subjects.ts`), `NN`

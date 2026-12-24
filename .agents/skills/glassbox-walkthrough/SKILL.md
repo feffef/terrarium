@@ -12,7 +12,7 @@ first: it holds the Walkthrough contract. The steps every page shares are in
 [`../glassbox-lesson/owner-decisions.md`](../glassbox-lesson/owner-decisions.md)
 in full: the owner's hard rules for titles and wording.
 
-1. **Place it.** Take the story from the
+1. **Place it.** Take the story you were given, else one from the
    [topic inventory](https://github.com/feffef/terrarium/issues/1966#issuecomment-6176385964)'s
    candidate Walkthroughs; the numbered stories in
    `docs/diagrams/interactive-map/spec.md` tell many of them step

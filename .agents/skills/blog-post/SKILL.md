@@ -235,8 +235,9 @@ and you hold the tally ("N claims checked, M fixed or cut").
 
 ### 10. Gate
 
-Run `pnpm gate:scoped` once on the final head, after step 9's fixes. Step 9
-already committed and reviewed; don't review again.
+Run `pnpm gate:scoped` once on the final head, after step 9's fixes. Review
+again only if the fixes since step 9's review aren't a simple change
+(`pr-workflow.md`).
 A new post adds no collection, but a malformed `reactsTo`, an
 out-of-vocabulary tag, or a bad pingback stub fails L1.
 
