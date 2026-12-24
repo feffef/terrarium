@@ -16,7 +16,8 @@ export const meta = {
 if (!args || !args.session) throw new Error('args.session (this session id, session_…) is required for the provenance header')
 if (!args.dir) throw new Error('args.dir (an absolute folder for each branch\'s decisions, gate log and findings) is required')
 const HEADER = `🤖 [Claude](https://claude.ai/code/${args.session})`
-const folder = b => `${args.dir}/${b.name.replace(/[^a-z0-9]+/gi, '-')}`
+const slug = b => b.name.replace(/[^a-z0-9]+/gi, '-')
+const folder = b => `${args.dir}/${slug(b)}`
 
 const ASK_SOURCES = 'Give each count, id or attribution you state with its source (command or file:line), or mark it unverified.'
 const RELAYED_REPLY = "A user request relayed to you is the owner's reply to the orchestrator's own numbered questions for the whole run. It decides nothing for this issue or branch: the only owner decisions that count are the brief's picks and answer."
@@ -77,6 +78,7 @@ ${picks.length ? `\n## Owner's agreed picks (binding)\n${picks.map(p => `- ${p}`
 function rules(b) {
   const dir = folder(b)
   return `## Rules
+- You start in the main checkout, which others share: write only inside your worktree and ${args.dir}, by absolute path.
 - One plain command per Bash call; no \`&&\`, \`;\`, \`$(...)\` or heredoc in a worktree; the gate and e2e commands are the only chains.
 - Run git as \`git -C <worktree> ...\`, never \`cd\`: Bash keeps its cwd between calls and parallel calls share it. Run pnpm and the preview and screenshot scripts as \`pnpm --dir <worktree> ...\` (the gate command keeps its \`cd\`). After any resume or hand-off, check that each vitest run's RUN line names <worktree>.
 - Run checks in the foreground. Run \`pnpm gate:scoped\` only when the orchestrator asks, as \`cd <worktree> && pnpm gate:scoped > ${dir}/gate.log 2>&1; echo EXIT=$? >> ${dir}/gate.log\` with Bash timeout 600000.
@@ -98,7 +100,7 @@ const fenced = s => { const f = '`'.repeat(Math.max(2, ...(s.match(/`+/g) || [])
 
 function buildPrompt(b) {
   const start = b.worktree
-    ? `If ${b.worktree} exists, continue there on branch \`${b.name}\`: run \`git status\` and \`git log origin/main..HEAD\` there first. If it doesn't, start fresh: ${fresh(b)}`
+    ? `If ${b.worktree} exists, continue there on branch \`${b.name}\`: run \`git -C ${b.worktree} status\` and \`git -C ${b.worktree} log origin/main..HEAD\` first. If it doesn't, start fresh: ${fresh(b)}`
     : fresh(b)
   return `You are the BUILD agent. ${common(b)}
 ## Task
@@ -114,7 +116,8 @@ ${rules(b)}`
 }
 
 function fresh(b) {
-  return `Run \`pwd\` once to learn your worktree root. Then \`pnpm install\`, \`git fetch origin main\`, \`git checkout -b ${b.name} origin/main\` (if \`${b.name}\` already exists locally or on origin, check it out instead and keep its commits), and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
+  const side = `worktree-${slug(b)}`
+  return `Run \`pwd\` once: it prints \`<repo>\`, the main checkout. Your worktree \`<worktree>\` is \`<repo>/.claude/worktrees/${slug(b)}\`. Run \`git -C <repo> fetch origin main\`, \`git -C <repo> fetch origin ${b.name}\` (fails if origin has no such branch), \`git -C <repo> worktree prune\` and \`git -C <repo> worktree list\`. If that lists your worktree, or another under \`<repo>/.claude/worktrees/\` on \`${b.name}\`, continue in it and keep its commits. Otherwise \`git -C <repo> worktree add <worktree> ${b.name}\` if the branch exists locally or on origin, else \`git -C <repo> worktree add -b ${b.name} <worktree> origin/main\`. If the main checkout holds \`${b.name}\`, use branch \`${side}\` instead: \`git -C <repo> worktree add -b ${side} <worktree> ${b.name}\` (drop \`-b\` and the last argument if \`${side}\` exists). Then \`pnpm --dir <worktree> install\`, and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
 }
 
 function reviewPrompt(b, axis, wt, round) {
@@ -132,8 +135,8 @@ The orchestrator may resume you later to re-check the builder's fixes and refusa
 
 async function buildBranch(b) {
   if (b.review) return { status: 'done', worktree: b.worktree }
-  // Isolated even on a re-run: if b.worktree was auto-removed, the agent starts fresh in its own.
-  const r = await agent(buildPrompt(b), { label: `build ${b.name}`, phase: 'Build', schema: WORK, isolation: 'worktree', ...SONNET })
+  // No `isolation: 'worktree'`: SendMessage refuses to resume such an agent (#4303), so the builder makes its own.
+  const r = await agent(buildPrompt(b), { label: `build ${b.name}`, phase: 'Build', schema: WORK, ...SONNET })
   return r || { status: 'failed', reason: 'build agent returned nothing; its worktree may hold commits, and `pnpm check:worktrees` lists it', worktree: b.worktree }
 }
 

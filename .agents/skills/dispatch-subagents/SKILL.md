@@ -19,7 +19,9 @@ no pilot.
 ## 2. Pick the isolation
 
 - **A subagent that touches git:** pass `isolation: 'worktree'`. Parallel agents
-  in one checkout race on branches.
+  in one checkout race on branches. Exception, to this and to the last bullet: a
+  workflow builder that must be resumed makes its own worktree
+  (`clear-backlog-build.js`).
 - **Edit-only writers sharing your checkout:** commit only your own files by
   path, never `git add -A`.
 - **`EnterWorktree`/`ExitWorktree`** moves your whole session; use only when the
@@ -108,9 +110,9 @@ memory, risking a duplicate branch or lost local commits.
   spell out the check it must run. Its later replies follow the §3 save rule.
 - A hand-back after a resume may be the earlier report delivered late: wait for
   the next notification before re-sending, and verify the work against git.
-- Only if `SendMessage` refuses an isolated workflow agent (worktree not
-  recorded), use `clear-backlog` §3's plain-`Agent` fallback; the branch's
-  `entry.json` holds its entry and worktree.
+- Only if `SendMessage` refuses a workflow agent (it does an isolated one, whose
+  worktree isn't recorded) or a restart lost it, use `clear-backlog` §3's
+  plain-`Agent` fallback; the branch's `entry.json` holds its entry and worktree.
 
 ## 7. Another session is not a subagent
 

@@ -48,10 +48,10 @@ describe('clear-backlog-build (#3110)', () => {
 
   /** Runs the script on one branch; the build returns `build`, and each reviewer its axis's entry of `reviews`. */
   async function run(branch: object, build: unknown = built, reviews: Record<string, unknown> = { Standards: review('nit'), Spec: review('defect') }) {
-    const calls: { label: string; prompt: string; model?: string }[] = []
+    const calls: { label: string; prompt: string; model?: string; isolation?: string }[] = []
     const globals: Record<string, unknown> = {
-      agent: async (prompt: string, o: { label: string; model?: string }) => {
-        calls.push({ label: o.label, prompt, model: o.model })
+      agent: async (prompt: string, o: { label: string; model?: string; isolation?: string }) => {
+        calls.push({ label: o.label, prompt, model: o.model, isolation: o.isolation })
         return o.label.startsWith('build') ? build : reviews[o.label.split(' ')[0]!]
       },
       pipeline: (items: unknown[], ...stages: ((x: unknown, i: unknown) => unknown)[]) =>
@@ -87,6 +87,14 @@ describe('clear-backlog-build (#3110)', () => {
     expect(p).toContain('Before anything else')
     expect(p).toContain('```json\n{"name":"fix/1-x","issues":[1],"brief":"b","picks":["p"],"small":true}\n```')
     expect(p).toContain('last step before replying, add `"worktree": "<your worktree root>"` to /d/fix-1-x/entry.json')
+  })
+
+  // SendMessage refuses to resume an isolated workflow agent (#4303).
+  it('has the builder make its own worktree, so it can be resumed', async () => {
+    const { calls } = await run({})
+    expect(calls[0]!.isolation).toBeUndefined()
+    const p = calls[0]!.prompt
+    for (const t of ['<repo>/.claude/worktrees/fix-1-x', 'git -C <repo> worktree add <worktree> fix/1-x', 'git -C <repo> worktree add -b fix/1-x <worktree> origin/main', 'worktree-fix-1-x', 'write only inside your worktree']) expect(p).toContain(t)
   })
 
   it('points the builder and the reviewers at one decisions file in the branch folder', async () => {
