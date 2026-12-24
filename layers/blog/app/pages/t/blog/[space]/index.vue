@@ -71,7 +71,7 @@ useSeoMeta({ description: () => tagline.value })
 
       <!-- The intro sits between the masthead and the feed in the DOM, so on
            narrow viewports it stacks slogan → About → posts. On wide viewports
-           the grid areas float it into a sticky panel at the top-right. -->
+           the grid areas float it into a panel at the top-right. -->
       <aside v-if="landing" class="about" aria-label="About me">
         <p class="about-label">About me</p>
         <div class="prose about-prose">
