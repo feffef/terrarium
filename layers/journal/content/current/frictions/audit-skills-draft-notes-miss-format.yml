@@ -2,10 +2,14 @@ name: audit-skills-draft-notes-miss-format
 summary: "audit-skills subagents' draft notes missed the required format and needed fixes after review. see: append-note-length-refusal-rework."
 cause: "Since PR #4263 audit-skills subagents draft each Inventory note; drafts omit leading watch verdicts, abbreviate session names or put verdict lines late, and only review catches it. Signals: 'draft notes', 'watch verdicts', 'abbreviated session names'."
 surface: safe
-status: tracked
+status: open
 related:
   - entry: append-note-length-refusal-rework
     rule: The note is the wrong length.
+fixes:
+  - pr: 4346
+    date: "2026-12-24"
+    summary: "audit-skills brief.md names the audit-skills SKILL.md for step 5 and asks for one verdict per Watch for item first and full session ids."
 occurrences:
   - session: session_013zxzeQg47n6nUFfB6TWkRg
     date: "2026-12-23"
