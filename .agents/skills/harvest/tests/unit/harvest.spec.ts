@@ -19,6 +19,7 @@ import {
   comparePosted,
   entryKey,
   digestReport,
+  droppedList,
   harvestedState,
   issuesPath,
   loadIssues,
@@ -263,6 +264,10 @@ describe('checkBody() and comparePosted()', () => {
     expect(checkBody(good.replace('## The idea\nText.', '## The idea\nSee b1.md.'), emitted)).toEqual([
       'names a placeholder file like b1.md: name the real file',
     ])
+    // The token as a run wrote it (#4181).
+    expect(checkBody(good.replace('session_x.yml', 'x.yml b1.md0'), emitted)).toEqual([
+      'names a placeholder file like b1.md: name the real file',
+    ])
     expect(checkBody(good.replace('session_x.yml', 'Text.'), emitted)).toEqual(['Sources names no session log (.yml file)'])
   })
 
@@ -410,6 +415,14 @@ describe('checkClusters()', () => {
 
   it('refuses a record that leaves an entry out', () => {
     expect(checkClusters(open('product'), ns)).toEqual(['no cluster holds entries 3'])
+  })
+})
+
+describe('droppedList()', () => {
+  it('names each dropped cluster with the test it failed, and no other verdict', () => {
+    const c = (name: string, verdict: string) => `## ${name}\nlabel: product\nverdict: ${verdict}\n`
+    const text = `# Checks\n${c('Glow on hover', 'dropped unbuilt')}${c('Feed', 'open')}${c('Dark mode', 'adds #12')}${c('Typo', 'dropped worth')}`
+    expect(droppedList(text)).toEqual(['Glow on hover: dropped unbuilt', 'Typo: dropped worth'])
   })
 })
 
