@@ -125,7 +125,7 @@ function fresh(b) {
    - The main checkout holds \`${b.name}\`: ${add(`-b ${side} <worktree> ${b.name}`)}.
    - \`${b.name}\` exists locally or on origin: ${add(`<worktree> ${b.name}`)}.
    - Otherwise: ${add(`-b ${b.name} <worktree> origin/main`)}.
-   Then \`pnpm --dir <worktree> install\`, and check HEAD equals origin/main or that branch.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
+   Then \`pnpm --dir <worktree> install\`.${b.cherryPick ? ` Closed PR #${b.cherryPick} already implements the agreed pick: \`git -C <worktree> fetch origin pull/${b.cherryPick}/head\`, cherry-pick its commits onto your branch, then adapt them to the brief.` : ''}`
 }
 
 function reviewPrompt(b, axis, wt, round) {

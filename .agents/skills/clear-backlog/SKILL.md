@@ -176,7 +176,8 @@ Act on each branch's `status`:
   `question` in the running `Q` numbering. The rest
   keep going. With the answer, resume the builder to go on, run the fast
   checks, commit, and reply with one line: `BUILT <HEAD sha>`. Then run the
-  workflow on that branch with `review: true` and `round: 1`.
+  workflow on that branch with `review: true`, `round: 1`, its `question` and
+  the `answer`; later rounds pass both too.
 - `failed`: read the journal for the cause, then fix the brief and re-run the
   branch, or report it.
 - `reviewed`: the loop below.
