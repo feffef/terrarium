@@ -41,7 +41,7 @@ and a risk call the main session can act on.
   corroborates; the `docReadCounts` docstring in `scripts/session/audit-skills.ts`
   says why it undercounts.
 - Keep the fix off prose inside an open Prune Trial's territory
-  (ADR-0027; `pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts <file>...`
+  (ADR-0027; `pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts <files or words>...`
   names it, and a keyword hit counts like a path), an installed Skill's
   `SKILL.md` or template (a `skills-lock.json` name; ADR-0015), an ADR and a
   Historical record (session logs, blog posts).
