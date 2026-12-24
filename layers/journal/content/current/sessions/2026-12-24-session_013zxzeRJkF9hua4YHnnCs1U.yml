@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRJkF9hua4YHnnCs1U
 startedAt: 2026-12-24T08:46:03Z
-endedAt: 2026-12-24T09:23:19Z
+endedAt: 2026-12-24T10:14:03Z
 kind: autonomous
 goal: Add two missing lessons to the Glass Box guide
 status: in-review
-outcome: Two new lessons (History API, Scroll anchoring) are open as pull requests that wait for the owner's merge
-summary: Scheduled glassbox-curate loop run; no human instructed any of it beyond the stored routine. Run 1 added the History API lesson (keeping view state in the address beside Vue Router), PR 4350. Run 2 added the Scroll anchoring lesson (holding a tapped control in place), PR 4351. Each lesson was written by a writer subagent, claim-checked, read by a fresh reader, reviewed on both code-review axes and gated. Both PRs delete neighbouring lines of the workshop memory page and add a soft decision there, so the second to merge will likely conflict on that file. The loop stopped on its 30-minute limit; CI is green on both PRs, which now only wait for the owner.
+outcome: The Scroll anchoring lesson is merged; the History API lesson waits for the owner's merge
+summary: Scheduled glassbox-curate loop run; no human instructed any of it beyond the stored routine. Run 1 added the History API lesson (keeping view state in the address beside Vue Router), PR 4350. Run 2 added the Scroll anchoring lesson (holding a tapped control in place), PR 4351. Each lesson was written by a writer subagent, claim-checked, read by a fresh reader, reviewed on both code-review axes and gated. Both PRs delete neighbouring lines of the workshop memory page and add a soft decision there, so the second to merge will likely conflict on that file. The loop stopped on its 30-minute limit. The owner merged PR 4351 and then asked on PR 4350 to resolve conflicts; the memory page conflict was resolved, gated and pushed.
 prs:
   - "4350"
   - "4351"
@@ -87,18 +87,18 @@ frictions:
   - description: Some subagent briefs in run 2 left out CLAUDE.md's scratchpad and source-each-count asks.
     solution: Keep one stock closing paragraph for every brief.
     severity: nit
-durationSec: 2236
+durationSec: 5280
 models:
-  claude-sonnet-5-6: 191
+  claude-sonnet-5-6: 222
 toolCounts:
-  Bash: 46
+  Bash: 55
   Read: 9
   Agent: 13
   SendMessage: 8
-  Skill: 6
-  Write: 2
+  Skill: 7
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  ReadNotifications: 7
   PushNotification: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/web-standards/17.scroll-anchoring.md
@@ -547,87 +547,87 @@ subagents:
     durationSec: 9
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: "Fresh reader: Web Storage page"
     model: sonnet
     durationSec: 13
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Write History API lesson
     model: opus
     durationSec: 683
     toolCalls: 43
     modelCalls: 19
-    tokenShare: 11.4
+    tokenShare: 10.3
   - type: general-purpose
     task: Claim-check changed guide sentences
     model: sonnet
     durationSec: 455
     toolCalls: 35
     modelCalls: 20
-    tokenShare: 6.6
+    tokenShare: 6
   - type: general-purpose
     task: "Fresh reader: History API page"
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Fresh re-read of three changed pages
     model: sonnet
     durationSec: 13
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review of guide diff
     durationSec: 50
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of guide diff
     durationSec: 74
     toolCalls: 15
     modelCalls: 12
-    tokenShare: 3.7
+    tokenShare: 3.3
   - type: general-purpose
     task: Write scroll anchoring lesson
     model: opus
     durationSec: 544
     toolCalls: 32
     modelCalls: 13
-    tokenShare: 8
+    tokenShare: 7.2
   - type: general-purpose
     task: Claim-check Scroll anchoring page
     model: sonnet
     durationSec: 695
     toolCalls: 20
     modelCalls: 14
-    tokenShare: 3.8
+    tokenShare: 3.4
   - type: general-purpose
     task: "Fresh reader: Scroll anchoring page"
     model: sonnet
     durationSec: 417
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Standards review of anchoring diff
     durationSec: 646
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of anchoring diff
     durationSec: 658
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 2.3
+    tokenShare: 2.1
 gitBranch: claude/compassionate-bardeen-nure7n
 entrypoint: remote_trigger
 cliVersion: 2.1.358
