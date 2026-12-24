@@ -595,7 +595,7 @@ describe('blog Tenant', async () => {
     it('does not move when the line is already on screen', async () => {
       await withFeed('/t/blog', async (page) => {
         await page.evaluate('window.scrollTo(0, 40)')
-        await clickInPlace(page, '.net-tags--wide a.tag-chip[href="/t/blog?tag=bugs"]')
+        await clickInPlace(page, `.net-tags--wide a.tag-chip[href="/t/blog?tag=${await topTag(page)}"]`)
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
         await page.waitForTimeout(300)
         expect(await scrollY(page)).toBe(40)
