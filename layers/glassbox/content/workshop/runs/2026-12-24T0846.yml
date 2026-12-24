@@ -1,0 +1,30 @@
+session: session_013zxzeRJkF9hua4YHnnCs1U
+mode: autonomous
+focus: "Stale or missing, view state in the URL: no page teaches keeping a view's state in the address with history.replaceState while leaving the router's history.state in place, as the Atlas and the Journal do. It is the first gap on the memory page and no open PR touches Glass Box. It needs a new Lesson, so its PR waits for the owner (rule 6)."
+writer: "yes"
+changes:
+  - "web-standards/36.history-api | New Lesson: session history, pushState and replaceState, popstate, query and hash, what Vue Router keeps in history.state and why a direct write must keep it and update current, the Atlas's ?day= and the Journal's hash, router.replace elsewhere, a Try it that was run. Placed in Web standards at 36 (waits for the owner, rule 6). The claim check found seven wrong or too-strong items (hash reaching no script, one open item matching the screen, a plain link losing the view, teaches names absent from the body) and on re-check two more (digests do have their own pages, the checkout step indicator has no links); all fixed by the writer. Not done from the fresh reader: a cost or alternative on the Why bullets (no source states one). The review found a Why bullet whose reason no source stated (one hash, one open item), cut, and two missing file citations | the memory page's gap: no page taught view state in the URL"
+  - "nuxt-vue/30.file-routing | Where next swaps Vue components for the new Lesson; fresh-reader wording fixes (key and resolveSpaceRoute explained before use, layer sentence split, the header option introduced) | neighbour page"
+  - "web-standards/35.web-storage | Where next lists the new Lesson; fresh-reader fixes (Tinkerfund and its demo backer introduced, private windows differ by browser, what the maintainer view reveals, what clear() would delete) | neighbour page"
+  - "workshop/pages/index | The view-state gap deleted; a soft decision on the new page's place added; the Scrollable regions line no longer says it waits for a merge it has had | solved"
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/36.history-api
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - nuxt-vue/30.file-routing
+  - nuxt-vue/80.hydration
+  - verification/40.testing
+  - nuxt-content/20.multi-tenant-isolation
+  - nuxt-content/30.content-database
+  - nuxt-vue/10.layers
+  - nuxt-vue/70.data-fetching
