@@ -2,10 +2,9 @@
 // One session log in the recent-activity feed. The collapsed head is a summary;
 // clicking it expands the full log in place — its narrative, docs read, skills
 // used, and every friction. Sessions are a `data` collection with no route of
-// their own, so this inline disclosure is how the detail is reached. The
-// clickable-row a11y wiring (role/tabindex/aria-expanded/keyboard) is single-homed
-// in `<JournalDisclosure>`, shared with the digest rows on the Space landing —
-// this component supplies only the head's own content via its default slot.
+// their own, so this inline disclosure is how the detail is reached. The head
+// holds links, so it can't be one `role="button"` like a digest row
+// (`<JournalDisclosure>`): only the title is the button.
 // Types are imported relatively (`~/` resolves to the main app in a layer —
 // .claude/rules/tenant-layers.md); `prUrl` arrives via the utils auto-import.
 //
@@ -58,13 +57,17 @@ const foldedFieldLabels = new Intl.ListFormat('en', { style: 'long', type: 'conj
     <!-- The copy control is a SIBLING of the head, not a child of it — see
          JournalCopyLink's header for why (issue #450). -->
     <div class="head-wrap">
-      <JournalDisclosure class="head" :expanded="expanded" :controls="detailId" @toggle="emit('toggle')">
+      <!-- The title is the button; a click anywhere else on the head is for the mouse,
+           so the chips stay outside any button. The title's click bubbles here. -->
+      <div class="head" @click="emit('toggle')">
         <div class="top">
           <span class="when">{{ card.when }} <span class="dur">· {{ card.duration }}</span></span>
           <JournalStatusPill :status="card.status" />
           <span v-if="card.staleInReview" class="dur" title="Its PRs have merged; this log was not updated">merged since</span>
         </div>
-        <h3 class="goal">{{ card.goal }}</h3>
+        <h3 class="goal">
+          <button type="button" :aria-expanded="expanded" :aria-controls="detailId">{{ card.goal }}</button>
+        </h3>
         <p class="outcome">{{ card.outcome }}</p>
         <div class="foot">
           <!-- @click.stop: the whole head toggles the card; a PR chip navigates instead -->
@@ -75,7 +78,7 @@ const foldedFieldLabels = new Intl.ListFormat('en', { style: 'long', type: 'conj
           <JournalFrictionStrata :counts="card.frictionCounts" :total="card.frictionTotal" />
           <span class="caret" aria-hidden="true">{{ expanded ? '▾' : '▸' }}</span>
         </div>
-      </JournalDisclosure>
+      </div>
       <JournalCopyLink class="head-copy" :anchor="anchor" what="session log" />
     </div>
 
@@ -289,7 +292,8 @@ const foldedFieldLabels = new Intl.ListFormat('en', { style: 'long', type: 'conj
    flow so it can never intercept a click meant for the toggle (issue #450). */
 .head-wrap { position: relative; }
 .head { cursor: pointer; display: block; border-radius: 6px; }
-.head:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 4px; }
+/* The title button's focus ring surrounds the whole head. */
+.head:has(.goal button:focus-visible) { outline: 2px solid var(--jd-accent); outline-offset: 4px; }
 .head-copy { position: absolute; right: 0; bottom: 0.1rem; }
 .top {
   display: flex;
@@ -313,6 +317,20 @@ const foldedFieldLabels = new Intl.ListFormat('en', { style: 'long', type: 'conj
   line-height: 1.25;
   text-wrap: balance;
 }
+/* Looks like the plain heading text it wraps. */
+.goal button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.goal button:focus-visible { outline: none; }
 .outcome { margin: 0 0 0.8rem; color: var(--jd-muted); font-size: 0.92rem; }
 .foot {
   display: flex;

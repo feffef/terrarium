@@ -20,7 +20,12 @@ interface FakeItem {
   /** The item's top edge in document space; the fake page derives the viewport top. */
   docTop: number
   scrolledIntoView: ScrollIntoViewOptions[]
+  /** Transitions still running inside the item. */
+  animations: { finished: Promise<unknown> }[]
 }
+
+/** Let every already-settled promise chain run. */
+const settle = () => new Promise((resolve) => setTimeout(resolve))
 
 interface FakePage {
   scrollY: number
@@ -44,7 +49,7 @@ function fakePage(items: Record<string, number>): FakePage {
     hash: '',
     reducedMotion: false,
     items: Object.fromEntries(
-      Object.entries(items).map(([id, docTop]) => [id, { docTop, scrolledIntoView: [] }]),
+      Object.entries(items).map(([id, docTop]) => [id, { docTop, scrolledIntoView: [], animations: [] }]),
     ),
     replaced: [],
     listeners: {},
@@ -82,6 +87,7 @@ function fakePage(items: Record<string, number>): FakePage {
       return {
         getBoundingClientRect: () => ({ top: item.docTop - page.scrollY }) as DOMRect,
         scrollIntoView: (opts: ScrollIntoViewOptions) => item.scrolledIntoView.push(opts),
+        getAnimations: () => item.animations,
       } as unknown as HTMLElement
     },
   }
@@ -178,7 +184,7 @@ describe('useAccordionDeepLink', () => {
 
     openFromHash()
     expect(openAnchor.value).toBe('digest-2026-08-03')
-    await nextTick()
+    await settle()
     expect(page.items['digest-2026-08-03']!.scrolledIntoView).toEqual([{ behavior: 'smooth', block: 'start' }])
   })
 
@@ -189,8 +195,52 @@ describe('useAccordionDeepLink', () => {
     const { openFromHash } = useAccordionDeepLink(() => '/t/journal/current')
 
     openFromHash()
-    await nextTick()
+    await settle()
     expect(page.items.a!.scrolledIntoView).toEqual([{ behavior: 'auto', block: 'start' }])
+  })
+
+  it('scrolls a deep-linked item only once its panel has finished expanding', async () => {
+    const page = fakePage({ a: 4000 })
+    page.hash = '#a'
+    let finish!: () => void
+    page.items.a!.animations.push({ finished: new Promise<void>((resolve) => (finish = resolve)) })
+    const { openFromHash } = useAccordionDeepLink(() => '/t/journal/current')
+
+    openFromHash()
+    await settle()
+    expect(page.items.a!.scrolledIntoView).toEqual([])
+    finish()
+    await settle()
+    expect(page.items.a!.scrolledIntoView).toHaveLength(1)
+  })
+
+  it('leaves the page alone if another item was opened while the panel expanded', async () => {
+    const page = fakePage({ a: 4000, b: 100 })
+    page.hash = '#a'
+    let finish!: () => void
+    page.items.a!.animations.push({ finished: new Promise<void>((resolve) => (finish = resolve)) })
+    const { openFromHash, toggle } = useAccordionDeepLink(() => '/t/journal/current')
+
+    openFromHash()
+    await settle()
+    toggle('b')
+    finish()
+    await settle()
+    expect(page.items.a!.scrolledIntoView).toEqual([])
+  })
+
+  it('reports a hash that names no item on the page', async () => {
+    const page = fakePage({ a: 100 })
+    const missed: string[] = []
+    const { openFromHash } = useAccordionDeepLink(() => '/t/journal/current', (anchor) => missed.push(anchor))
+
+    page.hash = '#a'
+    openFromHash()
+    await settle()
+    page.hash = '#gone'
+    openFromHash()
+    await settle()
+    expect(missed).toEqual(['gone'])
   })
 
   it('closes everything when the hash is emptied, and scrolls nothing', async () => {

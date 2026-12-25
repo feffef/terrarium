@@ -9,13 +9,30 @@ const props = defineProps<{ tile: JournalKpiTile }>()
 // Shared by every tile, so opening one tooltip closes any other.
 const openTip = useState<string | null>('journal-kpi-tip', () => null)
 const tipId = (stat: string) => `kpi-${props.tile.key}-${stat}`
-const toggleTip = (id: string) => (openTip.value = openTip.value === id ? null : id)
+const toggleTip = (id: string) => {
+  dismissed.value = false
+  openTip.value = openTip.value === id ? null : id
+}
+// Escape also hides a tip that CSS shows on hover or focus, until the pointer
+// comes back or focus moves (WCAG 1.4.13).
+const dismissed = ref(false)
+const closeOnEscape = (e: KeyboardEvent) => {
+  if (e.key !== 'Escape') return
+  openTip.value = null
+  dismissed.value = true
+}
 // A tap doesn't focus a button on iOS Safari, so blur can't close it; any tap off a stat does.
 const closeOnTapOff = (e: PointerEvent) => {
   if (!(e.target as Element | null)?.closest('.stat')) openTip.value = null
 }
-onMounted(() => document.addEventListener('pointerdown', closeOnTapOff))
-onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff))
+onMounted(() => {
+  document.addEventListener('pointerdown', closeOnTapOff)
+  document.addEventListener('keydown', closeOnEscape)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', closeOnTapOff)
+  document.removeEventListener('keydown', closeOnEscape)
+})
 </script>
 
 <template>
@@ -25,8 +42,8 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
       <div class="gloss">{{ tile.gloss }}</div>
     </div>
     <div class="band num">{{ tile.value }}</div>
-    <div class="band stats">
-      <span v-for="s in tile.stats" :key="s.key">
+    <div class="band stats" :class="{ dismissed }" @focusin="dismissed = false">
+      <span v-for="s in tile.stats" :key="s.key" @pointerenter="dismissed = false">
         <button
           type="button"
           class="stat"
@@ -34,7 +51,6 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
           :aria-label="`${s.label}: ${s.value}`"
           :aria-describedby="tipId(s.key)"
           @click="toggleTip(tipId(s.key))"
-          @keydown.escape="openTip = null"
         >
           <span class="stat-value">{{ s.value }}</span>
           <span class="stat-label"><span v-if="s.severity" class="dot" :style="{ background: `var(--jd-sev-${s.severity})` }" />{{ s.label }}</span>
@@ -137,9 +153,11 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnTapOff)
   background: var(--jd-ink);
   border-radius: 6px;
   box-shadow: var(--jd-shadow);
-  pointer-events: none;
 }
-.stat:hover + .tip, .stat:focus-visible + .tip, .stat.open + .tip { display: block; }
+/* Bridges the gap down to the stats, so the pointer can move onto the tip. */
+.tip::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 0.2rem; }
+.stat:hover + .tip, .tip:hover, .stat:focus-visible + .tip, .stat.open + .tip { display: block; }
+.stats.dismissed .tip { display: none; }
 .stat:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 2px; border-radius: 3px; }
 
 .foot { align-self: end; }
