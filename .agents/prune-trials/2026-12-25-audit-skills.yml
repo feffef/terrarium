@@ -1,0 +1,32 @@
+problem: >
+  audit-skills SKILL.md (1922 words) wrapped its rules in justifications and
+  restatements of what its scripts do, and two of them failed on record: the
+  step 4 repeat-finding rule (#4339, #4300) and the step 5 grade review (ledger
+  audit-skills-step5-skipped-without-behaviour-check, repeated after PR #4359).
+  Plain rewrite, step numbers and rules kept; both failed rules now stand out.
+  Chosen after the criterion-1 search subagent this run (instruction corpus,
+  tracker issue bodies, Friction Ledger) ranked it first; fixes of 12-22 to 12-24
+  are barely tested, so read early Frictions with that in mind. SKILL.md: 147 lines
+  added, 164 lines removed.
+territory:
+  paths:
+    - .agents/skills/audit-skills/SKILL.md
+  keywords:
+    - audit-skills
+    - Skill Inventory
+    - watchFor
+    - append-note
+    - auditSummary
+opened: 2026-12-25
+proven: true
+check: >
+  Damage is a major or blocker Friction where an audit filed a wrong or
+  duplicate issue, edited a Skill or a watchFor, shipped an Inventory note or
+  grade its evidence did not support, or missed an orphaned session, because a
+  sentence this rewrite cut or blurred was gone. Also compare the share of
+  sessions hitting ledger entries
+  audit-skills-step5-skipped-without-behaviour-check,
+  audit-skills-draft-notes-miss-format and append-note-length-refusal-rework.
+  NOT damage: a note first drafted too long and refused by append-note.ts, or a
+  session using the audit-skills script for usage counts without running the
+  Skill.

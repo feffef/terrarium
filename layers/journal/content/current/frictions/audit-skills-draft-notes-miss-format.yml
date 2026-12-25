@@ -2,7 +2,8 @@ name: audit-skills-draft-notes-miss-format
 summary: "audit-skills subagents' draft notes missed the required format and needed fixes after review. see: append-note-length-refusal-rework."
 cause: "Since PR #4263 audit-skills subagents draft each Inventory note; drafts omitted leading watch verdicts, abbreviated session names or put verdict lines late, and only review caught it. brief.md pointed to a bare 'SKILL.md step 5', which there reads as the audited Skill's file. Since PR #4346 (2026-12-24) brief.md names the audit-skills SKILL.md and asks for verdicts first and full session ids. Signals: 'draft notes', 'watch verdicts', 'abbreviated session names'."
 surface: safe
-status: open
+status: on-trial
+ref: "Prune Trial opened 2026-12-25 (.agents/prune-trials/2026-12-25-audit-skills.yml): territory .agents/skills/audit-skills/SKILL.md"
 related:
   - entry: append-note-length-refusal-rework
     rule: The note is the wrong length.
