@@ -7,5 +7,42 @@ focus: "Stale or missing, keeping an old address working after its page moves:
   touches Glass Box. It needs a new Lesson, so its PR waits for the owner
   (rule 6)."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "web-standards/37.redirects | New Lesson: 301, 302, 307 and 308, caching and
+    method, no HTTP redirect on a client-side click, when not to redirect, the
+    Journal's swept Digests (the _payload.json case and replace), the Commons
+    passing its query, a Try it that was run, Nuxt route rules. Placed in Web
+    standards at 37 (waits for the owner, rule 6). The claim check found the
+    Try it output, a too-strong data-file sentence, an unsupported teaches item
+    and, on re-check, a restart sentence and a too-strong route-rule sentence,
+    all fixed by the writer. Not done from the fresh reader: costs on the Why
+    bullets (no source states one), moving the Commons paragraph (it shows the
+    query point) | the memory page's gap: no page taught keeping an old address
+    working"
+  - "nuxt-vue/30.file-routing | The 404 bullet links the new Lesson; Where next
+    swaps Content collections for it; collections and atRoot explained | neighbour
+    page, fresh reader"
+  - web-standards/36.history-api | Where next lists the new Lesson; the two
+    router list items name the script, and tenants replaces sites | neighbour
+    page, fresh reader
+  - workshop/pages/index | The redirect gap deleted; a soft decision on the new
+    page's place added | solved
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/17.scroll-anchoring
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/36.history-api
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - nuxt-vue/30.file-routing
+  - nuxt-vue/70.data-fetching
+  - nuxt-vue/60.nitro
+  - nuxt-content/30.content-database
