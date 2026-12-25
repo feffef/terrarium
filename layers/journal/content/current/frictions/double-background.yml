@@ -1,6 +1,6 @@
 name: double-background
 summary: >-
-  Agents told a command to run in the background twice over, and a safety check blocked it.
+  Agents told a command to run in the background twice over, and a safety check blocked it; see: blocked-waiting (waiting on a background run), subagent-guard-denies-ampersand-in-script (refused script text).
 cause: >-
   Sessions combine run_in_background: true with a trailing & or nohup, and the double-background guard denies it.
 surface: guard-or-hook
@@ -10,16 +10,13 @@ ref: "issue #2310 closed not planned on 2026-10-20: the owner accepts the cost. 
 related:
   - entry: blocked-waiting
     rule: The session sleeps, polls or schedules a wake-up to wait for a background run.
+  - entry: subagent-guard-denies-ampersand-in-script
+    rule: The guard refused script text in a heredoc, not a backgrounded command.
 fixes:
   - pr: 2172
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeRqDo7yuLyEi5kShZF
-    date: "2026-12-10"
-    severity: nit
-    description: "Two Bash calls were blocked by guards: a background call that also used a trailing ampersand, and a foreground sleep to wait on the build."
-    solution: "visitor-loop SKILL.md step 1: say to run pnpm build with run_in_background alone and wait with Monitor."
   - session: session_013zxzeS7yN2WgTfVpQANPH4
     date: "2026-12-11"
     severity: nit

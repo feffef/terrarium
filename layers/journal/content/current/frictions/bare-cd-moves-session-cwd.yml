@@ -36,3 +36,13 @@ occurrences:
     severity: nit
     description: "A cd into layers/atlas inside a compound command moved the shell's working directory for later calls, so later relative paths needed care."
     solution: "Use subshell or absolute paths; see ledger entry bare-cd-moves-session-cwd."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: minor
+    description: "A plain cd into the build agent's worktree made the harness treat it as the primary directory and tell me not to return."
+    solution: "Use git -C and pnpm -C for worktree commands, as dispatch-subagents says for briefs."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: nit
+    description: "A cd into a builder's worktree moved the main session's working directory"
+    solution: "Use git -C with an absolute path, never cd, when looking at a worktree"

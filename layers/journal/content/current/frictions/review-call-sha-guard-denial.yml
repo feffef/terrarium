@@ -171,3 +171,8 @@ occurrences:
     severity: nit
     description: "First code-review call lacked the head sha in its args and was refused by the sha guard."
     solution: "Run verdict-line.ts --review-call and pass its args whole."
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: nit
+    description: "First code-review call omitted the head sha that pr-workflow.md says to paste whole; a guard blocked it."
+    solution: "Run verdict-line.ts --review-call first and paste its args."

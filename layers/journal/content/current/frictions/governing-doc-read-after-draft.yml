@@ -34,11 +34,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzeSTpU37km2jcGXpCeu
-    date: "2026-12-10"
-    severity: nit
-    description: "The first Write of the post was refused by the tenant-glossary guard until I read the Blog glossary; the rule loaded only on the write."
-    solution: "Have the blog-post Skill list layers/blog/GLOSSARY.md in its step 2 reading, so it is read before drafting."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: nit
@@ -89,3 +84,13 @@ occurrences:
     severity: nit
     description: "Skipped CLAUDE.md's overview read before planning work across several Tenants and Skills; no impact seen."
     solution: "clear-backlog section 1 could name the overview doc."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: nit
+    description: "Did not read layers/blog/GLOSSARY.md as the tenant-glossary rule asks, though the post is written under that layer."
+    solution: "blog-post step 2 could name the Blog glossary."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: nit
+    description: "Never read the Platform overview CLAUDE.md requires for a cross-cutting review; no impact seen."
+    solution: "audit-skills could name it in step 1 if it matters here."

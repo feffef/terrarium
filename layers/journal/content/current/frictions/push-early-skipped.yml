@@ -2,7 +2,7 @@ name: push-early-skipped
 summary: "Agents committed without pushing until the Stop hook flagged the unpushed commits, although pushing early is the rule. see: stop-hook-nag."
 cause: "ADR-0003 says to push the branch early and often, but sessions commit, start a gate or review, and push only when the harness Stop hook names unpushed commits. Signals: 'pushed only when the Stop hook flagged', 'committed but did not push', 'sat unpushed during review'."
 surface: safe
-status: open
+status: tracked
 related:
   - entry: stop-hook-nag
     rule: The hook asked for a push while checks were still running and the session was right to wait.
@@ -32,3 +32,8 @@ occurrences:
     severity: nit
     description: "Three commits sat unpushed during review until the Stop hook flagged them."
     solution: "Push right after the first commit."
+  - session: session_013zxzeQeufRKUiLXVYbEFZm
+    date: "2026-12-24"
+    severity: nit
+    description: "Committed the sweep but pushed only when the Stop hook asked, against the push-early rule in ADR-0003."
+    solution: "Push right after each commit."

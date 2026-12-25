@@ -20,3 +20,8 @@ occurrences:
     severity: minor
     description: "Two PRs from one run edited adjacent memory page lines, so the second conflicted once the first merged and the owner had to ask."
     solution: "Base a run's branch on the previous open curate PR's memory page, or watch the second PR for conflicts when the first merges."
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: minor
+    description: "Two curate runs in one session deleted adjacent memory page lines in separate PRs, so merging one left the other conflicted until resolved."
+    solution: "Put a blank line between memory page items, or stack a later run's branch on the earlier unmerged one for the memory page."

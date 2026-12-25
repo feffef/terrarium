@@ -15,11 +15,6 @@ fixes:
     date: "2026-12-04"
     summary: "Visitor context file keeps the first 10 pages per folder and prints a count line for the rest"
 occurrences:
-  - session: session_013zxzeRqDo7yuLyEi5kShZF
-    date: "2026-12-10"
-    severity: minor
-    description: "context.md carried off-focus ideas (tinkerfund, midden) because ideas.ts --match tests the whole idea text, and the pages list had placeholder rows and a truncated digests entry; the editor had to sort and guess URLs."
-    solution: "Make .agents/skills/visitor-loop/scripts/ideas.ts match on page path and Space only, and context.ts print one real example URL per template."
   - session: session_013zxzePRCsM2AbasUFMRhW5
     date: "2026-12-12"
     severity: nit

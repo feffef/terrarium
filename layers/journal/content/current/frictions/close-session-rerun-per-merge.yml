@@ -26,3 +26,8 @@ occurrences:
     severity: moderate
     description: "close-session had to be re-run after each of ten merges and PR opens, repeating its text and log edits."
     solution: "clear-backlog section 4: batch merges, or let the hook accept one close after the last merge."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: nit
+    description: "merge-pr.ts refused PR 4365 because close-session had not been invoked again after that PR opened; editing the scratch alone did not count."
+    solution: "Invoke close-session right after opening each PR, before merge-pr.ts."

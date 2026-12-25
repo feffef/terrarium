@@ -39,11 +39,6 @@ fixes:
     date: "2026-12-10"
     summary: "audit-skills append-note.ts helper appends Skill Inventory notes with no hyphen-split fold"
 occurrences:
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: moderate
-    description: "My note-appending script wrapped text with textwrap, splitting hyphenated words across folded lines; validate-content-schema failed 11 lines on gate:scoped."
-    solution: "audit-skills step 5 should tell the run to run pnpm validate:content before committing, or ship an append-note script that wraps safely."
   - session: session_013zxzeNnnNYWYaqAx4vXGzg
     date: "2026-12-12"
     severity: minor
@@ -54,3 +49,18 @@ occurrences:
     severity: nit
     description: "Rewriting update.yml with the yaml library reformatted all 93 entries; I had to revert and sed five dates."
     solution: "glassbox-update step 5 could say to edit only the five date lines in place."
+  - session: session_013zxzeQg47n6nUFfB6TWkRg
+    date: "2026-12-23"
+    severity: minor
+    description: "append-note refused dependabot-sweep, whose entry had no auditSummary yet, so the summary was added by hand."
+    solution: "Let append-note.ts create a missing auditSummary."
+  - session: session_013zxzeQkJbfVuwo8FjtsiZs
+    date: "2026-12-24"
+    severity: minor
+    description: "My script rewriting update.yml wrongly stripped number prefixes and would have dropped most entries; caught in its output"
+    solution: "Have glassbox-update.ts write update.yml itself from the rotation and today's date"
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: minor
+    description: "A script split the run entry on \"changes:\", a phrase inside its focus text, truncating it; validate:content caught it."
+    solution: "Split on a newline-anchored key."

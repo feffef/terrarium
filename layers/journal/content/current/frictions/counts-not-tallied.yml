@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-25"
     summary: "Cut the Verify-before-you-state family to one plain home in CLAUDE.md and dropped its restatements in four Skills and the build reviewer."
 occurrences:
-  - session: session_013zxzePLf2aREFdFCkCrARH
-    date: "2026-12-10"
-    severity: nit
-    description: "First check-clusters run failed because I miscounted the distinct sessions behind one cluster; the error named the right count."
-    solution: "None needed; the check worked as designed."
   - session: session_013zxzeNbg9EsVpfUMQ1eJnR
     date: "2026-12-12"
     severity: minor

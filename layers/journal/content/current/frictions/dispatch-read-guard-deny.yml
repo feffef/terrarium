@@ -26,16 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeQks5htGTjjgVMTUhM
-    date: "2026-12-10"
-    severity: nit
-    description: "Sent the first fact-check Agent brief before reading dispatch-subagents SKILL.md; the dispatch-read guard denied it and I resent it unchanged."
-    solution: "Read the Skill before the first brief in any Skill that dispatches a checker."
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: minor
-    description: "The dispatch-read guard denied all 15 first Agent calls until I read dispatch-subagents; step 2 does not name that Skill. Each brief had to be re-sent."
-    solution: "Name dispatch-subagents in audit-skills step 1 and 2, as earlier audits suggested."
   - session: session_013zxzeSafjMGBKi5C9SRhWj
     date: "2026-12-11"
     severity: minor

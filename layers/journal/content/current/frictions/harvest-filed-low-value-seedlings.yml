@@ -13,6 +13,9 @@ fixes:
   - pr: 4285
     date: "2026-12-22"
     summary: "harvest digest prints each open Seedling's idea paragraph (#3953)."
+  - pr: 4353
+    date: "2026-12-24"
+    summary: "harvest's already-built check lists merges with a path-limited git log and check-clusters prints the dropped list (#4337)."
 occurrences:
   - session: session_013zxzePEbPoywe1fosGHAQA
     date: "2026-12-22"

@@ -52,11 +52,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: minor
-    description: "Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents."
-    solution: "Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry."
   - session: session_013zxzeRXoJR1DNok39rhb8G
     date: "2026-12-11"
     severity: nit
@@ -112,3 +107,8 @@ occurrences:
     severity: minor
     description: "The design agent recommended dispatching a fix in Human-only hook files; design-brief.md asks for risk answers but does not say SKILL.md section 5 forbids dispatching such a fix."
     solution: "design-brief.md: say a Human-only or guard fix is recommended as an issue, never dispatch."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: nit
+    description: "survey-brief.md section 4 calls the dropped-design note the last column of --summary; that column is see:."
+    solution: "Fix the sentence in survey-brief.md; already in frictions-to-fixes-briefs-mismatch."

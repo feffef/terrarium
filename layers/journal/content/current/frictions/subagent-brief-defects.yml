@@ -1,6 +1,6 @@
 name: subagent-brief-defects
 summary: >-
-  Briefs for helper agents carried a wrong path, value or unfilled placeholder that the orchestrator wrote from memory, which cost a wasted run or a review catch.
+  Briefs for helper agents carried a wrong path, value or unfilled placeholder that the orchestrator wrote from memory, which cost a wasted run or a review catch; see: placeholder-guard-denies-quoted-placeholder, relayed-subagent-claims, visitor-loop-brief-gaps, reviewer-return-channel-mixed, clear-backlog-workflow-prompt-gaps, subagent-brief-omits-standing-asks.
 cause: >-
   Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script. PR #4323 (2026-12-23) has audit-docs paste open trial territory into reviewer briefs and frictions-to-fixes fill each brief in a scratchpad copy checked for placeholders.
 surface: safe
@@ -16,6 +16,8 @@ related:
     rule: The brief named two different return channels for the same agent.
   - entry: clear-backlog-workflow-prompt-gaps
     rule: That entry is the saved clear-backlog-build workflow's rules() and reviewPrompt() text being thin; here the brief the orchestrator wrote held a wrong value or step.
+  - entry: subagent-brief-omits-standing-asks
+    rule: The brief omits a standing ask; nothing in it is wrong.
 fixes:
   - pr: 2150
     date: "2026-10-16"
@@ -51,21 +53,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: nit
-    description: "The dispatch-read guard refused my survey brief while I handed over the raw placeholder; I had to fill a copy and retry. The Skill says 'verbatim' yet also 'filled'."
-    solution: "SKILL.md §1 could say: fill the placeholders into a scratchpad copy, then pass its path."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: minor
-    description: "I sent a resume message naming Spec-r2.json before run-summary.ts --build had written it, so the replacement builder came back with nothing and cost an extra turn."
-    solution: "clear-backlog 3 says to run run-summary --build before any resume; follow it literally, or have the workflow write findings files itself."
-  - session: session_013zxzeRMpnNj3N7MphNMFiH
-    date: "2026-12-13"
-    severity: nit
-    description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
-    solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."
   - session: session_013zxzeReJUcNF8awrDktEhr
     date: "2026-12-14"
     severity: nit
@@ -96,8 +83,3 @@ occurrences:
     severity: nit
     description: "Reviewer briefs listed trial coverage only loosely; reviewer C reported on a trial-covered file and the checker had to catch it, wasting a finding."
     solution: "Have the audit-docs step print the trial territory paths and paste them into every reviewer brief, as it does for files read."
-  - session: session_013zxzeRhpYwvx4beFngYa3Q
-    date: "2026-12-23"
-    severity: nit
-    description: "Did not create subagent scratchpad subfolders before dispatch (dispatch-subagents section 3); a reviewer's gather also overwrote the shared default output in /tmp."
-    solution: "Create the folders first and pass gather an --out path in briefs."

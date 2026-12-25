@@ -24,11 +24,6 @@ fixes:
     date: "2026-12-20"
     summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSTpU37km2jcGXpCeu
-    date: "2026-12-10"
-    severity: minor
-    description: "Re-dispatched the fact-checker four times for small wording edits, each a round trip plus a new blob to re-sign."
-    solution: "Collect every reviewer and reader note first, edit once, then run one checker pass on the changed lines."
   - session: session_013zxzeR4AtQszpWhSZJcxgJ
     date: "2026-12-11"
     severity: minor
@@ -79,3 +74,8 @@ occurrences:
     severity: moderate
     description: "The draft credited the first hover note to the wrong commit and overstated two claims; fact checking took four passes against a two-pass goal."
     solution: "Check who first added a thing with git log -S before drafting a causal sentence."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: moderate
+    description: "Karen's reply took several more fact-check and review rounds than blog-post's two-pass goal, mostly after a rewrite around a fact found in review."
+    solution: "Search older session logs and the cited issue's own incident before drafting a comparison."

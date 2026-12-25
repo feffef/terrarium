@@ -14,16 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: nit
-    description: "A note used bare 'closure' twice against the glossary's 'Session closure'; reviewers flagged it as optional wording and I left it."
-    solution: "prune-observations.ts could flag bare closure in notes."
-  - session: session_013zxzeSkiiLHBcDvEgeXDhV
-    date: "2026-12-10"
-    severity: nit
-    description: "The Standards review flagged time words in a Lesson and a Why lead-in naming the choice; reading writing-pages Pin and the Lesson contract again before the writer's brief would have caught both."
-    solution: "Put the lead-in-states-the-reason and no-time-words rules in the writer brief the Skill prescribes in step 5."
   - session: session_013zxzeSxoFGYXmpKLDgQnFE
     date: "2026-12-11"
     severity: minor
@@ -44,3 +34,8 @@ occurrences:
     severity: minor
     description: "Digest wording rules (cadence word, project names) were applied by me only after the fact-check and review caught them; two rounds of edits plus a second gate."
     solution: "A digest.ts check subcommand that flags cadence and project-name words before the subagents run."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: minor
+    description: "Review found wording and accuracy errors in the audit notes and summaries: a too-wide claim, a miscounted run set, non-adding word figures, jargon."
+    solution: "Draft briefs could ask each subagent to recheck its own figures."

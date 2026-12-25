@@ -63,3 +63,8 @@ occurrences:
     severity: minor
     description: "harvest block prints the whole source session summary and frictions to stderr on every call; running it for three entries from one session printed that text three times."
     solution: "harvest block could print each session's authored fields once per call for several entries or only on a flag; candidate for the retro, held back because harvest-list-read-cost covers read cost."
+  - session: session_013zxzeR8WahStTwkK5UNxLB
+    date: "2026-12-24"
+    severity: minor
+    description: "Reading the 108-line list and 665-line digest in pages cost about 60,000 tokens before any cluster was checked."
+    solution: "Already held by Ledger entry harvest-list-read-cost."

@@ -58,11 +58,6 @@ fixes:
     date: "2026-12-19"
     summary: "pr-workflow.md recipe steps 4-5 cut of what merge-pr.ts already refuses (Reviewed: line, own-read refusal, blog fact-checker), every rule kept (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSkiiLHBcDvEgeXDhV
-    date: "2026-12-10"
-    severity: minor
-    description: "pr-workflow step 4 asks a review of each fix; the last wording fixes (3 files, 6 lines, not a simple change) got only my own read and a green gate, no code-review."
-    solution: "Decide up front whether a multi-file wording fix needs a review round, or let the Skill say a prose-only fix may skip it."
   - session: session_013zxzeQGpdDPunzR7Yg9diM
     date: "2026-12-14"
     severity: minor

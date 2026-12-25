@@ -1,6 +1,6 @@
 name: relayed-subagent-claims
 summary: >-
-  Agents passed on a helper agent's or another session's claim or count as fact without checking it.
+  Agents passed on a helper agent's or another session's claim or count as fact without checking it; see: subagent-brief-omits-standing-asks (the brief never asked for sources), mechanism-claim-from-recall.
 cause: >-
   A subagent's report, a triage agent's pick or another session's claim (an earlier note, a run log) is relayed into chat, an issue, a brief or the ledger as fact, unchecked against the source. PR #2736 (2026-10-31) makes subagents give a source per count, id or attribution, but the main session's own relaying of a note into an issue is not covered. Signals: 'relayed', 'subagent's count', 'the survey subagent stated', 'repeating the agent's claim', 'trusting an earlier note'.
 surface: safe
@@ -14,6 +14,8 @@ related:
     rule: The brief's wrong path, value or placeholder came from the orchestrator's own memory.
   - entry: reviewer-findings-mostly-wrong
     rule: Checkers marked most findings WRONG, nothing was relayed.
+  - entry: subagent-brief-omits-standing-asks
+    rule: The brief never asked for sources; here a claim was relayed unchecked.
 notes: |-
   2026-10-30 survey: issue #2657 closed by PR #2670 (recorded in fixes); status reset to open.
 fixes:
@@ -33,16 +35,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: minor
-    description: "I relayed subagent counts, PR states and quotes into 14 notes after spot checks only (gh api states via check-states, word counts); most quoted figures were not recounted."
-    solution: "Ask subagents for sources per count (the brief already does) and have the note writer re-verify the two or three load-bearing ones per Skill."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: minor
-    description: "Q5b asked the owner to confirm a prune-friction-ledger.ts fix whose premise (dangling see: text) the explore agent never verified; the script already clears related items, so a builder ran for nothing."
-    solution: "Verify an agent's unverified premise (open the script) before turning it into an owner question."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: minor
@@ -88,3 +80,13 @@ occurrences:
     severity: minor
     description: "I told the owner 7 of 10 Tinkerfund Seedlings should close, copying a subagent's headline; its own verdicts said 6."
     solution: "Count the verdicts before relaying a subagent's total, as CLAUDE.md's verify-before-you-state rule says."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: minor
+    description: "Design agent recommended dispatching a fix that a comment on issue 4339 already tracked; I accepted it and review caught it."
+    solution: "frictions-to-fixes design-brief.md could ask for a tracker check of comments, not only issue titles."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: moderate
+    description: "Skipped audit-skills step 2 in part: most subagent findings went into notes without the lead checking their sources or marking them unverified."
+    solution: "Have each note's findings carry verified or unverified when drafted, so the lead only upgrades what it checks."

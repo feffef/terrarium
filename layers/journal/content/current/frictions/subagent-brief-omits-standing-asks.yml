@@ -1,0 +1,41 @@
+name: subagent-brief-omits-standing-asks
+surface: safe
+summary: "Briefs for helper agents left out the standing asks CLAUDE.md and dispatch-subagents require (sources for counts, a scratch folder per agent); see: subagent-brief-defects (a wrong path, value or placeholder), relayed-subagent-claims (an unchecked claim passed on)."
+cause: "The orchestrator fills a Skill's brief file or writes its own and does not add CLAUDE.md's 'Every subagent brief' line (source each count, write files in a named scratchpad subfolder) or create the subfolder before dispatch. Signals: 'briefs omitted', 'left out CLAUDE.md', 'did not create subagent scratchpad subfolders'."
+status: tracked
+related:
+  - entry: subagent-brief-defects
+    rule: The brief held a wrong path, value or placeholder; here a required ask is missing.
+  - entry: relayed-subagent-claims
+    rule: A helper's claim was passed on unchecked.
+occurrences:
+  - session: session_013zxzeQeufRKUiLXVYbEFZm
+    date: "2026-12-24"
+    severity: nit
+    description: "Checker and reviewer briefs omitted some CLAUDE.md asks (sources for counts) and check scratch folders were not pre-created."
+    solution: "Put the standing subagent asks in the shared brief file every agent reads, checkers included."
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: nit
+    description: "Some subagent briefs in run 2 left out CLAUDE.md's scratchpad and source-each-count asks."
+    solution: "Keep one stock closing paragraph for every brief."
+  - session: session_013zxzeQkJbfVuwo8FjtsiZs
+    date: "2026-12-24"
+    severity: nit
+    description: "Did not create subagent scratchpad subfolders before dispatch, as dispatch-subagents asks"
+    solution: "mkdir them in the same call that writes the briefs"
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: nit
+    description: "Some briefs for review subagents left out CLAUDE.md's standing asks on sourcing counts and throwaway scripts."
+    solution: "Keep one stock closing paragraph for every brief."
+  - session: session_013zxzeRMpnNj3N7MphNMFiH
+    date: "2026-12-13"
+    severity: nit
+    description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
+    solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."
+  - session: session_013zxzeRhpYwvx4beFngYa3Q
+    date: "2026-12-23"
+    severity: nit
+    description: "Did not create subagent scratchpad subfolders before dispatch (dispatch-subagents section 3); a reviewer's gather also overwrote the shared default output in /tmp."
+    solution: "Create the folders first and pass gather an --out path in briefs."

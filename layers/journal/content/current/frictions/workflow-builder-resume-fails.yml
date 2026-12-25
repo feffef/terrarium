@@ -1,9 +1,8 @@
 name: workflow-builder-resume-fails
 surface: outside
 summary: SendMessage could not resume the workflow builders of a clear-backlog run, so fresh agents were dispatched from a saved args file.
-cause: "Observed twice: SendMessage could not resume workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', and a fence error on 2026-12-04), so fresh builders were dispatched from a saved args file and read the old builders' transcripts for their briefs; the mechanism is the harness's and was not read by this survey. Signals: 'SendMessage could not resume', 'worktree not recorded', replacement builders dispatched. PR #4042 (2026-12-10) has the builder write branch entry.json first and its worktree last, and dispatch-subagents §6 points to clear-backlog §3's plain-Agent fallback when SendMessage refuses; #4003 stays open for confirmation. PR #4146 (2026-12-16) makes clear-backlog section 3 expect the refusal and take the entry from entry.json; the refusal itself stays the harness's."
-status: tracked
-ref: "#4303; earlier: issue #4091"
+cause: "SendMessage refused the workflow builders of a clear-backlog run ('worktree not recorded for the isolated agent', a fence error on 2026-12-04), so fresh builders were dispatched and re-read everything. PR #4042 and #4146 improved the fallback; PR #4360 (2026-12-24) stops using harness isolation and has each builder run git worktree add; guest-build and Tinkerfund keep isolation. A refusal in a clear-backlog run started after it is a new occurrence."
+status: open
 notes: |-
   2026-12-12 survey: issue #4003 closed completed 2026-12-11T06:35:21Z; ref cleared. Nv9t (2026-12-11, minor, after #4042) still could not resume either clear-backlog builder with SendMessage and fell back to fresh plain Agents.
   2026-12-22 survey: SrdQ (2026-12-21, minor, after #4146) again could not resume eight isolated builders; the refusal stays the harness's.
@@ -14,17 +13,10 @@ fixes:
   - pr: 4146
     date: "2026-12-16"
     summary: "clear-backlog section 3: leads expect SendMessage to refuse an isolated builder and go to the plain-Agent fallback, taking the entry from the branch folder's entry.json."
+  - pr: 4360
+    date: "2026-12-24"
+    summary: "clear-backlog builders make their own git worktree, so SendMessage can resume them (#4303)."
 occurrences:
-  - session: session_013zxzeP9JQJygLaEvYR28oC
-    date: "2026-12-10"
-    severity: moderate
-    description: "SendMessage could not resume any of the six isolated builders (worktree not recorded), the third run in a row; fresh agents lacked the original briefs and I had to restate each entry by hand."
-    solution: "Have clear-backlog-build.js write each branch's entry and the builder's worktree path to its branch folder (the #4003 proposal, owner chose to wait for the trials)."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: moderate
-    description: "SendMessage refused to resume both isolated workflow builders (worktree not recorded), so I dispatched plain Agents with the entry; the fourth occurrence of #4003's failure."
-    solution: "Land the #4003 fix (persisted entry plus worktree) and a dispatch-subagents 6 pointer to clear-backlog 3's fallback."
   - session: session_013zxzeNv9t6fDBdLPdwV86h
     date: "2026-12-11"
     severity: minor
@@ -65,3 +57,8 @@ occurrences:
     severity: minor
     description: "SendMessage refused all three isolated workflow builders (#4303), so three fresh agents re-read rules and entry files to fix and gate."
     solution: "Covered by #4303's agreed probe once the clear-backlog Prune Trial is judged."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: moderate
+    description: "SendMessage refused all ten workflow builders because their isolated worktrees are not recorded, so each fix went to a fresh agent that re-read everything"
+    solution: "Let builders make their own worktree without harness isolation, as the probe for issue 4303 showed works"

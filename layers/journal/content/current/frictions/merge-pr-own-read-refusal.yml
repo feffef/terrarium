@@ -43,3 +43,8 @@ occurrences:
     severity: minor
     description: "merge-pr.ts refused my own-read verdict because the review-fix commit changed 10 files (cap 2), so I paid a second full code-review round on wording fixes."
     solution: "Keep review-fix commits under the own-read cap, or batch all wording fixes before the first review; pr-workflow.md could state the 2-file cap near step 4."
+  - session: session_013zxzeQkJbfVuwo8FjtsiZs
+    date: "2026-12-24"
+    severity: minor
+    description: "Merge refused: own-read verdict exceeded its file cap after my review fix touched five files, forcing a second review round"
+    solution: "Before posting an own-read verdict, count files against simpleChangeRefusal, as pr-workflow.md says"

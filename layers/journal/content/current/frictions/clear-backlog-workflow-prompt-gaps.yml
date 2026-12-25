@@ -17,21 +17,11 @@ fixes:
     date: "2026-12-12"
     summary: "rules() in clear-backlog-build.js no longer claims a guard refuses chained Bash calls (no such guard exists)"
 occurrences:
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: minor
-    description: "Retro (reviewers): reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer three times, and gives no line range for the Skill section; a 2-line diff still gets the full read set."
-    solution: "clear-backlog-build.js reviewPrompt(): state the findings shape, give the section range, and skip the smell baseline under 10 lines."
   - session: session_013zxzeNv9t6fDBdLPdwV86h
     date: "2026-12-11"
     severity: minor
     description: "Retro, builder (agent claim, unverified): clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs, yet a multi-statement call ran unrefused, so enforcement is unclear; its wrap-width awk counts the diff's leading plus, costing two edit rounds; rules() does not mention re-stamping ADR rules with validate-adr-rules --write after an ADR edit."
     solution: "In clear-backlog-build.js rules(), use awk 'length>82 && /^\\+[^+]/' for the wrap check and add the --write re-stamp note after an ADR edit."
-  - session: session_013zxzeP9JQJygLaEvYR28oC
-    date: "2026-12-10"
-    severity: nit
-    description: "Retro, replacement builder: rules() bans compound commands and heredocs but the guard let them through; it also got no copy of the original brief or issue text, only decisions.md plus my restated picks."
-    solution: "Align rules() in clear-backlog-build.js with the guard; persist each branch entry to its branch folder (the #4003 fix)."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: nit
@@ -62,3 +52,8 @@ occurrences:
     severity: minor
     description: "Retro: review briefs say approved sample but name no sample file, so a reviewer searched the scratchpad"
     solution: "reviewPrompt() in clear-backlog-build.js should list the approved sample paths"
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: minor
+    description: "clear-backlog reviewPrompt() fixes the diff base to origin/main...HEAD, so both reviewers of a stacked branch had to reconcile it with the range in their brief"
+    solution: "Give a branch entry an optional base that reviewPrompt() uses in .claude/workflows/clear-backlog-build.js"

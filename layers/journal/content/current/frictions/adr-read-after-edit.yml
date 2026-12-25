@@ -17,16 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: nit
-    description: "I ran git log -1 --stat before reading git-conventions.md, and edited digest SKILL.md (in the builder's worktree) before ADR-0010/0005 reached me; both hints fired only after the action."
-    solution: "Read the named docs at session start for a scheduled Skill; no repo change helps."
-  - session: session_013zxzePRnbCWsqizQ7188xC
-    date: "2026-12-10"
-    severity: nit
-    description: "Edited the Skill, then read ADR-0005 and ADR-0027 only when the post-edit hook asked, although the ADR-0027 summary was already loaded."
-    solution: "Read the ADRs a hook names before the first edit of a governed file."
   - session: session_013zxzeNbg9EsVpfUMQ1eJnR
     date: "2026-12-12"
     severity: nit
@@ -122,3 +112,8 @@ occurrences:
     severity: nit
     description: "Retro (builder): three small SKILL.md edits made the ADR read hint ask for six ADRs, about 6,000 tokens, none changing an edit (unverified count)."
     solution: "scripts/hooks/adr-read-hint.ts could skip full-read requests for wording-only Skill edits."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: nit
+    description: "A builder that edited through Python scripts got the ADR hints for its files only after its first commit"
+    solution: "In rules() of clear-backlog-build.js, ask for the Edit tool on repo files (that this fixes it is unverified)"

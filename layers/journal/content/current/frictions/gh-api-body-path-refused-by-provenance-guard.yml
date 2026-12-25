@@ -22,26 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSkiiLHBcDvEgeXDhV
-    date: "2026-12-10"
-    severity: nit
-    description: "First PR-creation call was blocked by the provenance guard because the body file was written in the same command; I had to write it with Write and retry."
-    solution: "The Skill's PR step could say to write the body file in an earlier call before gh api."
-  - session: session_013zxzeP9JQJygLaEvYR28oC
-    date: "2026-12-10"
-    severity: minor
-    description: "The ADR-0017 provenance guard blocked two gh api calls: a body file written in the same command, then a loop that passed the path through a shell variable. Each cost a retry."
-    solution: "State in clear-backlog section 1 that a comment body is written with the Write tool first and posted by one gh api call with a literal path."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: nit
-    description: "ADR-0017 guard blocked a gh api comment whose body came from a shell variable; I reissued four calls with the header written inline."
-    solution: "Write bodies inline from the start; clear-backlog could say so in 2's recording step."
-  - session: session_013zxzeRqDo7yuLyEi5kShZF
-    date: "2026-12-10"
-    severity: minor
-    description: "First gh api issue call was blocked by the provenance guard: my session id in the header was mistyped and the body path came from a shell variable. The file was never written, costing two extra calls."
-    solution: "visitor-loop SKILL.md step 4 could say: write the body with the Write tool, copy the id from the system-prompt trailer, pass -F body=@absolute path."
   - session: session_013zxzeNv9t6fDBdLPdwV86h
     date: "2026-12-11"
     severity: nit
@@ -377,3 +357,43 @@ occurrences:
     severity: minor
     description: "Provenance guard blocked issue bodies twice: a shell-variable path, then a file written in the same command."
     solution: "Write the body file first and pass a literal absolute path."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: minor
+    description: "Creating issues took three refused calls: a heredoc and shell-built body in one command, although github-integration.md, already read, says not to."
+    solution: "Write bodies in one Bash call and pass -F body=@/absolute/path in the next."
+  - session: session_013zxzeQeufRKUiLXVYbEFZm
+    date: "2026-12-24"
+    severity: nit
+    description: "Wrote the PR body and ran gh api in one command; the provenance guard blocked it, though github-integration.md had warned."
+    solution: "Write the body with the Write tool first, then run gh api alone."
+  - session: session_013zxzeQkJbfVuwo8FjtsiZs
+    date: "2026-12-24"
+    severity: nit
+    description: "Provenance guard refused gh api with a shell variable in the body path"
+    solution: "Pass -F body=@ a literal absolute path, as github-integration.md says"
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: nit
+    description: "Wrote the PR body file in the same command as gh api, against github-integration.md; the provenance guard blocked it."
+    solution: "Write the body with the Write tool first."
+  - session: session_013zxzeTBTze9HZ7nEdXHgQ4
+    date: "2026-12-24"
+    severity: nit
+    description: "Opening the PR was refused twice: body file written by heredoc in the same command, and a variable path."
+    solution: "Write the body with the Write tool first, then pass a literal absolute path."
+  - session: session_013zxzePGxXeTrasGAcyQnHb
+    date: "2026-12-24"
+    severity: minor
+    description: "The ADR-0017 guard blocked issue filing twice: first a body built in a shell loop, then body files written in the same blocked call."
+    solution: "Write body files in an earlier call, then run one literal gh api call each, as docs/agents/github-integration.md already says."
+  - session: session_013zxzeR8WahStTwkK5UNxLB
+    date: "2026-12-24"
+    severity: minor
+    description: "First three gh api posts were blocked by the provenance guard because the body path used a shell variable; redone with a literal absolute path."
+    solution: "The harvest Skill step 5 could say the -F body path must be literal (already a Ledger entry)."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: minor
+    description: "Provenance guard refused a gh api body whose path came from a shell variable, blocking a three-post command."
+    solution: "Write the body with the Write tool and pass a literal absolute path, as github-integration.md says."

@@ -25,3 +25,8 @@ occurrences:
     severity: moderate
     description: "Hand-wrote 14 notes, and eight exceeded the 500-word limit on the first draft, so I trimmed each by hand and re-checked counts with wc."
     solution: "A ready note skeleton from the scorecard (the draft-note idea earlier audits kept proposing) would stop the retyping and the length overruns."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: nit
+    description: "Word-limit refusals from append-note after lead edits took extra trim passes."
+    solution: "Ask subagents for 420-450 words to leave room for Next focus and issue reasons."

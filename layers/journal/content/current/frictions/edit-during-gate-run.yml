@@ -91,3 +91,8 @@ occurrences:
     severity: minor
     description: "Edited pages while gate:scoped was running, so it aborted after the build and had to be rerun."
     solution: "Collect the review findings before starting the gate."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: nit
+    description: "Started the gate while the review of the same commit was still running, so the review's small fixes meant stopping it and starting over"
+    solution: "Wait for the review before the gate, as pr-workflow.md orders the steps"

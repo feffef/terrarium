@@ -4,14 +4,16 @@ summary: >-
 cause: >-
   A required doc (GLOSSARY, git-conventions, github-integration, issue-tracker, triage-labels, guards, …) was read through a cat, head or sed chain, often several docs in one call, and the output hit the tool's size cap or a head -N limit, so the rest was never seen; the truncation is easy to miss. Signals: "truncated at 30KB", "output went to a file", "head -300 cut it", "read only its first 2KB".
 surface: safe
-status: accepted
-acceptedSeverity: minor
-ref: "#2633: the owner accepted partial reads of required docs on 2026-10-28 (clear-backlog session_013zxzeTK9c2HVcabwCx3b18); an agent that has read enough to judge relevance may decide."
+status: tracked
+ref: "#4377"
 related:
   - entry: reviewer-coverage-thin
     rule: A reviewer or audit agent was handed more files than it could read.
   - entry: shell-read-detection
     rule: The warning says a doc was credited from shell output but marked not read.
+notes: |-
+  2026-12-25: reopened, a moderate occurrence is above the accepted minor.
+  2026-12-25 survey: reopened; R8Wa (2026-12-24, moderate: harvest filed after reading only part of triage-labels.md through grep and issue-tracker.md through head) is above the accepted minor of #2633.
 fixes:
   - pr: 2448
     date: "2026-10-23"
@@ -35,3 +37,8 @@ occurrences:
     severity: nit
     description: "Ran gh api issue reads after reading only the head of github-integration.md, though CLAUDE.md asks for it before the first GitHub operation."
     solution: "Read the doc whole before the first gh call."
+  - session: session_013zxzeR8WahStTwkK5UNxLB
+    date: "2026-12-24"
+    severity: moderate
+    description: "SHELL-READ-DETECTION: cat docs/agents/issue-tracker.md | head -80; grep -n -i \"area\" -A12 docs/agents/triage-labels.md; I read only the area part of docs/agents/triage-labels.md, though CLAUDE.md and harvest step 5 say to read it, and the issue-tracker through head."
+    solution: "Read both docs whole with the Read tool before the first filing, as step 5 says."
