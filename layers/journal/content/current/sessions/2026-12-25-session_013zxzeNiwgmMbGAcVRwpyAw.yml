@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNiwgmMbGAcVRwpyAw
 startedAt: 2026-12-25T08:45:56Z
-endedAt: 2026-12-25T09:22:57Z
+endedAt: 2026-12-25T10:56:43Z
 kind: autonomous
 goal: Add two missing Glass Box lessons, on redirects and on focus management
 status: in-review
-outcome: Both lessons are written and checked, in two green PRs that wait for the owner to merge
-summary: "A scheduled glassbox-curate Loop run, with no human instruction beyond the schedule. It took the first two gaps on the workshop memory page: keeping an old address working after a page moves (PR 4384, the Redirects lesson) and where keyboard focus goes when the focused control disappears (PR 4385, the Focus management lesson). Both add a new Lesson, so the Skill leaves them for the owner's merge. The two PRs edit neighbouring lines of the memory page and conflict with each other, so the second to merge needs main merged in. While writing the second lesson the writer found several Journal \"Show all\" buttons that disappear without moving focus; the page says so and nothing was fixed."
+outcome: The Redirects lesson is merged; the Focus management lesson waits for the owner
+summary: "A scheduled glassbox-curate Loop run, with no human instruction beyond the schedule. It took the first two gaps on the workshop memory page: keeping an old address working after a page moves (PR 4384, the Redirects lesson, since merged) and where keyboard focus goes when the focused control disappears (PR 4385, the Focus management lesson, still open). Both add a new Lesson, so the Skill leaves them for the owner's merge. As expected, merging the first left the second in conflict on the memory page; the session merged main into its branch and resolved it. While writing the second lesson the writer found several Journal \"Show all\" buttons that disappear without moving focus; the page says so and nothing was fixed."
 prs:
   - "4384"
   - "4385"
@@ -110,19 +110,19 @@ frictions:
   - description: A claim-checker subagent ran git log -S before reading git-conventions.
     solution: Name git-conventions in the brief for any reviewer that may search history.
     severity: nit
-durationSec: 2221
+durationSec: 7846
 models:
-  claude-sonnet-5-6: 226
+  claude-sonnet-5-6: 249
 toolCounts:
-  Bash: 64
+  Bash: 72
   Read: 25
   ToolSearch: 2
   WebFetch: 3
   Agent: 8
   SendMessage: 13
-  ReadNotifications: 18
-  Skill: 5
-  Write: 3
+  ReadNotifications: 20
+  Skill: 6
+  Write: 4
   mcp__claude-code-remote__subscribe_pr_activity: 2
   Edit: 1
   PushNotification: 1
@@ -489,49 +489,49 @@ subagents:
     durationSec: 1512
     toolCalls: 55
     modelCalls: 29
-    tokenShare: 19
+    tokenShare: 16.2
   - task: Fresh read of Redirects
     model: sonnet
     durationSec: 1016
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2.1
+    tokenShare: 1.8
   - task: Fresh read of two edited pages
     model: sonnet
     durationSec: 311
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1.2
+    tokenShare: 1
   - task: Claim-check the Redirects lesson
     model: sonnet
     durationSec: 1294
     toolCalls: 63
     modelCalls: 40
-    tokenShare: 12.7
+    tokenShare: 10.8
   - task: Standards review
     model: sonnet
     durationSec: 49
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.4
+    tokenShare: 1.2
   - task: Spec review
     model: sonnet
     durationSec: 47
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 2
+    tokenShare: 1.7
   - task: Standards review
     model: sonnet
     durationSec: 862
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.3
+    tokenShare: 1.1
   - task: Spec review
     model: sonnet
     durationSec: 873
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 1.5
+    tokenShare: 1.3
 gitBranch: claude/compassionate-bardeen-bpo5fq
 entrypoint: remote_trigger
 cliVersion: 2.1.358
