@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNiwgmMbGAcVRwpyAw
 startedAt: 2026-12-25T08:45:56Z
-endedAt: 2026-12-25T10:56:43Z
+endedAt: 2026-12-25T11:00:56Z
 kind: autonomous
 goal: Add two missing Glass Box lessons, on redirects and on focus management
-status: in-review
-outcome: The Redirects lesson is merged; the Focus management lesson waits for the owner
-summary: "A scheduled glassbox-curate Loop run, with no human instruction beyond the schedule. It took the first two gaps on the workshop memory page: keeping an old address working after a page moves (PR 4384, the Redirects lesson, since merged) and where keyboard focus goes when the focused control disappears (PR 4385, the Focus management lesson, still open). Both add a new Lesson, so the Skill leaves them for the owner's merge. As expected, merging the first left the second in conflict on the memory page; the session merged main into its branch and resolved it. While writing the second lesson the writer found several Journal \"Show all\" buttons that disappear without moving focus; the page says so and nothing was fixed."
+status: completed
+outcome: Both lessons are merged, Redirects and Focus management
+summary: 'A scheduled glassbox-curate Loop run, with no human instruction beyond the schedule. It took the first two gaps on the workshop memory page: keeping an old address working after a page moves (PR 4384, the Redirects lesson) and where keyboard focus goes when the focused control disappears (PR 4385, the Focus management lesson). Both added a new Lesson, so the Skill left them for the owner, who merged 4384 and turned on auto-merge for 4385. Merging the first left the second in conflict on the memory page; the session merged main into its branch and resolved it. While writing the second lesson the writer found several Journal "Show all" buttons that disappear without moving focus; the page says so and nothing was fixed.'
 prs:
   - "4384"
   - "4385"
@@ -110,19 +110,19 @@ frictions:
   - description: A claim-checker subagent ran git log -S before reading git-conventions.
     solution: Name git-conventions in the brief for any reviewer that may search history.
     severity: nit
-durationSec: 7846
+durationSec: 8100
 models:
-  claude-sonnet-5-6: 249
+  claude-sonnet-5-6: 259
 toolCounts:
-  Bash: 72
+  Bash: 74
   Read: 25
   ToolSearch: 2
   WebFetch: 3
   Agent: 8
   SendMessage: 13
-  ReadNotifications: 20
+  ReadNotifications: 22
   Skill: 6
-  Write: 4
+  Write: 5
   mcp__claude-code-remote__subscribe_pr_activity: 2
   Edit: 1
   PushNotification: 1
@@ -489,13 +489,13 @@ subagents:
     durationSec: 1512
     toolCalls: 55
     modelCalls: 29
-    tokenShare: 16.2
+    tokenShare: 15.7
   - task: Fresh read of Redirects
     model: sonnet
     durationSec: 1016
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.8
+    tokenShare: 1.7
   - task: Fresh read of two edited pages
     model: sonnet
     durationSec: 311
@@ -507,13 +507,13 @@ subagents:
     durationSec: 1294
     toolCalls: 63
     modelCalls: 40
-    tokenShare: 10.8
+    tokenShare: 10.5
   - task: Standards review
     model: sonnet
     durationSec: 49
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.2
+    tokenShare: 1.1
   - task: Spec review
     model: sonnet
     durationSec: 47
