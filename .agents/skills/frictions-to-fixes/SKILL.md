@@ -112,8 +112,8 @@ Doc-only fixes (Markdown: CLAUDE.md, one of our Skills, a Skill Inventory entry)
 all go to **one** agent and branch; each code or config fix gets its own. Use
 `model: sonnet` and [`impl-brief.md`](impl-brief.md) with the fixes (problem,
 evidence, design) and `{SCRATCH_DIR}` filled, plus `dispatch-subagents` §3's
-lines in the copy. Keep to `dispatch-subagents` §3's cap on full gates; dispatch the
-next as one finishes.
+lines in the copy. Keep to `dispatch-subagents` §3's cap on full gates;
+dispatch the next as one finishes.
 
 ## 7. Review and merge
 
