@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeRJEE3ri1KD88D77K6
 startedAt: 2026-12-25T02:07:02Z
-endedAt: 2026-12-25T02:36:56Z
+endedAt: 2026-12-25T02:45:01Z
 kind: autonomous
 goal: Retire recurring Frictions from the last few days' session logs
-status: partial
-outcome: Doc fixes and ledger merged, two issues filed; the closing ledger PR waits on its gate
-summary: Scheduled frictions-to-fixes run; all work agent-initiated. A survey subagent updated the Friction Ledger from 22 sessions, a design subagent designed six picks. Four picks became one doc PR (push early, standing subagent asks, harvest re-reading unbuilt drops); one regression and one Human-only fix were filed as issues; one pick needed no change. Review of the doc branch found that pushing before review contradicted the dispatch-subagents Skill, which took three follow-up edits to settle. The doc PR and the ledger PR are merged; the closing status-only PR is left.
+status: completed
+outcome: Doc fixes and both ledger updates merged; two issues filed
+summary: Scheduled frictions-to-fixes run; all work agent-initiated. A survey subagent updated the Friction Ledger from 22 sessions, a design subagent designed six picks. Four picks became one doc PR (push early, standing subagent asks, harvest re-reading unbuilt drops); one regression and one Human-only fix were filed as issues (4377, 4378); one pick needed no change. Review of the doc branch found that pushing before review contradicted the dispatch-subagents Skill, which took three follow-up edits to settle. The doc PR, the ledger PR and the closing status-only PR are all merged.
 prs:
   - "4379"
   - "4380"
+  - "4381"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -100,18 +101,19 @@ frictions:
   - description: The run's Skill needs a branch per fix PR while the session prompt says to push to no other branch; followed the Skill
     solution: Say in the routine prompt that fix branches are allowed
     severity: nit
-durationSec: 1794
+durationSec: 2280
 models:
-  claude-sonnet-5-6: 194
+  claude-sonnet-5-6: 213
 toolCounts:
-  Skill: 10
+  Skill: 12
   Read: 8
-  Bash: 59
+  Bash: 66
   Agent: 11
-  Write: 10
+  Write: 13
   SendMessage: 3
   ReadNotifications: 17
   mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/frictions/harvest-drops-without-code-read.yml
   - layers/journal/content/current/frictions/merge-pr-review-args-amend-after-printing.yml
@@ -533,55 +535,55 @@ subagents:
     durationSec: 625
     toolCalls: 39
     modelCalls: 30
-    tokenShare: 18.4
+    tokenShare: 17.6
   - type: general-purpose
     task: Design fixes for the picks
     durationSec: 216
     toolCalls: 36
     modelCalls: 17
-    tokenShare: 8
+    tokenShare: 7.7
   - type: general-purpose
     task: Build the three doc fixes
     model: sonnet
     durationSec: 648
     toolCalls: 25
     modelCalls: 15
-    tokenShare: 5.3
+    tokenShare: 5.1
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 467
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 456
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 4
+    tokenShare: 3.9
   - type: general-purpose
     task: Standards review of doc fixes
     model: sonnet
     durationSec: 525
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 3.3
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of doc fixes
     model: sonnet
     durationSec: 518
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 2.8
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of follow-up diff
     model: sonnet
     durationSec: 607
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review of follow-up diff
     model: sonnet
@@ -595,7 +597,7 @@ subagents:
     durationSec: 667
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Spec check of one-line fix
     model: haiku
