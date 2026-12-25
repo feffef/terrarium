@@ -37,6 +37,7 @@ until it passes. If it is wrong, say so on the guard's issue (roster below).
 | `rule-load-ledger.ts` | nothing: an `InstructionsLoaded` recorder. Appends each path-scoped rule load, its trigger file and agent to `.session-logs/rule-loads/`, which the session log's `ruleUse` reads | its script header; `scripts/session/rule-use.ts` | #3009 |
 | `network-start.ts` | nothing: a `SessionStart` hint. Probes the hosts in `PROBED_HOSTS` through the proxy and prints which are readable or blocked; prints nothing without `HTTPS_PROXY` | its script header; `environment-caveats.md` (what blocked means) | #2959 |
 | `unshallow-on-start.ts` | nothing: a `SessionStart` hook, not a guard. Unshallows the clone and sets `origin/HEAD` when unset; a failure is swallowed | its script header; `git-conventions.md` | #772, #930 |
+| the `exec </dev/null` `SessionStart` hook (inline in `.claude/settings.json`) | nothing: not a guard. It gives every Bash call `/dev/null` as stdin | `.claude/settings.json` | #4378 |
 
 `.claude/settings.json` holds each guard's hook event and matcher.
 
