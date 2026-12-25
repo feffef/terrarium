@@ -219,6 +219,8 @@ describe('journalKpiTiles', () => {
     const sessions = [session({ ideas: ['i1', 'i2'], learnings: ['l1'] }), session({ external: true, learnings: ['l2'] })]
     expect(tile('ideas', { sessions }).value).toBe(3)
     expect(stats('ideas', { sessions })).toEqual(['2 ideas', '1 learning'])
+    expect(tile('ideas').gloss).toBe('Ideas and lessons agents noted')
+    expect(tile('ideas').stats[0]!.hint).toBe('For future work, noted but not planned')
   })
 
   it('counts every Skill, split into platform and installed, whatever the sessions', () => {
