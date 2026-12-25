@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNhgYPzbppfcBdvRnG
 startedAt: 2026-12-25T00:46:38Z
-endedAt: 2026-12-25T01:07:11Z
+endedAt: 2026-12-25T01:12:04Z
 kind: autonomous
 goal: Daily check that the Platform's own Skills do their job
-status: in-review
-outcome: Sixteen Skills audited, two issues filed, Inventory update waiting on its checks
-summary: "Scheduled audit-skills run; nothing in it was asked for by a human in this session. Sixteen behaviour checks ran as subagents and their notes went into the Skill Inventory with ten Routine run costs (PR 4376). No grade, role or checklist changed. Filed 4374 (a harvest Seedling states 32 of 103 where the YAML gives 37) and 4375 (a dependabot-sweep verdict passes over truncated release notes), and commented a correction on 4372. Closure completeness: orphanScan scanned true since 2026-12-18T00:47Z (125 merged PRs, 154 issues, 278 with a session id), no orphaned session; suppression log, human-prompted closures and rescued closures all empty. Limits: the lead verified the findings behind the two issues and a sample of the rest; other note claims are as the audit subagents reported them."
+status: completed
+outcome: Sixteen Skills audited, two issues filed, Inventory update merged
+summary: "Scheduled audit-skills run; nothing in it was asked for by a human in this session. Sixteen behaviour checks ran as subagents and their notes went into the Skill Inventory with ten Routine run costs (PR 4376, merged). No grade, role or checklist changed. Filed 4374 (a harvest Seedling states 32 of 103 where the YAML gives 37) and 4375 (a dependabot-sweep verdict passes over truncated release notes), and commented a correction on 4372. Closure completeness: orphanScan scanned true since 2026-12-18T00:47Z (125 merged PRs, 154 issues, 278 with a session id), no orphaned session; suppression log, human-prompted closures and rescued closures all empty. Limits: the lead verified the findings behind the two issues and a sample of the rest; other note claims are as the audit subagents reported them."
 prs:
   - "4376"
 docsRead:
@@ -106,17 +106,20 @@ frictions:
   - description: Word-limit refusals from append-note after lead edits took extra trim passes.
     solution: Ask subagents for 420-450 words to leave room for Next focus and issue reasons.
     severity: nit
-durationSec: 1233
+durationSec: 1526
 models:
-  claude-sonnet-5-6: 167
+  claude-sonnet-5-6: 190
 toolCounts:
-  Bash: 66
+  Bash: 72
   Read: 1
-  Skill: 5
+  Skill: 6
   Agent: 21
   mcp__Claude_Code_Remote__get_session: 1
-  Write: 6
+  Write: 7
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 3
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/skills/audit-skills.yml
   - layers/journal/content/current/skills/close-session.yml
@@ -786,113 +789,113 @@ subagents:
     durationSec: 22
     toolCalls: 15
     modelCalls: 5
-    tokenShare: 1.6
+    tokenShare: 1.5
   - task: Check audit-docs behaviour
     model: sonnet
     durationSec: 152
     toolCalls: 27
     modelCalls: 15
-    tokenShare: 4.7
+    tokenShare: 4.5
   - task: Check audit-skills behaviour
     model: sonnet
     durationSec: 145
     toolCalls: 27
     modelCalls: 13
-    tokenShare: 4.8
+    tokenShare: 4.6
   - task: Check blog-post behaviour
     model: sonnet
     durationSec: 139
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 4
+    tokenShare: 3.9
   - task: Check clear-backlog behaviour
     model: sonnet
     durationSec: 158
     toolCalls: 22
     modelCalls: 15
-    tokenShare: 4.5
+    tokenShare: 4.3
   - task: Check close-session behaviour
     model: sonnet
     durationSec: 405
     toolCalls: 23
     modelCalls: 17
-    tokenShare: 5.3
+    tokenShare: 5
   - task: Check dependabot-sweep behaviour
     model: sonnet
     durationSec: 156
     toolCalls: 19
     modelCalls: 14
-    tokenShare: 3.3
+    tokenShare: 3.2
   - task: Check digest behaviour
     model: sonnet
     durationSec: 143
     toolCalls: 17
     modelCalls: 12
-    tokenShare: 3.6
+    tokenShare: 3.5
   - task: Check dispatch-subagents behaviour
     model: sonnet
     durationSec: 155
     toolCalls: 21
     modelCalls: 11
-    tokenShare: 5
+    tokenShare: 4.7
   - task: Check frictions-to-fixes behaviour
     model: sonnet
     durationSec: 151
     toolCalls: 25
     modelCalls: 16
-    tokenShare: 5.1
+    tokenShare: 4.9
   - task: Check glassbox-curate behaviour
     model: sonnet
     durationSec: 133
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 3.9
+    tokenShare: 3.7
   - task: Check glassbox-update behaviour
     model: sonnet
     durationSec: 138
     toolCalls: 21
     modelCalls: 16
-    tokenShare: 4.4
+    tokenShare: 4.2
   - task: Check harvest behaviour
     model: sonnet
     durationSec: 134
     toolCalls: 14
     modelCalls: 8
-    tokenShare: 3.1
+    tokenShare: 3
   - task: Check inspect-session behaviour
     model: sonnet
     durationSec: 164
     toolCalls: 24
     modelCalls: 15
-    tokenShare: 4.3
+    tokenShare: 4.1
   - task: Check log-session behaviour
     model: sonnet
     durationSec: 219
     toolCalls: 23
     modelCalls: 14
-    tokenShare: 4.5
+    tokenShare: 4.3
   - task: Check prune-trial behaviour
     model: sonnet
     durationSec: 152
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 3.6
+    tokenShare: 3.4
   - task: Check visitor-loop behaviour
     model: sonnet
     durationSec: 113
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 3.4
+    tokenShare: 3.2
   - task: Standards review of Inventory diff
     durationSec: 167
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.7
+    tokenShare: 1.6
   - task: Spec review of Inventory diff
     durationSec: 240
     toolCalls: 15
     modelCalls: 10
-    tokenShare: 3.2
+    tokenShare: 3.1
   - task: Standards review of follow-up diff
     durationSec: 313
     toolCalls: 3
