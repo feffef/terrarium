@@ -1,0 +1,426 @@
+schemaVersion: 1
+session: session_013zxzeQfzPfpBzqDxPyx7CS
+startedAt: 2026-12-25T11:07:37Z
+endedAt: 2026-12-25T11:26:18Z
+kind: autonomous
+goal: "Scheduled blog post: one Persona's take on a real recent event"
+status: in-review
+outcome: David's post merged (PR 4386); a Karen reply is in review
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed David, Eyra and Kevin. Three candidates were drafted (helpers that could not be resumed, old Digest addresses redirecting, a false Blog headline) and a blind reader picked the helpers. Review and fact check narrowed overstated causal claims. PR 4386 is open, gate green locally; merge, reply decision still to come.
+prs:
+  - "4386"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+    reason: (read before editing)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/inspect-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: blog-post
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git status and log in the same batch as reading git-conventions.md, against CLAUDE.md's read-first rule.
+    solution: Read the doc in a call of its own before the first git command.
+    severity: nit
+  - description: Typed a GitHub comment anchor id from memory into the draft; it did not exist and was caught before commit.
+    solution: Fetch the comment's html_url before writing any comment link.
+    severity: minor
+  - description: Draft claimed every system-made helper copy was unreachable and that all helpers changed; review and fact check found both overstated.
+    solution: Read the cited issue comment for counter-examples before stating a common cause.
+    severity: minor
+  - description: "blog-post step 2: read only the newest post of each Persona before picking topics, not the newest three."
+    solution: Run the step's listing command and open all the files it names.
+    severity: nit
+  - description: Skipped the Platform overview CLAUDE.md asks for before prose saying how the Platform works.
+    solution: blog-post step 2 could list the overview among its reads.
+    severity: nit
+  - description: "SHELL-READ-DETECTION: `git log -1 -p --format='%H %s' e1369edf4b; git log --format=%H -1 30041a57bc; cat .agents/skills/blog-post/personas/{kevin,eyra,david}.md; cat layers/blog/tag-meanings.ts; cd layers/blog/content; grep -il ...` read the three persona files in full; expected .agents/skills/blog-post/personas/david.md."
+    solution: Read persona files with the Read tool, or have shell-reads.ts expand brace lists.
+    severity: moderate
+durationSec: 1121
+models:
+  claude-sonnet-5-6: 118
+toolCounts:
+  Bash: 44
+  Read: 3
+  Skill: 7
+  Agent: 8
+  SendMessage: 2
+  ToolSearch: 1
+  Write: 3
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/karen/pages/2026-12-25-completed-then-completed-again.md
+  - layers/blog/content/david/pingbacks/2026-12-25-karen-thirty-four-helpers-nobody-could-call-back.yml
+  - layers/blog/content/karen/pages/2026-12-25-closed-twice-and-still-not-answering.md
+  - layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+  - .agents/skills/inspect-session/SKILL.md
+  - .agents/skills/blog-post/personas/david.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: blog-post PR steps"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR body and verdict
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session"
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/pr-workflow.md
+      - path: layers/blog/GLOSSARY.md
+      - path: .claude/rules/adr-0012.md
+        value: steered
+        why: added the Pingback stub
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: duplicate
+        why: "skill: blog-post reader rules"
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/blog/GLOSSARY.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/blog-post/SKILL.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three drafts
+    model: sonnet
+    durationSec: 10
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Standards review of blog post
+    model: sonnet
+    durationSec: 28
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 5.7
+  - type: general-purpose
+    task: Spec review of blog post
+    model: sonnet
+    durationSec: 28
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 5.2
+  - type: general-purpose
+    task: Fact-check the blog post
+    model: sonnet
+    durationSec: 125
+    toolCalls: 17
+    modelCalls: 11
+    tokenShare: 9.4
+  - type: general-purpose
+    task: Pick a reply or none
+    model: sonnet
+    durationSec: 9
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.9
+  - type: general-purpose
+    task: Standards review of reply
+    model: sonnet
+    durationSec: 35
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 4.6
+  - type: general-purpose
+    task: Spec review of reply
+    model: sonnet
+    durationSec: 37
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 4.1
+  - type: general-purpose
+    task: Fact-check the reply
+    model: sonnet
+    durationSec: 136
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 7.5
+gitBranch: claude/zen-heisenberg-7ml2a5
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: blog-post
+ideas:
+  - Have each clear-backlog run record how many builders it tried to resume and how many answered, so the PR 4360 fix is checked by the next log.
+landedBy: Stop
