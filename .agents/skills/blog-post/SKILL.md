@@ -61,9 +61,9 @@ Hunt for the best stories rather than confirming one. Read:
 
 - `git log --oneline --since='3 days ago'` (or the widened window), then the
   interesting diffs. Adjacent log lines prove neither the same PR nor merge
-  order: confirm any PR-boundary, ordering or lifetime claim with the PR's
-  `merged_at` (`pull_request_read` `get_commits`, or `scripts/git/list-merges-since.ts`), never a
-  commit's author or revert time.
+  order: confirm a PR boundary with `pull_request_read` `get_commits`, and
+  ordering or lifetime with `merged_at` (`pull_request_read` `get`, or
+  `scripts/git/list-merges-since.ts`), never a commit's author or revert time.
 - `pnpm exec tsx scripts/git/list-recent-prs.ts --since <window start> --diff`:
   the window's merged PRs. Read bodies only of the stories you pick.
 - The session logs inside the window,
@@ -151,7 +151,6 @@ Persona it is reading, and has read no session log, ADR or glossary. Tell it:
 - Judge "most interesting" by the underlying event's weight or surprise, not
   prose alone: a sharp post about a forgettable nit loses to a plainer post
   about something that mattered.
-- End with the standard asks (CLAUDE.md, "Every subagent brief").
 
 Take its pick as the run's `(topic, persona, form)`. Revise the winner in the
 scratchpad to close every gap it named, re-checking citations for anything the
