@@ -361,6 +361,15 @@ export function droppedList(text: string): string[] {
   })
 }
 
+/** For the run summary, since a hand count was wrong (#4374). A refuted cluster passed
+ *  step 3 and is also dropped; an `adds` one skips tests, so it is only checked. */
+export function clusterCounts(text: string): string {
+  const verdicts = parseClusters(text).map(({ fields }) => fields.get('verdict') ?? '')
+  const passed = verdicts.filter((v) => ['open', 'waiting', 'dropped refuter'].includes(v)).length
+  const refuted = verdicts.filter((v) => v === 'dropped refuter').length
+  return `clusters: ${verdicts.length} checked, ${passed} passed (${refuted} then refuted), ${droppedList(text).length} dropped in all`
+}
+
 /** What is wrong with the per-cluster record (empty: fine). */
 export function checkClusters(text: string, sessionOf: Map<number, string>): string[] {
   const problems: string[] = []
@@ -566,7 +575,7 @@ function main(): void {
     const text = readFileSync(file, 'utf8')
     const problems = checkClusters(text, new Map(readExtract(extract).entries.map((e) => [e.n, e.session] as const)))
     if (problems.length) fail(problems.join('\n'))
-    return console.log(['check-clusters: ok', ...droppedList(text)].join('\n'))
+    return console.log(['check-clusters: ok', clusterCounts(text), ...droppedList(text)].join('\n'))
   }
   if (cmd === 'check-body') {
     const [file] = argv
