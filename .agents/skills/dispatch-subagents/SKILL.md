@@ -38,9 +38,8 @@ sources, a named file); for a review give the path of a draft to `Read`, never
 its content, and scope a blind reviewer to named paths. Name the relevant ADR
 for routing or architecture work. Give a size ceiling for a small fix
 ("under ~50 lines, one new test") and have the agent report back rather than
-exceed it. Include CLAUDE.md's "Every subagent brief" asks. Let it refuse a
-listed item with proof; a proven refusal is a finding about the list, so don't
-re-dispatch it.
+exceed it. Let it refuse a listed item with proof; a proven refusal is a finding
+about the list, so don't re-dispatch it.
 
 **Git and checkout**
 - Run git as `git -C <worktree-root> ...` with literal paths (no `$VAR`); if the
@@ -61,8 +60,6 @@ re-dispatch it.
 - Tell the agent to commit before stopping, even mid-gate, and to log progress
   after each step. It returns structured results in its final message; the
   harness refuses a subagent's Write of report files.
-- Create the agent's scratchpad subfolder first (CLAUDE.md); a shared name
-  collides silently.
 - It runs every check in the foreground (a guard denies a subagent's background
   run). If one may outlast a call, name a log-file marker as the done signal and
   resume with `SendMessage`, pasting the log's real tail.
