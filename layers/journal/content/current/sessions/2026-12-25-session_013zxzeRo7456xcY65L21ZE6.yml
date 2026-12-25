@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRo7456xcY65L21ZE6
 startedAt: 2026-12-25T13:08:47Z
-endedAt: 2026-12-25T13:23:04Z
+endedAt: 2026-12-25T13:27:49Z
 kind: autonomous
 goal: Scheduled Prune Trial run
-status: in-review
-outcome: "PR 4388 open: GitHub integration trial held; audit-skills rewritten as a new trial"
-summary: "Scheduled, agent-initiated prune-trial run. Judged the GitHub integration doc trial: held, trial file deleted, its two ledger entries back to open. A Sonnet search picked audit-skills (two rules had failed on record), and its SKILL.md was rewritten plainly. The first draft dropped or changed several rules; review found them and they were restored over several rounds. The gate passed and PR 4388 is open, awaiting CI."
+status: completed
+outcome: "Merged: GitHub integration trial held; audit-skills rewritten as a new trial"
+summary: "Scheduled, agent-initiated prune-trial run. Judged the GitHub integration doc trial: held, trial file deleted, its two ledger entries back to open. A Sonnet search picked audit-skills (two rules had failed on record), and its SKILL.md was rewritten plainly. The first draft dropped or changed several rules; review found them and they were restored over several rounds. The gate passed and PR 4388 merged."
 prs:
   - "4388"
 docsRead:
@@ -59,16 +59,20 @@ frictions:
   - description: Waited on the background gate with a foreground sleep instead of ending the turn.
     solution: End the turn and let the completion notification wake the session.
     severity: nit
-durationSec: 857
+  - description: The provenance guard refused a verdict comment because its body file was written in the same command.
+    solution: Write the body with the Write tool first, as github-integration.md says.
+    severity: nit
+durationSec: 1142
 models:
-  claude-sonnet-5-6: 95
+  claude-sonnet-5-6: 112
 toolCounts:
-  Bash: 34
+  Bash: 40
   Read: 6
   Agent: 11
-  Skill: 6
-  Write: 1
+  Skill: 7
+  Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - .agents/prune-trials/2026-12-25-audit-skills.yml
   - .agents/skills/audit-skills/SKILL.md
@@ -387,77 +391,77 @@ subagents:
     durationSec: 167
     toolCalls: 24
     modelCalls: 13
-    tokenShare: 17.6
+    tokenShare: 15.9
   - type: general-purpose
     task: Probe rewritten audit-skills text
     model: sonnet
     durationSec: 23
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of rewrite
     model: sonnet
     durationSec: 43
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 6.3
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of rewrite
     model: sonnet
     durationSec: 41
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 4.4
+    tokenShare: 4
   - type: general-purpose
     task: Re-probe corrected audit-skills text
     model: sonnet
     durationSec: 15
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Standards review of fix commits
     model: sonnet
     durationSec: 50
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 6.3
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of fix commits
     model: sonnet
     durationSec: 30
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.1
+    tokenShare: 2.8
   - type: general-purpose
     task: Standards review of last fix
     model: sonnet
     durationSec: 13
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3
+    tokenShare: 2.7
   - type: general-purpose
     task: Spec review and probe of fix
     model: sonnet
     durationSec: 36
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.8
+    tokenShare: 3.5
   - type: general-purpose
     task: Standards review of final fix
     model: sonnet
     durationSec: 10
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: general-purpose
     task: Spec review and final probe
     model: sonnet
     durationSec: 22
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.4
+    tokenShare: 3.1
 gitBranch: claude/practical-rubin-qfk0jh
 entrypoint: remote_trigger
 cliVersion: 2.1.358
