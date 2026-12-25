@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSGqugUjrj4CPsfxrK
 startedAt: 2026-12-25T00:15:32Z
-endedAt: 2026-12-25T00:24:32Z
+endedAt: 2026-12-25T00:28:42Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-24 and archive aged-out content
-status: in-review
-outcome: Digest and archive moves are in PR 4373, waiting for its checks
-summary: Scheduled digest run, no human involved. Wrote the 2026-12-24 Digest and ran the archive sweep (one Digest and ten session logs from 2026-12-17 moved). The fact-check found nothing wrong; the review found no hard violations and two optional wording points that were left as they are. The gate passed and PR 4373 was opened.
+status: completed
+outcome: The 2026-12-24 Digest and archive moves merged in PR 4373; checks green
+summary: Scheduled digest run, no human involved. Wrote the 2026-12-24 Digest and ran the archive sweep (one Digest and ten session logs from 2026-12-17 moved). The fact-check found nothing wrong; the review found no hard violations and two optional wording points that were left as they are. PR 4373 passed the gate and was merged by the agent.
 prs:
   - "4373"
 docsRead:
@@ -37,16 +37,17 @@ frictions:
   - description: A one-page Digest with file moves took three subagents (fact-check plus two reviewers), about 300k tokens.
     solution: Let a fact-checked Digest-only PR take one reviewer or an own read.
     severity: minor
-durationSec: 540
+durationSec: 789
 models:
-  claude-sonnet-5-6: 45
+  claude-sonnet-5-6: 56
 toolCounts:
-  Bash: 19
+  Bash: 22
   Read: 2
   Write: 3
-  Skill: 4
+  Skill: 5
   Agent: 3
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-24.md
   - layers/journal/content/archived/pages/digests/2026-12-17.md
@@ -209,19 +210,19 @@ subagents:
     durationSec: 83
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 23.6
+    tokenShare: 20.7
   - type: general-purpose
     task: Standards review of Digest diff
     durationSec: 32
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 9
+    tokenShare: 7.9
   - type: general-purpose
     task: Spec review of Digest diff
     durationSec: 31
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 8.4
+    tokenShare: 7.4
 gitBranch: claude/compassionate-lovelace-pxjync
 entrypoint: remote_trigger
 cliVersion: 2.1.358
