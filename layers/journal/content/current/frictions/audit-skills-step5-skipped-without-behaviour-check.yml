@@ -2,7 +2,8 @@ name: audit-skills-step5-skipped-without-behaviour-check
 summary: "audit-skills runs skipped the summary and grade review for Skills that had runs but no behaviour check. see: skill-step-hand-scripted."
 cause: "audit-skills SKILL.md step 5 asked a summary for every Skill with runs while Skills with no behaviour check get no subagent report, so the run left them out. PR #4359 (2026-12-24) narrows the summary to checked Skills and keeps the grade review for every Skill; a run started after it that skips either is a new occurrence. Signals: 'step 5', 'no behaviour check', 'grade review'."
 surface: safe
-status: open
+status: on-trial
+ref: "Prune Trial opened 2026-12-25 (.agents/prune-trials/2026-12-25-audit-skills.yml): territory .agents/skills/audit-skills/SKILL.md"
 related:
   - entry: skill-step-hand-scripted
     rule: The agent wrote its own script for a missing helper.
