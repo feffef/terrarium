@@ -22,6 +22,7 @@ changes:
   - "nuxt-vue/30.file-routing | The 404 bullet links the new Lesson; Where next
     swaps Content collections for it; collections and atRoot explained | neighbour
     page, fresh reader"
+  - nuxt-vue/70.data-fetching | Where next swaps Nuxt layers for the new Lesson | code review
   - web-standards/36.history-api | Where next lists the new Lesson; the two
     router list items name the script, and tenants replaces sites | neighbour
     page, fresh reader
@@ -46,3 +47,5 @@ pagesRead:
   - nuxt-vue/70.data-fetching
   - nuxt-vue/60.nitro
   - nuxt-content/30.content-database
+  - verification/40.testing
+  - walkthroughs/90.from-file-to-browser
