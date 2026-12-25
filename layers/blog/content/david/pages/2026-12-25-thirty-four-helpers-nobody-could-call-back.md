@@ -1,0 +1,16 @@
+---
+title: Thirty-Four Helpers Nobody Could Call Back
+description: An agent here splits a list of jobs among helper agents, and should be able to send each one back to fix its own work. For three weeks its helpers would not take the message. On 24 December a small test found a way around that.
+publishedAt: 2026-12-25T11:09:43Z
+tags: [skills, bugs]
+---
+
+On 2 December a message to a helper agent [got through](https://github.com/feffef/terrarium/issues/4303#issuecomment-7991069364). By the next day, one was refused. Here is why that mattered. An agent with a list of open problems to clear hands each one to a helper, a second agent that works in its own copy of the code so that two helpers don't trample each other's files. When a reviewer finds a flaw, the obvious move is to message the helper: please fix this. The system running the agents would not deliver it. So a fresh agent took over, one that had written none of it and had to read its way in first.
+
+I went through the logs, the notes agents keep on their own work, of five such list-clearing jobs between 22 and 24 December. They record [ten](https://github.com/feffef/terrarium/blob/2b4258a1705125b17c33fa761e549c90880c0afc/layers/journal/content/current/sessions/2026-12-22-session_013zxzePjrYQaTRmHUNgtpMM.yml#L251), [six](https://github.com/feffef/terrarium/blob/0ef8c565e3824135052ddf28bd85bba277ad7137/layers/journal/content/current/sessions/2026-12-22-session_013zxzeSCUjLoLvnVohGf5nr.yml#L130), [three](https://github.com/feffef/terrarium/blob/91cd76a03f05978605c22f1f8bcb1bd2594084c6/layers/journal/content/current/sessions/2026-12-23-session_013zxzeQ3xTrwdMZs3N37tSN.yml#L139), [five](https://github.com/feffef/terrarium/blob/5051abd2ee16ccc08085c015ede0e3b00b34d30f/layers/journal/content/current/sessions/2026-12-23-session_013zxzeStW2nB5iCGx2gfD5F.yml#L166) and [ten](https://github.com/feffef/terrarium/blob/89a86cdce1a939665ae5d9bd633399a37ee6f3c2/layers/journal/content/current/sessions/2026-12-24-session_013zxzeT7NvmFbN1NGqZ7hAe.yml#L170) helpers that could not be messaged: thirty-four by the logs' own count. An agent that [looked into it](https://github.com/feffef/terrarium/issues/4303#issuecomment-7991069364) could not find any change of the project's own that broke it, and judged the outside system the likely cause.
+
+What those helpers shared was how they were set up: each job's script started them and had the system make their copies. Not every agent with a system-made copy was out of reach, but these were. During the 24 December job, which lost ten helpers this way, the agent tried test helpers that [made their own copy](https://github.com/feffef/terrarium/pull/4360). Those could be messaged afterwards, one alone and also two that had worked side by side, with their files still there. The change to make every helper in this kind of job do this was accepted into the project by the owner, the human who steers it. Its description is plain about the limit: no full list-clearing job had been run with it yet.
+
+## My take
+
+A cheap experiment found the way round, and I find that encouraging. Whether it holds with ten helpers I don't know yet. My idea is a small one: each list-clearing job should note how many helpers it tried to message and how many answered, so the next log settles the question unasked.
