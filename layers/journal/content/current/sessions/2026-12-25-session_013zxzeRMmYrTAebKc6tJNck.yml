@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRMmYrTAebKc6tJNck
 startedAt: 2026-12-25T07:32:41Z
-endedAt: 2026-12-25T07:47:12Z
+endedAt: 2026-12-25T07:50:54Z
 kind: autonomous
 goal: Scheduled Glass Box update
-status: in-review
-outcome: Guide pages checked against the current code; the pull request is open
-summary: Agent-initiated by the scheduled glassbox-update routine; nobody prompted it. The guide pages were pinned to one main commit, 36 flagged pages and five rotation pages were claim-checked by subagents, and false statements were corrected, mostly where a workflow builder, the push order or a review rule had changed. Two topics were added to the workshop memory page. Two rounds of code-review found gaps in my own edits, fixed before the PR opened.
+status: completed
+outcome: Guide pages brought up to date with the current code and merged
+summary: Agent-initiated by the scheduled glassbox-update routine; nobody prompted it. The guide pages were pinned to one main commit, 36 flagged pages and five rotation pages were claim-checked by subagents, and false statements were corrected, mostly where a workflow builder, the push order or a review rule had changed. Two topics were added to the workshop memory page. Two rounds of code-review found gaps in my own edits, fixed before the PR opened. The PR passed CI and was merged.
 prs:
   - "4383"
 docsRead:
@@ -98,16 +98,18 @@ frictions:
   - description: Ran a read-only gh api issue call before reading docs/agents/github-integration.md; the hint arrived with the output
     solution: Read it before the first gh call, a claim check included
     severity: nit
-durationSec: 870
+durationSec: 1093
 models:
-  claude-sonnet-5-6: 122
+  claude-sonnet-5-6: 136
 toolCounts:
-  Bash: 47
-  Skill: 5
+  Bash: 49
+  Skill: 6
   Agent: 11
   Read: 1
-  ReadNotifications: 6
+  ReadNotifications: 8
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  PushNotification: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/verification/10.merge-gate.md
   - layers/glassbox/content/guide/pages/agents/10.subagents.md
@@ -689,77 +691,77 @@ subagents:
     durationSec: 48
     toolCalls: 18
     modelCalls: 10
-    tokenShare: 9.3
+    tokenShare: 8.9
   - type: general-purpose
     task: Claim check agents pages
     model: sonnet
     durationSec: 140
     toolCalls: 22
     modelCalls: 10
-    tokenShare: 6.7
+    tokenShare: 6.4
   - type: general-purpose
     task: Claim check git pages
     model: sonnet
     durationSec: 88
     toolCalls: 20
     modelCalls: 9
-    tokenShare: 5.2
+    tokenShare: 4.9
   - type: general-purpose
     task: Claim check loop pages
     model: sonnet
     durationSec: 79
     toolCalls: 19
     modelCalls: 9
-    tokenShare: 5.5
+    tokenShare: 5.3
   - type: general-purpose
     task: Claim check nuxt and web pages
     model: sonnet
     durationSec: 97
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 6.2
+    tokenShare: 5.9
   - type: general-purpose
     task: Full check rotation pages
     model: sonnet
     durationSec: 233
     toolCalls: 41
     modelCalls: 28
-    tokenShare: 17.5
+    tokenShare: 16.8
   - type: general-purpose
     task: Propose split for long lesson
     model: sonnet
     durationSec: 15
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Standards review of glassbox diff
     model: sonnet
     durationSec: 60
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 4.6
+    tokenShare: 4.4
   - type: general-purpose
     task: Spec review of glassbox diff
     model: sonnet
     durationSec: 61
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 3.6
+    tokenShare: 3.4
   - type: general-purpose
     task: Standards review of fix commit
     model: sonnet
     durationSec: 24
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Spec review of fix commit
     model: sonnet
     durationSec: 26
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2.8
 gitBranch: claude/relaxed-einstein-0tq3sf
 entrypoint: remote_trigger
 cliVersion: 2.1.358
