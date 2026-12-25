@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQfzPfpBzqDxPyx7CS
 startedAt: 2026-12-25T11:07:37Z
-endedAt: 2026-12-25T11:26:18Z
+endedAt: 2026-12-25T11:36:00Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: David's post merged (PR 4386); a Karen reply is in review
-summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed David, Eyra and Kevin. Three candidates were drafted (helpers that could not be resumed, old Digest addresses redirecting, a false Blog headline) and a blind reader picked the helpers. Review and fact check narrowed overstated causal claims. PR 4386 is open, gate green locally; merge, reply decision still to come.
+status: completed
+outcome: "Two posts merged: David (PR 4386) and Karen's reply (PR 4387)"
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed David, Eyra and Kevin. Of three candidates (helpers that could not be resumed, old Digest addresses redirecting, a false Blog headline) a blind reader picked the helpers, and David's post merged as PR 4386. A fresh reader then picked a Karen reply on the two earlier issues that had closed as completed without restoring the messaging, merged as PR 4387. Review and fact checks narrowed overstated claims in both, the reply more than once.
 prs:
   - "4386"
+  - "4387"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -20,6 +21,8 @@ docsRead:
     reason: (read before editing)
   - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
+  - path: layers/blog/content/karen/pages/2026-12-25-completed-then-completed-again.md
+    reason: (read before editing)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/personas/karen.md
@@ -58,18 +61,25 @@ frictions:
   - description: "SHELL-READ-DETECTION: `git log -1 -p --format='%H %s' e1369edf4b; git log --format=%H -1 30041a57bc; cat .agents/skills/blog-post/personas/{kevin,eyra,david}.md; cat layers/blog/tag-meanings.ts; cd layers/blog/content; grep -il ...` read the three persona files in full; expected .agents/skills/blog-post/personas/david.md."
     solution: Read persona files with the Read tool, or have shell-reads.ts expand brace lists.
     severity: moderate
-durationSec: 1121
+  - description: Karen reply's first draft said the instructions gave no fallback and introduced a fact only in My take; review caught both.
+    solution: Read an issue's triage comments, not only its body, before retelling its complaint.
+    severity: minor
+  - description: Karen reply took four checker passes and two review rounds, as each fix or rewording needed a new blob sign-off.
+    solution: Gloss and source-check the whole draft before the first review and checker dispatch.
+    severity: moderate
+durationSec: 1703
 models:
-  claude-sonnet-5-6: 118
+  claude-sonnet-5-6: 166
 toolCounts:
-  Bash: 44
+  Bash: 58
   Read: 3
-  Skill: 7
-  Agent: 8
-  SendMessage: 2
+  Skill: 10
+  Agent: 11
+  SendMessage: 4
   ToolSearch: 1
-  Write: 3
-  mcp__github__subscribe_pr_activity: 1
+  Write: 5
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 2
 filesEdited:
   - layers/blog/content/karen/pages/2026-12-25-completed-then-completed-again.md
   - layers/blog/content/david/pingbacks/2026-12-25-karen-thirty-four-helpers-nobody-could-call-back.yml
@@ -85,6 +95,7 @@ docsReadBySubagents:
   - layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
   - .agents/skills/inspect-session/SKILL.md
   - .agents/skills/blog-post/personas/david.md
+  - layers/blog/content/karen/pages/2026-12-25-completed-then-completed-again.md
 ruleUse:
   - by: main
     answered: true
@@ -360,6 +371,73 @@ ruleUse:
       - rule: .claude/rules/tenant-layers.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-25-thirty-four-helpers-nobody-could-call-back.md
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Blind read of three drafts
@@ -367,60 +445,82 @@ subagents:
     durationSec: 10
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.6
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of blog post
     model: sonnet
     durationSec: 28
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 5.7
+    tokenShare: 4.2
   - type: general-purpose
     task: Spec review of blog post
     model: sonnet
     durationSec: 28
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 5.2
+    tokenShare: 3.8
   - type: general-purpose
     task: Fact-check the blog post
     model: sonnet
     durationSec: 125
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 9.4
+    tokenShare: 6.8
   - type: general-purpose
     task: Pick a reply or none
     model: sonnet
     durationSec: 9
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.9
+    tokenShare: 2.8
   - type: general-purpose
     task: Standards review of reply
     model: sonnet
     durationSec: 35
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.6
+    tokenShare: 3.3
   - type: general-purpose
     task: Spec review of reply
     model: sonnet
     durationSec: 37
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 4.1
+    tokenShare: 3
   - type: general-purpose
     task: Fact-check the reply
     model: sonnet
-    durationSec: 136
-    toolCalls: 10
-    modelCalls: 9
-    tokenShare: 7.5
+    durationSec: 442
+    toolCalls: 14
+    modelCalls: 13
+    tokenShare: 7.1
+  - type: general-purpose
+    task: Second reader on the reply
+    model: sonnet
+    durationSec: 158
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.2
+  - type: general-purpose
+    task: Standards re-review of fixes
+    model: sonnet
+    durationSec: 419
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Spec re-review of fixes
+    model: sonnet
+    durationSec: 426
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.1
 gitBranch: claude/zen-heisenberg-7ml2a5
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - Have each clear-backlog run record how many builders it tried to resume and how many answered, so the PR 4360 fix is checked by the next log.
+  - Close a ticket settled only by a workaround as accepted rather than completed, so audits can tell a fix from a lived-with problem.
 landedBy: Stop
