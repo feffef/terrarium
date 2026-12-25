@@ -1,0 +1,226 @@
+schemaVersion: 1
+session: session_013zxzeSm2ZT4tSdrcqcAvUC
+startedAt: 2026-12-25T16:02:36Z
+endedAt: 2026-12-25T16:09:52Z
+kind: autonomous
+goal: "Visitor loop: three visitors through the Midden"
+status: completed
+outcome: "Four bug issues filed (#4394 to #4397); ideas logged for harvest"
+summary: "Scheduled visitor-loop run (agent-initiated by the Routine, no human input). Focus: midden. A production build of origin/main was visited by a blind first-time visitor, a content editor and a UI tester. Bugs checked against source and rendered page: keyboard focus on invisible season links in the Stores (#4394, UI tester), light-mode accent text at 3.81:1 (#4395, UI tester), a wrapped provenance link drawing a divider at 390px (#4396, UI tester), and two season notes plus one find's cause contradicting the data (#4397, content editor). No open issue covered them. Yield: UI tester 3 bugs and some ideas; content editor 1 grouped bug and most wording ideas; blind visitor no bugs, ideas only. Filter drops: the Dissolved footnote on pages without a Dissolved find, the gloss requests for trench-report terms, and a rotating find card were already logged this week. No filter misses noticed. Visitor retros: blind said it was not fully blind because CLAUDE.md and the glossary load into its context (logged as a friction); editor and UI tester reported nothing, though the editor disclosed using cd and running git ls-remote and git status against its brief."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: layers/midden/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: "Read git-conventions.md only after my first state-changing git calls were already under way (CLAUDE.md: before your first git command)."
+    solution: Read it before the opening git fetch; the hook reminder arrived after the call.
+    severity: nit
+  - description: "The blind visitor is not blind: CLAUDE.md and the glossaries load into every subagent's context, so it already knows the Platform's terms."
+    solution: ".agents/skills/visitor-loop/SKILL.md: run the blind lens without project instructions, or state that limit there."
+    severity: minor
+  - description: Heredoc-written issue bodies plus gh api in one command were refused twice by the provenance guard (a variable path, then files never written).
+    solution: ".agents/skills/visitor-loop/SKILL.md step 4: say to write bodies with the Write tool, then call gh api once per issue with a literal path."
+    severity: minor
+durationSec: 436
+models:
+  claude-sonnet-5-6: 66
+toolCounts:
+  Bash: 30
+  Skill: 3
+  Agent: 3
+  Read: 2
+  Write: 5
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-editor/crawl.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: remit says no branch or PR"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: put session header on issue bodies
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: layers/midden/GLOSSARY.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 125
+    toolCalls: 21
+    modelCalls: 12
+    tokenShare: 15.1
+  - task: Informed content editor visitor
+    model: sonnet
+    durationSec: 133
+    toolCalls: 21
+    modelCalls: 15
+    tokenShare: 22.3
+  - task: Informed UI tester visitor
+    model: sonnet
+    durationSec: 189
+    toolCalls: 31
+    modelCalls: 14
+    tokenShare: 20.3
+gitBranch: claude/lucid-heisenberg-kwtcqa
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+ideas:
+  - "[blind, content editor] /t/midden/trench/<report>: each find is one long paragraph (several over 200 words on stood-down and short-lives). Add a one-line 'what it was, why it died, what it left behind' above the account, so a newcomer gets the point before the detail."
+  - "[blind, UI tester] /t/midden/trench#seasons: every find's season link lands on the top of a list of 8 seasons that leads nowhere. Give each season an anchor, link to it, and list the reports and stored finds dug from it, so a visitor can see what else was thrown away then."
+  - "[blind, UI tester] /t/midden/stores: the stratigraphy drawing is tall, its season names are unclickable and on phones the bands carry no names. Make each band and label a link to its shelf and keep the drawing compact, so it works as an index to the finds."
+  - "[blind] /t/midden/trench: reports are a numbered list and seasons a text list. Draw a clickable timeline of finds with lifespan bars ('lived 27 minutes', 'lived 30 days'), because the short lives are the hook."
+  - "[UI tester] /t/midden/trench/<report> and /t/midden/stores: a find's cause of death is plain text. Link it to /t/midden/trench?cause=..., so a reader can follow one cause to similar finds."
+  - "[UI tester] /t/midden/trench?cause=...: the count changes from '16 sites' to '1 of 16 sites' with no live region. Give it role=status, so screen reader users hear the filter result."
+  - "[blind, content editor] /t/midden: 'Tenant: one of the site's self-contained wings — the Midden is one.' sits alone under the pull quote and reads as a leaked glossary entry. Reword to 'The Midden is one of the site's self-contained wings.'"
+  - "[content editor, blind] /t/midden/stores: 'pingback' and 'L0 · drift gate step' are never explained and '11 finds in store · 4 of 8 seasons' is cryptic. Gloss the two terms and write '11 finds, from 4 of the 8 dig seasons'."
+  - "[content editor] /t/midden/trench/barely-cold: 'Fresh finds are graded while still open ... Read them as they were: barely cold' is unclear and 'still open' clashes with cataloguing only finished things. Say both were graded Fresh when dug and a grade is not revised as a find ages."
+  - "[content editor] /t/midden/trench/the-rehearsals: the intro says the two designs were made only to lose, though they were candidates that lost, and the rehearsed prune's note says the problem 'is still recorded' in a table since deleted. Say 'lost a three-way comparison' and put the record in the past tense."
+  - "[content editor] /t/midden/trench/toward-the-defaults: 'the smaller instances are held in the stores' names none and links to the whole room. Name them and link each to /t/midden/stores#artifact-<slug>."
+  - "[content editor, blind] /t/midden: the newest finds are assessed 12 Nov 2026. Catalogue later removals, for example the subagent rule-rating machinery removed in 8b995a750c (#3741), after checking nothing living replaced it, so the dig looks active."
+  - "[content editor] /t/midden: the intro promises dead branches but the catalogue holds only one branch find. Survey old unmerged claude/* branches against the inclusion bar and catalogue a few, the most direct view of dropped work."
+landedBy: Stop
