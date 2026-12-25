@@ -124,7 +124,7 @@ with none, both.
    `Seedling: retro ...` and keyed `Harvested: <your session id> retro`
    (`check-body` accepts that key alone), written, checked, posted and verified
    as in step 5. One with no place left is a Friction in the session log.
-7. **Close.** Invoke `close-session` once. Its summary counts the clusters
-   checked, passed, refuted and dropped, holds the dropped list `check-clusters`
-   printed, pasted as is, and names each refuted retro candidate with the test
-   it failed: the next runs' digest shows it.
+7. **Close.** Invoke `close-session` once. Its summary holds the cluster counts
+   and dropped list `check-clusters` printed, pasted as is, and names each
+   refuted retro candidate with the test it failed: the next runs' digest shows
+   it.

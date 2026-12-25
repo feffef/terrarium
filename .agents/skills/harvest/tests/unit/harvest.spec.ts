@@ -16,6 +16,7 @@ import {
   buildEntries,
   checkBody,
   checkClusters,
+  clusterCounts,
   comparePosted,
   entryKey,
   digestReport,
@@ -423,6 +424,14 @@ describe('droppedList()', () => {
     const c = (name: string, verdict: string) => `## ${name}\nlabel: product\nverdict: ${verdict}\n`
     const text = `# Checks\n${c('Glow on hover', 'dropped unbuilt')}${c('Feed', 'open')}${c('Dark mode', 'adds #12')}${c('Typo', 'dropped worth')}`
     expect(droppedList(text)).toEqual(['- Glow on hover: dropped unbuilt', '- Typo: dropped worth'])
+  })
+})
+
+describe('clusterCounts()', () => {
+  it('counts a refuted cluster as passed and dropped, and an addition as checked only', () => {
+    const verdicts = ['open', 'waiting', 'adds #12', 'dropped refuter', 'dropped worth', 'dropped unbuilt']
+    const text = `# Checks\n${verdicts.map((v, i) => `## c${i}\nverdict: ${v}\n`).join('')}`
+    expect(clusterCounts(text)).toBe('clusters: 6 checked, 3 passed, 1 refuted, 3 dropped')
   })
 })
 
