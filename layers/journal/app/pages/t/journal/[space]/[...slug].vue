@@ -105,5 +105,5 @@ useSeoMeta({
   font-size: 0.8rem;
 }
 /* A 24px tap target (WCAG 2.5.8); under half the row gap, so wrapped rows stay apart. */
-.digest-nav a { display: inline-block; padding-block: 0.2rem; margin-block: -0.2rem; }
+.digest-nav a { padding-block: 0.2rem; margin-block: -0.2rem; }
 </style>

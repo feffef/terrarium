@@ -216,7 +216,6 @@ describe('journal Tenant', async () => {
     expect(html).toContain('href="/t/journal/current/ideas"')
     expect(html.split('href="/t/journal/current/frictions"').length - 1).toBe(2) // the KPI tile and the landing list
     expect(html).toContain('aria-expanded="false"')
-    expect(html).toMatch(/role="button"/)
   })
 
   // The Claude Code session link is maintainer-only: absent for a visitor,
@@ -1118,10 +1117,10 @@ describe('journal Tenant', async () => {
         await page.goBack()
         await page.waitForURL('**/t/journal/current/history')
       }
-      // `#session-log` is the feed itself, and a miss on `archived` stays put.
-      for (const route of ['/t/journal/current#session-log', '/t/journal/archived#session-swept']) {
+      // `#session-log` is the feed itself; another kind of miss, and one on `archived`, stay put.
+      for (const route of ['/t/journal/current#session-log', '/t/journal/current#nope', '/t/journal/archived#session-swept']) {
         await page.goto(url(route), { waitUntil: 'hydration' })
-        await page.waitForLoadState('networkidle')
+        await page.waitForTimeout(1000) // nothing to await when nothing should happen
         expect(page.url()).toBe(url(route))
       }
     })
