@@ -632,10 +632,10 @@ export function journalKpiTiles({ space, sessions, skills, routines }: {
     {
       key: 'ideas',
       label: 'Suggestions',
-      gloss: 'Proposals from agents, to apply by hand',
+      gloss: 'Ideas and lessons agents noted',
       value: notes.ideas.length + notes.learnings.length,
       stats: [
-        { key: 'ideas', label: noun(notes.ideas.length, 'idea'), value: notes.ideas.length, hint: 'Proposals for future work, noted but not planned' },
+        { key: 'ideas', label: noun(notes.ideas.length, 'idea'), value: notes.ideas.length, hint: 'For future work, noted but not planned' },
         { key: 'learnings', label: noun(notes.learnings.length, 'learning'), value: notes.learnings.length, hint: 'Lessons a session wrote down for future agents' },
       ],
       cta: 'Ideas & learnings →',
