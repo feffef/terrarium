@@ -73,7 +73,12 @@ const onrampCards = computed(() => {
 // joins by reading the same one rather than re-implementing it (issue #450).
 // The state machine, the hash mirroring, and the scroll preservation all live in
 // the composable (auto-imported from app/composables/accordionDeepLink.ts).
-const { openAnchor, isOpen, toggle } = useAccordionDeepLink(() => route.path)
+// A Digest or session link copied on `current` follows it into `archived` once swept
+// (ADR-0010), unchecked: a page reads only its own Space (ADR-0006).
+const { openAnchor, isOpen, toggle } = useAccordionDeepLink(() => route.path, (anchor) => {
+  if (space === 'current' && /^(digest|session)-/.test(anchor))
+    navigateTo(`/t/journal/archived#${anchor}`, { replace: true })
+})
 
 // No cast: `collections.skills`/`collections.sessions` are this Tenant's own
 // literal collection keys, so `data.value.{skills,sessions}` already carry the
@@ -170,17 +175,16 @@ useSeoMeta({
         <p class="lede">{{ lede }}</p>
       </div>
       <div class="spaces">
-        <div class="space-toggle" role="tablist" aria-label="Space">
+        <nav class="space-toggle" aria-label="Space">
           <NuxtLink
             v-for="s in spaces"
             :key="s"
             :to="`/t/journal/${s}`"
-            role="tab"
             :aria-current="s === space ? 'page' : undefined"
           >
             <span class="dot" />{{ s }}
           </NuxtLink>
-        </div>
+        </nav>
         <div v-if="space === 'current'" class="snapshot">
           <span class="live">live snapshot</span><br >
           the last week · updates as sessions are logged

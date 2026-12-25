@@ -216,7 +216,6 @@ describe('journal Tenant', async () => {
     expect(html).toContain('href="/t/journal/current/ideas"')
     expect(html.split('href="/t/journal/current/frictions"').length - 1).toBe(2) // the KPI tile and the landing list
     expect(html).toContain('aria-expanded="false"')
-    expect(html).toMatch(/role="button"/)
   })
 
   // The Claude Code session link is maintainer-only: absent for a visitor,
@@ -249,17 +248,76 @@ describe('journal Tenant', async () => {
     })
   })
 
-  // A link inside the role="button" head must follow its own Enter instead of
-  // toggling the card (the row's key handlers act only on the row itself).
+  // A link in a card head must follow its own Enter instead of toggling the card.
   it('lets Enter on the Claude Code chip follow the link without toggling the card', async () => {
     await withRendered('/t/journal/current?maintainer', async (page) => {
       await page.route('https://claude.ai/**', (r) => r.fulfill({ status: 200, body: 'stub' }))
       const card = page.locator('.feed .card').filter({ has: page.locator('.chip.session') }).first()
       await card.locator('.chip.session').waitFor()
       await card.locator('.chip.session').focus()
-      expect(await card.locator('.head').getAttribute('aria-expanded')).toBe('false')
+      expect(await card.locator('.goal button').getAttribute('aria-expanded')).toBe('false')
       await page.keyboard.press('Enter')
       await page.waitForURL(SESSION_URL)
+    })
+  })
+
+  // Links inside a button are hidden from a screen reader, so only the title is one.
+  it('makes a card title the button, rings the whole head on focus and keeps the chips outside', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      expect(await page.locator('.feed [role="button"]').count()).toBe(0)
+      expect(await page.locator('.feed button a').count()).toBe(0)
+      const card = page.locator('.feed .card').first()
+      const title = card.locator('.goal button')
+      await title.focus()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Tab') // focus-visible needs a keyboard focus
+      expect(await card.locator('.head').evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('solid')
+      await page.keyboard.press('Enter')
+      await card.locator('.detail').waitFor()
+      expect(await title.getAttribute('aria-expanded')).toBe('true')
+      expect(await title.getAttribute('aria-controls')).toBe(await card.locator('.detail').getAttribute('id'))
+      await page.keyboard.press('Space')
+      await expect.poll(() => title.getAttribute('aria-expanded')).toBe('false')
+    })
+  })
+
+  it('offers the Space switch as a navigation of links, not as tabs', async () => {
+    const html = await $fetch<string>('/t/journal/current')
+    expect(html).toMatch(/<nav class="space-toggle" aria-label="Space"/)
+    expect(html).not.toMatch(/role="tab(list)?"/)
+  })
+
+  // WCAG 1.4.13: a tip shown by hover or focus can be dismissed, and hovered.
+  it('lets Escape hide a hovered or focused KPI tooltip, and the pointer move onto it', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      const stat = page.locator('.tiles .stat').first()
+      const tip = page.locator('.tiles [role="tooltip"]').first()
+      await stat.hover()
+      const [s, t] = [(await stat.boundingBox())!, (await tip.boundingBox())!]
+      // In small steps, so the pointer crosses the gap between the two.
+      await page.mouse.move(s.x + s.width / 2, t.y + t.height / 2, { steps: 40 })
+      expect(await tip.isVisible(), 'hovered tip').toBe(true)
+      await page.keyboard.press('Escape')
+      expect(await tip.isVisible()).toBe(false)
+      await page.locator('h1').hover()
+      await stat.hover()
+      expect(await tip.isVisible(), 'the pointer came back').toBe(true)
+
+      await page.locator('h1').hover()
+      await stat.focus()
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('Tab')
+      expect(await tip.isVisible(), 'focused tip').toBe(true)
+      await page.keyboard.press('Escape')
+      expect(await tip.isVisible()).toBe(false)
+      // The stat keeps focus, so only its activation can bring the tip back.
+      await page.keyboard.press('Enter')
+      expect(await tip.isVisible(), 'activated again').toBe(true)
+      await page.keyboard.press('Enter')
+      await page.keyboard.press('Escape')
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      expect(await tip.isVisible(), 'focus came back').toBe(true)
     })
   })
 
@@ -445,6 +503,8 @@ describe('journal Tenant', async () => {
     '/t/journal/current/skills/audit-docs': ['.back a'],
     '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button', '.jump a'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
+    // Not the newest day, so the pager holds all three links.
+    [`/t/journal/current/digests/${digestDates().at(-2)!}`]: ['.digest-nav a'],
   }
   for (const [route, selectors] of Object.entries(TAP_TARGETS)) {
     for (const width of [390, 1280]) {
@@ -737,6 +797,34 @@ describe('journal Tenant', async () => {
     })
   })
 
+  // Tips share one spot and the later paints on top, so a lingering one would hide this one.
+  it('switches at once to the tooltip of an earlier stat on the same row', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      const band = page.locator('.tiles .stats').nth(1)
+      await band.locator('.stat').nth(3).hover()
+      await band.locator('.stat').nth(2).hover()
+      expect(await band.locator('[role="tooltip"]:visible').count()).toBe(1)
+    })
+  })
+
+  // The tip sits above the first row, so the pointer crosses that row's stats to reach it.
+  it('lets the pointer move from a wrapped second-row stat onto its own tooltip', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      // Wrap the last stat whatever today's counts and fonts give.
+      await page.addStyleTag({ content: '.tiles .stats > span:last-child { flex-basis: 100% }' })
+      const band = page.locator('.tiles .stats').first()
+      const stat = band.locator('.stat').last()
+      const tip = band.locator('[role="tooltip"]').last()
+      await stat.hover()
+      const [s, t] = [(await stat.boundingBox())!, (await tip.boundingBox())!]
+      await page.mouse.move(s.x + s.width / 2, t.y + t.height / 2, { steps: 10 })
+      await page.waitForTimeout(600) // outlast the linger: the hovered tip itself must stay
+      expect(await tip.isVisible()).toBe(true)
+      expect(await band.locator('[role="tooltip"]:visible').count()).toBe(1)
+    })
+  })
+
   it('names each KPI stat "label: value" and each kind chip for the filter it applies', async () => {
     await withRendered('/t/journal/current', async (page) => {
       await page.locator('.tiles .stat').first().waitFor()
@@ -777,7 +865,7 @@ describe('journal Tenant', async () => {
       // Fail fast and attributably if the click ever stops toggling again:
       // the toggle flips aria-expanded on the head within a frame, and a
       // click that landed on a link navigates the page off the route.
-      await expect.poll(() => head.getAttribute('aria-expanded')).toBe('true')
+      await expect.poll(() => head.locator('.goal button').getAttribute('aria-expanded')).toBe('true')
       expect(
         new URL(page.url()).pathname,
         'the head click navigated the page instead of toggling the card (issue #768)',
@@ -997,6 +1085,44 @@ describe('journal Tenant', async () => {
       // exists to cover (e.g. if a future retention change left `current`
       // with so few digests the oldest is already visible on load).
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    })
+  })
+
+  // A card past the first 10 is the last one shown, so the page is too short to
+  // bring it to the top until its panel has expanded (#4367).
+  it('lands a deep link to a card past the first 10 at the top, once it has expanded', async () => {
+    const html = await $fetch<string>('/t/journal/current')
+    const id = [...html.matchAll(/<article id="(session-[^"]*)"/g)][10]![1]!
+    await withRendered(`/t/journal/current#${id}`, async (page) => {
+      await page.locator(`#${id} .detail`).waitFor({ state: 'visible' })
+      await expect
+        .poll(() => page.evaluate((itemId) => {
+          const { top } = document.getElementById(itemId)!.getBoundingClientRect()
+          const atBottom = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1
+          // 24px is the card's scroll margin.
+          return Math.abs(top - 24) <= 2 || (atBottom && top > 0 && top < 24)
+        }, id))
+        .toBe(true)
+    })
+  })
+
+  // The retention sweep moves old Digests and sessions to `archived` (#4367).
+  it('sends a swept Digest or session hash on current to archived, leaving no history entry', async () => {
+    const date = digestDates(ARCHIVED_DIGESTS_DIR).at(-1)!
+    await withRendered('/t/journal/current/history', async (page) => {
+      for (const hash of [`#digest-${date}`, '#session-swept']) {
+        await page.goto(url(`/t/journal/current${hash}`), { waitUntil: 'hydration' })
+        await page.waitForURL(`**/t/journal/archived${hash}`)
+        if (hash === `#digest-${date}`) await page.locator(`#digest-${date} .digest-body`).waitFor({ state: 'visible' })
+        await page.goBack()
+        await page.waitForURL('**/t/journal/current/history')
+      }
+      // `#session-log` is the feed itself; another kind of miss, and one on `archived`, stay put.
+      for (const route of ['/t/journal/current#session-log', '/t/journal/current#nope', '/t/journal/archived#session-swept']) {
+        await page.goto(url(route), { waitUntil: 'hydration' })
+        await page.waitForTimeout(1000) // nothing to await when nothing should happen
+        expect(page.url()).toBe(url(route))
+      }
     })
   })
 

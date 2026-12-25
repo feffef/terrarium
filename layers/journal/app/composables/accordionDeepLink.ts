@@ -29,8 +29,12 @@ export interface AccordionDeepLink {
  *
  * @param path The Space route the hash hangs off — a getter, so it tracks a
  *   route change rather than freezing the path at call time.
+ * @param onMiss Called with a hash anchor that names no element on the page.
  */
-export function useAccordionDeepLink(path: () => string): AccordionDeepLink {
+export function useAccordionDeepLink(
+  path: () => string,
+  onMiss?: (anchor: string) => void,
+): AccordionDeepLink {
   // The open anchor is mirrored to the URL hash so any open item is deep-linkable.
   // The hash is the source of truth on load: fragments aren't sent to the server,
   // so SSR always renders collapsed and `onMounted` opens the linked item on the
@@ -67,10 +71,14 @@ export function useAccordionDeepLink(path: () => string): AccordionDeepLink {
     if (opening) nextTick(() => pinTopAcrossTransition(el, beforeTop))
   }
 
-  const scrollToOpen = () => {
-    if (!openAnchor.value) return
-    const el = document.getElementById(openAnchor.value)
-    if (!el) return
+  const scrollToOpen = async (anchor: string) => {
+    const el = document.getElementById(anchor)
+    if (!el) return onMiss?.(anchor)
+    // Wait for the panel's height: until then the page may be too short for the
+    // target to reach the top (#4367).
+    await Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished))
+    // Another item may have been opened meanwhile.
+    if (openAnchor.value !== anchor) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }
@@ -78,7 +86,7 @@ export function useAccordionDeepLink(path: () => string): AccordionDeepLink {
   const openFromHash = () => {
     const anchor = window.location.hash.slice(1)
     openAnchor.value = anchor || null
-    if (anchor) nextTick(scrollToOpen)
+    if (anchor) nextTick(() => scrollToOpen(anchor))
   }
 
   // Only a component has a lifecycle to hang the listener on; outside one the

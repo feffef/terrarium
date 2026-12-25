@@ -2,12 +2,12 @@
 // Copy-the-deep-link control for one accordion item — a session card or a digest
 // row (issue #450).
 //
-// It MUST be rendered as a sibling of `<JournalDisclosure>`, never inside it:
-// the disclosure's root is the whole clickable head, so a click landing on an
-// interactive child is spent on that child instead of toggling the accordion
-// (PR #480, closed unmerged for exactly that regression). Hosts therefore place
-// this absolutely, out of the head's flow — see the `.head-copy`/`.drow-copy`
-// rules in SessionCard.vue and the Space landing.
+// It MUST be rendered as a sibling of the clickable head, never inside it: a
+// click landing on an interactive child is spent on that child instead of
+// toggling the accordion (PR #480, closed unmerged for exactly that
+// regression). Hosts therefore place this absolutely, out of the head's flow —
+// see the `.head-copy`/`.drow-copy` rules in SessionCard.vue and the Space
+// landing.
 //
 // The URL is built from the anchor the page already mirrors into the hash, so
 // what lands on the clipboard is the same fragment `openFromHash` re-opens.
