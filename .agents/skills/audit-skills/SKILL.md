@@ -65,8 +65,8 @@ dropped, and each idea is kept or dropped.
 These scorecard signals catch `close-session`'s missed invocations (ADR-0009
 uses them to decide whether to widen its reminder hook):
 
-- `orphanedSessions`: merged a PR or filed an issue, were updated within the
-  window (`orphanScan.since`), but never logged. File each the day it appears;
+- `orphanedSessions`: sessions updated within the window (`orphanScan.since`)
+  that merged a PR or filed an issue but never logged. File each the day it appears;
   older ones are not rescanned. Read `orphanScan` first: if `scanned` is false,
   report the check as inconclusive with its `reason`, not as zero.
 - `orphanSuppressionLog`: `[]` is healthy. A `misfile-cleanup` whose `path` is
@@ -104,7 +104,7 @@ For each finding that clears the bar:
 - **Human-nudged closures**: one standing thread per trend, not one per session.
 
 Before posting, run
-`pnpm exec tsx .agents/skills/audit-skills/scripts/check-states.ts --text <body file>`
+`pnpm exec tsx .agents/skills/audit-skills/scripts/check-states.ts --text <body file>`.
 Every issue or PR state written must match GitHub now; reword a flag that
 misreads ordinary prose (#1627, #1720).
 
@@ -158,9 +158,10 @@ Grading rules:
 grade or role change, finding (say whether verified or unverified), idea or
 clean check (name the runs covered).
 
-- If the Skill has `watchFor`, open with one verdict per item (held, failed or
-  couldn't tell). A failed item escalates under step 4; one already recorded as
-  failed is repeated. Suggest retiring an item that held in every graded run.
+- If the subagent graded `watchFor` items, open with one verdict per item (held,
+  failed or couldn't tell). A failed item escalates under step 4; one already
+  recorded as failed is repeated. Suggest retiring an item, as the Skill's idea,
+  when it held in every run it was graded on across the window.
 - Edit the subagent's draft into 300-500 words that a reader who has not seen the
   runs can follow: what runs did against what `SKILL.md` promises, what you read
   and could or couldn't verify, key evidence quoted with ids, and why the verdict,
