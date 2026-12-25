@@ -42,8 +42,8 @@ with none, both.
    open Seedlings' idea text, every Ledger summary, what the last scheduled
    runs dropped; issues closed `completed` over 30 days ago are left out,
    `digest --all` adds them), and judge each
-   cluster against it. What a past run dropped on `worth`, `unbuilt` or `refuter`
-   stays dropped, unless a later session raised it again. A cluster passes when all of these
+   cluster against it. What a past run dropped on `worth` or `refuter` stays
+   dropped, unless a later session raised it again. A cluster passes when all of these
    hold:
    - **Worth it.** Say who gains and how often it comes up, from evidence: the
      sessions that hit it, a count you ran, the page it is on. Something new
@@ -57,13 +57,13 @@ with none, both.
      --since=<its session's started> origin/main --
      <the files it would change>`. For a learning, grep `CLAUDE.md`,
      `.claude/rules/`, `docs/agents/` and the Skills for the fact itself.
-   - **Unfiled.** Read the issues behind entries the list marks "same session
-     in issues": they may be reworded. A digest issue on the topic closed
-     `completed` settles the cluster; `not_planned` rejects it; any other closed
-     issue goes in the Seedling as the reason to reopen. An open Seedling on the
-     same topic, even a wider or narrower one, takes the cluster: write
-     `verdict: adds #<number>` and skip the other tests. Any other open issue on
-     it drops the cluster.
+   - **Unfiled.** Read every issue you drop a cluster on, and those behind
+     entries the list marks "same session in issues": they may be reworded. A
+     digest issue on the topic closed `completed` settles the cluster;
+     `not_planned` rejects it; any other closed issue goes in the Seedling as
+     the reason to reopen. An open Seedling on the same topic, even a wider or
+     narrower one, takes the cluster: write `verdict: adds #<number>` and skip
+     the other tests. Any other open issue on it drops the cluster.
    - **Unrejected.** No ruling, no `wontfix` issue, and not under an open Prune
      Trial (`pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts
      <files or words>`).

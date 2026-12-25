@@ -16,16 +16,19 @@ session-log commit, and a Skill whose own steps review the diff before the PR
 
 1. Name the test or gate step that fails if this change regresses. If none
    would, add a test, or the PR needs a human merge (ADR-0004).
-2. Check no PR exists for the branch, then commit.
+2. Check no PR exists for the branch, then commit and push (a subagent's
+   branch: `dispatch-subagents` §3).
 3. Review the commit: run `pnpm exec tsx scripts/github/verdict-line.ts --review-call`
    and make the [`code-review`](../../.agents/skills/code-review/SKILL.md) call
    it prints, in the checkout that holds the commit (`merge-pr.ts` looks for its
    sha in your transcript, recipe step 5). A simple change gets your own read of
    its full diff instead.
-4. Fix the findings, and review each fix as in step 3.
-5. Run `pnpm gate:scoped` on the final head; edit nothing while it runs. Read
-   its result in a call of its own, and only once that shows
-   `✓ all planned steps passed` push that head and open the PR.
+4. Fix the findings, push, and review each fix as in step 3; for a fix that isn't
+   simple, put your last reviewed sha in place of `origin/main` in the printed
+   args.
+5. Run `pnpm gate:scoped` on the final, pushed head; edit nothing while it runs.
+   Read its result in a call of its own, and only once that shows
+   `✓ all planned steps passed` open the PR.
 
 The gate skips `test`, `build` and `test:e2e` for some Markdown-only changes
 (`scripts/gate/gate.ts` has the exact paths), so a unit test that reads a
@@ -116,8 +119,8 @@ adds only its delta: what its diff is limited to, and what to do when something
 outside that scope rides in.
 
 1. Commit, then follow "Review before opening the PR".
-2. Push with retry and open **one gated PR** scoped to the Skill's own diff
-   (more only if its SKILL.md says so).
+2. Open **one gated PR** scoped to the Skill's own diff (more only if its
+   SKILL.md says so).
 3. Subscribe on open and land via this doc's recipe once green.
 4. If the gate is red, check it on `origin/main` before blaming your diff, and
    say in the PR body which it is. If main is red too, fix it in its own
