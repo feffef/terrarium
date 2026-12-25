@@ -52,11 +52,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: minor
-    description: "Survey report listed the same Friction-only-candidates under many headings, and the frictions-to-fixes SKILL says design 'all picks' even though only one cleared the bar; a one-pick run still pays two agents."
-    solution: "Allow the main session to skip the design agent when a pick's fix is a one-line doc edit already named in the ledger entry."
   - session: session_013zxzeRXoJR1DNok39rhb8G
     date: "2026-12-11"
     severity: nit

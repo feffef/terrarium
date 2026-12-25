@@ -2,7 +2,7 @@ name: harvest-drops-without-code-read
 surface: safe
 summary: "A harvest run dropped ideas as already built or filed on the word of earlier runs' digest lines and issue titles, without reading the code; see: harvest-first-pass-shallow (a short, padded or step-skipping run), summary-from-narrow-evidence-span."
 cause: "harvest SKILL.md step 3's Unbuilt test says to search the code and read the whole component, but a run with dozens of clusters takes a drop from an earlier run's digest line or an issue title, so a wanted idea can be dropped unchecked. Signals: 'rested on earlier runs' digest lines', 'dropped unbuilt', 'not a fresh code read'."
-status: open
+status: tracked
 related:
   - entry: harvest-first-pass-shallow
     rule: The run stopped early, padded or skipped a step; here every cluster got a verdict on second-hand evidence.

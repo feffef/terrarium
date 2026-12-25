@@ -35,11 +35,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3977, #3959)"
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: moderate
-    description: "The ledger PR touches 37 files so it fails the simple-change test, costing two code-review subagents (about 180k tokens) on script-written YAML whose own validators already ran in the gate."
-    solution: "pr-workflow.md could treat a ledger-only PR as simple when the gate is green, or the Skill name its own review level."
   - session: session_013zxzeNnnNYWYaqAx4vXGzg
     date: "2026-12-12"
     severity: minor

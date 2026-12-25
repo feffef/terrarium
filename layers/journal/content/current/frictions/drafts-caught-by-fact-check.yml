@@ -34,11 +34,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeSkiiLHBcDvEgeXDhV
-    date: "2026-12-10"
-    severity: nit
-    description: "Claim checker found three small errors only after the writer finished; the writer's first source table passed through me unchecked, so one fix round and a re-run of the page tests were needed."
-    solution: "Ask the writer in its first brief to avoid past-tense history in Why bullets and to keep the lede's clauses scoped, the two things the checker flagged."
   - session: session_013zxzeNYMxbGeUzBaycGsiX
     date: "2026-12-12"
     severity: minor

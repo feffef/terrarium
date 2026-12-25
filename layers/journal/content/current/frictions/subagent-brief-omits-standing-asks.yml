@@ -2,7 +2,7 @@ name: subagent-brief-omits-standing-asks
 surface: safe
 summary: "Briefs for helper agents left out the standing asks CLAUDE.md and dispatch-subagents require (sources for counts, a scratch folder per agent); see: subagent-brief-defects (a wrong path, value or placeholder), relayed-subagent-claims (an unchecked claim passed on)."
 cause: "The orchestrator fills a Skill's brief file or writes its own and does not add CLAUDE.md's 'Every subagent brief' line (source each count, write files in a named scratchpad subfolder) or create the subfolder before dispatch. Signals: 'briefs omitted', 'left out CLAUDE.md', 'did not create subagent scratchpad subfolders'."
-status: open
+status: tracked
 related:
   - entry: subagent-brief-defects
     rule: The brief held a wrong path, value or placeholder; here a required ask is missing.

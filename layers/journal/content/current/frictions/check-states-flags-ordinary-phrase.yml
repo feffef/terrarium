@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: nit
-    description: "check-states flagged three ordinary phrasings as wrong issue states (a number near the word open or fixed); I reworded notes to dodge the checker."
-    solution: "Have check-states look only at 'is open'/'was closed' immediately after the number."
   - session: session_013zxzeSafjMGBKi5C9SRhWj
     date: "2026-12-11"
     severity: nit

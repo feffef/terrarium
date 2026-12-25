@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-12"
     summary: "blog-post step 7 says to paste the output of date -u as publishedAt, never to type a time."
 occurrences:
-  - session: session_013zxzeSTpU37km2jcGXpCeu
-    date: "2026-12-10"
-    severity: nit
-    description: "Set publishedAt to a guessed minute that was 23 seconds in the future; caught by a later date -u before commit."
-    solution: "Write publishedAt from date -u inside the same command that saves the file."
   - session: session_013zxzeR4AtQszpWhSZJcxgJ
     date: "2026-12-11"
     severity: minor

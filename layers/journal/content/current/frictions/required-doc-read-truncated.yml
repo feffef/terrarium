@@ -4,7 +4,8 @@ summary: >-
 cause: >-
   A required doc (GLOSSARY, git-conventions, github-integration, issue-tracker, triage-labels, guards, …) was read through a cat, head or sed chain, often several docs in one call, and the output hit the tool's size cap or a head -N limit, so the rest was never seen; the truncation is easy to miss. Signals: "truncated at 30KB", "output went to a file", "head -300 cut it", "read only its first 2KB".
 surface: safe
-status: open
+status: tracked
+ref: "#4377"
 related:
   - entry: reviewer-coverage-thin
     rule: A reviewer or audit agent was handed more files than it could read.

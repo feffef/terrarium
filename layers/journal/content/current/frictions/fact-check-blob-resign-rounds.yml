@@ -24,11 +24,6 @@ fixes:
     date: "2026-12-20"
     summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSTpU37km2jcGXpCeu
-    date: "2026-12-10"
-    severity: minor
-    description: "Re-dispatched the fact-checker four times for small wording edits, each a round trip plus a new blob to re-sign."
-    solution: "Collect every reviewer and reader note first, edit once, then run one checker pass on the changed lines."
   - session: session_013zxzeR4AtQszpWhSZJcxgJ
     date: "2026-12-11"
     severity: minor

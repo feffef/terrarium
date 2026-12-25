@@ -14,11 +14,6 @@ fixes:
     date: "2026-12-24"
     summary: "The Glass Box claim check compares claims with the code beyond the cited file and hunts a counter-example to any 'only', 'every' or 'never' (#4336)."
 occurrences:
-  - session: session_013zxzeQks5htGTjjgVMTUhM
-    date: "2026-12-10"
-    severity: minor
-    description: "The Digest said a human merged PR 4015 and a net three lines fewer, both loosely sourced; the Spec review caught what the fact-check marked ok."
-    solution: "Fact-check brief should ask who merged via the PR, not by owner login."
   - session: session_013zxzeQB8KpcUMNzc5HV5dc
     date: "2026-12-17"
     severity: minor

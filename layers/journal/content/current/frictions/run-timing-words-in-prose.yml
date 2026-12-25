@@ -17,11 +17,6 @@ fixes:
     date: "2026-12-23"
     summary: "Digest step 3 states one time-window rule, which the fact-checker is given (Prune Trial)."
 occurrences:
-  - session: session_013zxzeSj1XBdFUyyZJAt1fL
-    date: "2026-12-10"
-    severity: moderate
-    description: "Seven notes said 'daily' about Routines; validate-skill-cadence failed at the gate, not earlier. Needed a follow-up commit, a second gate run and a second code-review (two more agents)."
-    solution: "Same fix: step 5 or 6 names pnpm validate:content as the pre-commit check for Inventory edits."
   - session: session_013zxzeQacwUeMDzHTsh4mR2
     date: "2026-12-18"
     severity: nit

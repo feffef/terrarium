@@ -7,8 +7,6 @@ surface: outside
 status: open
 ref: "issue #2233: the owner accepts the cost, since the nag comes from the harness-side stop-hook-git-check.sh (issue #1653) and repo rules already say to decline it. Not for a survey to re-propose: the owner alone may revisit pushing the branch early and opening the PR after review, once the pr-workflow.md prune trial is judged"
 related:
-  - entry: stop-hook-counts-main-commits
-    rule: The hook counted commits inherited from main as unpushed.
   - entry: stop-hook-demands-premature-action
     rule: That entry is a repo Stop hook demanding close-session or a subscription too early; here the harness nag asks to commit and push while checks run.
   - entry: push-early-skipped
@@ -26,21 +24,6 @@ fixes:
     date: "2026-11-04"
     summary: "ADR-0003/0004 and pr-workflow.md: agents may push early and often, the PR opens only after review and the gate; git-conventions says to push when the Stop hook asks."
 occurrences:
-  - session: session_013zxzeQks5htGTjjgVMTUhM
-    date: "2026-12-10"
-    severity: nit
-    description: "Stop hook asked to commit and push while the fact-check and reviews were still running, forcing early commits."
-    solution: "Hook could skip while subagents are outstanding."
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: minor
-    description: "The Stop hook repeatedly demanded pushing the builder's worktree branch and invoking close-session mid-run, before the closing ledger PR."
-    solution: "Hook could skip worktree-agent branches handed to a reviewer, and not nag close-session while a PR it opened is still open."
-  - session: session_013zxzeSYSXFJdkLVTNoNYYB
-    date: "2026-12-10"
-    severity: nit
-    description: "Stop hook asked to commit and push mid-run, before step 4 edits existed, forcing an extra intermediate pin commit."
-    solution: "Hook could skip when the Skill's own steps are still pending, or the Skill could say to commit pins after step 2."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit

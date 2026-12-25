@@ -17,11 +17,6 @@ notes: |-
   2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
   2026-12-24 design: no change dropped: review caught all 7 (all prune-trial runs) before merge, none shipped; review-before-probe saves only a re-probe; revisit if drift ships past review
 occurrences:
-  - session: session_013zxzePRnbCWsqizQ7188xC
-    date: "2026-12-10"
-    severity: minor
-    description: "The first glassbox-curate cut deleted three rule phrases as if they were restatements; only the Spec reviewer caught it, costing a follow-up commit and a second review round."
-    solution: "Before committing a prune, diff old and new text and list each sentence with a must/never/every in it; keep those."
   - session: session_013zxzeNpP7YraU53dpGuSCD
     date: "2026-12-11"
     severity: minor

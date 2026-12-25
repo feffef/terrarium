@@ -11,11 +11,6 @@ notes: |-
   2026-11-23 design: widen small bar / narrow Spec prompt / drop round-1 Spec axis dropped: two sessions with mixed evidence (round 1 found real defects on four branches in NisE); a review-cost policy call for the owner, not a deletion
   2026-11-30 survey: issue #3774 closed not planned 2026-11-29: the owner keeps the current small: true rule; the Standards and Spec pair also helps for instructions, so the cost is accepted.
 occurrences:
-  - session: session_013zxzeP9JQJygLaEvYR28oC
-    date: "2026-12-10"
-    severity: nit
-    description: "Retro, Spec reviewer: round 1 re-found only small things (a guessed PR number the builder had flagged, a defensive guard); nothing important caught. Brief and picks made checking mechanical (worked well)."
-    solution: "Tell reviewers in reviewPrompt() in clear-backlog-build.js that decisions.md known-guess items are pre-flagged; unverified home."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: minor

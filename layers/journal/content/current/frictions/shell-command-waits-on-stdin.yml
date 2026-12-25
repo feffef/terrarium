@@ -2,7 +2,8 @@ name: shell-command-waits-on-stdin
 surface: safe
 summary: A shell command left a reader with no input, waited on stdin and hung until the 120-second timeout.
 cause: "A Bash command runs awk or cat with an empty or unset file variable, or a redirect with no source, so the program reads stdin and the call hangs to its timeout. Signals: 'waited on stdin', 'hit the 120s timeout', empty file variable, unset TMPDIR, a leftover cat redirect."
-status: open
+status: tracked
+ref: "#4378"
 occurrences:
   - session: session_013zxzeNjGnCoztrs63Z6NYY
     date: "2026-12-22"

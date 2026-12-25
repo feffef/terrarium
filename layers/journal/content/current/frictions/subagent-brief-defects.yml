@@ -53,16 +53,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeQjxmYLeMCMmAzFhgM
-    date: "2026-12-10"
-    severity: nit
-    description: "The dispatch-read guard refused my survey brief while I handed over the raw placeholder; I had to fill a copy and retry. The Skill says 'verbatim' yet also 'filled'."
-    solution: "SKILL.md §1 could say: fill the placeholders into a scratchpad copy, then pass its path."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: minor
-    description: "I sent a resume message naming Spec-r2.json before run-summary.ts --build had written it, so the replacement builder came back with nothing and cost an extra turn."
-    solution: "clear-backlog 3 says to run run-summary --build before any resume; follow it literally, or have the workflow write findings files itself."
   - session: session_013zxzeReJUcNF8awrDktEhr
     date: "2026-12-14"
     severity: nit

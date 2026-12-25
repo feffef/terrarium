@@ -22,11 +22,6 @@ fixes:
     date: "2026-11-21"
     summary: "harvest evidence caps the rulings and ledger blocks at 10 hits per group."
 occurrences:
-  - session: session_013zxzePLf2aREFdFCkCrARH
-    date: "2026-12-10"
-    severity: minor
-    description: "list-merges-since --merges-only printed 664 lines of verbose JSON with no compact format, flooding context for a one-line-per-merge need."
-    solution: "Add a one-line-per-merge output option to scripts/git/list-merges-since.ts."
   - session: session_013zxzeS4bDjXEodLw3g5pqK
     date: "2026-12-11"
     severity: minor

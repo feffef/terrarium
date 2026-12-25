@@ -17,16 +17,6 @@ fixes:
     date: "2026-12-24"
     summary: "clear-backlog builders make their own git worktree, so SendMessage can resume them (#4303)."
 occurrences:
-  - session: session_013zxzeP9JQJygLaEvYR28oC
-    date: "2026-12-10"
-    severity: moderate
-    description: "SendMessage could not resume any of the six isolated builders (worktree not recorded), the third run in a row; fresh agents lacked the original briefs and I had to restate each entry by hand."
-    solution: "Have clear-backlog-build.js write each branch's entry and the builder's worktree path to its branch folder (the #4003 proposal, owner chose to wait for the trials)."
-  - session: session_013zxzeNmQGmuDt2U5VQtsqx
-    date: "2026-12-10"
-    severity: moderate
-    description: "SendMessage refused to resume both isolated workflow builders (worktree not recorded), so I dispatched plain Agents with the entry; the fourth occurrence of #4003's failure."
-    solution: "Land the #4003 fix (persisted entry plus worktree) and a dispatch-subagents 6 pointer to clear-backlog 3's fallback."
   - session: session_013zxzeNv9t6fDBdLPdwV86h
     date: "2026-12-11"
     severity: minor
