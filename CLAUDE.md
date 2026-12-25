@@ -36,7 +36,7 @@ once per session; read it whole if you can, since a rule can sit anywhere in it.
   read its API cost and token usage (`get_session`): the `inspect-session` Skill.
 - **Before you write a subagent brief, or resume a stopped subagent:** the
   `dispatch-subagents` Skill.
-- **Every subagent brief** carries these unsaid, so a subagent follows them:
+- **Every subagent brief** implies these, whether or not it repeats them:
   give each count, id or attribution with its source (command or file:line) or
   mark it unverified; write every file you create, scripts included, in a new
   scratchpad folder of your own (`mktemp -d -p <scratchpad>`); a script that
