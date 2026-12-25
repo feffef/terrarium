@@ -232,6 +232,15 @@
         ]
       },
       {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_ENV_FILE\" ] && echo 'exec </dev/null' >> \"$CLAUDE_ENV_FILE\" || true"
+          }
+        ]
+      },
+      {
         "matcher": "resume",
         "hooks": [
           {
