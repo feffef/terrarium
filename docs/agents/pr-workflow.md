@@ -16,7 +16,8 @@ session-log commit, and a Skill whose own steps review the diff before the PR
 
 1. Name the test or gate step that fails if this change regresses. If none
    would, add a test, or the PR needs a human merge (ADR-0004).
-2. Check no PR exists for the branch, then commit and push.
+2. Check no PR exists for the branch, then commit and push (a subagent's
+   branch: `dispatch-subagents` §3).
 3. Review the commit: run `pnpm exec tsx scripts/github/verdict-line.ts --review-call`
    and make the [`code-review`](../../.agents/skills/code-review/SKILL.md) call
    it prints, in the checkout that holds the commit (`merge-pr.ts` looks for its
