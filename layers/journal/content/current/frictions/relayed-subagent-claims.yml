@@ -1,6 +1,6 @@
 name: relayed-subagent-claims
 summary: >-
-  Agents passed on a helper agent's or another session's claim or count as fact without checking it.
+  Agents passed on a helper agent's or another session's claim or count as fact without checking it; see: subagent-brief-omits-standing-asks (the brief never asked for sources), mechanism-claim-from-recall.
 cause: >-
   A subagent's report, a triage agent's pick or another session's claim (an earlier note, a run log) is relayed into chat, an issue, a brief or the ledger as fact, unchecked against the source. PR #2736 (2026-10-31) makes subagents give a source per count, id or attribution, but the main session's own relaying of a note into an issue is not covered. Signals: 'relayed', 'subagent's count', 'the survey subagent stated', 'repeating the agent's claim', 'trusting an earlier note'.
 surface: safe
