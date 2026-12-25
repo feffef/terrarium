@@ -87,7 +87,8 @@ First check the Skill a finding is about (not the one you audit) against
 `skills-lock.json`: a finding about an installed Skill is only ever an
 observation, never an issue or comment.
 
-**A repeated finding gets an issue or comment, or its note says why not** (such
+**A repeated finding on our own Skill or a closure gets an issue or comment, or
+its note says why not** (such
 as "the Friction Ledger counts it"). Check every finding against earlier
 observations for this.
 
@@ -142,7 +143,7 @@ Grading rules:
 - A missed invocation of an own Skill is a trigger problem (step 4), not a
   demotion. For an installed Skill the grade is the lever.
 - A Routine file with earlier runs and none in the window is a possible stop (its
-  timer can be paused with no commit): file no issue, add an unverified
+  timer can be paused or removed with no commit): file no issue, add an unverified
   observation, reword a `role` that says it is scheduled, regrade, and record a
   retirement idea if nothing uses the Skill. A hand-run Skill that scheduled
   sessions now run becomes `routine`.
@@ -177,8 +178,8 @@ clean check (name the runs covered).
 
 ### Summaries, costs, gaps and ideas
 
-- `auditSummary` (`--summary`) is for `behaviourChecks` Skills only; leave the
-  others so their date ages. It is two plain sentences (about 40 words) drawing
+- Pass `auditSummary` (`--summary`) for every `behaviourChecks` Skill and no
+  other, so the others' dates age. It is two plain sentences (about 40 words) drawing
   on all the Skill's observations and this window's runs: how well it does what
   its `role` says and where it falls short, weighing repeated, verified findings
   above single or unverified ones. Use words a site reader knows: no ids or
