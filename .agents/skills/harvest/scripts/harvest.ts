@@ -367,7 +367,7 @@ export function clusterCounts(text: string): string {
   const verdicts = parseClusters(text).map(({ fields }) => fields.get('verdict') ?? '')
   const passed = verdicts.filter((v) => ['open', 'waiting', 'dropped refuter'].includes(v)).length
   const refuted = verdicts.filter((v) => v === 'dropped refuter').length
-  return `clusters: ${verdicts.length} checked, ${passed} passed, ${refuted} refuted, ${droppedList(text).length} dropped`
+  return `clusters: ${verdicts.length} checked, ${passed} passed (${refuted} then refuted), ${droppedList(text).length} dropped in all`
 }
 
 /** What is wrong with the per-cluster record (empty: fine). */

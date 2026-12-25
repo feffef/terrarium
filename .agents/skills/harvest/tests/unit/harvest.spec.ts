@@ -431,7 +431,7 @@ describe('clusterCounts()', () => {
   it('counts a refuted cluster as passed and dropped, and an addition as checked only', () => {
     const verdicts = ['open', 'waiting', 'adds #12', 'dropped refuter', 'dropped worth', 'dropped unbuilt']
     const text = `# Checks\n${verdicts.map((v, i) => `## c${i}\nverdict: ${v}\n`).join('')}`
-    expect(clusterCounts(text)).toBe('clusters: 6 checked, 3 passed, 1 refuted, 3 dropped')
+    expect(clusterCounts(text)).toBe('clusters: 6 checked, 3 passed (1 then refuted), 3 dropped in all')
   })
 })
 
