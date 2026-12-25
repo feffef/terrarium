@@ -1,0 +1,541 @@
+schemaVersion: 1
+session: session_013zxzeNiwgmMbGAcVRwpyAw
+startedAt: 2026-12-25T08:45:56Z
+endedAt: 2026-12-25T09:22:57Z
+kind: autonomous
+goal: Add two missing Glass Box lessons, on redirects and on focus management
+status: in-review
+outcome: Both lessons are written and checked, in two green PRs that wait for the owner to merge
+summary: "A scheduled glassbox-curate Loop run, with no human instruction beyond the schedule. It took the first two gaps on the workshop memory page: keeping an old address working after a page moves (PR 4384, the Redirects lesson) and where keyboard focus goes when the focused control disappears (PR 4385, the Focus management lesson). Both add a new Lesson, so the Skill leaves them for the owner's merge. The two PRs edit neighbouring lines of the memory page and conflict with each other, so the second to merge needs main merged in. While writing the second lesson the writer found several Journal \"Show all\" buttons that disappear without moving focus; the page says so and nothing was fixed."
+prs:
+  - "4384"
+  - "4385"
+docsRead:
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .claude/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .claude/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .claude/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-3.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/guide-pages-4.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-1.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-3.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-4.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-5.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/nuxt-vue/30.file-routing.md
+    reason: (read before editing)
+  - path: layers/glassbox/content/guide/pages/nuxt-vue/70.data-fetching.md
+    reason: (read before editing)
+  - path: layers/glassbox/content/guide/pages/nuxt-vue/60.nitro.md
+    reason: (no reason given)
+  - path: .claude/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/nuxt-content/30.content-database.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
+    reason: (no reason given)
+  - path: docs/adr/0006-runtime-routing-path-prefix.md
+    reason: (no reason given)
+  - path: docs/adr/0028-navigation-reads-server-payloads.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: docs/research/content-client-queries-without-wasm.md
+    reason: (no reason given)
+  - path: layers/commons/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0016-tenant-root-layer-routes.md
+    reason: (no reason given)
+skillsUsed:
+  - name: glassbox-curate
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: read before briefing the writer and checkers
+  - name: code-review
+    reason: two-axis review of each PR before opening it
+  - name: close-session
+    reason: session closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: CLAUDE.md wants close-session before a turn that opens a PR ends; several turns ended after PR 4384 opened, because glassbox-curate closes only when it stops.
+    solution: Let glassbox-curate say its stop step is when to close, or have CLAUDE.md allow a Loop Skill to close once.
+    severity: minor
+  - description: Two curate PRs from one session, both waiting for the owner, edit adjacent memory-page lines and conflict, so one needs a follow-up merge.
+    solution: Keep memory-page gap entries apart by a blank line, or let a later run branch on the open PR when only the workshop page overlaps.
+    severity: moderate
+  - description: Orientation reading (the whole guide index and a whole Subject, about 300 KB) took a large share of the run before any writing.
+    solution: Trim the index's per-page teaches text, or read the Subject in full only for pages the change touches.
+    severity: moderate
+  - description: Both new lessons needed several claim-check and writer rounds, as first drafts and fixes held too-strong or unsupported sentences.
+    solution: Have the writer brief require a falsification pass on universal words and bold lead-ins before handing back.
+    severity: moderate
+  - description: The code-review call was first made without the head sha the printed args held; a guard blocked it.
+    solution: Paste verdict-line's printed args whole, as the guard says.
+    severity: nit
+  - description: A gh api PATCH with a variable in the body path was blocked by the provenance guard, and the sed chained before it never ran.
+    solution: Use a literal absolute path for -F body and keep edits in their own call.
+    severity: nit
+  - description: A claim-checker subagent ran git log -S before reading git-conventions.
+    solution: Name git-conventions in the brief for any reviewer that may search history.
+    severity: nit
+durationSec: 2221
+models:
+  claude-sonnet-5-6: 226
+toolCounts:
+  Bash: 64
+  Read: 25
+  ToolSearch: 2
+  WebFetch: 3
+  Agent: 8
+  SendMessage: 13
+  ReadNotifications: 18
+  Skill: 5
+  Write: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  Edit: 1
+  PushNotification: 1
+filesEdited:
+  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
+  - layers/glassbox/content/guide/pages/web-standards/31.focus-indicators.md
+  - layers/glassbox/content/guide/pages/web-standards/34.skip-links.md
+  - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/workshop/runs/2026-12-25T0905.yml
+  - layers/glassbox/content/guide/pages/web-standards/37.redirects.md
+  - layers/glassbox/content/guide/pages/nuxt-vue/70.data-fetching.md
+  - layers/glassbox/content/workshop/runs/2026-12-25T0846.yml
+  - layers/glassbox/content/guide/pages/nuxt-vue/30.file-routing.md
+  - layers/glassbox/content/guide/pages/web-standards/36.history-api.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0006.md
+  - .claude/rules/adr-0016.md
+docsReadBySubagents:
+  - docs/adr/0006-runtime-routing-path-prefix.md
+  - docs/adr/0028-navigation-reads-server-payloads.md
+  - docs/adr/0010-digests-derived-append-only-journal-pages.md
+  - .agents/skills/digest/SKILL.md
+  - .agents/skills/glassbox-curate/SKILL.md
+  - docs/research/content-client-queries-without-wasm.md
+  - layers/commons/GLOSSARY.md
+  - docs/adr/0016-tenant-root-layer-routes.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gated and reviewed each PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: left new lessons for the owner
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: headed each PR body with session
+      - path: .claude/rules/glassbox-content.md
+        value: steered
+        why: kept changing lists out of prose
+      - path: .claude/rules/adr-0006.md
+        value: confirmed
+        why: "agreed: lesson cites own-Space read rule"
+      - path: .claude/rules/adr-0010.md
+        value: confirmed
+        why: "agreed: digest sweep claim on the page"
+      - path: .claude/rules/adr-0016.md
+        value: in-scope
+        why: described the tenant root pages
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/mermaid-lanes.md
+        value: unrelated
+      - path: layers/glassbox/GLOSSARY.md
+      - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/github-integration.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0014.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Write Redirects lesson
+    model: opus
+    durationSec: 1512
+    toolCalls: 55
+    modelCalls: 29
+    tokenShare: 19
+  - task: Fresh read of Redirects
+    model: sonnet
+    durationSec: 1016
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 2.1
+  - task: Fresh read of two edited pages
+    model: sonnet
+    durationSec: 311
+    toolCalls: 6
+    modelCalls: 4
+    tokenShare: 1.2
+  - task: Claim-check the Redirects lesson
+    model: sonnet
+    durationSec: 1294
+    toolCalls: 63
+    modelCalls: 40
+    tokenShare: 12.7
+  - task: Standards review
+    model: sonnet
+    durationSec: 49
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.4
+  - task: Spec review
+    model: sonnet
+    durationSec: 47
+    toolCalls: 10
+    modelCalls: 6
+    tokenShare: 2
+  - task: Standards review
+    model: sonnet
+    durationSec: 862
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.3
+  - task: Spec review
+    model: sonnet
+    durationSec: 873
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 1.5
+gitBranch: claude/compassionate-bardeen-bpo5fq
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: glassbox-curate
+ideas:
+  - Fix the Journal's "Show all" buttons (front page, friction ledger, skill page) so focus moves to the first newly shown item, as the Journal's Ideas page, the Blog and Commons already do; today keyboard users lose their place.
+landedBy: Stop
