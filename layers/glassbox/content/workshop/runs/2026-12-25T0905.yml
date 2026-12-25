@@ -1,0 +1,41 @@
+session: session_013zxzeNiwgmMbGAcVRwpyAw
+mode: autonomous
+focus: "Stale or missing, where keyboard focus goes when the focused control
+  disappears: no page teaches it, though the Blog's Show all button, the
+  Commons' lists and Glass Box's menu move focus themselves. The gap before it
+  is in PR 4384. It needs a new Lesson, so its PR waits for the owner
+  (rule 6)."
+writer: yes
+changes:
+  - "web-standards/33.focus-management | New Lesson: how a focused control's
+    removal drops focus, where to move it, focus() and its conditions, native
+    dialog, when to leave it, the Blog's showAll, the Commons, Tinkerfund and
+    Glass Box moves, the Journal buttons that lose focus, a Try it that was run.
+    Placed in Web standards at 33 (waits for the owner, rule 6). The claim check
+    found seven too-strong sentences, all fixed by the writer. Not done from the
+    fresh reader: a reason why Glass Box's sidebar is not a dialog and costs on
+    the Why bullets (no source states one) | the memory page's gap: no page
+    taught where focus goes when its control disappears"
+  - "web-standards/31.focus-indicators | Where next swaps Headless browser
+    checks for the new Lesson | neighbour page"
+  - "web-standards/34.skip-links | Where next swaps Testing for the new Lesson |
+    neighbour page"
+  - workshop/pages/index | The lost-focus gap deleted; a soft decision on the
+    new page's place added | solved
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/17.scroll-anchoring
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/36.history-api
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - nuxt-vue/50.vue-components
+  - verification/40.testing
