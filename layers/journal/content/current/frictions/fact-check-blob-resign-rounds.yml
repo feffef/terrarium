@@ -79,3 +79,8 @@ occurrences:
     severity: moderate
     description: "The draft credited the first hover note to the wrong commit and overstated two claims; fact checking took four passes against a two-pass goal."
     solution: "Check who first added a thing with git log -S before drafting a causal sentence."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: moderate
+    description: "Karen's reply took several more fact-check and review rounds than blog-post's two-pass goal, mostly after a rewrite around a fact found in review."
+    solution: "Search older session logs and the cited issue's own incident before drafting a comparison."

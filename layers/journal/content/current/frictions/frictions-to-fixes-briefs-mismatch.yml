@@ -112,3 +112,8 @@ occurrences:
     severity: minor
     description: "The design agent recommended dispatching a fix in Human-only hook files; design-brief.md asks for risk answers but does not say SKILL.md section 5 forbids dispatching such a fix."
     solution: "design-brief.md: say a Human-only or guard fix is recommended as an issue, never dispatch."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: nit
+    description: "survey-brief.md section 4 calls the dropped-design note the last column of --summary; that column is see:."
+    solution: "Fix the sentence in survey-brief.md; already in frictions-to-fixes-briefs-mismatch."

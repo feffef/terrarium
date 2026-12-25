@@ -14,6 +14,8 @@ related:
     rule: The brief's wrong path, value or placeholder came from the orchestrator's own memory.
   - entry: reviewer-findings-mostly-wrong
     rule: Checkers marked most findings WRONG, nothing was relayed.
+  - entry: subagent-brief-omits-standing-asks
+    rule: The brief never asked for sources; here a claim was relayed unchecked.
 notes: |-
   2026-10-30 survey: issue #2657 closed by PR #2670 (recorded in fixes); status reset to open.
 fixes:
@@ -88,3 +90,13 @@ occurrences:
     severity: minor
     description: "I told the owner 7 of 10 Tinkerfund Seedlings should close, copying a subagent's headline; its own verdicts said 6."
     solution: "Count the verdicts before relaying a subagent's total, as CLAUDE.md's verify-before-you-state rule says."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: minor
+    description: "Design agent recommended dispatching a fix that a comment on issue 4339 already tracked; I accepted it and review caught it."
+    solution: "frictions-to-fixes design-brief.md could ask for a tracker check of comments, not only issue titles."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: moderate
+    description: "Skipped audit-skills step 2 in part: most subagent findings went into notes without the lead checking their sources or marking them unverified."
+    solution: "Have each note's findings carry verified or unverified when drafted, so the lead only upgrades what it checks."

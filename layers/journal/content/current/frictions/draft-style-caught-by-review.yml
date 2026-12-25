@@ -44,3 +44,8 @@ occurrences:
     severity: minor
     description: "Digest wording rules (cadence word, project names) were applied by me only after the fact-check and review caught them; two rounds of edits plus a second gate."
     solution: "A digest.ts check subcommand that flags cadence and project-name words before the subagents run."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: minor
+    description: "Review found wording and accuracy errors in the audit notes and summaries: a too-wide claim, a miscounted run set, non-adding word figures, jargon."
+    solution: "Draft briefs could ask each subagent to recheck its own figures."

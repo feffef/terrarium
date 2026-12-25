@@ -1,0 +1,16 @@
+name: shell-command-waits-on-stdin
+surface: safe
+summary: A shell command left a reader with no input, waited on stdin and hung until the 120-second timeout.
+cause: "A Bash command runs awk or cat with an empty or unset file variable, or a redirect with no source, so the program reads stdin and the call hangs to its timeout. Signals: 'waited on stdin', 'hit the 120s timeout', empty file variable, unset TMPDIR, a leftover cat redirect."
+status: open
+occurrences:
+  - session: session_013zxzeNjGnCoztrs63Z6NYY
+    date: "2026-12-22"
+    severity: nit
+    description: "A shell command ran awk with an empty file variable, waited on stdin and hit the 120s timeout."
+    solution: "Check a looked-up path is not empty before passing it to awk."
+  - session: session_013zxzeQkJbfVuwo8FjtsiZs
+    date: "2026-12-24"
+    severity: minor
+    description: "A leftover cat redirect with no input, using unset TMPDIR, hung a commit command for 120s"
+    solution: "Use the literal scratchpad path and no placeholder commands"

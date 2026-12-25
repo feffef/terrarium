@@ -2,8 +2,7 @@ name: skill-step-hand-scripted
 surface: safe
 summary: "A Skill step needed a bulk read or edit that no named script does (or the agent missed the one that exists), so the session hand-wrote a one-off script or loop; see: audit-skills-step5-skipped-without-behaviour-check."
 cause: "Skills whose step handles many issues, observations or ledger rows (harvest, clear-backlog auto-triage, audit-skills) name no script for it, or the script exists but was missed, so the session wrote its own loop (gh api and awk over 18 issue bodies; a fetch of 43 issues' comments with authorship tests; a script appending 14 observations and replacing 14 auditSummary blocks as text). Signals: 'hand loop', 'wrote my own script', 'step names no script', 'one-off script'. PR #4285 (2026-12-22) closed the harvest instance. On 2026-12-23 an audit-skills batch append script failed twice and dropped a note."
-status: tracked
-ref: "#4344"
+status: open
 related:
   - entry: audit-skills-step5-skipped-without-behaviour-check
     rule: The step was left undone for Skills with no behaviour check.
@@ -19,6 +18,9 @@ fixes:
   - pr: 4285
     date: "2026-12-22"
     summary: "harvest digest prints each open Seedling's idea paragraph (#3953)."
+  - pr: 4359
+    date: "2026-12-24"
+    summary: "audit-skills append-note.ts adds a missing auditSummary and prune-observations --scorecard lists checked Skills with no note (#4344)."
 occurrences:
   - session: session_013zxzeS4bDjXEodLw3g5pqK
     date: "2026-12-11"

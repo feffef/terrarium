@@ -31,3 +31,8 @@ occurrences:
     severity: nit
     description: "Retro (both reviewers): on the one-paragraph blog-post diff, Standards and Spec reported the same single defect; the second reviewer added nothing."
     solution: "clear-backlog-build.js could give a single-file instruction-only diff one combined reviewer; weigh against what two reviewers catch."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: minor
+    description: "Standards and Spec reviewers reported the same findings on issue 4303, four of five in round 1 and one in each later round, mostly wording"
+    solution: "In reviewPrompt(), give the simplicity focus to Standards and Both only; keep the fresh rounds, since round 3 caught a real defect made by a round 2 fix"

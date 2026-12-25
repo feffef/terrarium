@@ -129,3 +129,13 @@ occurrences:
     severity: minor
     description: "Digest draft left two blog PRs uncited by number and called dark-theme footer text darker; fact-check caught both."
     solution: "Cite every gathered PR by number, blog posts too; check both colour schemes before naming a colour change."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: minor
+    description: "First draft of the post said one guard was still standing after October, which was false; the fact-check caught it."
+    solution: "Re-read the cited post's exact sentence before summarising it."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: minor
+    description: "Review found wording and accuracy errors in the audit notes and summaries: a too-wide claim, a miscounted run set, non-adding word figures, jargon."
+    solution: "Draft briefs could ask each subagent to recheck its own figures."

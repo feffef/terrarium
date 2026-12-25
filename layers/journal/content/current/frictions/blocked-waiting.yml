@@ -122,3 +122,13 @@ occurrences:
     severity: nit
     description: "ScheduleWakeup was blocked by the loop-only guard when I tried to wait for refuter subagents; they self-notify, so it was unneeded."
     solution: "The harvest Skill step 4 could say the refuters report on their own and the turn just ends."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: nit
+    description: "Waited on the gate with sleep 240 calls, against CLAUDE.md's end-your-turn rule, after the Stop hook kept waking the session."
+    solution: "End the turn and let the task notification wake the session."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: nit
+    description: "Waited on subagents with long foreground sleeps instead of ending the turn, against CLAUDE.md's background-wait rule."
+    solution: "End the turn; hand-backs wake the session."

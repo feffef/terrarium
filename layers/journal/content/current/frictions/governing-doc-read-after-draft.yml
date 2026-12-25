@@ -89,3 +89,13 @@ occurrences:
     severity: nit
     description: "Skipped CLAUDE.md's overview read before planning work across several Tenants and Skills; no impact seen."
     solution: "clear-backlog section 1 could name the overview doc."
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: nit
+    description: "Did not read layers/blog/GLOSSARY.md as the tenant-glossary rule asks, though the post is written under that layer."
+    solution: "blog-post step 2 could name the Blog glossary."
+  - session: session_013zxzeNhgYPzbppfcBdvRnG
+    date: "2026-12-25"
+    severity: nit
+    description: "Never read the Platform overview CLAUDE.md requires for a cross-cutting review; no impact seen."
+    solution: "audit-skills could name it in step 1 if it matters here."

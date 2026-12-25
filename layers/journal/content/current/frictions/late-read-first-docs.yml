@@ -458,3 +458,28 @@ occurrences:
     severity: nit
     description: "Ran git fetch before reading docs/agents/git-conventions.md and a gh api read before github-integration.md; hooks reminded me after the call."
     solution: "Read both docs at the start of the harvest run; harvest SKILL.md step 1 could name them."
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: nit
+    description: "Opened PR 4352 before re-reading docs/agents/pr-workflow.md after the context was summarized, although CLAUDE.md asks for it before opening a PR"
+    solution: "clear-backlog section 4 could name pr-workflow.md before the open step, not only before landing"
+  - session: session_013zxzeP6QHSohx3LBhf9v7a
+    date: "2026-12-24"
+    severity: nit
+    description: "Ran git commands in the same turn as reading git-conventions.md, against CLAUDE.md's read-first rule; a late-read hook fired."
+    solution: "Read the doc in its own turn before the first git call."
+  - session: session_013zxzeTBTze9HZ7nEdXHgQ4
+    date: "2026-12-24"
+    severity: minor
+    description: "Ran gh api issue reads before reading github-integration.md, which CLAUDE.md requires first; read it only at PR time."
+    solution: "Read it at the first gh call, as the hook reminder asked."
+  - session: session_013zxzePGxXeTrasGAcyQnHb
+    date: "2026-12-24"
+    severity: nit
+    description: "The UI-tester subagent ran git log before reading docs/agents/git-conventions.md, against CLAUDE.md."
+    solution: "In .agents/skills/visitor-loop/visitor-brief.md, name the doc to read beside the allowed git commands."
+  - session: session_013zxzeR8WahStTwkK5UNxLB
+    date: "2026-12-24"
+    severity: nit
+    description: "Ran git fetch before reading docs/agents/git-conventions.md, which CLAUDE.md requires first; a hook reminded me after the call."
+    solution: "Read the doc when the harvest step names git fetch; the Skill could name it beside the Unbuilt test."

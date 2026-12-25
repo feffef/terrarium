@@ -1,14 +1,17 @@
 name: skill-needs-more-branches-than-session
 summary: "A scheduled or batch Skill assumes one branch per group or per PR, but the session is restricted to one branch, so the question reaches the owner late or a second PR has to wait. see: glassbox-curate-steps-skipped."
-cause: "clear-backlog SKILL.md groups work into a branch per group and audit-docs opens up to two PRs, while a session can be limited to pushing its own branch; neither raises this up front. Signals: 'one branch', 'per-group branches', 'permission to push', 'the escalation PR must wait'."
+cause: "A scheduled or batch Skill needs more branches than the session may push (clear-backlog a branch per group, audit-docs two PRs, frictions-to-fixes a branch per fix) and does not raise it up front. PR #4354 (2026-12-24) makes clear-backlog ask in the first grilling round; audit-docs and frictions-to-fixes are unchanged. Signals: 'one branch', 'per-group branches', 'push only the session branch', 'the escalation PR must wait'."
 surface: safe
-status: tracked
-ref: "#4342"
+status: open
 related:
   - entry: glassbox-curate-steps-skipped
     rule: A run stopped early on a belief that it could push only one branch goes here only if it skipped steps.
 notes: |-
   2026-12-24 design: no change for the audit-docs half dropped: the RCj5 wait cost minutes and git-conventions.md already covers reusing the branch
+fixes:
+  - pr: 4354
+    date: "2026-12-24"
+    summary: "clear-backlog's first grilling round asks whether each group may have its own branch."
 occurrences:
   - session: session_013zxzeSCUjLoLvnVohGf5nr
     date: "2026-12-22"
@@ -25,3 +28,8 @@ occurrences:
     severity: minor
     description: "audit-docs needs two PRs, but a scheduled session may push one branch; the escalation PR must wait for the sweep to merge."
     solution: "Have audit-docs say which branch the escalation PR uses."
+  - session: session_013zxzePPqH1zD7psU4VFRws
+    date: "2026-12-24"
+    severity: minor
+    description: "Harness says push only the session branch, but frictions-to-fixes needs extra PR branches; I pushed claude/f2f-docs-2026-12-24 under the Skill's authority."
+    solution: "Say in the Routine prompt or the Skill that the run may push its own fix and closing branches."

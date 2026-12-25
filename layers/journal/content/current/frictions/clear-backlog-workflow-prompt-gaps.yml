@@ -62,3 +62,8 @@ occurrences:
     severity: minor
     description: "Retro: review briefs say approved sample but name no sample file, so a reviewer searched the scratchpad"
     solution: "reviewPrompt() in clear-backlog-build.js should list the approved sample paths"
+  - session: session_013zxzeT7NvmFbN1NGqZ7hAe
+    date: "2026-12-24"
+    severity: minor
+    description: "clear-backlog reviewPrompt() fixes the diff base to origin/main...HEAD, so both reviewers of a stacked branch had to reconcile it with the range in their brief"
+    solution: "Give a branch entry an optional base that reviewPrompt() uses in .claude/workflows/clear-backlog-build.js"

@@ -10,6 +10,9 @@ fixes:
   - pr: 4025
     date: "2026-12-10"
     summary: "Claim-check briefs now say a behaviour claim is run, not read from a comment, and human vs agent is settled by the authorship marker (ADR-0017), not the owner login."
+  - pr: 4361
+    date: "2026-12-24"
+    summary: "The Glass Box claim check compares claims with the code beyond the cited file and hunts a counter-example to any 'only', 'every' or 'never' (#4336)."
 occurrences:
   - session: session_013zxzeQks5htGTjjgVMTUhM
     date: "2026-12-10"
