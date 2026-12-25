@@ -798,6 +798,16 @@ describe('journal Tenant', async () => {
     })
   })
 
+  // Tips share one spot and the later paints on top, so a lingering one would hide this one.
+  it('switches at once to the tooltip of an earlier stat on the same row', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      const band = page.locator('.tiles .stats').nth(1)
+      await band.locator('.stat').nth(3).hover()
+      await band.locator('.stat').nth(2).hover()
+      expect(await band.locator('[role="tooltip"]:visible').count()).toBe(1)
+    })
+  })
+
   // The tip sits above the first row, so the pointer crosses that row's stats to reach it.
   it('lets the pointer move from a wrapped second-row stat onto its own tooltip', async () => {
     await withRendered('/t/journal/current', async (page) => {

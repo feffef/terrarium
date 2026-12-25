@@ -13,6 +13,12 @@ const toggleTip = (id: string) => {
   dismissed.value = false
   openTip.value = openTip.value === id ? null : id
 }
+// Only a wrapped row's tip is reached across other stats, so only it lingers (see the CSS).
+const enterStat = (e: PointerEvent) => {
+  dismissed.value = false
+  const stat = e.currentTarget as HTMLElement
+  stat.classList.toggle('wrapped', stat.offsetTop > (stat.parentElement!.firstElementChild as HTMLElement).offsetTop)
+}
 // Escape also hides a tip that CSS shows on hover or focus, until the pointer
 // comes back or focus moves (WCAG 1.4.13).
 const dismissed = ref(false)
@@ -43,7 +49,7 @@ onBeforeUnmount(() => {
     </div>
     <div class="band num">{{ tile.value }}</div>
     <div class="band stats" :class="{ dismissed }" @focusin="dismissed = false">
-      <span v-for="s in tile.stats" :key="s.key" @pointerenter="dismissed = false">
+      <span v-for="s in tile.stats" :key="s.key" @pointerenter="enterStat">
         <button
           type="button"
           class="stat"
@@ -156,9 +162,10 @@ onBeforeUnmount(() => {
 }
 /* Bridges the gap down to the stats, so the pointer can move onto the tip. */
 .tip::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 0.2rem; }
-/* A wrapped second-row stat's tip is reached across the first row, whose stats show
-   theirs: a tip lingers while the pointer is in the band, and the later one paints on top. */
-.stats:hover .tip { transition: visibility 0s 0.3s; }
+/* A wrapped row's tip is reached across the first row, whose stats show theirs: it
+   lingers while the pointer is in the band, and paints on top as the later one.
+   `:where` keeps this weaker than the rules that show a tip at once. */
+:where(.stats:hover .wrapped) .tip { transition: visibility 0s 0.3s; }
 .stat:hover + .tip, .stats .tip:hover, .stat:focus-visible + .tip, .stat.open + .tip {
   visibility: visible;
   transition-delay: 0s;
