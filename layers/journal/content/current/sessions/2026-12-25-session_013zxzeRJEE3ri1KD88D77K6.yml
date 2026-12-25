@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRJEE3ri1KD88D77K6
 startedAt: 2026-12-25T02:07:02Z
-endedAt: 2026-12-25T02:31:27Z
+endedAt: 2026-12-25T02:31:46Z
 kind: autonomous
 goal: Retire recurring Frictions from the last few days' session logs
-status: in-review
-outcome: Two issues filed and a doc-fix PR opened; the ledger PR waits on its gate
-summary: Scheduled frictions-to-fixes run; all work agent-initiated. A survey subagent updated the Friction Ledger from 22 sessions, a design subagent designed six picks. Four picks became one doc PR (push early, standing subagent asks, harvest re-reading unbuilt drops); one regression and one Human-only fix were filed as issues; one pick needed no change. Review of the doc branch found that pushing before review contradicted the dispatch-subagents Skill, which took three follow-up edits to settle.
+status: partial
+outcome: Doc fixes merged and two issues filed; the ledger PR waits on its gate
+summary: "Scheduled frictions-to-fixes run; all work agent-initiated. A survey subagent updated the Friction Ledger from 22 sessions, a design subagent designed six picks. Four picks became one doc PR, now merged (push early, standing subagent asks, harvest re-reading unbuilt drops); one regression and one Human-only fix were filed as issues; one pick needed no change. Review of the doc branch found that pushing before review contradicted the dispatch-subagents Skill, which took three follow-up edits to settle. Still to do: the ledger PR and the closing ledger PR."
 prs:
   - "4379"
 docsRead:
@@ -99,17 +99,17 @@ frictions:
   - description: The run's Skill needs a branch per fix PR while the session prompt says to push to no other branch; followed the Skill
     solution: Say in the routine prompt that fix branches are allowed
     severity: nit
-durationSec: 1466
+durationSec: 1484
 models:
-  claude-sonnet-5-6: 162
+  claude-sonnet-5-6: 168
 toolCounts:
-  Skill: 7
+  Skill: 8
   Read: 8
-  Bash: 47
+  Bash: 48
   Agent: 11
-  Write: 6
+  Write: 7
   SendMessage: 3
-  ReadNotifications: 14
+  ReadNotifications: 15
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
 filesEdited:
   - docs/agents/pr-workflow.md
@@ -532,34 +532,34 @@ subagents:
     durationSec: 625
     toolCalls: 39
     modelCalls: 30
-    tokenShare: 20.1
+    tokenShare: 19.7
   - type: general-purpose
     task: Design fixes for the picks
     durationSec: 216
     toolCalls: 36
     modelCalls: 17
-    tokenShare: 8.8
+    tokenShare: 8.6
   - type: general-purpose
     task: Build the three doc fixes
     model: sonnet
     durationSec: 648
     toolCalls: 25
     modelCalls: 15
-    tokenShare: 5.8
+    tokenShare: 5.7
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 467
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 5.3
+    tokenShare: 5.2
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 456
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 4.4
+    tokenShare: 4.3
   - type: general-purpose
     task: Standards review of doc fixes
     model: sonnet
@@ -573,7 +573,7 @@ subagents:
     durationSec: 518
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 3.1
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of follow-up diff
     model: sonnet
@@ -594,7 +594,7 @@ subagents:
     durationSec: 667
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Spec check of one-line fix
     model: haiku
