@@ -12,14 +12,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It trims instructions and judges the trims on schedule. A first cut often
-    drops a rule that review has to restore.
+    Trials are judged on time and cuts are tested before they ship. Text
+    restored after the test sometimes ships without being tested again.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 7 runs delivered, deltas match git except session_013zxzePvPobQ2Cfg3UyUHSt (ledger -2, merged diff -1: a review follow-up restored a line). Its #2472 tracker claim is still in the ledger. ADR-0027 read after the first edit in several logs. Session_013zxzeQfaLWV38YeNLH6Ezs judged a trial about 6 minutes before the 3-day floor, within the one-hour grace in find-trial-window.ts. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, PRs #3005 to #3342 merged, ledger fits. SKILL.md changed once (96d2014df, #3199). Repeat: ADR-0027 and git-conventions read after first edit/command in 5 of 7 runs; criterion-1 tracker search missing in 2 (11-09, 11-15, gh GraphQL blocked). Cuts stay tiny. Idea: tracker-read command with MCP fallback. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1142,3 +1139,49 @@ observations:
       filtered the friction extract, since its log does not record the commands
       it ran. No issue: the verdict may still be right. Next focus: how runs
       filter the friction extract, and the next verdict due.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1, 2 and 3 held. Behaviour check, runs
+      session_013zxzeNuNW4S3Zj6u3stQrY (12-22, #4270),
+      session_013zxzeNYhYB8FkstFkQdGwx (12-23, #4316) and
+      session_013zxzeTBTze9HZ7nEdXHgQ4 (12-24, #4366). The 12-24 run is new; the
+      other two were rechecked from logs, PR bodies and git. All three PRs
+      merged, and git log shows no later revert or edit of the three pruned
+      files. No new silent failure and no missed invocation (no non-using
+      sessions were supplied). Item 1 (no open trial left unjudged past its
+      window): held 3 of 3. On 12-24 only clear-backlog was due (judgeable
+      12-24T12:25Z) and was judged held and deleted. github-integration falls
+      due 12-25T12:23Z, digest 12-26T12:34Z and inspect-session 12-27T12:27Z
+      (find-trial-window.ts). Item 2 (probe on the pinned post-prune commit):
+      held 3 of 3 on the SHA. On 12-24 the probe read 73d60a368, then 49ceb9ef7
+      restored three field names, "never over MCP" and "the default" without a
+      re-probe. The PR discloses this, yet the trial file says proven: true for
+      text no probe read. 12-23 re-probed, so its shipped text equals the probed
+      one. Item 3 (no overlap with a trial open at run start): held;
+      inspect-session's path is in no open territory, and a grep of the
+      rewritten file for the other trials' keywords finds nothing. The
+      clear-backlog verdict stands on a recheck: friction-rates.ts gives 1 of 30
+      after landing, as the PR says (before: 0/102 now, 0/113 in the PR, the
+      known moving horizon). Session logs that mention clear-backlog carry
+      several moderate Frictions in that window; by their descriptions, none
+      traces to the tightened text. Repeated resume refusals trace to isolated
+      worktrees (#4303), and the runs used the plain Agent fallback. PR #4366
+      states "no moderate one that traces" without listing them. Delivery of
+      12-24 matches its claims: PR #4366's +40 -54 equals git numstat on the
+      Skill, a safety-gate-green comment and a verdict comment name head
+      49ceb9ef7, and the ledger entry clear-backlog-chat-rules-slips went back
+      to open in the prune commit. The 12-24 rewrite removed 188 words and added
+      124 (word-diff), 2032 to 1931 words. Its search found nothing over the
+      bar, so it took a long, untrialled Skill; no ranking by prose mass is
+      recorded, though that file is near the longest of ours. Several sessions
+      since 12-22 used inspect-session, so its verdict should have evidence.
+      Repeats: the first cut dropped rules that review caught (3 of 3 runs); a
+      gh read before github-integration.md (3 of 3); shipped text drifting after
+      the probe (12-22, 12-24). Role and gist are current. Grade stays routine.
+      Idea: in section 4, probe after code-review's fixes are committed, so the
+      probed text is the shipped text and a restore needs no second probe.
+      Unchecked: how runs filter the friction extract, since logs do not record
+      the commands and this audit had no event reader. No issue for the repeats:
+      the PRs disclose them and no damage from them is recorded. Next focus: how
+      runs filter the friction data, and the github-integration verdict due
+      12-25.

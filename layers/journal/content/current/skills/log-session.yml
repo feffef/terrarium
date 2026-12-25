@@ -11,14 +11,12 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    Every run leaves a log that lands on time. Fixes made after review are often
-    missing from it.
+    Logs land reliably and match what was merged. Earlier runs often left out
+    problems that review caught; runs since a wording fix have recorded them, on
+    a small sample.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 10 runs, all logs landed, no silent failure. The ruleVerdicts-incomplete pattern (#2607, #2645) did not recur: ruleUse (#3009, #3020) replaced it and all 10 logs have answered: true. Two Skill-less sessions (session_013zxzeRumtXDY7MVhKUgVT7, session_013zxzeR9Usddfqi4gQ697DR) read the SKILL.md and logged through close-session. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 10 logs landed, 17 PRs merged. Unverified defect: main-session loaded rules left unrated while every ruleUse says answered: true (RGXY 24 loaded/4 rated; PNLU 22/9; PxNr 16/4; PAAj 10/4; Q65i 17/4; Pak7 18/13); unrated were via hint in RGXY, Pak7; whether --pending lists hint loads unchecked. Earlier pattern #2607, #2645 (both closed). No friction logged. Idea: compute answered from coverage. Grade unchanged."
   - date: "2026-11-17"
@@ -1122,3 +1120,56 @@ observations:
       list, so a reworded repeat shows before it lands. Filed as #4340. Next
       focus: transcripts for session kind and local failures, and whether
       duplicated frictions reach the Ledger twice.
+  - date: "2026-12-25"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, narrowly, only in runs that started before the Skill's wording
+      fix. Audit of 35 runs from session_013zxzePHWmQvijCvoqpX8wL (12-22T02:07Z)
+      to session_013zxzeSGqugUjrj4CPsfxrK (12-25T00:15Z), against origin/main
+      1af584a3. Goals, summaries and frictions of all 35 were read; no
+      transcripts. GitHub and git were checked for the ten runs newer than the
+      last note: session_013zxzeP9qAJd2yZYH4ToRn8,
+      session_013zxzePPqH1zD7psU4VFRws, session_013zxzeQeufRKUiLXVYbEFZm,
+      session_013zxzeQkJbfVuwo8FjtsiZs, session_013zxzeRJkF9hua4YHnnCs1U,
+      session_013zxzeT7NvmFbN1NGqZ7hAe, session_013zxzeP6QHSohx3LBhf9v7a,
+      session_013zxzeTBTze9HZ7nEdXHgQ4, session_013zxzeR8WahStTwkK5UNxLB and
+      session_013zxzeSGqugUjrj4CPsfxrK. The misses:
+      session_013zxzeRJkF9hua4YHnnCs1U's branches for PRs #4350 and #4351 carry
+      fix commits for claim-check, reader and review findings (2f7a1baaf,
+      c5ad3cc8d, e4e8a2fa5, dedd3cea3), including a corrected claim about how
+      scroll anchoring behaves. Its frictions record none of them; only run 1's
+      extra retry appears, as a skipped rule. session_013zxzePPqH1zD7psU4VFRws
+      omits the two review findings on #4346 (fixed in 79f740418).
+      session_013zxzeT7NvmFbN1NGqZ7hAe records its review results in the summary
+      ("one defect and three missing tests") but mostly not as frictions,
+      although a later friction mentions that review caught a defect made by a
+      fix. The loss matters because the Friction Ledger counts recurrence from
+      friction entries alone. This repeats what the 12-23 and 12-24 notes
+      recorded; it is the third audit running to grade the item failed. The 25
+      older runs were not re-checked on GitHub, since the previous audit covered
+      them. PR #4352 (a85deba0, 12-24T10:09Z, from issue #4340) added that a
+      defect found by review or the gate is a friction. All four runs starting
+      after it held: session_013zxzeP6QHSohx3LBhf9v7a and
+      session_013zxzeTBTze9HZ7nEdXHgQ4 logged their review catches, and the
+      other two showed none to log. Four runs are a small sample, and the next
+      audit should grade the item on a fuller window before anything more is
+      added. Role and gist are current. Delivery held in 10 of 10 checked:
+      status completed, landed by Stop, every listed PR merged, and in the nine
+      runs with PRs the last log commit followed the last merge by 13 to 52
+      seconds. No non-success check run on those PRs' commits, no revert commit
+      since 12-22, and no PR closed unmerged since then.
+      session_013zxzePGxXeTrasGAcyQnHb, a visitor-loop run without log-session
+      in skillsUsed, is not a missed invocation: its docsRead includes this
+      SKILL.md and its log is complete. The last note's duplicate-friction
+      question: session_013zxzePYEJ7kGmepjXNSZZA and
+      session_013zxzeQ3xTrwdMZs3N37tSN each appear once in the Ledger entry for
+      their reworded pair (drafts-caught-by-fact-check,
+      bare-cd-moves-session-cwd), so no double count there. Only those two pairs
+      were checked. Session kind matched entrypoint in every log; human prompts
+      stay unchecked without transcripts. The ten new runs hold 64 frictions. No
+      wrong-session-id repeat was logged among them. Grade stays essential.
+      Idea, worth building only if omissions recur under the new wording: have
+      log-session.ts --author list this session's commits whose subjects mention
+      review or claim-check fixes, so each gets a friction. No issue: the
+      wording fix landed and the later runs held. Next focus: human prompts
+      against session kind, and the review-catch rule over more runs.

@@ -10,14 +10,11 @@ role: >-
 watchFor:
   - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    Sessions reliably leave a log when they close. Some checks, such as looking
-    back over the session, leave no trace that they happened.
+    Every session that pushed work has left a log, and merges wait for it.
+    Whether the final landing check really runs cannot be seen from the logs.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 10 runs delivered, all logs landed, 0 missed. Stale in-review log: session e5f88467-c386-4b88-8c16-b9786c748d41 (PR #3288 merged after its last commit); the structural gap noted since 09-28, nothing re-closes a log after the session ends. Human-prompted closure listed by the scorecard: session_013zxzeQyHhutDMJtzGF5UQU (11-07, already on #2956). Orphan scan: 267 merged PRs, 124 issues, 0 orphans. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs: all logs complete, landed by Stop, PRs merged first; no human-prompted closure. session_013zxzeQpVcWQaKyrR36MwpN (visitor-loop) not a miss. Step 2 look-back is still the only step nothing checks. Orphan scan 0, no suppressions. Grade unchanged."
   - date: "2026-11-17"
@@ -1072,3 +1069,48 @@ observations:
       the call is not one. Idea: say so in step 1. No issue for the look-back
       repeat: no harm is shown. Next focus: order of calls within a turn, and
       whether the done check ever runs.
+  - date: "2026-12-25"
+    note: >-
+      Watch item 1 (every session that pushed commits has a session log, checked
+      from GitHub): held. The activity API for the week to 2026-12-25T00:28Z
+      gave 160 non-main pushed tips whose commit trailers (tip only where
+      already on main, else every commit ahead of main) name 58 sessions, all
+      with a log on main; one Dependabot tip has no trailer. All 80 sessions
+      named in main's trailers since 12-18 have logs. The 281 non-main branches
+      still name the same 9 older sessions without one (two from July, seven
+      from November to 12-03), no new one. Behaviour check of the 36 runs from
+      session_013zxzePHWmQvijCvoqpX8wL (12-22T02:07Z) to
+      session_013zxzeSGqugUjrj4CPsfxrK (12-25T00:15Z), 11 after the last note's
+      newest, session_013zxzePHUHekotfmMGQfp5Z. All are completed, with
+      close-session in skillsUsed; none carries the human-prompted marker. 29
+      runs name 75 PRs, all merged, each body naming its session, and every
+      final log commit follows the last merge (13 to 88 seconds). No run pushed
+      after its last log commit. The 97 log commits are all the hook's own, so
+      no delivered log was rewritten by hand. The 37 issues checked from
+      harvest, visitor-loop, audit, frictions and curate runs exist and carry a
+      run's session id. Last focus, order within a turn and whether the done
+      check runs: couldn't tell. Logs keep tool counts, not order, and the hook
+      does not recommit an unchanged scratch, so a later-turn check leaves no
+      trace. Where a run opened a PR, the first log commit follows creation in
+      all but session_013zxzeNjGnCoztrs63Z6NYY, which had closed earlier. Known
+      repeats: step 2's look-back leaves no mark (only
+      session_013zxzeT7ZasbCJ8NNAXPUqN states one); 19 of 36 logs record a late
+      git or GitHub doc read as a Friction (regex over descriptions), 4 of them
+      among the 11 new; merge-pr refused for a missing close-session in
+      session_013zxzeP6QHSohx3LBhf9v7a, session_013zxzePuBd8P85z22eqQZ3b and
+      session_013zxzePHWmQvijCvoqpX8wL, the guard working, with the re-run cost
+      already accepted; session_013zxzePGxXeTrasGAcyQnHb lacks log-session in
+      skillsUsed although its log landed. No revert or rewrite of the Skill in
+      two weeks (commits naming it are guard wiring, Blog posts about it,
+      Digests and audit notes), no prune trial covers it, no missed invocation
+      (none listed), no silent failure. Grade stays essential. The watched
+      behaviour held in every part that GitHub and git can show. Method:
+      authored fields of every log read in full, mechanical traces only by
+      script, no transcripts; gh api and git log of origin/main. Idea: drop the
+      later-turn git log from the done criterion, leaving the final status in
+      the scratch as done: nothing guarantees a scheduled run a later turn, no
+      log shows the check ran, and every run's log landed without evidence of
+      it. The cost is losing the one stated catch for a failed landing, so check
+      the hook's retry first. No issue for the repeats: the Friction Ledger
+      counts the late reads, and the merge refusals are the guard working. Next
+      focus: whether a failed log landing is ever retried or noticed.

@@ -12,14 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It sweeps the docs and lands fixes cleanly. Drift it finds in code it may
-    not edit can stay recorded in a pull request but tracked nowhere.
+    The scheduled doc review delivers sound, merged fixes without losing rules.
+    It once left a confirmed-looking ruling unapplied, and it keeps rereading
+    some files it meant to skip.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 7 runs delivered, no revert. Repeats: verdict counts miscounted in 11-08, 11-09, 11-11 runs (self-corrected); thin reviewer coverage of Live files on 11-12 (step 1 has no coverage test). session_013zxzeRYiNjyrjrq8JVWSuu in-review log explained by the later stale-log hook. Unverified: the 11-13 run against its post-4c52cba7f text. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 7 runs, 10 PRs merged. Repeat: thin reviewer coverage with no coverage test in step 1 (11-12 log: most Live files unread); no damage. Grade unchanged.
@@ -1102,3 +1100,46 @@ observations:
       unchecked. No issue for the header gap: the Skill's own rules allow it.
       Next focus: whether the first run on the newest text pastes trial
       territory into briefs and files unfixed findings.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of runs
+      session_013zxzeQKa53p4z979XbSmDY (12-22, no PR),
+      session_013zxzeRCj5quCvNRrVjhSHj (12-23, PRs #4308 and #4309) and
+      session_013zxzeQeufRKUiLXVYbEFZm (12-24, PR #4348). All three logs read;
+      no transcripts. The 12-24 run is the first on the text with 8b485910 and
+      983299b4; the other two were graded last time and stand. Item 1 couldn't
+      tell: no log has a Covered line and the Skill asks for none, so the owner
+      can retire it. Item 2 held: #4348's diff drops no rule. It restored a lost
+      "or" in survey-brief and replaced a stale Skill list in pr-workflow with
+      the general rule; glassbox-walkthrough now also allows a story the run was
+      given, which widens a rule. Item 3 held: #4348 touches no Human-only path,
+      and the 12-23 ADR fix went to #4309. Delivery held on 12-24: #4348 merged
+      12-24T04:19:39Z at head c9a62640, the verdict names that head, the gate
+      comment is green on it, verdicts were 7 CONFIRMED, 3 CONFIRMED-BUT, 1
+      WRONG, and nothing on main since rewrites it. A 12-24 nit on briefs
+      omitting standing CLAUDE.md asks did no visible damage. All three runs
+      used the Skill, so no missed invocation. New silent failure, small, n=1:
+      the 12-24 run listed the Tinkerfund clock ruling as "unchecked; raised by
+      a checker after the reviews" and did not apply it. The Tinkerfund glossary
+      is Live, so the run could edit it, and step 3 leaves unchecked only what
+      the run may not apply. The same PR moved three Atlas rulings of this kind
+      into their glossary. The ruling is still not in the glossary; it lives in
+      visitor-loop/decisions.md, and the only record of the unapplied move is
+      the merged PR body. ADR-0021 puts a Tenant's product decisions in its
+      glossary. Best guess at the cause: step 3 names findings in the reviewer
+      pool and says nothing of one a checker raises later. Last focus: whether
+      trial territory reaches the briefs could not be told, as logs hold no
+      briefs; no edit touched a file under an open trial. Filing unfixed
+      findings stays untested, since the run left no confirmed finding unfixed.
+      Repeats: the merge-pr.ts header still omits the close-session refusal,
+      with no issue found (12-22 confirmed it); push only on the Stop hook
+      (12-23, 12-24); a same-command PR body blocked by the provenance guard.
+      The skip list was again partly honoured: of 48 files the 12-24 subagents
+      read, 34 were in the previous two runs' lists and 26 of those had no
+      commit since 12-23T04:00Z; the log does not split reads by agent. Role and
+      gist read current. Grade stays routine. Idea: a finding a checker raises
+      joins the pool and gets its own verdict unless the run may not edit it. No
+      issue: the unapplied ruling is a first case, and the repeats cost reading
+      time or concern a code comment, with no damaged document found. Next
+      focus: reviewer and checker briefs, and filing of unfixed findings once a
+      run has one.

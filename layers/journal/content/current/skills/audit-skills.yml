@@ -12,15 +12,12 @@ watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that an earlier note already records has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It audits the Skills and records its evidence carefully. It has let repeated
-    findings pass without an issue or a reason, and some Skills that run often
-    get no summary.
+    The audit reliably lands its notes, costs and issues. It has sometimes filed
+    or graded a finding on too little checking, and has not always said why a
+    repeated fault got no issue.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 7 runs delivered, all PRs merged, no revert. Verified: the 11-10 run (session_013zxzePXTf8YZ6THtADS4yY) left a repeat as an observation because no open issue matched; b09dd4702 now covers closed issues. Repeat n=2: session_013zxzeTKpnXCQm75L92QGhL read its own diff instead of code-review for a data-only Inventory PR; pr-workflow is unclear whether that counts as simple. Unverified: check-states --text before several issues. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, all Inventory PRs merged (#2989 to #3327). Known repeat: session_013zxzeTKpnXCQm75L92QGhL (11-12, PR #3122) used its own read instead of code-review on 22 data files, disclosed. New repeat (n=3): 11-12, 11-14, 11-15 read git/github docs after the first gh call, hook caught it. Idea: name those docs in step 1. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1076,3 +1073,46 @@ observations:
       routine. Idea: have brief.md require each repeated finding in the draft
       note to end with its open issue number, or no issue and why. Both item 2 repeats, and the summary omission, are now tracked in #4339. Next focus: the other nine usage rows, the
       landing steps, and claims beyond the watch verdicts.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) held; item 2 (repeated verified findings have an issue or a
+      reason) failed, narrowly. New run audited:
+      session_013zxzeP9qAJd2yZYH4ToRn8 (12-24, PR #4341).
+      session_013zxzeQg47n6nUFfB6TWkRg (12-23, PR #4301) was reread and is
+      covered by the previous note. The 12-24 run started before eaa863abc and
+      f36b40ed2, so it is graded on the earlier text; the new rules on unfiled
+      repeats and missing notes are untested. Delivery held. #4341 merged
+      12-24T01:11:10Z as a37ac3625 with 27 files, only Inventory and Routine
+      files, after a green gate comment and a verdict with Reviewed and Own-read
+      lines. It added 16 notes of 471 to 498 words, each with a Next focus line,
+      summaries of 16 to 30 words, ten Routine cost rows and a rewritten
+      audit-docs role. #4336 to #4340 were filed and all are now closed after
+      triage. The session log landed again after the merge. No later change to
+      the Inventory or Routine files. Item 1: sampled positive verdicts rest on
+      git, the activity API, pull requests or log fields. Not every sentence was
+      checked. Item 2: ten of the 16 notes say why no issue was filed, much
+      better than on 12-23, but the glassbox-update and log-session notes list
+      repeats earlier notes record (dispatch guard denials, mistyped session
+      ids) with neither. The triage comment on #4339 found the same, and the
+      owner's decision there is now in step 4. One new fault. #4338 called two
+      missing clauses of clear-backlog decisions a silent failure. The ledger
+      clause was missing when filed and landed within two hours. The Glass Box
+      Lesson clause was left out on purpose: clear-backlog-build.js tells
+      builders never to edit a pinned page to follow a code change, and PR #4320
+      disclosed it. The run cited that disclosure but did not check the
+      workflow's rules. Triage closed it as already done. The clear-backlog note
+      of 12-24 still counts it against watch item 2. This is the third recent
+      finding that reached an issue on too little checking, after #4260 and one
+      claim in #4300. Repeat, two runs: the step 5 grade review for Skills
+      without a behaviour check was skipped and disclosed on 12-23 and 12-24.
+      The decision on #4339 keeps that review and changed only the summary rule,
+      so nothing yet makes it happen. Previous focus: the nine other usage rows
+      added by #4301 match get_session exactly on all four token counts and
+      cost. Role and gist are current after eaa863abc. No missed invocation.
+      Grade stays routine. Idea: in brief.md, say that a step the run disclosed
+      as skipped is checked against the instructions it followed before it is
+      called a silent failure. No new issue for the single false finding. The
+      12-25 run did the grade review and moved no grade. Next focus: usage rows,
+      the order of checks before posting, and note sentences beyond the watch
+      verdicts.

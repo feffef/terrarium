@@ -9,15 +9,12 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It answers questions about other sessions from their events, and has
-    corrected claims made from logs alone. Some uses cannot be checked from
-    logs.
+    When a question needs another session's history, runs get the answer without
+    flooding their own context. How carefully they page through it cannot be
+    seen from the logs.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 9 runs delivered, 165 non-users ruled out. The 11-12 gaps are fixed: probe-one-first sits at SKILL.md lines 64-65, and 966cfc7af points step 3 at environment-caveats.md; no later run repeats the send_message inference. Unverified: whether session_013zxzeTEBhUnvwNNBASiFDg inspected another session. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, no miss among the listed non-users (162 in the data file), PRs #3160, #3162, #3334 merged. The send_message mis-inference was fixed by 966cfc7af (11-11); no later repeat. Idea: note cost_usd lags a live session (glassbox-curate misreported 0.12 vs 4.22). Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -165,3 +162,51 @@ observations:
       in use, and the partial read already reaches any page. SKILL.md is
       unchanged, so role and gist were not rechecked. Next focus: raw events
       behind the three triage claims, and the unexplained use in one run.
+  - date: "2026-12-25"
+    note: >-
+      Behaviour check of five runs in the three-day window:
+      session_013zxzeT7NvmFbN1NGqZ7hAe (12-24, clear-backlog),
+      session_013zxzeP9qAJd2yZYH4ToRn8 (12-24, audit-skills),
+      session_013zxzeStW2nB5iCGx2gfD5F (12-23), session_013zxzePjrYQaTRmHUNgtpMM
+      and session_013zxzeSCUjLoLvnVohGf5nr (12-22, all clear-backlog). No Watch
+      for section. No silent failure and no missed invocation. In short, where
+      the case arose the outcome was delivered, but how each run paged and
+      flattened events cannot be seen from its log. All five started before the
+      12-24 plain rewrite (d60060178, PR 4366), so they are graded on the old
+      text. None of the parent tool counts holds list_events or get_event, as
+      the Skill intends. Delivery: session_013zxzeT7NvmFbN1NGqZ7hAe posted
+      triage comments on #4337 and #4344 that cite events of other sessions, and
+      PR 4353 carried
+      the #4337 fix. The #4337 comment reports that two harvest
+      runs cut a merge listing with head, a detail attributed to their events
+      and both logs. session_013zxzeStW2nB5iCGx2gfD5F cites events on #4302 to
+      #4305, and PR 4318 recorded the ledger change for #4304 and #4305.
+      session_013zxzeSCUjLoLvnVohGf5nr dispatched "Verify #4260 events" (16 tool
+      calls), and PR 4273 merged the corrected cause. Git history by name and by
+      content shows no revert. Previous focus. The raw events behind the #4260,
+      #4304 and #4305 claims could not be checked: neither the earlier auditor
+      nor this one had a list_events tool. One open tension stays: the log of
+      session_013zxzePHWmQvijCvoqpX8wL says merge-pr.ts refused three times,
+      while the #4305 comment, citing its events, says two. The unexplained use
+      in session_013zxzePjrYQaTRmHUNgtpMM is partly explained: a session's
+      skillsUsed includes subagents' Skill calls, and its docsReadBySubagents
+      lists the SKILL.md, so a subagent loaded it. Which one, and whether it
+      read events, is unverified. session_013zxzeP9qAJd2yZYH4ToRn8 is probably
+      not a real use: its parent made no session or event call, and the loader
+      was likely its inspect-session behaviour checker. Non-users: all 74 listed
+      logs were scanned by script for session and event tools, Skill and doc
+      entries, subagent task names and frictions. None has list_events or
+      get_event in its parent counts. Four have one get_session each, target
+      unverified, with no goal about another session.
+      session_013zxzeTBTze9HZ7nEdXHgQ4 only probed the rewritten text (Sonnet, 3
+      tool calls) before review restored dropped field names; the restored text
+      was not re-probed. Subagent calls are invisible to this scan. Persistence
+      checks used the git log on origin/main at 1af584a3. Known, one line each:
+      no parent-level full read in the window; no get_session cost-lag friction
+      in logs since 12-20. Grade stays specialist: the runs show the Skill's
+      case arising mainly in triage, where it changed what was known. Role and
+      gist read current against the rewritten SKILL.md. Idea: say what a
+      subagent caller does, since triage agents load the Skill but it only tells
+      the reader to dispatch another subagent; add to step 4, "Already a
+      subagent? Run the partial-read loop yourself." Next focus: raw events, how
+      triage agents paged them, and runs of the rewritten text.

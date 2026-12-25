@@ -10,14 +10,12 @@ role: >-
 watchFor:
   - "All work a run's subagents built is on main or in an open PR, or the log says why it was dropped; checked from GitHub's branches and PRs, not local worktrees."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    Work handed to helpers reliably lands. Runs sometimes meet the guard for not
-    reading the Skill first, and resuming a stopped builder can fail.
+    Delegated work reaches the main branch or an open pull request without
+    getting lost. Agents still stumble on small things, such as changing folders
+    or leaving standard lines out of briefs.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 10 runs, PRs merged, no stranded work. Repeat of 11-10, filed as #3295: save-handback skipped for read-only agents (session_013zxzeP357BagrJREfWSJ6U) and agents' reported GitHub writes accepted unchecked (session_013zxzeP5Vhec86YSiybqM8g, session_013zxzeS6uNt5yvnz5LyUCCe). Minor: scratch folder names reused across rounds (session_013zxzeSvCUWdcpBdHi4sdX2). Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 10 runs, 15 PRs merged, 51 non-users ruled out. Repeat: leads accepted subagent claims unchecked (session_013zxzeT5pQrVtuNLAzUQRaP, session_013zxzeT6JgNuWiqXaqyMFpF, session_013zxzeQeBzhDzmSvD9thT22, session_013zxzePBHiX6mZNUjPTWpWc). Unverified: whether the survey subagent in session_013zxzeQDRyvj3Vc8GUWHvBv used a worktree. Grade unchanged.
@@ -1125,3 +1123,57 @@ observations:
       12-21. The idea is dropped: it adds text, and naming the Skill has not
       always prevented the denial. No issue beyond #4303 for the resume failure.
       Next focus: isolation choices and brief contents from raw events.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 held. Audit of 32 runs, session_013zxzePHWmQvijCvoqpX8wL
+      (12-22T02:07Z) to session_013zxzeSGqugUjrj4CPsfxrK (12-25T00:15Z), and 10
+      sessions that did not use the Skill. All 32 logs were read by field (goal,
+      outcome, summary, frictions, subagents, counts), not raw events, so run
+      claims are self-reported. All 71 PR numbers the logs claim appear in git
+      log origin/main since 12-22, GitHub lists no open PR, the only unmerged
+      branch with a commit since 12-22 is prototype/seedling-samples (a
+      throwaway), and no commit subject starts with revert. Non-users:
+      session_013zxzeTBTze9HZ7nEdXHgQ4, session_013zxzeQeufRKUiLXVYbEFZm,
+      session_013zxzePYEJ7kGmepjXNSZZA and session_013zxzeRswm8MmT5bMJwgfvW
+      dispatched with SKILL.md in docsRead; the other six ran no Agent call. No
+      missed invocation and no new silent failure. New since the last audit are
+      the runs from session_013zxzeP9qAJd2yZYH4ToRn8 on. Runs with no PR built
+      nothing that was lost: the harvest and visitor-loop runs used read-only
+      refuters and visitors, and the audit-docs run
+      session_013zxzeQKa53p4z979XbSmDY reverted its one edit and said why (open
+      Prune Trials). SKILL.md changed on 12-24 (0628d6ae0, PR 4360): a workflow
+      builder that must be resumed now makes its own worktree, so section 6's
+      refusal should stop. It came from session_013zxzeT7NvmFbN1NGqZ7hAe, where
+      SendMessage refused all ten builders and a probe showed self-made
+      worktrees resume. No later run built with clear-backlog, so the change is
+      untested. Role and gist are current. One wording tension: section 2 still
+      ends its own-inspection bullet with never put that in a subagent's brief,
+      though clear-backlog-build.js now puts git worktree add under
+      .claude/worktrees/ in builder briefs. Repeats. SendMessage refused
+      isolated builders, before the change, in session_013zxzePjrYQaTRmHUNgtpMM,
+      session_013zxzeSCUjLoLvnVohGf5nr, session_013zxzeStW2nB5iCGx2gfD5F,
+      session_013zxzeQ3xTrwdMZs3N37tSN and session_013zxzeT7NvmFbN1NGqZ7hAe;
+      fresh agents delivered. The lead moved its own working directory by cd
+      into a subagent worktree in session_013zxzeQ3xTrwdMZs3N37tSN,
+      session_013zxzePPqH1zD7psU4VFRws and session_013zxzeT7NvmFbN1NGqZ7hAe,
+      which section 5 allows for (cd back). The guard blocked a first dispatch
+      in session_013zxzeRCj5quCvNRrVjhSHj and session_013zxzePHUHekotfmMGQfp5Z
+      (Skill not read) and session_013zxzePHWmQvijCvoqpX8wL (placeholder in
+      prose). Scratchpad subfolders or standard brief asks were skipped in
+      session_013zxzeRhpYwvx4beFngYa3Q, session_013zxzeQkJbfVuwo8FjtsiZs,
+      session_013zxzeRJkF9hua4YHnnCs1U and session_013zxzeQeufRKUiLXVYbEFZm, all
+      nit, no work lost. Two curate runs, session_013zxzeRJkF9hua4YHnnCs1U and
+      session_013zxzePYEJ7kGmepjXNSZZA, each opened two PRs that edited adjacent
+      memory page lines, so the second conflicted and the owner had to ask for a
+      fix. Section 4 already warns of this for parallel agents, but these were
+      successive runs inside one session. Both PRs of each landed. Brief gaps in
+      other Skills' briefs (frictions-to-fixes survey and design, clear-backlog
+      review) were logged nit or minor, with no work lost. Not graded: isolation
+      choices, brief contents and cross-session exchanges, because this audit
+      read no raw events. Grade stays essential. Idea: in section 5, replace the
+      cd-back allowance with a ban: never cd into a subagent's worktree, use git
+      -C or pnpm --dir. Ledger entry bare-cd-moves-session-cwd is open, and
+      section 3's git -C line is addressed to subagent briefs, not the lead. No
+      issue for the repeats: the Friction Ledger counts them and no work was
+      lost. Next focus: raw events for isolation choices and briefs, and the
+      first backlog run whose builders must resume.
