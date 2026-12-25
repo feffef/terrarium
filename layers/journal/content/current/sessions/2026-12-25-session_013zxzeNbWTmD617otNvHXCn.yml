@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNbWTmD617otNvHXCn
 startedAt: 2026-12-25T13:11:29Z
-endedAt: 2026-12-25T13:50:41Z
+endedAt: 2026-12-25T13:52:15Z
 kind: interactive
 goal: Clear the open issue backlog
 status: in-review
-outcome: Five PRs open; the Journal links and accessibility PR waits on one owner question
-summary: "The owner started a clear-backlog run (human-instructed). Triage covered seven issues; the owner accepted every pick. #4377 was closed as not planned. Branches: stdin fix for Bash calls (#4389, waits for a human merge as it edits .claude/settings.json); Friction Ledger entry for partial doc reads accepted up to moderate (#4390); the Journal Suggestions tile no longer calls ideas Proposals (#4391); dependabot-sweep treats truncated release notes as unread (#4392, waits for a human merge); harvest check-clusters prints the cluster counts (#4393). The Journal deep-link and accessibility branch (#4367, #4368) is in its second review round; the owner is asked how the pointer should reach a wrapped stat's tooltip. The open-questions and scope choices were the owner's; wording of briefs was agent work."
+outcome: Three PRs merged, two wait for the owner; the Journal links and accessibility PR waits on one owner question
+summary: "The owner started a clear-backlog run (human-instructed). Triage covered seven issues; the owner accepted every pick. #4377 was closed as not planned. Merged: the Friction Ledger entry accepting partial doc reads up to moderate (#4390), the Journal Suggestions tile no longer calling ideas Proposals (#4391), and harvest check-clusters printing cluster counts (#4393). Waiting for a human merge: the stdin fix for Bash calls (#4389, edits .claude/settings.json) and dependabot-sweep treating truncated release notes as unread (#4392). Still open: the Journal deep-link and accessibility branch (#4367, #4368), in its second review round, and the owner question of how the pointer should reach a wrapped stat's tooltip. Choices of scope and look were the owner's; briefs and builds were agent work."
 prs:
   - "4389"
   - "4390"
@@ -266,20 +266,20 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/claude-journal-deep-links-a11y"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 2353
+durationSec: 2446
 models:
-  claude-sonnet-5-6: 218
+  claude-sonnet-5-6: 242
 toolCounts:
-  Bash: 64
+  Bash: 74
   Read: 11
-  Skill: 3
+  Skill: 4
   Workflow: 3
   ToolSearch: 1
   PushNotification: 2
-  SendMessage: 27
-  Write: 6
+  SendMessage: 28
+  Write: 10
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  ReadNotifications: 6
+  ReadNotifications: 7
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - layers/journal/app/utils/dashboard.ts
@@ -1521,7 +1521,7 @@ subagents:
     durationSec: 1272
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: build claude/journal-suggestions-wording
     model: claude-sonnet-5-6
@@ -1532,9 +1532,9 @@ subagents:
   - type: general-purpose
     task: build claude/journal-deep-links-a11y
     model: claude-sonnet-5-6
-    durationSec: 1469
-    toolCalls: 179
-    modelCalls: 41
+    durationSec: 1623
+    toolCalls: 188
+    modelCalls: 43
     tokenShare: 10.2
   - type: general-purpose
     task: build claude/accept-partial-doc-reads
@@ -1542,7 +1542,7 @@ subagents:
     durationSec: 1280
     toolCalls: 57
     modelCalls: 23
-    tokenShare: 3.2
+    tokenShare: 3.1
   - type: general-purpose
     task: Standards claude/journal-suggestions-wording r1
     model: claude-sonnet-5-6
@@ -1556,42 +1556,42 @@ subagents:
     durationSec: 741
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec claude/journal-deep-links-a11y r1
     model: claude-sonnet-5-6
     durationSec: 1484
     toolCalls: 18
     modelCalls: 12
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: general-purpose
     task: build claude/bash-stdin-devnull
     model: claude-sonnet-5-6
     durationSec: 991
     toolCalls: 44
     modelCalls: 22
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: Standards claude/dependabot-truncated-notes r1
     model: claude-sonnet-5-6
     durationSec: 699
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Spec claude/accept-partial-doc-reads r1
     model: claude-sonnet-5-6
     durationSec: 691
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: build claude/harvest-cluster-counts
     model: claude-sonnet-5-6
     durationSec: 1415
     toolCalls: 50
     modelCalls: 19
-    tokenShare: 3.7
+    tokenShare: 3.5
   - type: general-purpose
     task: Standards claude/harvest-cluster-counts r1
     model: claude-sonnet-5-6
@@ -1612,70 +1612,70 @@ subagents:
     durationSec: 1393
     toolCalls: 47
     modelCalls: 21
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Standards claude/journal-deep-links-a11y r2
     model: claude-sonnet-5-6
-    durationSec: 35
-    toolCalls: 11
-    modelCalls: 6
-    tokenShare: 1.4
+    durationSec: 47
+    toolCalls: 12
+    modelCalls: 7
+    tokenShare: 1.5
   - type: workflow-subagent
     task: Spec claude/journal-deep-links-a11y r2
     model: claude-sonnet-5-6
-    durationSec: 35
-    toolCalls: 9
-    modelCalls: 5
-    tokenShare: 0.7
+    durationSec: 71
+    toolCalls: 12
+    modelCalls: 8
+    tokenShare: 1
   - type: workflow-subagent
     task: "triage #4378"
     model: claude-sonnet-5-6
     durationSec: 246
     toolCalls: 44
     modelCalls: 19
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: workflow-subagent
     task: "triage #4367"
     model: claude-sonnet-5-6
     durationSec: 290
     toolCalls: 24
     modelCalls: 15
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: workflow-subagent
     task: "triage #4369"
     model: claude-sonnet-5-6
     durationSec: 206
     toolCalls: 35
     modelCalls: 20
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: workflow-subagent
     task: "triage #4374"
     model: claude-sonnet-5-6
     durationSec: 292
     toolCalls: 39
     modelCalls: 22
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: workflow-subagent
     task: "triage #4377"
     model: claude-sonnet-5-6
     durationSec: 240
     toolCalls: 35
     modelCalls: 16
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: workflow-subagent
     task: "triage #4375"
     model: claude-sonnet-5-6
     durationSec: 215
     toolCalls: 29
     modelCalls: 18
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: workflow-subagent
     task: "triage #4368"
     model: claude-sonnet-5-6
     durationSec: 248
     toolCalls: 28
     modelCalls: 16
-    tokenShare: 3
+    tokenShare: 2.9
   - type: workflow-subagent
     task: Standards claude/journal-deep-links-a11y r1
     model: claude-sonnet-5-6
@@ -1689,14 +1689,14 @@ subagents:
     durationSec: 168
     toolCalls: 32
     modelCalls: 15
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: build claude/journal-deep-links-a11y
     model: claude-sonnet-5-6
     durationSec: 551
     toolCalls: 107
     modelCalls: 25
-    tokenShare: 5.1
+    tokenShare: 4.9
   - type: workflow-subagent
     task: Standards claude/bash-stdin-devnull r1
     model: claude-sonnet-5-6
@@ -1717,7 +1717,7 @@ subagents:
     durationSec: 152
     toolCalls: 29
     modelCalls: 12
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: workflow-subagent
     task: Spec claude/journal-suggestions-wording r1
     model: claude-sonnet-5-6
@@ -1745,7 +1745,7 @@ subagents:
     durationSec: 627
     toolCalls: 12
     modelCalls: 6
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: build claude/bash-stdin-devnull
     model: claude-sonnet-5-6
@@ -1766,7 +1766,7 @@ subagents:
     durationSec: 210
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Spec claude/accept-partial-doc-reads r1
     model: claude-sonnet-5-6
@@ -1780,7 +1780,7 @@ subagents:
     durationSec: 189
     toolCalls: 38
     modelCalls: 13
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: workflow-subagent
     task: Standards claude/harvest-cluster-counts r1
     model: claude-sonnet-5-6
