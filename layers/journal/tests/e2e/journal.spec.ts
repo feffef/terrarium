@@ -300,6 +300,9 @@ describe('journal Tenant', async () => {
       expect(await tip.isVisible(), 'hovered tip').toBe(true)
       await page.keyboard.press('Escape')
       expect(await tip.isVisible()).toBe(false)
+      await stat.press('Enter')
+      expect(await tip.isVisible(), 'activated again').toBe(true)
+      await stat.press('Enter')
       await page.locator('h1').hover()
       await stat.hover()
       expect(await tip.isVisible(), 'the pointer came back').toBe(true)
@@ -499,7 +502,7 @@ describe('journal Tenant', async () => {
     '/t/journal/current/skills/audit-docs': ['.back a'],
     '/t/journal/current/ideas': ['.note-copy', '.jd-prose .src', '.trigger-chips button', '.jump a'],
     '/t/journal/current/history': ['.jd-prose td:first-child a'],
-    // Not the newest day, so the pager holds all three links and wraps at 390px.
+    // Not the newest day, so the pager holds all three links.
     [`/t/journal/current/digests/${digestDates().at(-2)!}`]: ['.digest-nav a'],
   }
   for (const [route, selectors] of Object.entries(TAP_TARGETS)) {
@@ -790,6 +793,24 @@ describe('journal Tenant', async () => {
       expect(await tip.isVisible()).toBe(true)
       await page.locator('h1').click()
       expect(await tip.isVisible()).toBe(false)
+    })
+  })
+
+  // The tip sits above the first row, so the pointer crosses that row's stats to reach it.
+  it('lets the pointer move from a wrapped second-row stat onto its own tooltip', async () => {
+    await withRendered('/t/journal/current', async (page) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      // Wrap the last stat whatever today's counts and fonts give.
+      await page.addStyleTag({ content: '.tiles .stats > span:last-child { flex-basis: 100% }' })
+      const band = page.locator('.tiles .stats').first()
+      const stat = band.locator('.stat').last()
+      const tip = band.locator('[role="tooltip"]').last()
+      await stat.hover()
+      const [s, t] = [(await stat.boundingBox())!, (await tip.boundingBox())!]
+      await page.mouse.move(s.x + s.width / 2, t.y + t.height / 2, { steps: 10 })
+      await page.waitForTimeout(600) // outlast the linger: the hovered tip itself must stay
+      expect(await tip.isVisible()).toBe(true)
+      expect(await band.locator('[role="tooltip"]:visible').count()).toBe(1)
     })
   })
 

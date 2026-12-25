@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
 }
 .dot { width: 5px; height: 5px; border-radius: 50%; }
 .tip {
-  display: none;
+  visibility: hidden;
   position: absolute;
   left: 0.5rem;
   right: 0.5rem;
@@ -156,8 +156,14 @@ onBeforeUnmount(() => {
 }
 /* Bridges the gap down to the stats, so the pointer can move onto the tip. */
 .tip::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 0.2rem; }
-.stat:hover + .tip, .tip:hover, .stat:focus-visible + .tip, .stat.open + .tip { display: block; }
-.stats.dismissed .tip { display: none; }
+/* A wrapped second-row stat's tip is reached across the first row, whose stats show
+   theirs: a tip lingers while the pointer is in the band, and the later one paints on top. */
+.stats:hover .tip { transition: visibility 0s 0.3s; }
+.stat:hover + .tip, .stats .tip:hover, .stat:focus-visible + .tip, .stat.open + .tip {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.stats.dismissed .tip { visibility: hidden; transition: none; }
 .stat:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 2px; border-radius: 3px; }
 
 .foot { align-self: end; }

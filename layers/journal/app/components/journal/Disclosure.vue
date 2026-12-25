@@ -13,12 +13,9 @@
 // `class="drow"` here still resolves against the caller's `<style scoped>`
 // (Vue docs, "Scoped CSS → child component root nodes").
 //
-// `controls` is optional: the digest rows' panel has no id to point
-// `aria-controls` at, and `undefined` omits the attribute.
-//
 // The key handlers take `.self`, so a bubbled Enter from inside the row never
 // has its default action cancelled.
-const { expanded, controls = undefined } = defineProps<{ expanded: boolean; controls?: string }>()
+const { expanded } = defineProps<{ expanded: boolean }>()
 const emit = defineEmits<{ toggle: [] }>()
 </script>
 
@@ -27,7 +24,6 @@ const emit = defineEmits<{ toggle: [] }>()
     role="button"
     tabindex="0"
     :aria-expanded="expanded"
-    :aria-controls="controls"
     @click="emit('toggle')"
     @keydown.enter.self.prevent="emit('toggle')"
     @keydown.space.self.prevent="emit('toggle')"
