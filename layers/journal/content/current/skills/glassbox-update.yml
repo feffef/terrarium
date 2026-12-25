@@ -10,14 +10,12 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It keeps the guide current with the code and merges its updates. Full checks
-    have repeatedly passed statements that were already wrong.
+    Daily refreshes bring the guide up to date and land cleanly. Some blanket claims passed
+    a full check while already wrong; a wider check has been added but not yet
+    tried.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 9 runs delivered, no revert. Issue #3294: step 4's whole-page re-check against step 5's needsReader scoping, now n=3 (session_013zxzePP7cbXFfoqEXbKwKW, session_013zxzeNbirdJSVYjNLe6nsJ, session_013zxzePSF8TMPrem83fkCmA). Repeat: session_013zxzePSj9Rpf6qCGowU7gi stamped two partly-checked pages. Step 3 'every commit read' still met by grep (session_013zxzeShUkKqUQT1kYCw5UK). Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 8 runs, 8 PRs merged. Repeats, all tracked: pages stamped checked after a partial check (session_013zxzePSj9Rpf6qCGowU7gi, PR #3030); step 4 vs 5 scope fixed by 4767f3755, untested by a later run; code-review replaced by own read on large re-pin PRs (#2472). Grade unchanged.
@@ -1106,3 +1104,51 @@ observations:
       require a repo-wide search for a counter-example to every claim saying
       only, every, each or never, cited file or not. Filed as #4336. Next focus:
       the per-page concept read and the Scout's read depth, from transcripts.
+  - date: "2026-12-25"
+    note: >-
+      Watch item 1 (no later-corrected claim was already wrong at the last full
+      check): failed. The 12-24 run session_013zxzeQkJbfVuwo8FjtsiZs corrected
+      claims that were wrong when fully checked. terrarium-practice/10 said
+      "every such run" shares pr-workflow.md's closing steps, although that
+      section already excluded frictions-to-fixes when
+      session_013zxzeNcB9AGikPetvpgD76 checked the page on 12-20.
+      walkthroughs/10 said subagents work "each in a git worktree", although
+      dispatch-subagents asked for one only when a subagent touches git, when
+      session_013zxzeNttjVmCuv1NnYem9Z checked it on 12-06. #4361 (b659dc017,
+      merged 12-24T10:09Z) widened the claim check to uncited code after that
+      run, so no audited run has used it. The same run also corrected a hooks/10
+      sentence about permission prompts that followed guards.md, which the run
+      says is itself wrong; it is left out of the verdict, since no primary
+      source was re-read here. Behaviour check of
+      session_013zxzeQkJbfVuwo8FjtsiZs (12-24, #4349),
+      session_013zxzeRJ7YLyvNVatrnsn2E (12-23, #4310) and
+      session_013zxzeSYj9coiE94R6gUYTh (12-22, #4266). The 12-24 log was read
+      whole, the other two for header, frictions and subagents. The Skill sets
+      disable-model-invocation, so a missed invocation is impossible. 12-24
+      delivery held. #4349 merged 07:58:57Z as e00fb066d, three commits and 93
+      files, after the green gate comment on the head (07:57:32Z) and two
+      verdicts with Reviewed and Own-read lines. All 91 guide pages carry
+      revision f5581a09. The rotation recomputed from the pre-merge update.yml
+      matches: the two never-checked pages (focus-indicators, page-titles), then
+      walkthroughs/10, 15 and 20. The PR body lists 44 flagged pages, two terms,
+      the five full checks and four Scout topics. No later commit changed the
+      corrected pages in the walkthroughs, terrarium-practice, hooks,
+      self-improvement or agents folders. Earlier deliveries rest on the 12-23
+      and 12-24 notes. The last note asked for the per-page concept read and the
+      Scout's read depth from transcripts. No transcript tool was available to
+      this audit, so both stay open. git rev-list gives 44 shas for the 12-24
+      Scout range; neither log nor PR body states the number it reported (46
+      seconds, 20 calls). The 12-24 body shows no page flagged by prose alone.
+      Repeats: step 4 asks a whole-page re-check of flagged pages while step 5
+      gives their readers only claims citing changed files. The 12-24 run logged
+      this and followed step 5, near the conflict #3294 closed on 11-14, which
+      settled only pages needing no reader. That remaining half is seen once
+      since, so no issue. Code review again found defects in the run's own edits
+      (unbumped publishedAt, an overstated link sentence) and a second review
+      round followed. Role and gist are current after b659dc017. Grade stays
+      routine. No new silent failure; whether step 3 compared every commit with
+      every page is unshown by the log. No issue for the watch item: #4336
+      tracked it and its fix is untested. Idea: cut "as a whole" from step 4 so
+      step 5 alone sets what each flagged page's reader checks. Next focus: the
+      per-page concept read and the Scout's read depth, and the first run with
+      the wider claim check.

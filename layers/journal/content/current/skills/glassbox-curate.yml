@@ -16,14 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It turns notes into new lessons that hold up. Late hand edits sometimes skip
-    the usual checking loop.
+    Recent runs add well-checked lessons that the owner merges. They still skip
+    some reader passes on small edits, and pages have gone out without a second
+    fresh look.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 10 runs, 30 PRs merged, no revert. Repeats: Subject-wide read skipped (session_013zxzeSYMKya1mzpFJhAcSk, session_013zxzeRxyNcwt53TXLHjTsg, session_013zxzePDpmX3Lq9AEQGGTTW; #3226 closed wontfix); Scout skipped (session_013zxzeS6AE1WUN124PHnm4b, session_013zxzeRo4piyeogCXsijcHx, session_013zxzeT2YDMzAWKoi2AC98c); cost unreported while get_session worked (session_013zxzeSdKDZBdqz6vRp3xW1). Unverified: PR #3210 merge. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 10 runs, all PRs merged. New, verified from log (n=1): session_013zxzeP4m4R15EP9UBBmzfR self-merged #3311 without code-review (disclosed friction: 11 files, 18 lines). Repeats: Subject-wide read and Scout skipped (#3226 closed wontfix); cost misreported in session_013zxzeS6AE1WUN124PHnm4b. Grade unchanged.
@@ -1091,3 +1089,46 @@ observations:
       review are both listed. No issue for the repeats: no harm to a delivered
       page is verified. Next focus: transcripts, for what the claim checkers saw
       after late edits.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 held vacuously, 2 failed, 3-5 held, 6 couldn't tell, 7 held.
+      Behaviour check of session_013zxzeRJkF9hua4YHnnCs1U (12-24, PRs #4350 and
+      #4351), with session_013zxzePYEJ7kGmepjXNSZZA (12-23) and
+      session_013zxzeSiKLrgEqV7dHFDzTY (12-22), both covered by earlier notes,
+      reread as baseline. Logs, run entries, commits and GitHub were read, not
+      transcripts. All ran on the current text except 12-22, which preceded
+      #4277 (7608a2515). Delivery on 12-24: two new Lessons, History API and
+      Scroll anchoring, merged by the owner with green safety-gate comments on
+      both final heads; the run entries and memory page are on main, and no
+      later commit up to 1af584a31 touches either Lesson. The checking loop
+      earned its cost: the History API run entry records seven wrong or
+      too-strong items from the claim check and two more on re-check, all fixed
+      by the writer. The 12-24 log has seven frictions, none above minor. Watch
+      for. (1) The session merged nothing; Standards and Spec reviewers ran for
+      each PR. (2) Failed on completeness: writer, claim checker and fresh
+      reader all ran, but the session's own friction says run 2 had no fresh
+      reader before writing (15.responsive-layout and 55.minimum-target-size
+      were edited) and neither run re-read every changed page after its last
+      fixes, against steps 4 and 6.3. The 12-22 and 12-23 notes suspected the
+      same gap; this is the first confirmation. (3) Four subject part files
+      read. (4) Held against step 8: it stopped on the 30-minute limit with
+      items left; the watchFor wording about full context stays stale. (5) Both
+      entries name their gap, and unsolved memory items went from five to three.
+      (6) No instruction. (7) Held; the guide index was read, unlike on earlier
+      empty runs. Other findings. New, minor and logged: step 6 allows one retry
+      then drops the change, but run 1 corrected two sentences in a second retry
+      (56c240b67). Repeat, second run running: two PRs from one session deleted
+      adjacent memory page lines, and the owner had to ask "Resolve conflicts"
+      (#4350, as on #4312), although the session had predicted it in the PR
+      body. The resolution (aa4a5455a) kept both deletions and both soft
+      decisions. Unverified: whether step 6.1 ran on the post-review fixes
+      c5ad3cc8d and dedd3cea3, and whether the pages in pagesRead outside Web
+      standards were read, since shell reads of guide pages leave no trace in
+      docsRead. Role and gist are current. No missed invocation. Grade stays
+      routine. Idea: exempt a page whose only change is a Where next row from
+      the steps 4 and 6.3 readers, and require the final re-read for pages with
+      changed prose. The skipped pre-write readers were for exactly such pages,
+      and a narrower rule is likelier to be followed than the present one. No
+      issue for the repeats: the Friction Ledger counts them and no harm to a
+      delivered page is verified. Next focus: whether readers and claim checkers
+      saw edits made after review.

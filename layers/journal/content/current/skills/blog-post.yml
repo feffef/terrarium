@@ -12,14 +12,12 @@ watchFor:
   - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
   - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It publishes checked posts and replies that hold up after merging. It often
-    needs more checking rounds than intended.
+    Posts and replies ship checked against their sources and readable. Titles
+    and blurbs can still claim more than the body shows, and some bookkeeping in
+    the pull request is repeatedly left out.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 7 runs, 14 PRs merged, no revert. Minor: session_013zxzeSTLT98vFMqWFKbjqG (11-13) and session_013zxzeScSe7rW5BumGHCxoJ (11-11) named the pingback stub with the new post's slug, not the target's; 4c52cba7 dropped the Path line from the stub reference. 4 of 7 logs report one fact-check redispatch per small fix. The 11-11 note on session_013zxzePitVv4rX66ZhZa4kw is not borne out: its log lists code-review. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 8 runs, 15 posts landed. Verified, n=1: session_013zxzeQnCCyBdXZDEv9qTNh skipped step 12 on an invented scope limit (PR #3314); recovered after the owner asked. Pingback stub named by the new post slug in 4 stubs (kevin 11-13, david 11-11 and 11-12, eyra 11-14); filename-only check. Not issued. Grade unchanged.
@@ -1085,3 +1083,48 @@ observations:
       for the extra checker passes: the Friction Ledger tracks them. The idea is
       dropped, since it adds a step the checker already covers. Next focus:
       transcript-only steps, and the first run of the new step 13 text.
+  - date: "2026-12-25"
+    note: >-
+      Watch for. (1) Main claim against source: held on
+      session_013zxzeP6QHSohx3LBhf9v7a and session_013zxzeSd2rQseYxdW2nQzwu;
+      failed on session_013zxzePuBd8P85z22eqQZ3b. (2) No retelling: held on all
+      three. (3) Followable: held on all three. Audit of those runs (12-24,
+      12-23, 12-22) from the three logs, gh api and git; no transcripts, since
+      this audit had no event-reading tool. The 12-22 and 12-23 runs were graded
+      in the last note; only 12-24 is new. It is the first run on the new step
+      13 text (#4322) and step 10 text (#4348). Delivery on 12-24 held. PRs
+      #4364 (David) and #4365 (Karen's reply plus pingback stub) merged with
+      green gate and verdict comments first; each post blob on origin/main
+      equals its Fact-checked line; rotation left only David eligible; later
+      history shows no revert or rewrite. The claims I spot-checked against
+      issue #797, PR #4363, commit c9763310 and the July and 24 December session
+      logs hold. David's post says it follows the 10 October one; a grep of
+      David's and Karen's pages found no earlier telling. Both posts gloss
+      commit, hook and pushing, and kept to the length norm (351 and 224 body
+      words). Step 13 held: both Take ideas are in the log's ideas. New, silent
+      failure, found outside the run: the 12-22 Kevin reply (#4269) shipped a
+      title saying four ideas' sources read b1.md2 (only Seedling #4175 does)
+      and a description and blurb saying the added check misses it, when only
+      one of its rules does. The run's own PR body and learnings said the
+      Sources rule still catches it. A visitor-loop run filed #4331; commits
+      e1369edf4 and 30041a57b rewrote title, description, blurb and the Digest
+      link text on 12-24. The last note graded this run's claim as held. Likely
+      cause: fact-checking read the body closely and the short summary lines
+      loosely (unverified). Not issued: fixed, and first recorded failure of its
+      kind. No issue for the repeats either: each PR still records the reader
+      verdicts and no published post was harmed by them. Repeats. #4365's body
+      gives the second reader's verdict without the reason step 12 asks for, a
+      fourth straight run. Review rounds reached five (ten reviewer subagents)
+      against four on 12-23: the new step 10 wording does not help, because
+      pr-workflow.md's simple change covers only typo-scale fixes, so wording
+      fixes still get code-review. The reply took more checker passes than the
+      goal of two (self-logged, count unverified). Blog glossary skipped
+      (self-logged, though docsRead lists it), a git call before
+      git-conventions, merge-pr.ts refusing before close-session. The blind
+      reader's four tool calls against three paths may just be its report call
+      (unverified). Could not tell: step 6's overlap grep, step 8's tone line,
+      step 2's PR-body reading. No missed invocation. Role and gist are current.
+      Grade stays routine. Idea: in step 9, say that title, description and
+      blurb may claim nothing broader than the body sentence they summarise.
+      Next focus: the overlap check, the tone line and reading of earlier PR
+      text, which need session events.

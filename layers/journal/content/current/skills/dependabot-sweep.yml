@@ -13,10 +13,11 @@ watchFor:
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It clears dependency updates on its own. One run neither read some release notes nor said they were missing, and its handling of major updates has never been
-    exercised.
+    The sweep merges small dependency updates safely after automated checks. It often
+    says release notes show nothing breaking when the notes it was given were
+    cut short, and does not mention that.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -108,3 +109,51 @@ observations:
       the ignore step, have the run confirm Dependabot's reply or the closed PR
       before counting a major as ignored. Next focus: the runs before the first
       scheduled one, and the earliest two run logs.
+  - date: "2026-12-25"
+    note: >-
+      watchFor: all four items are couldn't tell for the window to 2026-12-25,
+      because no run fell in it. The last grade,
+      session_013zxzeRhe9BAKSnXqRnjE2G (2026-12-19), stands: item 1 failed,
+      items 2, 3 and 4 held. No Dependabot PR is open, and the next weekly run
+      is not yet due. Depth target: the two runs before the first scheduled one,
+      session_01FPzSKyY66o24rfLL8SJFxw (2026-10-19, PR 2285) and
+      session_01FzJhmX3omaAFqoXjXWkcyK (2026-10-24, PR 2494). Both were invoked
+      by slash command and delivered: a verdict with the header and the merged
+      head sha, green gate and label checks, only package.json and the lockfile
+      changed. No 0.x package, no question asked, nothing left open. On item 1,
+      2285 held. 2494 failed: Dependabot had cut off the release notes of nuxt
+      and @nuxt/kit, yet the verdict reports nothing breaking and names no gap.
+      That makes item 1's failure wider than recorded on 2026-12-23. Of nine
+      merged sweep PRs, eight carry "(truncated)" inside a package's release
+      notes: 2494, 2947, 3317, 3553, 3757, 3926, 4086 and 4207. None of those
+      verdicts says so. The one disclosure, on 3553, concerns @nuxt/content's
+      unreachable release page, not vitest's cut notes. The affected runs beyond
+      those two are session_013zxzeQyhG5Jn9REJydTepm,
+      session_013zxzeRuCR8sXBSSogW2Jvy, session_013zxzeP8WnVqEqkerjzNSdX,
+      session_013zxzeNh2cAZcN54REB2Vk3, session_013zxzeR8GCHWJbrGQr8Tm99,
+      session_013zxzePXuTRXJbnFN7wYduC and session_013zxzeRhe9BAKSnXqRnjE2G.
+      None of the nine logs counts a WebFetch call. No resulting breakage was
+      found or looked for beyond the merged gate, so damage is unshown. Because
+      a second run repeats the 2026-12-23 failure, it was filed as #4375; the
+      lead re-read only PR 2494; 4207 rests on that note. Smaller points from
+      the same logs. The 2026-10-19 run logged that the Skill does not list
+      pr-workflow.md's conflicting-issues step, and skipped it. The 2026-10-24
+      run logged merging without reading pr-workflow.md, which CLAUDE.md
+      requires; the logs of 2026-11-21 and 2026-12-05 do not list that doc
+      either, though a shell read cannot be ruled out. The 3317 verdict was
+      posted while the gate was still running, which it states, although the
+      Skill calls a bump safe only on green checks; merge-pr.ts waited for
+      green, so the outcome held. Still standing: a search of the last two weeks
+      of git log for the Skill's name shows no revert of a sweep merge or
+      rewrite of the Skill's steps; the one change, a61b0103e3, only reworded
+      its description to say a Routine runs it too. Majors and GitHub Actions
+      bumps did not occur in any of the nine sweep PRs, so those branches remain
+      untested. SKILL.md did not change in the data file's list, so role and
+      gist were not re-graded. Importance stays routine. Sources: the nine
+      session logs, the bodies and verdict comments of the nine PRs, check runs
+      and files of 2285 and 2494, the list of all Dependabot PRs,
+      list-dependabot-prs.ts and git log. Idea: have list-dependabot-prs.ts
+      report, per PR, the packages whose release notes Dependabot truncated, and
+      have the Skill's verdict name each one with what was checked instead. Next
+      focus: what earlier runs did to check each bump against our use of it, and
+      the unused major and Actions paths.

@@ -16,14 +16,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It files a few challenged proposals each run. Some have repeated a rejected
-    idea or stated something untrue.
+    Harvest now files few, well-sourced proposals and checks each with a
+    sceptical second reader. Some proposals still state wrong figures or claims
+    as verified.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 6 runs delivered; Seedlings exist on GitHub. Repeat n=5 of 6, minor: git and GitHub read before git-conventions.md and github-integration.md; step 3 names neither. 9 of the fetched Seedlings were closed not planned (the share is unverified). Whole-list read costs 33k to 90k tokens in 3 runs. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 7 runs delivered (Seedlings exist on GitHub). Repeat n>=7: git and GitHub docs read late; whole-list read costs 33k to 90k tokens. One scheduled run so far (session_013zxzeNxZVrKu9whNTs4pnR, 11-14); not enough to regrade to routine. Grade unchanged.
@@ -1112,3 +1110,46 @@ observations:
       as #4337. No issue for watch item 5: the checklist conflicts with the
       Skill, an owner call. Next focus: refuter briefs, and the code claims
       behind the newest proposals.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 couldn't tell, 4 held, 5 failed as
+      worded, 6 held. Audit of session_013zxzeRswm8MmT5bMJwgfvW (12-22),
+      session_013zxzeRkJdFrXjx3svAjKTn (12-23) and
+      session_013zxzeR8WahStTwkK5UNxLB (12-24), logs read in full. The first two
+      were audited before. The new run is 12-24, the first under 0440dd6a
+      (merged 10:09Z that day, the fix for #4337). Role and gist are current. No
+      revert of a run's output and no missed invocation. 12-24 delivered: #4370,
+      #4371 and #4372 are open, ready-for-human and area:journal, with header,
+      keys and a yml Sources line, after three Explore refuters. (1) Held;
+      refuter briefs cannot be checked from the log. (2) Each says who gains,
+      all from one visitor-loop session; the owner has not judged them. (3)
+      Couldn't tell: the summary says 33 clusters were dropped but lists 28.
+      check-clusters lists only dropped verdicts, so clusters folded into
+      existing issues may be the other five, making the count wrong rather than
+      the list. Nothing earlier-dropped was refiled: all five keys come from a
+      12-24 session. (4) Held. (5) The run read the 665-line digest, which step
+      3 requires; item and step still conflict; no issue, as changing the checklist is the owner's call. (6) Held: title and keyword
+      search found no open or not-planned duplicate. New silent failures, 12-24.
+      #4372 says "32 of 103 cluster summaries" carry a "see:" list and calls 48
+      the wrong figure. Parsing the YAML at f2d6d53bc (main at filing) gives 37
+      of 103: its line grep missed folded summaries. Wrong figures or claims in
+      Seedling bodies now recur, so this was filed as #4374 and corrected by
+      comment on #4372. #4371 asks for "a link back to the Journal" on the
+      missing-page view, but that page already opens with JournalBreadcrumb,
+      which links to the Journal and the Space; the body does not say so, and
+      its "dead end" passes over the pager's "All daily digests" link. Both
+      bodies record a refuter that upheld the claim. Checked and holding:
+      #4370's 1957 count, the 1000 cap and the mid-October boundary; #4372's 76
+      files with a related field; #4371's pager stopping at each Space's end.
+      #4370's 16.5 MB figure was not checked, and nothing was rendered. The
+      false no-merge claim of the two earlier runs did not recur, and #4334
+      carries a correction comment. #4332 to #4334 are still open; #4295 to
+      #4297 closed completed after the owner chose a fix. Repeats from run
+      frictions: git-conventions read late; the guard refused a shell-variable
+      body path (12-23 and 12-24); 12-24 read issue-tracker through head and
+      only part of triage-labels before filing. The run also says several drops
+      rested on earlier digest lines; step 3 allows that for past worth, unbuilt
+      and refuter drops. Grade stays routine. Idea: have check-clusters print
+      the counts line with the dropped list, so step 7 pastes one block and
+      counts nothing by hand. No session events were read, so refuter briefs stay unverified. Next focus: refuter
+      briefs, figures in the newest Seedlings and code claims in older ones.

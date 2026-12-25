@@ -11,14 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It picks the right recurring problems and files or fixes them. A proposed
-    fix can remove less of the problem than it claims.
+    The nightly run turns recurring problems into merged fixes or issues and
+    accounts for each one picked. It has skipped one sorting pass, and a few
+    proposed fixes reached further or less far than needed.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 9 runs delivered (5 newest verified on GitHub), no revert. Repeat: section 2 top-three rule overridden by judgement again (session_013zxzeNdAgdKF5tpWTQLowx skipped an entry whose issue #3124 had closed). Section 5.4 simple-change review cannot work for the 92-file ledger PR; section 5.3 sets tracked with no ref against the schema comment. SKILL.md was rewritten 4 times this week, so briefs may have drifted. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 9 runs, 16 PRs merged. Repeat, filed #3326: §2 top-three rule overridden by judgement (session_013zxzeSPxncNsUJXwnc2DvG, session_013zxzeNdAgdKF5tpWTQLowx, session_013zxzeQDRyvj3Vc8GUWHvBv) and §5.3 tracked with no ref. §5.4 ledger PRs always exceed the simple-change bar; runs diverge (#3300 diffstat only, #3237 two reviewers). Grade unchanged.
@@ -1138,3 +1136,45 @@ observations:
       which ones the design removes before recommending it. No issue for the
       single design fault; the repeats are Friction Ledger material. Next focus:
       the survey agent's ranking and report parts that no log shows.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 held, 2 held. Audit of the frictions-to-fixes runs
+      session_013zxzePHWmQvijCvoqpX8wL (12-22), session_013zxzeRKqiwHtSiGs2Cqrst
+      (12-23) and session_013zxzePPqH1zD7psU4VFRws (12-24). The 12-24 run is new
+      and is the first after the SKILL.md merges 983299b4 and 8b485910; the
+      other two were audited before and their logs were reread. Item 1: a
+      date-based rebuild of the ledger at survey commit 0ff40b7fbf showed five
+      never-fixed entries with a moderate occurrence newer than any dropped
+      note. Three were excluded as tracked or accepted, one was filed in #4342
+      and one got a no-change note. For regressions, the summary script run on
+      that commit's ledger left four at moderate or worse since their fix: two
+      filed (#4343, #4344), one on trial and one tracked, as the PR body says.
+      Item 2: all six picks ended fixed (two, in #4346), filed or tracked in an
+      issue (three) or with a dated note (one). Delivery: #4345, #4346 and #4347
+      merged on 12-24 with posted verdicts, and no later change to the two fixes
+      was found. All three issues were later closed as completed by #4354, #4358
+      and #4359. The escalation step stayed unexercised, since both built fixes
+      merged without a human. The survey also left related entries without their
+      see: names; review found eight. New, minor: the 12-24 survey skipped the
+      re-clustering pass its brief requires. The session logged it and the
+      ledger PR body says so, and the main session went on. A likely cause, not
+      verified, is that brief section 1 says to open an entry only for its
+      evidence, while the pass needs the stored texts. Design quality, second
+      instance: the fix designed for
+      audit-skills-step5-skipped-without-behaviour-check also narrowed the grade
+      review, which clear-backlog triage on #4339 rejected as against ADR-0015;
+      the built fix kept it. Triage also judged #4344 not a failed fix: the
+      entry groups many Skill steps, and the new occurrence was a different
+      Skill's step, which the issue itself noted. The rule was followed as
+      written, and the owner then chose a small fix. No missed invocation; no
+      sessions outside the Skill were listed. Repeats across the three runs: the
+      provenance guard refused a body file 3 of 3, review of a ledger-only diff
+      was called costly 3 of 3, and the survey brief's wrong column name for
+      --summary was logged on 12-23 and 12-24 and still stands. The 12-24 prune
+      deleted one entry and no damage was logged. The 12-24 run took 2318 s with
+      eleven subagents. Role and gist are current. Grade stays routine. Idea: in
+      section 2, treat an occurrence as a regression only when it shows the harm
+      a listed fix targeted; otherwise split it into its own entry. No issue for
+      the skipped pass or the design fault: single or repeated minor faults that
+      the Friction Ledger counts. Next focus: accuracy of the survey's additions
+      and ranking, design claims and the untested escalation path.

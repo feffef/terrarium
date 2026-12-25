@@ -12,14 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It works through the backlog and lands what the owner picks. Small parts of
-    a recorded decision can get lost on the way.
+    Owner-led backlog runs follow the owner's choices and leave the risky merges
+    to them. Their closing summaries often give bare numbers instead of saying
+    what changed and what is still open.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 5 of 10 runs read, PRs merged. New, n=1 (log only): session_013zxzeP5Vhec86YSiybqM8g treated silence on grilling questions Q4 and Q12 as acceptance and built; section 2 has no handling for a partial answer. Repeats: close-session re-invoke after merge skipped (session_013zxzePiaeVXJsUcoKh7LFv, session_013zxzeR3mLZWKT2R7LWmtqf); stranded wf_* worktree frictions (session_013zxzeNjAbKXTy5zKs2fg8r, session_013zxzeR3mLZWKT2R7LWmtqf), tracked by #3229. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 10 runs, 41 PRs named, 40 landed; owner closed #3253 on design grounds. Verified: §1 comment miss after #3304 (session_013zxzeT3bxsaccpcz9P65Ra, #3320 has no comment): filed #3325. Repeats: picks relayed unverified (session_013zxzeT6JgNuWiqXaqyMFpF, session_013zxzeT5pQrVtuNLAzUQRaP); relabel skipped until merge-pr refused; close-session after merge skipped (#2654 family); wf_* worktrees (#3229). Grade unchanged.
@@ -1046,3 +1044,50 @@ observations:
       is built or listed under judgement calls. Both missed clauses are filed as
       #4338. Next focus: the final report text from session events, and worktree
       cleanup.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of one new
+      interactive run, session_013zxzeT7NvmFbN1NGqZ7hAe (12-24, PRs #4352 to
+      #4363). session_013zxzeQ3xTrwdMZs3N37tSN,
+      session_013zxzeStW2nB5iCGx2gfD5F, session_013zxzePjrYQaTRmHUNgtpMM and
+      session_013zxzeSCUjLoLvnVohGf5nr were already covered; their authored
+      fields were reread and their GitHub checks not repeated. Item 1 (report
+      line per issue): couldn't tell, since the log keeps no report text and
+      this audit had no session-event tool. Issue states match the log: thirteen
+      closed completed with their PRs and #4338 closed as already done. Item 2
+      (PRs follow the owner's pick): held, comparing the decision comments on
+      the thirteen built issues with the PR bodies; #4337's extra clause, a
+      correction comment on #4334, was posted. Item 3 (no Public-built or
+      round-3 PR merged by the run): held. All fourteen issues are the owner's.
+      #4360 had a round-3 defect, said so, carried no agent verdict and merged
+      under the owner login. The run's own merges (#4355 to #4358, #4362, and
+      the follow-up #4363) each had a verdict comment first, and a session-log
+      commit (a36b929c6, 09:49:07Z) preceded the first merge (09:51:54Z). One
+      new silent failure, minor: section 4 asks the log summary for one line per
+      branch saying what it changed, plus open judgement calls. For the
+      owner-merged branches the summary gives mostly bare PR and issue numbers
+      (only #4360 says what it does), and drops #4354's disclosed judgement call
+      that a run with nothing to grill skips the branch question.
+      session_013zxzeQ3xTrwdMZs3N37tSN likewise listed #4322 to #4324 as bare
+      numbers. Correction to the earlier 12-24 finding: #4338 was closed as
+      already done. The ledger entry now lists #4317, and leaving the pinned
+      Page titles Lesson unedited was disclosed and is what the builder rules
+      require, so that half was no silent failure. The ledger clause was
+      disclosed in #4317; why it was dropped is unverified. Repeats logged by
+      the run: SendMessage refused all ten workflow builders, and a cd into a
+      worktree moved the main session (also in
+      session_013zxzeQ3xTrwdMZs3N37tSN). #4360 answers the refusals with
+      self-made worktrees, tested by probes but by no full run yet. #4360 also
+      lists its one skipped nit under Remaining findings, as section 4 asks.
+      New, single: events on eleven watched PRs each woke the main session
+      (minor). The open prune trial on the Skill was judged held (73d60a368).
+      Role and gist read current after #4354 and #4360. No missed invocation. No
+      revert of the run's PRs showed in a commit-message search of main since
+      12-22. Not checked: report text, worktree cleanup, whether the retro
+      messages were sent, rule-use blocks. Grade stays specialist: owner-run
+      backlog passes, with no evidence to move it. Idea: have run-summary.ts
+      --state print both the per-issue report lines and per-branch summary lines
+      from each decisions.md, for pasting into the log. No issue: minor, first
+      clearly recorded, and the PR bodies still carry what the summary drops.
+      Next focus: final report text, worktree cleanup, retro messages and the
+      first run with self-made builder worktrees.

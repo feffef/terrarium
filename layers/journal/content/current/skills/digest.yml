@@ -12,14 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    It writes accurate daily digests whose counts match the logs. First drafts
-    still need fact-check fixes.
+    Daily Digests appear on time with counts that match a recount and no wrong
+    claim found. The fact-check report often leaves out how many claims it
+    checked.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 7 runs delivered, no revert. Cadence words: 8bb55ab8c (#3251) now requires a source and the 11-14 run dropped an unsourced one; #3228 tracks it. Unverified: 'meant to run weekly' in the 11-11 Digest (line 8). Dispatch-read guard blocked the first Agent call in 5 of 7 logs; step 3 still does not name dispatch-subagents. Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 7 runs, 7 PRs merged. Cadence words still on main in digests 2026-11-09 and 2026-11-11 (the latter sourced only to a PR title); #3251 landed 11-13, so only the 11-14 and 11-15 runs ran under it (#3228 closed). Unverified for 2026-11-14. Grade unchanged.
@@ -1066,3 +1064,46 @@ observations:
       stands. No issue for the late doc reads: the Friction Ledger counts them.
       Next focus: the red-main path, and claims against full diffs while the
       trial is open.
+  - date: "2026-12-25"
+    note: >-
+      Watch for: 1, 2 and 3 held. Item 1, every closed UTC day with activity has
+      a Digest on main: held; digest.ts list printed nothing and current holds
+      12-18 to 12-24. Item 2, counts match a recount: held for 12-24; digest.ts
+      gather gives 11 sessions, all completed, and 69 Frictions (4 moderate, 35
+      minor, 30 nit), equal to the footer, and each of its 24 PRs is linked.
+      Item 3, retention: held; current holds seven Digests and session logs for
+      12-18 to 12-24, plus the 12-25 run's own log, which landed after its
+      sweep. A dry run now lists only the ten 12-18 logs, as expected. Behaviour
+      check of the runs session_013zxzeRhpYwvx4beFngYa3Q (12-23, #4298, the
+      12-22 Digest), session_013zxzePHUHekotfmMGQfp5Z (12-24, #4335, the 12-23
+      Digest) and session_013zxzeSGqugUjrj4CPsfxrK (12-25, #4373, the 12-24
+      Digest). All three logs were read; transcripts were not. Only the 12-25
+      run is new. The 12-23 run predates 24375c1ad (#4316); the other two ran
+      under it. Delivery of #4373: merged 2026-12-25T00:27:52Z, 12 files,
+      +18/-0; the gate comment is green and the Reviewed sha equals the head,
+      c79f40ab2. The prose is within 100 to 250 words, its first words are
+      plain, and both Blog titles match their files. Claims checked against PR
+      titles and bodies, and the diffs of #4355, #4356 and #4363, held; other
+      diffs were not read. #4356 later changed one Blog title inside the 12-22
+      Digest because Kevin's post title itself was wrong, which is not a Digest
+      failure. Prune Trial on step 3: two clean samples of prose under the cut
+      text (the 12-23 and 12-24 Digests), with no cadence slip seen (12-23 per
+      the last audit). That is not a verdict. Repeats: the PR body gives no
+      claim count where step 6 asks for one (12-24 "about 30", 12-25 "all claims
+      checked"), 2 of 3 runs; first drafts needed fact-check fixes in 2 of 3
+      (the 12-25 check found nothing wrong); the dispatch-subagents guard
+      blocked the first brief on 12-24 only; a commit sat unpushed until the
+      Stop hook on 12-23 and 12-24. New, single: the 12-25 log records a minor
+      Friction that a one-page Digest took three subagents, about 300k tokens;
+      step 6 requires code-review on top of the fact-check. Earlier idea partly
+      shipped: #4355 (#4330) now redirects swept Digest addresses; hash links
+      are not (open #4367). Not verified: whether the 12-25 run read the merge
+      diffs step 3 asks for, what its fact-check brief held, and the order of
+      its doc reads, as logs show none. The red-main path of step 6 was not
+      exercised, as no run met a red gate. No silent failure and no missed
+      invocation. Role and gist are current. Grade stays routine. Idea: once the
+      trial closes, have the checker end its reply with the ready tally line
+      (claims checked, wrong, unverifiable) for step 6 to paste. No issue for
+      the missing tally: no wrong claim resulted, and the Skill is under an open
+      Prune Trial. Next focus: full merge diffs behind the claims and the
+      untested failing-main path.

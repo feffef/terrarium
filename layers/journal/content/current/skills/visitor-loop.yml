@@ -8,17 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-24"
+  date: "2026-12-25"
   text: >-
-    Visitors find real problems that get fixed. A few reported measurements are
-    filed without being re-checked.
+    Scheduled visits keep turning real faults into issues and ideas, and earlier
+    filings have been fixed. One recent run logged a request the page already
+    answered while claiming it had dropped nothing wrongly.
 observations:
-  - date: "2026-11-14"
-    note: >-
-      Behaviour check, 5 runs, no missed invocation. Evidence against the 11-13 possible-stop note: session_013zxzeQkoNR2Xn8JcaSEbxY ran scheduled on 11-13 with no owner message; Routine file not checked. Minor: its retro says no frictions while its log lists 2; session_013zxzeQpVcWQaKyrR36MwpN retro says 8 ideas, log has 9. 76a1172d6 removed the Update checks list #2994 delivered; owner instruction unverified. Grade unchanged.
-  - date: "2026-11-14"
-    note: >-
-      audit-docs rewrote gist and role to match SKILL.md (Remit: files bugs as issues, logs ideas for harvest, no branch or PR; one blind and two informed Sonnet visitors). The old text described building and self-merging and a removed owner-corrections script (only ideas.ts remains in scripts/). Grade unchanged.
   - date: "2026-11-15"
     note: >-
       Behaviour check, 6 runs delivered. Evidence for the open prune trial: 184c36f06 removed the read-first dispatch-subagents line from step 2, and the first run after it (session_013zxzeQWcqG69ABe1v6X1WD) was blocked by the dispatch-read guard (1 run, no verdict). Grade unchanged.
@@ -1115,3 +1110,48 @@ observations:
       the Skill, so the cut is free to make. No issue for the late doc reads:
       the Friction Ledger counts them. Next focus: individual visitor reports,
       rendered re-checks, and the next homepage run.
+  - date: "2026-12-25"
+    note: >-
+      Audit of runs session_013zxzeRVZsPWFW9r5L9ZU6n (12-22, Atlas),
+      session_013zxzeT7ZasbCJ8NNAXPUqN (12-23, Blog) and
+      session_013zxzePGxXeTrasGAcyQnHb (12-24, Journal, new to audit). One minor
+      silent failure (12-24); no missed invocation. No watchFor list and no
+      non-using session. SKILL.md changed during the window (876319595,
+      74179cdb), before all three runs; role and gist are current. Rotation
+      held: the formula gives 0, 1 and 2. Delivery, by gh api: 12-24 filed
+      #4367, #4368 and #4369, open with needs-triage, area:journal and the
+      session header, holding two, four and one faults, matching the log's
+      seven. Source on origin/main 1af584a315 supports the tooltip Escape cause,
+      the tab roles and the Suggestions gloss; rendered claims were not
+      re-measured. #4368 discloses one visitor sub-claim as not re-checked, the
+      same nit as 12-23. Harvest has since filed #4370 to #4372 from its ideas.
+      Earlier filings all landed: #4282 to #4284 closed completed on 12-23,
+      #4327 to #4331 on 12-24 after owner decisions, through #4355, #4356, #4357
+      and #4362. #4327's triage found the proposed phone fix would not reach its
+      goal. No revert of a delivery appears in the git log for the Skill's name.
+      The 12-24 build used 6bd6a1a58c, the newest commit on origin/main before
+      that run started. Its yield as reported: blind 8 findings and 3 ideas,
+      content editor 9 and 3, UI tester 9 and 3, in 559 seconds, with no
+      amending comment. Finding: the 12-24 summary says the history page ending
+      on 11 November was dropped as already logged and that no filter misses
+      were found, yet its own ideas hold "/t/journal/current/history ... Say it
+      is the story up to 11 November". The page already says so twice
+      (history.md lines 14 and 36). The quoted closing line is the tour footer
+      in OnrampTour.vue. Best guess: the footer complaint was tallied as a
+      separate item without opening the page, which the log does not list as
+      read. It is one duplicate idea, so low harm, but the summary's claim of no
+      misses cannot be taken on trust. Known repeats: git before
+      git-conventions.md in 3 of 3 (main session on 12-23, a visitor on 12-22
+      and 12-24); a GitHub read before github-integration.md on 12-22 and 12-23;
+      the provenance guard refusing body files on 12-23 and 12-24. New, single
+      and nit: the background guard blocked a 12-24 visitor's heredoc holding a
+      Playwright script. Retros returned in 3 of 3. Ideas logged: 15, 13 and 19.
+      Previous Next focus: individual visitor reports were again not read,
+      because this audit had no list_events tool. Rendered claims rest on triage
+      comments for 12-22 and 12-23 only. The next homepage run is 12-28, so the
+      one-click note stays untested. Grade stays routine. Idea: step 4 should
+      have each idea quote, from the page's source, what the page shows now;
+      that check would have exposed the already-built history ask. No issue: a
+      single duplicate idea with no damage. The step 4 idea was dropped, as it
+      adds a step on one case. Next focus: individual visitor reports, rendered
+      checks of the 12-24 bugs and the 12-28 homepage run.
