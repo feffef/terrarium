@@ -12,7 +12,7 @@ watchFor:
 auditSummary:
   date: "2026-12-25"
   text: >-
-    Every session that pushed work has left a log, and merges wait for it.
+    Every session that pushed work in the past week has left a log, and merges wait for it.
     Whether the final landing check really runs cannot be seen from the logs.
 observations:
   - date: "2026-11-16"

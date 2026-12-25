@@ -15,7 +15,7 @@ watchFor:
 auditSummary:
   date: "2026-12-25"
   text: >-
-    The sweep merges small dependency updates safely behind the gate. It often
+    The sweep merges small dependency updates safely after automated checks. It often
     says release notes show nothing breaking when the notes it was given were
     cut short, and does not mention that.
 observations:

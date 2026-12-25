@@ -1148,8 +1148,7 @@ observations:
       recorded; it is the third audit running to grade the item failed. The 25
       older runs were not re-checked on GitHub, since the previous audit covered
       them. PR #4352 (a85deba0, 12-24T10:09Z, from issue #4340) added that a
-      defect found by review or the gate is a friction. All four runs starting
-      after it held: session_013zxzeP6QHSohx3LBhf9v7a and
+      defect found by review or the gate is a friction. All four GitHub-checked runs starting after it held: session_013zxzeP6QHSohx3LBhf9v7a and
       session_013zxzeTBTze9HZ7nEdXHgQ4 logged their review catches, and the
       other two showed none to log. Four runs are a small sample, and the next
       audit should grade the item on a fuller window before anything more is

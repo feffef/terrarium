@@ -1128,7 +1128,7 @@ observations:
       existing issues may be the other five, making the count wrong rather than
       the list. Nothing earlier-dropped was refiled: all five keys come from a
       12-24 session. (4) Held. (5) The run read the 665-line digest, which step
-      3 requires; item and step still conflict. (6) Held: title and keyword
+      3 requires; item and step still conflict; no issue, as changing the checklist is the owner's call. (6) Held: title and keyword
       search found no open or not-planned duplicate. New silent failures, 12-24.
       #4372 says "32 of 103 cluster summaries" carry a "see:" list and calls 48
       the wrong figure. Parsing the YAML at f2d6d53bc (main at filing) gives 37
@@ -1151,6 +1151,5 @@ observations:
       rested on earlier digest lines; step 3 allows that for past worth, unbuilt
       and refuter drops. Grade stays routine. Idea: have check-clusters print
       the counts line with the dropped list, so step 7 pastes one block and
-      counts nothing by hand. This audit did not read session events, so digest
-      reading method and refuter briefs remain unverified. Next focus: refuter
+      counts nothing by hand. No session events were read, so refuter briefs stay unverified. Next focus: refuter
       briefs, figures in the newest Seedlings and code claims in older ones.
