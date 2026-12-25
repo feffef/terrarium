@@ -6,8 +6,8 @@ problem: >
   Plain rewrite, step numbers and rules kept; both failed rules now stand out.
   Chosen after the criterion-1 search subagent this run (instruction corpus,
   tracker issue bodies, Friction Ledger) ranked it first; fixes of 12-22 to 12-24
-  are barely tested, so read early Frictions with that in mind. SKILL.md: 139 lines
-  added, 168 lines removed.
+  are barely tested, so read early Frictions with that in mind. SKILL.md: 145 lines
+  added, 164 lines removed.
 territory:
   paths:
     - .agents/skills/audit-skills/SKILL.md
@@ -18,7 +18,7 @@ territory:
     - append-note
     - auditSummary
 opened: 2026-12-25
-proven: true
+proven: false
 check: >
   Damage is a major or blocker Friction where an audit filed a wrong or
   duplicate issue, edited a Skill or a watchFor, shipped an Inventory note or

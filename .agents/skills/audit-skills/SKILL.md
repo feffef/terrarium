@@ -65,10 +65,10 @@ dropped, and each idea is kept or dropped.
 These scorecard signals catch `close-session`'s missed invocations (ADR-0009
 uses them to decide whether to widen its reminder hook):
 
-- `orphanedSessions`: merged a PR or filed an issue within `orphanScan.since`
-  but never logged. File each the day it appears; older ones are not rescanned.
-  If `orphanScan.scanned` is false, report the check as inconclusive with its
-  `reason`, not as zero.
+- `orphanedSessions`: merged a PR or filed an issue, were updated within the
+  window (`orphanScan.since`), but never logged. File each the day it appears;
+  older ones are not rescanned. Read `orphanScan` first: if `scanned` is false,
+  report the check as inconclusive with its `reason`, not as zero.
 - `orphanSuppressionLog`: `[]` is healthy. A `misfile-cleanup` whose `path` is
   not plausibly that session's own log is a finding.
 - `humanPromptedClosures` and `manuallyRescuedClosures`: logged only after a
@@ -83,12 +83,13 @@ A verified finding becomes an issue only if it is **significant** (did real
 damage) or **repeated** (an earlier observation already records it). Otherwise it
 is a step 5 observation; a closure finding goes on `close-session`'s entry.
 
+First check the Skill a finding is about (not the one you audit) against
+`skills-lock.json`: a finding about an installed Skill is only ever an
+observation, never an issue or comment.
+
 **A repeated finding gets an issue or comment, or its note says why not** (such
 as "the Friction Ledger counts it"). Check every finding against earlier
 observations for this.
-
-A finding about an installed Skill (named in `skills-lock.json`) is only ever an
-observation, never an issue or comment.
 
 For each finding that clears the bar:
 
@@ -104,19 +105,22 @@ For each finding that clears the bar:
 
 Before posting, run
 `pnpm exec tsx .agents/skills/audit-skills/scripts/check-states.ts --text <body file>`
-and fix each issue or PR state that no longer matches GitHub (#1627, #1720).
+Every issue or PR state written must match GitHub now; reword a flag that
+misreads ordinary prose (#1627, #1720).
 
-Done when every finding is an issue, a comment or a step 5 observation.
+Done when every finding is an issue, a comment or a step 5 observation, and each
+repeated one left without an issue has its reason noted.
 
 ## 5. Tune the Inventory
 
-Do this in order. The first item covers **every** inventoried Skill, not only
-those in `behaviourChecks`.
+Grading covers **every** inventoried Skill, not only those in
+`behaviourChecks`.
 
 ### Grade and describe every Skill
 
 Read its `observations` and this window's `mentionedIn` and `humanInvokedIn`
-logs, then check its `importance`:
+logs (`humanInvokedIn` is a human reaching for it), then check its
+`importance`:
 
 - **essential**: broad; absence felt across many kinds of session (e.g.
   `log-session`, `domain-modeling`).
@@ -125,13 +129,14 @@ logs, then check its `importance`:
 - **specialist**: essential within one kind of work, even a rare one (e.g.
   `atlas-specimen`).
 - **supporting**: useful, but work proceeds without it.
-- **peripheral**: marginal or superseded.
+- **peripheral**: marginal or superseded; little pull even where it applied.
 
 Grading rules:
 
 - Grade on felt absence, not counts: where the Skill **caught** something or
   **skipping it cost** something. Installed Skills included.
-- A grade change needs 2 or more windowed sessions as evidence, cited by id.
+- A grade change, in either direction, needs 2 or more windowed sessions as
+  evidence, cited by id.
 - A Skill that runs another takes the credit (`grill-with-docs` runs
   `grilling`); grade the inner one on its standalone uses.
 - A missed invocation of an own Skill is a trigger problem (step 4), not a
@@ -150,7 +155,8 @@ Grading rules:
 ### Write notes
 
 `observations` hold 40 days. Append one for each behaviour-checked Skill and each
-grade or role change, finding, idea or clean check (name the runs covered).
+grade or role change, finding (say whether verified or unverified), idea or
+clean check (name the runs covered).
 
 - If the Skill has `watchFor`, open with one verdict per item (held, failed or
   couldn't tell). A failed item escalates under step 4; one already recorded as
@@ -158,11 +164,12 @@ grade or role change, finding, idea or clean check (name the runs covered).
 - Edit the subagent's draft into 300-500 words that a reader who has not seen the
   runs can follow: what runs did against what `SKILL.md` promises, what you read
   and could or couldn't verify, key evidence quoted with ids, and why the verdict,
-  grade or idea. Check every claim against what was verified.
+  grade or idea. Check its grade, importance and every claim against what was
+  verified.
 - End with the subagent's `Focus:` line as `Next focus: <text>`.
 - Pipe it to
   `pnpm exec tsx .agents/skills/audit-skills/scripts/append-note.ts <skill> --note -`
-  (optional `--summary`, `--role`).
+  (optional `--summary`, described below, and `--role`).
 - Then run
   `pnpm exec tsx .agents/skills/audit-skills/scripts/prune-observations.ts --scorecard <dir>/scorecard.json`.
   It removes old entries and flags wrong-length or missing notes.
@@ -170,9 +177,11 @@ grade or role change, finding, idea or clean check (name the runs covered).
 ### Summaries, costs, gaps and ideas
 
 - `auditSummary` (`--summary`) is for `behaviourChecks` Skills only; leave the
-  others so their date ages. It is two plain sentences (about 40 words, no ids,
-  jargon or unneeded counts) on how well the Skill does its `role`, weighing
-  repeated, verified findings from all observations above single ones.
+  others so their date ages. It is two plain sentences (about 40 words) drawing
+  on all the Skill's observations and this window's runs: how well it does what
+  its `role` says and where it falls short, weighing repeated, verified findings
+  above single or unverified ones. Use words a site reader knows: no ids or
+  jargon, and no counts unless one is the evidence.
 - Routine costs:
   `pnpm exec tsx scripts/session/prune-routine-runs.ts --append <dir>/usage.jsonl --scorecard <dir>/scorecard.json`.
 - Create an entry for a used Skill that lacks one (`category`:
@@ -191,8 +200,9 @@ If step 5 changed nothing, there is no PR. Otherwise run
 `pnpm exec tsx .agents/skills/audit-skills/scripts/check-states.ts` (it checks
 the diff), fix what it flags, and follow `docs/agents/pr-workflow.md`'s "Closing
 a scheduled run's PR". The diff touches only
-`layers/journal/content/current/skills/*.yml` and `routines/*.yml`; anything else
-means you leave the PR for a human.
+`layers/journal/content/current/skills/*.yml` and `routines/*.yml`, and every
+grade change cites its 2 or more sessions; anything else means you leave the PR
+open for a human.
 
 Invoke `close-session`, with step 3's results (`orphanScan` included) in the
 log's summary.

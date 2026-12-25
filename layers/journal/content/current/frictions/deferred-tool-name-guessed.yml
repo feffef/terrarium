@@ -2,8 +2,8 @@ name: deferred-tool-name-guessed
 surface: outside
 summary: Agents called a deferred tool under the wrong name or without loading its schema, and the call failed once.
 cause: "A deferred MCP tool (subscribe_pr_activity, Monitor) is called with a guessed prefix or before ToolSearch loads its schema; resolution is by fully-qualified name only (github-integration.md 'Resolving deferred tool names'). Signals: 'No such tool available', 'mcp__github__subscribe_pr_activity', 'without loading its schema'."
-status: on-trial
-ref: "Prune Trial opened 2026-12-22 (.agents/prune-trials/2026-12-22-github-integration-doc.yml): territory docs/agents/github-integration.md"
+status: open
+ref: "Prune Trial opened 2026-12-22 judged 2026-12-25: the cut held (0 of 31 sessions, was 2 of 112)"
 notes: |-
   2026-12-19 design: no change dropped: deferred-tool-guard.ts already covers Monitor/TaskCreate shapes; a hook cannot tell if the schema was loaded
 occurrences:
