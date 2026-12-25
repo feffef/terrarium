@@ -73,11 +73,11 @@ about the list, so don't re-dispatch it.
 **Scope and trust**
 - Impl agents never call `merge-pr.ts`, whatever the brief says, and neither run
   `close-session` nor spawn subagents (run any nested dispatch yourself). They
-  hand back a committed, green, unpushed branch. You push it
-  (`git -C <worktree> push origin HEAD:<branch>`), run `/code-review` on its
-  worktree as `pr-workflow.md` ("Review before opening the PR") says, resume the
-  agent for every fix, later ones included, push and review again; once clean,
-  open and land the PR.
+  hand back a committed, green, unpushed branch. You run `/code-review` on
+  its worktree with the args `verdict-line.ts --review-call` prints there
+  (`pr-workflow.md`, "Review before opening the PR"), resume the agent for every
+  fix, later ones included, and review again; once clean, push
+  (`git -C <worktree> push origin HEAD:<branch>`), open and land the PR.
 - A reply that must outlive your context (a pool, or a review others read):
   `pnpm exec tsx scripts/session/save-handback.ts <agent-id> <out>`, never
   retyped.

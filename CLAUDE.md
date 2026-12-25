@@ -38,9 +38,10 @@ once per session; read it whole if you can, since a rule can sit anywhere in it.
   `dispatch-subagents` Skill.
 - **Every subagent brief** implies these, whether or not it repeats them:
   give each count, id or attribution with its source (command or file:line) or
-  mark it unverified; write every file you create, scripts included, in a new
-  scratchpad folder of your own (`mktemp -d -p <scratchpad>`); a script that
-  imports repo packages goes in `.throwaway/<that folder's name>/` instead.
+  mark it unverified; write every file you create, scripts included, in a
+  scratchpad folder of your own (`mktemp -d -p <scratchpad>` unless the brief
+  names one); a script that imports repo packages goes in
+  `.throwaway/<that folder's name>/` instead.
 - **Before you debug a tool, push, network or permission error** that your
   diff doesn't explain: `docs/agents/environment-caveats.md`.
 

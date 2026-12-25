@@ -118,8 +118,8 @@ adds only its delta: what its diff is limited to, and what to do when something
 outside that scope rides in.
 
 1. Commit, then follow "Review before opening the PR".
-2. Push with retry and open **one gated PR** scoped to the Skill's own diff
-   (more only if its SKILL.md says so).
+2. Open **one gated PR** scoped to the Skill's own diff (more only if its
+   SKILL.md says so).
 3. Subscribe on open and land via this doc's recipe once green.
 4. If the gate is red, check it on `origin/main` before blaming your diff, and
    say in the PR body which it is. If main is red too, fix it in its own
