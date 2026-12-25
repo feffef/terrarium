@@ -26,6 +26,8 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
+- Keeping an old address working after its page moves: a redirect instead of a 404, temporary or permanent, and in-app navigation under payload rendering (the Journal's swept Digests; nearest "File routing", `nuxt-vue/30.file-routing.md`).
+- Where keyboard focus goes when the focused control disappears (the Blog's "Show all" button; nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
 - Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
 - Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
 
