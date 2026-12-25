@@ -4,8 +4,9 @@ summary: >-
 cause: >-
   A required doc (GLOSSARY, git-conventions, github-integration, issue-tracker, triage-labels, guards, …) was read through a cat, head or sed chain, often several docs in one call, and the output hit the tool's size cap or a head -N limit, so the rest was never seen; the truncation is easy to miss. Signals: "truncated at 30KB", "output went to a file", "head -300 cut it", "read only its first 2KB".
 surface: safe
-status: tracked
-ref: "#4377"
+status: accepted
+acceptedSeverity: moderate
+ref: "Issue #4377 is closed as not planned: the owner decided on 2026-12-25 (clear-backlog session_013zxzeNbWTmD617otNvHXCn) that nothing changes and accepts partial reads of required docs up to moderate."
 related:
   - entry: reviewer-coverage-thin
     rule: A reviewer or audit agent was handed more files than it could read.
@@ -14,6 +15,7 @@ related:
 notes: |-
   2026-12-25: reopened, a moderate occurrence is above the accepted minor.
   2026-12-25 survey: reopened; R8Wa (2026-12-24, moderate: harvest filed after reading only part of triage-labels.md through grep and issue-tracker.md through head) is above the accepted minor of #2633.
+  2026-12-25: owner changes no instructions, so #4377 closed as not planned (see ref); ceiling raised from minor (#2633) to moderate.
 fixes:
   - pr: 2448
     date: "2026-10-23"
