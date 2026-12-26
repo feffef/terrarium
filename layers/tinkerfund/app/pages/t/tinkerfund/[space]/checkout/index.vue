@@ -46,9 +46,6 @@ const entered = ref(query('code') ?? '')
 watch(() => query('code'), (code) => { entered.value = code ?? '' })
 const refusal = ref<string>()
 const placing = ref(false)
-function removeCode() {
-  choose({ code: undefined })
-}
 async function confirm() {
   const { refs, error } = place({ zone: zone.value, payment: payment.value, code: query('code') })
   refusal.value = error
@@ -157,7 +154,7 @@ useSeoMeta(tinkerfundSeo({ kind: 'private', space, title: 'Checkout' }))
           </ul>
           <p v-if="quote.code" class="applied">
             Code <b>{{ quote.code }}</b> applied
-            <button type="button" class="tf-link remove" @click="removeCode">Remove<span class="tf-sr"> code</span></button>
+            <button type="button" class="tf-link remove" @click="choose({ code: undefined })">Remove<span class="tf-sr"> code</span></button>
           </p>
           <form v-else class="code" @submit.prevent="choose({ code: entered.trim().toUpperCase() || undefined })">
             <label class="tf-label" for="tf-code">Discount code</label>
