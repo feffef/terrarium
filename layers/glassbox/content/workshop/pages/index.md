@@ -28,16 +28,17 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 - Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
 - Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
+- Giving an unattended agent's shell commands `/dev/null` as stdin, so a command that reads input can't hang (nearest "Claude Code hooks", `hooks/10.hooks.md`).
 
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file: test layout by speed and tenant, Try it) and a new *End-to-end tests* (the shared build, `setupL2()`, the smoke spec, fixtures, and their reasons and warnings), with its own Try it and Where next and end-to-end inbound links retargeted.
+- "Testing" (`verification/40.testing.md`, 1722 words): split into *Unit testing* (keeps the file and URL: test layout, Vitest, the current Try it) and a new *End-to-end testing* (`setup()` and the e2e config, the shared build, the Gate paragraph, their reasons and warnings), with its own opening, Try it and Where next, `teaches` divided and end-to-end inbound links retargeted.
 
 ### Waiting for owner decision
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 - *Scrollable regions* (`web-standards/32.scrollable-regions.md`): its Why bullet records that every code fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
-- *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's clickable row is a `<div role="button">` and not a `<button>` (its file only says the row holds links), so the page can't give that reason or the alternative. Only the owner can say why.
+- *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's digest row is a `<div role="button">` and not a `<button>`, so the page can't give that reason or the alternative. Only the owner can say why.
 
 ### Claims to check
 
