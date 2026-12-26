@@ -8,6 +8,8 @@ related:
     rule: That entry is the saved workflow prompt text being thin or wrong; here the builder shipped a defect that review caught.
   - entry: spec-reviewer-cannot-verify-builder-checks
     rule: That entry is a reviewer unable to confirm what the builder checked; here review found the change itself defective.
+notes: |-
+  2026-12-26 design: no change dropped: review caught all four before landing; no shared cause
 occurrences:
   - session: session_013zxzeNbWTmD617otNvHXCn
     date: "2026-12-25"

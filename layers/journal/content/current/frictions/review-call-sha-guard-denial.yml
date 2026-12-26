@@ -14,16 +14,6 @@ notes: |-
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
   2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
-  - session: session_013zxzeSxoFGYXmpKLDgQnFE
-    date: "2026-12-11"
-    severity: nit
-    description: "First code-review call was blocked by the sha guard because I passed only origin/main; verdict-line.ts is under scripts/github, not scripts/gate, so my first path guess also failed."
-    solution: "The digest Skill should name scripts/github/verdict-line.ts --review-call."
-  - session: session_013zxzeNpP7YraU53dpGuSCD
-    date: "2026-12-11"
-    severity: nit
-    description: "First code-review call used args without the head sha; the review-call sha guard denied it and I re-ran verdict-line --review-call."
-    solution: "Run verdict-line.ts --review-call before invoking code-review, as pr-workflow step 3 says."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit

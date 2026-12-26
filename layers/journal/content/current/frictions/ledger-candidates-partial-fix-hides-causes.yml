@@ -2,7 +2,7 @@ name: ledger-candidates-partial-fix-hides-causes
 surface: safe
 summary: "Recording a partial fix on a Friction Ledger entry hid the entry's other causes from the candidates list. see: survey-label-and-ledger-errors; frictions-to-fixes-briefs-mismatch."
 cause: "prune-friction-ledger.ts candidateLabels() treats any recorded fix as covering the whole entry: with no occurrence after the latest fix, the entry is not listed as a candidate, though the fix reached only one of its causes. Signals: 'partial fix', '--candidates', 'hid the other causes'."
-status: open
+status: tracked
 related:
   - entry: survey-label-and-ledger-errors
     rule: That entry is the survey agent mislabelling; here the candidates script itself hides an entry.

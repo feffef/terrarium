@@ -24,11 +24,6 @@ fixes:
     date: "2026-12-20"
     summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeR4AtQszpWhSZJcxgJ
-    date: "2026-12-11"
-    severity: minor
-    description: "The step 9 fact-check needed three dispatches because each fix to the post changed its blob, forcing a re-check."
-    solution: "Batch the checker's, reviewers' and blind reader's wording fixes into one edit before the final re-check."
   - session: session_013zxzeRMpnNj3N7MphNMFiH
     date: "2026-12-13"
     severity: minor

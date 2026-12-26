@@ -10,6 +10,7 @@ notes: |-
   2026-12-04 survey: issue #3878 closed not planned 2026-12-03: the owner keeps merge-pr.ts's Reviewed: rule exact and accepts the re-review cost of a clean main merge into a reviewed PR.
   2026-12-26: reopened, a moderate occurrence is above the accepted minor.
   2026-12-26 survey: Niwg (2026-12-25) is moderate, above the accepted minor: two curate PRs from one session, both waiting for the owner, conflicted on adjacent memory-page lines (same cause as the stored XNSZZA and nnCs1U cases). Set back to open.
+  2026-12-26 design: no change dropped: conflicts hit both Stale-or-missing and Soft decisions; blank-line separation fixes neither reliably; Skill already recovers
 occurrences:
   - session: session_013zxzePjrYQaTRmHUNgtpMM
     date: "2026-12-22"

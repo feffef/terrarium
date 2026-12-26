@@ -54,11 +54,6 @@ fixes:
     date: "2026-12-08"
     summary: "Survey brief reads GitHub with gh api instead of the retired ToolSearch tools and names the session id field."
 occurrences:
-  - session: session_013zxzeRXoJR1DNok39rhb8G
-    date: "2026-12-11"
-    severity: nit
-    description: "Survey brief makes me read layers/journal/GLOSSARY.md (website text) in full before any ledger write; it added nothing to the survey, and the survey agent hit the same cost."
-    solution: "Drop the glossary read from the survey step of frictions-to-fixes, or name the one term it needs."
   - session: session_013zxzeP6patWtWDz2oboPDS
     date: "2026-12-14"
     severity: minor

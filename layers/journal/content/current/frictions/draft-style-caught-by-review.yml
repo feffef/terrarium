@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeSxoFGYXmpKLDgQnFE
-    date: "2026-12-11"
-    severity: minor
-    description: "The digest Skill's wording rules (no cadence word, no project names) were not applied in my first draft; the fact-check and Standards review caught \"weekly\", \"scheduled\" and Skill Inventory, costing two extra commits."
-    solution: "Keep a short banned-word checklist next to the template in the digest Skill, or have a script lint the page."
   - session: session_013zxzeQacwUeMDzHTsh4mR2
     date: "2026-12-18"
     severity: nit

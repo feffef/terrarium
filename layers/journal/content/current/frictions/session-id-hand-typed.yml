@@ -3,9 +3,6 @@ surface: guard-or-hook
 summary: Agents typed or guessed their own session id and got it wrong.
 cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session."
 status: open
-related:
-  - entry: github-body-unchecked-value
-    rule: The unchecked value is a path, commit or phrase, not the session id.
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
   2026-12-14 design: log-id check in append-note or gate dropped: every content-side slip was caught before commit; deleted logs would break a strict check
@@ -13,16 +10,6 @@ notes: |-
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
   2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
-  - session: session_013zxzeRXoJR1DNok39rhb8G
-    date: "2026-12-11"
-    severity: nit
-    description: "I typed the session id from memory into a commit message file and got one letter wrong; I caught it before committing by comparing against the system reminder."
-    solution: "Copy the Claude-Session line from the attribution reminder verbatim."
-  - session: session_013zxzeS7yN2WgTfVpQANPH4
-    date: "2026-12-11"
-    severity: nit
-    description: "Hand-typed the Claude-Session trailer first with a typo, caught only because I re-read the message before the next commit."
-    solution: "Copy the trailer from the template, or let the commit-msg hook add it, which it does."
   - session: session_013zxzeNYMxbGeUzBaycGsiX
     date: "2026-12-12"
     severity: nit

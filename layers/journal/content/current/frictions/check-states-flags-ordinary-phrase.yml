@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSafjMGBKi5C9SRhWj
-    date: "2026-12-11"
-    severity: nit
-    description: "check-states.ts flagged ordinary prose in the issue body (#3892 under an open trial) as a state claim, costing one reword."
-    solution: "Known repeat; state-claim check could skip words that describe a trial or Skill rather than the issue."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit

@@ -22,11 +22,6 @@ fixes:
     date: "2026-12-24"
     summary: "audit-skills append-note.ts adds a missing auditSummary and prune-observations --scorecard lists checked Skills with no note (#4344)."
 occurrences:
-  - session: session_013zxzeS4bDjXEodLw3g5pqK
-    date: "2026-12-11"
-    severity: minor
-    description: "Evidence for unbuilt tests needed many hand-written greps across Tenant code; no script answers whether a symbol or sentence exists."
-    solution: "Already tracked as skill-step-hand-scripted in the Friction Ledger."
   - session: session_013zxzePRCsM2AbasUFMRhW5
     date: "2026-12-12"
     severity: minor

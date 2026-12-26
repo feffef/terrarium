@@ -19,11 +19,6 @@ fixes:
     date: "2026-12-12"
     summary: "rules() in clear-backlog-build.js no longer claims a guard refuses chained Bash calls (no such guard exists)"
 occurrences:
-  - session: session_013zxzeNv9t6fDBdLPdwV86h
-    date: "2026-12-11"
-    severity: minor
-    description: "Retro, builder (agent claim, unverified): clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs, yet a multi-statement call ran unrefused, so enforcement is unclear; its wrap-width awk counts the diff's leading plus, costing two edit rounds; rules() does not mention re-stamping ADR rules with validate-adr-rules --write after an ADR edit."
-    solution: "In clear-backlog-build.js rules(), use awk 'length>82 && /^\\+[^+]/' for the wrap check and add the --write re-stamp note after an ADR edit."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: nit

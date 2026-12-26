@@ -22,16 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeNv9t6fDBdLPdwV86h
-    date: "2026-12-11"
-    severity: nit
-    description: "The provenance guard blocked `gh api -F body=@$S/pr1.md` because the path came from a shell variable; I had to retype the literal path."
-    solution: "Document in github-integration.md that the body path must be a literal, not a variable."
-  - session: session_013zxzeQws8WXDrp6pWb3rSz
-    date: "2026-12-11"
-    severity: nit
-    description: "First gh api issue call was blocked by the provenance guard because body path came from a shell variable; retried with a literal absolute path."
-    solution: "visitor-loop SKILL.md step 4 could say to use literal absolute -F body=@path."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit
