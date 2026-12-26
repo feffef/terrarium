@@ -181,7 +181,8 @@ describe('midden Tenant', async () => {
     }
   })
 
-  // Tap-target height (WCAG 2.5.8) without overgrowing; per line, as they wrap (#4396).
+  // Tap-target height (WCAG 2.5.8), measured per line as the links wrap (#4396).
+  // The upper bound: report-prose padding must not reach them (#4058).
   it('keeps each line of a find provenance link 24 to 32px tall on a phone', async () => {
     const page = await createPage()
     try {

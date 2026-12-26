@@ -201,7 +201,6 @@ const stampStyle = computed(() => {
 
 .midden-find__prov {
   margin: 0.5rem 0 0;
-  line-height: 1.9;
   color: var(--midden-faint);
   /* A record fact is one unbreakable token (a file name, a branch); on a narrow
      column it must wrap inside itself rather than widen the slip. */
@@ -261,7 +260,9 @@ const stampStyle = computed(() => {
 .midden-find__remains a, .midden-find__prov a {
   overflow-wrap: anywhere;
   color: var(--midden-muted);
-  text-decoration: underline 1px var(--midden-rule);
+  /* Thickness stays out of the shorthand: Safari before 26.2 drops it whole. */
+  text-decoration: underline var(--midden-rule);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   padding-block: 4px;
 }
