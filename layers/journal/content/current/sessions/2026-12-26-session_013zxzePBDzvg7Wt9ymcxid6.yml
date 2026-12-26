@@ -1,14 +1,16 @@
 schemaVersion: 1
 session: session_013zxzePBDzvg7Wt9ymcxid6
 startedAt: 2026-12-26T02:07:00Z
-endedAt: 2026-12-26T02:30:13Z
+endedAt: 2026-12-26T02:34:41Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run
 status: in-review
-outcome: Friction Ledger PR open; fix builds in flight
+outcome: Friction Ledger and fix PRs open, awaiting CI
 summary: "Scheduled Routine run, all agent-initiated: surveyed the window since 2026-12-23, updated the Friction Ledger, filed two regression issues (4406, 4407) and one guard issue (4408), and dispatched two fix builds (brace-list shell reads; two Skill doc sentences). Ledger PR 4409 is open; fix PRs not yet opened."
 prs:
   - "4409"
+  - "4410"
+  - "4411"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -73,20 +75,19 @@ frictions:
   - description: Filed issue 4406 naming only the newest session though the Skill asks every session and severity; review caught it.
     solution: List each session when filing.
     severity: nit
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a2f7cd910f1fd1b83, /home/user/terrarium/.claude/worktrees/agent-ad34523085f55ab8a"
-    solution: Push each, or remove it if its work is meant to be dropped.
-    severity: minor
-durationSec: 1392
+durationSec: 1661
 models:
-  claude-sonnet-5-6: 90
+  claude-sonnet-5-6: 143
 toolCounts:
-  Skill: 4
-  Bash: 35
-  Agent: 6
-  Write: 2
+  Skill: 9
+  Bash: 56
+  Agent: 9
+  Write: 5
   ToolSearch: 2
-  SendMessage: 1
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  SendMessage: 2
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  ReadNotifications: 1
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
   - .agents/skills/glassbox-update/SKILL.md
   - .agents/skills/frictions-to-fixes/survey-brief.md
@@ -171,15 +172,14 @@ adrHints:
     readAfter: true
     by: subagent
 docsReadBySubagents:
-  - .agents/skills/frictions-to-fixes/SKILL.md
   - .agents/skills/prune-trial/SKILL.md
   - .agents/skills/glassbox-update/SKILL.md
   - .agents/skills/glassbox-lesson/writing-pages.md
   - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/skills/audit-docs/SKILL.md
   - docs/adr/0005-skill-model.md
   - docs/adr/0027-prune-trials.md
   - docs/adr/0015-audit-skills-and-conditional-importance.md
-  - .agents/skills/audit-docs/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -436,45 +436,103 @@ ruleUse:
         via: native
         trigger: docs/adr/0005-skill-model.md
     reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey and screen window Frictions
     durationSec: 562
     toolCalls: 37
     modelCalls: 22
-    tokenShare: 21.9
+    tokenShare: 16.1
   - type: general-purpose
     task: Design fixes for friction picks
     durationSec: 177
     toolCalls: 32
     modelCalls: 19
-    tokenShare: 17.7
+    tokenShare: 13
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 296
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 7.9
+    tokenShare: 5.8
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 311
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 9.2
+    tokenShare: 6.8
   - type: general-purpose
     task: Build brace-list shell-read fix
     model: sonnet
-    durationSec: 438
-    toolCalls: 11
-    modelCalls: 7
-    tokenShare: 3.8
+    durationSec: 801
+    toolCalls: 12
+    modelCalls: 8
+    tokenShare: 4.5
   - type: general-purpose
     task: Build doc fixes branch
     model: sonnet
-    durationSec: 628
-    toolCalls: 27
-    modelCalls: 12
-    tokenShare: 7.2
+    durationSec: 905
+    toolCalls: 32
+    modelCalls: 16
+    tokenShare: 6.6
+  - type: general-purpose
+    task: Review shell-read brace fix
+    durationSec: 854
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 4
+  - type: general-purpose
+    task: Review doc fixes branch
+    durationSec: 843
+    toolCalls: 9
+    modelCalls: 6
+    tokenShare: 4.2
+  - type: general-purpose
+    task: Review two-line Skill follow-up
+    model: sonnet
+    durationSec: 988
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 1.5
 gitBranch: claude/eager-ptolemy-ehr238
 entrypoint: remote_trigger
 cliVersion: 2.1.358
