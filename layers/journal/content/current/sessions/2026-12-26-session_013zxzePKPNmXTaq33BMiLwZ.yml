@@ -1,27 +1,52 @@
 schemaVersion: 1
 session: session_013zxzePKPNmXTaq33BMiLwZ
 startedAt: 2026-12-26T23:08:33Z
-endedAt: 2026-12-26T23:24:06Z
+endedAt: 2026-12-26T23:46:03Z
 kind: interactive
-goal: Compare scheduled jobs on Sonnet 5.6 and 5.5
-status: completed
-outcome: Found where the extra cost and work came from, with options to cut both; one job's model switch is left to the owner
-summary: "The owner asked for two agents: one to compare the cost and behavior of the scheduled Routines before and after their move to Sonnet 5.6, one to research published differences from Sonnet 5.5. They then asked for an Opus agent to find out why more issues and work appeared without more input from them. All of it was human-instructed and nothing in the repo changed. The nine switched Routines cost about twice as much a day, and more work explains part of that. Routines on 5.6 did file more issues, mostly valid ones from visitor-loop. But over half of the extra commits came from clear-backlog runs the owner started: six logged since the switch, as many as in the two weeks before. Savings suggested: audit-skills less often, fewer new Glass Box lessons, larger and rarer backlog runs. The owner approved switching /harvest to 5.6, but the tool refuses to edit a Routine an agent did not create, so that is left to the owner. No PR."
-prs: []
+goal: Compare scheduled jobs on Sonnet 5.6 and 5.5, and cut the issues they file
+status: in-review
+outcome: "Comparison delivered; a stricter bar for filing issues is in PR #4439, waiting for the owner"
+summary: "The owner asked for two agents to compare the scheduled Routines before and after their move to Sonnet 5.6, then for an Opus agent to find out why more issues and work appeared. The nine switched Routines cost about twice as much a day, and more work explains part of that. Routines on 5.6 filed more issues, and over half of the extra commits came from clear-backlog runs. I first read those runs as extra owner input; the owner corrected that they run it because so many issues arrive, so the advice moved to filing fewer. On the owner's request, PR #4439 makes frictions-to-fixes file a regression only after one major or two moderate Frictions since the fix, and makes audit-skills record observations first and file only a problem that persists. The number of three runs and the reworded checklist item were my choices and are flagged for the owner. Issue #4435, also requested, checks /harvest after three days on 5.6; the owner switches that Routine themselves, since agents cannot edit it."
+prs:
+  - "4439"
 docsRead:
   - path: .agents/skills/audit-skills/SKILL.md
-    reason: (no reason given)
+    reason: (read before editing)
   - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (read before editing)
+  - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
     reason: (no reason given)
-  - path: docs/agents/git-conventions.md
-    reason: (no reason given)
-  - path: .agents/skills/audit-docs/SKILL.md
-    reason: (no reason given)
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: docs/adr/0015-audit-skills-and-conditional-importance.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/brief.md
+    reason: (read before editing)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: docs/adr/0004-objective-safety-gate.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
   - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: docs/diagrams/interactive-map/spec.md
+    reason: (read before editing)
+  - path: docs/adr/0009-session-logs-commit-directly-to-main.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-docs/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/inspect-session/SKILL.md
     reason: (no reason given)
@@ -30,10 +55,6 @@ docsRead:
   - path: .agents/skills/visitor-loop/visitor-brief.md
     reason: (no reason given)
   - path: .agents/skills/visitor-loop/decisions.md
-    reason: (no reason given)
-  - path: .agents/skills/frictions-to-fixes/SKILL.md
-    reason: (no reason given)
-  - path: .agents/skills/frictions-to-fixes/survey-brief.md
     reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
@@ -44,6 +65,8 @@ skillsUsed:
     reason: Session closure
   - name: log-session
     reason: to write this log
+  - name: code-review
+    reason: three rounds on the PR's diff
   - name: claude-api
     reason: (no reason given)
 frictions:
@@ -56,34 +79,68 @@ frictions:
   - description: Ran git fetch without first reading docs/agents/git-conventions.md, which CLAUDE.md requires; a hook pointed it out afterwards.
     solution: Have the hint fire before the first git fetch, not after it.
     severity: nit
-durationSec: 932
+  - description: Presented the owner's extra clear-backlog runs as more owner input and advised fewer runs; the owner had to point out that the issue inflow causes them.
+    solution: Before calling an activity a separate cause, check whether another finding in the same analysis triggers it.
+    severity: minor
+  - description: Asked the owner to waive a Prune Trial before reading its file; it covered only survey-brief.md, not the text to change.
+    solution: Read the trial file's territory before asking for a waiver.
+    severity: nit
+  - description: Review found the first audit-skills bar could clear by re-reading the same runs in the 7-day window, with no recurrence.
+    solution: Walk a new filing rule through two consecutive daily runs before committing it, as CLAUDE.md asks.
+    severity: minor
+  - description: Review found the regression bar needed a hand count that could miscount a merge day; the ledger script now prints the count.
+    solution: Have a script print any number a Skill's rule decides on.
+    severity: nit
+  - description: Review found docs/diagrams/interactive-map/spec.md still stated the old audit-skills filing rule; my grep had not covered docs/diagrams.
+    solution: Grep the whole repo for a changed rule, not chosen folders.
+    severity: nit
+  - description: Edited a Journal Skill Inventory entry without reading layers/journal/GLOSSARY.md, which the tenant-glossary rule requires.
+    solution: Read the glossary when the rule loads, before the first edit in the layer.
+    severity: nit
+durationSec: 2250
 models:
-  claude-opus-5-6: 43
+  claude-opus-5-6: 129
 toolCounts:
-  Skill: 4
+  Skill: 8
   mcp__claude-code-remote__list_triggers: 1
-  Bash: 8
-  Agent: 3
-  ToolSearch: 1
+  Bash: 46
+  Agent: 9
+  ToolSearch: 2
   SendMessage: 2
   mcp__claude-code-remote__update_trigger: 1
+  mcp__claude-code-remote__get_trigger: 1
+  TaskStop: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/skills/audit-skills/SKILL.md
+  - .agents/skills/audit-skills/brief.md
+  - .agents/skills/frictions-to-fixes/SKILL.md
+  - .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
+  - .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
+  - docs/diagrams/interactive-map/spec.md
+  - layers/journal/content/current/skills/audit-skills.yml
+  - .agents/prune-trials/2026-12-25-audit-skills.yml
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0004-human-merge.md
+  - .claude/rules/adr-0015.md
+  - .claude/rules/adr-0027.md
+  - .claude/rules/adr-0009.md
 docsReadBySubagents:
-  - docs/agents/github-integration.md
-  - docs/agents/git-conventions.md
+  - docs/adr/0009-session-logs-commit-directly-to-main.md
+  - .agents/skills/writing-for-agents/SKILL.md
+  - layers/journal/GLOSSARY.md
+  - .agents/skills/prune-trial/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
-  - docs/agents/pr-workflow.md
-  - docs/agents/triage-labels.md
   - .agents/skills/inspect-session/SKILL.md
   - .agents/skills/visitor-loop/SKILL.md
   - .agents/skills/visitor-loop/visitor-brief.md
   - .agents/skills/visitor-loop/decisions.md
-  - .agents/skills/frictions-to-fixes/SKILL.md
-  - .agents/skills/frictions-to-fixes/survey-brief.md
 ruleUse:
   - by: main
     answered: true
@@ -99,37 +156,70 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: hint
       - rule: .claude/rules/adr-0005.md
-        via: hint
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
       - rule: .claude/rules/adr-0015.md
-        via: hint
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
       - rule: .claude/rules/adr-0027.md
-        via: hint
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
       - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
         via: hint
     reported:
       - path: .claude/rules/adr-0027.md
         value: steered
-        why: no rewording advised for trial-covered audit-skills
+        why: recorded the waiver; left the survey brief alone
       - path: .claude/rules/adr-0005.md
-        value: steered
-        why: cadence advice targets the Routine, not Skill
+        value: in-scope
       - path: .claude/rules/adr-0009.md
         value: duplicate
         why: "skill: close-session says the same"
       - path: .claude/rules/adr-0004.md
-        value: unrelated
+        value: steered
+        why: gate and review before PR; human merges
       - path: .claude/rules/adr-0003.md
-        value: unrelated
+        value: in-scope
       - path: .claude/rules/adr-0017.md
-        value: unrelated
+        value: steered
+        why: header on issue, PR and verdict
       - path: .claude/rules/adr-0004-human-merge.md
         value: unrelated
       - path: .claude/rules/adr-0015.md
-        value: unrelated
+        value: steered
+        why: kept role free of ids
       - path: .claude/rules/guards.md
         value: unrelated
       - path: .agents/skills/audit-skills/SKILL.md
       - path: .agents/skills/glassbox-curate/SKILL.md
+      - path: .claude/rules/tenant-glossary.md
+        value: missed
+        why: "skipped: edited an Inventory entry without the glossary"
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/adr/0027-prune-trials.md
   - by: general-purpose
     subagent: 0
     answered: false
@@ -207,6 +297,88 @@ ruleUse:
       - rule: .claude/rules/adr-0028.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Compare routine costs and behavior
@@ -214,20 +386,56 @@ subagents:
     durationSec: 290
     toolCalls: 169
     modelCalls: 19
-    tokenShare: 37.4
+    tokenShare: 20.3
   - type: general-purpose
     task: Research Sonnet 5.6 vs 5.5
     durationSec: 246
     toolCalls: 54
     modelCalls: 11
-    tokenShare: 23.7
+    tokenShare: 12.9
   - type: general-purpose
     task: Trace where the extra work came from
     model: opus
     durationSec: 805
     toolCalls: 32
     modelCalls: 18
-    tokenShare: 21.5
+    tokenShare: 11.7
+  - type: general-purpose
+    task: Standards review of filing-bar change
+    durationSec: 1637
+    toolCalls: 14
+    modelCalls: 6
+    tokenShare: 5
+  - type: general-purpose
+    task: Spec review of filing-bar change
+    durationSec: 1649
+    toolCalls: 16
+    modelCalls: 6
+    tokenShare: 4.9
+  - type: general-purpose
+    task: Standards re-review of the fixes
+    durationSec: 1787
+    toolCalls: 10
+    modelCalls: 6
+    tokenShare: 3.1
+  - type: general-purpose
+    task: Spec re-review of the fixes
+    durationSec: 1803
+    toolCalls: 12
+    modelCalls: 7
+    tokenShare: 4.2
+  - type: general-purpose
+    task: Standards review of wording follow-up
+    durationSec: 1870
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 3
+  - type: general-purpose
+    task: Spec review of wording follow-up
+    durationSec: 1869
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 2.5
 gitBranch: claude/optimistic-newton-nmmmnu
 entrypoint: remote_mobile
 cliVersion: 2.1.358
