@@ -10,7 +10,7 @@
 // (#526), and Gate A/B judgment calls stay with the running agent.
 //
 // PR and branch candidates are not this script's job — they live on GitHub,
-// not in git, so the Skill sweeps them via the GitHub MCP tools.
+// not in git, so the Skill sweeps them on GitHub.
 //
 // Usage:  tsx .agents/skills/midden-survey/scripts/midden-survey.ts [--since YYYY-MM-DD]
 //   Prints the JSON report. Refuses to run on a shallow clone: a grafted

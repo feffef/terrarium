@@ -124,7 +124,7 @@ procedure lives in `.agents/skills/midden-catalogue/`.
   both renderers so they cannot drift.
 - **`.agents/skills/midden-survey/`** — the survey Skill that mechanizes
   candidate *discovery* (deleted files, dropped dependencies and closed-unmerged
-  PRs via its `scripts/`; branches via the GitHub tools) and
+  PRs via its `scripts/`; branches via `gh api`) and
   files a survey-report issue. The inclusion bar above is the judgment it applies;
   everything curatorial is left to the catalogue Skill below.
 - **`.agents/skills/midden-catalogue/`** — the catalogue Skill: turns a
