@@ -48,6 +48,23 @@ describe('crediting from output', () => {
   })
 })
 
+describe('a brace list under a command whose output quotes docs', () => {
+  const docs = ['a', 'b'].map((n) => ({ path: `docs/agents/${n}.md`, text: `Only doc ${n} says this particular thing, at length.` }))
+  const run = (arg: string) =>
+    scanShellReadsByOutput(
+      [{ command: `git log -3; cat ${arg}`, output: docs.map((d) => d.text).join('\n') }],
+      buildDocLineIndex(docs),
+    ).paths
+
+  it('credits every doc the list names', () => {
+    expect(run('docs/agents/{a,b}.md')).toEqual(['docs/agents/a.md', 'docs/agents/b.md'])
+  })
+
+  it('leaves a quoted brace pattern unexpanded', () => {
+    expect(run("'docs/agents/{a,b}.md'")).toEqual([])
+  })
+})
+
 describe('what counts as distinctive', () => {
   const shared = 'This sentence is long enough and appears in two different docs.'
   const docs = [
