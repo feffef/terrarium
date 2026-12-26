@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePKPNmXTaq33BMiLwZ
 startedAt: 2026-12-26T23:08:33Z
-endedAt: 2026-12-26T23:15:52Z
+endedAt: 2026-12-26T23:24:06Z
 kind: interactive
 goal: Compare scheduled jobs on Sonnet 5.6 and 5.5
 status: completed
-outcome: Comparison delivered with cost-cutting options; one job still needs its model switched by the owner
-summary: "The owner asked for two agents: one to compare the cost and behavior of the scheduled Routines before and after their move to Sonnet 5.6, one to research published differences from Sonnet 5.5. They then said the goal was to decide on instruction changes and cost cuts. All of it was human-instructed and nothing in the repo changed. The nine switched Routines cost about twice as much a day, but more work on those days explains part of it, and 4 to 5 runs each is too few to size the model's share. No instruction was clearly misread by 5.6 only. The main savings found are running audit-skills less often and limiting glassbox-curate to one focus per run. The owner approved switching /harvest to 5.6, but the tool refuses to edit a Routine an agent did not create, so that is left to the owner. No PR."
+outcome: Found where the extra cost and work came from, with options to cut both; one job's model switch is left to the owner
+summary: "The owner asked for two agents: one to compare the cost and behavior of the scheduled Routines before and after their move to Sonnet 5.6, one to research published differences from Sonnet 5.5. They then asked for an Opus agent to find out why more issues and work appeared without more input from them. All of it was human-instructed and nothing in the repo changed. The nine switched Routines cost about twice as much a day, and more work explains part of that. Routines on 5.6 did file more issues, mostly valid ones from visitor-loop. But over half of the extra commits came from clear-backlog runs the owner started: six logged since the switch, as many as in the two weeks before. Savings suggested: audit-skills less often, fewer new Glass Box lessons, larger and rarer backlog runs. The owner approved switching /harvest to 5.6, but the tool refuses to edit a Routine an agent did not create, so that is left to the owner. No PR."
 prs: []
 docsRead:
   - path: .agents/skills/audit-skills/SKILL.md
@@ -20,6 +20,20 @@ docsRead:
   - path: .agents/skills/audit-docs/SKILL.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/inspect-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
     reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
@@ -39,14 +53,17 @@ frictions:
   - description: Reviewed Routines across the Platform without first reading the overview layers/glassbox/content/guide/pages/index.md, which CLAUDE.md requires for cross-cutting reviews.
     solution: Read it when the request spans several Routines, before writing the subagent briefs.
     severity: nit
-durationSec: 439
+  - description: Ran git fetch without first reading docs/agents/git-conventions.md, which CLAUDE.md requires; a hook pointed it out afterwards.
+    solution: Have the hint fire before the first git fetch, not after it.
+    severity: nit
+durationSec: 932
 models:
-  claude-opus-5-6: 33
+  claude-opus-5-6: 43
 toolCounts:
   Skill: 4
   mcp__claude-code-remote__list_triggers: 1
-  Bash: 6
-  Agent: 2
+  Bash: 8
+  Agent: 3
   ToolSearch: 1
   SendMessage: 2
   mcp__claude-code-remote__update_trigger: 1
@@ -60,6 +77,13 @@ docsReadBySubagents:
   - docs/agents/git-conventions.md
   - .agents/skills/audit-docs/SKILL.md
   - docs/agents/pr-workflow.md
+  - docs/agents/triage-labels.md
+  - .agents/skills/inspect-session/SKILL.md
+  - .agents/skills/visitor-loop/SKILL.md
+  - .agents/skills/visitor-loop/visitor-brief.md
+  - .agents/skills/visitor-loop/decisions.md
+  - .agents/skills/frictions-to-fixes/SKILL.md
+  - .agents/skills/frictions-to-fixes/survey-brief.md
 ruleUse:
   - by: main
     answered: true
@@ -158,6 +182,31 @@ ruleUse:
       - rule: .claude/rules/adr-0027.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Compare routine costs and behavior
@@ -165,13 +214,20 @@ subagents:
     durationSec: 290
     toolCalls: 169
     modelCalls: 19
-    tokenShare: 50.1
+    tokenShare: 37.4
   - type: general-purpose
     task: Research Sonnet 5.6 vs 5.5
     durationSec: 246
     toolCalls: 54
     modelCalls: 11
-    tokenShare: 31.8
+    tokenShare: 23.7
+  - type: general-purpose
+    task: Trace where the extra work came from
+    model: opus
+    durationSec: 805
+    toolCalls: 32
+    modelCalls: 18
+    tokenShare: 21.5
 gitBranch: claude/optimistic-newton-nmmmnu
 entrypoint: remote_mobile
 cliVersion: 2.1.358
