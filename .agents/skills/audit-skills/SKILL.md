@@ -82,10 +82,11 @@ cleared.
 Every verified finding is first a step 5 observation; a closure finding goes on
 `close-session`'s entry. It becomes an issue only once it **clearly persists**:
 
-- an earlier observation records it, and a run that started after that
+- an earlier observation records it, and a run from a later day than that
   observation shows it again; and
 - at least three different runs (sessions, for a closure finding) show it, all
-  started after its latest fix landed (`git log origin/main` on the Skill).
+  started after its latest fix, if any, landed (`git log origin/main` on the
+  Skill and the scripts or hooks it relies on).
 
 Damage done by one run stays an observation; say in it what needs repair.
 

@@ -48,8 +48,8 @@ or "stale: <replacement>", within the `role` limits in
 Report every new finding labelled silent failure or missed invocation, with
 its session ids, quoted evidence, what the Skill promised against what
 happened, and your best guess at why. Report a repeat of a known observation
-in one line with the id and start date of every run that showed it, earlier
-notes' included, and the date of its latest fix, if any.
+in one line with the id and start time of every run that showed it, earlier
+notes' included, and when its latest fix, if any, landed.
 
 Then raise exactly one **idea**: a concrete change that would make this Skill
 do its job better or more simply (a wording fix, a script, a guard, a cut), with
