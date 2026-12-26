@@ -66,8 +66,8 @@ These scorecard signals catch `close-session`'s missed invocations (ADR-0009
 uses them to decide whether to widen its reminder hook):
 
 - `orphanedSessions`: sessions updated within the window (`orphanScan.since`)
-  that merged a PR or filed an issue but never logged. File each the day it appears;
-  older ones are not rescanned. Read `orphanScan` first: if `scanned` is false,
+  that merged a PR or filed an issue but never logged. Record each the day it
+  appears; older ones are not rescanned. Read `orphanScan` first: if `scanned` is false,
   report the check as inconclusive with its `reason`, not as zero.
 - `orphanSuppressionLog`: `[]` is healthy. A `misfile-cleanup` whose `path` is
   not plausibly that session's own log is a finding.
@@ -79,18 +79,24 @@ cleared.
 
 ## 4. Escalate what matters
 
-A verified finding becomes an issue only if it is **significant** (did real
-damage) or **repeated** (an earlier observation already records it). Otherwise it
-is a step 5 observation; a closure finding goes on `close-session`'s entry.
+Every verified finding is first a step 5 observation; a closure finding goes on
+`close-session`'s entry. It becomes an issue only once it **clearly persists**:
+
+- an earlier audit's observation already records the same problem, and
+- three or more different runs show it (for a closure finding, sessions),
+  counting only runs that started after the latest fix for it landed.
+
+Count runs, not notes: the 7-day window shows consecutive audits the same run.
+Damage done by one run is still an observation; say in it what needs repair.
 
 First check the Skill a finding is about (not the one you audit) against
 `skills-lock.json`: a finding about an installed Skill is only ever an
 observation, never an issue or comment.
 
-**A repeated finding on our own Skill or a closure gets an issue or comment, or
-its note says why not** (such
-as "the Friction Ledger counts it"). Check every finding against earlier
-observations for this.
+**A finding on our own Skill or a closure that clears the bar gets an issue or
+comment, or its note says why not** (such as "the Friction Ledger counts it").
+Check every finding against earlier observations for this. A repeat below the bar
+needs only its note, with the ids of the runs that showed it.
 
 For each finding that clears the bar:
 
@@ -109,8 +115,8 @@ Before posting, run
 Every issue or PR state written must match GitHub now; reword a flag that
 misreads ordinary prose (#1627, #1720).
 
-Done when every finding is an issue, a comment or a step 5 observation, and each
-repeated one left without an issue has its reason noted.
+Done when every finding is a step 5 observation, and each one that clears the bar
+is also an issue or a comment, or has its reason noted.
 
 ## 5. Tune the Inventory
 
@@ -160,9 +166,8 @@ grade or role change, finding (say whether verified or unverified), idea or
 clean check (name the runs covered).
 
 - If the subagent graded `watchFor` items, open with one verdict per item (held,
-  failed or couldn't tell). A failed item escalates under step 4; one already
-  recorded as failed is repeated. Suggest retiring an item, as the Skill's idea,
-  when it held in every run it was graded on across the window.
+  failed or couldn't tell). A failed item is a finding under step 4's bar.
+  Suggest retiring an item, as the Skill's idea, when it held in every run it was graded on across the window.
 - Edit the subagent's draft into 300-500 words that a reader who has not seen the
   runs can follow: what runs did against what `SKILL.md` promises, what you read
   and could or couldn't verify, key evidence quoted with ids, and why the verdict,

@@ -41,11 +41,13 @@ Each candidate is one of:
   or escalate.
 - **regression** (its fix merged, then the friction came back): never pick it; a
   change that failed once needs human eyes. For the top three still-recurring
-  entries (status not `accepted`, `on-trial` or `tracked`) whose highest severity
-  since the latest fix (`since:` in the survey's `--summary`) is `moderate` or
-  above (ranked by it), file an issue linking the earlier fix and quoting the original and new
-  friction. List every other regression in the ledger PR's description. A
-  regression with an open issue needs none and takes no slot.
+  entries (status not `accepted`, `on-trial` or `tracked`) that clear the bar,
+  ranked by highest severity since the latest fix (`since:` in the survey's
+  `--summary`), file an issue linking the earlier fix and quoting the original and new
+  friction. The bar: since that fix, one `major` or `blocker` occurrence, or two
+  `moderate` ones (count them in the ledger entry). List every other regression in
+  the ledger PR's description. A regression with an open issue needs none and
+  takes no slot.
 
 ## 3. Pick up to 10
 
