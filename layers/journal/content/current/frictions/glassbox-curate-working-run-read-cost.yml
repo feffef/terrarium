@@ -1,7 +1,7 @@
 name: glassbox-curate-working-run-read-cost
 surface: safe
 summary: A glassbox-curate run with work to do spends a large share of itself reading the whole guide index and a whole Subject before it writes.
-cause: "The Skill has a run with a focus read the whole guide index (step 1, an owner decision, #3733) and the focus's whole Subject (step 3) before any writing. Signals: a glassbox-curate session that had a focus, whose Friction names the KB, tokens or share of the run spent on those reads."
+cause: "The Skill has a run with a focus read the whole guide index (step 1, an owner decision, #3733) and, except in a cut-only run, the focus's whole Subject (step 3) before any writing. Signals: a glassbox-curate session that had a focus, whose Friction names the KB, tokens or share of the run spent on those reads."
 status: accepted
 acceptedSeverity: moderate
 related:

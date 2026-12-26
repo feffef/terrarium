@@ -70,15 +70,15 @@ The only thing that decides the mode is whether the invocation has an argument.
 
 ### 1. Prepare (once per session)
 
-Loop only: run `date -u +%s` and note it; step 8's clock starts here.
-
 Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no flag).
 It prints the run entry's skeleton, the open PRs, the memory page, the recent
 runs and the page-check warnings. Read its output whole, never through `head`
 (if it is saved to a file, read that file).
 
-Loop only: now do step 2, then come back with its focus for the reads below. A
-run with nothing to pick skips them.
+Loop only: now do step 2, then come back with its focus for the reads below and
+go on to step 3. A run with nothing to pick skips them.
+
+Loop only: run `date -u +%s` and note it; step 8's clock starts here.
 
 Read these in full:
 - `layers/glassbox/GLOSSARY.md`;

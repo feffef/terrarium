@@ -1,7 +1,7 @@
 name: glassbox-curate-orientation-read-cost
 surface: safe
-summary: "A glassbox-curate run with nothing to do read about a dozen docs and the guide index before it found that out."
-cause: "The Skill's step 1 had a run read about a dozen docs in full, and the whole guide index, before step 2 looked for an item to pick, so a run with an empty backlog read them for nothing. The Subject pages are read only after the focus is chosen (step 3). The fix for #4406 makes step 1 run orient.ts and step 2 pick before the long reads. Signals: a glassbox-curate session whose Friction says it read the docs or the index before it found nothing to pick."
+summary: "A glassbox-curate run with nothing to do read its docs and the guide index before it found that out."
+cause: "The Skill's step 1 had a run read its docs in full, and the whole guide index, before step 2 looked for an item to pick, so a run with an empty backlog read them for nothing. The Subject pages are read only after the focus is chosen (step 3). The fix for #4406 makes step 1 run orient.ts and step 2 pick before the long reads. Signals: a glassbox-curate session whose Friction says it read the docs or the index before it found nothing to pick."
 status: tracked
 ref: "#4406"
 related:
