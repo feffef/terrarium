@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQ2eLFUzmXJRRvn69R
 startedAt: 2026-12-26T04:02:38Z
-endedAt: 2026-12-26T04:21:09Z
+endedAt: 2026-12-26T16:04:26Z
 kind: autonomous
 goal: Daily audit of the docs
-status: in-review
-outcome: Sweep merged; a PR with two wording fixes waits for a human merge
-summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG, plus one later wording finding, CONFIRMED. Sweep PR 4414 merged with 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Escalation PR 4415 (ADR-0008 wording, ADR-0015 summary rule) waits for a human merge. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
+status: completed
+outcome: Both doc-fix PRs merged; one follow-up issue filed
+summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG, plus one later wording finding, CONFIRMED. Sweep PR 4414 merged with 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Escalation PR 4415 (ADR-0008 wording, ADR-0015 summary rule) has since merged. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
 prs:
   - "4414"
   - "4415"
@@ -184,18 +184,18 @@ frictions:
   - description: The confirmed ADR-0015 rule wording still overstated the lock check, which hashes only SKILL.md; escalation review caught it.
     solution: Checkers should test a replacement sentence against the script's exact scope, not only the original claim.
     severity: minor
-durationSec: 1112
+durationSec: 43308
 models:
-  claude-sonnet-5-6: 128
+  claude-sonnet-5-6: 148
 toolCounts:
-  Bash: 43
-  Skill: 7
+  Bash: 46
+  Skill: 8
   Agent: 11
   Write: 8
   mcp__github__subscribe_pr_activity: 2
   ToolSearch: 1
   SendMessage: 1
-  ReadNotifications: 1
+  ReadNotifications: 6
   Read: 1
   PushNotification: 1
   mcp__Claude_Code_Remote__send_later: 1
@@ -691,67 +691,67 @@ subagents:
     durationSec: 111
     toolCalls: 25
     modelCalls: 17
-    tokenShare: 10.6
+    tokenShare: 8.6
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 136
     toolCalls: 31
     modelCalls: 11
-    tokenShare: 10.1
+    tokenShare: 8.2
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 163
     toolCalls: 41
     modelCalls: 20
-    tokenShare: 15.7
+    tokenShare: 12.8
   - type: general-purpose
     task: Fact-check freshness and single-home findings
     durationSec: 128
     toolCalls: 23
     modelCalls: 13
-    tokenShare: 7.8
+    tokenShare: 6.3
   - type: general-purpose
     task: Fact-check coherence findings
     durationSec: 726
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 9.5
+    tokenShare: 7.7
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 51
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 3.9
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 41
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 3.5
+    tokenShare: 2.9
   - type: general-purpose
     task: Standards review of escalation
     durationSec: 532
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 3.7
+    tokenShare: 3
   - type: general-purpose
     task: Spec review of escalation
     durationSec: 536
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.3
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of fix
     durationSec: 628
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.8
   - type: general-purpose
     task: Spec review of fix
     durationSec: 631
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.8
 gitBranch: claude/festive-mayer-m9w1m1
 entrypoint: remote_trigger
 cliVersion: 2.1.358
