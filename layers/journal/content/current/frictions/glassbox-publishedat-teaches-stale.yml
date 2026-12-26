@@ -2,10 +2,14 @@ name: glassbox-publishedat-teaches-stale
 surface: safe
 summary: "A Glass Box update changed what a page teaches but left its publication date or teaches lines stale until review. see: edit-leaves-contradicting-sibling."
 cause: "An agent fixing claims on Glass Box pages does not update publishedAt (writing-pages.md's Pin rule) or the teaches lines in the same edit, and only code-review catches it. Signals: 'publishedAt unbumped', 'teaches lines stale'."
-status: tracked
+status: open
 related:
   - entry: edit-leaves-contradicting-sibling
     rule: That entry is another statement left contradicting an edit; here the page own publishedAt or teaches is left stale.
+fixes:
+  - pr: 4411
+    date: "2026-12-26"
+    summary: "glassbox-update step 5 says a claim fix that changes what a page teaches updates teaches and publishedAt."
 occurrences:
   - session: session_013zxzeQkJbfVuwo8FjtsiZs
     date: "2026-12-24"
