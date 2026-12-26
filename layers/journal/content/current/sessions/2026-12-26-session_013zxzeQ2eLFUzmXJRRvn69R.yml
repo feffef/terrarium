@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQ2eLFUzmXJRRvn69R
 startedAt: 2026-12-26T04:02:38Z
-endedAt: 2026-12-26T04:18:25Z
+endedAt: 2026-12-26T04:21:09Z
 kind: autonomous
 goal: Daily audit of the docs
 status: in-review
-outcome: Sweep merged; the PR with two human-merge fixes is being prepared
-summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG. Sweep PR 4414 merged with 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Two Human-only fixes (ADR-0008 wording, ADR-0015 summary rule) are committed on the restarted branch and go into an escalation PR. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
+outcome: Sweep merged; a PR with two wording fixes waits for a human merge
+summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG, plus one later wording finding, CONFIRMED. Sweep PR 4414 merged with 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Escalation PR 4415 (ADR-0008 wording, ADR-0015 summary rule) waits for a human merge. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
 prs:
   - "4414"
+  - "4415"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (read before editing)
@@ -180,20 +181,27 @@ frictions:
   - description: The provenance guard refused two gh api issue posts whose body file the same Bash command was meant to create.
     solution: Write the body with the Write tool first, as github-integration.md already says.
     severity: nit
-durationSec: 948
+  - description: The confirmed ADR-0015 rule wording still overstated the lock check, which hashes only SKILL.md; escalation review caught it.
+    solution: Checkers should test a replacement sentence against the script's exact scope, not only the original claim.
+    severity: minor
+durationSec: 1112
 models:
-  claude-sonnet-5-6: 101
+  claude-sonnet-5-6: 128
 toolCounts:
-  Bash: 36
-  Skill: 6
-  Agent: 9
-  Write: 5
-  mcp__github__subscribe_pr_activity: 1
+  Bash: 43
+  Skill: 7
+  Agent: 11
+  Write: 8
+  mcp__github__subscribe_pr_activity: 2
   ToolSearch: 1
   SendMessage: 1
+  ReadNotifications: 1
+  Read: 1
+  PushNotification: 1
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
-  - .claude/rules/adr-0008.md
   - .claude/rules/adr-0015.md
+  - .claude/rules/adr-0008.md
   - docs/adr/0008-self-documentation-tenant-is-a-journal.md
   - docs/agents/environment-caveats.md
   - docs/agents/pr-workflow.md
@@ -643,61 +651,107 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Audit docs: freshness lens"
     durationSec: 111
     toolCalls: 25
     modelCalls: 17
-    tokenShare: 11.6
+    tokenShare: 10.6
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 136
     toolCalls: 31
     modelCalls: 11
-    tokenShare: 11.1
+    tokenShare: 10.1
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 163
     toolCalls: 41
     modelCalls: 20
-    tokenShare: 17.3
+    tokenShare: 15.7
   - type: general-purpose
     task: Fact-check freshness and single-home findings
     durationSec: 128
     toolCalls: 23
     modelCalls: 13
-    tokenShare: 8.5
+    tokenShare: 7.8
   - type: general-purpose
     task: Fact-check coherence findings
     durationSec: 726
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 10.4
+    tokenShare: 9.5
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 51
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 41
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 3.9
+    tokenShare: 3.5
   - type: general-purpose
     task: Standards review of escalation
     durationSec: 532
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4
+    tokenShare: 3.7
   - type: general-purpose
     task: Spec review of escalation
     durationSec: 536
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.6
+    tokenShare: 3.3
+  - type: general-purpose
+    task: Standards review of fix
+    durationSec: 628
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
+  - type: general-purpose
+    task: Spec review of fix
+    durationSec: 631
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
 gitBranch: claude/festive-mayer-m9w1m1
 entrypoint: remote_trigger
 cliVersion: 2.1.358
