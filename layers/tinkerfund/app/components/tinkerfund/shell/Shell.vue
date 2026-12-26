@@ -32,7 +32,8 @@ useHead({
 .demo .tf-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding-block: 5px; }
 @media (max-width: 520px) {
   .demo .tf-wrap { gap: 2px 14px; }
-  .demo .tf-wrap span[aria-hidden] { display: none; }
+  /* :deep reaches the divider inside ResetDemo too. */
+  .demo .tf-wrap :deep(span[aria-hidden]) { display: none; }
   .demo .tf-wrap > span:first-child { flex-basis: 100%; text-align: center; }
 }
 .demo .tf-link { padding-block: 3px; margin-block: -3px; }

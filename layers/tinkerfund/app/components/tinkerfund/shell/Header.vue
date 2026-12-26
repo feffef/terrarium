@@ -163,6 +163,18 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .nav, .field { display: none; }
   .menu-btn, .search-icon { display: inline-grid; }
 }
+/* Narrow phones: the row must fit without scrolling the page sideways. */
+@media (max-width: 387px) {
+  .row { gap: 4px; }
+  .tools { gap: 2px; }
+  .cart { gap: 5px; padding: 8px; }
+}
+@media (max-width: 359px) {
+  .search-icon { display: none; }
+  /* Keeps clear space between the wordmark and the Cart. */
+  .menu-btn { width: 32px; }
+  .cart { padding-inline: 6px; }
+}
 
 .menu nav { display: grid; }
 .menu nav a { padding: 10px 0; border-bottom: var(--tf-hairline); color: var(--tf-ink); font-weight: 600; text-decoration: none; }

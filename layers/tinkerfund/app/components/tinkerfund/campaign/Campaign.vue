@@ -152,7 +152,7 @@ const backing = computed<TinkerfundBacking>(() => ({ slug: slug.value, state: st
     </div>
 
     <div class="more" data-recommendations>
-      <TinkerfundBrowseRecommendations :title="TINKERFUND_RECOMMENDATIONS.also" :cards="recommended.also" :clock="clock" />
+      <TinkerfundBrowseRecommendations :title="recommended.alsoTitle" :cards="recommended.also" :clock="clock" />
       <TinkerfundBrowseRecommendations :title="TINKERFUND_RECOMMENDATIONS.more" :cards="recommended.more" :clock="clock" />
     </div>
 

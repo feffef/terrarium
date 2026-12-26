@@ -30,6 +30,7 @@ function confirm() {
 <style scoped>
 .danger { border-color: var(--tf-bad); color: var(--tf-bad); }
 .confirm {
+  box-sizing: border-box;
   width: min(440px, calc(100vw - 32px));
   padding: 20px;
   color: var(--tf-ink);
@@ -43,4 +44,8 @@ function confirm() {
 .confirm > :last-child { margin: 0; }
 h2 { font: 800 22px/1.15 var(--tf-font); font-stretch: 80%; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+/* The two buttons stay side by side on the narrowest phones. */
+@media (max-width: 359px) {
+  .actions .tf-btn { padding-inline: 8px; }
+}
 </style>

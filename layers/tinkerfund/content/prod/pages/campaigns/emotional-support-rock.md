@@ -204,7 +204,7 @@ Known issues: none. Version 1.0 ships with every rock.
 
 ## Launching soon
 
-The Campaign opens in a few days. Follow it to be told when it does.
+The Campaign opens in a few days. Press Notify me to be told when it does.
 
 ## Risks and challenges
 

@@ -128,7 +128,7 @@ describe('tinkerfund Tenant', async () => {
     it('links a Campaign’s Inventor to a page listing their Campaigns', async () => {
       expect(await $fetch('/t/tinkerfund/prod/campaigns/counterclockwise-mug')).toContain('href="/t/tinkerfund/prod/inventors/henrik-aalto"')
       const html = await $fetch('/t/tinkerfund/prod/inventors/henrik-aalto')
-      expect(html).toMatch(/Inventor · 3 Campaigns · .+ raised · [\d,.]+ Backers</)
+      expect(html).toMatch(/Inventor · 3 Campaigns · .+ pledged · [\d,.]+ Backers</)
       for (const title of ['Counterclockwise Mug', 'Solo Pea Rest']) expect(html).toContain(title)
       expect((await fetch('/t/tinkerfund/prod/inventors/nobody', { headers: { accept: 'text/html' } })).status).toBe(404)
       const idle = main(await $fetch('/t/tinkerfund/qa/inventors/new-inventor'))
@@ -221,7 +221,9 @@ describe('tinkerfund Tenant', async () => {
         // Story #1386: names on Live and Ended, the list on Live only.
         expect(campaignOnly(html).includes('Backed by ')).toBe(action !== 'Notify me')
         expect(campaignOnly(html).includes('Recently backed')).toBe(action === 'Back this Campaign')
-        expect(html).toMatch(/Backers also backed[\s\S]*More from this category[\s\S]*class="tf-backbar/)
+        // Upcoming Campaigns have no Backers to have also backed anything.
+        const picked = action === 'Notify me' ? 'More like this' : 'Backers also backed'
+        expect(html).toMatch(new RegExp(`>${picked}</h2>[\\s\\S]*More from this category[\\s\\S]*class="tf-backbar`))
       })
     }
 
@@ -255,12 +257,13 @@ describe('tinkerfund Tenant', async () => {
 
       // Story #1387: hand-picked row first, then the category's rest, Live and Upcoming before Ended.
       const row = (html: string, title: string) => html.match(new RegExp(`>${title}</h2>[\\s\\S]*?</ul>`))?.[0].match(/<h3[^>]*><a[^>]*>[^<]+/g)?.map((h) => h.replace(/.*>/, ''))
-      expect(row(lamp, 'Backers also backed')).toEqual(['Unhurried Kettle', 'Indoor Hammock'])
+      // Both hand-pick the Upcoming Kettle, which "Backers also backed" leaves out.
+      expect(row(lamp, 'Backers also backed')).toEqual(['Indoor Hammock'])
       expect(row(lamp, 'More from this category')).toEqual(['One-Button Keypad', 'Goal-Exact Stapler', 'Retired Ruler'])
       expect(row(stapler, 'Backers also backed')).toBeUndefined()
       expect(row(stapler, 'More from this category')).toContain('Last-Minute Lamp')
-      expect(row(hammock, 'Backers also backed')).toEqual(['The Self-Assembling Workbench That Has Been Assembling Itself Since the Previous Financial Year', 'Unhurried Kettle'])
-      expect(hammock).not.toContain('More from this category')
+      expect(row(hammock, 'Backers also backed')).toEqual(['The Self-Assembling Workbench That Has Been Assembling Itself Since the Previous Financial Year'])
+      expect(row(hammock, 'More from this category')).toEqual(['Unhurried Kettle'])
       const discover = await $fetch('/t/tinkerfund/qa/discover')
       expect(discover).toContain('Backed by Ada E. and 39 others')
       expect(discover).not.toContain('Backed by Hugo M.')
