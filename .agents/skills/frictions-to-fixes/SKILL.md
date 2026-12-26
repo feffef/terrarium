@@ -145,8 +145,8 @@ the ledger PR, through `ledger-set.ts`:
 
 - **merged** fix: a `fixes` entry (`pr`, UTC merge date, a one-line summary from
   its description) and `status: open`; whether it worked is derived from later
-  occurrences (`survey-brief.md`)
-  (a fix for only one of the entry's causes: split first, `survey-brief.md` §2 step 3).
+  occurrences (`survey-brief.md`). A fix for only one of the entry's causes:
+  split first (`survey-brief.md` §2 step 3).
 - **abandoned:** `status: open`.
 - **escalated:** its PR number in `ref`; it stays `tracked`.
 
