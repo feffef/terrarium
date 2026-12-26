@@ -122,7 +122,8 @@ every entry that
 `prune-friction-ledger.ts --candidates --out {SCRATCH_DIR}/candidates.txt`
 lists, or a window Friction too new for an entry. Its label is **never-fixed**,
 **drop**, **open-already** or **regression**; the script's comes from the ledger
-alone.
+alone. Drop what a later in-window session or merged fix already resolved fast;
+dig only where nothing resolved it.
 
 1. **Drop what isn't ours to change:** a candidate whose only fix edits an
    installed Skill's `SKILL.md` (ADR-0015; that is `audit-skills`' job).
@@ -134,18 +135,21 @@ alone.
 3. **Confirm the labels the run acts on,** against the tracker and `main`: every
    never-fixed and open-already candidate, and each regression whose `since:`
    severity in `--summary` is `moderate` or above. Every other candidate keeps
-   the script's label, marked unconfirmed. Work in §4's order, so anything you
-   can't reach is the lowest ranked; mark that unconfirmed too.
+   the script's label, marked unconfirmed. A window Friction too new for an
+   entry counts as never-fixed. Rank on the script's labels first (§4) and
+   confirm from the top, so anything you can't reach is the lowest ranked; mark
+   that unconfirmed too.
    - `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only <Friction session's startedAt> > {SCRATCH_DIR}/merges.json 2> {SCRATCH_DIR}/merges.err`
      lists later PR merges (stderr would break the JSON).
    - `pnpm exec tsx scripts/github/list-open-issues.ts > {SCRATCH_DIR}/open-issues.json`
      and `pnpm exec tsx scripts/github/list-open-issues.ts 200 --closed > {SCRATCH_DIR}/closed-issues.json`
-     (an older fix shows only in `merges.json`); filter by tool name and error text.
+     (the closed list holds only the 200 most recently updated, so an older fix
+     shows only in `merges.json`); filter by tool name and error text.
    - For a doc or Skill:
      `git log --oneline --since=<earliest occurrence date> origin/main -- <path>`.
-   - A title match is a hint and a miss proves nothing: read nearby issues for
-     the same cause in other words. A paraphrase of a fixed cause is fixed
-     (issue #854).
+   - A title match is a hint and a miss proves nothing: read nearby issues (same
+     file, script or mechanism) for the same cause in other words. A paraphrase
+     of a fixed cause is fixed (issue #854).
 
 The labels:
 
@@ -187,7 +191,7 @@ Return, in your final reply:
 
 - **(a) The ranked candidates**: ledger entry, severity, recurrence (as §2
   counts it), sessions, label (never-fixed / open-already #N / regression of
-  #N, or unconfirmed), evidence quotes from the Friction descriptions, and what you found in
+  #N; say if unconfirmed), evidence quotes from the Friction descriptions, and what you found in
   source, on `main`, in the ledger or on the tracker. Propose no fix and relay
   no session's `solution`: a design agent designs it from the full logs. Cite
   GitHub sources by number or hash only, without copying their text.
