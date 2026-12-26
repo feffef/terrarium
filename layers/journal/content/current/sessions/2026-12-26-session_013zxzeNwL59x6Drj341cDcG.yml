@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNwL59x6Drj341cDcG
 startedAt: 2026-12-26T08:46:00Z
-endedAt: 2026-12-26T09:31:51Z
+endedAt: 2026-12-26T09:37:51Z
 kind: autonomous
 goal: "Weekly Glass Box guide curation: two missing topics taught"
 status: in-review
-outcome: A draft lesson on custom sliders waits for the owner; a contrast section is open for merge
-summary: Scheduled glassbox-curate run, all agent-initiated. Run 1 took the first gap on the workshop memory page, keyboard keys for a custom slider, and added a draft lesson (PR 4417). It adds a new Lesson, so it waits for the owner; drafts was chosen because one control in one demo tenant uses the role. Run 2 took the next gap, measuring contrast on the rendered page, and added it to the Colour contrast lesson, cutting two Excerpts to stay under the word cap (PR 4418). Each sentence came from an opus writer and was claim-checked. The 30 minutes then ran out, with one gap left (stdin for unattended commands) and one long page to split.
+outcome: The contrast section is merged; a draft lesson on custom sliders waits for the owner
+summary: Scheduled glassbox-curate run, all agent-initiated. Run 1 took the first gap on the workshop memory page, keyboard keys for a custom slider, and added a draft lesson (PR 4417). It adds a new Lesson, so it waits for the owner; drafts was chosen because one control in one demo tenant uses the role. Run 2 took the next gap, measuring contrast on the rendered page, and added it to the Colour contrast lesson, cutting two Excerpts to stay under the word cap (PR 4418, merged). Each sentence came from an opus writer and was claim-checked. The 30 minutes then ran out, with one gap left (stdin for unattended commands) and one long page to split.
 prs:
   - "4417"
   - "4418"
@@ -45,13 +45,13 @@ docsRead:
     reason: (no reason given)
   - path: layers/atlas/app/utils/almanac.ts
     reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
   - path: .agents/skills/glassbox-lesson/writing-pages.md
     reason: (no reason given)
   - path: .agents/skills/glassbox-lesson/owner-decisions.md
-    reason: (no reason given)
-  - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
     reason: (no reason given)
@@ -96,18 +96,22 @@ frictions:
   - description: Review found a linked page missing from run 1's pagesRead, a changing count and a review fix that broke a bullet's word limit.
     solution: All fixed before the PRs opened; a check of linked pages against pagesRead would catch the first.
     severity: minor
-durationSec: 2750
+  - description: merge-pr.ts refused the own-read verdict for a one-bullet follow-up because it spanned three files, costing another review round.
+    solution: Count the simple-change file cap before posting an own-read verdict.
+    severity: nit
+durationSec: 3111
 models:
-  claude-sonnet-5-6: 189
+  claude-sonnet-5-6: 214
 toolCounts:
-  Bash: 56
+  Bash: 65
   Read: 14
-  Agent: 12
+  Agent: 14
   SendMessage: 10
-  Skill: 5
+  Skill: 6
   mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  ReadNotifications: 5
   Write: 1
+  PushNotification: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/workshop/pages/index.md
@@ -491,6 +495,47 @@ ruleUse:
       - rule: .claude/rules/glassbox-content.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
 subagents:
   - type: general-purpose
     task: Write Custom sliders draft lesson
@@ -498,37 +543,37 @@ subagents:
     durationSec: 857
     toolCalls: 39
     modelCalls: 20
-    tokenShare: 12.6
+    tokenShare: 11.4
   - task: Fresh reader of slider draft
     model: sonnet
     durationSec: 331
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.8
+    tokenShare: 1.6
   - task: Claim-check slider draft
     model: sonnet
     durationSec: 398
     toolCalls: 25
     modelCalls: 18
-    tokenShare: 6.2
+    tokenShare: 5.6
   - task: Standards review of slider PR
     model: sonnet
     durationSec: 35
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.2
   - task: Spec review of slider PR
     model: sonnet
     durationSec: 48
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 2.2
+    tokenShare: 2
   - task: Standards review of fix commit
     model: sonnet
     durationSec: 23
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.5
+    tokenShare: 1.3
   - task: Spec review of fix commit
     model: sonnet
     durationSec: 4
@@ -540,32 +585,44 @@ subagents:
     durationSec: 574
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Write rendered-contrast section
     model: opus
     durationSec: 766
     toolCalls: 29
     modelCalls: 22
-    tokenShare: 8.1
+    tokenShare: 7.3
   - task: Claim-check contrast changes
     model: sonnet
     durationSec: 912
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 3.9
+    tokenShare: 3.5
   - task: Standards review of contrast PR
     model: sonnet
     durationSec: 821
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.4
+    tokenShare: 1.3
   - task: Spec review of contrast PR
     model: sonnet
     durationSec: 834
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 2.1
+    tokenShare: 1.9
+  - task: Standards review of follow-up
+    model: sonnet
+    durationSec: 1580
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 1.1
+  - task: Spec review of follow-up
+    model: sonnet
+    durationSec: 1595
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 1.1
 gitBranch: claude/compassionate-bardeen-l253yi
 entrypoint: remote_trigger
 cliVersion: 2.1.358
