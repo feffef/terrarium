@@ -37,15 +37,13 @@ const message = (fault: string): string =>
 
 export const GUARD_MESSAGE = message('name no head sha')
 
-const shasOf = (toolInput: unknown): string[] | null =>
-  reviewCallShas(toolInput !== null && typeof toolInput === 'object' ? (toolInput as Record<string, unknown>) : {})
-
 /** The deny message for this call, or null to allow it; shas are found by
  *  merge-pr's own scan (`reviewCallShas`). Never throws. */
 export function denyReason(toolInput: unknown, cwd: string): string | null {
-  const shas = shasOf(toolInput)
-  if (shas?.length === 0) return GUARD_MESSAGE
-  const full = shas?.filter((s) => s.length === 40) ?? []
+  const shas = reviewCallShas(Object(toolInput))
+  if (!shas) return null
+  if (shas.length === 0) return GUARD_MESSAGE
+  const full = shas.filter((s) => s.length === 40)
   // Asked apart from `cat-file`, which exits 128 outside a repository too.
   if (full.length === 0 || !tryGit(['rev-parse', '--git-dir'], cwd).ok) return null
   // A status of -1 means git never ran.
