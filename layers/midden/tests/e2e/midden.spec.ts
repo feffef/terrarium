@@ -181,17 +181,20 @@ describe('midden Tenant', async () => {
     }
   })
 
-  // The report-prose padding must not reach the find's provenance links (#4058).
-  it('leaves the find provenance links at their own height on a phone', async () => {
+  // Tap-target height (WCAG 2.5.8) without overgrowing; per line, as they wrap (#4396).
+  it('keeps each line of a find provenance link 24 to 32px tall on a phone', async () => {
     const page = await createPage()
     try {
       await page.setViewportSize({ width: 390, height: 844 })
       await page.goto(url('/t/midden/trench/toward-the-defaults'), { waitUntil: 'hydration' })
       const heights = await page
         .locator('.midden-find__prov a')
-        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))
+        .evaluateAll((els) => els.flatMap((el) => [...el.getClientRects()].map((r) => r.height)))
       expect(heights.length).toBeGreaterThan(0)
-      for (const h of heights) expect(h).toBeLessThan(32)
+      for (const h of heights) {
+        expect(h).toBeGreaterThanOrEqual(24)
+        expect(h).toBeLessThan(32)
+      }
     } finally {
       await page.close()
     }
@@ -296,6 +299,100 @@ describe('midden Tenant', async () => {
     // The Spike Ashfall holds nothing in store (content/stores/artifacts).
     expect(legend).toContain('the Spike Ashfall')
     expect(legend).not.toContain('#shelf-spike-ashfall')
+  })
+
+  // WCAG 1.4.3 (#4395). Colours are composited on a canvas, faded by any
+  // ancestor opacity; mix-blend-mode is ignored.
+  it('keeps accent text, stamps and chip counts at 4.5:1 contrast or better', async () => {
+    const page = await createPage()
+    try {
+      for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme })
+        for (const [route, selector] of [
+          ['/t/midden/trench?cause=cost-more-than-it-caught', '.midden-causes__chip, .midden-causes__count, .midden-sechead__title'],
+          ['/t/midden/trench/the-buried', '.midden-find__stamp, .midden-crumb a, .midden-eyebrow'],
+          ['/', '.find-stamp, .find-more'],
+        ] as const) {
+          await page.goto(url(route), { waitUntil: 'hydration' })
+          const ratios = await page.locator(selector).evaluateAll((els) => els.map((el) => {
+            const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+            const backgrounds = []
+            let opacity = 1
+            for (let n: Element | null = el; n; n = n.parentElement) {
+              backgrounds.unshift(getComputedStyle(n).backgroundColor)
+              opacity *= Number(getComputedStyle(n).opacity)
+            }
+            const luminance = () => {
+              const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
+                const s = v / 255
+                return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+              })
+              return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+            }
+            for (const c of ['#fff', ...backgrounds]) {
+              ctx.fillStyle = c
+              ctx.fillRect(0, 0, 1, 1)
+            }
+            const back = luminance()
+            ctx.globalAlpha = opacity
+            ctx.fillStyle = getComputedStyle(el).color
+            ctx.fillRect(0, 0, 1, 1)
+            const front = luminance()
+            return { text: el.textContent!.trim(), ratio: (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05) }
+          }))
+          expect(ratios.length, `${route}: ${selector}`).toBeGreaterThan(0)
+          for (const { text, ratio } of ratios) expect(ratio, `${colorScheme} ${route}: ${text}`).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
+  // #4396: the facts line flows as text, so no line may open on a separator.
+  it('never starts a line of a find\'s facts with a separator', async () => {
+    const page = await createPage()
+    try {
+      for (const width of [320, 390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 844 })
+        for (const route of ['/t/midden/trench/stood-down', '/t/midden/trench/the-buried', '/t/midden/trench/toward-the-defaults']) {
+          await page.goto(url(route), { waitUntil: 'hydration' })
+          const stray = await page.locator('.midden-find__dot').evaluateAll((dots) => dots.filter((dot) => {
+            const text = dot.firstChild!
+            const range = document.createRange()
+            const at = text.textContent!.indexOf('·')
+            range.setStart(text, at)
+            range.setEnd(text, at + 1)
+            const mark = range.getBoundingClientRect()
+            range.selectNodeContents(dot.previousElementSibling!)
+            const before = [...range.getClientRects()].at(-1)!
+            return mark.top >= before.bottom
+          }).length)
+          expect(stray, `${route} at ${width}px`).toBe(0)
+        }
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
+  // #4394: above the breakpoint the legend is clipped to nothing, so its season
+  // names must not take focus, yet must still be read out.
+  it('keeps the stores legend\'s season names unfocusable but readable on a wide screen', async () => {
+    const page = await createPage()
+    try {
+      const season = 'the Routing Excavation'
+      for (const [width, links] of [[1280, 0], [390, 1]] as const) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(url('/t/midden/stores'), { waitUntil: 'hydration' })
+        const legend = page.locator('.midden-section__legend')
+        const snapshot = await legend.ariaSnapshot()
+        expect(snapshot, `${width}px`).toContain(season)
+        expect(await legend.getByRole('link', { name: season }).count(), `${width}px`).toBe(links)
+      }
+    } finally {
+      await page.close()
+    }
   })
 
   // Issue #3598: both landings say what a Tenant is, in the gloss's own words.

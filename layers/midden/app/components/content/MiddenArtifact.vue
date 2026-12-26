@@ -64,6 +64,7 @@ const stampStyle = computed(() => {
 
       <h2 class="mono midden-find__title"><MiddenTicks :text="artifact.title" /></h2>
 
+      <!-- The non-breaking space keeps a separator from opening a line (#4396). -->
       <p class="tech midden-find__prov">
         <a
           v-if="artifact.provenance.url"
@@ -74,12 +75,12 @@ const stampStyle = computed(() => {
         >{{ middenProvenanceLine(artifact.provenance, artifact.removedIn) }}</a>
         <span v-else>{{ middenProvenanceLine(artifact.provenance, artifact.removedIn) }}</span>
         <template v-if="artifact.removedIn && !middenRemovedInProvenance(artifact.provenance, artifact.removedIn)">
-          <span class="midden-find__dot" aria-hidden="true">·</span>
+          <span class="midden-find__dot" aria-hidden="true">&nbsp;· </span>
           <a :href="`${REPO_URL}/commit/${artifact.removedIn}`" :aria-label="`removed in ${artifact.removedIn.slice(0, 7)} ${MIDDEN_NEW_TAB}`" target="_blank" rel="noopener noreferrer">removed in {{ artifact.removedIn.slice(0, 7) }}</a>
         </template>
-        <span class="midden-find__dot" aria-hidden="true">·</span>
+        <span class="midden-find__dot" aria-hidden="true">&nbsp;· </span>
         <span class="midden-find__cause">{{ middenCauseMeta(artifact.cause).label }}</span>
-        <span class="midden-find__dot" aria-hidden="true">·</span>
+        <span class="midden-find__dot" aria-hidden="true">&nbsp;· </span>
         <span class="midden-find__assessed">assessed {{ formatMiddenDate(artifact.assessedAt) }}</span>
       </p>
     </header>
@@ -164,19 +165,17 @@ const stampStyle = computed(() => {
   border: 2.5px solid var(--midden-accent);
   border-radius: 5px;
   padding: 6px 10px 4px;
-  opacity: 0.82;
   mix-blend-mode: multiply;
   white-space: nowrap;
   pointer-events: none;
 }
 @media (prefers-color-scheme: dark) {
   /* multiply darkens against a dark ground — screen keeps the ink legible. */
-  .midden-find__stamp { mix-blend-mode: screen; opacity: 0.9; }
+  .midden-find__stamp { mix-blend-mode: screen; }
 }
 .midden-find__stamp--lost {
   color: var(--midden-faint);
   border-color: var(--midden-faint-decor);
-  opacity: 0.7;
 }
 
 /* On a narrow column the corner stamp would collide with the title — let it fall
@@ -201,23 +200,12 @@ const stampStyle = computed(() => {
 }
 
 .midden-find__prov {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem;
   margin: 0.5rem 0 0;
+  line-height: 1.9;
   color: var(--midden-faint);
   /* A record fact is one unbreakable token (a file name, a branch); on a narrow
      column it must wrap inside itself rather than widen the slip. */
   overflow-wrap: anywhere;
-}
-.midden-find__prov a {
-  color: var(--midden-muted);
-  border-bottom: 1px solid var(--midden-rule);
-}
-.midden-find__prov a:hover {
-  color: var(--midden-accent);
-  border-bottom-color: currentColor;
 }
 .midden-find__dot { opacity: 0.5; }
 
@@ -270,20 +258,22 @@ const stampStyle = computed(() => {
   margin: 0.9rem 0 0;
   color: var(--midden-faint);
 }
-.midden-find__remains a, .midden-find__prov a { overflow-wrap: anywhere; }
+.midden-find__remains a, .midden-find__prov a {
+  overflow-wrap: anywhere;
+  color: var(--midden-muted);
+  text-decoration: underline 1px var(--midden-rule);
+  text-underline-offset: 3px;
+  padding-block: 4px;
+}
+.midden-find__remains a:hover, .midden-find__prov a:hover {
+  color: var(--midden-accent);
+  text-decoration-color: currentColor;
+}
 .midden-find a[target='_blank']::after { content: '\00a0\2197'; content: '\00a0\2197' / ''; }
 .midden-find__remains-label {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.68rem;
-}
-.midden-find__remains a {
-  color: var(--midden-muted);
-  border-bottom: 1px solid var(--midden-rule);
-}
-.midden-find__remains a:hover {
-  color: var(--midden-accent);
-  border-bottom-color: currentColor;
 }
 
 .midden-artifact-missing {

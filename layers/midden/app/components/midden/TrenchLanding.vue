@@ -298,7 +298,6 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
   background: var(--midden-accent);
   border-color: var(--midden-accent);
 }
-.midden-causes__count { opacity: 0.7; }
 
 /* The dig-report list: a plain numbered list, each row a full-width link. */
 .midden-sites {
