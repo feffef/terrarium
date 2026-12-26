@@ -401,6 +401,16 @@ function unwrap(tokens: Token[]): Token[] {
   return tokens.slice(i)
 }
 
+/** A brace list names each file literally, unlike a glob, so it can be credited. */
+function expandBraces(token: Token): Token[] {
+  if (token.quoted || token.dynamic) return [token]
+  const list = /\{([^{},]*(?:,[^{},]*)+)\}/.exec(token.text)
+  if (!list) return [token]
+  const before = token.text.slice(0, list.index)
+  const after = token.text.slice(list.index + list[0].length)
+  return list[1]!.split(',').flatMap((item) => expandBraces({ ...token, text: before + item + after }))
+}
+
 /** Each segment's words from the verb it runs on: quotes, heredoc bodies and
  *  prefixes (`sudo`, `FOO=1`) are already resolved. */
 export function commandWords(command: string): string[][] {
@@ -620,7 +630,7 @@ export function scanShellReads(
     }
 
     const handleSegment = (segTokens: Token[], followedByOr: boolean): void => {
-      const tokens = unwrap(segTokens)
+      const tokens = unwrap(segTokens).flatMap(expandBraces)
       if (tokens.length === 0) return
       const verb = tokens[0]!.text.replace(/^.*\//, '')
       const note = (into: NearMiss[], token: string, rule: SkipRule): void => {
