@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Skipped part of blog-post step 2, not reading the newest three posts of every Persona before picking topics."
     solution: "Read them with one command at step 2, before drafting."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: nit
+    description: "blog-post step 2: read only the newest post of each Persona before picking topics, not the newest three."
+    solution: "Run the step's listing command and open all the files it names."

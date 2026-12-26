@@ -1,8 +1,9 @@
 name: builder-changed-ui-without-asking
 summary: "A clear-backlog builder changed how a button looked to meet a placement request without asking, so the owner was asked late. see: clear-backlog-workflow-prompt-gaps, misread-owner-instruction."
-cause: "clear-backlog-build.js rules() listed when a builder must return needs-owner but not a visible change outside the approved sample. PR #4354 (2026-12-24) adds that case. Signals: 'changed the look', 'without stopping to ask', 'approved sample'."
+cause: "clear-backlog-build.js rules() listed when a builder must return needs-owner but not a visible change outside the approved sample. PR #4354 (2026-12-24) adds that case. Signals: 'changed the look', 'without stopping to ask', 'approved sample'. On 2026-12-25 (NbWT, after #4354) a builder logged a tooltip limit as known, then fixed it itself, breaking a binding pick before the owner was asked."
 surface: safe
-status: open
+status: tracked
+ref: "#4407"
 related:
   - entry: clear-backlog-workflow-prompt-gaps
     rule: Other gaps in the builder or reviewer prompts.
@@ -18,3 +19,8 @@ occurrences:
     severity: moderate
     description: "A builder changed the field-log button's look to satisfy 'same spot' without stopping to ask, needing a late owner question"
     solution: "The build rules should return needs-owner for any visible change outside the approved sample"
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: moderate
+    description: "Journal builder first logged the wrapped-tooltip limit as known and then fixed it itself, breaking a binding pick; the fix added a defect and a round before the owner was asked."
+    solution: "clear-backlog-build.js builder findings rule: an owner-call, or any limit against a pick, goes to NEEDS-OWNER before a fix is tried."

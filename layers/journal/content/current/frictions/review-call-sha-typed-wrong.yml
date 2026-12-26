@@ -1,0 +1,17 @@
+name: review-call-sha-typed-wrong
+surface: safe
+summary: "A session typed a wrong commit sha into a follow-up code-review call, so the merge was refused and the review ran again. see: review-call-sha-guard-denial; merge-pr-review-args-amend-after-printing."
+cause: "For a follow-up review the agent writes the code-review args by hand instead of pasting verdict-line.ts --review-call output; a mistyped full sha passes the guard (it only asks for a hex sha) and merge-pr.ts refuses at merge. Signals: 'wrong full commit sha', 'merge-pr refused', 'third review round'."
+status: tracked
+ref: "#4408"
+related:
+  - entry: review-call-sha-guard-denial
+    rule: That entry is the guard denying a call with no sha, costing one retry; here a wrong sha passed and the merge was refused.
+  - entry: merge-pr-review-args-amend-after-printing
+    rule: That entry is a printed sha made stale by an amend; here the sha was typed wrong.
+occurrences:
+  - session: session_013zxzeSKf5TcY4sGMriTZMm
+    date: "2026-12-26"
+    severity: moderate
+    description: "Typed a wrong full commit sha into the second code-review call; merge-pr refused and a third review round with two subagents was needed."
+    solution: "Paste the args verdict-line.ts --review-call prints, for follow-up reviews too."

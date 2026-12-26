@@ -30,3 +30,8 @@ occurrences:
     severity: minor
     description: "Skipped audit-skills step 5 grade review of observations for Skills without a behaviour check; only use counts compared, and first note overstated it."
     solution: "Have the scorecard print each unchecked Skill's latest observations beside its grade, or cut the step."
+  - session: session_013zxzeSKf5TcY4sGMriTZMm
+    date: "2026-12-26"
+    severity: minor
+    description: "Skipped part of audit-skills step 5: graded Skills without a behaviour check from mention snippets, not their observations and mentioned logs."
+    solution: "Have the scorecard step print each such Skill's observations and mention lines together."

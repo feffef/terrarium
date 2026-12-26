@@ -1,7 +1,7 @@
 name: harvest-drops-without-code-read
 surface: safe
 summary: "A harvest run dropped ideas as already built or filed on the word of earlier runs' digest lines and issue titles, without reading the code; see: harvest-first-pass-shallow (a short, padded or step-skipping run), summary-from-narrow-evidence-span."
-cause: "harvest SKILL.md step 3's Unbuilt test says to search the code and read the whole component, but a run with dozens of clusters takes a drop from an earlier run's digest line or an issue title, so a wanted idea can be dropped unchecked. Signals: 'rested on earlier runs' digest lines', 'dropped unbuilt', 'not a fresh code read'."
+cause: "harvest SKILL.md step 3's Unbuilt test says to search the code and read the whole component, but a run with dozens of clusters takes a drop from an earlier run's digest line or an issue title, so a wanted idea can be dropped unchecked. Signals: 'rested on earlier runs' digest lines', 'dropped unbuilt', 'not a fresh code read'. On 2026-12-25 (SZFe, after #4379) drops under the unfiled test were judged on issue titles in the digest, not each closed issue's body."
 status: open
 related:
   - entry: harvest-first-pass-shallow
@@ -18,3 +18,8 @@ occurrences:
     severity: moderate
     description: "Several drops (history page, Midden prev/next, Tinkerfund sold-out, Captain Marvel) rested on earlier runs' digest lines or issue titles, not a fresh code read, against the Unbuilt test."
     solution: "Grep each dropped cluster's component before dropping on unbuilt; a one-line grep per cluster is cheap."
+  - session: session_013zxzeSZFeWiXyKjFogF6pz
+    date: "2026-12-25"
+    severity: minor
+    description: "Several dropped clusters carry thin evidence for the unfiled test; I judged them on issue titles in the digest, not each body."
+    solution: "Read the closed issue bodies, or let the digest print each Seedling's idea text for closed ones too."

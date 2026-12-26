@@ -1,0 +1,16 @@
+name: log-session-output-piped
+surface: safe
+summary: A session piped the session-log script's output through head or grep, which the log-session Skill forbids.
+cause: "log-session.ts output is piped through head or grep to shorten it, against the log-session Skill's own instruction, so report lines can be lost. Signals: 'piped log-session', 'through head', 'through grep'."
+status: open
+occurrences:
+  - session: session_013zxzeQ3xTrwdMZs3N37tSN
+    date: "2026-12-23"
+    severity: nit
+    description: "I piped log-session.ts --author through head once, which log-session says never to do."
+    solution: "Run the helper unfiltered."
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: nit
+    description: "Piped log-session output through grep once, which the log-session Skill forbids."
+    solution: "Run it unfiltered."

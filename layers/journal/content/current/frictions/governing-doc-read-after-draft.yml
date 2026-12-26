@@ -94,3 +94,13 @@ occurrences:
     severity: nit
     description: "Never read the Platform overview CLAUDE.md requires for a cross-cutting review; no impact seen."
     solution: "audit-skills could name it in step 1 if it matters here."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: nit
+    description: "Did not read the Journal glossary before editing Friction Ledger entries under layers/journal."
+    solution: "Read layers/journal/GLOSSARY.md when a trial touches ledger entries."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: nit
+    description: "Skipped the Platform overview CLAUDE.md asks for before prose saying how the Platform works."
+    solution: "blog-post step 2 could list the overview among its reads."

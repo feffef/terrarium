@@ -24,11 +24,6 @@ fixes:
     date: "2026-10-28"
     summary: "CLAUDE.md says to read a required doc whole if you can, no longer in one Read call: partial reads are encouraged against, not required."
 occurrences:
-  - session: session_013zxzeQLimocxtVF6X386Ub
-    date: "2026-12-11"
-    severity: minor
-    description: "Post-edit hooks said read ADR-0021, 0004, 0005, 0027 in full; I ran cat piped to wc -l and never read them, then moved on."
-    solution: "Read the named ADRs, or skip them knowingly; a piped cat is not a read. Hook could say 'read, not count'."
   - session: session_013zxzeRCj5quCvNRrVjhSHj
     date: "2026-12-23"
     severity: nit
@@ -44,3 +39,8 @@ occurrences:
     severity: moderate
     description: "SHELL-READ-DETECTION: cat docs/agents/issue-tracker.md | head -80; grep -n -i \"area\" -A12 docs/agents/triage-labels.md; I read only the area part of docs/agents/triage-labels.md, though CLAUDE.md and harvest step 5 say to read it, and the issue-tracker through head."
     solution: "Read both docs whole with the Read tool before the first filing, as step 5 says."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: minor
+    description: "Ran a gh api issue search before reading github-integration.md, then read only its first 40 lines."
+    solution: "Read the doc whole before the first gh call, as CLAUDE.md says."

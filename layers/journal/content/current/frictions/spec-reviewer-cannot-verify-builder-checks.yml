@@ -1,8 +1,11 @@
 name: spec-reviewer-cannot-verify-builder-checks
 surface: safe
-summary: "A read-only Spec reviewer could not confirm what the builder had checked (fast checks, screenshots) because the builder left only a one-line decisions.md."
-cause: "clear-backlog-build builders recorded little in decisions.md and the Spec reviewer could not run pnpm validate:content or open screenshots, so it flagged the builder's checks unverified; its reviewPrompt() did not say which reads the Spec axis needs. PR #3706 (2026-11-27) made builders record checks and screenshot paths and the reviewer treat them as claims. Signals: 'Spec reviewer', 'decisions.md was one line', 'could not confirm', 'flagged unverified'."
+summary: "A read-only Spec reviewer could not confirm what the builder had checked (fast checks, screenshots) because the builder left only a one-line decisions.md. see: builder-defects-caught-by-review."
+cause: "clear-backlog-build builders recorded little in decisions.md and the Spec reviewer could not run pnpm validate:content or open screenshots, so it flagged the builder's checks unverified; its reviewPrompt() did not say which reads the Spec axis needs. PR #3706 (2026-11-27) made builders record checks and screenshot paths and the reviewer treat them as claims. Signals: 'Spec reviewer', 'decisions.md was one line', 'could not confirm', 'flagged unverified'. On 2026-12-25 (NbWT, after #3706) all e2e runs wrote the same e2e.log, so reviewers could not check the builder's red-then-green claims."
 status: open
+related:
+  - entry: builder-defects-caught-by-review
+    rule: That entry is a defect review found in the change; here the reviewer cannot confirm the builder checks.
 fixes:
   - pr: 3706
     date: "2026-11-27"
@@ -13,3 +16,8 @@ occurrences:
     severity: minor
     description: "Retro (Standards): reviewers cannot check builder-claimed measurements or e2e passes and flag them as unverified every round, since decisions.md recorded no screenshot path for visual claims."
     solution: "In reviewPrompt() and rules() of clear-backlog-build.js, have the builder record a screenshot path or an explicit unverified per visual claim."
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: nit
+    description: "All e2e runs write the same e2e.log, so reviewers could not check the builder's red-then-green claims."
+    solution: "e2eCheck in clear-backlog-build.js: keep a separate log for each red run and name it in triage.md."

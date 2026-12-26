@@ -1,9 +1,12 @@
 name: shell-command-waits-on-stdin
 surface: safe
 summary: A shell command left a reader with no input, waited on stdin and hung until the 120-second timeout.
-cause: "A Bash command runs awk or cat with an empty or unset file variable, or a redirect with no source, so the program reads stdin and the call hangs to its timeout. Signals: 'waited on stdin', 'hit the 120s timeout', empty file variable, unset TMPDIR, a leftover cat redirect."
-status: tracked
-ref: "#4378"
+cause: "A Bash command runs awk or cat with an empty or unset file variable, or a redirect with no source, so the program reads stdin and the call hangs to its timeout. Signals: 'waited on stdin', 'hit the 120s timeout', empty file variable, unset TMPDIR, a leftover cat redirect. PR #4389 (2026-12-25) adds a SessionStart hook that appends exec </dev/null to CLAUDE_ENV_FILE; its effect was not re-probed in the PR."
+status: open
+fixes:
+  - pr: 4389
+    date: "2026-12-25"
+    summary: "A SessionStart hook gives every Bash call /dev/null as stdin, so a stray read no longer hangs (closes #4378)."
 occurrences:
   - session: session_013zxzeNjGnCoztrs63Z6NYY
     date: "2026-12-22"
@@ -15,3 +18,8 @@ occurrences:
     severity: minor
     description: "A leftover cat redirect with no input, using unset TMPDIR, hung a commit command for 120s"
     solution: "Use the literal scratchpad path and no placeholder commands"
+  - session: session_013zxzeRJEE3ri1KD88D77K6
+    date: "2026-12-25"
+    severity: minor
+    description: "A Bash call hung on a stray stdin read in the survey subagent and in both ledger reviewers"
+    solution: "Filed as issue 4378: redirect stdin from /dev/null for every Bash call"

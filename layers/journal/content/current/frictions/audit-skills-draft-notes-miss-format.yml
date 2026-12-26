@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "Subagent draft notes needed hand fixes after review: abbreviated session names, late verdict lines, a lost space from a scripted edit."
     solution: "brief.md should ask for full session ids and the watch verdict first."
+  - session: session_013zxzeSKf5TcY4sGMriTZMm
+    date: "2026-12-26"
+    severity: minor
+    description: "Appended glassbox-curate and inspect-session notes without the Next focus line; review caught it before merge."
+    solution: "append-note.ts could refuse a note with no Next focus line."

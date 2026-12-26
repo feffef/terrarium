@@ -17,11 +17,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeS7yN2WgTfVpQANPH4
-    date: "2026-12-11"
-    severity: nit
-    description: "Chained backgrounding with run_in_background and a trailing ampersand, and used a foreground sleep; both guards refused the call."
-    solution: "glassbox-update could say to run long checks with run_in_background alone and end the turn to wait."
   - session: session_013zxzeNYMxbGeUzBaycGsiX
     date: "2026-12-12"
     severity: nit

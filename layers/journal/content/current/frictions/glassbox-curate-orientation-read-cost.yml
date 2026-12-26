@@ -1,8 +1,9 @@
 name: glassbox-curate-orientation-read-cost
 surface: safe
 summary: "A glassbox-curate run read 90-120 KB of the guide index and Subject pages before it could pick a focus for a small edit."
-cause: "The Skill's orientation has the run read the guide index and the Subject pages before a focus is chosen, so a run that needs one memory-page item still reads the whole guide (about 91 KB in three files, about 120 KB in five Reads). Signals: a glassbox-curate session whose Friction names the KB or tokens spent on the guide index before choosing a focus. Since PR #3752 (2026-11-28) the Skill states the whole index read is intended, so the cost is accepted by the Skill text."
-status: open
+cause: "The Skill's orientation has the run read the guide index and the Subject pages before a focus is chosen, so a run that needs one memory-page item still reads the whole guide (about 91 KB in three files, about 120 KB in five Reads). Signals: a glassbox-curate session whose Friction names the KB or tokens spent on the guide index before choosing a focus. Since PR #3752 (2026-11-28) the Skill states the whole index read is intended, so the cost is accepted by the Skill text. On 2026-12-25 (Niwg, after #3752) the guide index plus a whole Subject came to about 300 KB before any writing, graded moderate."
+status: tracked
+ref: "#4406"
 related:
   - entry: harvest-list-read-cost
     rule: The large read is a harvest run's ideas list, not the guide.
@@ -13,11 +14,6 @@ fixes:
     date: "2026-11-28"
     summary: "glassbox-curate step 1 now says the whole-guide index read is essential (owner decision on #3733); no on-demand read."
 occurrences:
-  - session: session_013zxzeTHDGXw9P4WMr5JcEN
-    date: "2026-12-11"
-    severity: minor
-    description: "Step 1 requires reading about 115 KB of guide index plus several docs in full, though the memory page held one item needing no guide text."
-    solution: "Let orient.ts print the memory page first so the run can stop before the full index read when nothing is pickable."
   - session: session_013zxzeSc6JFMFsvBYAoqtMz
     date: "2026-12-15"
     severity: nit
@@ -38,3 +34,8 @@ occurrences:
     severity: minor
     description: "Step 1 has the full 100KB+ doc and Skill read before orient.ts reveals the backlog is empty; with nothing to pick, most of those reads were wasted."
     solution: "Run orient.ts first and read the rest only once step 2 finds a focus."
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: moderate
+    description: "Orientation reading (the whole guide index and a whole Subject, about 300 KB) took a large share of the run before any writing."
+    solution: "Trim the index's per-page teaches text, or read the Subject in full only for pages the change touches."

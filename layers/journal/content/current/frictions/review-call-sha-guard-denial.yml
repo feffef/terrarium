@@ -1,9 +1,12 @@
 name: review-call-sha-guard-denial
 surface: guard-or-hook
-summary: The review-call guard denied a code-review call that carried no head sha, costing one retry with the printed args.
+summary: "The review-call guard denied a code-review call that carried no head sha, costing one retry with the printed args. see: review-call-sha-typed-wrong."
 cause: "scripts/hooks/review-call-sha-guard.ts (PR #3591) denies a code-review Skill call whose args hold no 7-40 hex sha and says to run verdict-line.ts --review-call; the slip is caught before any review runs, so the cost is one retry. Signals: 'the guard blocked it', 'lacked the head sha', 'reran with the printed args'."
 status: open
 ref: "merge-pr-review-args-refusal, fix PR #3591 (the guard that denies the call; the original harm is a refusal at merge and a re-run review)"
+related:
+  - entry: review-call-sha-typed-wrong
+    rule: That entry is a mistyped sha that passed the guard and failed at merge; here the guard denies a call with no sha.
 notes: |-
   2026-12-14 design: auto-fill the sha in the guard dropped: Human-only guard; unverified that merge-pr's transcript proof sees a rewritten Skill input; cost is one retry
   2026-12-15 design: print the review-call sha without parentheses dropped: unproven, guard works as designed, one retry
@@ -11,16 +14,6 @@ notes: |-
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
   2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
-  - session: session_013zxzeSxoFGYXmpKLDgQnFE
-    date: "2026-12-11"
-    severity: nit
-    description: "First code-review call was blocked by the sha guard because I passed only origin/main; verdict-line.ts is under scripts/github, not scripts/gate, so my first path guess also failed."
-    solution: "The digest Skill should name scripts/github/verdict-line.ts --review-call."
-  - session: session_013zxzeNpP7YraU53dpGuSCD
-    date: "2026-12-11"
-    severity: nit
-    description: "First code-review call used args without the head sha; the review-call sha guard denied it and I re-ran verdict-line --review-call."
-    solution: "Run verdict-line.ts --review-call before invoking code-review, as pr-workflow step 3 says."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit
@@ -176,3 +169,8 @@ occurrences:
     severity: nit
     description: "First code-review call omitted the head sha that pr-workflow.md says to paste whole; a guard blocked it."
     solution: "Run verdict-line.ts --review-call first and paste its args."
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: nit
+    description: "The code-review call was first made without the head sha the printed args held; a guard blocked it."
+    solution: "Paste verdict-line's printed args whole, as the guard says."

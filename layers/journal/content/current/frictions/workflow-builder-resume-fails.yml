@@ -17,11 +17,6 @@ fixes:
     date: "2026-12-24"
     summary: "clear-backlog builders make their own git worktree, so SendMessage can resume them (#4303)."
 occurrences:
-  - session: session_013zxzeNv9t6fDBdLPdwV86h
-    date: "2026-12-11"
-    severity: minor
-    description: "Both clear-backlog builders could not be resumed by SendMessage (worktree not recorded), even with entry.json persisted by the #4042 fix, so I fell back to fresh plain Agents."
-    solution: "The refusal says the worktree directory is not covered by the session fences; the fix needs the worktree recorded in a place SendMessage reads, or the fallback made the default for builders."
   - session: session_013zxzePsrFy938GbujDEaYa
     date: "2026-12-12"
     severity: minor

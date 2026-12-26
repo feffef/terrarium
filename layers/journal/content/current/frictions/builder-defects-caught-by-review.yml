@@ -1,0 +1,18 @@
+name: builder-defects-caught-by-review
+surface: safe
+summary: "A clear-backlog builder handed over work with defects, such as a stale comment or a test that guards nothing, and review had to catch them. see: clear-backlog-workflow-prompt-gaps; spec-reviewer-cannot-verify-builder-checks."
+cause: "A clear-backlog builder's change reaches review with a stale component header, a false e2e comment, a test that passes without the line it guards, or a UI defect, each costing a fix and a re-check round. Signals: 'Review found defects', 'non-guarding test', 'passed without the line it guarded'."
+status: open
+related:
+  - entry: clear-backlog-workflow-prompt-gaps
+    rule: That entry is the saved workflow prompt text being thin or wrong; here the builder shipped a defect that review caught.
+  - entry: spec-reviewer-cannot-verify-builder-checks
+    rule: That entry is a reviewer unable to confirm what the builder checked; here review found the change itself defective.
+notes: |-
+  2026-12-26 design: no change dropped: review caught all four before landing; no shared cause
+occurrences:
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: moderate
+    description: "Review found defects in the Journal build: stale component header, a false e2e comment, a non-guarding test, a tooltip lingering over its neighbour."
+    solution: "Caught before landing; each was fixed and re-checked."

@@ -16,12 +16,8 @@ notes: |-
   2026-12-15 design: add 'reason' to prune-trial plain-rewrite keep-list dropped: one reason-specific occurrence, review catches it; revisit if reasons drop again
   2026-12-19 design: no change dropped: code-review caught the NwSm slip before merge, nothing shipped; revisit if drift ships past review
   2026-12-24 design: no change dropped: review caught all 7 (all prune-trial runs) before merge, none shipped; review-before-probe saves only a re-probe; revisit if drift ships past review
+  2026-12-26 design: no change dropped: Ro74 moderate (4 rounds) still caught before merge; prune-trial already says keep every rule; revisit if drift ships past review
 occurrences:
-  - session: session_013zxzeNpP7YraU53dpGuSCD
-    date: "2026-12-11"
-    severity: minor
-    description: "Committed the prune without diffing old and new imperative clauses; the code-review round found a dropped partial-fit trigger and a trial check naming an entry outside the cut."
-    solution: "Diff every imperative clause old vs new and match the check to the entries actually on-trial before committing, as an earlier prune run also noted."
   - session: session_013zxzeSsGrmo4j8Ma8spN3F
     date: "2026-12-13"
     severity: minor
@@ -52,3 +48,8 @@ occurrences:
     severity: minor
     description: "My plain rewrite of inspect-session dropped three log field names and 'never over MCP'; code review caught it after the probe."
     solution: "Diff every identifier and rule sentence against the old text before probing."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: moderate
+    description: "My plain rewrite of audit-skills dropped or changed several rules; restoring them took four review rounds and repeated probes."
+    solution: "Before committing a rewrite, list every rule of the old file and tick each against the new text."

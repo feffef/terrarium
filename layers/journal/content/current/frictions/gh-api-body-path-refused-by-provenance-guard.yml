@@ -22,16 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeNv9t6fDBdLPdwV86h
-    date: "2026-12-11"
-    severity: nit
-    description: "The provenance guard blocked `gh api -F body=@$S/pr1.md` because the path came from a shell variable; I had to retype the literal path."
-    solution: "Document in github-integration.md that the body path must be a literal, not a variable."
-  - session: session_013zxzeQws8WXDrp6pWb3rSz
-    date: "2026-12-11"
-    severity: nit
-    description: "First gh api issue call was blocked by the provenance guard because body path came from a shell variable; retried with a literal absolute path."
-    solution: "visitor-loop SKILL.md step 4 could say to use literal absolute -F body=@path."
   - session: session_013zxzeSAfMDBJ7SSXKp5uBG
     date: "2026-12-12"
     severity: nit
@@ -397,3 +387,38 @@ occurrences:
     severity: minor
     description: "Provenance guard refused a gh api body whose path came from a shell variable, blocking a three-post command."
     solution: "Write the body with the Write tool and pass a literal absolute path, as github-integration.md says."
+  - session: session_013zxzeRJEE3ri1KD88D77K6
+    date: "2026-12-25"
+    severity: nit
+    description: "A gh api issue call that wrote its body file in the same command was refused by the provenance guard"
+    solution: "Write the body with Write first, as github-integration.md says"
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: nit
+    description: "A gh api PATCH with a variable in the body path was blocked by the provenance guard, and the sed chained before it never ran."
+    solution: "Use a literal absolute path for -F body and keep edits in their own call."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: nit
+    description: "The provenance guard refused a verdict comment because its body file was written in the same command."
+    solution: "Write the body with the Write tool first, as github-integration.md says."
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: minor
+    description: "Posting owner answers took three tries: the provenance guard cannot read a looped or same-command body file."
+    solution: "Write body files in their own call, then one literal gh api call per issue."
+  - session: session_013zxzeSm2ZT4tSdrcqcAvUC
+    date: "2026-12-25"
+    severity: minor
+    description: "Heredoc-written issue bodies plus gh api in one command were refused twice by the provenance guard (a variable path, then files never written)."
+    solution: ".agents/skills/visitor-loop/SKILL.md step 4: say to write bodies with the Write tool, then call gh api once per issue with a literal path."
+  - session: session_013zxzeSZFeWiXyKjFogF6pz
+    date: "2026-12-25"
+    severity: minor
+    description: "Variable-built body path in gh api was refused by the provenance guard three times, then redone with a literal path."
+    solution: "Use the literal absolute path from the start."
+  - session: session_013zxzeSKf5TcY4sGMriTZMm
+    date: "2026-12-26"
+    severity: nit
+    description: "Posted the verdict with a heredoc and gh api in one command; the provenance guard refused it."
+    solution: "Write the body with the Write tool first."

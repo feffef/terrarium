@@ -8,8 +8,6 @@ status: accepted
 acceptedSeverity: moderate
 ref: "Issue #2659 closed not planned on 2026-10-29: the owner accepts the cost. 4 minor or nit recurrences since 2026-10-25, each self-caught. Prune Trial opened 2026-10-25 by PR #2537 was judged and deleted by the 2026-10-28 prune run (PR #2641): no major or blocker Friction in 48 sessions. Issue #2522 closed by PR #2537."
 related:
-  - entry: github-body-unchecked-value
-    rule: A path, commit, branch or phrase in a GitHub post came from memory.
   - entry: word-count-methods-disagree
     rule: That entry is two counting methods disagreeing near a cap; here the number was written from an estimate, memory or an unfinished report.
 fixes:
