@@ -43,10 +43,12 @@ Each candidate is one of:
   change that failed once needs human eyes. For the top three still-recurring
   entries (status not `accepted`, `on-trial` or `tracked`) that clear the bar,
   ranked by highest severity since the latest fix, file an issue linking the
-  earlier fix and quoting the original and new friction. The bar: `since:` reads
-  `major`, `blocker`, or `moderate x2` or more in a fresh
-  `prune-friction-ledger.ts --summary` (the survey's predates its ledger edits). List every other regression in the ledger PR's description. A regression
-  with an open issue needs none and takes no slot.
+  earlier fix and quoting the original and new friction. The bar, in a fresh
+  `prune-friction-ledger.ts --summary` (the survey's predates its ledger edits):
+  `since:` reads `major`, `blocker`, or `moderate x2` or more; or `moderate x1`
+  when the entry's max severity is `major` or `blocker`. List every other
+  regression in the ledger PR's description. A regression with an open issue needs
+  none and takes no slot.
 
 ## 3. Pick up to 10
 

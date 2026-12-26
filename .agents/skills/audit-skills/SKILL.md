@@ -80,15 +80,18 @@ cleared.
 ## 4. Escalate what matters
 
 Every verified finding is first a step 5 observation; a closure finding goes on
-`close-session`'s entry. It becomes an issue only once it **clearly persists**:
+`close-session`'s entry. It becomes an issue once it **clearly persists**:
 
-- an earlier observation records it, and a run from a later day than that
-  observation shows it again; and
+- an earlier observation records it, and a later run which that observation does
+  not cover shows it again; and
 - at least three different runs (sessions, for a closure finding) show it, all
   started after its latest fix, if any, landed (`git log origin/main` on the
   Skill and the scripts or hooks it relies on).
 
-Damage done by one run stays an observation; say in it what needs repair.
+One run is enough, unless an open or closed issue already covers that run, when its
+damage is still live and needs repair (wrong published content, broken `main`,
+lost or false records), or when it claimed that a required check passed (review,
+gate, release notes) and it had not. Anything else stays an observation.
 
 First check the Skill a finding is about (not the one you audit) against
 `skills-lock.json`: a finding about an installed Skill is only ever an
