@@ -31,7 +31,7 @@ const REF = 'issues #3580, #4408'
 
 const message = (fault: string): string =>
   `Blocked by the ${LABEL} (${REF}): this \`code-review\` call's args ${fault}, so \`merge-pr.ts\` ` +
-  `would refuse the verdict and the review would have to rerun.\n\n` +
+  `may refuse the verdict and the review would have to rerun.\n\n` +
   `Run \`pnpm exec tsx scripts/github/verdict-line.ts --review-call\` and paste the printed args whole, ` +
   `sha included, as this call's \`args\`.`
 
@@ -40,16 +40,12 @@ export const GUARD_MESSAGE = message('name no head sha')
 const shasOf = (toolInput: unknown): string[] | null =>
   reviewCallShas(toolInput !== null && typeof toolInput === 'object' ? (toolInput as Record<string, unknown>) : {})
 
-/** The pure predicate: `true` for a `code-review` call with no sha in its args,
- *  judged by merge-pr's own scan (`reviewCallShas`). Never throws. */
-export function lacksReviewSha(toolInput: unknown): boolean {
-  return shasOf(toolInput)?.length === 0
-}
-
-/** The deny message for this call, or null to allow it. */
+/** The deny message for this call, or null to allow it; shas are found by
+ *  merge-pr's own scan (`reviewCallShas`). Never throws. */
 export function denyReason(toolInput: unknown, cwd: string): string | null {
-  if (lacksReviewSha(toolInput)) return GUARD_MESSAGE
-  const full = shasOf(toolInput)?.filter((s) => s.length === 40) ?? []
+  const shas = shasOf(toolInput)
+  if (shas?.length === 0) return GUARD_MESSAGE
+  const full = shas?.filter((s) => s.length === 40) ?? []
   // Asked apart from `cat-file`, which exits 128 outside a repository too.
   if (full.length === 0 || !tryGit(['rev-parse', '--git-dir'], cwd).ok) return null
   // A status of -1 means git never ran.

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, describe, expect, it } from 'vitest'
-import { denyReason, GUARD_MESSAGE, lacksReviewSha } from '../../scripts/hooks/review-call-sha-guard.ts'
+import { denyReason, GUARD_MESSAGE } from '../../scripts/hooks/review-call-sha-guard.ts'
 import { git } from '../../scripts/lib/git.ts'
 import { runTsx } from '../support/run-script.ts'
 
@@ -21,27 +21,6 @@ const HEAD = git(['rev-parse', 'HEAD'], repo).trim()
 const TREE = git(['rev-parse', 'HEAD^{tree}'], repo).trim()
 const notARepo = tmp()
 afterAll(() => [repo, notARepo].forEach((d) => rmSync(d, { recursive: true, force: true })))
-
-describe('lacksReviewSha()', () => {
-  it('DENIES a code-review call with bare origin/main args', () => {
-    expect(lacksReviewSha({ skill: 'code-review', args: 'origin/main' })).toBe(true)
-    expect(lacksReviewSha({ skill: 'code-review' })).toBe(true)
-  })
-
-  it('DENIES a plugin-prefixed code-review call with bare args, as merge-pr counts it', () => {
-    expect(lacksReviewSha({ skill: 'x:code-review', args: 'origin/main' })).toBe(true)
-  })
-
-  it('ALLOWS the --review-call form, which names the head sha', () => {
-    expect(lacksReviewSha({ skill: 'code-review', args: `origin/main (reviewing head ${SHA})` })).toBe(false)
-  })
-
-  it('ALLOWS other Skills and calls naming no skill', () => {
-    expect(lacksReviewSha({ skill: 'tdd', args: 'origin/main' })).toBe(false)
-    expect(lacksReviewSha({})).toBe(false)
-    expect(lacksReviewSha(null)).toBe(false)
-  })
-})
 
 describe('denyReason()', () => {
   const review = (args: string) => ({ skill: 'code-review', args })
@@ -64,8 +43,10 @@ describe('denyReason()', () => {
     expect(denyReason(review('0123abc'), repo)).toBeNull()
   })
 
-  it('still DENIES args with no sha', () => {
+  it('still DENIES args with no sha, plugin-prefixed too, as merge-pr counts it', () => {
     expect(denyReason(review('origin/main'), repo)).toBe(GUARD_MESSAGE)
+    expect(denyReason({ skill: 'code-review' }, repo)).toBe(GUARD_MESSAGE)
+    expect(denyReason({ skill: 'x:code-review', args: 'origin/main' }, repo)).toBe(GUARD_MESSAGE)
   })
 
   it('ALLOWS when cwd is no repository or git cannot run there', () => {
@@ -73,8 +54,11 @@ describe('denyReason()', () => {
     expect(denyReason(review(SHA), join(notARepo, 'missing'))).toBeNull()
   })
 
-  it('ALLOWS another Skill naming an unknown sha', () => {
+  it('ALLOWS other Skills and calls naming no skill', () => {
     expect(denyReason({ skill: 'tdd', args: SHA }, repo)).toBeNull()
+    expect(denyReason({ skill: 'tdd', args: 'origin/main' }, repo)).toBeNull()
+    expect(denyReason({}, repo)).toBeNull()
+    expect(denyReason(null, repo)).toBeNull()
   })
 })
 
