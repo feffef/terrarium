@@ -1,0 +1,226 @@
+schemaVersion: 1
+session: session_013zxzeT2fANGbWBfug5c7MF
+startedAt: 2026-12-26T16:02:38Z
+endedAt: 2026-12-26T16:15:24Z
+kind: autonomous
+goal: Visitor loop on Tinkerfund
+status: completed
+outcome: "Three bug issues filed (#4423, #4424, #4425) and 17 ideas logged"
+summary: "Scheduled visitor-loop run, focus tinkerfund (row 4); nothing was human-instructed. A blind first-time visitor, a content editor and a UI tester walked a production build of main at 85701d7. Nine confirmed bugs went into three new needs-triage issues: #4423 narrow-screen layout faults, #4424 false statements in copy and #4425 a rejected discount code's error persisting through checkout. Bugs per lens: content editor 4, UI tester 4, blind 1. One finding was dropped (deadlines moving between visits, ruled by decisions.md). No open issue had area:tinkerfund, so none was amended. Retros: the editor noted that context.md cuts its page list and that the brief allows git log without naming the git-conventions doc; the UI tester ran git log before reading that doc; the blind visitor used cd although the brief says never to."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/tinkerfund/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch and git reset --hard without first reading git-conventions.md and running git status; the reset's errors were silenced.
+    solution: Have visitor-loop step 1 name git-conventions.md and use git merge --ff-only rather than leaving the sync method open.
+    severity: minor
+  - description: Took verification screenshots without reading docs/agents/verifying-ui-changes.md, and filed issues without reading triage-labels.md or all of issue-tracker.md.
+    solution: visitor-loop SKILL.md steps 3 and 4 could name these docs where the action happens.
+    severity: nit
+  - description: The provenance guard blocked the first issue-creating command, which built titles and body paths from shell variables.
+    solution: github-integration.md already asks for literal absolute paths; one literal gh api call per issue.
+    severity: nit
+  - description: "Re-checking the checkout bug took several script runs: Continue to payment is a link, and the Added to Cart drawer covers the header."
+    solution: visitor-loop could ship a Tinkerfund checkout helper, or the brief note these two.
+    severity: minor
+  - description: Visitor brief permits git log without naming git-conventions.md, so a visitor ran git log before reading it.
+    solution: Name the doc in the git line of .agents/skills/visitor-loop/visitor-brief.md.
+    severity: nit
+durationSec: 765
+models:
+  claude-sonnet-5-6: 52
+toolCounts:
+  Bash: 21
+  Skill: 3
+  Read: 4
+  Agent: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/tinkerfund/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: remit forbids branch or PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on all three issue bodies
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: missed
+        why: "skipped: screenshots without reading the doc"
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind visitor
+    model: sonnet
+    durationSec: 272
+    toolCalls: 28
+    modelCalls: 16
+    tokenShare: 18.5
+  - task: Content editor visitor
+    model: sonnet
+    durationSec: 204
+    toolCalls: 17
+    modelCalls: 14
+    tokenShare: 20.8
+  - task: UI tester visitor
+    model: sonnet
+    durationSec: 389
+    toolCalls: 36
+    modelCalls: 21
+    tokenShare: 25.4
+gitBranch: claude/lucid-heisenberg-bpzu80
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+learnings:
+  - "Scripting Tinkerfund checkout: leave the Added to your Cart drawer via its View cart button, and Continue to payment is a link, not a button."
+ideas:
+  - "[content editor] /t/tinkerfund/prod/campaigns/emotional-support-rock: the Firmware subscription Reward sells a further year for a rock nobody owns yet, dated Feb 2027 before rocks arrive May 2027. Reword or re-date it so the offer makes sense before launch."
+  - "[content editor + blind] /t/tinkerfund/prod/inventors: Inventors with only Upcoming Campaigns show 1 CAMPAIGN with no status, and their profile reads €0 RAISED · 0 BACKERS. Show 1 UPCOMING and omit the totals until launch, so they do not look like failures."
+  - "[content editor + blind] /t/tinkerfund/prod/campaigns/emotional-support-rock: after Notify me it says We will tell you when it launches, but the demo sends nothing. Say it is noted for this visit only."
+  - "[content editor] /t/tinkerfund/prod/inventors: Clara Whitcombe's bio mentions the feeder and Declan Murphy's the first frame without introducing either. Say what each device is so a reader of the profile understands."
+  - "[content editor] /t/tinkerfund/prod/how-it-works: the failed Campaigns are only listed by name. Give each a one-line epitaph from its latest Update, so the best jokes are not buried in Update tabs."
+  - "[content editor] /t/tinkerfund/prod/inventors/<inventor>: a one-line record, bio and cards. Add a From the workshop block of the Inventor's latest replies or Updates, giving a reason to open the page."
+  - "[content editor] /t/tinkerfund/prod/campaigns/<upcoming>: No Updates yet. Add one pre-launch workshop note per Upcoming Campaign so waiting pages are worth a return."
+  - "[blind] /t/tinkerfund/prod/account: Pledges never resolve. Add a button that moves the demo clock forward so a pledge funds or fails and the Inventor posts an Update, giving the pledge a payoff."
+  - "[UI tester] /t/tinkerfund/prod/account: a flat list of pledges with status chips. Show each pending pledge's funding meter and time left, since a Backer returns to learn whether they will be charged."
+  - "[blind] /t/tinkerfund/prod: the featured Campaign was the same on both visits. Add a Today's invention or Surprise me control on the shop home that opens a random Campaign, to reach the jokes in one click."
+  - "[blind] /t/tinkerfund/prod/discover?state=unfunded: failed Campaigns are ordinary cards. Make a Gallery of the unfunded showing each closing Update, which holds some of the best writing."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/<ended unfunded>: add a Still looking? link near the top to a live Campaign by the same Inventor or category, so a search visitor is not at a dead end (position of existing recommendations on ended pages unverified)."
+  - "[UI tester] /t/tinkerfund/prod/discover: 29 full-height cards in one column on phones. Add a compact list toggle so Campaigns can be compared without a very long scroll."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/automatic-sheep-counter: on phones four figure thumbnails fill the row and FIG. 5 is off screen with no hint of scrolling. Size columns so the fifth peeks in."
+  - "[UI tester] /t/tinkerfund/prod/campaigns/<slug>: Just support it accepts €1,000,000,000 into the Cart. Add a maximum with a short deadpan refusal so totals stay believable."
+  - "[blind] /t/tinkerfund/prod/checkout/done: a Campaign already past its goal still says You'll only be charged if this Campaign is funded. Say the goal is reached and give the charge date."
+  - "[blind] /t/tinkerfund/prod: 1 day 12 hours wraps to three lines in a card's narrow Remaining cell, making one stat row taller. Shorten to 1d 12h or widen the cell."
+landedBy: Stop
