@@ -82,11 +82,12 @@ see how correct stories interact (#1421). Don't re-review each story.
    any merge by a session that has opened a PR and not invoked `close-session`
    since: invoke it first. A
    `Reviewed:` line needs that review in your own session's transcript (a
-   `code-review` call, a `clear-backlog-build` review round, or a `SendMessage`
-   naming the sha to that run's reviewer; a plain `Agent` reviewer doesn't
-   count), so run `merge-pr.ts` in the session that reviewed. A plain Dependabot
-   bump needs no proof. Check the other ADR-0004 exceptions (untested
-   behaviour, Tenant-reach logic, a PR built from a Public request) yourself.
+   `code-review` call that did not error, a `clear-backlog-build` review round,
+   or a `SendMessage` naming the sha to that run's reviewer; a plain `Agent`
+   reviewer doesn't count), so run `merge-pr.ts` in the session that reviewed.
+   A plain Dependabot bump needs no proof. Check the other ADR-0004 exceptions
+   (untested behaviour, Tenant-reach logic, a PR built from a Public request)
+   yourself.
    The owner's in-session word to merge a Human-only PR you wrote goes in as
    `--owner-approved "<their words>"`: it waives only that refusal and the
    quote lands in the merge commit.

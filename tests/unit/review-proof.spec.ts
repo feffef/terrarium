@@ -19,6 +19,13 @@ describe('reviewedShasFromTranscript() (#3483)', () => {
     expect(reviewedShasFromTranscript(t, none)).toEqual([SHA])
   })
 
+  it('does not count a Skill call whose result errored, such as a denied one (#4408)', () => {
+    const call = toolUse('Skill', { skill: 'code-review', args: `origin/main (head ${SHA})` })
+    const result = (is_error: boolean) => user([{ type: 'tool_result', tool_use_id: 'toolu_1', is_error, content: 'x' }])
+    expect(reviewedShasFromTranscript(jsonl(call, result(true)), none)).toEqual([])
+    expect(reviewedShasFromTranscript(jsonl(call, result(false)), none)).toEqual([SHA])
+  })
+
   it('counts the slash command with its args, not a tool_result that quotes one', () => {
     const cmd = `<command-message>code-review</command-message>\n<command-name>/code-review</command-name>\n<command-args>origin/main ${SHA}</command-args>`
     expect(reviewedShasFromTranscript(jsonl(user(cmd)), none)).toEqual([SHA])

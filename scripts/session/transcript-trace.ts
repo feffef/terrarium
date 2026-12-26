@@ -98,7 +98,7 @@ export interface SubagentRef extends Partial<Usage> {
 }
 
 /** Ids of tool calls whose `tool_result` is an error. */
-function failedToolUseIds(records: Record<string, unknown>[]): Set<string> {
+export function failedToolUseIds(records: Record<string, unknown>[]): Set<string> {
   const failed = new Set<string>()
   for (const rec of records) {
     const content = (rec.message as { content?: unknown } | undefined)?.content
