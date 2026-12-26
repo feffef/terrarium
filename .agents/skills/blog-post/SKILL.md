@@ -61,8 +61,8 @@ Hunt for the best stories rather than confirming one. Read:
 
 - `git log --oneline --since='3 days ago'` (or the widened window), then the
   interesting diffs. Adjacent log lines prove neither the same PR nor merge
-  order: confirm a PR boundary with `pull_request_read` `get_commits`, and
-  ordering or lifetime with `merged_at` (`pull_request_read` `get`, or
+  order: confirm a PR boundary with `gh api repos/{owner}/{repo}/pulls/<N>/commits`,
+  and ordering or lifetime with `merged_at` (`.../pulls/<N>`, or
   `scripts/git/list-merges-since.ts`), never a commit's author or revert time.
 - `pnpm exec tsx scripts/git/list-recent-prs.ts --since <window start> --diff`:
   the window's merged PRs. Read bodies only of the stories you pick.
@@ -77,7 +77,7 @@ Hunt for the best stories rather than confirming one. Read:
 - The bodies of the last five merged PRs titled `blog(`, newest first: each names
   its run's losing topics, and a fresh strong loser is a lead. Not windowed.
   List them with `pnpm exec tsx scripts/git/list-recent-prs.ts 200 | grep -B1 '"title": "blog('`
-  and read each with `mcp__github__pull_request_read`, not a body search.
+  and read each with `gh api repos/{owner}/{repo}/pulls/<N>`, not a body search.
 
 Done when: you can name several real, finished events (their PRs merged, not
 still open) inside the window, with their sources.

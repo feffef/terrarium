@@ -99,13 +99,11 @@ with none, both.
      see, list the three questions of `clear-backlog` §2 as its open questions.
    - `harvest check-body <file> --extract <extract.json> --title "Seedling: ..."`
      must print `ok`.
-   - Post it through MCP `issue_write` with that title, the label
-     `ready-for-human` and its area labels (`auto-triage`'s "Area labels").
-     Without the GitHub tools, use `gh api` with the same title and labels and
-     `-F body=@/absolute/path` (the checked file).
+   - Post it with `gh api`: that title, the label `ready-for-human`, its area
+     labels (`auto-triage`'s "Area labels") and `-F body=@/absolute/path` (the
+     checked file).
    - `harvest check-posted <number> <file>` must print that the issue stores the
-     checked keys. On a mismatch, repair once with `issue_write` update
-     (or `gh api` updating that issue without the GitHub tools) and the
+     checked keys. On a mismatch, repair once by updating the issue with the
      file's full body (an update replaces the description) and check again; if
      it still fails, stop the run naming the issue.
    For each `adds #<number>` cluster, comment on that Seedling: the ADR-0017

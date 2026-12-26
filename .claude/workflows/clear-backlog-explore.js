@@ -107,7 +107,7 @@ const isApproved = issue => issue.mode === 'ready-recheck'
 function brief(issue) {
   const list = issue.all.map(i => `#${i.number}`).join(', ')
   const approved = isApproved(issue)
-  return `You triage issue #${issue.number} of feffef/terrarium for a clear-backlog run. Load GitHub tools with ToolSearch ("select:mcp__github__issue_read" and any others you need).
+  return `You triage issue #${issue.number} of feffef/terrarium for a clear-backlog run. Read GitHub with \`gh api\` (REST).
 
 ${MODE[issue.mode]}${issue.notes ? `\nNotes from the orchestrator: ${issue.notes}` : ''}
 

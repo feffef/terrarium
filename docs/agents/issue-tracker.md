@@ -4,14 +4,9 @@
 `.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md`. Don't re-sync
 it against that generic, reinstallable template (ADR-0005).*
 
-Issues and specs live as GitHub issues. The recipes below use the `gh` CLI; for writes, use
-the `mcp__github__*` tools where you have them (the ADR-0017 rule).
-
-## Cloud session? See `github-integration.md`
-
-In a cloud session, GraphQL-backed `gh` subcommands 403;
-for the MCP-tool equivalents, overflow traps, polling rules and `ToolSearch`
-name resolution, see [`github-integration.md`](./github-integration.md).
+Issues and specs live as GitHub issues. The recipes below use the `gh` CLI. In a
+cloud session its GraphQL-backed subcommands 403, so use `gh api` (REST):
+[`github-integration.md`](./github-integration.md).
 
 ## Conventions
 
@@ -60,7 +55,7 @@ Atlas spec).
 - **Label**: none while it is on hold (below): not `needs-triage`, not
   `ready-for-agent`.
 - **Sub-issues**: link each user story to the spec as a native GitHub
-  sub-issue (`sub_issue_write` / `gh api` on the sub-issues endpoint, as for
+  sub-issue (`gh api` on the sub-issues endpoint, as for
   [Wayfinding's child tickets](#wayfinding-operations)), and also put
   `Part of #<spec>` at the top of the child's body, so the link reads even where
   native sub-issues aren't rendered.
@@ -90,7 +85,7 @@ Issues and PRs share one number space, so a bare `#42` may be either. Try
 Verdicts (recipe step 4), review threads, closing keywords and what
 `merge-pr.ts` does about a named issue GitHub left open: `docs/agents/pr-workflow.md`.
 
-**A "you already have a pending review" error is stop-and-ask, never `delete_pending`:** see "Write traps" in [`github-integration.md`](./github-integration.md).
+**A "you already have a pending review" error is stop-and-ask, never a delete:** see "Write traps" in [`github-integration.md`](./github-integration.md).
 
 ## When a skill says "publish to the issue tracker"
 

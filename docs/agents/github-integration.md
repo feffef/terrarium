@@ -1,21 +1,34 @@
-# GitHub integration: the `mcp__github__*` tool surface
+# GitHub integration
 
 Goal: drive GitHub without losing a write, flooding your context or tripping a
 guard. [`issue-tracker.md`](./issue-tracker.md) (issues, specs, triage) and
 [`pr-workflow.md`](./pr-workflow.md) (landing a gated PR) own their recipes.
 
+## Which tool works
+
+In a cloud session use `gh api` (REST): GraphQL-backed `gh` subcommands
+(`gh issue view`, `gh pr list`, …) 403. REST-backed ones (`gh run list`) work,
+though `gh auth status` reports a bad token. Some cloud sessions lack `gh`
+(`which gh`): `curl` `api.github.com` there. A local CLI uses `gh`, or its
+GitHub MCP server's tools if it has one.
+
+Pass a body inline (`-f body=...`) or as `-F body=@/absolute/path` to a file
+written in an earlier Bash call; it starts with the ADR-0017 header. The
+provenance guard refuses anything else: `-f body=@path` (read literally), a file
+written in the same command, a `$VAR` path, `--input -`. A `-f` or `-F` field
+turns `gh api` into a POST: on a read, put the parameters in the URL's query
+string.
+
 ## Bare angle brackets vanish from a rendered title or body
 
-Fence bare `<...>` text in a code block; a single backtick is not enough. A
-guard denies it.
+Fence bare `<...>` text in a code block; a single backtick is not enough.
 
 ## Transient failures
 
 A 503 ("no server currently available") or other 5xx ("credential service
-temporarily unavailable") from a tool, a push or `merge-pr.ts` is usually transient:
-retry a few times with a short wait before calling it a failure.
+temporarily unavailable") from a tool, a push or `merge-pr.ts` is usually
+transient: retry a few times with a short wait before calling it a failure.
 
-- If `issue_read` keeps flaking, `search_issues` scoped to the issue number works.
 - After a failed push, compare `git ls-remote origin <branch>` with HEAD: a retry
   can print "Everything up-to-date" with a non-zero exit while the remote is
   behind.
@@ -25,75 +38,36 @@ retry a few times with a short wait before calling it a failure.
   means its `git fetch origin main` failed: retry, and if it persists check the
   rule file exists on origin/main.
 
-## Local CLI vs cloud session: which tool works
-
-Check your tool list (or `ToolSearch`) for `mcp__github__*` before your first
-GitHub call. If they are absent, write through `gh api` (REST) with the body
-inline (`-f body=...`) or `-F body=@/absolute/path` to a file written in an
-earlier Bash call; the body starts with the ADR-0017 header. The provenance
-guard refuses anything else: `-f body=@path` (read literally), a file written in
-the same command, a `$VAR` path, `--input -`.
-
-| | Local CLI | Cloud session |
-|---|---|---|
-| GraphQL-backed `gh` subcommands (`gh issue view`, `gh pr list`, …) | yes | no: 403 |
-| `gh api` and REST-backed subcommands (`gh run list`) | yes | yes, though `gh auth status` reports a bad token |
-| `mcp__github__*` tools | only if configured | if present |
-| **Default** | `gh`; MCP for writes if configured | the MCP tools; `gh api` otherwise |
-
-`gh api` also suits bulk reads in scripts, where the MCP list tools overflow. A
-`-f` or `-F` field turns `gh api` into a POST: on a read, put the parameters in
-the URL's query string. Some cloud sessions lack `gh`; check with `which gh`.
-With the MCP tools, map the workflow docs' `gh` recipes like this:
-
-- **Create / edit / label / close an issue** → `issue_write`.
-  - Labeling a *PR* also goes through `issue_write` (issues and PRs share one
-    number space). Closing or reopening a PR
-    does not (`issue_write` rejects `state` on a PR number): use
-    `update_pull_request`. A PR that needs both takes two calls.
-  - A label update **replaces** the whole set: pass every label the issue should
-    end with.
-- **Comment on an issue or PR** → `add_issue_comment`. Never use `issue_write`
-  with `method: update` and a `body` for this: it *overwrites the description*
-  with no diff (issue #723).
-- **Delete an issue comment** → no MCP tool; `gh api -X DELETE
-  repos/{owner}/{repo}/issues/comments/{id}`.
-- **Read an issue, its comments or sub-issues** → `issue_read`.
-- **Read a PR or its diff** → `pull_request_read`.
-- **List / search PRs** → `list_pull_requests` / `search_pull_requests`.
-- **Link sub-issues** → `sub_issue_write`.
-
 ## Write traps
 
-**On a "you already have a pending review" error, stop and ask the user; don't
-`delete_pending` and retry.** It can come from `pull_request_review_write` or the raw review API. Agent calls
-run under the human owner's connection (ADR-0017), so you can't tell your leftover from the maintainer's own
-unsubmitted draft, and deleting the wrong one erases it for good.
+- **A `labels` field on an issue `PATCH` replaces the whole set:** pass every
+  label the issue should end with.
+- **A `body` on an issue `PATCH` overwrites the description** with no diff: to
+  comment, `POST` to `.../issues/{n}/comments` (issue #723).
+- **A dependency summary read right after a write can be stale** (issue #1373).
+- **On a "you already have a pending review" error, stop and ask the user; don't
+  delete the pending review and retry.** Agent calls run under the human owner's
+  connection (ADR-0017), so you can't tell your leftover from the maintainer's
+  own unsubmitted draft, and deleting the wrong one erases it for good.
+
+**Known gap:** no GitHub API attaches a file or image to an issue or comment.
+Options: (a) the web UI (needs a human), (b) commit the image and hotlink it,
+(c) attach it as a release asset (issue #872).
 
 ## Overflow and precision traps
 
 Large results overflow your context. Keep them small and read every hit.
 
-- **Prefer a repo-scoped listing to `search_*`.** Search 403s after a few calls
-  and the proxy blocks it for scripts. Use `list_issues`, `list_pull_requests` or
-  `pnpm exec tsx scripts/github/list-open-issues.ts` and filter locally. If you
-  must search, scope it (a quoted identifier), run it alone, retry a 403 once
-  after a minute, and give `search_pull_requests` an explicit `owner` and `repo`.
-- **Keep list and search results small.** Pass `fields` that omit `body` (a guard
-  demands `fields` on search; on `list_issues` also omit `field_values` and
-  `labels`), use `perPage` 5-10, and page through open and closed/merged.
+- **Prefer a repo-scoped listing to search.** Search 403s after a few calls. List
+  and filter locally. If you must search, scope it (a quoted identifier), run it
+  alone and retry a 403 once after a minute.
+- **Select fields with `--jq`,** leaving out `body` in lists.
 - **A search result is not proof.** Matching is fuzzy even for a quoted phrase,
   and `total_count: 0` can miss a real hit. Before you assert "nothing exists,"
-  cross-check with a narrow `list_*` scan.
-- **`issue_read` / `pull_request_read` bodies are HTML-entity-encoded**
-  (`&amp;`, `&#34;`, `&lt;`). Decode before you quote or parse them.
-- **Some calls return huge output.** Save it to a file and slice it, or fetch a
-  small tail. `actions_list` returns ~300KB: query by SHA. `get_job_logs` can
-  return one enormous line that `Read`'s offset/limit can't slice. For sub-issue
-  linkage or a count, use `list_issues` with `fields` that omit `body`, or read
-  `sub_issues_summary.total_count` (`get_sub_issues` returns full bodies). For a long thread use `gh api --paginate
-  repos/{owner}/{repo}/issues/N/comments --jq '.[] | .body[:300]'`
-  (`get_comments` can return ~250KB).
+  cross-check with a narrow listing.
+- **Cut long text.** For a long thread use `gh api --paginate
+  repos/{owner}/{repo}/issues/N/comments --jq '.[] | .body[:300]'`; for a
+  sub-issue count read `sub_issues_summary.total_count`.
 
 ## Script escapes — cheaper than the API
 
@@ -108,18 +82,17 @@ Large results overflow your context. Keep them small and read every hit.
 
 ## Polling: gate status is not webhook-delivered
 
-- **Check a PR's gate with `pull_request_read` method `get_check_runs`, not
-  `get_status`:** the combined-status API reports pending for Actions-based
+- **Check a PR's gate with `.../commits/{sha}/check-runs`, not
+  `.../status`:** the combined-status API reports pending for Actions-based
   gates.
 - **Read a red check's annotations before its log:**
   `gh api repos/{owner}/{repo}/check-runs/{id}/annotations`, filtered to
-  `annotation_level: failure`. The REST job-log download 403s in the cloud; for
-  `get_job_logs`, see "Some calls return huge output" above.
+  `annotation_level: failure`. The REST job-log download 403s in the cloud.
 - **CI success is not delivered natively.** A green gate wakes a subscribed
   session only through the comment the gate action posts on green (its
   "doorbell", `.github/actions/gate/action.yml`; none on a fork PR). A new PR
-  shows no checks for minutes, so wait for the doorbell. Otherwise poll
-  `get_check_runs` at agent-completion checkpoints, or with `send_later` when no
+  shows no checks for minutes, so wait for the doorbell. Otherwise poll the
+  check runs at agent-completion checkpoints, or with `send_later` when no
   agent is running. Babysit cadence: recipe step 3 of
   [`pr-workflow.md`](./pr-workflow.md).
 - **A conflicted PR gets no check runs.** If none appear, check the merge first
@@ -131,25 +104,3 @@ Large results overflow your context. Keep them small and read every hit.
 - **Polling relies on remote-session MCP and `AskUserQuestion` calls, which can
   fail transiently:** see the "permission stream closed"
   caveat in [`environment-caveats.md`](./environment-caveats.md).
-
-## Resolving deferred tool names
-
-Deferred MCP tools resolve only by **fully-qualified name**
-(`mcp__github__list_issues`, not `list_issues`).
-
-- `select:` plus fully-qualified names resolves, comma-separated lists too.
-- ⚠️ A bare or misspelled name in `select:` fails, and mixing a valid and a bare
-  name **silently partial-succeeds**: you get only the valid tool.
-- A bare name as a plain keyword query (no `select:`) resolves by semantic
-  match; broaden it into a phrase if it comes back empty.
-- Calling a tool directly by an unknown name gives `No such tool available`
-  with no hint: retry the name as a keyword query before writing it off.
-
-**No MCP tool for issue dependencies** (wayfinding *Blocking*): use the `curl`
-recipe in [`issue-tracker.md`](./issue-tracker.md)'s **Blocking** bullet (the
-proxy answers 415 without its `Content-Type` header). A summary read right after
-a write can be stale (issue #1373).
-
-**Known gap:** no GitHub API attaches a file or image to an issue or comment.
-Options: (a) the web UI (needs a human), (b) commit the image and hotlink it,
-(c) attach it as a release asset (issue #872).

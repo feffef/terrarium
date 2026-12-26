@@ -6,7 +6,7 @@ change: its Skill (ADR-0003). A Skill's SKILL.md may hold more for a human than
 ADR-0004 does. Dependabot PRs go through `dependabot-sweep`. `main`'s
 branch-protection state:
 `docs/research/github-branch-protection-vs-autonomous-log-commits.md` (issue #348).
-The `mcp__github__*` tool surface (retries, polling, overflow traps):
+GitHub calls (tools, retries, polling, overflow traps):
 [`github-integration.md`](./github-integration.md).
 
 ## Review before opening the PR
@@ -73,13 +73,11 @@ see how correct stories interact (#1421). Don't re-review each story.
    you pushed a simple fix after the review, add `--own-read --sha <reviewed
    sha>` to that command: it prints `Reviewed: <reviewed sha>` and
    `Own-read: <head>`; a fix that isn't simple needs a new `code-review` and
-   verdict. Post it as `event=COMMENT` or
-   `add_issue_comment`, never an APPROVE review: on a fork PR that would fake the
+   verdict. Never post it as an APPROVE review: on a fork PR that would fake the
    human merge authority [`guest-contributions.md`](./guest-contributions.md)
-   reserves. With no `mcp__github__*` tools, use `gh api`
-   ([`github-integration.md`](./github-integration.md)).
+   reserves.
 5. Land through `scripts/github/merge-pr.ts <pr-number>`, the only merge path;
-   never call `enable_pr_auto_merge`. It refuses what it can see (see its
+   never enable auto-merge. It refuses what it can see (see its
    header), among them a PR without your step-4 verdict naming its head, and
    any merge by a session that has opened a PR and not invoked `close-session`
    since: invoke it first. A
@@ -98,15 +96,15 @@ see how correct stories interact (#1421). Don't re-review each story.
 Use a closing keyword (`Closes`/`Fixes`/`Resolves #N`) only for an issue the PR
 completes; GitHub matches it loosely, so a quoted or negated mention closes too.
 Otherwise write "relates to #N". `merge-pr.ts` closes any named issue GitHub
-left open; on a human merge, check each with `issue_read`.
+left open; on a human merge, check each yourself.
 
-Before pushing a follow-up to an existing PR branch, check with
-`pull_request_read` that it isn't already merged, or the push silently recreates
-the branch. Pushing a restarted or reused merged branch: `git-conventions.md`.
+Before pushing a follow-up to an existing PR branch, check that it isn't already
+merged, or the push silently recreates the branch. Pushing a restarted or reused
+merged branch: `git-conventions.md`.
 
-Reply on a review thread before calling `resolve_review_thread`. Keep the PR's
-title and description in sync with its content: update both in the push that
-changes what the PR does.
+Reply on a review thread before resolving it. Keep the PR's title and
+description in sync with its content: update both in the push that changes what
+the PR does.
 
 ## Closing a scheduled run's PR
 
