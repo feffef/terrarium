@@ -52,8 +52,10 @@ const label = useId()
           <tr v-for="c in rows" :key="c.path">
             <td class="wide">{{ c.registry }}</td>
             <th scope="row" class="inv">
-              <TinkerfundFigure :svg="c.figure" />
-              <NuxtLink :to="link(c.path)">{{ c.title }}</NuxtLink>
+              <div class="name">
+                <TinkerfundFigure :svg="c.figure" />
+                <NuxtLink :to="link(c.path)">{{ c.title }}</NuxtLink>
+              </div>
             </th>
             <td class="wide">{{ c.categoryName }}</td>
             <td class="state"><TinkerfundStateChips :status="c.status" :promoted="c.promoted" /></td>
@@ -99,7 +101,9 @@ tbody tr:last-child > * { border-bottom: 0; }
 tbody tr { transition: background-color var(--tf-dur) var(--tf-ease); }
 tbody tr:hover { background: var(--tf-accent-soft); }
 .r { text-align: right; }
-.inv { display: flex; gap: 10px; align-items: center; min-width: 220px; font: 700 16px/1.15 var(--tf-font); font-stretch: 85%; }
+.inv { font: 700 16px/1.15 var(--tf-font); font-stretch: 85%; }
+/* The flex row sits inside the th: a th that isn't a table cell breaks the row line. */
+.name { display: flex; gap: 10px; align-items: center; min-width: 220px; }
 .inv svg { width: 48px; height: 36px; flex: none; }
 .inv a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--tf-ink); text-decoration-color: transparent; }
 .funded { white-space: nowrap; }
@@ -111,7 +115,8 @@ tbody tr:hover { background: var(--tf-accent-soft); }
   .wide, .inv svg, .funded .mini { display: none; }
   .state { width: 1%; }
   .state :deep(.tf-chip) { white-space: normal; }
-  .inv { min-width: 0; font-size: 13px; }
+  .inv { font-size: 13px; }
+  .name { min-width: 0; }
   th, td { padding: 10px 6px; }
   thead th { letter-spacing: 0; }
 }

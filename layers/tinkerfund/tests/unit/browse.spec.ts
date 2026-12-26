@@ -257,7 +257,22 @@ describe('recommendations (issue #1387)', () => {
   })
 
   it('puts hand-picked Live Campaigns before Upcoming and Ended ones', () => {
-    expect(titles(tinkerfundRecommendations(listings, 'cup').also)).toEqual(['knife', 'fork'])
+    // 'fork' is Upcoming, so only its own page's row could show it.
+    expect(titles(tinkerfundRecommendations(listings, 'cup').also)).toEqual(['knife'])
+  })
+
+  it('heads the hand-picked row by what an Upcoming Campaign, which has no Backers, can claim', () => {
+    const upcoming = tinkerfundListings([
+      doc('fork', { launch: '+2d', end: '+30d', alsoBacked: ['knife', 'spoon'] }),
+      doc('spoon', { launch: '+3d', end: '+30d' }),
+      doc('knife', { launch: '-5d', end: '+9d', alsoBacked: ['fork', 'spoon'] }),
+    ], [], NOW)
+    const own = tinkerfundRecommendations(upcoming, 'fork')
+    expect([own.alsoTitle, titles(own.also)]).toEqual(['More like this', ['knife', 'spoon']])
+    const other = tinkerfundRecommendations(upcoming, 'knife')
+    expect([other.alsoTitle, titles(other.also)]).toEqual(['Backers also backed', []])
+    // Every pick being Upcoming leaves the Cart to its categories.
+    expect(tinkerfundCartRecommendations(upcoming, ['knife']).title).toBe('More like this')
   })
 
   it('shows only the category without alsoBacked, and nothing when the category holds nothing else', () => {

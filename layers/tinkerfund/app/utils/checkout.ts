@@ -52,6 +52,8 @@ interface TinkerfundQuote {
   /** The entered code, once it applies. */
   code?: string
   codeProblem?: string
+  /** The entered code can't apply at all; a kept code's note is not a refusal. */
+  codeRefused: boolean
 }
 
 const goodsOf = (group: TinkerfundCartGroup) => sum(group.lines.map((l) => l.amount))
@@ -164,6 +166,7 @@ export function quoteTinkerfundCheckout(view: TinkerfundCartView, shop: Tinkerfu
     deals: [...deals],
     code: taken ? enteredCode : undefined,
     codeProblem: entered.problem ?? (enteredCode && !taken && kept ? tinkerfundKeptCodeNotice(kept) : undefined),
+    codeRefused: !!entered.problem,
   }
 }
 

@@ -384,6 +384,41 @@ describe('tinkerfund Tenant', async () => {
       await expect.poll(() => new URL(page.url()).pathname).toBe('/t/tinkerfund/qa/campaigns/unhurried-kettle')
     })
 
+    flow('a 320px phone: no sideways scroll, a dialog that fits, no stray divider, whole row lines', async ({ page, visit }) => {
+      await page.setViewportSize({ width: 320, height: 720 })
+      for (const path of ['', '/discover', '/cart']) {
+        await visit(path)
+        expect(await scrollWidth(page), path).toBe(320)
+      }
+      const wordmark = (await page.locator('.head .row .wordmark').boundingBox())!
+      expect((await page.locator('.head .cart').boundingBox())!.x - (wordmark.x + wordmark.width)).toBeGreaterThanOrEqual(8)
+
+      await visit('/account/pledges/TF-P-9001')
+      await page.getByRole('button', { name: 'Cancel Pledge' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Cancel Pledge TF-P-9001?' })
+      const box = (await dialog.boundingBox())!
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(320)
+      const tops = await dialog.getByRole('button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
+      expect(tops).toHaveLength(2)
+      expect(new Set(tops).size).toBe(1)
+
+      // Reset demo, once shown, must not leave its divider opening the second line.
+      await visit('/campaigns/goal-exact-stapler')
+      await page.getByRole('article', { name: 'One stapler' }).getByRole('button', { name: 'Add to cart' }).click()
+      await page.locator('.demo').getByRole('button', { name: 'Reset demo' }).waitFor()
+      expect(await page.locator('.demo span[aria-hidden]').count()).toBe(2)
+      expect(await page.locator('.demo span[aria-hidden]:visible').count()).toBe(0)
+
+      for (const width of [320, 700]) {
+        await page.setViewportSize({ width, height: 800 })
+        await visit('/gallery/index-table')
+        const short = await page.locator('.index tbody tr').evaluateAll((rows) =>
+          rows.filter((tr) => tr.querySelector('th')!.getBoundingClientRect().height < tr.getBoundingClientRect().height - 1).length)
+        expect(short, `${width}px`).toBe(0)
+      }
+    })
+
     // The One-Button Keypad is €38 short of its goal; one keypad at TINKER10's
     // 10% off (€40.50) tips it over and past its €1,001 Stretch goal.
     flow('Cart and checkout: a code tips a Campaign over its goal; the Cart spans Campaigns, counting existing Pledges', async ({ page, visit, reload, h1 }) => {
@@ -431,6 +466,16 @@ describe('tinkerfund Tenant', async () => {
       await page.getByLabel('Discount code').fill('nope')
       await page.getByRole('button', { name: 'Apply' }).click()
       await expect.poll(() => summary.getByRole('alert').textContent()).toBe('That code isn’t valid')
+      // A step change drops the refused code; Back shows the earlier entry as it was.
+      await page.getByRole('link', { name: 'Review your Pledges' }).click()
+      await expect.poll(h1).toBe('Review')
+      await expect.poll(() => page.getByLabel('Discount code').inputValue()).toBe('')
+      expect(page.url()).not.toContain('code=')
+      expect(await summary.getByRole('alert').count()).toBe(0)
+      await page.goBack()
+      await expect.poll(h1).toBe('Payment')
+      await expect.poll(() => page.getByLabel('Discount code').inputValue()).toBe('NOPE')
+      expect(await summary.getByRole('alert').textContent()).toBe('That code isn’t valid')
       await page.getByLabel('Discount code').fill('tinker10')
       await page.getByRole('button', { name: 'Apply' }).click()
       await expect.poll(() => summary.textContent()).toMatch(/Subtotal\s*€45\s*Discount\s*−€4.50\s*Shipping to Europe\s*€9\s*Total\s*€49.50[\s\S]*Code TINKER10 applied/)
@@ -509,8 +554,8 @@ describe('tinkerfund Tenant', async () => {
       await page.waitForURL('**/qa/cart')
       await expect.poll(h1).toMatch(/Your Cart\s*4 items/)
       expect(await page.locator('.group h2').allTextContents()).toEqual(['Goal-Exact Stapler', 'Last-Minute Lamp'])
-      // Story #1387: the Lamp's hand-picked Campaigns; the Stapler has none.
-      expect(await page.getByRole('list', { name: 'Backers also backed' }).locator('h3').allTextContents()).toEqual(['Unhurried Kettle', 'Indoor Hammock'])
+      // Story #1387: the Lamp's hand-picked Campaigns less the Upcoming Kettle; the Stapler has none.
+      expect(await page.getByRole('list', { name: 'Backers also backed' }).locator('h3').allTextContents()).toEqual(['Indoor Hammock'])
       await page.getByRole('button', { name: 'More One stapler' }).click()
       // The Lamp's Pledge already pays for domestic shipping, so only the Stapler adds any.
       await expect.poll(() => page.locator('.summary').textContent()).toMatch(/Subtotal\s*€86\s*Shipping to Germany \(domestic\)\s*€4\s*Estimated total\s*€90/)

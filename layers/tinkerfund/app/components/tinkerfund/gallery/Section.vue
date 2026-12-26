@@ -83,7 +83,7 @@ const cartRecommendations = computed(() => [
   <div v-else-if="id === 'recommendations'" class="stack">
     <template v-for="page in recommendationPages" :key="page.slug">
       <p class="case">The {{ campaigns.find((d) => d.slug === page.slug)?.title }} page</p>
-      <TinkerfundBrowseRecommendations :title="TINKERFUND_RECOMMENDATIONS.also" :cards="page.also" :clock="clock" />
+      <TinkerfundBrowseRecommendations :title="page.alsoTitle" :cards="page.also" :clock="clock" />
       <TinkerfundBrowseRecommendations :title="TINKERFUND_RECOMMENDATIONS.more" :cards="page.more" :clock="clock" />
     </template>
     <template v-for="c in cartRecommendations" :key="c.case">

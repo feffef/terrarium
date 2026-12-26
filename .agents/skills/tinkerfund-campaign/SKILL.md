@@ -101,6 +101,7 @@ published offset and the Campaign's launch and end offsets, not the clock.
 - `alsoBacked` hand-picks other Campaigns in the Space for "Backers also
   backed": one way, not mirrored. Pair on a shared premise across categories
   (the Mug with the Pausable Hourglass); the category shelf covers the rest.
+  That row leaves out Upcoming picks; an Upcoming Campaign's own shows all.
 - Stretch goals sit above the goal; a Reward option unlocked by one (like the
   Mug's porcelain white) says so in the Stretch goal's title.
 - Quote YAML scalars containing `#`, `:` or `,` — `validate:content` rejects the

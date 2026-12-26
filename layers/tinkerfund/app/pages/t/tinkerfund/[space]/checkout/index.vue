@@ -36,16 +36,17 @@ const shippingRows = computed(() => tinkerfundShippingRows(quote.value.groups, z
 
 // A choice replaces the entry; a step pushes one, so Back returns to it.
 const choose = (change: Record<string, string | undefined>) => router.replace({ query: { ...route.query, ...change } })
-const toStep = (i: number) => ({ query: { ...route.query, step: STEPS[i] } })
+const toStep = (i: number) => ({ query: { ...route.query, step: STEPS[i], ...(quote.value.codeRefused && { code: undefined }) } })
 
 const heading = ref<HTMLElement>()
 watch(step, () => nextTick(() => heading.value?.focus()))
 
 const entered = ref(query('code') ?? '')
+// The field follows the URL: emptied when a code is dropped, refilled on Back.
+watch(() => query('code'), (code) => { entered.value = code ?? '' })
 const refusal = ref<string>()
 const placing = ref(false)
 function removeCode() {
-  entered.value = ''
   choose({ code: undefined })
 }
 async function confirm() {

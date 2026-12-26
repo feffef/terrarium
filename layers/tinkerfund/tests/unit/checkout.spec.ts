@@ -65,6 +65,8 @@ describe('quoting a checkout', () => {
     expect(withCode('OVER').codeProblem).toBe('That code has expired')
     expect(withCode('KETTLE')).toMatchObject({ discount: 0, codeProblem: 'That code doesn’t apply to anything in your Cart' })
     expect(withCode('')).toMatchObject({ code: undefined, codeProblem: undefined })
+    // A refused code is dropped on a step change.
+    expect(['NOPE', 'SOON', 'OVER', 'KETTLE', ''].map((c) => withCode(c).codeRefused)).toEqual([true, true, true, true, false])
   })
 
   it('charges a Pledge’s shipping once: adding to one that already ships quotes only the difference', () => {
@@ -151,7 +153,7 @@ describe('quoting a checkout', () => {
       // TWENTY's fifth now covers the €5 Manual too.
       expect(group).toMatchObject({ keptCode: 'TWENTY', discount: 1, total: 4 })
       expect(q.discount).toBeGreaterThanOrEqual(0)
-      expect(q).toMatchObject({ discount: 1, total: 4, code: undefined, codeProblem: 'Your Pledge keeps code TWENTY, which saves more' })
+      expect(q).toMatchObject({ discount: 1, total: 4, code: undefined, codeProblem: 'Your Pledge keeps code TWENTY, which saves more', codeRefused: false })
       expect(pledge).toMatchObject({ promotions: [twenty.stem], discount: 5 })
     })
   })

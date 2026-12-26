@@ -298,13 +298,22 @@ export function tinkerfundBySlug<T extends TinkerfundListing>(listings: T[], slu
   return [...new Set(slugs)].flatMap((s) => index.get(s) ?? [])
 }
 
-/** A Campaign page's "Backers also backed", then "More from this category"
- *  without the Campaigns the first already shows. */
+/** An Upcoming Campaign has no Backers, so it can't be one they also backed. */
+const backable = (l: TinkerfundListing) => l.status.state !== 'upcoming'
+
+/** A Campaign page's hand-picked row, then "More from this category" without
+ *  the Campaigns the first already shows. */
 export function tinkerfundRecommendations<T extends TinkerfundListing>(listings: T[], slug: string) {
   const self = tinkerfundBySlug(listings, [slug])[0]
-  const also = liveFirst(tinkerfundBySlug(listings, self?.alsoBacked ?? [])).slice(0, RECOMMENDED)
+  const upcoming = !!self && !backable(self)
+  const picks = tinkerfundBySlug(listings, self?.alsoBacked ?? [])
+  const also = liveFirst(upcoming ? picks : picks.filter(backable)).slice(0, RECOMMENDED)
   const shown = new Set([self, ...also])
-  return { also, more: recommend(listings.filter((l) => l.category === self?.category && !shown.has(l))) }
+  return {
+    alsoTitle: upcoming ? TINKERFUND_RECOMMENDATIONS.similar : TINKERFUND_RECOMMENDATIONS.also,
+    also,
+    more: recommend(listings.filter((l) => l.category === self?.category && !shown.has(l))),
+  }
 }
 
 /** The Cart's one row: what its Campaigns' Backers also backed, else more
@@ -317,7 +326,8 @@ export function tinkerfundCartRecommendations<T extends TinkerfundListing>(listi
   }
   const held = tinkerfundBySlug(listings, inCart)
   const fresh = (l: T) => !held.includes(l)
-  const also = liveFirst(tinkerfundBySlug(listings, held.flatMap((l) => l.alsoBacked ?? [])).filter(fresh)).slice(0, RECOMMENDED)
+  const picks = tinkerfundBySlug(listings, held.flatMap((l) => l.alsoBacked ?? []))
+  const also = liveFirst(picks.filter((l) => fresh(l) && backable(l))).slice(0, RECOMMENDED)
   if (also.length) return { title: TINKERFUND_RECOMMENDATIONS.also, cards: also }
   const categories = new Set(held.map((l) => l.category))
   return { title: TINKERFUND_RECOMMENDATIONS.similar, cards: recommend(listings.filter((l) => categories.has(l.category) && fresh(l))) }
