@@ -12,7 +12,7 @@ readouts derived from the repo and daily Digests.
   (ADR-0021).
 - **It holds three kinds of content:**
   - session logs: one honest self-report per session, written by that
-    session's agent and changed by no other session, bar the field removal
+    session's agent and changed by no other session, bar the exception
     ADR-0009 allows;
   - Inventories: readouts derived from the repo and refreshed in place, such
     as the Skill Inventory and the Friction Ledger;
