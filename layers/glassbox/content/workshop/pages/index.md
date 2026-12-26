@@ -72,6 +72,7 @@ Decisions agents made (run, review, claim check). Not rules: the owner or a late
 - **Folding *Planning skills* into *Installed skills*.** *Planning skills* holds facts about Terrarium's own choices that would lose their page.
 - **A Git & GitHub page may keep a one-clause pointer to a fact a sibling owns.** A page that must stand alone says in a clause how a linked worktree is told (*Git worktrees*, owned by *Session logs*), what a cloud session is, what the guest pipeline is and what a PreToolUse hook is; the sibling keeps the full account (overlap check).
 - **A fresh reader's complaint about a long bracket or a lost link is often the rendering.** `plain.ts` puts each term's definition inside the sentence and strips link syntax from code, so such findings are checked against the page before they are acted on.
+- **Colour contrast has one Excerpt, the canvas test.** The Tinkerfund formula and pairs Excerpts were cut to stay under the soft word cap; the formula repeats Try it.
 
 ## Update log
 
