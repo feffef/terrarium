@@ -118,7 +118,7 @@ export const DIG_SEASONS: DigSeason[] = [
     label: 'the Kiln Wasters',
     start: '2026-09-05',
     end: '2026-10-04',
-    note: 'Things made and spoiled without ever being used, most of which never reached main: guards, scripts, culled Campaigns and an upgrade closed with every check green.',
+    note: 'Things made and spoiled, most of which never reached main: guards, scripts, culled Campaigns and an upgrade closed with every check green.',
   },
   {
     // The open cut. It opens on three guards taken down in two days, each
@@ -128,7 +128,7 @@ export const DIG_SEASONS: DigSeason[] = [
     label: 'the Current Midden',
     start: '2026-10-05',
     end: null,
-    note: 'The open season: guards removed for costing more than they caught, and two bot upgrades the owner turned away.',
+    note: 'The open season: everything discarded since 5 October 2026, not yet named.',
   },
 ]
 
