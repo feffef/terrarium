@@ -115,15 +115,14 @@ Rules that hold throughout:
 Done when every window Friction sits in an entry (or is too new for one) and no
 `tracked` or `on-trial` entry points at something closed.
 
-## 3. Screen every candidate
+## 3. Screen the candidates
 
-Goal: never re-fix what is already fixed. A candidate is every entry that
+Goal: the run never re-fixes what is already fixed or tracked. A candidate is
+every entry that
 `prune-friction-ledger.ts --candidates --out {SCRATCH_DIR}/candidates.txt`
-lists, or a window Friction too new for an entry. Label each **never-fixed**,
-**drop**, **open-already** or **regression**. Drop what a later in-window
-session or merged fix already resolved fast; dig only where nothing resolved
-it. The script's labels come from the ledger alone: confirm those that read
-never-fixed or regression and any you rank high, and mark the rest unconfirmed.
+lists, or a window Friction too new for an entry. Its label is **never-fixed**,
+**drop**, **open-already** or **regression**; the script's comes from the ledger
+alone.
 
 1. **Drop what isn't ours to change:** a candidate whose only fix edits an
    installed Skill's `SKILL.md` (ADR-0015; that is `audit-skills`' job).
@@ -132,43 +131,49 @@ never-fixed or regression and any you rank high, and mark the rest unconfirmed.
    (ADR-0027). Quote the matching `territory` path or keyword verbatim; with no
    quotable match, it is not on trial. A `blocker` on trial is still listed, as a
    drop flagged `blocker`; the main session files it, naming the trial.
-3. **Check the rest against the tracker and `main`.**
-   `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only <Friction session's startedAt> > {SCRATCH_DIR}/merges.json 2> {SCRATCH_DIR}/merges.err`
-   lists PR merges after that instant (keep stderr apart: it breaks the JSON).
-   Before labelling never-fixed, list issues
-   (`pnpm exec tsx scripts/github/list-open-issues.ts > {SCRATCH_DIR}/open-issues.json`
-   and `pnpm exec tsx scripts/github/list-open-issues.ts 200 --closed > {SCRATCH_DIR}/closed-issues.json`; the closed list
-   holds only the 200 most recently updated, so an older fix shows in
-   `merges.json`) and filter by the Friction's tool name and error text. For a
-   Friction naming a doc or Skill, also run
-   `git log --oneline --since=<earliest occurrence date> origin/main -- <path>`.
-   A title match is a hint and a miss proves nothing: read nearby issues (same
-   file, script or mechanism) for one covering the same cause in other words. A
-   paraphrase of a fixed cause is fixed, not never-fixed (issue #854).
-4. **Label:**
-   - **Never-fixed:** no issue or PR addresses it.
-   - **Drop:** dropped in step 1 or 2, or fixed and not logged since (cite the
-     issue or PR).
-   - **Open-already:** an open issue or PR tracks it (cite it). One with no
-     commit or comment within the horizon is idle: surface it.
-   - **Regression:** it reappeared after its fix merged. When the issue is
-     closed, read `gh api repos/feffef/terrarium/issues/<N>/timeline` and cite
-     the PR on its `cross-referenced` or `closed` event.
+3. **Confirm the labels the run acts on,** against the tracker and `main`: every
+   never-fixed and open-already candidate, and each regression whose `since:`
+   severity in `--summary` is `moderate` or above. Every other candidate keeps
+   the script's label, marked unconfirmed. Work in §4's order, so anything you
+   can't reach is the lowest ranked; mark that unconfirmed too.
+   - `pnpm exec tsx scripts/git/list-merges-since.ts --merges-only <Friction session's startedAt> > {SCRATCH_DIR}/merges.json 2> {SCRATCH_DIR}/merges.err`
+     lists later PR merges (stderr would break the JSON).
+   - `pnpm exec tsx scripts/github/list-open-issues.ts > {SCRATCH_DIR}/open-issues.json`
+     and `pnpm exec tsx scripts/github/list-open-issues.ts 200 --closed > {SCRATCH_DIR}/closed-issues.json`
+     (an older fix shows only in `merges.json`); filter by tool name and error text.
+   - For a doc or Skill:
+     `git log --oneline --since=<earliest occurrence date> origin/main -- <path>`.
+   - A title match is a hint and a miss proves nothing: read nearby issues for
+     the same cause in other words. A paraphrase of a fixed cause is fixed
+     (issue #854).
 
-An earlier run's decisions are the ledger's `status`, `ref` and `notes`; when
-an entry lacks them, the window's `trigger: frictions-to-fixes` logs are the
-fallback, verified against the PR or `main` since a run's summary can be wrong.
+The labels:
 
-Done when every candidate is labelled, with its issue or PR number if any.
+- **Never-fixed:** no issue or PR addresses it.
+- **Drop:** dropped in step 1 or 2, or fixed and not logged since (cite the issue
+  or PR).
+- **Open-already:** an open issue or PR tracks it (cite it). One with no commit
+  or comment within the horizon is idle: surface it.
+- **Regression:** it reappeared after its fix merged. When the issue is closed,
+  read `gh api repos/feffef/terrarium/issues/<N>/timeline` and cite the PR on its
+  `cross-referenced` or `closed` event.
+
+An earlier run's decisions are the ledger's `status`, `ref` and `notes`; when an
+entry lacks them, check the window's `trigger: frictions-to-fixes` logs against
+the PR or `main`.
+
+Done when every candidate is labelled, confirmed or marked unconfirmed, with its
+issue or PR number if any.
 
 ## 4. Rank the candidates
 
 Rank every non-drop candidate by recurrence and severity together, severity as
 an ordered rank, never multiplied. `moderate`, `major` and `blocker` rank high
 even logged once; a `nit` or `minor` logged more than once ranks high too. Rank
-low a cluster whose newest note drops a design (`--summary`'s last column),
-unless its entry shows later occurrences. A Friction alleging a detector, tool or mechanism bug is no
-evidence until you check the `subagents` field and read the mechanism's source.
+low a cluster whose newest note drops a design (`--summary`'s `note:` column),
+unless its entry shows later occurrences. A Friction alleging a detector, tool or
+mechanism bug is no evidence until you check the `subagents` field and read the
+mechanism's source.
 
 ## 5. Commit the ledger
 
@@ -182,7 +187,7 @@ Return, in your final reply:
 
 - **(a) The ranked candidates**: ledger entry, severity, recurrence (as §2
   counts it), sessions, label (never-fixed / open-already #N / regression of
-  #N), evidence quotes from the Friction descriptions, and what you found in
+  #N, or unconfirmed), evidence quotes from the Friction descriptions, and what you found in
   source, on `main`, in the ledger or on the tracker. Propose no fix and relay
   no session's `solution`: a design agent designs it from the full logs. Cite
   GitHub sources by number or hash only, without copying their text.
