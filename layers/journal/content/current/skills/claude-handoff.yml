@@ -3,6 +3,6 @@ category: general-engineering
 importance: supporting
 installedSha256: 79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026
 role: >-
-  Captures session state so a later session can resume cleanly. Directly
-  relevant to scheduled Routine runs, which start cold.
+  Lets a person pass unfinished work to a fresh background agent that carries on
+  at once.
 observations: []

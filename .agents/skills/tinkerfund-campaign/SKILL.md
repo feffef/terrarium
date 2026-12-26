@@ -44,9 +44,9 @@ the tests a new Campaign disturbs.
    nothing its date contradicts (no "arrived" before the Reward's `delivery`, no
    "sorry it didn't make it" before `end`).
 5. **Draw the figures** — dispatch the illustrator per
-   [`ILLUSTRATION.md`](ILLUSTRATION.md). Done when the Campaign has at least two
-   isometric and two patent figures, ordered isometric first (the hero is
-   FIG. 1), then patent, and the illustrator's sheets have been looked at.
+   [`ILLUSTRATION.md`](ILLUSTRATION.md). Done when the Campaign meets that
+   file's figure minimum and order and you have looked at the illustrator's
+   final sheets.
 6. **Fix what the Campaign disturbs** in `layers/tinkerfund/tests/e2e/tinkerfund.spec.ts`'s
    server-rendered `prod` checks: add the slug and its expected action to the
    prod Campaign page list, and re-read the Home assertion. Home derives its

@@ -181,7 +181,7 @@ unfixed one has an issue.
 
 ## 5. Commit, review and gate
 
-Goal: a committed, reviewed head with a green gate, ready to push.
+Goal: a pushed, reviewed head with a green gate.
 
 ### Instructions
 

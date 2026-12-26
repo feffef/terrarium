@@ -64,8 +64,9 @@ until it passes. If it is wrong, say so on the guard's issue (roster below).
   `ready-for-agent`.
 - **Tests assert the property, not hand-picked substrings:** cover multi-line and
   adversarial inputs (a negated-class regex can match across newlines), and
-  live-probe the real deny path once. A hint that splits a shell command uses
-  `commandWords` (`scripts/session/shell-reads.ts`).
+  live-probe the real deny path once.
+- **A hint that splits a shell command uses `commandWords`**
+  (`scripts/session/shell-reads.ts`).
 
 ## Extending one
 
