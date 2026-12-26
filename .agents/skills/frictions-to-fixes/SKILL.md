@@ -44,10 +44,9 @@ Each candidate is one of:
   entries (status not `accepted`, `on-trial` or `tracked`) that clear the bar,
   ranked by highest severity since the latest fix (`since:` in the survey's
   `--summary`), file an issue linking the earlier fix and quoting the original and new
-  friction. The bar: since that fix, one `major` or `blocker` occurrence, or two
-  `moderate` ones (count them in the ledger entry). List every other regression in
-  the ledger PR's description. A regression with an open issue needs none and
-  takes no slot.
+  friction. The bar: that severity is `major` or `blocker`, or `moderate x2` or
+  more. List every other regression in the ledger PR's description. A regression
+  with an open issue needs none and takes no slot.
 
 ## 3. Pick up to 10
 

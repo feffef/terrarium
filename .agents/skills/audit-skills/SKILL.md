@@ -82,12 +82,12 @@ cleared.
 Every verified finding is first a step 5 observation; a closure finding goes on
 `close-session`'s entry. It becomes an issue only once it **clearly persists**:
 
-- an earlier audit's observation already records the same problem, and
-- three or more different runs show it (for a closure finding, sessions),
-  counting only runs that started after the latest fix for it landed.
+- an earlier observation records it, and a run that started after that
+  observation shows it again; and
+- at least three different runs (sessions, for a closure finding) show it, all
+  started after its latest fix landed (`git log origin/main` on the Skill).
 
-Count runs, not notes: the 7-day window shows consecutive audits the same run.
-Damage done by one run is still an observation; say in it what needs repair.
+Damage done by one run stays an observation; say in it what needs repair.
 
 First check the Skill a finding is about (not the one you audit) against
 `skills-lock.json`: a finding about an installed Skill is only ever an
@@ -95,12 +95,11 @@ observation, never an issue or comment.
 
 **A finding on our own Skill or a closure that clears the bar gets an issue or
 comment, or its note says why not** (such as "the Friction Ledger counts it").
-Check every finding against earlier observations for this. A repeat below the bar
-needs only its note, with the ids of the runs that showed it.
+A repeat below the bar needs only its note, with the ids of the runs that showed it.
 
 For each finding that clears the bar:
 
-- Search open issues first: the session id for a closure finding,
+- Search open issues first: each recorded session id for a closure finding,
   `audit-skills <skill>` for a Skill finding.
 - **Match**: comment with only new evidence. Add `needs-triage` if it adds a
   significant fact.
@@ -166,7 +165,7 @@ grade or role change, finding (say whether verified or unverified), idea or
 clean check (name the runs covered).
 
 - If the subagent graded `watchFor` items, open with one verdict per item (held,
-  failed or couldn't tell). A failed item is a finding under step 4's bar.
+  failed or couldn't tell). A failed item is a finding; step 4 decides on an issue.
   Suggest retiring an item, as the Skill's idea, when it held in every run it was graded on across the window.
 - Edit the subagent's draft into 300-500 words that a reader who has not seen the
   runs can follow: what runs did against what `SKILL.md` promises, what you read

@@ -16,8 +16,8 @@
 //   fix landed, likely fixed, still recurring with the count since the latest
 //   PR, issue #2024),
 //   ref, in-horizon occurrence count, max severity (issue #1917), the fix
-//   count, latest fix and the highest severity since it (`none` if no
-//   occurrence came after), and the newest of the entry's `notes` in full when it
+//   count, latest fix and the highest severity since it with how many occurrences
+//   have it (`moderate x2`; `none` if no occurrence came after), and the newest of the entry's `notes` in full when it
 //   has any, then `see:` the entry's related clusters, each with the rule that
 //   sends a Friction there instead. It ends with every friction two clusters share, for
 //   the survey to judge.
@@ -190,7 +190,8 @@ function describeEntry(e: Entry, start: string, check: RegressionCheck) {
   const max = maxSeverity(occ) ?? '-'
   const last = [...(e.fixes ?? [])].sort((a, b) => a.date.localeCompare(b.date)).at(-1)
   const after = last ? occ.filter((o) => check.after(o, last)) : []
-  const sinceMax = maxSeverity(after) ?? 'none'
+  const worst = maxSeverity(after)
+  const sinceMax = worst ? `${worst} x${after.filter((o) => String(o.severity) === worst).length}` : 'none'
   return { occ, max, last, since: after.length, sinceMax }
 }
 

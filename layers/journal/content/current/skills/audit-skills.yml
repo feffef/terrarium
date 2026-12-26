@@ -10,7 +10,7 @@ role: >-
   self-merging those edits (ADR-0015).
 watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
-  - "Every verified finding that clears step 4's bar (it clearly persists) has an issue, or the note says why not; none below the bar has one."
+  - "Every verified finding that clears step 4's bar has an issue, or the note says why not."
 auditSummary:
   date: "2026-12-26"
   text: >-

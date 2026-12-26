@@ -155,19 +155,21 @@ describe('summarizeLedger()', () => {
     expect(sameday).toContain('| likely fixed |')
     expect(young).toContain('| fix landed |')
   })
-  it('ends a fixed entry with its highest severity since the latest fix, "none" when nothing came after', () => {
+  it('ends a fixed entry with its highest severity and its count since the latest fix, "none" when nothing came after', () => {
     const dir = setup()
     const sev = (text: string, ...levels: string[]) => levels.reduce((t, l) => t.replace('severity: nit', `severity: ${l}`), text)
     writeFileSync(join(dir, 'a.yml'), sev(withFixes(fixes([1, '2026-10-02']), ['a', '2026-10-01'], ['b', '2026-10-05'], ['c', '2026-10-06']), 'blocker', 'minor', 'major'))
     writeFileSync(join(dir, 'b.yml'), withFixes(fixes([1, '2026-10-02']), ['a', '2026-10-01']))
     const [a, b] = summarizeLedger('2026-10-13', cwd)
-    expect(a).toContain('latest #1 2026-10-02, since: major')
+    expect(a).toContain('latest #1 2026-10-02, since: major x1')
     expect(b).toContain('latest #1 2026-10-02, since: none')
+    writeFileSync(join(dir, 'a.yml'), sev(withFixes(fixes([1, '2026-10-02']), ['a', '2026-10-01'], ['b', '2026-10-05'], ['c', '2026-10-06'], ['d', '2026-10-07']), 'moderate', 'moderate', 'minor', 'moderate'))
+    expect(summarizeLedger('2026-10-13', cwd)[0]).toContain('since: moderate x2')
   })
   it('shows accepted over the derived state', () => {
     const dir = setup()
     writeFileSync(join(dir, 'x.yml'), withFixes(fixes([1, '2026-10-02']), ['a', '2026-10-01'], ['b', '2026-10-05']).replace('status: open', 'status: accepted'))
-    expect(summarizeLedger('2026-10-13', cwd)).toEqual(['x | accepted | - | 2 in horizon | nit | 1 fix, latest #1 2026-10-02, since: nit'])
+    expect(summarizeLedger('2026-10-13', cwd)).toEqual(['x | accepted | - | 2 in horizon | nit | 1 fix, latest #1 2026-10-02, since: nit x1'])
   })
 })
 
