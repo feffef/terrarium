@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQPTESegXo7AFi9Mfs
 startedAt: 2026-12-26T13:08:57Z
-endedAt: 2026-12-26T13:21:26Z
+endedAt: 2026-12-26T13:25:34Z
 kind: autonomous
 goal: Scheduled Prune Trial run
-status: in-review
-outcome: Digest writing-rules cut held; new trial on the friction survey brief is open as PR 4421
-summary: "Scheduled run, all agent-initiated. Judged the Digest writing-rules trial: no major damage, so it held. A search subagent ranked the Glass Box curation Skill's skipped steps first; on reading, that text was mostly rules with little to cut, so the trial went to the friction survey brief, which asked for more label checks than a run can do and had drawn the same complaint that day. The result is a rescoped rule and a plainer section, slightly longer than before. Review found rules and reasons the rewrite had dropped; they were restored and re-probed. PR 4421 is open, gate green locally, not yet merged."
+status: completed
+outcome: Digest writing-rules cut held; new trial on the friction survey brief merged in PR 4421
+summary: "Scheduled run, all agent-initiated. Judged the Digest writing-rules trial: no major damage, so it held. A search subagent ranked the Glass Box curation Skill's skipped steps first; on reading, that text was mostly rules with little to cut, so the trial went to the friction survey brief, which asked for more label checks than a run can do and had drawn the same complaint that day. The result is a rescoped rule and a plainer section, slightly longer than before. Review found rules and reasons the rewrite had dropped; they were restored and re-probed. PR 4421 passed the gate and was merged by the agent."
 prs:
   - "4421"
 docsRead:
@@ -71,16 +71,18 @@ frictions:
   - description: Review briefs listed the code smells by name instead of pasting the code-review Skill's full baseline.
     solution: Paste the baseline as the Skill says.
     severity: nit
-durationSec: 749
+durationSec: 997
 models:
-  claude-sonnet-5-6: 93
+  claude-sonnet-5-6: 110
 toolCounts:
-  Bash: 31
+  Bash: 36
   Read: 12
-  Skill: 5
+  Skill: 6
   Agent: 7
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-26-frictions-survey-screen.yml
   - .agents/skills/frictions-to-fixes/survey-brief.md
@@ -311,49 +313,49 @@ subagents:
     durationSec: 159
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 20.6
+    tokenShare: 18.6
   - type: general-purpose
     task: Probe pruned survey brief
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of prune
     model: sonnet
     durationSec: 36
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 7.2
+    tokenShare: 6.5
   - type: general-purpose
     task: Spec review of prune
     model: sonnet
     durationSec: 77
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 7.4
+    tokenShare: 6.7
   - type: general-purpose
     task: Re-probe pruned survey brief
     model: sonnet
     durationSec: 18
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of follow-up
     model: sonnet
     durationSec: 12
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.2
+    tokenShare: 2.8
   - type: general-purpose
     task: Spec review of follow-up
     model: sonnet
     durationSec: 17
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 3.4
+    tokenShare: 3.1
 gitBranch: claude/practical-rubin-bxa92v
 entrypoint: remote_trigger
 cliVersion: 2.1.358
