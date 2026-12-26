@@ -1,0 +1,24 @@
+problem: >
+  The frictions-to-fixes survey brief asked the survey agent to confirm every
+  never-fixed or regression label and any candidate it ranked high, more than a
+  run can do (ledger frictions-to-fixes-briefs-mismatch, again on 2026-12-26).
+  It now confirms only the labels the run acts on. Chosen after a search
+  subagent this run (instruction corpus, tracker issue bodies, Friction Ledger);
+  its first pick, glassbox-curate's skipped steps, was mostly rules rather than
+  removable prose. survey-brief.md: +48 -39 lines.
+territory:
+  paths:
+    - .agents/skills/frictions-to-fixes/survey-brief.md
+  keywords:
+    - survey brief
+    - survey-brief
+    - unconfirmed label
+opened: 2026-12-26
+proven: true
+check: >
+  Damage is a major or blocker Friction where a frictions-to-fixes run re-fixed
+  something already fixed or tracked, filed a duplicate issue, or picked a
+  candidate whose unconfirmed label was wrong, because the brief no longer asked
+  for the check. Also compare the share of sessions hitting
+  frictions-to-fixes-briefs-mismatch and survey-label-and-ledger-errors. NOT
+  damage: a candidate reported unconfirmed that the run never acted on.
