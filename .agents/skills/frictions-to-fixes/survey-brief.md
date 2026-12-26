@@ -77,7 +77,9 @@ it refuses a result the schema rejects) or `prune-friction-ledger.ts --move`
    and `gh api repos/feffef/terrarium/pulls/<N>` gives body and `merged_at`.
    Count a PR only if it tries
    to change the cause (not a ledger-only, tracking or session-log one); count
-   partial fixes. Then rewrite the entry's `cause` to say what the fix changed.
+   a partial fix, but if it reaches only one of the entry's causes, first split
+   the others into their own entry (step 3), or the fix hides them. Then
+   rewrite the entry's `cause` to say what the fix changed.
    This run's own PRs are recorded by the main session; an earlier run's
    missed PR is recorded here.
 5. **Reset stale statuses.** Leave a `tracked` entry with no `ref` alone (a fix

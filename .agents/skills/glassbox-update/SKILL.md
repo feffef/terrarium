@@ -82,7 +82,9 @@ that one commit, never a later fetch.
 
    Confirm each reported contradiction in the source yourself, then make the
    smallest correction of the false claim: no retitle, restructuring or style
-   edit. Then rewrite `update.yml` (shape: the `checks` Collection in
+   edit. A correction that changes what the page teaches also updates its
+   `teaches` and `publishedAt` (writing-pages.md's Pin). Then rewrite
+   `update.yml` (shape: the `checks` Collection in
    `layers/glassbox/tenant.config.ts`): set today's date on each fully checked
    page, keep the rest, and drop pages that no longer exist. A scoped check of
    a flagged page leaves its date. The run writes no run entries. Done when
