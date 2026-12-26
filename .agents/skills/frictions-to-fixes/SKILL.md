@@ -132,7 +132,8 @@ just pushed (ADR-0003). For each branch handed back:
    can fix the findings; **escalate** only when the diff meets an ADR-0004
    exception (the *Scope* list in `docs/adr/0004-objective-safety-gate.md`). To
    escalate, after the ledger PR merges have the agent merge `origin/main` and
-   commit the PR's own `fixes` ledger entry (dated today, via `ledger-set.ts`),
+   commit the PR's own `fixes` ledger entry (dated today, via `ledger-set.ts`;
+   split first as in §8),
    leave the PR open and say exactly why in a comment. The entry lets the ledger update when a human merges it.
 
 ## 8. Close the ledger and log
@@ -140,12 +141,13 @@ just pushed (ADR-0003). For each branch handed back:
 Goal: the ledger shows what became of every fix PR, and the log is honest.
 
 Once the ledger PR has merged and every fix PR is merged, escalated or abandoned,
-land **one** status-only PR from a fresh branch off `origin/main`, the same way as
+land **one** PR from a fresh branch off `origin/main`, the same way as
 the ledger PR, through `ledger-set.ts`:
 
 - **merged** fix: a `fixes` entry (`pr`, UTC merge date, a one-line summary from
   its description) and `status: open`; whether it worked is derived from later
-  occurrences (`survey-brief.md`).
+  occurrences (`survey-brief.md`). A fix for only one of the entry's causes:
+  split first (`survey-brief.md` §2 step 3).
 - **abandoned:** `status: open`.
 - **escalated:** its PR number in `ref`; it stays `tracked`.
 
