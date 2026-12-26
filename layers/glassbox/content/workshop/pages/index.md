@@ -27,7 +27,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - Keyboard keys for a custom slider (the Atlas season dial; nearest "ARIA", `web-standards/30.aria.md`).
-- Measuring contrast on the rendered page, with translucent colours composited on a canvas (nearest "Colour contrast", `web-standards/50.colour-contrast.md`).
 - Giving an unattended agent's shell commands `/dev/null` as stdin, so a command that reads input can't hang (nearest "Claude Code hooks", `hooks/10.hooks.md`).
 
 ### Too long
