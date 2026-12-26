@@ -1,7 +1,7 @@
 schemaVersion: 1
 session: session_013zxzeNwL59x6Drj341cDcG
 startedAt: 2026-12-26T08:46:00Z
-endedAt: 2026-12-26T09:37:51Z
+endedAt: 2026-12-26T09:38:10Z
 kind: autonomous
 goal: "Weekly Glass Box guide curation: two missing topics taught"
 status: in-review
@@ -99,15 +99,18 @@ frictions:
   - description: merge-pr.ts refused the own-read verdict for a one-bullet follow-up because it spanned three files, costing another review round.
     solution: Count the simple-change file cap before posting an own-read verdict.
     severity: nit
-durationSec: 3111
+  - description: After merging PR 4418 the log was updated through log-session alone, not close-session, so the Stop hook blocked the turn's end.
+    solution: Invoke close-session itself after a merge, as CLAUDE.md and ADR-0009 say.
+    severity: nit
+durationSec: 3130
 models:
-  claude-sonnet-5-6: 214
+  claude-sonnet-5-6: 219
 toolCounts:
-  Bash: 65
+  Bash: 66
   Read: 14
   Agent: 14
   SendMessage: 10
-  Skill: 6
+  Skill: 8
   mcp__claude-code-remote__subscribe_pr_activity: 2
   ReadNotifications: 5
   Write: 1
@@ -543,7 +546,7 @@ subagents:
     durationSec: 857
     toolCalls: 39
     modelCalls: 20
-    tokenShare: 11.4
+    tokenShare: 11.1
   - task: Fresh reader of slider draft
     model: sonnet
     durationSec: 331
@@ -555,7 +558,7 @@ subagents:
     durationSec: 398
     toolCalls: 25
     modelCalls: 18
-    tokenShare: 5.6
+    tokenShare: 5.5
   - task: Standards review of slider PR
     model: sonnet
     durationSec: 35
@@ -567,7 +570,7 @@ subagents:
     durationSec: 48
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 2
+    tokenShare: 1.9
   - task: Standards review of fix commit
     model: sonnet
     durationSec: 23
@@ -585,20 +588,20 @@ subagents:
     durationSec: 574
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Write rendered-contrast section
     model: opus
     durationSec: 766
     toolCalls: 29
     modelCalls: 22
-    tokenShare: 7.3
+    tokenShare: 7.1
   - task: Claim-check contrast changes
     model: sonnet
     durationSec: 912
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 3.5
+    tokenShare: 3.4
   - task: Standards review of contrast PR
     model: sonnet
     durationSec: 821
@@ -610,7 +613,7 @@ subagents:
     durationSec: 834
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.8
   - task: Standards review of follow-up
     model: sonnet
     durationSec: 1580
