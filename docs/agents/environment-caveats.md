@@ -72,7 +72,8 @@ Incident detail lives in the cited issue or commit, where one is given.
 - **A cloud session's `CLAUDE_CODE_REMOTE_SESSION_ID` is `cse_<id>`, but
   claude.ai/code opens it at `session_<id>`.** Swap the prefix before you link
   the session or write its ADR-0017 header; `normalizeRemoteSessionId` in
-  `scripts/session/transcript-trace.ts` does it. (issue #387)
+  `scripts/session/transcript-trace.ts` does it. A local CLI session has no
+  claude.ai/code link; its id is the transcript's raw UUID. (issue #387)
 - **A headless `claude -p` probe inherits the parent's session id and writes its
   tool calls into the parent transcript.** Run it with
   `env -u CLAUDE_CODE_SESSION_ID -u CLAUDE_CODE_REMOTE_SESSION_ID`, and send
