@@ -28,6 +28,8 @@ commit under review.
   (detaches HEAD).
 - `.claude/skills/<name>` is a symlink, so `git show <ref>:.claude/skills/<name>/SKILL.md`
   fails; use the `.agents/skills/<name>` path.
+- `git show <merge> -- <path>` shows no diff for a clean merge commit; use
+  `git diff <merge>^1 <merge> -- <path>`.
 
 A clean merge is not proof of correctness. Git flags only overlapping lines, so
 a rename on one side can leave a stale reference on the other. On any file both
@@ -45,9 +47,6 @@ refuse to answer from the truncated graph.
 `git diff --name-only` shows only a rename's new path, so a path classifier
 misses the old one (#1443). `--no-renames` lists the delete and the add. The
 GitHub PR-files API has the same gap: read `previous_filename` too.
-
-- `git show <merge> -- <path>` shows no diff for a clean merge commit; use
-  `git diff <merge>^1 <merge> -- <path>`.
 
 ## Commit hygiene
 

@@ -11,8 +11,8 @@ Hand the drawing to one subagent on the **Fable** model (Agent tool,
 brief rules. Point it at this file and at the Campaign page (story, Specifications,
 Rewards and options), so every figure depicts the actual invention: its parts,
 mechanism, options and use. Ask for **at least four figures**, two isometric and
-two patent, plus the numbers below per figure in its report. Look at its final
-sheets yourself before landing.
+two patent, and each figure's bytes and problems from `preview.mjs` in its
+report. Look at its final sheets yourself before landing.
 
 ## The two styles
 

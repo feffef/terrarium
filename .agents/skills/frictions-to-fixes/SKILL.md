@@ -37,8 +37,7 @@ Each candidate is one of:
 - **never-fixed:** go to §3.
 - **drop:** nothing. A `blocker` dropped only for an open Prune Trial's territory
   still gets an issue naming the trial (search the tracker first).
-- **open-already:** file nothing. If flagged idle (no commit or comment within
-  `LEDGER_HORIZON_DAYS`, `layers/journal/app/utils/ledger.ts`), pick it up in §3
+- **open-already:** file nothing. If the survey flags it idle, pick it up in §3
   or escalate.
 - **regression** (its fix merged, then the friction came back): never pick it; a
   change that failed once needs human eyes. For the top three still-recurring

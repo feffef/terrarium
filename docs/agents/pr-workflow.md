@@ -2,7 +2,9 @@
 
 Who merges, and what needs a human merge: ADR-0004, with
 `.claude/rules/adr-0004-human-merge.md` for the paths. What a scheduled run may
-change: its Skill (ADR-0003). `main`'s branch-protection state:
+change: its Skill (ADR-0003). A Skill's SKILL.md may hold more for a human than
+ADR-0004 does. Dependabot PRs go through `dependabot-sweep`. `main`'s
+branch-protection state:
 `docs/research/github-branch-protection-vs-autonomous-log-commits.md` (issue #348).
 The `mcp__github__*` tool surface (retries, polling, overflow traps):
 [`github-integration.md`](./github-integration.md).
@@ -106,11 +108,6 @@ Reply on a review thread before calling `resolve_review_thread`. Keep the PR's
 title and description in sync with its content: update both in the push that
 changes what the PR does.
 
-## Who merges
-
-A Skill's SKILL.md may hold more for a human than ADR-0004 does. Dependabot PRs
-go through `dependabot-sweep`.
-
 ## Closing a scheduled run's PR
 
 Scheduled Skills that merge their own PR (not `frictions-to-fixes`, which opens
@@ -127,9 +124,10 @@ outside that scope rides in.
    worktree and PR, then continue this one once that merges. A fix of more than
    one cause or over about 50 lines, or one touching a Human-only file
    (ADR-0004) or a dependency, goes to a human instead of waiting idle. If the
-   red has another cause not yours, or anything outside the Skill's own scope
-   rode into the diff, leave the PR open and escalate to a human instead of
-   merging: a scheduled run merges only what its SKILL.md allows (ADR-0003).
+   cause is neither your diff nor red `main`, or anything outside the Skill's
+   own scope rode into the diff, leave the PR open and escalate to a human
+   instead of merging: a scheduled run merges only what its SKILL.md allows
+   (ADR-0003).
    Outside a scheduled run, a session whose gate is red on a test its diff
    cannot touch reads `origin/main`'s check runs before blaming its diff
    ([`github-integration.md`](./github-integration.md)).
