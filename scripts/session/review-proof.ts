@@ -3,7 +3,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { readOrNull } from './commit-trailer.ts'
-import { parseTranscript } from './transcript-trace.ts'
+import { failedToolUseIds, parseTranscript } from './transcript-trace.ts'
 
 const SHA_RE = /\b[0-9a-f]{7,40}\b/gi
 const shasIn = (text: unknown): string[] =>
@@ -54,13 +54,15 @@ export function reviewedShasFromTranscript(
   const found = new Set<string>()
   const buildCalls = new Set<string>()
   const records = parseTranscript(jsonl)
+  // A denied or failed Skill call ran no review.
+  const failed = failedToolUseIds(records)
   for (const rec of records) {
     const content = (rec.message as { content?: unknown } | undefined)?.content
     if (rec.type === 'assistant' && Array.isArray(content)) {
       for (const b of content as { type?: string; id?: string; name?: string; input?: Record<string, unknown> }[]) {
         if (b?.type !== 'tool_use') continue
         const input = b.input ?? {}
-        if (b.name === 'Skill') reviewCallShas(input)?.forEach((s) => found.add(s))
+        if (b.name === 'Skill' && !failed.has(b.id ?? '')) reviewCallShas(input)?.forEach((s) => found.add(s))
         else if (b.name === 'Workflow' && input.name === 'clear-backlog-build' && b.id) buildCalls.add(b.id)
         else if (b.name === 'SendMessage' && reviewers.has(String(input.to))) shasIn(input.message).forEach((s) => found.add(s))
       }
