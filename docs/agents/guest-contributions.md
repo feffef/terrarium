@@ -30,10 +30,9 @@ setting should be "all external contributors"; GitHub's default and the other le
 An issue's `authorAssociation` (already in its first tool response) shows
 **history**, not only the Trusted/Public write-access split in
 `scripts/lib/author-trust.ts`: `CONTRIBUTOR` means the user has had a PR merged here.
-Before writing a summary, search this repo's PRs by that user
-(`mcp__github__search_pull_requests` with `owner`/`repo`, `author:<user>` and
-`fields`; `docs/agents/github-integration.md` covers the scoping and 403
-traps), so the summary covers what they already built.
+Before writing a summary, search this repo's PRs by that user (`author:<user>`;
+`docs/agents/github-integration.md` covers search's traps), so the summary
+covers what they already built.
 
 ## Replying to a Public fork PR
 

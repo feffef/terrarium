@@ -140,12 +140,10 @@ Same marker, rationale and staleness handling as `guest-build`'s "Concurrency" s
 - **Claim it before acting.** The moment you're about to take the one bounded
   step for an issue (post the next question round, the reframe proposals, the
   confirmation summary, the green-light, or the escalation), add
-  `guest-in-flight` to that issue's label set first — via `issue_write`, passing
-  the full label set (`docs/agents/github-integration.md`). Without the GitHub
-  tools, use `gh api` instead; the comment and the label update are then two
-  calls, and every `issue_write` below maps the same way.
-- **Release it when you're done with that step** — in the same `issue_write`
-  call that applies the step's resulting label (`needs-info`,
+  `guest-in-flight` to that issue's label set first
+  (`docs/agents/github-integration.md`, "Write traps").
+- **Release it when you're done with that step** — in the same label write
+  that applies the step's resulting label (`needs-info`,
   `ready-for-agent`, `ready-for-human`, …), drop `guest-in-flight` from the
   set. The marker only covers the single bounded action in flight, not the
   issue's whole multi-round lifetime — an issue sitting in `needs-info`
@@ -164,11 +162,11 @@ Same marker, rationale and staleness handling as `guest-build`'s "Concurrency" s
    Each issue is at exactly one stage: ask the next round, post the reframe
    proposals, post the confirmation summary, green-light, or escalate. Claim
    `guest-in-flight` first (see above), post **one** comment, then apply the resulting label set — including dropping the
-   marker — in one `issue_write` call.
+   marker — in one label write.
 3. **Report** a one-line-per-issue roll-up (`#N | stage | action`).
 
 **Loop it** by firing this Skill by name on an interval — a Routine (survives
 teardown) or `/loop` (within a live session). Idempotency above keeps a tight
 interval cheap.
 
-MCP-tool mechanics (comment, label, read): `docs/agents/github-integration.md`.
+GitHub mechanics (comment, label, read): `docs/agents/github-integration.md`.

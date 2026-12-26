@@ -49,24 +49,21 @@ firing one).
 
 ## 2. Sweep what git can't see — PRs and branches
 
-Closed-unmerged PRs come from a script; for dormant branches load the GitHub
-MCP schemas via `ToolSearch` before the first call (fully-qualified
-`mcp__github__*` names; if absent, use `gh api` REST;
-`docs/agents/github-integration.md` has the fallback and pagination/overflow
-guidance).
+Closed-unmerged PRs come from a script; dormant branches come from `gh api`
+(`docs/agents/github-integration.md` has its traps).
 
 - **Closed-unmerged PRs**: `pnpm exec tsx .agents/skills/midden-survey/scripts/closed-unmerged-prs.ts --since YYYY-MM-DD`
   lists every PR closed without a merge since that date. A PR **superseded by
   another PR that carried the same change in** fails Gate B — note the
   successor and drop it. These PRs' head refs are also the only place a
-  **deleted branch** still surfaces — `list_branches` sees live refs only —
+  **deleted branch** still surfaces — the branch listing sees live refs only —
   so a dead branch candidate usually arrives here, wearing its PR.
-- **Dormant branches**: `mcp__github__list_branches`, screening out `main` and
-  any branch with an **open** PR. Gate A for a branch additionally needs the
-  inclusion bar's **dormancy floor** — `layers/midden/GLOSSARY.md` owns the
-  figure — checked against the branch's last-commit date
-  (`mcp__github__list_commits` on the branch). A briefly quiet branch is not
-  yet a corpse.
+- **Dormant branches**: `gh api --paginate repos/{owner}/{repo}/branches`,
+  screening out `main` and any branch with an **open** PR. Gate A for a branch
+  additionally needs the inclusion bar's **dormancy floor** —
+  `layers/midden/GLOSSARY.md` owns the figure — checked against the branch's
+  last-commit date (`gh api "repos/{owner}/{repo}/commits?sha=<branch>&per_page=1"`).
+  A briefly quiet branch is not yet a corpse.
 - **Dedupe** both kinds against the trench *and* the stores yourself: grep
   `layers/midden/content/trench/artifacts/` and
   `layers/midden/content/stores/artifacts/` for the PR number or branch name,

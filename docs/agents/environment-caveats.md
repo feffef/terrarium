@@ -8,7 +8,7 @@ Incident detail lives in the cited issue or commit, where one is given.
   `enabledPlugins` and `extraKnownMarketplaces` from `.claude/settings.json`,
   and an untrusted workspace drops `permissions.allow`
   ([permissions](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust)).
-  `mcp__github__*` is approved by a separate path. (issue #288)
+  (issue #288)
 - **The agent proxy blocks some hosts, and the set varies by environment.**
   Trust the SessionStart "Network reach" line; don't retry a blocked host.
   (`github.com/user-attachments` is blocked but not probed.) For GitHub docs
@@ -55,10 +55,10 @@ Incident detail lives in the cited issue or commit, where one is given.
 - **The worktree-isolation guard can wrongly block an ordinary command.** Only
   `$VAR` expansion in a git command was reproducibly refused. If blocked, run one
   git command per call with literal paths. (issues #1180, #1499, #2612)
-- **A scheduled or autonomous session can find `mcp__github__*` unauthenticated with no `gh`
-  fallback.** Push the branch, then log `status: blocked` and say so in `outcome`
-  and `summary` (for example "branch pushed, PR NOT opened — no GitHub write
-  access this run"). (issue #982)
+- **A scheduled or autonomous session can have no GitHub write access.** Push
+  the branch, then log `status: blocked` and say so in `outcome` and `summary`
+  (for example "branch pushed, PR NOT opened — no GitHub write access this
+  run"). (issue #982)
 - **In an unattended run, a dispatched subagent's tool call that needs human
   approval blocks forever, with no signal to you.** Treat long silence as
   possibly stuck, not slow. ([guards](./guards.md) has the hook probe and the

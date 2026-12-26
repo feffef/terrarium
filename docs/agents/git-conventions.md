@@ -2,7 +2,7 @@
 
 How to use git here without losing work or drawing a wrong conclusion from
 history. Local git only; [`github-integration.md`](./github-integration.md)
-covers the `mcp__github__*` tools.
+covers GitHub.
 
 ## Fetch before you trust history
 

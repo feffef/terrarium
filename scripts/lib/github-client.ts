@@ -14,8 +14,8 @@ export type FetchStrategy = 'gh' | 'rest'
 /** The page size every listing asks for (GitHub's maximum). */
 export const PER_PAGE = 100
 
-/** GitHub HTML-entity-encodes issue text in this environment (see
- *  `docs/agents/github-integration.md`); decode the entities it emits. */
+/** GitHub HTML-entity-encodes issue text in this environment; decode the
+ *  entities it emits. */
 export function decodeHtmlEntities(s: string): string {
   return s
     .replace(/&amp;/g, '&')

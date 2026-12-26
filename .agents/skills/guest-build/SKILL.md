@@ -24,8 +24,8 @@ needs, plus one subtraction.
 
 ## The one hard subtraction — it does NOT merge
 
-Unlike `frictions-to-fixes`, this Skill never merges: no `merge_pull_request`,
-no auto-merge. The owner merges every guest PR (ADR-0023).
+Unlike `frictions-to-fixes`, this Skill never merges, auto-merge included. The
+owner merges every guest PR (ADR-0023).
 
 ## What it acts on
 
@@ -43,17 +43,15 @@ marker stops both acting on one issue at once (issue #570: contradictory PRs
 against #555 before a human stepped in).
 
 - **Claim it before dispatching.** Before step 1 below, add
-  `guest-in-flight` to the issue's label set via `issue_write`
-  (pass the full label set, `ready-for-agent` included: `docs/agents/github-integration.md`).
-  Without the GitHub tools, use `gh api` instead; the comment and the label
-  update are then two calls, and every `issue_write` below maps the same way.
+  `guest-in-flight` to the issue's label set
+  (`docs/agents/github-integration.md`, "Write traps").
   If `poll-guest-tickets.ts` supplied the candidate list, the marker is
   already known absent-or-stale for every issue in it; if you're checking an
-  issue by hand instead, read its labels first (`issue_read` `get_labels`)
-  and skip it yourself if a fresh marker is already there.
+  issue by hand instead, read its labels first and skip it yourself if a fresh
+  marker is already there.
 - **Release it on every exit path — success or escalation.** Whichever of
   step 1 (escalate) or step 4 (hand to owner) is how this story ends, drop
-  `guest-in-flight` in the same `issue_write` call that applies the step's
+  `guest-in-flight` in the same label write that applies the step's
   resulting label. A marker left behind after the Skill's own turn ends blocks
   every future pass, guest-intake's included, until it ages out.
 - **Staleness.** `scripts/github/guest-label.ts` (`MARKER_STALE_MINUTES`) is the single home for the label name and the staleness window, with its reasoning in the header comment. `poll-guest-tickets.ts` re-surfaces an issue whose marker is older than that window: its session likely died mid-flight. Trust the script's output; only when checking an issue by hand, read the most recent `labeled` event's `created_at` (`gh api repos/OWNER/REPO/issues/N/events`).
@@ -78,8 +76,8 @@ against #555 before a human stepped in).
    comment — every time, even when clean** — so the audit trail lives on the PR
    (`docs/agents/pr-workflow.md`).
 4. **Hand it to the owner.** Comment on the issue: the story is built, PR #N is
-   open, and it is **waiting for the owner to merge** — dropping the marker in
-   the same `issue_write` call. Subscribe to the PR's activity to babysit it to
+   open, and it is **waiting for the owner to merge** — then drop the marker.
+   Subscribe to the PR's activity to babysit it to
    merge/close — but never merge it yourself.
 
 ## Run it
@@ -88,4 +86,4 @@ Run it by hand, or by name on an interval (a Routine survives teardown; `/loop`
 lasts the live session). The skips above keep a tight interval cheap.
 
 Comments carry the ADR-0017 header and no AI-triage disclaimer (the override
-`auto-triage` states). MCP mechanics: `docs/agents/github-integration.md`.
+`auto-triage` states). GitHub mechanics: `docs/agents/github-integration.md`.

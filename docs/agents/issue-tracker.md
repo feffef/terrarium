@@ -4,14 +4,9 @@
 `.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md`. Don't re-sync
 it against that generic, reinstallable template (ADR-0005).*
 
-Issues and specs live as GitHub issues. The recipes below use the `gh` CLI; for writes, use
-the `mcp__github__*` tools where you have them (the ADR-0017 rule).
-
-## Cloud session? See `github-integration.md`
-
-In a cloud session, GraphQL-backed `gh` subcommands 403;
-for the MCP-tool equivalents, overflow traps, polling rules and `ToolSearch`
-name resolution, see [`github-integration.md`](./github-integration.md).
+Issues and specs live as GitHub issues. The recipes below use the `gh` CLI. In a
+cloud session its GraphQL-backed subcommands 403, so use `gh api` (REST):
+[`github-integration.md`](./github-integration.md).
 
 ## Conventions
 
@@ -60,7 +55,7 @@ Atlas spec).
 - **Label**: none while it is on hold (below): not `needs-triage`, not
   `ready-for-agent`.
 - **Sub-issues**: link each user story to the spec as a native GitHub
-  sub-issue (`sub_issue_write` / `gh api` on the sub-issues endpoint, as for
+  sub-issue (`gh api` on the sub-issues endpoint, as for
   [Wayfinding's child tickets](#wayfinding-operations)), and also put
   `Part of #<spec>` at the top of the child's body, so the link reads even where
   native sub-issues aren't rendered.
@@ -90,7 +85,7 @@ Issues and PRs share one number space, so a bare `#42` may be either. Try
 Verdicts (recipe step 4), review threads, closing keywords and what
 `merge-pr.ts` does about a named issue GitHub left open: `docs/agents/pr-workflow.md`.
 
-**A "you already have a pending review" error is stop-and-ask, never `delete_pending`:** see "Write traps" in [`github-integration.md`](./github-integration.md).
+**A "you already have a pending review" error is stop-and-ask, never a delete:** see "Write traps" in [`github-integration.md`](./github-integration.md).
 
 ## When a skill says "publish to the issue tracker"
 
@@ -107,7 +102,7 @@ Used by `/wayfinder`. The **map** is one issue; its **children** are tickets.
 - **Map**: an issue labelled `wayfinder:map` with a Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (`gh api` on the sub-issues endpoint). Where sub-issues aren't enabled, add it to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, it is assigned to the driving dev.
 - **Label provenance**: the `wayfinder:*` labels aren't in the curated set (`docs/agents/triage-labels.md`). Their `#ededed` color and empty description are expected: GitHub errors on a missing label instead of creating it, so they were created unstyled.
-- **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible form. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`. `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`), not the `#number` or `node_id`. Write each edge as a literal command: the provenance guard denies a stdin or variable-built body (#1900). In a cloud session or without `gh`: `curl -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" -d '{"issue_id": <blocker-db-id>}' https://api.github.com/repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by`. `issue_dependencies_summary.blocked_by` counts open blockers only and is the live gate. Where dependencies aren't available, put a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
+- **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible form. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`. `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`), not the `#number` or `node_id`. Write each edge as a literal command: the provenance guard denies a stdin or variable-built body (#1900). Without `gh`: `curl -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" -d '{"issue_id": <blocker-db-id>}' https://api.github.com/repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by`. `issue_dependencies_summary.blocked_by` counts open blockers only and is the live gate. Where dependencies aren't available, put a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to its sub-issues / task list). Drop any with an open blocker (`blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee. First in map order wins.
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
