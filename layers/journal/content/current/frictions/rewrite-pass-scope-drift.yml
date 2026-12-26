@@ -52,3 +52,8 @@ occurrences:
     severity: minor
     description: "My plain rewrite of inspect-session dropped three log field names and 'never over MCP'; code review caught it after the probe."
     solution: "Diff every identifier and rule sentence against the old text before probing."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: moderate
+    description: "My plain rewrite of audit-skills dropped or changed several rules; restoring them took four review rounds and repeated probes."
+    solution: "Before committing a rewrite, list every rule of the old file and tick each against the new text."

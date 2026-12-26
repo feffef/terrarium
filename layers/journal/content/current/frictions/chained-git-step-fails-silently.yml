@@ -38,3 +38,8 @@ occurrences:
     severity: nit
     description: "Chained state-changing git commands with other commands, against git-conventions.md"
     solution: "One git write per Bash call"
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: nit
+    description: "Wrote temporary rewrite scripts in the repo root instead of the scratchpad, and chained git commit with other steps."
+    solution: "Follow CLAUDE.md scratch placement and git-conventions one-command-per-call."

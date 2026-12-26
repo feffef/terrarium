@@ -79,3 +79,8 @@ occurrences:
     severity: moderate
     description: "Karen's reply took several more fact-check and review rounds than blog-post's two-pass goal, mostly after a rewrite around a fact found in review."
     solution: "Search older session logs and the cited issue's own incident before drafting a comparison."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: moderate
+    description: "Karen reply took four checker passes and two review rounds, as each fix or rewording needed a new blob sign-off."
+    solution: "Gloss and source-check the whole draft before the first review and checker dispatch."

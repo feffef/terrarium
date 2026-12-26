@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "Harness says push only the session branch, but frictions-to-fixes needs extra PR branches; I pushed claude/f2f-docs-2026-12-24 under the Skill's authority."
     solution: "Say in the Routine prompt or the Skill that the run may push its own fix and closing branches."
+  - session: session_013zxzeRJEE3ri1KD88D77K6
+    date: "2026-12-25"
+    severity: nit
+    description: "The run's Skill needs a branch per fix PR while the session prompt says to push to no other branch; followed the Skill"
+    solution: "Say in the routine prompt that fix branches are allowed"

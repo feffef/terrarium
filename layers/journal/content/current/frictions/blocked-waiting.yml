@@ -117,3 +117,8 @@ occurrences:
     severity: nit
     description: "Waited on subagents with long foreground sleeps instead of ending the turn, against CLAUDE.md's background-wait rule."
     solution: "End the turn; hand-backs wake the session."
+  - session: session_013zxzeRo7456xcY65L21ZE6
+    date: "2026-12-25"
+    severity: nit
+    description: "Waited on the background gate with a foreground sleep instead of ending the turn."
+    solution: "End the turn and let the completion notification wake the session."

@@ -91,3 +91,13 @@ occurrences:
     severity: minor
     description: "A one-page Digest with file moves took three subagents (fact-check plus two reviewers), about 300k tokens."
     solution: "Let a fact-checked Digest-only PR take one reviewer or an own read."
+  - session: session_013zxzeRJEE3ri1KD88D77K6
+    date: "2026-12-25"
+    severity: minor
+    description: "Each follow-up of a few doc lines needed two new reviewer subagents of 65k to 115k tokens each"
+    solution: "Let one reviewer cover both axes on a follow-up diff of a few lines"
+  - session: session_013zxzeR369dWzQJiGLd4P8y
+    date: "2026-12-26"
+    severity: minor
+    description: "A one-page Digest with file moves took three subagents, about 320k tokens."
+    solution: "Let a Digest page's fact-check count as its spec review."

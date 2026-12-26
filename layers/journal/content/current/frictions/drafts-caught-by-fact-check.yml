@@ -134,3 +134,18 @@ occurrences:
     severity: minor
     description: "Review found wording and accuracy errors in the audit notes and summaries: a too-wide claim, a miscounted run set, non-adding word figures, jargon."
     solution: "Draft briefs could ask each subagent to recheck its own figures."
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: moderate
+    description: "Both new lessons needed several claim-check and writer rounds, as first drafts and fixes held too-strong or unsupported sentences."
+    solution: "Have the writer brief require a falsification pass on universal words and bold lead-ins before handing back."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: minor
+    description: "Draft claimed every system-made helper copy was unreachable and that all helpers changed; review and fact check found both overstated."
+    solution: "Read the cited issue comment for counter-examples before stating a common cause."
+  - session: session_013zxzeR369dWzQJiGLd4P8y
+    date: "2026-12-26"
+    severity: minor
+    description: "Digest draft said archived links now work; only recently archived entries are reached. Fact-check caught it."
+    solution: "Read the linked issues, not only the PR body, before stating what a fix reaches."

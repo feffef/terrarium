@@ -1,7 +1,7 @@
 name: clear-backlog-workflow-prompt-gaps
 surface: safe
-summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed, clear-backlog-explore-reasks-approved-seedlings; builder-changed-ui-without-asking."
-cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073). On 2026-12-23 (StW2) review briefs said 'approved sample' without naming the sample file, and a replacement builder had to rebuild rules() from the script's template strings."
+summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed, clear-backlog-explore-reasks-approved-seedlings; builder-changed-ui-without-asking; builder-defects-caught-by-review."
+cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073). On 2026-12-23 (StW2) review briefs said 'approved sample' without naming the sample file, and a replacement builder had to rebuild rules() from the script's template strings. On 2026-12-25 (NbWT) builder rules never asked to read the touched Tenant's glossary, so the glossary guard rejected parallel test edits."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -12,6 +12,8 @@ related:
     rule: That entry is the explore workflow re-asking about issues already approved.
   - entry: builder-changed-ui-without-asking
     rule: A visible change outside the approved sample was made without returning needs-owner.
+  - entry: builder-defects-caught-by-review
+    rule: That entry is a defect in the built change that review caught; here the workflow prompt itself lacks or contradicts something.
 fixes:
   - pr: 4073
     date: "2026-12-12"
@@ -57,3 +59,8 @@ occurrences:
     severity: minor
     description: "clear-backlog reviewPrompt() fixes the diff base to origin/main...HEAD, so both reviewers of a stacked branch had to reconcile it with the range in their brief"
     solution: "Give a branch entry an optional base that reviewPrompt() uses in .claude/workflows/clear-backlog-build.js"
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: minor
+    description: "Builder rules never ask to read the touched Tenant's glossary, so the glossary guard rejected parallel test edits."
+    solution: "clear-backlog-build.js rules(): read each touched Tenant's GLOSSARY.md before the first edit there."

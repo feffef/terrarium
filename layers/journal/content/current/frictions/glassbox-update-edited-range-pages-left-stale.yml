@@ -1,8 +1,11 @@
 name: glassbox-update-edited-range-pages-left-stale
 surface: safe
-summary: glassbox-update left pages with an edited range stale (old revision or Excerpt lines) without saying so in its report.
+summary: "glassbox-update left pages with an edited range stale (old revision or Excerpt lines) without saying so in its report. see: glassbox-publishedat-teaches-stale."
 cause: "glassbox-update.ts --write skips both the pin and the line shift on a page with an edited range, and its report did not list those pages, so Excerpt lines and old revisions were found by hand or by a helper agent. PR #2971 (2026-11-08) documents the skip in the Skill; the script is unchanged. Signals: 'left Excerpt lines stale', 'hooks/01 still carried the old revision', 'did not say which pages it could not pin'."
 status: open
+related:
+  - entry: glassbox-publishedat-teaches-stale
+    rule: That entry is publishedAt or teaches left unbumped by the agent; here the script skips the pin of an edited-range page.
 fixes:
   - pr: 2971
     date: "2026-11-08"

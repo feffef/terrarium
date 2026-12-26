@@ -46,3 +46,8 @@ occurrences:
     severity: nit
     description: "A cd into a builder's worktree moved the main session's working directory"
     solution: "Use git -C with an absolute path, never cd, when looking at a worktree"
+  - session: session_013zxzeNbWTmD617otNvHXCn
+    date: "2026-12-25"
+    severity: minor
+    description: "A merged worktree was removed while the shell's working directory was inside it, breaking later commands."
+    solution: "Return to the repo root before log-session, which removes merged worktrees."

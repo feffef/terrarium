@@ -1,11 +1,13 @@
 name: survey-label-and-ledger-errors
 surface: safe
-summary: A frictions-to-fixes survey left wrong labels or unfinished ledger work that the design or main session had to catch.
+summary: "A frictions-to-fixes survey left wrong labels or unfinished ledger work that the design or main session had to catch. see: ledger-candidates-partial-fix-hides-causes."
 cause: "The survey subagent mislabels a candidate or leaves ledger work undone (a never-fixed label for a cause later commits fixed, a stored 'One occurrence.' cause, no cause rewrite after recorded fixes, a status set after a later fix merged), and the next agent finds it by checking. Signals: 'survey report labelled', 'the design agent found it', 'left work the ledger review had to catch'."
 status: open
 related:
   - entry: frictions-to-fixes-briefs-mismatch
     rule: The survey brief itself is wrong or out of date.
+  - entry: ledger-candidates-partial-fix-hides-causes
+    rule: That entry is the candidates script hiding an entry after a partial fix; here the survey agent mislabels or leaves work undone.
 fixes:
   - pr: 3365
     date: "2026-11-16"
@@ -31,3 +33,8 @@ occurrences:
     severity: minor
     description: "The survey linked related ledger entries without adding see: to their summaries, as survey-brief.md asks; review found eight."
     solution: "Have ledger-set.ts --related keep the summary's see: list, or drop the see: duplication."
+  - session: session_013zxzeRJEE3ri1KD88D77K6
+    date: "2026-12-25"
+    severity: nit
+    description: "The ledger commit left three summaries without the see: links survey-brief.md section 2 asks for; review found them"
+    solution: "Have ledger-content.spec.ts require see: for each related link"

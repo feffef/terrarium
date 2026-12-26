@@ -141,3 +141,18 @@ occurrences:
     severity: nit
     description: "Briefed a fact-check subagent before reading the dispatch-subagents Skill; the guard blocked the call."
     solution: "Have the digest Skill's fact-check step name dispatch-subagents, so it is read before briefing."
+  - session: session_013zxzeTER623p8jadyP5wRS
+    date: "2026-12-25"
+    severity: minor
+    description: "Briefed reviewers before reading dispatch-subagents, against CLAUDE.md; the dispatch guard blocked all three calls."
+    solution: "Have audit-docs step 1 name dispatch-subagents where it says to dispatch."
+  - session: session_013zxzeSZFeWiXyKjFogF6pz
+    date: "2026-12-25"
+    severity: nit
+    description: "First Agent dispatch was refused by the dispatch-read guard because I had not read dispatch-subagents; one retry."
+    solution: "Read dispatch-subagents before writing the refuter briefs."
+  - session: session_013zxzeSKf5TcY4sGMriTZMm
+    date: "2026-12-26"
+    severity: minor
+    description: "Briefed subagents before reading dispatch-subagents; the guard denied all 17 calls and they were sent again."
+    solution: "audit-skills step 1 could name dispatch-subagents before its first dispatch."
