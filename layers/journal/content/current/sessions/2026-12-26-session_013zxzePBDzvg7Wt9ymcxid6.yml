@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzePBDzvg7Wt9ymcxid6
 startedAt: 2026-12-26T02:07:00Z
-endedAt: 2026-12-26T02:34:41Z
+endedAt: 2026-12-26T02:47:06Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run
-status: in-review
-outcome: Friction Ledger and fix PRs open, awaiting CI
-summary: "Scheduled Routine run, all agent-initiated: surveyed the window since 2026-12-23, updated the Friction Ledger, filed two regression issues (4406, 4407) and one guard issue (4408), and dispatched two fix builds (brace-list shell reads; two Skill doc sentences). Ledger PR 4409 is open; fix PRs not yet opened."
+status: completed
+outcome: Friction Ledger updated, two small fixes merged, three issues filed
+summary: "Scheduled Routine run, all agent-initiated: surveyed the window since 2026-12-23, updated the Friction Ledger (4409), filed two regression issues (4406, 4407) and one guard issue needing a human merge (4408), merged a brace-list shell-read fix (4410) and two Skill doc sentences (4411), and closed the ledger (4412). Three picks were dropped with a dated ledger note."
 prs:
   - "4409"
   - "4410"
   - "4411"
+  - "4412"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -75,23 +76,52 @@ frictions:
   - description: Filed issue 4406 naming only the newest session though the Skill asks every session and severity; review caught it.
     solution: List each session when filing.
     severity: nit
-durationSec: 1661
+  - description: merge-pr refused twice for no close-session since the last PR opened; each new PR needs another invocation.
+    solution: Open all of a run's PRs before invoking close-session.
+    severity: nit
+  - description: Design for the partial-fix doc fix missed the escalated-fix ledger entry and left a stale status-only wording; code review caught both.
+    solution: Ask the design agent to list every place a ledger fixes entry is written.
+    severity: minor
+  - description: Survey subagent ran git and gh api before reading git-conventions and github-integration; so did design and review agents.
+    solution: Put the two docs in the brief.
+    severity: nit
+  - description: "Survey brief section 4 says a dropped design note is the last summary column, but see: is last."
+    solution: Fix the column wording in survey-brief.md.
+    severity: nit
+  - description: Survey brief asks to confirm and rank about 75 candidates, more than one run can do; only some were confirmed.
+    solution: Bound confirmation to candidates the run could pick.
+    severity: minor
+  - description: "Survey brief section 2.2 is hard to apply: nearly matched is undefined against the too-new-for-an-entry rule."
+    solution: Define it or drop the clause.
+    severity: nit
+  - description: Design brief says a doc only a subagent opened counts as not opened, but subagent records carry no docsRead.
+    solution: Drop the line or give subagents docsRead.
+    severity: nit
+  - description: After cd into a builder worktree the harness reported it as the primary directory and forbade cd back to the root.
+    solution: Use git -C and subshells for worktree commands.
+    severity: nit
+durationSec: 2405
 models:
-  claude-sonnet-5-6: 143
+  claude-sonnet-5-6: 187
 toolCounts:
-  Skill: 9
-  Bash: 56
-  Agent: 9
-  Write: 5
+  Skill: 11
+  Bash: 71
+  Agent: 10
+  Write: 7
   ToolSearch: 2
   SendMessage: 2
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
-  ReadNotifications: 1
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 4
+  ReadNotifications: 6
   mcp__Claude_Code_Remote__send_later: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
+  PushNotification: 1
 filesEdited:
   - .agents/skills/glassbox-update/SKILL.md
   - .agents/skills/frictions-to-fixes/survey-brief.md
   - .agents/skills/frictions-to-fixes/SKILL.md
+  - layers/journal/content/current/frictions/glassbox-publishedat-teaches-stale.yml
+  - layers/journal/content/current/frictions/ledger-candidates-partial-fix-hides-causes.yml
+  - layers/journal/content/current/frictions/shell-read-brace-glob-uncounted.yml
   - scripts/session/shell-reads.ts
   - tests/unit/shell-reads-output.spec.ts
   - layers/journal/content/current/frictions/close-session-reminded-by-stop-hook.yml
@@ -114,10 +144,8 @@ filesEdited:
   - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
   - layers/journal/content/current/frictions/github-body-unchecked-value.yml
   - layers/journal/content/current/frictions/glassbox-curate-orientation-read-cost.yml
-  - layers/journal/content/current/frictions/glassbox-publishedat-teaches-stale.yml
   - layers/journal/content/current/frictions/glassbox-update-edited-range-pages-left-stale.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
-  - layers/journal/content/current/frictions/ledger-candidates-partial-fix-hides-causes.yml
   - layers/journal/content/current/frictions/main-moved-while-pr-open.yml
   - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
   - layers/journal/content/current/frictions/placeholder-guard-denies-quoted-placeholder.yml
@@ -129,7 +157,6 @@ filesEdited:
   - layers/journal/content/current/frictions/reviewer-findings-mostly-wrong.yml
   - layers/journal/content/current/frictions/rewrite-pass-scope-drift.yml
   - layers/journal/content/current/frictions/session-id-hand-typed.yml
-  - layers/journal/content/current/frictions/shell-read-brace-glob-uncounted.yml
   - layers/journal/content/current/frictions/skill-step-hand-scripted.yml
   - layers/journal/content/current/frictions/survey-output-overflow.yml
   - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
@@ -475,64 +502,90 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey and screen window Frictions
     durationSec: 562
     toolCalls: 37
     modelCalls: 22
-    tokenShare: 16.1
+    tokenShare: 13.4
   - type: general-purpose
     task: Design fixes for friction picks
     durationSec: 177
     toolCalls: 32
     modelCalls: 19
-    tokenShare: 13
+    tokenShare: 10.8
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 296
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 5.8
+    tokenShare: 4.8
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 311
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 6.8
+    tokenShare: 5.7
   - type: general-purpose
     task: Build brace-list shell-read fix
     model: sonnet
     durationSec: 801
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 4.5
+    tokenShare: 3.7
   - type: general-purpose
     task: Build doc fixes branch
     model: sonnet
     durationSec: 905
     toolCalls: 32
     modelCalls: 16
-    tokenShare: 6.6
+    tokenShare: 5.5
   - type: general-purpose
     task: Review shell-read brace fix
     durationSec: 854
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 4
+    tokenShare: 3.4
   - type: general-purpose
     task: Review doc fixes branch
     durationSec: 843
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 4.2
+    tokenShare: 3.5
   - type: general-purpose
     task: Review two-line Skill follow-up
     model: sonnet
     durationSec: 988
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.5
+    tokenShare: 1.2
+  - type: general-purpose
+    task: Review closing ledger diff
+    model: sonnet
+    durationSec: 192
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1
 gitBranch: claude/eager-ptolemy-ehr238
 entrypoint: remote_trigger
 cliVersion: 2.1.358
