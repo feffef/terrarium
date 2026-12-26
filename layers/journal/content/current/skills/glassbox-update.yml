@@ -12,8 +12,7 @@ watchFor:
 auditSummary:
   date: "2026-12-26"
   text: >-
-    It keeps the textbook pinned to current code and now catches older wrong
-    claims. Its own edits still need correcting in review.
+    It keeps the textbook matched to the current code and now catches older wrong claims. Its own edits still need correcting in review.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, PRs #3000 to #3332 merged, no revert. Repeat: code-review replaced by own read on 5 of 8 mechanical pin PRs (#2748 closed not planned); session_013zxzePSj9Rpf6qCGowU7gi stamped partly-checked pages. Scoping fix 4767f3755 (11-14) untested by any run. Idea: tell checkers ranges are already advanced. Not issued. Grade unchanged."

@@ -15,7 +15,7 @@ auditSummary:
   date: "2026-12-26"
   text: >-
     It delivers what the owner picks and holds back anything a person must
-    merge. Builders have twice settled a choice that belonged to the owner.
+    merge. Its helpers that write the changes have twice settled a choice that belonged to the owner.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs; delivery confirmed for 3, spot-checked others. Repeats: picks relayed unverified (session_013zxzeT5pQrVtuNLAzUQRaP, owner caught); partial grilling answers proceeded on guesses (session_013zxzeP5Vhec86YSiybqM8g); close-session not re-invoked after merge in 2 runs (Stop hook caught); worktree left open (session_013zxzeR3mLZWKT2R7LWmtqf, tracked #3229). Idea: mechanical VERIFY/Q gate in run-summary.ts --triage. Not issued. Grade unchanged."

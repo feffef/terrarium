@@ -13,8 +13,7 @@ watchFor:
 auditSummary:
   date: "2026-12-26"
   text: >-
-    It picks the right problems and finishes what it picks. Twice it reported a
-    fix as failed when the earlier fix had never aimed to stop that behaviour.
+    It picks the right problems and finishes what it picks. Twice it reported a fix as failed when the earlier fix had been aimed at something else.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, PRs merged (#2998 to #3330), no revert, top-three rule followed 11-13 to 11-15. Idea: exclude entries whose regression issue the owner closed not planned (#2852, #2876, #2997, #3047); the override by judgement is noted 11-04, 11-08, 11-12, 11-14. Not issued. Grade unchanged."

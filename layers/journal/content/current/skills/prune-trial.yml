@@ -3,8 +3,7 @@ category: platform-operation
 importance: routine
 gist: Tries cutting a rule to see whether anyone actually needed it.
 role: >-
-  A scheduled Routine: each run cuts one problem's instructions to their goal,
-  or rewrites one Skill or doc plainly, as a trial that later Frictions judge.
+  Each run, started by a Routine, cuts one problem's instructions to their goal, or rewrites one Skill or doc plainly, as a trial that later Frictions judge.
   Merges as any PR, except a trial changing an ADR or its summary rule needs a
   Trusted user and a human merge.
 watchFor:

@@ -18,8 +18,7 @@ watchFor:
 auditSummary:
   date: "2026-12-26"
   text: >-
-    It keeps adding sound new pages. A later round in the same run tends to
-    reuse an earlier checker instead of getting a fresh pair of eyes.
+    It keeps adding sound new pages. A later round in the same run has sometimes skipped getting a fresh reader.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs, PRs merged (#3257 to #3352). Repeats: Subject-wide read skipped for budget in 4 runs (orient.ts --subject prints 70-113 KB); cost in PR body wrong because get_session lags (0.12 vs 4.22, 4 vs 12.68); code-review skipped on #3311 (disclosed); unquoted-colon YAML broke validation in 4 runs. Idea: shorter orient output. Not issued. Grade unchanged."
@@ -1167,5 +1166,5 @@ observations:
       state in step 4 that each run launches a new reader and never resumes an
       earlier one; writer and checker may be resumed. It costs one sentence and
       names the shortcut a second run takes. No issue for the repeats: the
-      Friction Ledger counts skipped glassbox-curate steps and no page harm is
-      verified.
+      Friction Ledger counts skipped glassbox-curate steps and no page harm is verified.
+      Next focus: which agents a second run resumes.
