@@ -16,15 +16,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Harvest now files few, well-sourced proposals and checks each with a
-    sceptical second reader. Some proposals still state wrong figures or claims
-    as verified.
+    It files a few well-chosen ideas with no duplicates. Claims it marks as
+    checked are sometimes wrong, and it can drop a batch of ideas on their
+    titles alone.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 7 runs delivered (Seedlings exist on GitHub). Repeat n>=7: git and GitHub docs read late; whole-list read costs 33k to 90k tokens. One scheduled run so far (session_013zxzeNxZVrKu9whNTs4pnR, 11-14); not enough to regrade to routine. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs; 14 Seedlings checked on GitHub exist. Silent failure (new, n=3): step 2 stops early on 11-13, 11-14, 11-15 (6, 8, 11 clusters; 4, 3, 6 filed; quota 10, limit 30), no friction logged. Late git/GitHub doc reads repeat. Idea: make check-clusters require a stopped reason. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1153,3 +1150,48 @@ observations:
       the counts line with the dropped list, so step 7 pastes one block and
       counts nothing by hand. No session events were read, so refuter briefs stay unverified. Next focus: refuter
       briefs, figures in the newest Seedlings and code claims in older ones.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 held in form but one test
+      unsupported, 4 held, 5 failed as worded, 6 held. Audit of
+      session_013zxzeSZFeWiXyKjFogF6pz (12-25, new),
+      session_013zxzeR8WahStTwkK5UNxLB (12-24) and
+      session_013zxzeRkJdFrXjx3svAjKTn (12-23), logs read in full; the last two
+      were audited before. The 12-25 run is the first under 36b8d76e and
+      086770fa. Role and gist are current. No revert and no missed invocation.
+      12-25 delivered: #4399, #4400 and #4401 are open, ready-for-human with
+      area labels, header, key and yml Sources. (1) Held: three filed, three
+      Explore refuters, no retro. (2) Each says who gains and how often; the
+      owner has judged none of the 12-24 or 12-25 filings. (3) The summary
+      pasted the check-clusters counts and named all 16 drops (20 checked, 4
+      passed), so the 12-24 miscount did not recur. (4) Held. (5) The run read
+      the 677-line digest, as step 3 requires. (6) Held: no open or not-planned
+      duplicate found by search. New, verified: #4400 states as verified that
+      the Stores page's season anchors have nothing linking to them.
+      SectionColumn.vue, which StoresLanding renders, links every season holding
+      finds to its shelf, since ae1afee89f (14 November); #4394, which the body
+      cites, is about those very links. The refuter's listed reading omits that
+      component, though step 4 asks for the whole page or component. Bodies of
+      runs from 12-22 to 12-25 have each carried a false statement. No issue:
+      #4374 closed with the owner adding nothing for figures; the lead verified
+      the link in the code and posted a correction on #4400. Silent failure,
+      verified in part: 12-25 dropped eleven distinct 23 December Blog ideas as
+      one cluster on unfiled. No issue carries or matches the story read-marker
+      idea (8bbfdfaa) by key or text search, and unfiled drops do not stick in
+      step 3. The log admits judging on titles. The clusters' evidence file was
+      not available, so which issues it cited is unverified. Also: the Blog skip
+      link that 12-24 left waiting had been declined by the owner on #4116 (22
+      December, short breadcrumbs); 12-25 dropped it. #4399's no-Journal-commit
+      claim went stale when #4398 merged at 17:07Z, mid-run; the idea stands.
+      Repeats from run frictions: git and GitHub docs read late; the guard
+      refused a variable body path in all three runs; the Friction Ledger counts
+      both. Idea: check-clusters rejects a dropped unfiled verdict whose
+      evidence cites no issue number. Checked and holding: the button counts and
+      missing focus calls behind #4399, and the plain-text cause and
+      whole-section season link on the find component behind #4400 and #4401.
+      The idea in #4400 to list each season's reports is unaffected by the false
+      sentence. The 12-25 filings came from two source sessions, a Glass Box
+      lesson run and a Midden visitor loop, and one passing cluster, the Midden
+      filter count's live region, was left waiting. No session events were read,
+      so refuter briefs stay unverified. Grade stays routine. Next focus:
+      whether unfiled drops cite a real issue.

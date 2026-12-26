@@ -12,15 +12,11 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Daily Digests appear on time with counts that match a recount and no wrong
-    claim found. The fact-check report often leaves out how many claims it
-    checked.
+    Its daily summaries are complete and their counts match the records. It
+    spends more effort on review than a one-page summary seems to need.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 7 runs, 7 PRs merged. Cadence words still on main in digests 2026-11-09 and 2026-11-11 (the latter sourced only to a PR title); #3251 landed 11-13, so only the 11-14 and 11-15 runs ran under it (#3228 closed). Unverified for 2026-11-14. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, 7 PRs merged (#3014 to #3359), 7 consecutive digests on main, code-review and fact-check in every run. Repeat: dispatch-read guard blocked first fact-check Agent call in 4 of 7 (11-11, 11-12, 11-14, 11-16); step 3 does not name dispatch-subagents. Cadence-word rule landed 11-13 (c2abcf51f), 2 runs under it. Idea: name the Skill in step 3. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1107,3 +1103,46 @@ observations:
       the missing tally: no wrong claim resulted, and the Skill is under an open
       Prune Trial. Next focus: full merge diffs behind the claims and the
       untested failing-main path.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1, 2 and 3 held. Behaviour check of the runs
+      session_013zxzePHUHekotfmMGQfp5Z (12-24, #4335),
+      session_013zxzeSGqugUjrj4CPsfxrK (12-25, #4373) and
+      session_013zxzeR369dWzQJiGLd4P8y (12-26, #4402, the 12-25 Digest). All
+      three logs were read; transcripts were not. Only the 12-26 run is new.
+      Item 1, every closed UTC day with activity has a Digest on main: held;
+      digest.ts list printed nothing and current holds 12-19 to 12-25. Item 2,
+      counts match a recount: held for all seven; digest.ts gather matches each
+      footer's session count and severity split (12-25: 11 sessions, 10
+      moderate, 24 minor, 29 nit), and every gathered PR is linked. Item 3,
+      retention: held; current holds seven Digests. Session logs cover 12-19 to
+      12-25 plus the 12-26 run's own log, which landed after its sweep; a dry
+      run lists only the eleven 12-19 logs. Delivery of #4402: merged
+      2026-12-26T00:26:09Z, 12 files, +18/-0; the gate comment is green and the
+      Reviewed sha equals the head, a3ce4cfa0. The narrative is within 100 to
+      250 words, its first words are plain, and both Blog titles match their
+      files. The "week's ideas" wording is sourced by the harvest Skill's
+      seven-day window. The PR body now gives the full tally step 6 asks for (28
+      claims checked, 4 fixed, 0 unverifiable), so the missing count of the two
+      previous runs did not recur. Claims were checked against PR titles,
+      several PR bodies, the #4389 diff and parts of the #4398 diff; they hold.
+      One line is slightly firmer than its source: commands "can no longer hang
+      waiting" for input, where #4389 says the hook was not re-probed by its
+      builder and its effect after a context clear is unchecked. Not a finding.
+      No later commit rewrote a Digest of 12-23 to 12-25. Repeats: the first
+      draft needed fact-check fixes (also 12-24, not 12-25); git ran before
+      git-conventions.md was read (nit); three subagents for a one-page Digest,
+      logged as a minor Friction on 12-25 and 12-26. On those two runs the
+      reviewers took about 15% of tokens and the fact-check about 21%. The 12-24
+      run also had a guard-blocked first brief and a late push; neither
+      recurred. Prune Trial on step 3: a third Digest under the cut text with no
+      cadence slip seen; not a verdict. Step 6's red-main path was not
+      exercised, as no run met a red gate. Not verified: most merge diffs behind
+      the 12-25 claims, what the fact-check brief held and whether the run read
+      the diffs step 3 asks for. No silent failure and no missed invocation.
+      Role and gist are current. Grade stays routine. Idea: let a fact-checked,
+      Digest-and-moves-only diff take one combined reviewer instead of separate
+      Standards and Spec ones; this needs a change to step 6 and the owner's
+      approval. No issue for any repeat: each cost a little time and harmed no
+      Digest. Next focus: claims against full merge diffs, and the red-main
+      path.

@@ -10,15 +10,12 @@ role: >-
 watchFor:
   - "All work a run's subagents built is on main or in an open PR, or the log says why it was dropped; checked from GitHub's branches and PRs, not local worktrees."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Delegated work reaches the main branch or an open pull request without
-    getting lost. Agents still stumble on small things, such as changing folders
-    or leaving standard lines out of briefs.
+    Work handed to helpers keeps arriving, including from helpers that are
+    resumed. A safety check still sometimes has to stop a first attempt made
+    without reading the instructions.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 10 runs, 15 PRs merged, 51 non-users ruled out. Repeat: leads accepted subagent claims unchecked (session_013zxzeT5pQrVtuNLAzUQRaP, session_013zxzeT6JgNuWiqXaqyMFpF, session_013zxzeQeBzhDzmSvD9thT22, session_013zxzePBHiX6mZNUjPTWpWc). Unverified: whether the survey subagent in session_013zxzeQDRyvj3Vc8GUWHvBv used a worktree. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs, PRs merged, no stranded worktree. Repeat: session_013zxzeQE5BDH58h5e21zafo saved reviewer replies hand-condensed instead of save-handback.ts (same as audit-docs). Minor: session_013zxzePH9gQTPAHjR7vCj71 brief told agents to run no command yet asked label checks. 36 non-users with dispatches all read the SKILL.md. Idea: flag pool files not from save-handback. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1177,3 +1174,56 @@ observations:
       issue for the repeats: the Friction Ledger counts them and no work was
       lost. Next focus: raw events for isolation choices and briefs, and the
       first backlog run whose builders must resume.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 held. Audit of 29 runs, session_013zxzeRKqiwHtSiGs2Cqrst
+      (12-23T02:07Z) to session_013zxzeR369dWzQJiGLd4P8y (12-26T00:15Z), and 9
+      sessions that did not use the Skill. New since the last audit: the ten
+      runs from session_013zxzeNhgYPzbppfcBdvRnG on. All 29 were read by
+      authored field (goal, outcome, summary, frictions, learnings) and subagent
+      names, not raw events (this audit had no event tool), so run claims are
+      self-reported. All 58 PR numbers the logs claim appear in git log
+      origin/main since 12-22, GitHub lists no open PR, the only unmerged origin
+      branch with a commit since 12-22 is prototype/seedling-samples (a
+      throwaway), and no commit subject starts with revert. Runs without a PR
+      used subagents as read-only refuters or visitors, so nothing built was
+      lost: session_013zxzeSm2ZT4tSdrcqcAvUC, session_013zxzeR8WahStTwkK5UNxLB,
+      session_013zxzePGxXeTrasGAcyQnHb, session_013zxzeRkJdFrXjx3svAjKTn and
+      session_013zxzeT7ZasbCJ8NNAXPUqN filed issues only. Last focus, resumable
+      builders: confirmed. session_013zxzeNbWTmD617otNvHXCn, the first
+      clear-backlog run after 0628d6ae0 (PR 4360), made 34 SendMessage calls and
+      no Agent call, so no fallback agent was needed; six builds appear a second
+      time in its subagent list (inferred: the resumed turns), its log records
+      no refusal, and PRs 4389 to 4393 and 4398 merged. Issue 4303 is closed.
+      36b8d76eb (12-25, PR 4379) cut the standing brief asks and the
+      scratch-folder line from section 3, leaving CLAUDE.md as their home; none
+      of the eight runs that started after it logged harm from an omitted ask, a
+      small sample. Isolation choices and brief contents remain unverified. Role
+      and gist are current. Non-users: session_013zxzeSZFeWiXyKjFogF6pz,
+      session_013zxzeTBTze9HZ7nEdXHgQ4, session_013zxzeQeufRKUiLXVYbEFZm,
+      session_013zxzePYEJ7kGmepjXNSZZA and session_013zxzeRswm8MmT5bMJwgfvW
+      dispatched with SKILL.md in docsRead; session_013zxzeS3xX7xgFn79cKNXXa,
+      session_013zxzeQUxP5ezH8rco41aR3, session_013zxzeRhe9BAKSnXqRnjE2G and
+      session_013zxzeRswWdtxtcCZLKpXZm made no Agent call. No missed invocation
+      and no new silent failure. Repeats among the new runs. The guard blocked a
+      first dispatch in session_013zxzeTER623p8jadyP5wRS (audit-docs, three
+      calls), and in non-user session_013zxzeSZFeWiXyKjFogF6pz. A merged
+      worktree was removed while the lead's shell sat inside it
+      (session_013zxzeNbWTmD617otNvHXCn), which section 5 covers only partly,
+      since it says to cd back and verify, not to leave before removal.
+      Subagents ran git history commands before reading git-conventions in
+      session_013zxzeRJEE3ri1KD88D77K6 and session_013zxzeNiwgmMbGAcVRwpyAw. In
+      session_013zxzeRJEE3ri1KD88D77K6 a designed push-early edit contradicted
+      section 3; review caught it and it was settled before merge. The editor
+      visitor in session_013zxzeSm2ZT4tSdrcqcAvUC used cd and ran git commands
+      its brief excluded, with no damage logged. Section 7 was not exercised in
+      the logs' account. One wording tension persists: section 2 ends its
+      own-inspection bullet with never put that in a subagent's brief, while the
+      same section's first bullet and clear-backlog-build.js have resumable
+      builders do exactly that. No open Prune Trial file names this Skill, so
+      the edit is free to make. Grade stays essential. Idea: cut that clause.
+      The first bullet already says to pass isolation: 'worktree' and names the
+      one exception, now confirmed working, so the clause adds nothing but a
+      contradiction. No new issue. No issue for the guard block: the Friction
+      Ledger counts it; the other repeats harmed nothing. Next focus: isolation
+      and briefs from raw events.

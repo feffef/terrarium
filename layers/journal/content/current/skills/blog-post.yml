@@ -12,15 +12,12 @@ watchFor:
   - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
   - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Posts and replies ship checked against their sources and readable. Titles
-    and blurbs can still claim more than the body shows, and some bookkeeping in
-    the pull request is repeatedly left out.
+    Its posts keep matching their sources and stay easy to follow. It often
+    reads fewer earlier posts than asked and leaves out the reason for
+    publishing a reply.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 8 runs, 15 posts landed. Verified, n=1: session_013zxzeQnCCyBdXZDEv9qTNh skipped step 12 on an invented scope limit (PR #3314); recovered after the owner asked. Pingback stub named by the new post slug in 4 stubs (kevin 11-13, david 11-11 and 11-12, eyra 11-14); filename-only check. Not issued. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, 15 PRs merged; Fact-checked blob lines all match main. Silent failure (verified for session_013zxzeQTse2DhxedTzE2wcE, PRs #3312/#3313: no code-review anywhere; likely for session_013zxzeSTLT98vFMqWFKbjqG, PR #3267). Step 12 reply path leaves no review trace. Pingback stubs still named by own slug in 2 PRs (#3267, #3313). Idea: Reviewed: <sha> PR-body line. Not issued (unverified 2nd). Grade unchanged."
   - date: "2026-11-17"
@@ -1128,3 +1125,47 @@ observations:
       blurb may claim nothing broader than the body sentence they summarise.
       Next focus: the overlap check, the tone line and reading of earlier PR
       text, which need session events.
+  - date: "2026-12-26"
+    note: >-
+      Watch for. (1) Main claim against source: held on
+      session_013zxzeQfzPfpBzqDxPyx7CS, session_013zxzeP6QHSohx3LBhf9v7a and
+      session_013zxzeSd2rQseYxdW2nQzwu. (2) No retelling: held on all three. (3)
+      Followable: held on all three. Audit from the three logs, the published
+      posts, gh api and git; no session events were read. Only
+      session_013zxzeQfzPfpBzqDxPyx7CS (12-25, PRs #4386, #4387) is new, and the
+      first run since #4382. Older runs' delivery is carried from earlier notes;
+      their posts were re-read. Delivery on 12-25 held. Both PRs merged after a
+      verdict comment and a green gate, each post blob on main equals its
+      Fact-checked line, the pingback target and time match the reply, and
+      nothing later reverts either post. David's "thirty-four" checks out: all
+      five pinned log lines say ten, six, three, five and ten. "Accepted by the
+      owner" matches the 24 December log, which lists #4360 among the merges the
+      owner made, and no log before the post shows a full run on the new
+      builders. Karen's dates, ticket closures and closing-note quote check out
+      against issues #4003, #4091 and #4303. One soft spot, not a failure: #4003
+      asked mainly for a fallback, which it got; "the thing they complained
+      about still happening" is fair through #4091. Neither Persona had told the
+      resume story before (grep of David's and Karen's pages). Both posts gloss
+      helper, issue and the logs; Karen's "the refusal" arrives unintroduced.
+      Both kept the length norm (352 and 242 words by my count, links stripped).
+      Titles and blurbs claim no more than their bodies. Step 13 held: both Take
+      ideas are in the log's ideas. Repeats. Step 2's read of each Persona's
+      newest three posts was cut short again (only the newest; self-logged), as
+      on 12-23. The reply took more checker passes than the goal of two: the PR
+      body says three, the log four. David's post met it. #4387's body says the
+      second reader judged the reply worth reading but gives no reason, as step
+      12 asks; a fifth straight run. The blind reader used four tool calls
+      against three paths. A one-line opener rewording came after review and
+      after the gate run; CI gated the final head, and whether the second reader
+      saw that line is unverified. Smaller, self-logged: an early git call, a
+      comment anchor typed from memory and caught, the Platform overview unread.
+      Could not tell without session events: step 6's overlap grep on the
+      revised text (one self-logged shell command holds a grep -il, its step
+      unknown), step 8's tone line, and step 2's reading of five earlier PR
+      bodies. No new silent failure, no missed invocation. Role and gist are
+      current. Grade stays routine, unchanged. No issue: the repeats, including
+      step 2's short read and the missing reader reason, harmed no published
+      post, and the Friction Ledger counts skipped blog-post steps and accepts
+      extra checker passes (#4358). Idea: have blog-rotation.ts print the newest
+      three post paths of every Persona, replacing step 2's listing recipe. Next
+      focus: the overlap grep, tone line and second reader, from transcripts.

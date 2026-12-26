@@ -11,15 +11,11 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    The nightly run turns recurring problems into merged fixes or issues and
-    accounts for each one picked. It has skipped one sorting pass, and a few
-    proposed fixes reached further or less far than needed.
+    It picks the right problems and finishes what it picks. Twice it reported a
+    fix as failed when the earlier fix had never aimed to stop that behaviour.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 9 runs, 16 PRs merged. Repeat, filed #3326: §2 top-three rule overridden by judgement (session_013zxzeSPxncNsUJXwnc2DvG, session_013zxzeNdAgdKF5tpWTQLowx, session_013zxzeQDRyvj3Vc8GUWHvBv) and §5.3 tracked with no ref. §5.4 ledger PRs always exceed the simple-change bar; runs diverge (#3300 diffstat only, #3237 two reviewers). Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, PRs merged (#2998 to #3330), no revert, top-three rule followed 11-13 to 11-15. Idea: exclude entries whose regression issue the owner closed not planned (#2852, #2876, #2997, #3047); the override by judgement is noted 11-04, 11-08, 11-12, 11-14. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1178,3 +1174,49 @@ observations:
       the skipped pass or the design fault: single or repeated minor faults that
       the Friction Ledger counts. Next focus: accuracy of the survey's additions
       and ranking, design claims and the untested escalation path.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 held, 2 held. Audit of the frictions-to-fixes runs
+      session_013zxzeRKqiwHtSiGs2Cqrst (12-23), session_013zxzePPqH1zD7psU4VFRws
+      (12-24) and session_013zxzeRJEE3ri1KD88D77K6 (12-25). Only the 12-25 run
+      is new. The other two were audited before; this time their summaries,
+      frictions and subagent lists were reread, and their earlier verdicts are
+      carried. Item 1: a date-based rebuild of the ledger at survey commit
+      5b548836e showed one never-fixed, open, untracked entry with a
+      moderate-or-worse occurrence newer than any dropped note,
+      harvest-drops-without-code-read, and it was picked. The one regression at
+      that bar outside trial, accepted or tracked entries,
+      required-doc-read-truncated, was filed as #4377. Item 2: the six picks
+      ended fixed (four, in #4379), filed (#4378, a Human-only edit, fixed the
+      same day by #4389) or with a dated note (word-count-methods-disagree).
+      Delivery: #4379, #4380 and #4381 merged on 12-25 with posted verdicts and
+      a green gate, and the four fix entries are on main. No later revert or
+      rewrite of the fixed text was found; the one later harvest commit adds a
+      script. Prune: the ledger diff deleted two entries, and the run logged no
+      damage, against damage in earlier audits. No missed invocation; no
+      sessions outside the Skill were listed. Second regression issue in a row
+      that triage found was not a failed fix, after #4344 on 12-24: the survey
+      reopened an accepted entry because a moderate occurrence exceeded its
+      ceiling, and #4377 then said a change had already failed once. The earlier
+      fix, #2644, had made partial reads tolerated on the owner's decision,
+      which the issue did not say. The owner closed it not planned and raised
+      the ceiling. The run followed section 2 as written. Known repeats: a
+      design fault found in review (on 12-25 the push-early edit contradicted
+      dispatch-subagents and took three follow-ups); the provenance guard
+      refused a body file, 3 of 3; ledger or follow-up review was called costly,
+      3 of 3; the survey brief's wrong column name for --summary, 3 of 3; the
+      harness's one-branch rule clashed with fix branches, on 12-24 and 12-25;
+      the closing ledger change left causes describing the unfixed state on
+      12-24, and #4381 again changed only status and fixes. New, minor, logged
+      by the run: the candidates list treats one partial fix as covering a whole
+      entry. Small inaccuracy: the 12-25 log says six more reviewers for the
+      follow-ups, while its subagent list shows four after the first doc pair.
+      The later SKILL.md edit (66026ea25, a pointer to the full-gate cap) is
+      unexercised. The 12-25 run took 2280 s with eleven subagents. Role and
+      gist are current. Grade stays routine. Idea: before filing a regression,
+      section 2 should have the run read the earlier issue's closing decision
+      and say in the new issue what the fix was meant to stop. No issue: the
+      Friction Ledger counts the minor repeats, and for the second false
+      regression the rule was followed and the owner, closing #4377, chose to
+      change no instruction. Next focus: the survey's ranking and the escalation
+      path.

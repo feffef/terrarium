@@ -16,15 +16,11 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Recent runs add well-checked lessons that the owner merges. They still skip
-    some reader passes on small edits, and pages have gone out without a second
-    fresh look.
+    It keeps adding sound new pages. A later round in the same run tends to
+    reuse an earlier checker instead of getting a fresh pair of eyes.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 10 runs, all PRs merged. New, verified from log (n=1): session_013zxzeP4m4R15EP9UBBmzfR self-merged #3311 without code-review (disclosed friction: 11 files, 18 lines). Repeats: Subject-wide read and Scout skipped (#3226 closed wontfix); cost misreported in session_013zxzeS6AE1WUN124PHnm4b. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs, PRs merged (#3257 to #3352). Repeats: Subject-wide read skipped for budget in 4 runs (orient.ts --subject prints 70-113 KB); cost in PR body wrong because get_session lags (0.12 vs 4.22, 4 vs 12.68); code-review skipped on #3311 (disclosed); unquoted-colon YAML broke validation in 4 runs. Idea: shorter orient output. Not issued. Grade unchanged."
   - date: "2026-11-16"
@@ -1132,3 +1128,44 @@ observations:
       issue for the repeats: the Friction Ledger counts them and no harm to a
       delivered page is verified. Next focus: whether readers and claim checkers
       saw edits made after review.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 held vacuously, 2 failed, 3 held, 4 held, 5 held, 6 couldn't
+      tell, 7 held. Behaviour check of session_013zxzeNiwgmMbGAcVRwpyAw (12-25,
+      PRs #4384 and #4385), with session_013zxzeRJkF9hua4YHnnCs1U (12-24) and
+      session_013zxzePYEJ7kGmepjXNSZZA (12-23), both covered by earlier notes,
+      reread as baseline. All ran on the text after #4277. Logs, run entries,
+      commits and GitHub were read, not transcripts. Delivery on 12-25: two new
+      Lessons, Redirects and Focus management, merged by the owner with green
+      safety-gate comments on both final heads; run entries and memory page are
+      on main, memory items went from five to three, and no later commit up to
+      d7bfda7dd touches the guide pages. (1) The session merged nothing;
+      Standards and Spec reviewers ran for each PR, but neither body nor comment
+      carries a Reviewed line. (2) The session launched eight agents, all
+      listed: one writer, one claim checker, two readers named for run 1 and
+      four reviewers. So run 2's new Lesson had no newly launched writer, claim
+      checker or reader; its run entry cites reader and claim-check findings, so
+      they were apparently resumed. A resumed reader is not the fresh one step 4
+      asks for. This is the third audited run in a row with a reader gap or
+      possible one. (3) Subject part files read. (4) Run 2's PR opened 32
+      minutes after the start, past step 8's limit; the log does not say why it
+      stopped. The watchFor wording about full context stays stale. (5) Both
+      entries name their gap. (6) No instruction. (7) Held. New, minor: the
+      review fix 1052e86bb added a "The cost:" clause by hand to a Redirects Why
+      bullet, citing ADR-0006, which does not state that cost, while the same
+      run's entry on main still says costs were left off the Why bullets because
+      no source states one. The cost follows from the page code and nothing
+      shows it false. Improvement: when #4384 merged and #4385 conflicted on the
+      memory page, the session merged main itself within a minute and kept both
+      sides, where on 12-23 and 12-24 the owner had to ask. The conflict itself
+      recurred, third run running, logged moderate. The 12-25 log has seven
+      frictions: three moderate (that conflict, about 300 KB of orientation
+      reading, repeated claim-check rounds), one minor, three nit. Unverified:
+      whether step 6.1 ran on the review fixes 1052e86bb, 106934199, 2acdfa1ee
+      and 37e972a95; the PRs opened minutes after them, so it could have. Role
+      and gist are current. No missed invocation. Grade stays routine. Idea:
+      state in step 4 that each run launches a new reader and never resumes an
+      earlier one; writer and checker may be resumed. It costs one sentence and
+      names the shortcut a second run takes. No issue for the repeats: the
+      Friction Ledger counts skipped glassbox-curate steps and no page harm is
+      verified.

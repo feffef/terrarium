@@ -3,19 +3,19 @@ category: platform-operation
 importance: routine
 gist: Tries cutting a rule to see whether anyone actually needed it.
 role: >-
-  Subtraction as a scheduled Routine: each run cuts one problem's instructions
-  to their goal and leaves the cut as a trial; later frictions show whether the
-  prose was load-bearing. Merges as any PR, except a trial changing an ADR or
-  its summary rule needs a Trusted user and a human merge.
+  A scheduled Routine: each run cuts one problem's instructions to their goal,
+  or rewrites one Skill or doc plainly, as a trial that later Frictions judge.
+  Merges as any PR, except a trial changing an ADR or its summary rule needs a
+  Trusted user and a human merge.
 watchFor:
   - "No open trial is left unjudged once its window has passed."
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Trials are judged on time and cuts are tested before they ship. Text
-    restored after the test sometimes ships without being tested again.
+    It judges its trials on time and its cuts have stood. A test reader meant to
+    see only the new text may not always have been kept from the old.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, PRs #3005 to #3342 merged, ledger fits. SKILL.md changed once (96d2014df, #3199). Repeat: ADR-0027 and git-conventions read after first edit/command in 5 of 7 runs; criterion-1 tracker search missing in 2 (11-09, 11-15, gh GraphQL blocked). Cuts stay tiny. Idea: tracker-read command with MCP fallback. Not issued. Grade unchanged."
@@ -1184,3 +1184,46 @@ observations:
       the PRs disclose them and no damage from them is recorded. Next focus: how
       runs filter the friction data, and the github-integration verdict due
       12-25.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 held. Behaviour check of
+      session_013zxzeNYhYB8FkstFkQdGwx (12-23, #4316),
+      session_013zxzeTBTze9HZ7nEdXHgQ4 (12-24, #4366) and
+      session_013zxzeRo7456xcY65L21ZE6 (12-25, #4388). The 12-25 run is new; the
+      other two were rechecked from logs, PR bodies and git. All three PRs
+      merged, and git log shows no later revert or rewrite of the three pruned
+      files. Item 1 (no open trial left unjudged past its window): held 3 of 3.
+      Blog-post, clear-backlog and github-integration were each judged on the
+      day they fell due and deleted. The three open trials were not yet
+      judgeable when find-trial-window.ts ran on 12-26; digest falls due
+      12-26T12:34Z. Item 2 (probe on the pinned post-prune commit): 12-23 held,
+      since only the trial file changed after the probed SHA. 12-24 probed
+      73d60a368, then 49ceb9ef7 restored field names and a rule unprobed, which
+      its PR discloses while the trial file says proven: true. 12-25 is the new
+      problem. Silent failure, unverified in part, 12-25: section 4 says to give
+      the probe the surviving text only. A separate probe passed on 1dcf10ac6,
+      but 27c59c640 and b28d18558 changed the Skill afterwards. The only later
+      probes in the log are subagents named "Spec review and probe of fix" and
+      "Spec review and final probe". A spec reviewer reads the diff, deleted
+      text included. #4388 still reports a Sonnet probe on the final text at
+      b28d18558. The briefs themselves were not readable, so what these agents
+      saw is unverified. The changes are a few small restorations, and no damage
+      is recorded. Item 3 (no overlap with a trial open at run start): held, by
+      path for all three. Other 12-25 claims hold. SKILL.md numstat is +147 -164
+      as the PR says, and words fell from 1922 to 1532. A comparison of old and
+      final text found no lost rule. The github-integration "held" verdict
+      stands: none of the moderate Frictions logged between landing and the run
+      traces to that rewrite (by description), and friction-rates.ts gives 2/100
+      to 0/31 and 49/100 to 17/31, the before window having moved since the PR's
+      112. Repeats: review caught dropped rules after the first commit (3 of 3
+      runs); a gh read before github-integration.md finished (3 of 3); pruning a
+      rule rewritten a day or two earlier (12-23 digest; 12-25 audit-skills,
+      after eaa863abc). The repeats are disclosed in logs or PRs, so no issue
+      for them. No missed invocation: no non-using sessions were supplied. Grade
+      stays routine; gist is current, role omits the plain-rewrite path used on
+      12-24 and 12-25. Idea: in section 4, probe once, after review fixes are
+      committed, with a separate subagent that never sees the diff. 12-24
+      shipped restores unprobed and 12-25 folded the probe into diff review.
+      Unchecked: how runs filtered the friction extract, and the digest verdict
+      due 12-26. Lead confirmed the subagent task names; what they saw stays
+      unverified. No issue: no damage. Next focus: the digest verdict.
