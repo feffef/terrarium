@@ -70,6 +70,16 @@ The only thing that decides the mode is whether the invocation has an argument.
 
 ### 1. Prepare (once per session)
 
+Loop only: run `date -u +%s` and note it; step 8's clock starts here.
+
+Run `pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no flag).
+It prints the run entry's skeleton, the open PRs, the memory page, the recent
+runs and the page-check warnings. Read its output whole, never through `head`
+(if it is saved to a file, read that file).
+
+Loop only: now do step 2, then come back with its focus for the reads below. A
+run with nothing to pick skips them.
+
 Read these in full:
 - `layers/glassbox/GLOSSARY.md`;
 - [`../glassbox-lesson/writing-pages.md`](../glassbox-lesson/writing-pages.md);
@@ -80,16 +90,12 @@ Read these in full:
 - the `dispatch-subagents` Skill;
 - the Lenses and State sections at the end of this file.
 
-Loop only: run `date -u +%s` and note it; step 8's clock starts here. Then run
-`pnpm exec tsx .agents/skills/glassbox-curate/scripts/orient.ts` (no flag). It
-prints the run entry's skeleton, the open PRs, the memory page, the recent runs
-and the page-check warnings. Read its output whole, never through `head` (if it
-is saved to a file, read that file), then each guide index file it names whole,
-one Read per file. Never skip or shorten the index read: the whole guide must
-be in view to decide what to link.
+Then read each guide index file the orientation names whole, one Read per file.
+Never skip or shorten the index read: the whole guide must be in view to decide
+what to link.
 
-**Done when** every file above is read in full, and you know the open PRs and
-the memory page's items.
+**Done when** you know the open PRs and the memory page's items, and, unless
+there was nothing to pick, every file above is read in full.
 
 ### 2. Choose the focus (Loop only)
 
@@ -120,7 +126,8 @@ the memory page's items.
    this step again. Otherwise stop (step 8) and say in your final message which
    items are left and which PR blocks each. If items left only wait for an
    owner answer, first move them to *Waiting for owner decision* in a small PR
-   from a fresh branch (never straight to `main`), then stop.
+   from a fresh branch (never straight to `main`), reading step 1's three
+   `docs/agents/` docs before you start it, then stop.
 
 **Done when** you hold one focus.
 

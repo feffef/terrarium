@@ -1,0 +1,17 @@
+name: glassbox-curate-working-run-read-cost
+surface: safe
+summary: A glassbox-curate run with work to do spends a large share of itself reading the whole guide index and a whole Subject before it writes.
+cause: "The Skill has a run with a focus read the whole guide index (step 1, an owner decision, #3733) and the focus's whole Subject (step 3) before any writing. Signals: a glassbox-curate session that had a focus, whose Friction names the KB, tokens or share of the run spent on those reads."
+status: accepted
+acceptedSeverity: moderate
+related:
+  - entry: glassbox-curate-orientation-read-cost
+    rule: The run read the docs or the guide index and then found nothing to pick.
+notes: |-
+  2026-12-26: the owner accepts both reads in a run with work (decided on #4406); PR #3752 had written the index read into the Skill.
+occurrences:
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: moderate
+    description: "Orientation reading (the whole guide index and a whole Subject, about 300 KB) took a large share of the run before any writing."
+    solution: "Trim the index's per-page teaches text, or read the Subject in full only for pages the change touches."
