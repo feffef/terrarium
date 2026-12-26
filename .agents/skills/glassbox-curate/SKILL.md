@@ -78,8 +78,6 @@ runs and the page-check warnings. Read its output whole, never through `head`
 Loop only: now do step 2, then come back with its focus for the reads below and
 go on to step 3. A run with nothing to pick skips them.
 
-Loop only: run `date -u +%s` and note it; step 8's clock starts here.
-
 Read these in full:
 - `layers/glassbox/GLOSSARY.md`;
 - [`../glassbox-lesson/writing-pages.md`](../glassbox-lesson/writing-pages.md);
@@ -89,6 +87,8 @@ Read these in full:
   `docs/agents/pr-workflow.md`;
 - the `dispatch-subagents` Skill;
 - the Lenses and State sections at the end of this file.
+
+Loop only: run `date -u +%s` and note it; step 8's clock starts here.
 
 Then read each guide index file the orientation names whole, one Read per file.
 Never skip or shorten the index read: the whole guide must be in view to decide
