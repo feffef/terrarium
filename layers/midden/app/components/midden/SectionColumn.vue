@@ -229,7 +229,12 @@ const legend = computed(() => [...bands.value].reverse())
     <ul class="midden-section__legend">
       <li v-for="band in legend" :key="band.season.slug" class="midden-section__season">
         <span class="sc midden-section__label">
-          <a v-if="band.count > 0" :href="`#shelf-${band.season.slug}`">{{ band.season.label }}</a>
+          <!-- A link on narrow screens, its text twin on wide ones, where the list is
+               clipped away and a link would be an invisible tab stop (#4394). -->
+          <template v-if="band.count > 0">
+            <a :href="`#shelf-${band.season.slug}`">{{ band.season.label }}</a>
+            <span class="midden-section__twin">{{ band.season.label }}</span>
+          </template>
           <template v-else>{{ band.season.label }}</template>
         </span>
         <span class="tech midden-section__from">from {{ formatMiddenDate(band.season.start) }}</span>
@@ -268,6 +273,7 @@ const legend = computed(() => [...bands.value].reverse())
   white-space: nowrap;
   border: 0;
 }
+.midden-section__label a { display: none; }
 
 @media (max-width: 44rem) {
   .midden-section__svg--wide { display: none; }
@@ -299,6 +305,7 @@ const legend = computed(() => [...bands.value].reverse())
     font-size: 0.72rem;
     color: var(--midden-slate);
   }
+  .midden-section__twin { display: none; }
   .midden-section__label a {
     color: inherit;
     text-decoration: none;
