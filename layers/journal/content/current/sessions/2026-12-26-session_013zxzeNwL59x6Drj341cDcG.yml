@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeNwL59x6Drj341cDcG
 startedAt: 2026-12-26T08:46:00Z
-endedAt: 2026-12-26T09:38:10Z
+endedAt: 2026-12-26T16:13:15Z
 kind: autonomous
 goal: "Weekly Glass Box guide curation: two missing topics taught"
-status: in-review
-outcome: The contrast section is merged; a draft lesson on custom sliders waits for the owner
-summary: Scheduled glassbox-curate run, all agent-initiated. Run 1 took the first gap on the workshop memory page, keyboard keys for a custom slider, and added a draft lesson (PR 4417). It adds a new Lesson, so it waits for the owner; drafts was chosen because one control in one demo tenant uses the role. Run 2 took the next gap, measuring contrast on the rendered page, and added it to the Colour contrast lesson, cutting two Excerpts to stay under the word cap (PR 4418, merged). Each sentence came from an opus writer and was claim-checked. The 30 minutes then ran out, with one gap left (stdin for unattended commands) and one long page to split.
+status: partial
+outcome: The contrast section is merged; the owner turned down the custom slider lesson
+summary: Scheduled glassbox-curate run, all agent-initiated. Run 1 added a draft lesson on custom sliders (PR 4417). The owner closed it as "Not interesting or relevant". A small follow-up (PR 4422, merged) removes that gap from the workshop memory page and records the call, so a later run does not write it again. Run 2 added measuring contrast on the rendered page to the Colour contrast lesson (PR 4418, merged). One gap is left (stdin for unattended commands) and one long page to split.
 prs:
   - "4417"
   - "4418"
+  - "4422"
 docsRead:
   - path: .throwaway/glassbox-curate/guide-pages-1.md
     reason: (no reason given)
@@ -102,22 +103,25 @@ frictions:
   - description: After merging PR 4418 the log was updated through log-session alone, not close-session, so the Stop hook blocked the turn's end.
     solution: Invoke close-session itself after a merge, as CLAUDE.md and ADR-0009 say.
     severity: nit
-durationSec: 3130
+  - description: A full write, check and review cycle went into a lesson the owner closed as not interesting or relevant.
+    solution: For a gap one tenant alone uses, ask the owner under Waiting for owner decision before writing a Lesson.
+    severity: major
+durationSec: 26834
 models:
-  claude-sonnet-5-6: 219
+  claude-sonnet-5-6: 247
 toolCounts:
-  Bash: 66
+  Bash: 77
   Read: 14
   Agent: 14
   SendMessage: 10
-  Skill: 8
-  mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  Skill: 10
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 7
   Write: 1
   PushNotification: 1
 filesEdited:
-  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/workshop/runs/2026-12-26T0911.yml
   - layers/glassbox/content/drafts/pages/web-standards/39.custom-sliders.md
   - layers/glassbox/content/workshop/runs/2026-12-26T0846.yml
@@ -546,88 +550,90 @@ subagents:
     durationSec: 857
     toolCalls: 39
     modelCalls: 20
-    tokenShare: 11.1
+    tokenShare: 9.3
   - task: Fresh reader of slider draft
     model: sonnet
     durationSec: 331
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.6
+    tokenShare: 1.3
   - task: Claim-check slider draft
     model: sonnet
     durationSec: 398
     toolCalls: 25
     modelCalls: 18
-    tokenShare: 5.5
+    tokenShare: 4.6
   - task: Standards review of slider PR
     model: sonnet
     durationSec: 35
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 1.2
+    tokenShare: 1
   - task: Spec review of slider PR
     model: sonnet
     durationSec: 48
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 1.9
+    tokenShare: 1.6
   - task: Standards review of fix commit
     model: sonnet
     durationSec: 23
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.3
+    tokenShare: 1.1
   - task: Spec review of fix commit
     model: sonnet
     durationSec: 4
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.6
+    tokenShare: 0.5
   - task: Fresh reader of contrast page
     model: sonnet
     durationSec: 574
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: Write rendered-contrast section
     model: opus
     durationSec: 766
     toolCalls: 29
     modelCalls: 22
-    tokenShare: 7.1
+    tokenShare: 6
   - task: Claim-check contrast changes
     model: sonnet
     durationSec: 912
     toolCalls: 17
     modelCalls: 13
-    tokenShare: 3.4
+    tokenShare: 2.8
   - task: Standards review of contrast PR
     model: sonnet
     durationSec: 821
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.3
+    tokenShare: 1.1
   - task: Spec review of contrast PR
     model: sonnet
     durationSec: 834
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 1.8
+    tokenShare: 1.5
   - task: Standards review of follow-up
     model: sonnet
     durationSec: 1580
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 0.9
   - task: Spec review of follow-up
     model: sonnet
     durationSec: 1595
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.1
+    tokenShare: 0.9
 gitBranch: claude/compassionate-bardeen-l253yi
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: glassbox-curate
+ideas:
+  - Let glassbox-curate put a proposed new Lesson to the owner as a one-line question before writing it, since a closed Lesson PR wastes a whole run.
 landedBy: Stop
