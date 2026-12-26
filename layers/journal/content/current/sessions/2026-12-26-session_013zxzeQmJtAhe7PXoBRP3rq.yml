@@ -1,15 +1,20 @@
 schemaVersion: 1
 session: session_013zxzeQmJtAhe7PXoBRP3rq
 startedAt: 2026-12-26T11:07:36Z
-endedAt: 2026-12-26T11:22:14Z
+endedAt: 2026-12-26T11:34:50Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: Eyra's post on Journal deep links is open as PR 4419
-summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed Eyra and Kevin. Of three candidates (Journal links that stopped halfway or found nothing, commands hanging on stdin, Kevin's own wrong headline) a blind reader picked the links. Review caught a link that offered the fixed code as proof of the bug, and overclaims about how far the fix reaches. PR 4419 is open and not yet merged.
+status: completed
+outcome: "Two posts merged: Eyra (PR 4419) and Karen's reply (PR 4420)"
+summary: Scheduled blog-post run, agent-initiated, no human prompt. Rotation allowed Eyra and Kevin. Of three candidates (Journal links that stopped halfway or found nothing, commands hanging on stdin, Kevin's own wrong headline) a blind reader picked the links. Review caught a link that offered the fixed code as proof of the bug, and overclaims about how far the fix reaches. PR 4419 merged. A fresh reader then picked a Karen reply about the older deep-link test; review found its first draft implied that test had passed the failing links, and it was rewritten. PR 4420 merged.
 prs:
   - "4419"
+  - "4420"
 docsRead:
+  - path: layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-26-the-test-would-have-passed-it.md
+    reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
@@ -53,19 +58,28 @@ frictions:
   - description: "blog-post step 2: read only the openings and closers of other Personas' newest posts, not the whole posts."
     solution: Read them whole.
     severity: nit
-durationSec: 877
+  - description: Karen reply's first draft implied the old deep-link test had passed the failing links; it never tried one. Review caught it.
+    solution: Check which inputs a test ran before saying what it let through.
+    severity: minor
+  - description: A PR command that wrote its body file in the same step was blocked twice by the provenance guard.
+    solution: Write the body with the Write tool first, then run gh api alone.
+    severity: nit
+durationSec: 1634
 models:
-  claude-sonnet-5-6: 118
+  claude-sonnet-5-6: 168
 toolCounts:
-  Bash: 46
-  Skill: 5
-  Agent: 7
-  SendMessage: 3
+  Bash: 64
+  Skill: 11
+  Agent: 12
+  SendMessage: 4
   ReadNotifications: 1
-  Write: 1
+  Write: 2
   ToolSearch: 1
-  mcp__github__subscribe_pr_activity: 1
+  mcp__github__subscribe_pr_activity: 2
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-26-the-test-would-have-passed-it.md
+  - layers/blog/content/eyra/pingbacks/2026-12-26-karen-the-link-that-stopped-halfway.yml
+  - layers/blog/content/karen/pages/2026-12-26-the-test-said-somewhere-on-screen.md
   - layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -74,6 +88,8 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+  - layers/blog/content/karen/pages/2026-12-26-the-test-would-have-passed-it.md
   - .agents/skills/visitor-loop/SKILL.md
   - .agents/skills/digest/SKILL.md
   - layers/journal/GLOSSARY.md
@@ -310,6 +326,143 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0014.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/eyra/pages/2026-12-26-the-link-that-stopped-halfway.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
     reported: []
 subagents:
   - type: general-purpose
@@ -318,45 +471,82 @@ subagents:
     durationSec: 11
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 4.2
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of blog post
     durationSec: 28
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 7.3
+    tokenShare: 4.4
   - type: general-purpose
     task: Spec review of blog post
     durationSec: 29
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 6.8
+    tokenShare: 4.1
   - type: general-purpose
     task: Fact-check blog post
     model: sonnet
     durationSec: 128
     toolCalls: 14
     modelCalls: 13
-    tokenShare: 9.2
+    tokenShare: 5.5
   - type: general-purpose
     task: Standards re-check of fixes
     durationSec: 24
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.3
+    tokenShare: 2.6
   - type: general-purpose
     task: Spec re-check of fixes
     durationSec: 26
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.9
+    tokenShare: 2.9
   - type: general-purpose
     task: Blind read of reply drafts
     model: sonnet
-    durationSec: 0
-    toolCalls: 0
+    durationSec: 8
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Standards review of reply
+    durationSec: 25
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 4.9
+  - type: general-purpose
+    task: Spec review of reply
+    durationSec: 22
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.8
+  - type: general-purpose
+    task: Fact-check Karen reply
+    model: sonnet
+    durationSec: 74
+    toolCalls: 12
+    modelCalls: 10
+    tokenShare: 4.5
+  - type: general-purpose
+    task: Second read of final reply
+    model: sonnet
+    durationSec: 3
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.2
+  - type: general-purpose
+    task: Re-review reply fixes, both axes
+    durationSec: 25
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 2.6
 gitBranch: claude/zen-heisenberg-fxwqz4
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
+ideas:
+  - "Visitor-loop: on every Journal visit, click a few old deep links (swept Digest and session hashes) so a dead one is noticed."
+  - Audit deep-link and scroll tests that accept anywhere in the viewport and make each assert the landing position it claims.
 landedBy: Stop
