@@ -10,10 +10,10 @@ role: >-
 watchFor:
   - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Every session that pushed work in the past week has left a log, and merges wait for it.
-    Whether the final landing check really runs cannot be seen from the logs.
+    Every session that changed something left its record. Its final check could
+    pass even if that record had failed to arrive, though none has been lost.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 10 runs: all logs complete, landed by Stop, PRs merged first; no human-prompted closure. session_013zxzeQpVcWQaKyrR36MwpN (visitor-loop) not a miss. Step 2 look-back is still the only step nothing checks. Orphan scan 0, no suppressions. Grade unchanged."
@@ -1114,3 +1114,48 @@ observations:
       the hook's retry first. No issue for the repeats: the Friction Ledger
       counts the late reads, and the merge refusals are the guard working. Next
       focus: whether a failed log landing is ever retried or noticed.
+  - date: "2026-12-26"
+    note: >-
+      Watch item 1 (every session that pushed commits has a session log, checked
+      from GitHub): held. The activity API's week to 2026-12-26 gave 185
+      non-main pushed tips; commit trailers (tip only where already on main,
+      else every commit ahead of main) name 60 sessions, all with a log on main,
+      and one Dependabot tip has no trailer. All 80 sessions in main's trailers
+      since 12-19 have logs. The 281 non-main branches still name the same 9
+      older sessions without one, no new one. Behaviour check of 33 runs,
+      session_013zxzeRKqiwHtSiGs2Cqrst (12-23T02:07Z) to
+      session_013zxzeR369dWzQJiGLd4P8y (12-26T00:15Z), 11 newer than the last
+      note's newest, session_013zxzeSGqugUjrj4CPsfxrK. Four are interactive
+      owner-started runs and 29 scheduled. All are completed with close-session
+      in skillsUsed; session_013zxzePGxXeTrasGAcyQnHb again lacks log-session
+      there although its log landed. No human-prompted marker. 27 runs name 62
+      PRs, all merged, each body naming its session, and every final log commit
+      follows the last merge (13 to 66 seconds), owner merges included; no push
+      to a PR's branch followed the last log. 86 log commits. No missed
+      invocation, no silent failure, no revert or rewrite of the Skill in two
+      weeks, and no Prune Trial file names it. Grade stays essential. Last
+      focus, whether a failed log landing is retried or noticed: retried, not
+      noticed. By code, pushWithRetry tries five times, `--land` writes its
+      sentinel only on a landed log, so every later Stop retries; the error goes
+      to stderr with exit 0, and merge-close-stop checks only that a scratch
+      exists. A failure on the last turn is therefore unnoticed. New: the
+      Skill's done check cannot catch it. `git log origin/main --grep=<session
+      id>` also matches the session's merged work commits (in 27 of these 33
+      sessions) and any earlier log commit, so it passes when the final log
+      never landed. No lost landing was seen: every log on main is completed and
+      postdates its run's merges. Whether any session ran the check at all is
+      still unseen, since authored fields record no such call. Also:
+      session_013zxzeNiwgmMbGAcVRwpyAw logged that several turns ended after its
+      first PR opened without close-session, because glassbox-curate step 8
+      closes only at stop, against CLAUDE.md; its log landed later. Known
+      repeats: late git or GitHub doc reads logged as Friction in 18 of 33 logs
+      (regex, subagent reads included), 8 of the 11 new; merge-pr refused for a
+      missing close-session once (session_013zxzeP6QHSohx3LBhf9v7a); step 2's
+      look-back leaves no mark. Order of calls inside a turn stays unverified
+      (no transcripts). Method: authored fields of all 33 logs, scripts over git
+      log of origin/main and gh api. Idea: replace the done check with reading
+      the log file itself on origin/main and comparing its status with the
+      scratch's. It tests what the sentence promises and replaces the earlier
+      idea of dropping the check. No issue: the done-check gap is new and lost
+      no log; late doc reads are counted by the Friction Ledger. Next focus:
+      whether any session ran the done check.

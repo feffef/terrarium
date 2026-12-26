@@ -8,15 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Scheduled visits keep turning real faults into issues and ideas, and earlier
-    filings have been fixed. One recent run logged a request the page already
-    answered while claiming it had dropped nothing wrongly.
+    It files real, well-supported faults from its visits. Its first-time visitor
+    is not truly new to the site, because project instructions reach it.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 6 runs delivered. Evidence for the open prune trial: 184c36f06 removed the read-first dispatch-subagents line from step 2, and the first run after it (session_013zxzeQWcqG69ABe1v6X1WD) was blocked by the dispatch-read guard (1 run, no verdict). Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs; every named issue exists, retro comments on #3244 for 6 runs. Evidence for open prune trial: after 184c36f06 removed the dispatch-subagents read from step 2, the guard blocked the first dispatch in 2 of 2 runs (session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQWcqG69ABe1v6X1WD), three resent briefs each; no verdict, ADR-0027 forbids restoring. Late doc reads 5 of 6. Grade unchanged."
   - date: "2026-11-17"
@@ -1155,3 +1151,47 @@ observations:
       single duplicate idea with no damage. The step 4 idea was dropped, as it
       adds a step on one case. Next focus: individual visitor reports, rendered
       checks of the 12-24 bugs and the 12-28 homepage run.
+  - date: "2026-12-26"
+    note: >-
+      Audit of runs session_013zxzeT7ZasbCJ8NNAXPUqN (12-23, Blog),
+      session_013zxzePGxXeTrasGAcyQnHb (12-24, Journal) and
+      session_013zxzeSm2ZT4tSdrcqcAvUC (12-25, Midden, new to audit). Two minor
+      silent failures; no missed invocation. No watchFor list and no non-using
+      session. SKILL.md is unchanged since the 12-22 landings, all before these
+      runs; role and gist are current. Delivery, by gh api: 12-25 filed #4394 to
+      #4397, open with needs-triage and the session header, holding six faults
+      (one, one, one, three). Source supports them: the clipped legend links in
+      SectionColumn.vue, the 3.81:1 accent (recomputed), the provenance
+      border-bottom in MiddenArtifact.vue, and the season notes and branch in
+      #4397 (strata.ts, the YAML, git ls-remote). Rendered claims were not
+      re-measured. Harvest has since filed #4400 and #4401 from its ideas. The
+      12-24 filings #4367 to #4369 and the 12-23 #4327 to #4331 are closed or
+      were already recorded closed; triage of #4367 to #4369 reproduced or
+      upheld them, with two corrections on #4369, which answers last audit's
+      rendered-check focus in part. No revert appears in the git log for the
+      Skill's name. First finding: the 12-25 summary says bugs were checked
+      against source and rendered page, but #4396 says its source cause was "not
+      re-read", against step 3. The cause is right (checked now), so no harm.
+      #4395 also carries visitor measurements marked unverified, a repeat of the
+      disclosed sub-claim nit seen on 12-23 and 12-24. Second: the blind lens is
+      not blind. The 12-25 friction says CLAUDE.md and the glossaries load into
+      every subagent, and ruleUse shows session-start rules loaded for all three
+      visitors in all three runs, so the Skill's "You know nothing about this
+      site" never holds. The 12-25 Stores idea also says season names are
+      unclickable without saying the phone legend under the drawing links them
+      (SectionColumn.vue), the second run running with an idea that misdescribes
+      its page (12-24 history ending). The 12-25 drop of a rotating find card
+      was right: the 12-18 run had logged it. Yield on 12-25 as reported: UI
+      tester three bugs, editor one grouped bug, blind ideas only; 13 ideas, 436
+      seconds, no amending comment. Repeats: git before git-conventions.md in 3
+      of 3; the provenance guard refusing body files in 3 of 3 (12-23, 12-24,
+      12-25). Retros returned in 3 of 3; the 12-25 editor also disclosed running
+      cd, git ls-remote and git status against its brief, a single nit. The
+      12-25 run filed within about seven minutes of starting. Grade stays
+      routine. Idea: tell the blind visitor in visitor-brief.md that loaded
+      project instructions are not part of the visit, so it uses none of their
+      terms and reports any the pages leave unexplained. No issue: no damage
+      shown, and the Friction Ledger counts the late git read and guard
+      refusals. Individual visitor reports were again unread (no list_events
+      tool), and the 12-28 homepage run has not happened, so the one-click note
+      stays untested. Next focus: rendered re-checks and the homepage run.

@@ -9,11 +9,10 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    When a question needs another session's history, runs get the answer without
-    flooding their own context. How carefully they page through it cannot be
-    seen from the logs.
+    Past uses got answers without loading whole transcripts. The newly rewritten
+    instructions have not yet been used, so their effect is unknown.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, no miss among the listed non-users (162 in the data file), PRs #3160, #3162, #3334 merged. The send_message mis-inference was fixed by 966cfc7af (11-11); no later repeat. Idea: note cost_usd lags a live session (glassbox-curate misreported 0.12 vs 4.22). Not issued. Grade unchanged."
@@ -210,3 +209,47 @@ observations:
       the reader to dispatch another subagent; add to step 4, "Already a
       subagent? Run the partial-read loop yourself." Next focus: raw events, how
       triage agents paged them, and runs of the rewritten text.
+  - date: "2026-12-26"
+    note: >-
+      Behaviour check of the three runs in the three-day window, all already
+      covered by the 12-24 and 12-25 notes: session_013zxzeStW2nB5iCGx2gfD5F
+      (12-23, clear-backlog), session_013zxzeP9qAJd2yZYH4ToRn8 (12-24,
+      audit-skills) and session_013zxzeT7NvmFbN1NGqZ7hAe (12-24, clear-backlog).
+      No Watch for section. No silent failure and no missed invocation. All
+      three started before the 12-24 13:27 plain rewrite (d60060178, PR 4366),
+      so they are graded on the old text. Delivery, rechecked on GitHub: the
+      Triage comment on #4304 by session_013zxzeStW2nB5iCGx2gfD5F says "Checked
+      against the session's events, which change two points in the issue", and
+      its PR 4318 merged. PR 4353 merged, after
+      session_013zxzeT7NvmFbN1NGqZ7hAe posted its triage comment on #4337. Neither clear-backlog log has
+      list_events or get_event in the parent's tool counts, as the Skill
+      intends, and subagents loaded SKILL.md in both.
+      session_013zxzeP9qAJd2yZYH4ToRn8 again shows no sign of a real use: it
+      lists the Skill with no reason, holds no session or event call in the
+      parent, and audited the Skill that day. Previous focus. Raw events still
+      could not be read: this auditor had no list_events tool either. How the
+      triage agents paged is not recorded, since a log keeps only each
+      subagent's number of tool calls, so whether flatten.ts or search.ts ran is
+      unverified. No run of the rewritten text exists yet: none of the 14 logs
+      from 12-24 16:02 to 12-26 00:15 lists the Skill. The open Prune Trial on
+      it (.agents/prune-trials/2026-12-24-inspect-session-skill.yml, marked
+      proven) therefore has no evidence either way so far. It was probed once
+      before review restored dropped field names, per
+      session_013zxzeTBTze9HZ7nEdXHgQ4, and that log records no second probe of
+      the restored text. Non-users: the eleven sessions started since the last
+      audit began (12-25 00:46 onwards) were ruled out by goal, outcome and
+      summary, plus a script over their logs. None has list_events or get_event
+      in its parent counts. session_013zxzeNhgYPzbppfcBdvRnG has one get_session
+      and a usage collector that audit-skills dispatches itself, so that outcome
+      came another way. The older listed sessions rest on the earlier notes'
+      scans. Subagent calls are invisible to all of these. Persistence: git log
+      on origin/main at d7bfda7dd, by name and by content, shows the rewrite, a
+      glassbox-update that repointed the Glass Box page's excerpts to it, and no
+      revert. Known, one line each: no parent-level full read in the window; a
+      subagent caller still has no stated route, since the brief assumes a
+      dispatch. Role and gist read current against the rewritten SKILL.md. Grade
+      stays specialist: the three runs were graded before, and the fourteen
+      newer logs neither use the Skill nor show a session that lacked it, so
+      there is no new evidence in either direction. Idea dropped: recording
+      subagent event counts adds a derived field. No issue: nothing failed.
+      Next focus: the first run of the rewritten text.

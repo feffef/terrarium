@@ -13,11 +13,10 @@ watchFor:
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    The sweep merges small dependency updates safely after automated checks. It often
-    says release notes show nothing breaking when the notes it was given were
-    cut short, and does not mention that.
+    It has handled routine updates on its own, but once wrongly said a new limit
+    did not affect the site. It has also not always read the full release notes.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -157,3 +156,52 @@ observations:
       have the Skill's verdict name each one with what was checked instead. Next
       focus: what earlier runs did to check each bump against our use of it, and
       the unused major and Actions paths.
+  - date: "2026-12-26"
+    note: >-
+      watchFor: all four items are couldn't tell for this window, because no
+      sweep run fell in it (data file). The last grade stands, from
+      session_013zxzeRhe9BAKSnXqRnjE2G (2026-12-19, PR 4207): item 1 (notes
+      read, or gap stated) failed; items 2 (no 0.x), 3 (every PR resolved) and 4
+      (autonomous) held. Extra depth on the previous focus: how earlier runs
+      checked bumps against our use. Re-read the verdicts and logs of
+      session_01FPzSKyY66o24rfLL8SJFxw, session_01FzJhmX3omaAFqoXjXWkcyK,
+      session_013zxzeQyhG5Jn9REJydTepm, session_013zxzeRuCR8sXBSSogW2Jvy,
+      session_013zxzeP8WnVqEqkerjzNSdX, session_013zxzeNh2cAZcN54REB2Vk3,
+      session_013zxzeR8GCHWJbrGQr8Tm99, session_013zxzePXuTRXJbnFN7wYduC and
+      session_013zxzeRhe9BAKSnXqRnjE2G. Several named a concrete check, and
+      those spot-checked today hold: no registerLayoutLoaders or
+      experimentalModelPropName in our code, and neither nitro nor
+      @playwright/test in package.json. One claim does not hold (verified,
+      silent). PR 3553 moved @nuxt/content to 3.17.0, which rejects LIKE
+      patterns over 128 characters on its server query route. The verdict by
+      session_013zxzeP8WnVqEqkerjzNSdX said "Our LIKE queries (Tinkerfund
+      search, Journal and Glass Box path prefixes) use short patterns".
+      Tinkerfund search wraps the visitor's words in the pattern, and
+      tinkerfundSearchTerm sets no length cap. Running the library's
+      assertSafeQuery accepts a 126-character term and rejects 127. So loading a
+      results page with a very long query on the server should fail; that page
+      load was not run, so the visible effect is unverified. Damage is small,
+      since real searches are short. No issue mentioning the limit was found
+      among the newest 100 issues and PRs. The truncation rule added for #4375
+      (d1afad671) has no run yet. It is also feasible: WebFetch opened a GitHub
+      release page here (nuxt v4.7.1), where curl got 403 and gh api refused the
+      repository. No earlier sweep log counts a WebFetch call, and two logged
+      that they could not read upstream releases. WebFetch returned a condensed
+      summary, not the full text. Installed packages for the usual bumps ship no
+      changelog file, so node_modules is no fallback. The next weekly run is the
+      first one under the new wording, and the first that can show whether a cut
+      note now gets read or the bump is left open. Other verdict claims were not
+      re-checked: mermaid's removed renderer being unused, the eslint rule
+      changes being covered by lint, and the lockfile's transitive bumps. These
+      rest on each run's word and on the green gate. Major and GitHub Actions
+      paths are still unexercised, so nothing new can be said about the ignore
+      step or about leaving an Actions bump to a human. SKILL.md changed only in
+      the truncation wording, so role and gist stay current. Importance stays
+      routine. Sources: the nine session logs, comments on the nine sweep PRs,
+      their bodies (eight carry "(truncated)"), search.ts, @nuxt/content's
+      security.js, git log and the Dependabot issue list. Idea: have the npm
+      step name WebFetch as the way to read a release page, so that the next run
+      does not try gh api, fail, and leave a safe bump to a human. Lead
+      confirmed the cap and the uncapped term in code. No issue: first record,
+      no damage shown. Next focus: transitive lockfile bumps and truncated
+      release notes.

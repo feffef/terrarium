@@ -12,15 +12,10 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    The scheduled doc review delivers sound, merged fixes without losing rules.
-    It once left a confirmed-looking ruling unapplied, and it keeps rereading
-    some files it meant to skip.
+    Its fixes hold up and it lands them without breaking any rule. Each run reads so much that few pages are left for the next one, so the same pages keep being read again.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 7 runs, 10 PRs merged. Repeat: thin reviewer coverage with no coverage test in step 1 (11-12 log: most Live files unread); no damage. Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, 10 PRs merged, no revert. Silent failures: sweep PR carries two commits in 11-13/11-14/11-15 (Stop hook pushes the first; §6.1 says one commit); 11-15 (session_013zxzeQE5BDH58h5e21zafo) saved two reviewer replies hand-condensed, not via save-handback.ts. Repeat: verdict counts miscounted in 4 of 7 runs; thin Live-file coverage 11-12, 11-15. Idea: tally-verdicts script. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1143,3 +1138,47 @@ observations:
       time or concern a code comment, with no damaged document found. Next
       focus: reviewer and checker briefs, and filing of unfixed findings once a
       run has one.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of run
+      session_013zxzeTER623p8jadyP5wRS (12-25, PR #4382); runs
+      session_013zxzeRCj5quCvNRrVjhSHj (12-23) and
+      session_013zxzeQeufRKUiLXVYbEFZm (12-24) were graded last time and stand,
+      their logs not re-graded. The 12-25 log was read in full; no transcripts
+      or briefs. Item 1 couldn't tell: the log has no Covered line and the Skill
+      asks for none, so the owner can retire it. Item 2 held: #4382 drops three
+      restatements of standing subagent asks that CLAUDE.md implies for every
+      brief, and replaces the two-full-gates line in frictions-to-fixes with a
+      pointer to dispatch-subagents section 3, which still says two. Item 3
+      held: the four edited files are Skill files and no Human-only path
+      changed. Delivery held: #4382 merged 12-25T07:30:26Z at d0adf1529, the
+      verdict comment names Reviewed 1d7f6e54f plus Own-read d0adf1529, the gate
+      comment is green on that head, the body lists two WRONG placements and one
+      trial-covered line with reasons, and both cited sources (#3873, #4001)
+      state those placements. Tally 3 CONFIRMED, 2 CONFIRMED-BUT, 2 WRONG
+      matches five fixes. No later commit on main touches the four files. No
+      unfixed confirmed finding, so filing is still untested. The run used the
+      Skill, so no missed invocation. New, with cause for the old skip-list
+      repeat: step 1's two-run skip list now leaves almost nothing to rotate to.
+      The 12-23 and 12-24 subagent reads together cover all but 11 of 107 live
+      files (git ls-files count by this audit), and 37 of the 38 files the 12-25
+      subagents read were on that list, 16 of them without a commit since
+      12-23T04:00Z. The log pools all three agents, and Freshness is not bound
+      by the list. No damaged doc found. So rereading is mostly forced by the
+      rule itself and should not be graded as reviewers ignoring it. Repeats:
+      briefs written before reading dispatch-subagents, guard denying all three
+      calls (12-23 and 12-25, both logged, both proposing that step 1 name the
+      Skill; the Friction Ledger's dispatch-read-guard-deny entry holds it). The
+      12-24 unapplied Tinkerfund clock ruling is still absent from the
+      Tinkerfund glossary. Whether trial territory reaches briefs stays untold:
+      a finding in trial-covered digest/SKILL.md was raised, and the run rightly
+      left it unchecked. Role and gist read current. Grade stays routine. Idea:
+      replace the two-run skip list with a printed list of live files ordered by
+      last subagent read, oldest first, for reviewers to take from the top.
+      Separately, the #4382 blog-post fix names pull_request_read, and this
+      audit session was told the built-in GitHub MCP tools are retired; when
+      that began is unverified. Next audit can check whether a later run flags
+      the tool names. Lead checked the 37 of 38 overlap by script and filed
+      #4404. No issue for the dispatch-guard repeat (the Friction Ledger counts
+      it) or the missing Tinkerfund line (one minor omission). Next focus:
+      reviewer and checker briefs, and filing of unfixed findings.

@@ -10,15 +10,10 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Daily refreshes bring the guide up to date and land cleanly. Some blanket claims passed
-    a full check while already wrong; a wider check has been added but not yet
-    tried.
+    It keeps the textbook matched to the current code and now catches older wrong claims. Its own edits still need correcting in review.
 observations:
-  - date: "2026-11-15"
-    note: >-
-      Behaviour check, 8 runs, 8 PRs merged. Repeats, all tracked: pages stamped checked after a partial check (session_013zxzePSj9Rpf6qCGowU7gi, PR #3030); step 4 vs 5 scope fixed by 4767f3755, untested by a later run; code-review replaced by own read on large re-pin PRs (#2472). Grade unchanged.
   - date: "2026-11-16"
     note: "Behaviour check, 8 runs, PRs #3000 to #3332 merged, no revert. Repeat: code-review replaced by own read on 5 of 8 mechanical pin PRs (#2748 closed not planned); session_013zxzePSj9Rpf6qCGowU7gi stamped partly-checked pages. Scoping fix 4767f3755 (11-14) untested by any run. Idea: tell checkers ranges are already advanced. Not issued. Grade unchanged."
   - date: "2026-11-17"
@@ -1152,3 +1147,49 @@ observations:
       step 5 alone sets what each flagged page's reader checks. Next focus: the
       per-page concept read and the Scout's read depth, and the first run with
       the wider claim check.
+  - date: "2026-12-26"
+    note: >-
+      Watch item 1 (no later-corrected claim was already wrong at the last full
+      check): failed. The 12-25 run session_013zxzeRMmYrTAebKc6tJNck corrected
+      claims on pages it fully checked that were already wrong at their previous
+      full check. walkthroughs/40 said the session records "the rules that
+      steered or backed its work", although log-session already asked for a
+      rating of each loaded rule when session_013zxzeRgNjo3s9vSugHkYeX checked
+      the page on 12-07. walkthroughs/50 said a fix the run may not build
+      "becomes an issue with the design", although frictions-to-fixes already
+      listed over-cap fixes in the Ledger PR on that date. walkthroughs/30 said
+      a map section "ended on" a sentence that issue #1965 follows with another;
+      session_013zxzeNttjVmCuv1NnYem9Z checked that page on 12-06. All three
+      checks predate the wider claim check (#4361, b659dc017, 12-24). The 12-25
+      run is the first under it and caught them, so this is encouraging but
+      shows nothing yet about whether pages that the new check passes will hold
+      up. The later glassbox-curate edit to web-standards/36, a page fully
+      checked that day, reads as wording only. Behaviour check of
+      session_013zxzeRMmYrTAebKc6tJNck (12-25, #4383),
+      session_013zxzeQkJbfVuwo8FjtsiZs (12-24, #4349) and
+      session_013zxzeRJ7YLyvNVatrnsn2E (12-23, #4310). The Skill sets
+      disable-model-invocation, so a missed invocation is impossible. 12-25
+      delivery held: #4383 merged 07:50:41Z as 164b2eb742 (three commits, 95
+      files), after a verdict with Reviewed and Own-read lines and the green
+      gate comment at 07:50:31Z. All 93 guide pages carry revision 9a576a1f. The
+      rotation recomputed from the pre-merge update.yml matches: the two
+      never-checked pages (scroll-anchoring, history-api), then walkthroughs/30,
+      40 and 50. The PR body lists 36 flagged pages, two more by prose alone,
+      the five full checks and two Scout topics. No revert of the three PRs was
+      found. #4349 and #4310 delivery rests on the two earlier notes. One new,
+      minor deviation, one run. Re-running the script on the pre-merge tree
+      gives 36 flagged pages, all needsReader true. Three are also rotation
+      pages, leaving 33 for scoped checks, but the log shows four scoped
+      readers, and step 5 allows 8 pages each. So a brief exceeded the cap or a
+      page got no reader, while the log summary says all 36 were claim-checked.
+      Which happened is unverified without transcripts. Also unverified: the
+      Scout's read count (git rev-list gives 59 shas; the Scout ran 48 seconds,
+      18 calls) and step 3's per-page concept read. Repeats: review found
+      defects in the run's own edits (stale teaches and publishedAt, a
+      merge-gate sentence), as on 12-24; github-integration.md read after the
+      first gh call, as on 12-23. Role and gist are current. Grade stays
+      routine. No issue for the watch item: #4336 is closed by the wider check,
+      and the failing checks predate it. Idea: let glassbox-update.ts write
+      update.yml and print the scoped reader groups of at most eight pages with
+      their changed files. Next focus: whether any flagged page went unread, and
+      later corrections to pages the wider check passed.

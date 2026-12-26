@@ -11,11 +11,10 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    Logs land reliably and match what was merged. Earlier runs often left out
-    problems that review caught; runs since a wording fix have recorded them, on
-    a small sample.
+    Every session's record arrived and missed nothing important. Its example
+    wording gets copied into records where it is not true.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 10 logs landed, 17 PRs merged. Unverified defect: main-session loaded rules left unrated while every ruleUse says answered: true (RGXY 24 loaded/4 rated; PNLU 22/9; PxNr 16/4; PAAj 10/4; Q65i 17/4; Pak7 18/13); unrated were via hint in RGXY, Pak7; whether --pending lists hint loads unchecked. Earlier pattern #2607, #2645 (both closed). No friction logged. Idea: compute answered from coverage. Grade unchanged."
@@ -1172,3 +1171,53 @@ observations:
       review or claim-check fixes, so each gets a friction. No issue: the
       wording fix landed and the later runs held. Next focus: human prompts
       against session kind, and the review-catch rule over more runs.
+  - date: "2026-12-26"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, very narrowly. No material omission was found; the one clear one
+      is a nit. Audit of 32 runs from session_013zxzeRKqiwHtSiGs2Cqrst
+      (12-23T02:07Z) to session_013zxzeR369dWzQJiGLd4P8y (12-26T00:15Z), against
+      origin/main d7bfda7d. Goals, summaries and frictions of all were read; no
+      transcripts. GitHub was checked for the eleven runs newer than the last
+      note: session_013zxzeNhgYPzbppfcBdvRnG, session_013zxzeRJEE3ri1KD88D77K6,
+      session_013zxzeTER623p8jadyP5wRS, session_013zxzeRMmYrTAebKc6tJNck,
+      session_013zxzeNiwgmMbGAcVRwpyAw, session_013zxzeQfzPfpBzqDxPyx7CS,
+      session_013zxzeRo7456xcY65L21ZE6, session_013zxzeNbWTmD617otNvHXCn,
+      session_013zxzeSm2ZT4tSdrcqcAvUC, session_013zxzeSZFeWiXyKjFogF6pz and
+      session_013zxzeR369dWzQJiGLd4P8y. session_013zxzeTER623p8jadyP5wRS's
+      verdict on #4382 says "one wrap nit fixed in a follow-up commit"
+      (d0adf1529), which neither summary nor frictions record.
+      session_013zxzeNbWTmD617otNvHXCn lists its build defects but covers small
+      review wording fixes (07ae1dbd1, 85fce261f) only in one summary clause
+      about round one. session_013zxzeNiwgmMbGAcVRwpyAw names claim-check
+      rounds, not the code-review fixes on #4384 and #4385. The other six runs
+      with PRs record their review or fact-check catches, for example
+      session_013zxzeRo7456xcY65L21ZE6, which grades its lossy Skill rewrite
+      moderate. None of the omitted items changed an outcome, and none would
+      have added a distinct root cause to the Friction Ledger, which counts
+      recurrence from friction entries alone. So the 12-24 wording fix (#4352)
+      largely holds over the fuller window the last note asked for; nothing more
+      is warranted. New finding (verified): the Skill's example goal, "Weekly
+      check of the Platform's own Skills", is being copied by a run that happens
+      daily. Every audit-skills log from 12-19 to 12-24 calls itself weekly,
+      four in those exact words, and the run's own timer fires each night just
+      after 00:45. The goal is public dashboard copy, which the Skill asks to
+      write for a stranger; session_013zxzeNhgYPzbppfcBdvRnG (12-25) is the
+      first to say daily. session_013zxzeP9qAJd2yZYH4ToRn8 is one of them, and
+      the visitor-loop run session_013zxzePGxXeTrasGAcyQnHb noted the copying as
+      a learning. Delivery held in 32 of 32 logs: completed, landed by Stop. All
+      18 PRs of the eleven newer runs are merged, with no non-success check run
+      on their commits; no failed or cancelled workflow run since 12-25, and no
+      revert or PR closed unmerged since 12-22. Final log commits followed the
+      last merge by 14 to 50 seconds in the nine newer runs with PRs. Role and
+      gist are current. session_013zxzePGxXeTrasGAcyQnHb is again not a missed
+      invocation: its log is complete and its docsRead lists this SKILL.md. The
+      Skill's "never filter log-session.ts output" was broken and self-logged in
+      session_013zxzeQ3xTrwdMZs3N37tSN and session_013zxzeNbWTmD617otNvHXCn.
+      Session kind matches entrypoint; human prompts stay unchecked for want of
+      transcripts. The 32 logs hold 192 frictions, 19 of them moderate and none
+      worse. Grade stays essential, since every kind of session depends on this
+      log. Idea: replace the example goal with one that states no cadence and is
+      no real Skill's job. It is a change to one line and needs no new
+      instruction. No issue: new and harmless beyond wording. Next focus:
+      session kind against transcripts.

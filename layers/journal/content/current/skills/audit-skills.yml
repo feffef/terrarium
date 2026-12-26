@@ -12,11 +12,11 @@ watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that an earlier note already records has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-25"
+  date: "2026-12-26"
   text: >-
-    The audit reliably lands its notes, costs and issues. It has sometimes filed
-    or graded a finding on too little checking, and has not always said why a
-    repeated fault got no issue.
+    It reliably records its notes, costs and issues. It still sometimes gives no
+    reason for leaving a repeated fault without an issue, and records only some
+    of its ideas where later runs can find them.
 observations:
   - date: "2026-11-16"
     note: "Behaviour check, 7 runs, all Inventory PRs merged (#2989 to #3327). Known repeat: session_013zxzeTKpnXCQm75L92QGhL (11-12, PR #3122) used its own read instead of code-review on 22 data files, disclosed. New repeat (n=3): 11-12, 11-14, 11-15 read git/github docs after the first gh call, hook caught it. Idea: name those docs in step 1. Not issued. Grade unchanged."
@@ -1115,3 +1115,46 @@ observations:
       called a silent failure. No new issue for the single false finding. The 12-25 run compared grades only with use counts and moved none. Next focus: usage rows,
       the order of checks before posting, and note sentences beyond the watch
       verdicts.
+  - date: "2026-12-26"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) held; item 2 (repeated verified findings have an issue or a
+      reason) failed. New run audited: session_013zxzeNhgYPzbppfcBdvRnG (12-25,
+      PR #4376). session_013zxzeP9qAJd2yZYH4ToRn8 (12-24) was reread and is
+      covered by the previous note. The 12-25 run started before the plain
+      rewrite (#4388) and the brief change (66026ea25), so it is graded on the
+      earlier text, which already held the new reason rule from #4359. Delivery
+      held. #4376 merged 12-25T01:11:43Z as d63a7c4ef with 27 files, all
+      Inventory or Routine files, after green gate comments and two verdicts. It
+      added 16 notes of 468 to 500 words, each with a Next focus line, 16
+      summaries and ten Routine cost rows. All ten rows match get_session
+      exactly on the four token counts and cost. A correction was posted on
+      #4372. Two issues were filed and are now closed: #4374 and #4375. Triage
+      rejected the unverified hypothesis in #4374: the refuter had checked the
+      figure, with the same faulty search. No later commit changed the Inventory
+      or Routine files. Item 1: the sampled positive verdicts rest on git,
+      GitHub or log fields; not every sentence was checked. Item 2: the first
+      run on the #4359 wording still left repeats with neither an issue nor a
+      reason, in the frictions-to-fixes notes (provenance guard, review cost, a
+      wrong column name), harvest and visitor-loop (late doc reads, provenance
+      guard), digest (unpushed commit), glassbox-update (second review round)
+      and this Skill's own (grade review). Several end with a reason that covers
+      only some of their repeats. This is the fix for #4339 not holding, so it
+      is a repeated failure. New silent failure: step 5 asks for every kept idea
+      in the session log, and step 2 for a reason on each dropped one. The log
+      holds seven ideas for sixteen checks. The visitor-loop note says why its
+      idea was dropped; the ideas for blog-post, clear-backlog, close-session,
+      digest, frictions-to-fixes, glassbox-curate, log-session and this Skill
+      are in notes only. Harvest reads ideas from logs, so it cannot pick these
+      up. Also, disclosed by the run: step 2's source check was done only for
+      the two filed findings and a sample, and the other findings were not
+      marked unverified. The grade review for unchecked Skills was skipped a
+      third run running; the Friction Ledger counts it and the open Prune Trial
+      watches it. Order of the check-states run before posting could not be told
+      from the log. No missed invocation is possible. Role and gist are current.
+      Grade stays routine. Idea: have brief.md put all repeats in one closing
+      paragraph of each draft, ending in an issue number or a reason for the
+      lead to fill, so one line covers them all. It leaves the trial's SKILL.md
+      untouched. Lead verified the frictions-to-fixes case and filed #4403; the
+      other cases are unverified. No issue for the grade review: the Friction
+      Ledger counts it. Next focus: ideas in notes against the log's list.
