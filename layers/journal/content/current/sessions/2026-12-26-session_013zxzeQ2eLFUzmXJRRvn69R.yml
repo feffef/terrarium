@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQ2eLFUzmXJRRvn69R
 startedAt: 2026-12-26T04:02:38Z
-endedAt: 2026-12-26T04:18:10Z
+endedAt: 2026-12-26T04:18:25Z
 kind: autonomous
 goal: Daily audit of the docs
 status: in-review
-outcome: Sweep PR open; a second PR for two human-merge fixes follows
-summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG. Sweep PR 4414 holds 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Two Human-only fixes (ADR-0008 wording, ADR-0015 summary rule) wait for an escalation PR after the sweep merges. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
+outcome: Sweep merged; the PR with two human-merge fixes is being prepared
+summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers. Verdicts on 18 findings (two reviewers' overlapping pair counted once): 12 CONFIRMED, 2 CONFIRMED-BUT, 4 WRONG. Sweep PR 4414 merged with 13 fixes; one confirmed cut was dropped because a Glass Box page cites the sentence. Two Human-only fixes (ADR-0008 wording, ADR-0015 summary rule) are committed on the restarted branch and go into an escalation PR. Issue 4413 records that the GitHub docs still default to the retired built-in MCP tools."
 prs:
   - "4414"
 docsRead:
@@ -180,14 +180,14 @@ frictions:
   - description: The provenance guard refused two gh api issue posts whose body file the same Bash command was meant to create.
     solution: Write the body with the Write tool first, as github-integration.md already says.
     severity: nit
-durationSec: 933
+durationSec: 948
 models:
-  claude-sonnet-5-6: 95
+  claude-sonnet-5-6: 101
 toolCounts:
-  Bash: 35
-  Skill: 5
+  Bash: 36
+  Skill: 6
   Agent: 9
-  Write: 4
+  Write: 5
   mcp__github__subscribe_pr_activity: 1
   ToolSearch: 1
   SendMessage: 1
@@ -649,37 +649,37 @@ subagents:
     durationSec: 111
     toolCalls: 25
     modelCalls: 17
-    tokenShare: 11.8
+    tokenShare: 11.6
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 136
     toolCalls: 31
     modelCalls: 11
-    tokenShare: 11.3
+    tokenShare: 11.1
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 163
     toolCalls: 41
     modelCalls: 20
-    tokenShare: 17.6
+    tokenShare: 17.3
   - type: general-purpose
     task: Fact-check freshness and single-home findings
     durationSec: 128
     toolCalls: 23
     modelCalls: 13
-    tokenShare: 8.7
+    tokenShare: 8.5
   - type: general-purpose
     task: Fact-check coherence findings
-    durationSec: 719
-    toolCalls: 17
-    modelCalls: 10
-    tokenShare: 9.7
+    durationSec: 726
+    toolCalls: 19
+    modelCalls: 12
+    tokenShare: 10.4
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 51
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 4.3
+    tokenShare: 4.2
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 41
@@ -691,13 +691,13 @@ subagents:
     durationSec: 532
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.1
+    tokenShare: 4
   - type: general-purpose
     task: Spec review of escalation
     durationSec: 536
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.7
+    tokenShare: 3.6
 gitBranch: claude/festive-mayer-m9w1m1
 entrypoint: remote_trigger
 cliVersion: 2.1.358
