@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeSESJbfKePuGo2yqzs
 startedAt: 2026-12-27T08:45:58Z
-endedAt: 2026-12-27T09:14:28Z
+endedAt: 2026-12-27T09:18:28Z
 kind: autonomous
 goal: "Scheduled Glass Box curation: clear memory page backlog items"
 status: in-review
-outcome: Hooks page change merged (4455); the GitHub REST API Lesson's PR is being gated
-summary: Scheduled glassbox-curate Loop run, no human involved. First run taught giving Bash commands /dev/null as stdin on the Claude Code hooks page; PR 4455 merged. Second run wrote a new GitHub REST API Lesson, which waits for the owner's merge; its gate is running before the PR opens.
+outcome: Hooks page change merged (4455); GitHub REST API Lesson open for the owner (4456)
+summary: Scheduled glassbox-curate Loop run, no human involved. First run taught giving Bash commands /dev/null as stdin on the Claude Code hooks page; PR 4455 merged. Second run wrote a new GitHub REST API Lesson; PR 4456 passed the review and gate and waits for the owner's merge because it adds a Lesson. The run stopped after that at the 30-minute limit.
 prs:
   - "4455"
+  - "4456"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -77,20 +78,23 @@ frictions:
   - description: PR body file written in the same command as gh api was blocked by the provenance guard.
     solution: github-integration.md already says so; write the body in an earlier call.
     severity: nit
-durationSec: 1710
+  - description: Second run's focus Subject was read only after writing, when the new page's folder was known; pagesRead was added late.
+    solution: For a new Lesson, read the Subject it will join before briefing the writer.
+    severity: minor
+durationSec: 1950
 models:
-  claude-sonnet-5-6: 211
+  claude-sonnet-5-6: 226
 toolCounts:
-  Bash: 68
+  Bash: 72
   Read: 20
-  Skill: 7
-  Write: 3
+  Skill: 8
+  Write: 4
   WebFetch: 1
   Agent: 15
   SendMessage: 8
   ToolSearch: 1
-  mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 3
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 4
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-27T0846.yml
   - layers/glassbox/content/workshop/runs/2026-12-27T0903.yml
@@ -487,14 +491,14 @@ subagents:
     durationSec: 489
     toolCalls: 21
     modelCalls: 15
-    tokenShare: 5.5
+    tokenShare: 5.3
   - type: general-purpose
     task: Claim check hooks page changes
     model: sonnet
     durationSec: 999
     toolCalls: 20
     modelCalls: 13
-    tokenShare: 6
+    tokenShare: 5.7
   - type: general-purpose
     task: Second fresh read of hooks page
     model: sonnet
@@ -522,21 +526,21 @@ subagents:
     durationSec: 47
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: Write GitHub REST API lesson
     model: opus
     durationSec: 528
     toolCalls: 33
     modelCalls: 14
-    tokenShare: 8.2
+    tokenShare: 7.8
   - type: general-purpose
     task: Standards review of fix commits
     model: sonnet
     durationSec: 321
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of fix commits
     model: sonnet
@@ -550,14 +554,14 @@ subagents:
     durationSec: 383
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: general-purpose
     task: Claim check REST lesson
     model: sonnet
     durationSec: 711
     toolCalls: 17
     modelCalls: 12
-    tokenShare: 3.6
+    tokenShare: 3.4
   - type: general-purpose
     task: Second fresh read of REST lesson
     model: sonnet
