@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNvBN2DxvTu4BdeaCj
 startedAt: 2026-12-27T13:08:52Z
-endedAt: 2026-12-27T13:22:28Z
+endedAt: 2026-12-27T13:26:58Z
 kind: autonomous
 goal: Scheduled Prune Trial run
-status: in-review
-outcome: The inspect-session trial held; a plain rewrite of the blog-post Skill is in review as the new trial
-summary: "Routine-started run of the prune-trial Skill; all work agent-initiated. The one due trial (inspect-session, opened 2026-12-24) held on severity alone: no ledger entry matched the cut, so no rates. A search subagent ranked blog-post first, so its SKILL.md was rewritten plainly. A Sonnet probe passed; review found a missed stale section name and some changed wording, which were fixed, re-probed and re-reviewed. The gate passed and PR #4466 is open."
+status: completed
+outcome: The inspect-session trial held; a plain rewrite of the blog-post Skill merged as the new trial
+summary: "Routine-started run of the prune-trial Skill; all work agent-initiated. The one due trial (inspect-session, opened 2026-12-24) held on severity alone: no ledger entry matched the cut, so no rates. A search subagent ranked blog-post first, so its SKILL.md was rewritten plainly. A Sonnet probe passed; review found a missed stale section name and some changed wording, which were fixed, re-probed and re-reviewed. PR #4466 passed the gate and was merged."
 prs:
   - "4466"
 docsRead:
@@ -59,16 +59,17 @@ frictions:
   - description: Wrote the PR body file in the same command as gh api, so the provenance guard blocked the call.
     solution: Write the body with the Write tool first, as github-integration.md says.
     severity: nit
-durationSec: 816
+durationSec: 1087
 models:
-  claude-sonnet-5-6: 90
+  claude-sonnet-5-6: 104
 toolCounts:
-  Bash: 35
+  Bash: 39
   Read: 5
   Agent: 7
-  Skill: 4
+  Skill: 5
   Write: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - .agents/prune-trials/2026-12-27-blog-post-skill.yml
   - .agents/skills/blog-post/SKILL.md
@@ -289,49 +290,49 @@ subagents:
     durationSec: 143
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 18.5
+    tokenShare: 16.5
   - type: general-purpose
     task: Probe rewritten blog-post skill
     model: sonnet
     durationSec: 24
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 37
     toolCalls: 13
     modelCalls: 6
-    tokenShare: 8
+    tokenShare: 7.1
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 44
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 5.9
+    tokenShare: 5.2
   - type: general-purpose
     task: Re-probe fixed skill text
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: general-purpose
     task: Standards review of fixes
     model: sonnet
     durationSec: 11
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.4
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of fixes
     model: sonnet
     durationSec: 14
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 4.2
+    tokenShare: 3.7
 gitBranch: claude/practical-rubin-ey4mzp
 entrypoint: remote_trigger
 cliVersion: 2.1.358
