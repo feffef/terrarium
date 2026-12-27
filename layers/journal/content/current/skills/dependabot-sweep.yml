@@ -1,7 +1,7 @@
 name: dependabot-sweep
 category: platform-operation
 importance: routine
-gist: Sweeps the open Dependabot PRs; merges safe bumps, triages the rest.
+gist: Sweeps Dependabot PRs; merges safe bumps, triages the rest.
 role: >-
   Fired by a Routine (model-invocation disabled) on the Dependabot PR that
   triggered it, or run by hand over every open one: merges a safe minor/patch

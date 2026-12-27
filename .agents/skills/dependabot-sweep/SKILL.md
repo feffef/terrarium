@@ -27,11 +27,12 @@ edits no file.
    - **GitHub Actions** (`ecosystem: github_actions`): review it as below
      and post the verdict; `merge-pr.ts` refuses it, so a human merges it.
    - **npm minor/patch**: safe only when the PR's checks are green (while they
-     run, or before any show, wait: `docs/agents/github-integration.md`,
-     "Polling"), the release notes or changelog of every bumped package show no
-     breaking or deprecation change that affects our use of it, the PR adds no
-     direct dependency, and no bumped package is 0.x. A release-notes or
-     changelog section ending
+     run, or before any show, re-read its check runs after each background
+     `sleep 300`, for up to 30 minutes; no webhook is sure to wake this run),
+     the release notes or changelog of every bumped package show no breaking or
+     deprecation change that affects our use of it, the PR adds no direct
+     dependency, and no bumped package is 0.x. A release-notes or changelog
+     section ending
      `(truncated)` is unread: read the rest (GitHub release page or changelog)
      before calling the bump safe; notes you still cannot read fail that
      condition. If safe, post the verdict, ending with `Reviewed: <head sha>`
