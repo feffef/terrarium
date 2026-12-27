@@ -1,12 +1,14 @@
 name: audit-skills-notes-failed-review
 surface: safe
-summary: "An audit-skills run's own edited Inventory notes and summaries failed review and had to be regenerated. see: audit-skills-draft-notes-miss-format."
+summary: "An audit-skills run's own edited Inventory notes and summaries failed review and had to be regenerated. see: audit-skills-draft-notes-miss-format; append-note-length-refusal-rework."
 cause: "The audit-skills lead edits Inventory notes and summaries after the subagents draft them, and their content (word target, retire suggestions, hedges) is checked only at review. Signals: 'edited notes and summaries', 'regenerated twice'."
 status: on-trial
 ref: "Prune Trial opened 2026-12-25 (.agents/prune-trials/2026-12-25-audit-skills.yml): territory .agents/skills/audit-skills/SKILL.md"
 related:
   - entry: audit-skills-draft-notes-miss-format
     rule: That entry is a subagent draft in the wrong format; here the run's own edited notes and summaries failed review.
+  - entry: append-note-length-refusal-rework
+    rule: That entry is the length refusal and trim cycle; here the run's notes and summaries failed review.
 occurrences:
   - session: session_013zxzeS8Gix2sZtARujaFXD
     date: "2026-12-27"

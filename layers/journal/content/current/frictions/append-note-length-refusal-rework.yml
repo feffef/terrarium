@@ -11,6 +11,8 @@ related:
     rule: That entry is the cost of per-Skill reports and notes; here the harm is the length refusal and trim cycle.
   - entry: audit-skills-draft-notes-miss-format
     rule: The drafted note has the wrong format or content shape, not the wrong length.
+  - entry: audit-skills-notes-failed-review
+    rule: That entry is the run's own notes and summaries failing review; here the script refuses an over-long note.
 fixes:
   - pr: 4263
     date: "2026-12-22"
