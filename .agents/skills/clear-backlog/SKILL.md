@@ -88,18 +88,18 @@ on any pick you could not verify. Where its format differs, this list wins:
 - Each question gives one line on what the issue is and one on the choice,
   then the options, your pick and why. Flag a pick you changed from the
   triage agent's. The owner never needs to open a ticket.
-- Ask each issue's key `question` first, then pick from its `followUps` the ones
-  still worth asking, in the order that suits the answers; an answer outside
-  the options may call for a question of your own.
-- **An issue that adds or changes what visitors or the owner see** gets these
-  questions before its pick (`CLAUDE.md`, "Ask before building"): (1) which
-  pages or Spaces show it, (2) what it displays and what each value follows,
-  (3) the look, described in words for approval. Explore returns it as a `grill`
-  with these as `followUps`; ask any it missed. The pick follows the answers.
-  A look that needs a picture is shown as a sample once all answers are in
-  (Prototypes, below).
-- Put the most important questions first, and end with "accept my picks for
-  the rest".
+- Ask a question (an issue's key `question` or one of its `followUps`) only
+  where the pick is in real doubt: the repo and earlier answers don't settle it,
+  and its options change what the owner sees or pays for.
+- **An issue that adds or changes what visitors or the owner see** is always
+  asked as its own question, even when the pick is sure. State in it which pages
+  or Spaces show it, what it displays and what each value follows, and the look
+  in words. A look that needs a picture is shown as a sample once all answers
+  are in (Prototypes, below).
+- Put the most important questions first. End with one more `Q`: every `grill`
+  issue whose go-ahead you did not ask, each with one line on what it is and its
+  pick, to accept by one joint yes. A listed pick counts only on that yes
+  (`CLAUDE.md`, "Ask before building").
 - Ask only about issues in §1's set; the ones the sweep skipped wait for a
   run that picks them up. Leave out `blocked` issues; the report lists them
   with their blocker.
