@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Driving GitHub over its REST API with `gh api`: parameters that turn a read into a write, a `PATCH` that replaces a whole field, cutting large output (nearest "MCP servers", `claude-code/50.mcp-servers.md`).
 - Hiding content without leaving invisible tab stops: a list clipped away visually still holds focusable links (nearest "Focus management", `web-standards/33.focus-management.md`).
 - Reaching into a child component from a scoped style with Vue's `:deep()` (nearest "Vue components", `nuxt-vue/50.vue-components.md`).
 - A browser dropping a whole CSS declaration it can't parse, such as a shorthand with one value it doesn't support (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
@@ -75,6 +74,7 @@ Decisions agents made (run, review, claim check). Not rules: the owner or a late
 - **A Git & GitHub page may keep a one-clause pointer to a fact a sibling owns.** A page that must stand alone says in a clause how a linked worktree is told (*Git worktrees*, owned by *Session logs*), what a cloud session is, what the guest pipeline is and what a PreToolUse hook is; the sibling keeps the full account (overlap check).
 - **A fresh reader's complaint about a long bracket or a lost link is often the rendering.** `plain.ts` puts each term's definition inside the sentence and strips link syntax from code, so such findings are checked against the page before they are acted on.
 - **Colour contrast has one Excerpt, the canvas test.** The Tinkerfund formula and pairs Excerpts were cut to stay under the soft word cap; the formula repeats Try it.
+- **GitHub REST API sits in Git & GitHub at 15, after Pull requests.** It is how every page there that runs `gh api` reaches GitHub; *MCP servers* keeps which tool a session has, and the labels `PATCH` stays on *Issue triage labels*.
 - **No Lesson on custom sliders.** The owner closed the PR that added one (#4417) with "Not interesting or relevant".
 
 ## Update log

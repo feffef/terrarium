@@ -1,0 +1,42 @@
+session: session_013zxzeSESJbfKePuGo2yqzs
+mode: autonomous
+focus: "Stale or missing, driving GitHub over its REST API with gh api:
+  parameters that turn a read into a write, a PATCH that replaces a whole field,
+  cutting large output. No page teaches it, though agents do it in every cloud
+  session. It is the next gap on the memory page, no open PR touches the MCP
+  servers Lesson, and it may need a Lesson of its own."
+writer: yes
+changes:
+  - "git-github/15.github-rest-api | New Lesson: method and path, query and body
+    parameters, gh api -f and -F, the switch to POST, what a PATCH replaces,
+    pages and --paginate, --jq, the shared client, merge-pr.ts closing an issue,
+    the open-issue list script, a read-only Try it. Placed in Git & GitHub at 15
+    (waits for the owner, rule 6) | the memory page's gap: no page taught
+    driving GitHub with gh api"
+  - claude-code/50.mcp-servers | Where next swaps Author trust for the new
+    Lesson | neighbour page
+  - git-github/75.path-based-labels | Where next swaps Pull requests for the new
+    Lesson | neighbour page
+  - skill-pack/40.wayfinder | Where next adds the new Lesson | neighbour page
+  - walkthroughs/10.asking-for-a-change | The open-PR stop gains a chip for the
+    new Lesson | the Lesson skill's join step
+  - workshop/pages/index | The gh api gap deleted; a soft decision on the new
+    page's place added | solved
+pagesRead:
+  - claude-code/10.claude-md
+  - claude-code/20.path-specific-rules
+  - claude-code/30.skills
+  - claude-code/40.permissions
+  - claude-code/50.mcp-servers
+  - git-github/10.pull-requests
+  - git-github/15.github-rest-api
+  - git-github/20.author-trust
+  - git-github/30.github-actions
+  - git-github/40.dependabot-grouping
+  - git-github/50.git-worktrees
+  - git-github/60.attribution
+  - git-github/70.issue-triage-labels
+  - git-github/75.path-based-labels
+  - git-github/80.git-plumbing
+  - skill-pack/40.wayfinder
+  - walkthroughs/10.asking-for-a-change
