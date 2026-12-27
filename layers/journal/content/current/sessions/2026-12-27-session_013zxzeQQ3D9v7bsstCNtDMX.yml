@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQQ3D9v7bsstCNtDMX
 startedAt: 2026-12-27T04:02:41Z
-endedAt: 2026-12-27T04:14:50Z
+endedAt: 2026-12-27T04:19:52Z
 kind: autonomous
 goal: Daily docs audit
-status: in-review
-outcome: Sweep PR open, waiting for CI
-summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers: 4 CONFIRMED, 4 CONFIRMED-BUT, 1 WRONG. Fixed confirmed drift and contradictions in eight files (PR 4453); no ADR or Human-only edit, so no escalation PR. Filed issue 4452 for a docs-versus-harness conflict about a missing gh. Code review found nothing to fix and gate:scoped passed."
+status: completed
+outcome: Sweep PR 4453 merged on green
+summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers, two checkers: 4 CONFIRMED, 4 CONFIRMED-BUT, 1 WRONG. Fixed confirmed drift and contradictions in eight files and merged them as PR 4453. No ADR or Human-only edit, so no escalation PR. Filed issue 4452 for a docs-versus-harness conflict about a missing gh; the close-session hint gap seen along the way is already issue 4431."
 prs:
   - "4453"
 docsRead:
@@ -182,16 +182,17 @@ frictions:
   - description: Chained three GitHub searches in one call before reading github-integration.md, which says to run a search alone.
     solution: Read the doc before the first gh call.
     severity: nit
-durationSec: 729
+durationSec: 1031
 models:
-  claude-sonnet-5-6: 67
+  claude-sonnet-5-6: 81
 toolCounts:
-  Bash: 21
+  Bash: 24
   Skill: 4
   Agent: 7
-  ReadNotifications: 2
-  Write: 3
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  ReadNotifications: 4
+  Write: 4
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  mcp__Claude_Code_Remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/skills/atlas-specimen/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
@@ -662,43 +663,43 @@ subagents:
     durationSec: 145
     toolCalls: 51
     modelCalls: 18
-    tokenShare: 23
+    tokenShare: 22.2
   - type: general-purpose
     task: "Audit-docs reviewer B: single-home"
     durationSec: 171
     toolCalls: 28
     modelCalls: 14
-    tokenShare: 14.5
+    tokenShare: 14
   - type: general-purpose
     task: "Audit-docs reviewer C: coherence"
     durationSec: 190
     toolCalls: 44
     modelCalls: 18
-    tokenShare: 17.4
+    tokenShare: 16.8
   - type: general-purpose
     task: Audit-docs fact-checker 1
     durationSec: 87
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 8.6
+    tokenShare: 8.2
   - type: general-purpose
     task: Audit-docs fact-checker 2
     durationSec: 87
     toolCalls: 14
     modelCalls: 8
-    tokenShare: 6
+    tokenShare: 5.7
   - type: general-purpose
     task: Standards review of sweep diff
     durationSec: 42
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 5.5
+    tokenShare: 5.3
   - type: general-purpose
     task: Spec review of sweep diff
     durationSec: 29
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 4.6
+    tokenShare: 4.4
 gitBranch: claude/festive-mayer-9zjdur
 entrypoint: remote_trigger
 cliVersion: 2.1.358
