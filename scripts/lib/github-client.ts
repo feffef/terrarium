@@ -78,7 +78,7 @@ export type Access = { owner: string; repo: string; cwd: string } & (
   | { strategy: 'rest'; token: string }
 )
 
-export const NO_ACCESS_MESSAGE =
+const NO_ACCESS_MESSAGE =
   'no GitHub access path available: `gh` is not installed and neither GH_TOKEN nor GITHUB_TOKEN is set'
 
 export function resolveAccess(cwd: string): Access {
