@@ -4,7 +4,8 @@ summary: >-
 cause: >-
   A Skill that drafts first and checks after (blog posts, blog replies, Digests, PR bodies, reports, Glass Box pages) catches the draft's unchecked dates, counts, cadence words and claims by design, at the cost of a rewrite round; a reply angle built from an issue body before its comments is the same slip, and so is a shipped page carrying a count copied from a draft. Since PR #3251 (2026-11-13) the Digest Skill requires a source for cadence words. Signals: "first draft", "the fact-check caught", "claim checker caught", "Spec reviewer caught", "caught before writing the post" on a written piece.
 surface: safe
-status: tracked
+status: accepted
+acceptedSeverity: moderate
 ref: "Issue #4445"
 related:
   - entry: draft-style-caught-by-review
@@ -18,6 +19,7 @@ related:
 notes: |-
   2026-11-04 reopened: fix #2712 (2026-10-30) merged after the owner accepted it on 2026-10-19.
   2026-12-27 survey: Prune Trial opened 2026-12-23 judged 2026-12-26: the cut held (digest runs caught 2 of 3 after, 7 of 11 before; all sessions 6 of 27, was 15 of 115)
+  2026-12-27: owner accepted the cost on #4445, up to moderate.
 fixes:
   - pr: 1756
     date: "2026-10-11"
