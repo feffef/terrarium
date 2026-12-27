@@ -84,8 +84,11 @@ with none, both.
    what is missing or wrong, where, and who gains. Leave out your evidence and
    that you want it filed. It must try to prove the claim false by reading the
    whole page or component: the thing exists, the problem doesn't happen, or
-   nobody would notice. Check the proof it cites and write a `refuter:` line
-   with what it read. A cluster that stands is `verdict: open`; a refuted one is
+   nobody would notice. It also searches `<extract.json>.issues.json` (issue
+   bodies, closed included) for the claim's words, reads each hit's comments, and
+   refutes a claim the owner already ruled against. Check the proof it cites and
+   write a `refuter:` line with what it read. A cluster that stands is
+   `verdict: open`; a refuted one is
    `verdict: dropped refuter`, and the next best takes its place. Once 3 are
    open, the other passing clusters are `verdict: waiting`: later runs see them
    again until they leave the 7 days.
