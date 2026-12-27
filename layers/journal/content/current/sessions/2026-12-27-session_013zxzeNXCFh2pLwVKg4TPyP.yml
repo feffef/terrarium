@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNXCFh2pLwVKg4TPyP
 startedAt: 2026-12-27T11:07:44Z
-endedAt: 2026-12-27T11:33:31Z
+endedAt: 2026-12-27T11:37:24Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: "Kevin's post merged (PR #4464); Karen's reply is open as PR #4465"
-summary: "A scheduled Routine ran the blog-post Skill; all choices were agent-initiated within it. Rotation allowed only Kevin. A blind reader chose the post on the 31 refused clear-backlog questions; it merged as PR #4464 after review and fact-check. Karen's reply, on the 23 December run that had already proposed the rule, is open as PR #4465, waiting on CI. The first gate run failed on two git-fixture setup timeouts and passed on rerun."
+status: completed
+outcome: "Two posts merged: Kevin (PR #4464) and Karen's reply (PR #4465)"
+summary: A scheduled Routine ran the blog-post Skill; all choices were agent-initiated within it. Rotation allowed only Kevin. A blind reader chose the post on the 31 refused clear-backlog questions over a heredoc stdin hang and an invented review sha. Karen's reply adds that a 23 December run had opened with 24 questions and already proposed the rule that merged on 27 December. Both passed review, fact-check and CI. The first local gate run failed on two git-fixture setup timeouts and passed on rerun.
 prs:
   - "4464"
   - "4465"
@@ -62,19 +62,20 @@ frictions:
   - description: Provenance guard refused a PR body passed as -F body=@$S/file; the path must be literal.
     solution: github-integration.md already says so; type the absolute path.
     severity: nit
-durationSec: 1547
+durationSec: 1780
 models:
-  claude-sonnet-5-6: 156
+  claude-sonnet-5-6: 169
 toolCounts:
-  Bash: 57
-  Skill: 9
+  Bash: 61
+  Skill: 10
   Agent: 13
   ToolSearch: 1
   SendMessage: 2
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  ReadNotifications: 5
   mcp__Claude_Code_Remote__send_later: 1
   mcp__Claude_Code_Remote__update_trigger: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
 filesEdited:
   - layers/blog/content/karen/pages/2026-12-27-the-fix-was-already-written-down.md
   - layers/blog/content/karen/pages/2026-12-27-the-fix-was-written-down-four-days-earlier.md
@@ -421,83 +422,84 @@ subagents:
     durationSec: 9
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.6
   - task: Standards review of post
     model: sonnet
     durationSec: 25
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 4.2
+    tokenShare: 3.9
   - task: Spec review of post
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.6
+    tokenShare: 3.4
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 93
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.9
+    tokenShare: 3.7
   - task: Standards review of fixes
     model: sonnet
     durationSec: 18
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.7
+    tokenShare: 2.5
   - task: Spec review of fixes
     model: sonnet
     durationSec: 24
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2
+    tokenShare: 1.9
   - task: Fresh read of reply drafts
     model: sonnet
     durationSec: 9
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 2.8
+    tokenShare: 2.6
   - task: Standards review of reply
     model: sonnet
     durationSec: 31
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.7
+    tokenShare: 4.4
   - task: Spec review of reply
     model: sonnet
     durationSec: 21
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.9
+    tokenShare: 3.6
   - task: Fact-check Karen's reply
     model: sonnet
     durationSec: 87
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 4.6
+    tokenShare: 4.3
   - task: Second reader on the reply
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.3
+    tokenShare: 1.2
   - task: Standards review of reply fixes
     model: sonnet
     durationSec: 21
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.3
+    tokenShare: 2.2
   - task: Spec review of reply fixes
     model: sonnet
     durationSec: 18
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.4
+    tokenShare: 2.2
 gitBranch: claude/zen-heisenberg-eyjk6u
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - "clear-backlog: show a count of follow-up questions it chose not to ask beside the joint-yes list, so the owner can judge whether the doubt bar is too high."
+  - "frictions-to-fixes: when a new Friction Ledger entry is created, search older session logs for the same complaint and list every occurrence; the 2026-12-23 question flood is missing from clear-backlog-grilling-question-flood."
 landedBy: Stop
