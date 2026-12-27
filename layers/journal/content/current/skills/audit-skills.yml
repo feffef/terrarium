@@ -4,13 +4,13 @@ importance: routine
 gist: Checks our own Skills against what they promise, and keeps the Skill Inventory in line with that evidence.
 role: >-
   A self-improvement Skill. Checks that our own Skills fire when they should and
-  deliver what they promise, even without frictions; files significant or
-  repeated findings as issues, never editing a Skill. Keeps the Skill
-  Inventory's grades in line with usage as a by-product, self-merging those
-  edits (ADR-0015).
+  deliver what they promise, even without frictions; records what it
+  finds and files an issue once a problem clearly persists, left damage to repair
+  or hid a skipped check, never editing a Skill. Keeps the Skill Inventory's
+  grades in line with usage as a by-product, self-merging those edits (ADR-0015).
 watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
-  - "Every verified finding that an earlier note already records has an issue, or the note says why not."
+  - "Every verified finding that clears step 4's bar has an issue, or the note says why not."
 auditSummary:
   date: "2026-12-26"
   text: >-
