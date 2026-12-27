@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePKPNmXTaq33BMiLwZ
 startedAt: 2026-12-26T23:08:33Z
-endedAt: 2026-12-26T23:46:03Z
+endedAt: 2026-12-27T00:02:52Z
 kind: interactive
 goal: Compare scheduled jobs on Sonnet 5.6 and 5.5, and cut the issues they file
 status: in-review
-outcome: "Comparison delivered; a stricter bar for filing issues is in PR #4439, waiting for the owner"
-summary: "The owner asked for two agents to compare the scheduled Routines before and after their move to Sonnet 5.6, then for an Opus agent to find out why more issues and work appeared. The nine switched Routines cost about twice as much a day, and more work explains part of that. Routines on 5.6 filed more issues, and over half of the extra commits came from clear-backlog runs. I first read those runs as extra owner input; the owner corrected that they run it because so many issues arrive, so the advice moved to filing fewer. On the owner's request, PR #4439 makes frictions-to-fixes file a regression only after one major or two moderate Frictions since the fix, and makes audit-skills record observations first and file only a problem that persists. The number of three runs and the reworded checklist item were my choices and are flagged for the owner. Issue #4435, also requested, checks /harvest after three days on 5.6; the owner switches that Routine themselves, since agents cannot edit it."
+outcome: "Comparison delivered; a stricter, back-tested bar for filing issues is in PR #4439, waiting for the owner"
+summary: "The owner asked for two agents to compare the scheduled Routines before and after their move to Sonnet 5.6, then for an Opus agent to find out why more issues and work appeared. The nine switched Routines cost about twice as much a day, and more work explains part of that. I first read the owner's clear-backlog runs as extra input; the owner corrected that they run it because so many issues arrive, so the advice moved to filing fewer. On the owner's request, PR #4439 raises the bar at which frictions-to-fixes and audit-skills file issues. The owner then asked for a back-test against the ledger and git history, weighing severity and fix quality. Over the issues filed since 8 November, the first version would have lost one important fix (#3957) and delayed two (#3395, #4375), so the owner approved two exceptions and a wording change, now in the PR. The grades are two subagents' judgement. The number of three runs and the reworded checklist item were my choices and are flagged for the owner. Seedlings from harvest were the largest group of issues in that period. Issue #4435, also requested, checks /harvest after three days on 5.6."
 prs:
   - "4439"
 docsRead:
@@ -97,29 +97,40 @@ frictions:
   - description: Edited a Journal Skill Inventory entry without reading layers/journal/GLOSSARY.md, which the tenant-glossary rule requires.
     solution: Read the glossary when the rule loads, before the first edit in the layer.
     severity: nit
-durationSec: 2250
+  - description: "Opened PR #4439 with stricter filing bars tried on about eight recent issues; the owner had to ask for a back-test, which found serious problems the bars would have held back."
+    solution: Replay a new filing or selection rule over the full history it would have governed before opening its PR.
+    severity: moderate
+  - description: My back-test script compared against the wrong one of two fixes merged on the same day, misclassifying two of 45 issues; a subagent caught it after I had reported the count to the owner.
+    solution: Reuse regressionCheck from prune-friction-ledger.ts, which orders fixes by merge time, instead of a hand-written copy.
+    severity: minor
+  - description: Review found the one-run exception for audit-skills could refile the same run daily or count every missing session log as live damage.
+    solution: Walk a new exception through consecutive daily runs and the scorecard's standing findings before committing it.
+    severity: nit
+durationSec: 3258
 models:
-  claude-opus-5-6: 129
+  claude-opus-5-6: 195
 toolCounts:
-  Skill: 8
+  Skill: 10
   mcp__claude-code-remote__list_triggers: 1
-  Bash: 46
-  Agent: 9
+  Bash: 69
+  Agent: 13
   ToolSearch: 2
   SendMessage: 2
   mcp__claude-code-remote__update_trigger: 1
   mcp__claude-code-remote__get_trigger: 1
-  TaskStop: 1
+  TaskStop: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 4
+  mcp__claude-code-remote__send_later: 1
 filesEdited:
+  - .agents/prune-trials/2026-12-25-audit-skills.yml
   - .agents/skills/audit-skills/SKILL.md
-  - .agents/skills/audit-skills/brief.md
   - .agents/skills/frictions-to-fixes/SKILL.md
-  - .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
-  - .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
   - docs/diagrams/interactive-map/spec.md
   - layers/journal/content/current/skills/audit-skills.yml
-  - .agents/prune-trials/2026-12-25-audit-skills.yml
+  - .agents/skills/audit-skills/brief.md
+  - .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts
+  - .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -154,7 +165,8 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0004-human-merge.md
-        via: hint
+        via: native
+        trigger: .claude/rules/adr-0027.md
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/frictions-to-fixes/tests/unit/prune-friction-ledger.spec.ts
@@ -167,9 +179,11 @@ ruleUse:
       - rule: .claude/rules/guards.md
         via: hint
       - rule: .claude/rules/adr-0029.md
-        via: hint
+        via: native
+        trigger: .claude/rules/adr-0027.md
       - rule: .claude/rules/adr-0030.md
-        via: hint
+        via: native
+        trigger: .claude/rules/adr-0027.md
       - rule: .claude/rules/adr-0008.md
         via: hint
       - rule: .claude/rules/glossary-terms.md
@@ -379,6 +393,70 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Compare routine costs and behavior
@@ -386,57 +464,83 @@ subagents:
     durationSec: 290
     toolCalls: 169
     modelCalls: 19
-    tokenShare: 20.3
+    tokenShare: 12.9
   - type: general-purpose
     task: Research Sonnet 5.6 vs 5.5
     durationSec: 246
     toolCalls: 54
     modelCalls: 11
-    tokenShare: 12.9
+    tokenShare: 8.2
   - type: general-purpose
     task: Trace where the extra work came from
     model: opus
     durationSec: 805
     toolCalls: 32
     modelCalls: 18
-    tokenShare: 11.7
+    tokenShare: 7.4
   - type: general-purpose
     task: Standards review of filing-bar change
     durationSec: 1637
     toolCalls: 14
     modelCalls: 6
-    tokenShare: 5
+    tokenShare: 3.2
   - type: general-purpose
     task: Spec review of filing-bar change
     durationSec: 1649
     toolCalls: 16
     modelCalls: 6
-    tokenShare: 4.9
+    tokenShare: 3.1
   - type: general-purpose
     task: Standards re-review of the fixes
     durationSec: 1787
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 3.1
+    tokenShare: 2
   - type: general-purpose
     task: Spec re-review of the fixes
     durationSec: 1803
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 4.2
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of wording follow-up
     durationSec: 1870
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 3
+    tokenShare: 1.9
   - type: general-purpose
     task: Spec review of wording follow-up
     durationSec: 1869
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 2.5
+    tokenShare: 1.6
+  - type: general-purpose
+    task: Judge held-back regression issues
+    durationSec: 2501
+    toolCalls: 27
+    modelCalls: 12
+    tokenShare: 6.6
+  - type: general-purpose
+    task: Judge held-back audit-skills issues
+    durationSec: 2568
+    toolCalls: 32
+    modelCalls: 14
+    tokenShare: 8.7
+  - type: general-purpose
+    task: Standards review of the exceptions
+    durationSec: 2718
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 2.4
+  - type: general-purpose
+    task: Spec review of the exceptions
+    durationSec: 2709
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 2.1
 gitBranch: claude/optimistic-newton-nmmmnu
 entrypoint: remote_mobile
 cliVersion: 2.1.358
+learnings:
+  - In the 72 audit-skills issues filed since 8 November, fixes that added a script or hook check mostly held, while reworded instructions often failed on the next run.
 landedBy: Stop
