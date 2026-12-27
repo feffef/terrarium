@@ -4,8 +4,8 @@
 // rots silently: line anchors drift as the file changes, and a later rename or
 // delete 404s the link, so a long-published post quietly points at the wrong
 // thing (some `blob/main/…` links here were already dead by the time this test
-// was written). The authoring convention lives in `.claude/skills/blog-post/
-// SKILL.md` ("Cite facts and link to the code"); this test is its enforcement —
+// was written). The authoring convention lives in `.agents/skills/blog-post/
+// SKILL.md` ("Reference: citing facts"); this test is its enforcement —
 // `commit`, `pull`, and `issues` URLs are already immutable and are left alone.
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'

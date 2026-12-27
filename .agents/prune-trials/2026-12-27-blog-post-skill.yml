@@ -2,10 +2,10 @@ problem: >
   blog-post SKILL.md buried the steps that runs skipped or overran (step 2's
   reads, step 9's two-pass goal) among justifications and restatements. Plain
   rewrite, every step number, heading and rule kept; both failed rules now stand
-  out. Chosen after the criterion-1 search subagent this run (instruction
+  out, and step 2 now says to read the three posts whole. Chosen after the criterion-1 search subagent this run (instruction
   corpus, guard records, tracker issue bodies, Friction Ledger) ranked it first.
   The owner accepted the cost of extra fact-check rounds (#4343), so those
-  ledger entries keep their status. SKILL.md: 208 lines added, 237 removed.
+  ledger entries keep their status. SKILL.md: 213 lines added, 237 removed.
 territory:
   paths:
     - .agents/skills/blog-post/SKILL.md

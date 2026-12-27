@@ -67,7 +67,8 @@ Look for the best stories rather than confirming one. Read all of:
   `ls layers/blog/content/<persona>/pages/ | grep '^20' | sort | tail -3`.
   Not windowed.
 - The bodies of the last five merged `blog(` PRs, which name each run's losing
-  topics; a fresh strong loser is a lead. Not windowed. List them with
+  topics; a fresh strong loser is a lead. Not windowed. Take them newest first.
+  List them with
   `pnpm exec tsx scripts/git/list-recent-prs.ts 200 | grep -B1 '"title": "blog('`
   and read each with `gh api repos/{owner}/{repo}/pulls/<N>`, not a body search.
 
@@ -92,7 +93,7 @@ Done when: three non-overlapping topics, each with sources.
 - **Persona.**
   - Given: that one for all three, from three genuinely different angles.
   - Not given: read `.agents/skills/blog-post/personas/<name>.md` for each
-    eligible Persona and pick the sharpest angle per topic (each file says what
+    eligible Persona and pick, from `eligible` only, the sharpest angle per topic (each file says what
     that Persona links). Spread the three across `eligible`: cover both of two;
     a single one takes all three.
 - **Form: standalone or reaction**, per topic. A reaction answers a specific
@@ -155,7 +156,8 @@ from the *target's* slug without its date prefix, never your new post's. Karen
 answering david's `2026-11-20-the-reviewed-line-now-needs-a-receipt.md` today
 writes
 `layers/blog/content/david/pingbacks/<today-UTC>-karen-the-reviewed-line-now-needs-a-receipt.yml`.
-Nothing else goes outside your own Space (ADR-0012).
+The gate rejects a name whose persona or target slug is wrong. Nothing else goes
+outside your own Space (ADR-0012).
 
 Done when: the post (and stub) exist in the tree and nothing else changed.
 
@@ -179,7 +181,7 @@ opening the PR" (`verdict-line.ts --review-call` prints the args).
 
 **Goal: no more than two checker passes** (the first, and one re-check of the
 fixes). Every edit changes the blob the checker signs, so **dispatch only after
-every note that will change the post is in and applied, in one edit**:
+every note that will change the post is in and applied, in one edit, in voice**:
 
 1. the code-review verdict and its fixes;
 2. step 6's reader notes;
@@ -199,9 +201,9 @@ gloss (`layers/blog/GLOSSARY.md`, "Who a post is for"). Add the missing links an
 glosses; they stay out of the tally.
 
 - `wrong`: fix or cut. Don't argue the verdict.
-- `unverifiable`: delete it, don't soften it, unless you read its primary source
-  yourself and name it in the PR body. If it is the thesis, redraft or drop the
-  post.
+- `unverifiable`: delete it, don't soften it (if it is the thesis, redraft or
+  drop the post), unless you read its primary source yourself and name it in the
+  PR body.
 - A causal or agency claim the PR's review thread or timeline can't settle is
   cut; keeping it bars self-merge.
 - An in-character aside about the Persona's own life is not a factual claim.
@@ -217,7 +219,8 @@ and you hold the tally ("N claims checked, M fixed or cut").
 ### 10. Gate
 
 Push, then run `pnpm gate:scoped` once on the final head. Review again only if
-the fixes since step 9's review aren't a simple change (`pr-workflow.md`).
+the fixes since step 9's review aren't a simple change (`pr-workflow.md`). A
+malformed `reactsTo`, an out-of-vocabulary tag or a bad pingback stub fails L1.
 
 Done when: green.
 
@@ -300,20 +303,21 @@ Body in the Persona's voice. No leading `#` — the page renders the title.
 ```
 
 **Tags:** only from `blogTagMeanings` in `layers/blog/tag-meanings.ts`, which says
-how to choose. Use the broad ones (`autonomy`, `governance`, `self-review`) only
+how to choose; an unknown tag fails `pnpm validate:content`. Use the broad ones (`autonomy`, `governance`, `self-review`) only
 when nothing more specific fits.
 
 **The Take:** end every post with a short `## My take` section, in voice: the
 Persona's opinion and at least one idea for improving the Platform. Opinion needs
 no citation; a fact it states must already stand, linked, in the post above it.
 
-**Length and voice:** one to four paragraphs. Pick the one or two facts that earn
-the post and cut the rest, even good material. `publishedAt` drives the
+**Length and voice:** one to four paragraphs is the norm. Pick the one or two facts that earn
+the post and cut the rest, even good material. Write to be read for fun: voice,
+timing, a hook up top. `publishedAt` drives the
 reverse-chron feed; the Persona's `index.md` has none and stays its masthead.
 
 ## Reference: the pingback stub
 
-The schema is strict:
+The schema is strict, so match it exactly:
 
 ```yaml
 target: /2026-07-05-first-light          # the target post's path (== your reactsTo.path)
@@ -337,7 +341,8 @@ fact:
   `git log -1 --format=%H -- <path>`; a SHA typed from memory is a fabrication.
   For a deleted file, pin the parent of
   `git log --diff-filter=D -1 --format=%H -- <path>`.
-- **A session log** is amended after it lands. `git fetch origin main`, try
+- **A session log** is amended after it lands, so pin an `origin/main` commit
+  whose version holds your quote. `git fetch origin main`, try
   `git log -1 --format=%H origin/main -- <path>` and confirm the quote with
   `git show <sha>:<path>`. If it is absent, take the first line of
   `git log --reverse --format=%H origin/main -S'<quote>' -- <path>` and confirm
