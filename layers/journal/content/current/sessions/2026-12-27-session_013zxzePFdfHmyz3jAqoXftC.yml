@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePFdfHmyz3jAqoXftC
 startedAt: 2026-12-27T07:32:42Z
-endedAt: 2026-12-27T07:46:07Z
+endedAt: 2026-12-27T07:50:26Z
 kind: autonomous
 goal: Bring the Glass Box guide up to date with main
-status: in-review
-outcome: "PR #4454 open: guide pages re-pinned and contradicted claims corrected"
-summary: Scheduled glassbox-update run, no human involved. The script flagged most guide pages, mainly because the GitHub docs, several Skills and Tinkerfund changed. Sonnet readers checked the claims; I confirmed and applied the corrections, the largest being that cloud sessions now use gh api, not the GitHub MCP server. Rotation pages got a full check, the Scout's topics went on the memory page, and a PR is open awaiting green checks before the merge.
+status: completed
+outcome: "PR #4454 merged: guide pages re-pinned and contradicted claims corrected"
+summary: "Scheduled glassbox-update run, no human involved. The script flagged most guide pages, mainly because the GitHub docs, several Skills and Tinkerfund changed. Sonnet readers checked the claims; I confirmed and applied the corrections, the largest being that cloud sessions now use gh api, not the GitHub MCP server. Rotation pages got a full check and the Scout's topics went on the memory page. Merged on a green gate. Still open: read-first-hint.ts and list-open-issues.ts assume the GitHub MCP tools, outside this run's paths."
 prs:
   - "4454"
 docsRead:
@@ -128,18 +128,25 @@ frictions:
   - description: read-first-hint.ts fires its close-session hint only for mcp__github__create_pull_request, which cloud sessions no longer have.
     solution: Match a gh api pull-request create as transcript-trace.ts already does.
     severity: minor
-durationSec: 805
+  - description: The provenance guard blocked posting the verdict because the same command wrote the body file, a documented trap.
+    solution: Write the body with the Write tool first, then run gh api alone, as github-integration.md says.
+    severity: nit
+durationSec: 1064
 models:
-  claude-sonnet-5-6: 142
+  claude-sonnet-5-6: 162
 toolCounts:
-  Bash: 57
+  Bash: 66
   Agent: 13
   Read: 1
   Edit: 2
-  Skill: 4
+  Skill: 5
   ToolSearch: 2
   TaskStop: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  Write: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
@@ -648,91 +655,91 @@ subagents:
     durationSec: 85
     toolCalls: 26
     modelCalls: 9
-    tokenShare: 8.8
+    tokenShare: 8.2
   - type: general-purpose
     task: Claim check group 0
     model: sonnet
     durationSec: 123
     toolCalls: 29
     modelCalls: 10
-    tokenShare: 5.5
+    tokenShare: 5.1
   - type: general-purpose
     task: Claim check group 1
     model: sonnet
     durationSec: 133
     toolCalls: 29
     modelCalls: 14
-    tokenShare: 6.5
+    tokenShare: 6
   - type: general-purpose
     task: Claim check group 2
     model: sonnet
     durationSec: 110
     toolCalls: 22
     modelCalls: 10
-    tokenShare: 4.1
+    tokenShare: 3.8
   - type: general-purpose
     task: Claim check group 3
     model: sonnet
     durationSec: 115
     toolCalls: 25
     modelCalls: 15
-    tokenShare: 6.3
+    tokenShare: 5.8
   - type: general-purpose
     task: Claim check group 4
     model: sonnet
     durationSec: 104
     toolCalls: 22
     modelCalls: 9
-    tokenShare: 3.9
+    tokenShare: 3.7
   - type: general-purpose
     task: Claim check group 5
     model: sonnet
     durationSec: 77
     toolCalls: 21
     modelCalls: 8
-    tokenShare: 3.4
+    tokenShare: 3.1
   - type: general-purpose
     task: Claim check group 6
     model: sonnet
     durationSec: 132
     toolCalls: 31
     modelCalls: 12
-    tokenShare: 6.1
+    tokenShare: 5.6
   - type: general-purpose
     task: Full check rotation pages
     model: sonnet
     durationSec: 233
     toolCalls: 60
     modelCalls: 28
-    tokenShare: 10.8
+    tokenShare: 10.1
   - type: general-purpose
     task: Standards review of diff
     model: sonnet
     durationSec: 72
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: general-purpose
     task: Spec review of diff
     model: sonnet
     durationSec: 53
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of fix commit
     model: sonnet
     durationSec: 69
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 2.8
+    tokenShare: 2.6
   - type: general-purpose
     task: Spec review of fix commit
     model: sonnet
     durationSec: 53
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
 gitBranch: claude/relaxed-einstein-7gu1v3
 entrypoint: remote_trigger
 cliVersion: 2.1.358
