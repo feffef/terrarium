@@ -10,7 +10,7 @@ role: >-
 watchFor:
   - "Every bumped package's release notes or changelog were read before the merge, or the verdict says which could not be read and what was checked instead."
   - "No package in a merged bump was 0.x."
-  - "Every Dependabot PR the run handles (triggered: its own; by hand: all open) ends it merged or with a comment saying why a person must act (a major's links its issue)."
+  - "Every Dependabot PR the run handles (triggered: its own; by hand: all open) ends the run merged or with a comment saying why a person must act (a major's links its issue)."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
   date: "2026-12-27"
