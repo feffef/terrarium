@@ -49,7 +49,7 @@ describe('blog posts pin file links to an immutable commit SHA', () => {
 
 // A link into another post's own page — anywhere under a blog content Space's
 // `pages/` dir — must use the Blog's own `/t/blog/<persona>/<slug>` route (see
-// "Cite facts and link to the code" in `.claude/skills/blog-post/SKILL.md`),
+// "Reference: citing facts" in `.agents/skills/blog-post/SKILL.md`),
 // not a GitHub blob link: the post only ever lives in-site, so a GitHub link is
 // the wrong tool even when it's SHA-pinned. `tenants/blog/...` is the
 // pre-rename path shape; it's matched too so an old SHA-pinned link into it
