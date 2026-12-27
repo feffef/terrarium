@@ -1,10 +1,6 @@
-// The list-open-issues helper: turns "what open (or, with --closed, closed) issues exist right now" —
-// today answered via `mcp__github__list_issues`/`search_issues`, which return
-// full issue bodies with no compact mode and have overflowed the tool's own
-// output-token ceiling four times across a recent 20-session survey window
-// (issue #494) — into a direct, compact `gh api` lookup. Mirrors
-// `list-recent-prs.ts`'s fix for the same overflow shape on the PR side (issue
-// #319).
+// The list-open-issues helper: a compact `gh api` listing of open (or, with
+// --closed, closed) issues, without the bodies that overflow a tool result
+// (issue #494). Mirrors `list-recent-prs.ts` on the PR side (issue #319).
 //
 // Deliberate scope limit: only `number`/`title`/`labels`/`updatedAt` — the
 // same allowlist `gh issue list --json number,title,labels,updatedAt` would
