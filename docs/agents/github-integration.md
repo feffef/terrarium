@@ -9,8 +9,9 @@ guard. [`issue-tracker.md`](./issue-tracker.md) (issues, specs, triage) and
 In a cloud session use `gh api` (REST): GraphQL-backed `gh` subcommands
 (`gh issue view`, `gh pr list`, …) 403. REST-backed ones (`gh run list`) work,
 though `gh auth status` reports a bad token. Some cloud sessions lack `gh`
-(`which gh`): `curl` `api.github.com` there. A local CLI uses `gh`, or its
-GitHub MCP server's tools if it has one.
+(`which gh`): `curl` `api.github.com` there. A local CLI writes through its
+GitHub MCP server's tools if it has one, else `gh api`: the provenance guard
+can't see `gh issue` or `gh pr` (ADR-0017). It may read with `gh`.
 
 Pass a body inline (`-f body=...`) or as `-F body=@/absolute/path` to a file
 written in an earlier Bash call; it starts with the ADR-0017 header. The

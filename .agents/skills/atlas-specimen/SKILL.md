@@ -70,7 +70,8 @@ caption, and tint).
 - **Line and hatch only.** `fill="none"` on shapes; shade with **hatching**
   (sets of thin parallel `<line>`s or a `<path>` of strokes), never solid fills.
   Stroke the ink with `stroke="currentColor"` (inherits the engraving ink);
-  `stroke-width` between `1` and `1.6`; `stroke-linecap="round"`.
+  `stroke-width` between `1` and `1.6` (hatching and fine detail finer, about
+  `0.6`–`0.9`); `stroke-linecap="round"`.
 - **Restrained tint from the signature.** You may tint **one** feature — the lamp,
   the eye, the shell's sheen — using `stroke="var(--sig-1)"` or a low-opacity
   `fill` (`fill="var(--sig-1)" fill-opacity="0.18"`). The tint warms the line; it

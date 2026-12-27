@@ -4,9 +4,9 @@
 `.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md`. Don't re-sync
 it against that generic, reinstallable template (ADR-0005).*
 
-Issues and specs live as GitHub issues. The recipes below use the `gh` CLI. In a
-cloud session its GraphQL-backed subcommands 403, so use `gh api` (REST):
-[`github-integration.md`](./github-integration.md).
+Issues and specs live as GitHub issues. The recipes below name `gh` commands;
+for the tool to run, above all to write, see
+[`github-integration.md`](./github-integration.md), "Which tool works".
 
 ## Conventions
 

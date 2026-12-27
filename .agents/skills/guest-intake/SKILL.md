@@ -33,7 +33,7 @@ header, no AI-triage disclaimer.
 
 Scan every **open** issue. For each, take the **newest activity** (its most
 recent comment, or the body if there are none) and act only when it is
-**guest-authored**:
+**guest-authored** or Trusted steering:
 
 - **A guest is a Public `authorAssociation` writing on their
   own issue**; a Public comment on anyone else's issue is ignored, since only
@@ -44,11 +44,11 @@ recent comment, or the body if there are none) and act only when it is
   carrying ADR-0017 provenance. This is the idempotency guard (same as
   `auto-triage`): once it has responded, the issue stays quiet until the guest
   writes again, so a tight loop is cheap.
-- **An `OWNER` comment _without_ an ADR-0017 marker is the owner steering** — a Trusted
-  override (ADR-0020). Obey it (e.g. "just build this" → `ready-for-agent`;
-  "reject this" → close or `ready-for-human`) and do not interview the owner.
-  A missing marker, not the `OWNER` association, marks a real owner comment,
-  because agents post as the owner (ADR-0017).
+- **A Trusted comment _without_ an ADR-0017 marker is steering** (ADR-0020).
+  Obey it (e.g. "just build this" → `ready-for-agent`; "reject this" → close or
+  `ready-for-human`) and do not interview its author. A missing marker, not the
+  association, marks a human's comment, because agents post as the owner
+  (ADR-0017).
 
 ## The bounded interview — bounded, not a relentless grilling
 

@@ -111,8 +111,7 @@ checks every factual claim against its primary source (merge diff, PR and linked
 issues, the day's commits; git alone if GitHub is unavailable) and returns claim
 · source · `ok` / `wrong` / `unverifiable`. Where a change landed follows the
 files touched, not a title or goal; human or agent follows the authorship marker
-(ADR-0017), not the login; a count follows the command that produces it. End the
-brief with the standard asks (CLAUDE.md, "Every subagent brief"). Fix every
+(ADR-0017), not the login; a count follows the command that produces it. Fix every
 `wrong` claim; keep an `unverifiable` one.
 
 Done when every listed day has a `<date>.md` whose `summary` is set, whose body
