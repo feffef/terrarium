@@ -12,8 +12,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Every session that changed the code left its log behind. It is sometimes
-    invoked late, after a reminder or a refused merge.
+    Every session that changed the code has left its log behind, checked against
+    the code host. It is sometimes invoked late, only after a reminder or a
+    refused merge forces the point.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 40 runs (11-14 to 11-17): every log is on main, timings fit the last PR merge, no human-prompted closure. session_013zxzeRCPF7mHwN6aT8t7RQ is an honest in-review log with three PRs awaiting the owner; nothing re-closes it. Step 2 look-back still unchecked. Orphan scan: 0 orphans. Idea: flag in-review logs whose PRs are all merged. Grade unchanged."
@@ -1176,27 +1177,29 @@ observations:
       run's final log commit follows its last merge by 13 to 58 seconds, and no
       work commit carrying a run's trailer is dated after its last log. 34
       issues filed by these runs exist and name the right session. No run logged
-      a human-prompted closure. Known repeats. Late git or GitHub doc reads are
-      logged as Friction in 10 of the 14 new runs. merge-pr refused twice for a
-      missing close-session in session_013zxzePBDzvg7Wt9ymcxid6 (12-26T02:07Z),
-      the guard working. Turns ending with a glassbox-curate PR open and
-      close-session not yet run were logged by session_013zxzeNiwgmMbGAcVRwpyAw
-      (12-25T08:45Z) and now session_013zxzeNwL59x6Drj341cDcG (12-26T08:46Z);
-      only two runs, so below the issue bar. That second run also updated its
-      log after a merge through log-session alone, and the Stop hook blocked the
-      turn's end until it invoked close-session. Step 2's look-back still leaves
-      no mark of its own. Last focus, whether any session ran the done check:
-      couldn't tell, since authored fields record no such call. The check
-      remains weak: the grep by session id also matches merged work commits in
-      27 of the 35 runs, so it can pass when the final log never landed. No lost
-      landing was seen. No missed invocation (none listed), no silent failure,
-      and no revert or rewrite of the Skill in two weeks. Grade stays essential.
-      No issue: nothing new, and the late reads are counted by the Friction
-      Ledger. Method: authored fields of all 35 logs read; scripts over git log
-      of origin/main and gh api; no transcripts or mechanical traces, so order
-      of calls within a turn is unverified. Idea dropped (block the Stop once on
-      a failed log landing): it adds hook behaviour and no lost landing has been
-      seen. Closure signals this run: the orphan scan ran (146 merged PRs and
-      179 issues since 12-20) and found no orphaned session; no suppressions,
-      human-prompted or rescued closures. Next focus: order of close-session
-      calls within a turn, from mechanical traces.
+      a human-prompted Session closure. Known repeats. Late git or GitHub doc
+      reads are logged as Friction in 10 of the 14 new runs. merge-pr refused
+      twice for a missing close-session in session_013zxzePBDzvg7Wt9ymcxid6
+      (12-26T02:07Z), the guard working. Turns ending with a glassbox-curate PR
+      open and close-session not yet run were logged by
+      session_013zxzeNiwgmMbGAcVRwpyAw (12-25T08:45Z) and now
+      session_013zxzeNwL59x6Drj341cDcG (12-26T08:46Z); only two runs, so below
+      the issue bar. That second run also updated its log after a merge through
+      log-session alone, and the Stop hook blocked the turn's end until it
+      invoked close-session. Step 2's look-back still leaves no mark of its own.
+      Last focus, whether any session ran the done check: couldn't tell, since
+      authored fields record no such call. The check remains weak: the grep by
+      session id also matches merged work commits in 27 of the 35 runs, so it
+      can pass when the final log never landed. No lost landing was seen. No
+      missed invocation (none listed), no silent failure, and no revert or
+      rewrite of the Skill in two weeks. Grade stays essential. No issue:
+      nothing new, and the late reads are counted by the Friction Ledger.
+      Method: authored fields of all 35 logs read; scripts over git log of
+      origin/main and gh api; no transcripts or mechanical traces, so order of
+      calls within a turn is unverified. Idea dropped (block the Stop once on a
+      failed log landing): it adds hook behaviour and no lost landing has been
+      seen. Session closure signals this run: the orphan scan ran (146 merged
+      PRs and 179 issues since 12-20) and found no orphaned session; no
+      suppressions, human-prompted or rescued Session closures. Suggest retiring
+      the watchFor item: it held in every graded run this week. Next focus:
+      order of close-session calls within a turn, from mechanical traces.

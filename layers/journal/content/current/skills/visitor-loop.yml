@@ -10,8 +10,9 @@ role: >-
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Its visitors find real faults that get fixed quickly. A few faults are filed
-    as mere ideas, and rarely something that works is reported as broken.
+    Its visitors find real faults on the sites that get fixed quickly. A few
+    faults are filed as mere ideas rather than bugs, and rarely something that
+    works is reported as broken.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQWcqG69ABe1v6X1WD, session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQsCq5g9jeQpmsULPZ: issues #3316, #3346, #3347, #3381 exist, retro comments on #3244 present, no PRs. Dispatch guide blocked 2 of 3 after 184c36f06; the third used the Skill. Idea: cap pages per section for one-page focus. Grade unchanged."

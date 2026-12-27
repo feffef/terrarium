@@ -13,9 +13,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It checks the other Skills thoroughly and publishes its grades and notes. It
-    still sometimes leaves a repeated problem unexplained, or files one before
-    checking it closely enough.
+    It checks the other Skills thoroughly and publishes clear grades and notes
+    for each. It still sometimes leaves a repeated problem without explaining
+    why, or raises an issue before checking the evidence closely enough.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzePnUYHpbwDsDER2swv and session_013zxzeS7ZJqB5FMcd5d5fza: both delivered, PRs #3360 and #3327 merged, YAML-only diffs, no revert. New minor repeat n=2: a wrong session id drafted before the write (caught via get_session). Late git/GitHub doc reads n=4. Grade unchanged."

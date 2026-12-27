@@ -13,9 +13,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It turns recurring problems into fixes and keeps its ledger current. Review
-    often finds faults in its first designs, and some problems it reported as
-    returning were doubtful.
+    It turns recurring problems into fixes and keeps a running record of each
+    one. Review often finds faults in its first designs, and some problems it
+    reported as coming back turned out to be doubtful.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQDRyvj3Vc8GUWHvBv, session_013zxzeRLqFejsZTowNzt1Lt, session_013zxzeSyRCdzfotAbmBuiPp: PRs #3300, #3328 to #3330, #3365 to #3367 merged, issues acted on, no revert. Verified repeat 3 of 3: §5.4 simple-change mismatch, filed #3397. Grade unchanged."
@@ -1260,5 +1260,6 @@ observations:
       --summary prints it. No issue: the repeats are Friction Ledger material
       and the false regressions have a fix in place. Not checked: the survey's
       ranking and the design agent's reasoning, which no log shows. The lead did
-      not re-check the auditor's sources. Next focus: the first run under the
-      new regression bar and the survey-screen trial.
+      not re-check the auditor's sources. Suggest retiring watchFor item 2: held
+      in every graded run this week. Next focus: the first run under the new
+      regression bar and the survey-screen trial.

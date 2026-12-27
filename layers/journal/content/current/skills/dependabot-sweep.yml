@@ -15,9 +15,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It merges safe updates and flags major ones for a person. It cannot yet tell
-    the update bot to stop offering a major version, and it has run twice for
-    one batch.
+    It merges safe updates and hands major ones to a person with a clear
+    explanation. It cannot yet tell the update bot to stop offering a major
+    version, and recently ran twice over one batch.
 observations:
   - date: "2026-11-18"
     note: >-

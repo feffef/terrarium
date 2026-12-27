@@ -14,9 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Its sweeps land clean fixes without losing rules. It keeps rereading many of
-    the same files, and once left a confirmed problem unfixed without recording
-    it.
+    Its sweeps land clean fixes without losing any rules or exceptions. It keeps
+    rereading many of the same files between sweeps, and once dropped a
+    confirmed fix without opening a follow-up to track it.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzePSjuKdFtiNUSC531Y, session_013zxzeQE5BDH58h5e21zafo, session_013zxzePBHiX6mZNUjPTWpWc: PRs #3368, #3331, #3301, #3302 merged, no revert; log verdict tallies correct. Verified repeat (4 runs, 11-13 to 11-16): two-commit sweep PR against §6.1, Stop hook pushes before the squash; issue #3398. Verdict miscounts in PR comments: 2. Grade unchanged."

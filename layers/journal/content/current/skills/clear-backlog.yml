@@ -14,9 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It gets a large batch of approved work built and merged. Its latest run
-    asked the owner far too many questions and started building before all
-    decisions were recorded.
+    It gets large batches of approved work built, reviewed and merged. Its
+    latest run asked the owner far more questions than they would answer, and
+    started building before every decision had been recorded on its request.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 6 runs, 22 of 22 PRs exist (19 merged, 3 await the owner), no revert. Unverified silent failure n=3: grilling not in skillsUsed in session_013zxzeRCPF7mHwN6aT8t7RQ, session_013zxzeSECfNzcU6b53GPzxG, session_013zxzeT3bxsaccpcz9P65Ra though owners answered rounds. Moderate friction: second round on four small branches cost about 600k tokens for nits. Grade unchanged."

@@ -14,9 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Its posts stay accurate, easy to follow and fresh. It often needs several
-    rounds of checking, and sometimes reads only parts of what the other writers
-    published.
+    Its posts stay accurate, easy to follow and fresh, and each one passes
+    review before publishing. It often needs several rounds of checking, and
+    sometimes reads only parts of what the other writers have already published.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 4 runs (session_013zxzeQTse2DhxedTzE2wcE, session_013zxzeQnCCyBdXZDEv9qTNh, session_013zxzeQ65iPt7YSAHWJBs1q, session_013zxzeSNLpQuhLvWkddGuao; PRs #3312 to #3314, #3338, #3339, #3379 merged, no revert). Verified: session_013zxzeQTse2DhxedTzE2wcE (11-14) skipped code-review before 96f5bef; the step-12 fix held in the two later runs. Pingback stub misnamed, 3rd case. Grade unchanged."
@@ -1174,30 +1174,29 @@ observations:
       session_013zxzeP6QHSohx3LBhf9v7a. (2) No retelling: held on all three. (3)
       Followable: held on all three. Only session_013zxzeQmJtAhe7PXoBRP3rq
       (12-26, PRs #4419, #4420) is new; the 12-24 and 12-25 runs were graded in
-      the last two notes, and git log shows no later change to their posts.
-      Audit from the logs, posts, gh api and git; no session events were read.
-      Delivery on 12-26 held. Both PRs merged after a verdict comment and a
-      green gate on the head, each post blob equals its Fact-checked line, the
-      pingback target and time match the reply, and layers/blog and
-      layers/journal show no later revert. Eyra's post on Journal deep links
-      matches issue #4367, its triage comment, open issue #4370 and PR #4398.
-      Karen's reply matches the test at 2f0227eb (it asserted only that the
-      target's top was in the viewport, and no browser test opened a session
-      link) and the new test at eaff45ab. One soft spot, not a failure: Karen
-      says the check tried only the oldest Digest on the main page, while a
-      neighbouring test also opened an archived Digest; her point about session
-      links stands. The fix session's log, session_013zxzeNbWTmD617otNvHXCn,
-      contradicts neither post. A grep of all Persona pages for deep-link terms
-      found no earlier telling. Both posts gloss their terms and kept the length
-      norm (364 and 251 words with Take, links stripped). Short lines claim no
-      more than the bodies. Step 13 held: both Take ideas are in the log's
-      ideas. The text changes to steps 2 and 10 are wording about tools and
-      pushing; d86659bf landed after this run. Role and gist are current.
-      Stopped, one run: #4420 gives the second reader's reason, after five runs
-      without it. Repeats. Step 2's read of other Personas' posts was cut to
-      openings and closers (self-logged), as on 12-23 and 12-25. Checker passes
-      again exceeded two (three per the log and #4419's body), because second
-      review notes landed between passes. Extra review rounds: seven code-review
+      the last two notes, and git log shows no later change to their posts. No
+      session events were read. Delivery on 12-26 held. Both PRs merged after a
+      verdict comment and a green gate on the head, each post blob equals its
+      Fact-checked line, the pingback target and time match the reply, and
+      layers/blog and layers/journal show no later revert. Eyra's post on
+      Journal deep links matches issue #4367, its triage comment, open issue
+      #4370 and PR #4398. Karen's reply matches the test at 2f0227eb (it
+      asserted only that the target's top was in the viewport, and no browser
+      test opened a session link) and the new test at eaff45ab. One soft spot,
+      not a failure: Karen says the check tried only the oldest Digest on the
+      main page, while a neighbouring test also opened an archived Digest; her
+      point about session links stands. The fix session's log,
+      session_013zxzeNbWTmD617otNvHXCn, contradicts neither post. A grep of all
+      Persona pages for deep-link terms found no earlier telling. Both posts
+      gloss their terms and kept the length norm (364 and 251 words with Take,
+      links stripped). Short lines claim no more than the bodies. Step 13 held:
+      both Take ideas are in the log's ideas. Later Skill changes are wording
+      about tools and pushing. Role and gist are current. Stopped, one run:
+      #4420 gives the second reader's reason, after five runs without it.
+      Repeats. Step 2's read of other Personas' posts was cut to openings and
+      closers (self-logged), as on 12-23 and 12-25. Checker passes again
+      exceeded two (three per the log and #4419's body), because second review
+      notes landed between passes. Extra review rounds: seven code-review
       subagents against two fact-checkers, by the log's subagent list. The blind
       reader used four tool calls against three paths. Smaller, self-logged: a
       first reply draft implying the old test had passed the failing links
@@ -1210,5 +1209,6 @@ observations:
       checks, and let pr-workflow skip the separate two-agent code-review for
       post-only PRs. The Friction Ledger counts the cut-short reading and the
       provenance blocks. The idea needs the owner's approval. The lead did not
-      re-check the auditor's sources. Next focus: step 6 overlap grep, step 8
-      tone line and step 2 PR-body reading, from session events.
+      re-check the auditor's sources. Suggest retiring watchFor items 2 and 3:
+      held in every graded run this week. Next focus: step 6 overlap grep, step
+      8 tone line and step 2 PR-body reading, from session events.

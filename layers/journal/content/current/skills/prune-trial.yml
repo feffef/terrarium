@@ -13,9 +13,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It tests shorter instructions and judges each trial on time. First drafts
-    often drop rules that review has to restore, and one latest trial changed a
-    rule instead of cutting.
+    It tests whether shorter instructions work as well and judges each test on
+    time. First drafts often drop rules that review has to restore, and the
+    latest test changed a rule instead of cutting.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQb8CcK1KnPAhju2GY, session_013zxzePAAjqaHMt85Ee6cxA, session_013zxzeSFVZRywvYz2rGcRzP: PRs #3315, #3342, #3380 merged, line deltas match numstat, no revert. Late ADR-0027/git-conventions read 3 of 3. Idea: write the ledger entry with proven: false until the probe passes. Grade unchanged."
@@ -1270,5 +1270,6 @@ observations:
       words than the old; a changed rule belongs to frictions-to-fixes or an
       issue. The 12-26 run shows the gap. Unchecked: what the probe briefs held,
       and how the runs filtered the Friction extract. The lead did not re-check
-      the auditor's sources. Next focus: probe brief contents and the trial
+      the auditor's sources. Suggest retiring watchFor items 1 and 3: held in
+      every graded run this week. Next focus: probe brief contents and the trial
       verdicts falling due.

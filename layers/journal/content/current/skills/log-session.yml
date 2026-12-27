@@ -13,8 +13,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Every session leaves an honest record that is published promptly. Small
-    fixes made after review are sometimes left out.
+    Every session leaves an honest record of what went wrong, published promptly
+    to the public site. Small fixes made after review are still sometimes left
+    out of those records.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 42 logs: all on main with a complete schema, PR claims match GitHub, no revert. Verified: after the 11-15 change, 7 of 19 main-session logs leave loaded rules unrated with answered: true (worst: session_013zxzeRGXYTuwyQrcDEwRpw 20 of 24, session_013zxzeT29epAaAQNqmHmeU4 18 of 24), none logged a friction. Commented on #3340. Grade unchanged."
@@ -1243,7 +1244,8 @@ observations:
       holds. Delivery held: every log is on main, landed by Stop, with
       close-session and log-session in skillsUsed; status is completed except
       one truthful partial. Of 24 pull requests the fourteen newer runs opened,
-      23 merged. The owner closed the other, which was logged. The final log
+      23 merged. The owner closed the other, which was
+      logged. The final log
       commit followed the last merge by 13 to 58 seconds where checked. No
       friction present in an earlier version of an authored log was lost, apart
       from hook-added worktree warnings. No revert commit since 12-22, and no
@@ -1256,7 +1258,7 @@ observations:
       log-session.ts output, which the Skill forbids, recurred in
       session_013zxzeRa7hkDxPdLNetAq3p, after session_013zxzeQ3xTrwdMZs3N37tSN
       and session_013zxzeNbWTmD617otNvHXCn. Role and gist are current. The
-      fourteen newer runs hold 94 of the frictions below, so the logs are not
+      fourteen newer runs hold 94 of those frictions, so the logs are not
       thinning. The interactive logs, session_013zxzePKPNmXTaq33BMiLwZ and
       session_013zxzeNwGcPRbRTCvKFaBqB, state which steps the owner asked for,
       as the summary rule requires. The 34 runs hold 216 frictions, three major

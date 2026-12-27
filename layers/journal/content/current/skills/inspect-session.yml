@@ -11,8 +11,9 @@ role: >-
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It answers questions about other sessions cheaply, mostly from their logs,
-    and the results hold up. It has had only a few uses since it was rewritten.
+    It answers questions about other sessions cheaply, mostly from their written
+    logs, and the results hold up when rechecked. It has only had a few uses
+    since its instructions were rewritten.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, run session_013zxzePH9gQTPAHjR7vCj71: subagent read the events, PR #3334 merged, no revert; 154 non-user sessions ruled out. Known: get_session cost lags a live session (0.12 against 4.22 in session_013zxzePak78Sud7pyRQMjeV). Idea: move the probe-one-session warning into step 4. Grade unchanged."

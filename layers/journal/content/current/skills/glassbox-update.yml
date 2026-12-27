@@ -12,9 +12,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    It keeps textbook pages in step with the code. Some false statements
-    survived earlier full checks, and its change summaries can miscount what was
-    flagged.
+    It keeps textbook pages in step with the code as the code changes. Some
+    false statements have survived earlier full checks, and its change summary
+    can miscount how many pages were flagged.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeRDWicEfcb8rCWFepr and session_013zxzeRchVHk3fp9wS3yUgM: PRs #3308, #3332 merged, no revert. Own read replaced code-review 2 of 2 (77 and 76 files), filed with the other simple-change cases as #3397. 11-15 is the first run after scoping fix 4767f3755: weak positive. Graded routine (scheduled runs, same two sessions)."

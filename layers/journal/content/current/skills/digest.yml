@@ -14,9 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Each finished day gets an accurate summary and old logs are tidied away.
-    First drafts often need fixes, which review catches before they are
-    published.
+    Each finished day gets an accurate summary, and older logs are tidied away
+    on schedule. First drafts often need fixes, such as a broken link, which
+    review catches before the summary is published.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQeBzhDzmSvD9thT22, session_013zxzeQwDvvHbis5TK1nUw5, session_013zxzeSgpoaGQ1bLrtX4DkU: PRs #3324, #3359, #3394 merged, Digests on main, no revert. Dispatch guide blocked the first Agent call in 2 of 3. Cadence word reached code-review in the last run. Grade unchanged."
@@ -1184,5 +1184,6 @@ observations:
       invocation. Role and gist are current. Grade stays routine. Idea dropped
       (have the script print the Blog line): new code for one broken link that
       review caught. No issue for any repeat: each cost a little time and harmed
-      no merged Digest. Next focus: the unread merge diffs and the step 6
+      no merged Digest. Suggest retiring all three watchFor items: held in every
+      graded run this week. Next focus: the unread merge diffs and the step 6
       red-main path.

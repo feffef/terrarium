@@ -12,9 +12,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Work handed to helpers reliably arrives, and nothing has been lost. Leads
-    still sometimes brief helpers before reading the guidance, or wander into a
-    helper's working folder.
+    Work handed to helper agents reliably arrives, and nothing has been lost.
+    Leads still sometimes brief helpers before reading the guidance, or wander
+    into a helper's working folder and lose their place.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 28 runs, 46 PRs on main, no stranded work, no revert. Repeats: save-handback skipped (session_013zxzeQE5BDH58h5e21zafo, session_013zxzeQDRyvj3Vc8GUWHvBv); unchecked subagent claims relayed (session_013zxzeT5pQrVtuNLAzUQRaP). Cost: session_013zxzeTChey8pdC2fuTTH7i resumed 20 agents (about 1.9M tokens). §7 not yet exercised. Grade unchanged."
@@ -1287,5 +1287,6 @@ observations:
       allowance with a ban on cd into a subagent's worktree, using git -C or
       pnpm --dir; in two runs the harness then told the lead not to return, so
       cd back was no remedy. Proposed on 12-25, not yet applied. No new issue:
-      the Friction Ledger counts these repeats and no work was lost. Next focus:
-      isolation choices and brief contents from raw events.
+      the Friction Ledger counts these repeats and no work was lost. Suggest
+      retiring the watchFor item: held in every graded run this week. Next
+      focus: isolation choices and brief contents from raw events.
