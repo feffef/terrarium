@@ -12,12 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    Its fixes hold up and it lands them without breaking any rule. Each run reads so much that few pages are left for the next one, so the same pages keep being read again.
+    Its sweeps land clean fixes without losing any rules or exceptions. It keeps
+    rereading many of the same files between sweeps, and once dropped a
+    confirmed fix without opening a follow-up to track it.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 7 runs, 10 PRs merged, no revert. Silent failures: sweep PR carries two commits in 11-13/11-14/11-15 (Stop hook pushes the first; §6.1 says one commit); 11-15 (session_013zxzeQE5BDH58h5e21zafo) saved two reviewer replies hand-condensed, not via save-handback.ts. Repeat: verdict counts miscounted in 4 of 7 runs; thin Live-file coverage 11-12, 11-15. Idea: tally-verdicts script. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzePSjuKdFtiNUSC531Y, session_013zxzeQE5BDH58h5e21zafo, session_013zxzePBHiX6mZNUjPTWpWc: PRs #3368, #3331, #3301, #3302 merged, no revert; log verdict tallies correct. Verified repeat (4 runs, 11-13 to 11-16): two-commit sweep PR against §6.1, Stop hook pushes before the squash; issue #3398. Verdict miscounts in PR comments: 2. Grade unchanged."
   - date: "2026-11-18"
@@ -1182,3 +1182,46 @@ observations:
       #4404. No issue for the dispatch-guard repeat (the Friction Ledger counts
       it) or the missing Tinkerfund line (one minor omission). Next focus:
       reviewer and checker briefs, and filing of unfixed findings.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of run
+      session_013zxzeQ2eLFUzmXJRRvn69R (12-26, PRs #4414 and #4415), graded on
+      the SKILL.md text before f25b577. Runs session_013zxzeTER623p8jadyP5wRS
+      (12-25) and session_013zxzeQeufRKUiLXVYbEFZm (12-24) were graded last time
+      and stand; their logs were re-read. No transcripts. Item 1: no Covered
+      line exists or is asked for; the owner can retire it. Item 2: the #4414
+      and #4415 diffs drop no rule, condition or exception. The Tinkerfund
+      figure count and order are now pointers to ILLUSTRATION.md, which holds
+      both; the idle definition is in survey-brief.md; the ADR-0015 rule now
+      states the lock check's narrower scope and keeps the ban. Item 3: the
+      Human-only rule edits went to #4415, not #4414. Delivery held: #4414
+      merged 12-26T04:17:05Z with a verdict comment (Reviewed 3134db4a1,
+      Own-read a468cb0c7) and a green gate on the head; its body lists four
+      WRONG findings and one dropped cut. #4415 merged 16:04Z. Issue #4413 was
+      filed needs-triage and closed the same day. Nothing on main reverts them.
+      No missed invocation: the run used the Skill. New silent failure, small,
+      n=1: the run left a CONFIRMED finding unfixed (cutting the raw-UUID
+      sentence from environment-caveats.md, because a Glass Box page cites the
+      doc for it) and filed no issue, although step 4.3 asks one for each; a
+      search found none. Code-review had in effect overturned the verdict, which
+      the Skill cannot express. Also a minor log slip: the summary says #4414
+      merged with 13 fixes; its diff has about 11 changed passages, so 13 seems
+      to include the two escalated fixes. Whether #4413 had its own checker
+      verdict cannot be told. Repeats: the skip list still leaves little to
+      rotate to. Of the 60 files the 12-24 and 12-25 subagents read, the 12-26
+      run's subagents (checkers and code-review included) read 31 again, 18 with
+      no commit since 12-24T04:00Z. The fix for #4404 (1b28ae2d9, db74a87c6,
+      12-26 23:26Z) only rewords what the list pools and is untested. A
+      same-command PR or issue body was blocked by the provenance guard again
+      (also 12-24, and earlier notes' 12-18 and 12-20). The dispatch-guard
+      denial of 12-23 and 12-25 did not recur: the 12-26 log records
+      dispatch-subagents read before the briefs. The 12-24 Tinkerfund clock
+      ruling is still unapplied. Role and gist read current. Verdict: delivery
+      clean apart from the unfiled cut; grade stays routine. Idea dropped (check
+      for citing pages before confirming a cut): one case, which code-review
+      caught. No issue: the unfiled finding is a first case with no damaged
+      document. The repeats stay unfiled: the Friction Ledger counts the guard
+      blocks and the skip-list fix is untested. Lead re-checked the unfiled cut
+      in #4414's body; the rest rests on the auditor. Suggest retiring watchFor
+      items 2 and 3 too: held in every graded run this week. Next focus:
+      reviewer and checker briefs and verdict reasoning.

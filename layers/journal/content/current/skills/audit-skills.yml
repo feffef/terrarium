@@ -4,22 +4,19 @@ importance: routine
 gist: Checks our own Skills against what they promise, and keeps the Skill Inventory in line with that evidence.
 role: >-
   A self-improvement Skill. Checks that our own Skills fire when they should and
-  deliver what they promise, even without frictions; records what it
-  finds and files an issue once a problem clearly persists, left damage to repair
-  or hid a skipped check, never editing a Skill. Keeps the Skill Inventory's
-  grades in line with usage as a by-product, self-merging those edits (ADR-0015).
+  deliver what they promise. Files an issue only for a problem that persists,
+  left damage or hid a skipped check; never edits a Skill. Keeps Inventory
+  grades in line with usage, self-merging those edits (ADR-0015).
 watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that clears step 4's bar has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It reliably records its notes, costs and issues. It still sometimes gives no
-    reason for leaving a repeated fault without an issue, and records only some
-    of its ideas where later runs can find them.
+    It checks the other Skills thoroughly and publishes clear grades and notes
+    for each. It still sometimes leaves a repeated problem without explaining
+    why, or raises an issue before checking the evidence closely enough.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 7 runs, all Inventory PRs merged (#2989 to #3327). Known repeat: session_013zxzeTKpnXCQm75L92QGhL (11-12, PR #3122) used its own read instead of code-review on 22 data files, disclosed. New repeat (n=3): 11-12, 11-14, 11-15 read git/github docs after the first gh call, hook caught it. Idea: name those docs in step 1. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzePnUYHpbwDsDER2swv and session_013zxzeS7ZJqB5FMcd5d5fza: both delivered, PRs #3360 and #3327 merged, YAML-only diffs, no revert. New minor repeat n=2: a wrong session id drafted before the write (caught via get_session). Late git/GitHub doc reads n=4. Grade unchanged."
   - date: "2026-11-18"
@@ -1158,3 +1155,46 @@ observations:
       untouched. Lead verified the frictions-to-fixes case and filed #4403; the
       other cases are unverified. No issue for the grade review: the Friction
       Ledger counts it. Next focus: ideas in notes against the log's list.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) held; item 2 (every finding that clears step 4's bar has an
+      issue, or the note says why not) failed, narrowly. New run audited:
+      session_013zxzeSKf5TcY4sGMriTZMm (12-26, PR #4405).
+      session_013zxzeNhgYPzbppfcBdvRnG (12-25) is covered by the previous note.
+      The run started after the plain rewrite (#4388) and before the stricter
+      filing bar (#4439, merged 12-27), so it is graded on the text between
+      them; the new bar is untested. Delivery held. #4405 merged 12-26T01:04:48Z
+      as 573823818 with 26 files, 16 Inventory entries and ten Routine files,
+      after a green gate comment and a verdict naming the head. A script found
+      16 notes of 442 to 494 words, each with a Next focus line, and 16
+      summaries. #4403 and #4404 were filed and a correction posted on #4400;
+      the source confirms the shelf link it names. The silent failure in the
+      previous note did not recur: the log holds an idea for each of 14 checked
+      Skills, and the two dropped ones (clear-backlog, inspect-session) have
+      their reason in the note. No later commit reverted the run's work. Item 1:
+      the sampled notes rest on git, GitHub or log fields, or say what stayed
+      unread. Not every sentence was checked. Item 2: the close-session note
+      gives no reason for leaving its merge refusal and look-back repeats
+      unfiled, and the glassbox-update note none for its late doc read and
+      review defects. #4403 is open and parked until the Prune Trial is judged;
+      its triage comment already names both. Repeat, a finding that reached an
+      issue on too little checking: #4404 listed as "Verified" about a dozen
+      live files that the two earlier runs had not read. Triage showed several
+      of them can never appear in the log field the run counted, and the issue
+      closed as not planned. Its 37-of-38 overlap with the skip list held.
+      Earlier cases: #4260 (12-22 run), #4300 (12-23) and #4338 (12-24). Other
+      repeats, both disclosed by the run: most subagent findings were neither
+      source-checked nor marked unverified (also 12-25), and Skills without a
+      behaviour check were graded from mention snippets (fourth run; the
+      Friction Ledger counts it and the trial watches it). No missed invocation
+      is possible. Gist is current. The role, rewritten by #4439, is 62 words
+      against a limit of about 50. Grade stays routine. The role is shortened in
+      this run. Idea: in brief.md, say that before a finding counts what is
+      absent from a log field, the auditor reads the script that fills the
+      field. It would have caught the #4404 error. The trial covers brief.md, so
+      it needs the owner's waiver or must wait for the verdict. Why no new
+      issue: #4403 already covers the unexplained repeats; the under-checked
+      filing and skipped source checks predate the stricter bar in #4439, which
+      no run has used; the Friction Ledger counts the skipped grade review. Next
+      focus: cost rows, the orphan scan claim and the first run under #4439.

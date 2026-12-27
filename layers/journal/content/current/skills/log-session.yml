@@ -11,13 +11,12 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    Every session's record arrived and missed nothing important. Its example
-    wording gets copied into records where it is not true.
+    Every session leaves an honest record of what went wrong, published promptly
+    to the public site. Small fixes made after review are still sometimes left
+    out of those records.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 10 logs landed, 17 PRs merged. Unverified defect: main-session loaded rules left unrated while every ruleUse says answered: true (RGXY 24 loaded/4 rated; PNLU 22/9; PxNr 16/4; PAAj 10/4; Q65i 17/4; Pak7 18/13); unrated were via hint in RGXY, Pak7; whether --pending lists hint loads unchecked. Earlier pattern #2607, #2645 (both closed). No friction logged. Idea: compute answered from coverage. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, 42 logs: all on main with a complete schema, PR claims match GitHub, no revert. Verified: after the 11-15 change, 7 of 19 main-session logs leave loaded rules unrated with answered: true (worst: session_013zxzeRGXYTuwyQrcDEwRpw 20 of 24, session_013zxzeT29epAaAQNqmHmeU4 18 of 24), none logged a friction. Commented on #3340. Grade unchanged."
   - date: "2026-11-18"
@@ -1221,3 +1220,53 @@ observations:
       no real Skill's job. It is a change to one line and needs no new
       instruction. No issue: new and harmless beyond wording. Next focus:
       session kind against transcripts.
+  - date: "2026-12-27"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, very narrowly; only small review follow-ups are missing. Audit of
+      34 runs from session_013zxzePPqH1zD7psU4VFRws (12-24T02:06Z) to
+      session_013zxzeQQR2GgN3pNFLakT6p (12-27T00:15Z), against origin/main
+      17d6ecd9, plus one non-user. Goals, summaries and frictions of all were
+      read; no transcripts. GitHub was checked for the pull requests of the
+      fourteen runs after session_013zxzeR369dWzQJiGLd4P8y. The misses:
+      session_013zxzeQQR2GgN3pNFLakT6p logs the broken Blog link but not the
+      awkward word fixed in the same commit (950b22ba7);
+      session_013zxzeSKf5TcY4sGMriTZMm omits the summaries review had it make
+      plainer (92f3df28f); session_013zxzeNwGcPRbRTCvKFaBqB has one general
+      review friction whose examples leave out the fixes on #4433, #4438 and
+      #4440. None changed an outcome or would add a root cause to the Friction
+      Ledger. The only failed safety-gate runs found since 12-26 were on the
+      mermaid Dependabot branch, which no run authored, so no red gate was left
+      out; failures of local gate runs cannot be seen from GitHub. The other
+      runs with pull requests record their catches, including the closed lesson
+      #4417, graded major, and the thirteen frictions of
+      session_013zxzePKPNmXTaq33BMiLwZ. The 12-24 wording fix (a85deba0) largely
+      holds. Delivery held: every log is on main, landed by Stop, with
+      close-session and log-session in skillsUsed; status is completed except
+      one truthful partial. Of 24 pull requests the fourteen newer runs opened,
+      23 merged. The owner closed the other, which was logged. The final log
+      commit followed the last merge by 13 to 58 seconds where checked. No
+      friction present in an earlier version of an authored log was lost, apart
+      from hook-added worktree warnings. No revert commit since 12-22, and no
+      change to this Skill since a85deba0. No silent failure, no new finding and
+      no missed invocation: session_013zxzePGxXeTrasGAcyQnHb has a complete log
+      and lists this SKILL.md in docsRead. Repeats: the example goal's "Weekly"
+      wording appears on a daily run (session_013zxzeNwL59x6Drj341cDcG, "Weekly
+      Glass Box guide curation"), after session_013zxzeP9qAJd2yZYH4ToRn8 and
+      other audit-skills runs; the example is unchanged. Filtering
+      log-session.ts output, which the Skill forbids, recurred in
+      session_013zxzeRa7hkDxPdLNetAq3p, after session_013zxzeQ3xTrwdMZs3N37tSN
+      and session_013zxzeNbWTmD617otNvHXCn. Role and gist are current. The
+      fourteen newer runs hold 94 of the 216 frictions counted here, so the logs
+      are not thinning. The interactive logs, session_013zxzePKPNmXTaq33BMiLwZ
+      and session_013zxzeNwGcPRbRTCvKFaBqB, state which steps the owner asked
+      for, as the summary rule requires. The 34 runs hold 216 frictions, three
+      major and none worse; none of the major ones is about this Skill. Session
+      kind agrees with entrypoint and summary in the new logs, but human prompts
+      could not be checked: this audit had no transcript tool. Grade stays
+      essential. Idea: replace the example goal at SKILL.md line 99 with one
+      that states no cadence and is no real Skill's job, a one-line change with
+      no new instruction. No issue: harmless beyond wording, and the omissions
+      are small. The idea is kept. The lead did not re-check the auditor's
+      sources. Next focus: session kind and local gate failures against
+      transcripts.

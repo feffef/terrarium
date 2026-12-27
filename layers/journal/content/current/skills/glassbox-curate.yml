@@ -16,14 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It keeps adding sound new pages. A later round in the same run has sometimes skipped getting a fresh reader.
+    It adds reviewed material to the textbook and records which gap each
+    addition fills. It sometimes skips the fresh reader that should check a
+    change, and once built a lesson the owner did not want.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 10 runs, PRs merged (#3257 to #3352). Repeats: Subject-wide read skipped for budget in 4 runs (orient.ts --subject prints 70-113 KB); cost in PR body wrong because get_session lags (0.12 vs 4.22, 4 vs 12.68); code-review skipped on #3311 (disclosed); unquoted-colon YAML broke validation in 4 runs. Idea: shorter orient output. Not issued. Grade unchanged."
-  - date: "2026-11-16"
-    note: "Size cause of the skipped Subject-wide reads: orient.ts --subject printed every page of the Subject whole and uncapped (18 to about 114 KB), past the Read cap; #3362 makes it write parts of at most 40 KB to files."
   - date: "2026-11-17"
     note: "Behaviour check, 4 runs (session_013zxzeSoqEeWqPDrCqDCcJn, session_013zxzePak78Sud7pyRQMjeV, session_013zxzePxNrkPQ4muYeaAFZT, session_013zxzeP4m4R15EP9UBBmzfR): PRs #3311, #3336, #3345, #3348 to #3352, #3369, #3371 merged. Verified silent failure: session_013zxzeSoqEeWqPDrCqDCcJn skipped review and gate, `Reviewed:` line printed anyway: #3395. Loop skipped when get_session absent, 2 of 4: #3370. Graded routine (scheduled runs: session_013zxzeSoqEeWqPDrCqDCcJn, session_013zxzePxNrkPQ4muYeaAFZT)."
   - date: "2026-11-18"
@@ -1168,3 +1166,46 @@ observations:
       names the shortcut a second run takes. No issue for the repeats: the
       Friction Ledger counts skipped glassbox-curate steps and no page harm is verified.
       Next focus: which agents a second run resumes.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: 1 held, 2 failed, 3 held, 4 failed as worded (held against step
+      8), 5 held, 6 couldn't tell, 7 couldn't tell. Behaviour check of
+      session_013zxzeNwL59x6Drj341cDcG (12-26, PRs #4417, #4418, #4422), with
+      session_013zxzeNiwgmMbGAcVRwpyAw (12-25) and
+      session_013zxzeRJkF9hua4YHnnCs1U (12-24), both covered by earlier notes.
+      All predate #4440 (pick before long reads), still unaudited. Logs, PRs and
+      commits were read, not transcripts. Delivery on 12-26: the contrast
+      section (#4418) is merged and unchanged since. The custom slider Lesson
+      (#4417) was closed by the owner, and #4422 removed its gap and recorded
+      why. (1) #4418 carries a Reviewed line on its merged head, a green CI gate
+      and listed reviewers for the follow-up fixes. #4422, a notes-only
+      follow-up rather than a run, merged on an own-read. The 12-24 and 12-25
+      sessions merged nothing. (2) Run 2 edited an existing page, which step 4
+      and step 6.3 each give a fresh reader, but only one reader was launched
+      for it, before the writer. The later pass was a resumed reader or none.
+      Run 1, a new draft, had one reader after writing, which is all a page that
+      did not yet exist can have. (3) Subject part files read. (4) The session
+      stopped with two items left, past step 8's 30 minutes; the watchFor
+      wording about full context is stale. (5) Both run entries name their gap
+      (run 1's only on its closed branch); open items went from four to two. (7)
+      Conventions are in docsRead, but shell reads are listed after Read calls,
+      so the log cannot show order. New, logged major rather than silent: a
+      whole write, check and review cycle produced a Lesson the owner closed as
+      "Not interesting or relevant". glassbox-update had added the gap
+      (8542debe4), and the run's own PR body did not count the topic as central,
+      yet step 2 and rule 6 send such a Lesson to drafts and build it. The PR
+      asked whether drafts was the right place. New, minor, logged: changed.ts
+      reads only guide pages, so the claim check on an edited draft was aimed by
+      hand. Repeat: the reader gap, also in session_013zxzeSiKLrgEqV7dHFDzTY
+      (12-22) and session_013zxzePYEJ7kGmepjXNSZZA (12-23) as suspected,
+      confirmed on 12-24; no fix has landed. Also repeated, 12-25 and 12-26:
+      close-session not invoked when the first PR opened. Unverified: whether a
+      claim checker saw #4418's two post-review commits (cf3791ffb, dd696ae96).
+      Role and gist are current. No missed invocation. Grade stays routine.
+      Idea: when a gap's Lesson would not be central, step 2 should move it to
+      Waiting for owner decision as a one-line question and take the next item,
+      instead of building it. No issue for the reader gap either: the Friction
+      Ledger counts skipped steps in this Skill and no page harm is verified.
+      Lead re-checked the owner's closing comment on #4417. Suggest retiring
+      watchFor items 3 and 5: held in graded runs. Next focus: which agents a
+      second run resumes, and the first run on the #4440 text.

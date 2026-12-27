@@ -1,13 +1,5 @@
 name: frictions-to-fixes
 runs:
-  - session: session_013zxzeR67EGdvDDNgGomDr6
-    startedAt: 2026-11-25T02:07:15Z
-    durationSeconds: 1474
-    inputTokens: 443
-    outputTokens: 89005
-    cacheReadTokens: 25344881
-    cacheWriteTokens: 575353
-    costUsd: 5.1128711
   - session: session_013zxzePHUnDuN2sgW4ghamU
     startedAt: 2026-11-26T02:07:06Z
     durationSeconds: 1498
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 32019736
     cacheWriteTokens: 1258525
     costUsd: 8.008865415
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    startedAt: 2026-12-26T02:07:00Z
+    durationSeconds: 2406
+    inputTokens: 404
+    outputTokens: 136054
+    cacheReadTokens: 26611052
+    cacheWriteTokens: 1249378
+    costUsd: 7.4581877

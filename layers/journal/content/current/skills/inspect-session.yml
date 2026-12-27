@@ -9,13 +9,12 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    Past uses got answers without loading whole transcripts. The newly rewritten
-    instructions have not yet been used, so their effect is unknown.
+    It answers questions about other sessions cheaply, mostly from their written
+    logs, and the results hold up when rechecked. It has only had a few uses
+    since its instructions were rewritten.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 8 runs, no miss among the listed non-users (162 in the data file), PRs #3160, #3162, #3334 merged. The send_message mis-inference was fixed by 966cfc7af (11-11); no later repeat. Idea: note cost_usd lags a live session (glassbox-curate misreported 0.12 vs 4.22). Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, run session_013zxzePH9gQTPAHjR7vCj71: subagent read the events, PR #3334 merged, no revert; 154 non-user sessions ruled out. Known: get_session cost lags a live session (0.12 against 4.22 in session_013zxzePak78Sud7pyRQMjeV). Idea: move the probe-one-session warning into step 4. Grade unchanged."
   - date: "2026-11-18"
@@ -253,3 +252,48 @@ observations:
       there is no new evidence in either direction. Idea dropped: recording
       subagent event counts adds a derived field. No issue: nothing failed.
       Next focus: the first run of the rewritten text.
+  - date: "2026-12-27"
+    note: >-
+      Behaviour check of the three runs in the three-day window. No Watch for
+      section. No silent failure and no missed invocation. Two are the first
+      runs on the plain rewrite (d60060178, PR 4366):
+      session_013zxzeNwGcPRbRTCvKFaBqB (12-26, clear-backlog) and
+      session_013zxzePKPNmXTaq33BMiLwZ (12-26, interactive cost comparison). The
+      third, session_013zxzeT7NvmFbN1NGqZ7hAe (12-24), is on the old text and
+      was already covered by the 12-24, 12-25 and 12-26 notes, with the same
+      clean verdict. Delivery, session_013zxzeNwGcPRbRTCvKFaBqB: the parent made
+      no list_events or get_event call and dispatched "Verify builder
+      instruction in session" (Haiku, 28 tool calls, 1014 s). Its comment on
+      #4407 quotes the 13:35, 13:46 and 13:49 exchanges from another session's
+      events and overturns the logged account: the builder had been told to try
+      a fix first. PR 4441 merged the ledger correction, and the entry on main
+      shows the occurrence moved. The events were not re-read, so the quoted
+      times and words are unverified. That session ran about four hours and
+      these events are early in it, which step 4 would send to a full read, yet
+      only one subagent is logged for it and no range fetchers. How it got there
+      is unknown, since a log keeps only a subagent's tool count. Delivery,
+      session_013zxzePKPNmXTaq33BMiLwZ: it loaded the Skill "to learn how
+      session cost can be read", which the description covers, and filed #4435
+      with a baseline table. Cost matches get_session for two rows rechecked
+      (12-23 $1.99, 12-26 $1.62), and duration, model calls and subagent counts
+      match all four session logs. Its subagents read SKILL.md; whether any read
+      events is unverified. Non-users: all 76 listed logs were scanned by script
+      for session tools, SKILL.md reads and subagent tasks. None has list_events
+      or get_event in its parent counts. One candidate,
+      session_013zxzeSPo8VCjABn1mqeMP9 (Dependabot sweep), asked what a parallel
+      run had done and answered from list_sessions, get_session and GitHub,
+      never reaching events, so the Skill's case did not arise. The other
+      get_session hits are audit or owner-checklist sessions, targets
+      unverified. Subagent calls are invisible to the scan. Previous focus, the
+      first run of the rewritten text, is therefore met, though only from logs
+      and posted output: this auditor read no raw events, so paging, cursor
+      handling and the flatten and search scripts remain unobserved.
+      Persistence: no commit on the Skill folder or its trial file since the
+      rewrite merged, and no revert of either delivered result. Prune Trial
+      (.agents/prune-trials/2026-12-24-inspect-session-skill.yml): first
+      evidence, two uses, neither logging a Friction tied to cut text. Role and
+      gist read current against the rewritten SKILL.md. Grade stays specialist:
+      the case arose twice and the Skill served it, which is what specialist
+      describes. Idea dropped (name a model for the partial read): one slow
+      dispatch, cause unverified. Next focus: raw events, paging and whether the
+      flatten and search scripts run.

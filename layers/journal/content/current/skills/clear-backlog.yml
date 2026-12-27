@@ -12,13 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It delivers what the owner picks and holds back anything a person must
-    merge. Its helpers that write the changes have twice settled a choice that belonged to the owner.
+    It gets large batches of approved work built, reviewed and merged. Its
+    latest run asked the owner far more questions than they would answer, and
+    started building before every decision had been recorded on its request.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 10 runs; delivery confirmed for 3, spot-checked others. Repeats: picks relayed unverified (session_013zxzeT5pQrVtuNLAzUQRaP, owner caught); partial grilling answers proceeded on guesses (session_013zxzeP5Vhec86YSiybqM8g); close-session not re-invoked after merge in 2 runs (Stop hook caught); worktree left open (session_013zxzeR3mLZWKT2R7LWmtqf, tracked #3229). Idea: mechanical VERIFY/Q gate in run-summary.ts --triage. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, 6 runs, 22 of 22 PRs exist (19 merged, 3 await the owner), no revert. Unverified silent failure n=3: grilling not in skillsUsed in session_013zxzeRCPF7mHwN6aT8t7RQ, session_013zxzeSECfNzcU6b53GPzxG, session_013zxzeT3bxsaccpcz9P65Ra though owners answered rounds. Moderate friction: second round on four small branches cost about 600k tokens for nits. Grade unchanged."
   - date: "2026-11-18"
@@ -1128,3 +1127,47 @@ observations:
       dropped: saving report lines adds a file and a step for one watch item. No
       issue for the repeats: the Friction Ledger counts them. Next focus: report
       text from events and worktree state.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held on seven PRs and unsettled on one, 3
+      held. Behaviour check of one new interactive run,
+      session_013zxzeNwGcPRbRTCvKFaBqB (12-26, 14 issues, PRs #4432 to #4434,
+      #4436 to #4438, #4440 and #4441). session_013zxzeNbWTmD617otNvHXCn and
+      session_013zxzeT7NvmFbN1NGqZ7hAe were already covered; only their authored
+      fields were reread. All eight PRs are merged; ten issues closed as
+      completed, #4404 and #4407 as not planned, #4403 and #4428 open and
+      ready-for-human. Item 1: couldn't tell, as no log keeps the report text
+      and this audit had no session-event tool; issue states match the log. Item
+      2: the #4424 decision says "other rows and the Cart leave Upcoming
+      Campaigns out", but #4437 still lets the category row and the Cart
+      fallback list them. "Other rows" can be read either way, and the PR
+      disclosed it as a judgement call. The other PRs match the decision
+      comments or, for the sampled looks, the log. Item 3: held; all issues are
+      the owner's, review stopped at round 2, and #4438 and #4440 waited, then
+      merged under the owner login at 23:55Z. New: the single grilling broke
+      down. It put 31 questions, the owner refused to answer them and an Opus
+      agent settled most (logged major). Section 2 steps were also skipped (both
+      logged minor): the grilling Skill was never called or read, and #4395,
+      #4396 and #4423 were labelled ready-for-agent only at 23:50:17 to
+      23:50:19Z, after merge-pr.ts had refused two PRs, with no decision comment
+      on any of the three. What held: builders were resumed with no plain-Agent
+      builder fallback (#4360); round 2 ran on the three branches whose fixes
+      changed more than ten lines; the log summary has a line per merged branch
+      with open calls, so the 12-25 finding did not recur; retro replies are in
+      the Frictions. Not a finding, unverified as a breach: the run merged #4433
+      and #4434, which change Skill and agent-doc wording, where earlier runs
+      often left such wording to the owner. The session log first reached main
+      at 23:55:30Z, after six agent merges (first 23:49:51Z), the known limit of
+      the close-session guard. Repeats: progress reminders against the no-text
+      waiting rule, and provenance-guard refusals of body files (both also in
+      session_013zxzeNbWTmD617otNvHXCn). No missed invocation. No revert of the
+      run's PRs seen on main. Role and gist read current. Decision comments
+      record the picks, apart from the three sampled issues and #4408, which
+      triage found ready to build. Grade stays specialist: owner-run backlog
+      passes, with no evidence to move it. Idea: ask one numbered question per
+      issue, with its follow-ups listed as stated defaults the owner can
+      override. No issue: the grilling and skipped-step findings are first
+      cases, verified by the lead against the session log and label events; the
+      repeats are two runs or a known limit. Suggest retiring watchFor item 3:
+      held in every graded run this week. Next focus: report text, worktree
+      cleanup and the builder briefs behind #4437.
