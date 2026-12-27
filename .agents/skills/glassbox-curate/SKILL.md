@@ -59,8 +59,8 @@ The only thing that decides the mode is whether the invocation has an argument.
    or a move between Subjects, a change to this Skill, the `glassbox-lesson`
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
-   Write a Lesson that isn't central (it goes in drafts) only if the owner asked
-   for or confirmed it.
+   Write a new Lesson that isn't central (it goes in drafts) only if the owner
+   asked for or confirmed it.
 7. Every run does every step that applies to its change; a small change skips
    none. Only two lanes skip anything, one step each. A rename or move-only run skips the writer and records
    `writer: "no: rename-only"`; it owes a word-level diff showing only link
