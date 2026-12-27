@@ -1,0 +1,12 @@
+name: clear-backlog-grilling-question-flood
+surface: safe
+summary: Clear-backlog put so many questions to the owner that they refused to answer and had an agent sort out which ones needed them.
+cause: "clear-backlog SKILL.md section 2 puts each issue's key question and follow-ups into one grilling list with no filter for what only the owner can decide, so a large backlog yields dozens of questions (31 for 14 issues). Signals: 'refused to answer', 'N questions', 'decide what needs input'."
+status: tracked
+ref: "Issue #4446"
+occurrences:
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: major
+    description: "clear-backlog grilling produced 31 questions; the owner refused to answer them and had an agent decide what needed input."
+    solution: "clear-backlog section 2: have triage mark which questions only the owner can answer, ask those, and list the rest as decided."

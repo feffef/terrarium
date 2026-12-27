@@ -1,7 +1,7 @@
 name: followup-review-overcost
 surface: safe
 summary: pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found.
-cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches."
+cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc)."
 status: open
 related:
   - entry: prepush-gate-review-skipped
@@ -101,3 +101,13 @@ occurrences:
     severity: minor
     description: "A one-page Digest with file moves took three subagents, about 320k tokens."
     solution: "Let a Digest page's fact-check count as its spec review."
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: nit
+    description: "Retro: re-check rounds after nit-only fixes found nothing on two branches, each costing a reviewer resume."
+    solution: "clear-backlog section 3 step 3: weigh skipping the re-check when fixes change no behaviour and nothing was refused."
+  - session: session_013zxzeQQR2GgN3pNFLakT6p
+    date: "2026-12-27"
+    severity: minor
+    description: "A one-page Digest with file moves took three subagents, about 300k tokens."
+    solution: "Let a fact-checked Digest-and-archive diff take one combined reviewer (owner's approval needed)."

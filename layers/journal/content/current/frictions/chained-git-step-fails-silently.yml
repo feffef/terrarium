@@ -43,3 +43,18 @@ occurrences:
     severity: nit
     description: "Wrote temporary rewrite scripts in the repo root instead of the scratchpad, and chained git commit with other steps."
     solution: "Follow CLAUDE.md scratch placement and git-conventions one-command-per-call."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "Chained git add with commit, and test runs with commit and push, against git-conventions' Keep git apart rule"
+    solution: "Run each state-changing git command in its own call, after reading the test result"
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: nit
+    description: "Committed, pushed and ran git in chained commands, against git-conventions' one state-changing git command per call."
+    solution: "One call per git command; a guard or hint on chained commit and push would have caught it."
+  - session: session_013zxzeQQR2GgN3pNFLakT6p
+    date: "2026-12-27"
+    severity: nit
+    description: "Chained a file edit with git add in one call, against git-conventions' one state-changing command per call."
+    solution: "Give each git state change its own call."

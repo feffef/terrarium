@@ -33,3 +33,8 @@ occurrences:
     severity: nit
     description: "blog-post step 2: read only the newest post of each Persona before picking topics, not the newest three."
     solution: "Run the step's listing command and open all the files it names."
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: nit
+    description: "blog-post step 2: read only the openings and closers of other Personas' newest posts, not the whole posts."
+    solution: "Read them whole."

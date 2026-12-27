@@ -22,41 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: nit
-    description: "A gh api call with a body file given by a shell variable was blocked by the provenance guard; I retried with literal paths, one call per issue."
-    solution: "The Skill's issue step could show the literal-path form of the call."
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: nit
-    description: "The review-call sha guard denied my first code-review call, and the provenance guard denied a $VAR body path; each cost one retry."
-    solution: "Paste verdict-line --review-call output whole, and write body paths literally; both are in docs but easy to skip."
-  - session: session_013zxzeNbg9EsVpfUMQ1eJnR
-    date: "2026-12-12"
-    severity: nit
-    description: "Wrote the PR verdict file in the same Bash call as gh api, and chained sleep with a check; the provenance guard and the sleep block each refused once."
-    solution: "audit-docs could point to github-integration.md's rule that the body file is written in an earlier call."
-  - session: session_013zxzeQ2NxVUMSmQtY936zE
-    date: "2026-12-12"
-    severity: nit
-    description: "First gh api PR create used a body file written in the same command, and the verdict post likewise; the provenance guard blocked both."
-    solution: "Write the body file with Write first, then run gh api alone; github-integration.md says so but I read it after."
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: nit
-    description: "The ADR-0017 guard blocked a verdict comment whose body held a shell variable for the sha; I had to fetch the sha in a separate call and paste it inline."
-    solution: "Document in pr-workflow.md step 4 to get the sha first, then post with a literal body."
-  - session: session_013zxzeQbaVUGoYEz1G3rTm7
-    date: "2026-12-12"
-    severity: nit
-    description: "code-review call without the head sha was blocked, then a gh api body file written in the same command was blocked."
-    solution: "Paste verdict-line --review-call args whole; write body files in an earlier call."
-  - session: session_013zxzePXuTRXJbnFN7wYduC
-    date: "2026-12-12"
-    severity: nit
-    description: "First verdict comment command built the body from a shell variable; the provenance guard blocked it and I redid it with an inline body."
-    solution: "The dependabot-sweep skill could say to paste the Reviewed line inline, not via command substitution."
   - session: session_013zxzeNaVCHngbE318pNXby
     date: "2026-12-13"
     severity: minor
@@ -422,3 +387,48 @@ occurrences:
     severity: nit
     description: "Posted the verdict with a heredoc and gh api in one command; the provenance guard refused it."
     solution: "Write the body with the Write tool first."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "Provenance guard refused gh api -F body=@$S/file; a shell variable in the body path cannot be read."
+    solution: "Write the literal absolute path."
+  - session: session_013zxzeQ2eLFUzmXJRRvn69R
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard refused two gh api issue posts whose body file the same Bash command was meant to create."
+    solution: "Write the body with the Write tool first, as github-integration.md already says."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "gh api writes blocked twice by the provenance guard: body path through a shell variable, then a body file written in the same command"
+    solution: "Write the body with the Write tool, then run gh api alone with a literal absolute path"
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: nit
+    description: "A PR command that wrote its body file in the same step was blocked twice by the provenance guard."
+    solution: "Write the body with the Write tool first, then run gh api alone."
+  - session: session_013zxzeT2fANGbWBfug5c7MF
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard blocked the first issue-creating command, which built titles and body paths from shell variables."
+    solution: "github-integration.md already asks for literal absolute paths; one literal gh api call per issue."
+  - session: session_013zxzeSRiDVfEdqdm48h7U1
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard denied two writes: a body file created in the same command, and a bare Dependabot command without the header."
+    solution: "Write body files in an earlier call and start every body with the header, as github-integration.md says."
+  - session: session_013zxzeRa7hkDxPdLNetAq3p
+    date: "2026-12-26"
+    severity: nit
+    description: "A gh api issue post with the body path in a shell variable was refused by the provenance guard; both posts were redone with a literal path."
+    solution: "Write the literal absolute path from the start, as github-integration.md says; the Skill step could say so."
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: minor
+    description: "Provenance guard blocked whole commands three times: a shell helper for gh api, and a body file written in the same command."
+    solution: "Write bodies with Write first and call gh api literally, as the guard message says."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard refused an issue body passed through a shell variable path."
+    solution: "Use a literal absolute path for -F body=@."

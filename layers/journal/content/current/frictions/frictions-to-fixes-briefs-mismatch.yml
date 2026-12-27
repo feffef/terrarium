@@ -115,3 +115,8 @@ occurrences:
     severity: minor
     description: "survey-brief.md section 4 calls the dropped-design note the last column of --summary, and step 3.3 asks to confirm more labels than a run can"
     solution: "Name the note column and limit confirmation to ranked candidates"
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: minor
+    description: "Survey brief asks to confirm and rank about 75 candidates, more than one run can do; only some were confirmed."
+    solution: "Bound confirmation to candidates the run could pick."

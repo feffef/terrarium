@@ -79,3 +79,8 @@ occurrences:
     severity: moderate
     description: "Karen reply took four checker passes and two review rounds, as each fix or rewording needed a new blob sign-off."
     solution: "Gloss and source-check the whole draft before the first review and checker dispatch."
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: minor
+    description: "The fact-checker ran three times against the blog-post goal of two, because review fixes landed between passes."
+    solution: "Collect the second code-review's notes before the first fact-check dispatch."

@@ -1,0 +1,12 @@
+name: glassbox-lesson-rejected-after-build
+surface: safe
+summary: A whole lesson was written, checked and reviewed before the owner closed it as not interesting or relevant.
+cause: "A glassbox-curate run takes a gap that needs a new Lesson and runs the whole write, check and review cycle before the owner is asked whether the topic is wanted (rule 6 only holds the PR for their merge). Signals: 'closed as not interesting or relevant', a new Lesson PR closed unmerged, a gap only one Tenant uses."
+status: tracked
+ref: "Issue #4447"
+occurrences:
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: major
+    description: "A full write, check and review cycle went into a lesson the owner closed as not interesting or relevant."
+    solution: "For a gap one tenant alone uses, ask the owner under Waiting for owner decision before writing a Lesson."

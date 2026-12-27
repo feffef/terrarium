@@ -16,3 +16,8 @@ occurrences:
     severity: moderate
     description: "Review found defects in the Journal build: stale component header, a false e2e comment, a non-guarding test, a tooltip lingering over its neighbour."
     solution: "Caught before landing; each was fixed and re-checked."
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: minor
+    description: "First reviews found defects in the builds: stale QA test and gallery text, stale GitHub-tool references, a stale and a miscounted ledger entry."
+    solution: "Builder briefs: grep for other statements of each changed fact before reporting done."

@@ -1,6 +1,6 @@
 name: bare-cd-moves-session-cwd
 summary: A cd in the main agent's shell, alone or inside a compound command, moved its working directory for every later call, so relative paths and git commands ran in the wrong place.
-cause: "In the primary session the Bash tool keeps the working directory between calls, so any cd (a bare one, or one chained inside a compound command) into a worktree, the frictions folder, .agents/skills or node_modules persists: later relative paths fail, git or merge-pr runs in the wrong checkout, removing a worktree leaves the shell in a deleted directory, and parallel Bash calls that cd race on the shared directory (a commit pushed to the wrong branch). Signals: 'a cd into', 'chained cd', 'moved the primary working directory', 'had to cd back', 'deleted directory', parallel calls landing in the wrong checkout."
+cause: "In the primary session the Bash tool keeps the working directory between calls, so any cd (a bare one, or one chained inside a compound command) into a worktree, the frictions folder, .agents/skills or node_modules persists: later relative paths fail, git or merge-pr runs in the wrong checkout, removing a worktree leaves the shell in a deleted directory, and parallel Bash calls that cd race on the shared directory (a commit pushed to the wrong branch). Signals: 'a cd into', 'chained cd', 'moved the primary working directory', 'had to cd back', 'deleted directory', parallel calls landing in the wrong checkout. On 2026-12-26 (PBDz) after a cd into a builder worktree the harness took it for the primary directory and refused the cd back."
 surface: safe
 status: open
 ref: "fix PR #2507 merged 2026-10-25"
@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "A merged worktree was removed while the shell's working directory was inside it, breaking later commands."
     solution: "Return to the repo root before log-session, which removes merged worktrees."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "After cd into a builder worktree the harness reported it as the primary directory and forbade cd back to the root."
+    solution: "Use git -C and subshells for worktree commands."

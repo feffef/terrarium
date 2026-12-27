@@ -18,11 +18,6 @@ fixes:
     date: "2026-12-15"
     summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths."
 occurrences:
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: minor
-    description: "The survey's new ledger entry file made the ledger PR non-simple under merge-pr.ts, so it needed full code-review with two agents; this is the merge-pr-own-read-refusal friction, hit again."
-    solution: "Decide on the open merge-pr-own-read-refusal question: exempt added ledger files, or tell the survey to avoid new files."
   - session: session_013zxzeSe7bFixLVroqTCizs
     date: "2026-12-15"
     severity: minor
@@ -43,3 +38,13 @@ occurrences:
     severity: minor
     description: "Merge refused: own-read verdict exceeded its file cap after my review fix touched five files, forcing a second review round"
     solution: "Before posting an own-read verdict, count files against simpleChangeRefusal, as pr-workflow.md says"
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: nit
+    description: "merge-pr.ts refused the own-read verdict for a one-bullet follow-up because it spanned three files, costing another review round."
+    solution: "Count the simple-change file cap before posting an own-read verdict."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: minor
+    description: "Posted an own-read verdict without counting the diff against the file cap (pr-workflow.md); merge-pr refused it and a third review ran."
+    solution: "Check the cap in simpleChangeRefusal before choosing own-read."

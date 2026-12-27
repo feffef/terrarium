@@ -1,7 +1,7 @@
 name: session-id-hand-typed
 surface: guard-or-hook
-summary: Agents typed or guessed their own session id and got it wrong.
-cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session."
+summary: Agents typed or guessed a session or comment id instead of copying it, and got it wrong.
+cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session. On 2026-12-25 and 26 the same hand-typing hit other ids: a GitHub comment anchor typed from memory, and a truncated session id in an issue draft."
 status: open
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
@@ -10,21 +10,6 @@ notes: |-
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
   2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
-  - session: session_013zxzeNYMxbGeUzBaycGsiX
-    date: "2026-12-12"
-    severity: nit
-    description: "Typed the session id from memory into a commit message with a wrong letter, and caught it only by calling get_session before committing."
-    solution: "Copy the id from the Claude-Session line in the system reminder, or have the commit template fill it."
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: minor
-    description: "I drafted 14 notes by hand; two drafts had garbled lead sentences (a placeholder session id and a truncated id) that I only caught on a re-read before appending."
-    solution: "append-note.ts could reject a note whose text carries an ellipsis inside a session id, and enforce the 300 to 500 word limit as the audit-skills run itself recommends."
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: nit
-    description: "First draft of an issue body carried a hand-typed, wrong session id; I caught it on re-reading and replaced it from get_session."
-    solution: "Print the session id in the Skill's own checklist or give a helper that fills the header."
   - session: session_013zxzeNaVCHngbE318pNXby
     date: "2026-12-13"
     severity: nit
@@ -95,3 +80,13 @@ occurrences:
     severity: nit
     description: "Typed a Claude-Session id from memory into a commit message draft and mangled it before relying on the commit hook trailer instead."
     solution: "Copy the id from the system prompt or let the hook add the trailer."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: minor
+    description: "Typed a GitHub comment anchor id from memory into the draft; it did not exist and was caught before commit."
+    solution: "Fetch the comment's html_url before writing any comment link."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "Typed a truncated, garbled session id into a regression issue draft; caught by grepping the draft before posting."
+    solution: "Copy full ids from the session log filenames."

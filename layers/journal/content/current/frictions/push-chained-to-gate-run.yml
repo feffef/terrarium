@@ -43,3 +43,8 @@ occurrences:
     severity: moderate
     description: "I opened PR #4279 saying the gate had passed when one test had failed: the notification's exit code 0 came from my own echo and tee wrapper."
     solution: "Let the background command exit with the gate's own code, and open the PR only in a call after the one that read the result."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "Chained git add with commit, and test runs with commit and push, against git-conventions' Keep git apart rule"
+    solution: "Run each state-changing git command in its own call, after reading the test result"

@@ -42,3 +42,18 @@ occurrences:
     severity: minor
     description: "Review found my glassbox edits left teaches lines and a changed page's publishedAt stale, and a merge-gate sentence contradicting pr-workflow"
     solution: "When editing a page claim, update teaches and check publishedAt and the source doc in the same edit"
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: minor
+    description: "Design for the partial-fix doc fix missed the escalated-fix ledger entry and left a stale status-only wording; code review caught both."
+    solution: "Ask the design agent to list every place a ledger fixes entry is written."
+  - session: session_013zxzeQ2eLFUzmXJRRvn69R
+    date: "2026-12-26"
+    severity: minor
+    description: "A confirmed duplicate-cut removed the sentence a Glass Box page cites; reviewer and checker missed it, code-review caught it."
+    solution: "audit-docs checkers should grep for pages citing a doc before confirming a cut from it."
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: nit
+    description: "Review found docs/diagrams/interactive-map/spec.md still stated the old audit-skills filing rule; my grep had not covered docs/diagrams."
+    solution: "Grep the whole repo for a changed rule, not chosen folders."

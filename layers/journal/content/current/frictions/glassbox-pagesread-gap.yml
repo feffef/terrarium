@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "The Spec reviewer found pagesRead missing linked pages (two Nuxt Content lessons, others); I had not read pages the new Lesson links, and read two afterwards."
     solution: "When the writer adds Where next rows, list its linked pages in the next brief step and read them before the review."
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: minor
+    description: "Review found a linked page missing from run 1's pagesRead, a changing count and a review fix that broke a bullet's word limit."
+    solution: "All fixed before the PRs opened; a check of linked pages against pagesRead would catch the first."

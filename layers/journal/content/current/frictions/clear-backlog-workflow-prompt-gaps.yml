@@ -1,7 +1,7 @@
 name: clear-backlog-workflow-prompt-gaps
 surface: safe
 summary: "The clear-backlog-build workflow's rules() and reviewPrompt() lack or contradict what builders and reviewers need, as their retros report. see: subagent-brief-defects, reviewer-return-channel-mixed, clear-backlog-explore-reasks-approved-seedlings; builder-changed-ui-without-asking; builder-defects-caught-by-review."
-cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073). On 2026-12-23 (StW2) review briefs said 'approved sample' without naming the sample file, and a replacement builder had to rebuild rules() from the script's template strings. On 2026-12-25 (NbWT) builder rules never asked to read the touched Tenant's glossary, so the glossary guard rejected parallel test edits. In the same session a Journal builder logged a tooltip limit against a binding pick as known instead of asking. The orchestrator then sent it 'first try to meet that for wrapped rows with no change to the look at rest and no stolen clicks; ask only if you can't' (SendMessage 2026-12-25T13:35:39Z); the builder tried a fix, which added a defect and a round, and asked (NEEDS-OWNER, 13:49Z) before any PR."
+cause: "clear-backlog-build.js rules() says one plain command per Bash call and bans heredocs yet a guard lets compound calls through, omits re-stamping ADR rules after an ADR edit (validate-adr-rules --write) and how to log a re-check; reviewPrompt() states no result schema or hand-off tool, repeats brief, picks and answer, and gives a small diff the full read set. Retro claims, mostly unverified against the script. Signals: 'rules() bars heredocs', 'reviewPrompt()', 'Retro (builder)', 'Retro (reviewers)'. PR #4073 (2026-12-12) dropped the false claim that a guard refuses chained Bash calls from rules(); the heredoc and chain ban itself and the other gaps stand (session jDEaYa, 2026-12-12, after #4073). On 2026-12-23 (StW2) review briefs said 'approved sample' without naming the sample file, and a replacement builder had to rebuild rules() from the script's template strings. On 2026-12-25 (NbWT) builder rules never asked to read the touched Tenant's glossary, so the glossary guard rejected parallel test edits. In the same session a Journal builder logged a tooltip limit against a binding pick as known instead of asking. The orchestrator then sent it 'first try to meet that for wrapped rows with no change to the look at rest and no stolen clicks; ask only if you can't' (SendMessage 2026-12-25T13:35:39Z); the builder tried a fix, which added a defect and a round, and asked (NEEDS-OWNER, 13:49Z) before any PR. On 2026-12-26 (NwGc) briefs named no REST command, so builders and reviewers ran gh issue view and got a 403."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -19,11 +19,6 @@ fixes:
     date: "2026-12-12"
     summary: "rules() in clear-backlog-build.js no longer claims a guard refuses chained Bash calls (no such guard exists)"
 occurrences:
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: nit
-    description: "Retro (builder): the rules() ban on heredocs and chains in a worktree pushed it to a python heredoc for a multi-line edit that the Edit tool needs a prior Read for."
-    solution: "Let rules() in clear-backlog-build.js say to Read then Edit for multi-line edits."
   - session: session_013zxzePvaTFWpSasTBqTiHQ
     date: "2026-12-16"
     severity: minor
@@ -59,3 +54,8 @@ occurrences:
     severity: moderate
     description: "Journal builder first logged the wrapped-tooltip limit as known and then fixed it itself, breaking a binding pick; the fix added a defect and a round before the owner was asked."
     solution: "clear-backlog-build.js builder findings rule: an owner-call, or any limit against a pick, goes to NEEDS-OWNER before a fix is tried."
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: minor
+    description: "Retro: builders and reviewers ran gh issue view, got 403, then late-read hooks cost two doc reads; briefs named no REST command."
+    solution: "rules() and reviewPrompt() in clear-backlog-build.js: name the gh api command for an issue and its comments."

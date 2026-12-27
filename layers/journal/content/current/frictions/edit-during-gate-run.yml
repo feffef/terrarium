@@ -91,3 +91,8 @@ occurrences:
     severity: nit
     description: "Started the gate while the review of the same commit was still running, so the review's small fixes meant stopping it and starting over"
     solution: "Wait for the review before the gate, as pr-workflow.md orders the steps"
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: nit
+    description: "Started pnpm gate:scoped while code-review was still running on the back-test follow-up; review findings then changed the files, so that gate run was stopped and thrown away."
+    solution: "Start the gate only once review is clean, as docs/agents/pr-workflow.md orders the steps."

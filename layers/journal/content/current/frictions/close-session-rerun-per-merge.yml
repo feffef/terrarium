@@ -31,3 +31,8 @@ occurrences:
     severity: nit
     description: "merge-pr.ts refused PR 4365 because close-session had not been invoked again after that PR opened; editing the scratch alone did not count."
     solution: "Invoke close-session right after opening each PR, before merge-pr.ts."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "merge-pr refused twice for no close-session since the last PR opened; each new PR needs another invocation."
+    solution: "Open all of a run's PRs before invoking close-session."

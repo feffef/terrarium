@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: nit
-    description: "check-states flagged one of my own note sentences as a wrong issue state (a close of a ticket written next to the word open); I reworded it and re-ran."
-    solution: "Reword the flagged sentence at drafting time; the checker already says to."
   - session: session_013zxzeS2RzxKUDtLif6Ctn8
     date: "2026-12-14"
     severity: nit
@@ -40,3 +35,8 @@ occurrences:
     severity: nit
     description: "The state check flagged my own clear-backlog note for wording issue 4156 as merged; I reworded it before committing."
     solution: "Run check-states --text on each note draft, not only on the diff at the end."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: nit
+    description: "check-states read '23 merged and #4417' as calling #4417 merged, and regeneration brought the flagged sentence back once."
+    solution: "Put wording fixes in the draft source, not in the generated entry."

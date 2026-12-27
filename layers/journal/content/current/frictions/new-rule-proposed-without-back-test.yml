@@ -1,0 +1,16 @@
+name: new-rule-proposed-without-back-test
+surface: safe
+summary: "An agent opened a pull request with a new filing rule tried on only a few recent cases, and a back-test the owner asked for found serious problems. see: proposal-criterion-not-asked (The criterion was the agent's own and unasked; here the rule was untested against history.)"
+cause: "A new filing or selection rule is tried on a handful of recent cases instead of the whole history it would have governed (CLAUDE.md asks for two concrete cases), so problems surface only when the owner asks for a back-test. Signals: 'back-test', 'tried on about eight recent issues', 'bars would have held back'."
+status: open
+related:
+  - entry: proposal-criterion-not-asked
+    rule: The criterion was the agent's own and unasked; here the rule was untested against history.
+notes: |-
+  2026-12-27 design: replay a new filing or selection rule over all recorded cases (CLAUDE.md) dropped: one occurrence, caught before merge; a full replay is costly for every ordering rule
+occurrences:
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: moderate
+    description: "Opened PR #4439 with stricter filing bars tried on about eight recent issues; the owner had to ask for a back-test, which found serious problems the bars would have held back."
+    solution: "Replay a new filing or selection rule over the full history it would have governed before opening its PR."

@@ -19,11 +19,6 @@ fixes:
     date: "2026-10-26"
     summary: "The sibling-collapse e2e waits for the digest body to render before measuring."
 occurrences:
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: minor
-    description: "Five gate:scoped runs at once made the load-sensitive heredoc linear-time test in shell-reads.spec.ts fail on the harvest branch; I reran it alone."
-    solution: "Launch gates two at a time as dispatch-subagents says, or make that timing assertion robust under load."
   - session: session_013zxzePvaTFWpSasTBqTiHQ
     date: "2026-12-16"
     severity: minor

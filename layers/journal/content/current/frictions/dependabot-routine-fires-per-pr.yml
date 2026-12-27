@@ -1,0 +1,12 @@
+name: dependabot-routine-fires-per-pr
+surface: outside
+summary: The Dependabot sweep started once for each new pull request, so two runs handled the same pull requests at the same time.
+cause: "The Routine that runs dependabot-sweep fires on each opened Dependabot PR (set up outside the repo), while the Skill sweeps every open one, so concurrent runs list and can handle the same PRs. Signals: 'fired once per opened PR', 'concurrent sweeps', 'parallel run'."
+status: tracked
+ref: "Issue #4448"
+occurrences:
+  - session: session_013zxzeSPo8VCjABn1mqeMP9
+    date: "2026-12-26"
+    severity: moderate
+    description: "Routine fired once per opened Dependabot PR, so two concurrent sweeps each listed and could handle both PRs."
+    solution: "Fire dependabot-sweep on a schedule, or have a webhook run handle only its own PR."

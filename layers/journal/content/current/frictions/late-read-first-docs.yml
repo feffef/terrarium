@@ -2,7 +2,7 @@ name: late-read-first-docs
 summary: >-
   Agents read the doc CLAUDE.md names before a git, GitHub or screenshot step only after taking that step, when the hint points to it.
 cause: >-
-  CLAUDE.md's read-first triggers are prose, and read-first-hint.ts (#1793, the triage docs since #2446) points to the doc only after the first matching git, GitHub, issue-write or screenshot call (PostToolUse). The owner accepted these late reads as a cost in PR #2066 instead of a deny guard (#1819 closed, not refiled): the hint now says a late read that clears the call is not a Friction. Signals: a late read of git-conventions.md, github-integration.md, issue-tracker.md, triage-labels.md, verifying-ui-changes.md or pr-workflow.md (read after the code-review call) after the hint fired, or the hint firing again after a shell read it does not count.
+  CLAUDE.md's read-first triggers are prose, and read-first-hint.ts (#1793, the triage docs since #2446) points to the doc only after the first matching git, GitHub, issue-write or screenshot call (PostToolUse). The owner accepted these late reads as a cost in PR #2066 instead of a deny guard (#1819 closed, not refiled): the hint now says a late read that clears the call is not a Friction. Signals: a late read of git-conventions.md, github-integration.md, issue-tracker.md, triage-labels.md, verifying-ui-changes.md or pr-workflow.md (read after the code-review call) after the hint fired, or the hint firing again after a shell read it does not count. On 2026-12-26 (T2fA) a session ran git fetch and git reset --hard without ever reading git-conventions.md first, with the reset's errors silenced.
 surface: guard-or-hook
 status: accepted
 acceptedSeverity: moderate
@@ -23,46 +23,6 @@ fixes:
     date: "2026-10-15"
     summary: "Hint now says a late read that clears the call is not a Friction."
 occurrences:
-  - session: session_013zxzeNYMxbGeUzBaycGsiX
-    date: "2026-12-12"
-    severity: nit
-    description: "Ran git status and a gh api call before reading git-conventions.md and github-integration.md; hooks pointed to them only afterwards and showed no harm."
-    solution: "Read the named docs at the start of a scheduled run; no repo change helps."
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: nit
-    description: "Ran a gh api issue search while checking earlier observations, before reading github-integration.md, though CLAUDE.md asks for it before the first GitHub operation."
-    solution: "A hook that names the doc on the first gh api call, as it already does for git."
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: nit
-    description: "Ran git log/status before reading git-conventions.md, and gh api calls came right after; the read-first hooks fired afterwards, no harm."
-    solution: "Load the git doc rule at session start for scheduled Skills that always use git."
-  - session: session_013zxzeQ2NxVUMSmQtY936zE
-    date: "2026-12-12"
-    severity: nit
-    description: "Made a gh api call before reading docs/agents/github-integration.md; the doc showed the call was right."
-    solution: "Read the doc at the first GitHub operation as CLAUDE.md says."
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: nit
-    description: "I ran git remote -v before reading git-conventions.md; a hook flagged the late read. No harm, the call was read-only."
-    solution: "List remote in the CLAUDE.md read-only git commands, or read the doc before the first git command."
-  - session: session_013zxzeQbaVUGoYEz1G3rTm7
-    date: "2026-12-12"
-    severity: nit
-    description: "Read github-integration.md only after the first gh call; a hook hint prompted it. CLAUDE.md requires it before."
-    solution: "Read it before the first gh api, or move the hint earlier."
-  - session: session_013zxzePRCsM2AbasUFMRhW5
-    date: "2026-12-12"
-    severity: nit
-    description: "I read git-conventions.md only after the first fetch and rev-parse; the shell-read detector did not count my later read as a doc read."
-    solution: "Read docs/agents/git-conventions.md before the first fetch; the Skill's step 1 could name it."
-  - session: session_013zxzeNeMcKVFnz1y5Q3Lyj
-    date: "2026-12-12"
-    severity: moderate
-    description: "Ran git log and gh api before reading git-conventions.md and github-integration.md; the hook reminded me only after the first command."
-    solution: "Name both docs in harvest step 3, where the first gh and git commands run."
   - session: session_013zxzeRSbmc3gvgSSqquLPW
     date: "2026-12-13"
     severity: nit
@@ -468,3 +428,53 @@ occurrences:
     severity: nit
     description: "Ran git before reading git-conventions.md, and gh before github-integration.md, against CLAUDE.md."
     solution: "Read both docs at the start of a scheduled run that uses git and GitHub."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git and gh api before reading git-conventions.md and github-integration.md; hooks reminded me and the reviewer subagents."
+    solution: "Read both docs at the start of a scheduled run."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git status and fetch in the same batch as reading git-conventions.md, not after it, against CLAUDE.md"
+    solution: "Read the doc in its own turn before the first git command"
+  - session: session_013zxzeQPTESegXo7AFi9Mfs
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git commands before reading git-conventions.md, against CLAUDE.md's read-first rule; the doc changed nothing this time."
+    solution: "The prune-trial Skill could name that doc beside its first script call."
+  - session: session_013zxzeT2fANGbWBfug5c7MF
+    date: "2026-12-26"
+    severity: minor
+    description: "Ran git fetch and git reset --hard without first reading git-conventions.md and running git status; the reset's errors were silenced."
+    solution: "Have visitor-loop step 1 name git-conventions.md and use git merge --ff-only rather than leaving the sync method open."
+  - session: session_013zxzeSRiDVfEdqdm48h7U1
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran the first gh-backed script before reading docs/agents/github-integration.md, which CLAUDE.md requires before the first GitHub operation."
+    solution: "Have dependabot-sweep step 1 name that doc."
+  - session: session_013zxzeSPo8VCjABn1mqeMP9
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git archive, status and log before reading git-conventions.md, which CLAUDE.md requires first."
+    solution: "The hook hint arrived only after the first call; read the doc before any non-exempt git command."
+  - session: session_013zxzeRa7hkDxPdLNetAq3p
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git fetch and a gh api issue read before reading git-conventions.md and github-integration.md, which CLAUDE.md requires first; a hook reminded me afterwards."
+    solution: "Read both docs right after the extract step, before the first Unbuilt check."
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: nit
+    description: "Ran git fetch without first reading docs/agents/git-conventions.md, which CLAUDE.md requires; a hook pointed it out afterwards."
+    solution: "Have the hint fire before the first git fetch, not after it."
+  - session: session_013zxzeQQR2GgN3pNFLakT6p
+    date: "2026-12-27"
+    severity: nit
+    description: "Ran git commands before reading git-conventions.md, against CLAUDE.md's read-first rule."
+    solution: "Read the doc before the first git call; a hook reminded only afterwards."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: nit
+    description: "Ran git and gh api before reading git-conventions.md and github-integration.md; the hooks pointed to them afterwards."
+    solution: "Read both at the start of a scheduled run."

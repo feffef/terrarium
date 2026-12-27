@@ -4,8 +4,8 @@ summary: >-
 cause: >-
   A Skill that drafts first and checks after (blog posts, blog replies, Digests, PR bodies, reports, Glass Box pages) catches the draft's unchecked dates, counts, cadence words and claims by design, at the cost of a rewrite round; a reply angle built from an issue body before its comments is the same slip, and so is a shipped page carrying a count copied from a draft. Since PR #3251 (2026-11-13) the Digest Skill requires a source for cadence words. Signals: "first draft", "the fact-check caught", "claim checker caught", "Spec reviewer caught", "caught before writing the post" on a written piece.
 surface: safe
-status: open
-ref: "Prune Trial opened 2026-12-23 judged 2026-12-26: the cut held (digest runs caught 2 of 3 after, 7 of 11 before; all sessions 6 of 27, was 15 of 115)"
+status: tracked
+ref: "Issue #4445"
 related:
   - entry: draft-style-caught-by-review
     rule: The draft broke the Skill's style rules (jargon, length, opening) and its facts were right.
@@ -17,6 +17,7 @@ related:
     rule: That entry is a draft's wrong fact the check caught; here planning missed that editing a published post triggers a whole-post check.
 notes: |-
   2026-11-04 reopened: fix #2712 (2026-10-30) merged after the owner accepted it on 2026-10-19.
+  2026-12-27 survey: Prune Trial opened 2026-12-23 judged 2026-12-26: the cut held (digest runs caught 2 of 3 after, 7 of 11 before; all sessions 6 of 27, was 15 of 115)
 fixes:
   - pr: 1756
     date: "2026-10-11"
@@ -34,16 +35,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeNYMxbGeUzBaycGsiX
-    date: "2026-12-12"
-    severity: minor
-    description: "The three claim errors the fact-check caught (seven states, 87 pages, proposals) came from reading PR titles and gather output without opening the PR bodies; I only checked after the fact-check."
-    solution: "Check each count in the PR body or source while drafting, not only in the fact-check."
-  - session: session_013zxzeSsdh35JHzJ7JJoZqX
-    date: "2026-12-12"
-    severity: minor
-    description: "I fixed one fact-check finding by writing a new, equally absolute claim (merge script never looks at what a file is for), which the next checker also flagged; two extra checker rounds."
-    solution: "blog-post step 9: say a rewrite of a flagged claim should copy the original's hedged wording or the checker's suggested text."
   - session: session_013zxzePqY6gEkSrLsuu53XD
     date: "2026-12-14"
     severity: minor
@@ -149,3 +140,18 @@ occurrences:
     severity: minor
     description: "Digest draft said archived links now work; only recently archived entries are reached. Fact-check caught it."
     solution: "Read the linked issues, not only the PR body, before stating what a fix reaches."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "Review found my Adding a site correction incomplete: no lesson chip, no GitHub label step, then imprecise on what the test checks"
+    solution: "Read the matching lesson and rule before rewriting a walkthrough stop"
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: minor
+    description: "Review found the post linking the fixed code as proof of the bug, and overclaiming how far the fix reaches."
+    solution: "When a post tells a before-and-after, pin the bug link to the fix commit's parent while drafting."
+  - session: session_013zxzeQQR2GgN3pNFLakT6p
+    date: "2026-12-27"
+    severity: minor
+    description: "Digest draft said a lesson was added that was only extended, and misplaced whose safety filter it was; fact-check caught both."
+    solution: "Check added versus modified files before writing what a PR did."
