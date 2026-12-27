@@ -13,10 +13,11 @@ watchFor:
   - "Every open Dependabot PR ends the run merged, ignored with its issue linked, or with a comment from this run saying why a human must act."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It has handled routine updates on its own, but once wrongly said a new limit
-    did not affect the site. It has also not always read the full release notes.
+    It merges safe updates and flags major ones for a person. It cannot yet tell
+    the update bot to stop offering a major version, and it has run twice for
+    one batch.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -205,3 +206,45 @@ observations:
       confirmed the cap and the uncapped term in code. No issue: first record,
       no damage shown. Next focus: transitive lockfile bumps and truncated
       release notes.
+  - date: "2026-12-27"
+    note: >-
+      watchFor: item 1 (notes read, or gap stated) couldn't tell; item 2 (no
+      0.x) held; item 3 (every PR resolved) held; item 4 (autonomous) held. Two
+      runs started ten and eleven seconds after PRs 4426 and 4427 opened on
+      2026-12-26: session_013zxzeSRiDVfEdqdm48h7U1 and
+      session_013zxzeSPo8VCjABn1mqeMP9. SRiD merged 4426 after a green gate,
+      with a headed verdict naming the head sha. Its verdict says the release
+      notes were read, including vue-tsc's cut pages. Its log counts three
+      WebFetch calls but not their addresses, so which pages it read is not
+      shown. The upstream pages for @nuxt/content 3.17.1 and vue-tsc 3.4.3,
+      fetched in this audit, list no breaking change. This is the first run
+      under the truncation rule, and the first counting any WebFetch. Both runs
+      were autonomous, asked nothing and sent a push notification each. Item 2
+      covers the three listed packages: @nuxt/content, playwright-core and
+      vue-tsc. The lockfile also moved transitive packages the verdict does not
+      name, among them @nuxtjs/mdc 0.23.4 to 0.23.7 (0.x patches), shiki 4.6 to
+      4.8 and h3 2.0 to 2.1. The Skill does not ask for them. Item 3: 4427
+      carries SRiD's comment saying a person must act. SPo8 commented on neither
+      PR and relied on it. The major path ran for the first time. SRiD opened
+      #4428 with benefit and risk, then posted the ignore command. A GitHub
+      safety filter broke the command with inserted characters, so the step as
+      written cannot finish. Both runs logged it, one as major. A later
+      clear-backlog session, session_013zxzeNwGcPRbRTCvKFaBqB, parked the
+      upgrade on #4428 and wrote that 4427 stays open with no ignore command
+      needed. The Skill has no case for a parked major, so the next run will
+      probably treat 4427 as new again (inference). The Routine evidently fires
+      once per opened PR (the start times), so both runs listed both PRs. SPo8
+      duplicated the work, commented on #4428 and sent a second notification.
+      Its claim that most diagram theming was lost, hedged and unchecked by eye,
+      was refuted by the later session. SPo8 logged the double firing. No open
+      issue among the newest 100 listed by list-open-issues.ts covers either
+      problem, going by a keyword filter. Still standing: package.json holds the
+      three bumps and no later commit touched the lockfile. SKILL.md did not
+      change in the data file's list, so role and gist were not re-graded.
+      Importance stays routine. Session events were not read: no event tool
+      here. Idea: in the major step, replace the ignore command with a comment
+      linking the issue, and skip a major whose PR already carries one. Lead
+      re-checked the broken command and the request for a person on 4427. No
+      issue: both are first cases with nothing left damaged. The double firing
+      is set in the Routine, which only the owner can change. Next focus: which
+      release pages were read, and the transitive lockfile bumps.

@@ -10,12 +10,12 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It keeps the textbook matched to the current code and now catches older wrong claims. Its own edits still need correcting in review.
+    It keeps textbook pages in step with the code. Some false statements
+    survived earlier full checks, and its change summaries can miscount what was
+    flagged.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 8 runs, PRs #3000 to #3332 merged, no revert. Repeat: code-review replaced by own read on 5 of 8 mechanical pin PRs (#2748 closed not planned); session_013zxzePSj9Rpf6qCGowU7gi stamped partly-checked pages. Scoping fix 4767f3755 (11-14) untested by any run. Idea: tell checkers ranges are already advanced. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeRDWicEfcb8rCWFepr and session_013zxzeRchVHk3fp9wS3yUgM: PRs #3308, #3332 merged, no revert. Own read replaced code-review 2 of 2 (77 and 76 files), filed with the other simple-change cases as #3397. 11-15 is the first run after scoping fix 4767f3755: weak positive. Graded routine (scheduled runs, same two sessions)."
   - date: "2026-11-18"
@@ -1193,3 +1193,49 @@ observations:
       update.yml and print the scoped reader groups of at most eight pages with
       their changed files. Next focus: whether any flagged page went unread, and
       later corrections to pages the wider check passed.
+  - date: "2026-12-27"
+    note: >-
+      Watch item 1 (no later-corrected claim was already wrong at the last full
+      check): failed. The 12-26 run session_013zxzeRH9VgJKqVuXZ2ZfSc corrected
+      claims that were wrong when fully checked. Adding a site said
+      GLOSSARY-MAP.md was the only file a new tenant must change outside its
+      folder, although area-labels.spec.ts dated from 11-13 and
+      session_013zxzeRgNjo3s9vSugHkYeX checked the page on 12-07. Blocking hooks
+      said every guard starts through runGuard, although Stop guards did not
+      when session_013zxzeQ2NxVUMSmQtY936zE checked it on 12-12. Permissions
+      (12-10, session_013zxzeSYSXFJdkLVTNoNYYB) and Cloud sessions (12-09,
+      session_013zxzeRXkq3ETgbUJeYmYeP) likewise left Stop guards out. The
+      Self-improvement loop page also left out that an over-cap fix is listed in
+      the ledger PR, as the Skill it cites already said when
+      session_013zxzeScBzrEXLoQih3a49a checked it on 12-21. The run's other
+      corrections to ARIA and Claude Code hooks follow code changed after their
+      last checks. All these checks predate the wider claim check (b659dc017,
+      12-24). No prose correction was found yet on the pages fully checked on
+      12-25 or 12-26, after their checks; that window is too short to show much.
+      Behaviour check of session_013zxzeRH9VgJKqVuXZ2ZfSc (12-26, #4416), log
+      read whole. The 12-25, 12-24 and 12-23 runs rest on the earlier notes. The
+      Skill sets disable-model-invocation, so a missed invocation is impossible.
+      Delivery held: #4416 merged 07:50:04Z as 3f30eadca (three commits, 97
+      files), after a verdict with Reviewed and Own-read lines and the green
+      gate comment at 07:49:51Z. All 95 guide pages carry revision d0e3a265. The
+      five rotation pages match the script re-run on that commit. The one
+      long-lesson warning (Testing, 1722 words) matches Too long. No later
+      commit reverted the corrections. One follow-up got a single combined
+      reviewer, which the run logged. The last note's open question is answered
+      for this run: the re-run flags 42 pages, 39 needing a reader, 38 of them
+      outside the rotation, which fits five scoped readers of at most eight. So
+      the counts leave room for every page. New silent failure: step 8 asks the
+      PR body to list each flagged page and term and why. #4416's body names
+      only the changed pages and three unread ones, and says 44 pages were
+      flagged; the script gives 42, as the log summary does. Likely cause: the
+      list is assembled by hand. The run gave its Scout the newest page
+      revision, not the oldest, which it logged. The three commits skipped were
+      the previous run's own, so no topic was lost. The Scout's read count stays
+      unverified. Repeats: review found the run's own edit incomplete (also
+      12-25, 12-24, 12-23); provenance-guard blocks. Role and gist are current.
+      Grade stays routine. No issue: the watch item's cases predate the wider
+      check, the miscount is a first case, and the Friction Ledger counts the
+      repeats. Lead re-checked the 44 in #4416's body and the spec's date, not
+      the script re-run. Idea: have glassbox-update.ts print the oldest revision
+      and a ready flagged-page list for the PR body. Next focus: Scout read
+      depth and whether claim-check readers followed the wider brief.

@@ -11,12 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It picks the right problems and finishes what it picks. Twice it reported a fix as failed when the earlier fix had been aimed at something else.
+    It turns recurring problems into fixes and keeps its ledger current. Review
+    often finds faults in its first designs, and some problems it reported as
+    returning were doubtful.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 8 runs, PRs merged (#2998 to #3330), no revert, top-three rule followed 11-13 to 11-15. Idea: exclude entries whose regression issue the owner closed not planned (#2852, #2876, #2997, #3047); the override by judgement is noted 11-04, 11-08, 11-12, 11-14. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQDRyvj3Vc8GUWHvBv, session_013zxzeRLqFejsZTowNzt1Lt, session_013zxzeSyRCdzfotAbmBuiPp: PRs #3300, #3328 to #3330, #3365 to #3367 merged, issues acted on, no revert. Verified repeat 3 of 3: §5.4 simple-change mismatch, filed #3397. Grade unchanged."
   - date: "2026-11-18"
@@ -1219,3 +1219,46 @@ observations:
       regression the rule was followed and the owner, closing #4377, chose to
       change no instruction. Next focus: the survey's ranking and the escalation
       path.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: 1 held, 2 held. Audit of the frictions-to-fixes runs
+      session_013zxzePPqH1zD7psU4VFRws (12-24), session_013zxzeRJEE3ri1KD88D77K6
+      (12-25) and session_013zxzePBDzvg7Wt9ymcxid6 (12-26). Only the 12-26 run
+      is new; the other two logs were reread and their verdicts are carried.
+      Item 1: a rebuild of the ledger at survey commit e46eed602 found six open
+      or tracked entries with no fix and a moderate occurrence newer than any
+      design note. All six ended fixed, filed, noted as dropped or already
+      tracked. PR #4409 gives a rule reason for each skip it names, and its list
+      of unfiled regressions matches the summary script's output. The two
+      regressions that cleared the bar then in force (moderate or above, not on
+      trial) were both filed. Item 2: three picks were fixed (#4410, #4411), one
+      was filed as a Human-only guard change (#4408, later built by #4438) and
+      three have dated dropped notes. Delivery: #4409 to #4412 merged on 12-26
+      with posted verdicts and a green gate, the three fixes entries are on
+      main, and no later revert of the fixed text was found. The log's outcome,
+      PR list and three filed issues all match GitHub. No missed invocation; no
+      sessions outside the Skill were listed. The run logged thirteen frictions,
+      none above minor, and recovered from each itself; review caught the three
+      that had left wrong ledger, issue or Skill text. One
+      drafts-caught-by-fact-check point: its on-trial status also holds moderate
+      occurrences the PR body says fall outside the trial's territory. Third
+      false or doubtful regression: #4407 was closed not planned because the
+      builder had followed its orchestrator, and #4406 mixed two costs, though
+      it led to #4440. The bar added later on 12-26 (c85472442) would have filed
+      neither, and is unexercised, as are the survey-screen trial (8fd20c3b2)
+      and the escalation path. Known repeats across these three runs: the
+      provenance guard refused a body file, 3 of 3; the survey brief named the
+      wrong --summary column, 3 of 3, fixed by 8fd20c3b2; the survey left out
+      required see: names, 3 of 3, still required; a design fault surfaced only
+      in review on 12-25 and 12-26. Label confirmation beyond a run's reach
+      (12-25, 12-26) is also addressed by 8fd20c3b2, and the partial-fix gap
+      (12-25) by #4411. On main, 32 of 85 ledger entries with related links lack
+      see: in their summary, by a script count. The 12-26 run took 2405 s with
+      ten subagents. Role and gist are current. Grade stays routine. Idea: once
+      the survey-screen trial is judged, or with the owner's waiver, stop
+      requiring see: in summaries, since related already holds each rule and
+      --summary prints it. No issue: the repeats are Friction Ledger material
+      and the false regressions have a fix in place. Not checked: the survey's
+      ranking and the design agent's reasoning, which no log shows. The lead did
+      not re-check the auditor's sources. Next focus: the first run under the
+      new regression bar and the survey-screen trial.

@@ -8,13 +8,11 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It files real, well-supported faults from its visits. Its first-time visitor
-    is not truly new to the site, because project instructions reach it.
+    Its visitors find real faults that get fixed quickly. A few faults are filed
+    as mere ideas, and rarely something that works is reported as broken.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 7 runs; every named issue exists, retro comments on #3244 for 6 runs. Evidence for open prune trial: after 184c36f06 removed the dispatch-subagents read from step 2, the guard blocked the first dispatch in 2 of 2 runs (session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQWcqG69ABe1v6X1WD), three resent briefs each; no verdict, ADR-0027 forbids restoring. Late doc reads 5 of 6. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeQWcqG69ABe1v6X1WD, session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQsCq5g9jeQpmsULPZ: issues #3316, #3346, #3347, #3381 exist, retro comments on #3244 present, no PRs. Dispatch guide blocked 2 of 3 after 184c36f06; the third used the Skill. Idea: cap pages per section for one-page focus. Grade unchanged."
   - date: "2026-11-18"
@@ -1195,3 +1193,47 @@ observations:
       refusals. Individual visitor reports were again unread (no list_events
       tool), and the 12-28 homepage run has not happened, so the one-click note
       stays untested. Next focus: rendered re-checks and the homepage run.
+  - date: "2026-12-27"
+    note: >-
+      Audit of runs session_013zxzePGxXeTrasGAcyQnHb (12-24, Journal),
+      session_013zxzeSm2ZT4tSdrcqcAvUC (12-25, Midden) and
+      session_013zxzeT2fANGbWBfug5c7MF (12-26, Tinkerfund, new to audit). Two
+      minor silent failures; no missed invocation. No watchFor list and no
+      non-using session. SKILL.md changed only in d86659bfd (a GitHub tool
+      pointer, landed after all three runs); role and gist are current.
+      Delivery, by gh api: 12-26 filed #4423, #4424 and #4425 with the session
+      header, holding nine faults (four, four, one), and logged 17 ideas and one
+      learning; all three issues were triaged and closed through #4437 within
+      eight hours. 12-25's #4394 to #4397 closed completed on 12-26 (#4432,
+      #4436); 12-24's #4367 to #4369 closed on 12-25. No revert appears in git
+      log for the Skill's name. Triage reproduced all four #4423 faults on a
+      production build, answering part of the rendered-check focus; #4425 and
+      #4424 were checked by triage in source only. First finding: faults that
+      meet step 3's bug definition were logged as ideas. 12-25 logged the Trench
+      filter count with no live region, an accessibility failure, and harvest
+      made it Seedling #4429, still open awaiting a green light, so it skipped
+      needs-triage. 12-26 logged a stat cell wrapping to three lines (layout
+      fault, not re-measured) as an idea, and an after-Notify-me promise the
+      demo cannot keep, a debatable false statement. Best guess: visitors list
+      these under Ideas and the sort keeps their heading. Second: #4424 item 4
+      (rock figure FIRMWARE 1.1) was filed as a false statement although the
+      figure shows an update installing; triage and the fix PR dropped it, one
+      false filing in nine. The 12-26 summary also gives bugs per lens (editor
+      4, UI tester 4, blind 1, the first blind bug noted in recent audits) but
+      no filter-miss statement, which step 5 asks. Repeats: git before
+      git-conventions.md in 3 of 3 (main session 12-25 and 12-26, a visitor
+      12-24 and 12-26; 12-26 also ran a silenced git reset --hard with no git
+      status); the provenance guard refusing filings in 3 of 3, with the
+      d86659bfd rewording of github-integration.md landing afterwards, untested;
+      a visitor using cd against the brief (12-25, 12-26); the blind lens
+      loading project instructions, seen in ruleUse in 3 of 3, brief unchanged.
+      Retros returned in 3 of 3. The 12-26 ideas about Upcoming inventor totals
+      and the demo clock were not tested against source here, and the 12-25 and
+      12-24 verdicts otherwise stand as the earlier audit recorded them. Grade
+      stays routine. Idea: step 3 should say a fault is a bug even when a
+      visitor offers it as an idea or improvement. No open prune trial file
+      names the Skill. No issue: two small misfilings, one already caught by
+      triage, and the Friction Ledger counts the repeats. Individual visitor
+      reports were again unread, and the 12-28 homepage run has not happened.
+      Lead confirmed #4429 is still open. Next focus: individual visitor reports
+      and the homepage run.

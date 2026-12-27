@@ -16,14 +16,12 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-26"
+  date: "2026-12-27"
   text: >-
-    It files a few well-chosen ideas with no duplicates. Claims it marks as
-    checked are sometimes wrong, and it can drop a batch of ideas on their
-    titles alone.
+    It proposes a few worthwhile ideas at a time and has them challenged first.
+    It still states some things wrongly, and once revived an idea the owner had
+    dropped.
 observations:
-  - date: "2026-11-16"
-    note: "Behaviour check, 8 runs; 14 Seedlings checked on GitHub exist. Silent failure (new, n=3): step 2 stops early on 11-13, 11-14, 11-15 (6, 8, 11 clusters; 4, 3, 6 filed; quota 10, limit 30), no friction logged. Late git/GitHub doc reads repeat. Idea: make check-clusters require a stopped reason. Not issued. Grade unchanged."
   - date: "2026-11-17"
     note: "Behaviour check, runs session_013zxzeNxZVrKu9whNTs4pnR, session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4: 15 of 15 Seedlings exist (#3318 to #3320, #3353 to #3358, #3382 to #3387). Verified silent failure n=4: step 2 stops early with no friction; filed #3396. Graded routine: scheduled runs on 11-13 to 11-16 (session_013zxzeNxZVrKu9whNTs4pnR, session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4). Role reworded."
   - date: "2026-11-18"
@@ -1195,3 +1193,47 @@ observations:
       filter count's live region, was left waiting. No session events were read,
       so refuter briefs stay unverified. Grade stays routine. Next focus:
       whether unfiled drops cite a real issue.
+  - date: "2026-12-27"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 failed, 4 held, 5 failed as worded,
+      6 held as worded but failed in intent. Audit of
+      session_013zxzeRa7hkDxPdLNetAq3p (12-26, new), log read in full, with
+      session_013zxzeSZFeWiXyKjFogF6pz (12-25) and
+      session_013zxzeR8WahStTwkK5UNxLB (12-24), both audited before and reread.
+      The 12-26 run ran on the 086770fa text; d86659bf landed afterwards. Role
+      and gist are current. No revert and no missed invocation. The 12-26 run
+      delivered #4429 and #4430: open, ready-for-human with area labels, header,
+      key and yml Sources, after two Explore refuters. (1) Held: two filed, no
+      retro; four retro candidates were left to Ledger entries. (2) Both say who
+      gains, each from one visitor-loop session; the owner has judged nothing
+      filed since 12-24. (4) Held. (5) The run read the 691-line digest, as step
+      3 requires. (6) No open or not-planned duplicate, but see below. New
+      silent failure, verified: #4430 (Blog skip link) proposes what the owner
+      had already dropped. #4116, closed completed on 22 December, named the
+      Blog among sites without a skip link, and its approval comment reads
+      "Dropped: skip links on the other sites, which have only a short
+      breadcrumb before the content." The body cites #3384 and #4328, never
+      #4116, and says an earlier run held the idea back "only because three
+      places were already taken". That was true of 12-24 but 12-25 then dropped
+      the Blog cluster as unfiled (inferred from the cluster's name; its checks
+      file is gone). No later session raised the idea (grep of logs), so item 3
+      failed. Step 3 reads issues only for drops, the digest shows #4116 by a
+      title without "skip", and the ruling sits in a comment, outside any
+      rulings file. A search for "skip link" blog returns #4116. The reason may
+      not fit the Blog front page (about 28 Tab stops by the refuter's count),
+      but the owner should be told. The #4337 decision was to add nothing for a
+      refiled idea "unless it happens again"; it has, and #4430 is still open.
+      Minor, new: the 12-25 and 12-26 summaries rewrote the dropped list instead
+      of pasting it as step 7 says; names and tests survived. #4429 omits that
+      the span it would make a live region also holds "newest stratum (dig
+      layer) first". Repeats: unfiled drops judged on titles (12-24, 12-25,
+      12-26); GitHub or git docs read late; the guard refused a variable body
+      path (d86659bf is untested); output cut with tail. Checked and holding:
+      the plain count span, the Blog page having no skip link, and the
+      check-body regex drop. No session events were read, so refuter briefs stay
+      unverified. Grade stays routine. Idea: before filing, search closed
+      issues' text for the idea's words and read each hit's comments. Filed as
+      #4443, with a comment on #4430; the lead verified the ruling on #4116 and
+      that #4430 omits it. The other repeats are Friction Ledger material or
+      have an untested fix. Next focus: whether dropped and filed ideas are
+      checked against closed issue text.
