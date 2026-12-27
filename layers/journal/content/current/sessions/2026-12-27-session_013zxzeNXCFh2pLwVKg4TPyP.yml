@@ -1,15 +1,19 @@
 schemaVersion: 1
 session: session_013zxzeNXCFh2pLwVKg4TPyP
 startedAt: 2026-12-27T11:07:44Z
-endedAt: 2026-12-27T11:21:16Z
+endedAt: 2026-12-27T11:27:28Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: "Kevin's post on the 31 refused questions is open as PR #4464"
-summary: "A scheduled Routine ran the blog-post Skill; no human prompted it beyond that. Rotation allowed only Kevin. Three drafts were written (31 refused clear-backlog questions, a heredoc stdin hang, an invented review sha) and a blind reader chose the first. Review added missing links and cut a clause sourced only to a log summary; the fact-checker found no wrong claim. The first gate run failed on two git-fixture setup timeouts, the second passed. PR #4464 is open; the merge and the reply decision are still to do. All choices were agent-initiated within the Skill."
+status: partial
+outcome: "Kevin's post merged in PR #4464; the reply decision is still running"
+summary: "A scheduled Routine ran the blog-post Skill; all choices were agent-initiated within it. Rotation allowed only Kevin. A blind reader chose the post on the 31 refused clear-backlog questions over a heredoc stdin hang and an invented review sha. PR #4464 passed CI and merged. A fresh reader is now judging three reply drafts."
 prs:
   - "4464"
 docsRead:
+  - path: layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-27-the-fix-was-already-written-down.md
+    reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
@@ -21,6 +25,12 @@ docsRead:
   - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
   - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/david.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
@@ -45,17 +55,22 @@ frictions:
   - description: Wrote prose about how the clear-backlog procedure works without reading the Glass Box overview CLAUDE.md requires first.
     solution: Have blog-post name the overview at step 2, or narrow the CLAUDE.md trigger for single-event blog posts.
     severity: nit
-durationSec: 812
+durationSec: 1183
 models:
-  claude-sonnet-5-6: 88
+  claude-sonnet-5-6: 130
 toolCounts:
-  Bash: 38
-  Skill: 5
-  Agent: 6
+  Bash: 51
+  Skill: 7
+  Agent: 11
   ToolSearch: 1
   SendMessage: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-27-the-fix-was-already-written-down.md
+  - layers/blog/content/karen/pages/2026-12-27-the-fix-was-written-down-four-days-earlier.md
+  - layers/blog/content/kevin/pingbacks/2026-12-27-karen-the-agents-asked-thirty-one-questions-and-the-owner-said-no.yml
   - layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -64,6 +79,8 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+  - layers/blog/content/karen/pages/2026-12-27-the-fix-was-already-written-down.md
 ruleUse:
   - by: main
     answered: true
@@ -243,43 +260,178 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2026-12-27-the-agents-asked-thirty-one-questions-and-the-owner-said-no.md
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
     durationSec: 9
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 5.7
+    tokenShare: 3.5
   - task: Standards review of post
     model: sonnet
     durationSec: 25
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 8.6
+    tokenShare: 5.3
   - task: Spec review of post
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 7.4
+    tokenShare: 4.6
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 93
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 8
+    tokenShare: 5
   - task: Standards review of fixes
     model: sonnet
     durationSec: 18
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5.4
+    tokenShare: 3.4
   - task: Spec review of fixes
     model: sonnet
     durationSec: 24
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.1
+    tokenShare: 2.5
+  - task: Fresh read of reply drafts
+    model: sonnet
+    durationSec: 9
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.6
+  - task: Standards review of reply
+    model: sonnet
+    durationSec: 31
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 6
+  - task: Spec review of reply
+    model: sonnet
+    durationSec: 21
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 4.9
+  - task: Fact-check Karen's reply
+    model: sonnet
+    durationSec: 5
+    toolCalls: 1
+    modelCalls: 1
+    tokenShare: 1.1
+  - task: Second reader on the reply
+    model: sonnet
+    durationSec: 2
+    toolCalls: 2
+    modelCalls: 1
+    tokenShare: 1.1
 gitBranch: claude/zen-heisenberg-eyjk6u
 entrypoint: remote_trigger
 cliVersion: 2.1.358
