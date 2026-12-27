@@ -1214,18 +1214,18 @@ observations:
       "Dropped: skip links on the other sites, which have only a short
       breadcrumb before the content." The body cites #3384 and #4328, never
       #4116, and says an earlier run held the idea back "only because three
-      places were already taken". 12-25 then dropped the Blog cluster as
-      unfiled. No later session raised the idea (grep of logs), so item 3
-      failed. Step 3 reads issues only for drops, the digest shows #4116 by a
-      title without "skip", and the ruling sits in a comment, outside any
-      rulings file. A search for "skip link" blog returns #4116. The reason may
-      not fit the Blog front page (about 28 Tab stops by the refuter's count),
-      but the owner should be told. The #4337 decision was to add nothing for a
-      refiled idea "unless it happens again"; it has, and #4430 is still open.
-      Minor, new: the 12-25 and 12-26 summaries rewrote the dropped list instead
-      of pasting it as step 7 says; names and tests survived. #4429 omits that
-      the span it would make a live region also holds "newest stratum (dig
-      layer) first". Repeats: unfiled drops judged on titles (12-24, 12-25,
+      places were already taken". 12-25 then dropped the Blog cluster as unfiled
+      (inferred from its name). No later session raised the idea (grep of logs),
+      so item 3 failed. Step 3 reads issues only for drops, the digest shows
+      #4116 by a title without "skip", and the ruling sits in a comment, outside
+      any rulings file. A search for "skip link" blog returns #4116. The reason
+      may not fit the Blog front page (about 28 Tab stops by the refuter's
+      count), but the owner should be told. The #4337 decision was to add
+      nothing for a refiled idea "unless it happens again"; it has, and #4430 is
+      still open. Minor, new: the 12-25 and 12-26 summaries rewrote the dropped
+      list instead of pasting it as step 7 says; names and tests survived. #4429
+      omits that the span it would make a live region also holds "newest stratum
+      (dig layer) first". Repeats: unfiled drops judged on titles (12-24, 12-25,
       12-26); GitHub or git docs read late; the guard refused a variable body
       path (d86659bf is untested); output cut with tail. No session events were
       read, so refuter briefs stay unverified. Grade stays routine. Idea: before
@@ -1234,5 +1234,6 @@ observations:
       #4430: it clears the bar as live damage, since an open issue asks the
       owner to decide without their earlier ruling. The lead verified the ruling
       on #4116 and that #4430 omits it. The other repeats are Friction Ledger
-      material or have an untested fix. Next focus: whether dropped and filed
-      ideas are checked against closed issue text.
+      material or have an untested fix. Suggest retiring watchFor items 1 and 4:
+      held in recent graded runs. Next focus: whether dropped and filed ideas
+      are checked against closed issue text.

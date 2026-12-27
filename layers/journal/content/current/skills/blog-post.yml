@@ -14,9 +14,9 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Its posts stay accurate, easy to follow and fresh, and each one passes
-    review before publishing. It often needs several rounds of checking, and
-    sometimes reads only parts of what the other writers have already published.
+    Its posts stay accurate, easy to follow and fresh, and its merged posts pass
+    their checks. It often needs several rounds of checking, and sometimes reads
+    only parts of what the other writers have already published.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 4 runs (session_013zxzeQTse2DhxedTzE2wcE, session_013zxzeQnCCyBdXZDEv9qTNh, session_013zxzeQ65iPt7YSAHWJBs1q, session_013zxzeSNLpQuhLvWkddGuao; PRs #3312 to #3314, #3338, #3339, #3379 merged, no revert). Verified: session_013zxzeQTse2DhxedTzE2wcE (11-14) skipped code-review before 96f5bef; the step-12 fix held in the two later runs. Pingback stub misnamed, 3rd case. Grade unchanged."

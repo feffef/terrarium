@@ -12,9 +12,8 @@ watchFor:
 auditSummary:
   date: "2026-12-27"
   text: >-
-    Every session that changed the code has left its log behind, checked against
-    the code host. It is sometimes invoked late, only after a reminder or a
-    refused merge forces the point.
+    Every session that changed the code has left its log behind. It is sometimes
+    invoked late, only after a reminder or a refused merge forces the point.
 observations:
   - date: "2026-11-17"
     note: "Behaviour check, 40 runs (11-14 to 11-17): every log is on main, timings fit the last PR merge, no human-prompted closure. session_013zxzeRCPF7mHwN6aT8t7RQ is an honest in-review log with three PRs awaiting the owner; nothing re-closes it. Step 2 look-back still unchecked. Orphan scan: 0 orphans. Idea: flag in-review logs whose PRs are all merged. Grade unchanged."
