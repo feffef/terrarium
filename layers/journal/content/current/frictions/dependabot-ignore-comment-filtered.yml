@@ -1,8 +1,12 @@
 name: dependabot-ignore-comment-filtered
 surface: outside
 summary: A GitHub safety filter disabled the Dependabot ignore command an agent posted, so the sweep could not finish a major upgrade without a human.
-cause: "dependabot-sweep SKILL.md has the agent comment '@dependabot ignore ... major version'; GitHub's safety filter disables that command in an agent's comment. Signals: 'safety filter', '@dependabot ignore', 'needs a human'."
-status: tracked
+cause: "dependabot-sweep SKILL.md had the agent comment '@dependabot ignore ... major version', and GitHub's safety filter disables that command in an agent's comment. Since PR #4450 (2026-12-27) the Skill posts no command: it comments that a person decides. Signals: 'safety filter', '@dependabot ignore', 'needs a human'."
+status: open
+fixes:
+  - pr: 4450
+    date: "2026-12-27"
+    summary: "dependabot-sweep no longer posts the @dependabot ignore command; it comments that a person decides on the major and skips a PR whose comments already say so."
 occurrences:
   - session: session_013zxzeSRiDVfEdqdm48h7U1
     date: "2026-12-26"
