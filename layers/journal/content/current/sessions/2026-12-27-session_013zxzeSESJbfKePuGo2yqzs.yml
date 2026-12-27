@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSESJbfKePuGo2yqzs
 startedAt: 2026-12-27T08:45:58Z
-endedAt: 2026-12-27T09:03:22Z
+endedAt: 2026-12-27T09:14:28Z
 kind: autonomous
 goal: "Scheduled Glass Box curation: clear memory page backlog items"
 status: in-review
-outcome: Hooks page PR opened (4455); a new GitHub REST API Lesson is being written
-summary: Scheduled glassbox-curate Loop run, no human involved. First run taught giving Bash commands /dev/null as stdin on the Claude Code hooks page and opened PR 4455, waiting for CI. Second run took the next gap, driving GitHub with gh api, as a new Lesson that will wait for the owner's merge; its writer is still at work.
+outcome: Hooks page change merged (4455); the GitHub REST API Lesson's PR is being gated
+summary: Scheduled glassbox-curate Loop run, no human involved. First run taught giving Bash commands /dev/null as stdin on the Claude Code hooks page; PR 4455 merged. Second run wrote a new GitHub REST API Lesson, which waits for the owner's merge; its gate is running before the PR opens.
 prs:
   - "4455"
 docsRead:
@@ -34,6 +34,10 @@ docsRead:
     reason: (no reason given)
   - path: .throwaway/glassbox-curate/subject-2.md
     reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-3.md
+    reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/skill-pack/40.wayfinder.md
+    reason: (read before editing)
   - path: docs/agents/guards.md
     reason: (no reason given)
   - path: docs/adr/0027-prune-trials.md
@@ -73,24 +77,30 @@ frictions:
   - description: PR body file written in the same command as gh api was blocked by the provenance guard.
     solution: github-integration.md already says so; write the body in an earlier call.
     severity: nit
-durationSec: 1044
+durationSec: 1710
 models:
-  claude-sonnet-5-6: 128
+  claude-sonnet-5-6: 211
 toolCounts:
-  Bash: 39
-  Read: 16
-  Skill: 4
+  Bash: 68
+  Read: 20
+  Skill: 7
   Write: 3
   WebFetch: 1
-  Agent: 8
-  SendMessage: 4
+  Agent: 15
+  SendMessage: 8
   ToolSearch: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 3
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-27T0846.yml
   - layers/glassbox/content/workshop/runs/2026-12-27T0903.yml
-  - layers/glassbox/content/guide/pages/hooks/10.hooks.md
+  - layers/glassbox/content/guide/pages/git-github/15.github-rest-api.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/hooks/10.hooks.md
+  - layers/glassbox/content/guide/pages/claude-code/50.mcp-servers.md
+  - layers/glassbox/content/guide/pages/git-github/75.path-based-labels.md
+  - layers/glassbox/content/guide/pages/skill-pack/40.wayfinder.md
+  - layers/glassbox/content/guide/pages/walkthroughs/10.asking-for-a-change.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -144,6 +154,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/adr-0030.md
         via: hint
+      - rule: .claude/rules/mermaid-lanes.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0009.md
         value: in-scope
@@ -180,6 +192,8 @@ ruleUse:
         why: "skill: curate reads it"
       - path: docs/agents/pr-workflow.md
       - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: .claude/rules/mermaid-lanes.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -332,6 +346,133 @@ ruleUse:
       - rule: .claude/rules/adr-0029.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: scripts/github/merge-pr.ts
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/SKILL.md
+    reported: []
 subagents:
   - type: general-purpose
     task: Fresh reader on hooks page
@@ -339,56 +480,105 @@ subagents:
     durationSec: 13
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.8
+    tokenShare: 0.9
   - type: general-purpose
     task: Write stdin content on hooks page
     model: opus
     durationSec: 489
     toolCalls: 21
     modelCalls: 15
-    tokenShare: 10.8
+    tokenShare: 5.5
   - type: general-purpose
     task: Claim check hooks page changes
     model: sonnet
-    durationSec: 405
-    toolCalls: 18
-    modelCalls: 11
-    tokenShare: 6.7
+    durationSec: 999
+    toolCalls: 20
+    modelCalls: 13
+    tokenShare: 6
   - type: general-purpose
     task: Second fresh read of hooks page
     model: sonnet
     durationSec: 14
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.2
+    tokenShare: 0.6
   - type: general-purpose
     task: Third fresh read of hooks page
     model: sonnet
     durationSec: 2
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.2
+    tokenShare: 0.6
   - type: general-purpose
     task: Standards review of hooks diff
     model: sonnet
     durationSec: 27
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of hooks diff
     model: sonnet
     durationSec: 47
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 4.8
+    tokenShare: 2.4
   - type: general-purpose
     task: Write GitHub REST API lesson
     model: opus
-    durationSec: 63
-    toolCalls: 16
-    modelCalls: 3
-    tokenShare: 5.2
+    durationSec: 528
+    toolCalls: 33
+    modelCalls: 14
+    tokenShare: 8.2
+  - type: general-purpose
+    task: Standards review of fix commits
+    model: sonnet
+    durationSec: 321
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 1.6
+  - type: general-purpose
+    task: Spec review of fix commits
+    model: sonnet
+    durationSec: 326
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.5
+  - type: general-purpose
+    task: Fresh reader on REST lesson
+    model: sonnet
+    durationSec: 383
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.6
+  - type: general-purpose
+    task: Claim check REST lesson
+    model: sonnet
+    durationSec: 711
+    toolCalls: 17
+    modelCalls: 12
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Second fresh read of REST lesson
+    model: sonnet
+    durationSec: 539
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.6
+  - type: general-purpose
+    task: Standards review of REST lesson
+    model: sonnet
+    durationSec: 638
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.2
+  - type: general-purpose
+    task: Spec review of REST lesson
+    model: sonnet
+    durationSec: 642
+    toolCalls: 11
+    modelCalls: 6
+    tokenShare: 1.8
 gitBranch: claude/compassionate-bardeen-rl4vqu
 entrypoint: remote_trigger
 cliVersion: 2.1.358
