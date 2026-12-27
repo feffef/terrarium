@@ -218,6 +218,24 @@ describe('the hook entry (sh pre-filter → tsx)', () => {
     expect(context(run(call('x', { tool_name: 'mcp__github__get_me', tool_input: {} })))).not.toContain(CLOSE_SESSION_HINT)
   })
 
+  it('says to invoke close-session after a main-session `gh api` PR create, unless invoked after it', () => {
+    const post = 'gh api -X POST repos/o/r/pulls -f title=t -f head=h -f base=main'
+    const fields = 'gh api repos/o/r/pulls -f title=t -f head=h -f base=main'
+    const hint = (command: string, extra: object = {}) => context(run(call(command, extra)))
+    for (const command of [post, fields]) expect(hint(command), command).toContain(CLOSE_SESSION_HINT)
+    for (const command of ['gh api repos/o/r/pulls', 'gh api -X POST repos/o/r/pulls/1/comments -f body=b']) {
+      expect(hint(command), command).not.toContain(CLOSE_SESSION_HINT)
+    }
+    transcript('g/subagents/agent-s1.jsonl', [{ type: 'user', message: { content: 'go' } }])
+    expect(hint(post, { transcript_path: join(dir, 'g.jsonl'), agent_id: 's1' })).not.toContain(CLOSE_SESSION_HINT)
+    expect(hint(post, { hook_event_name: 'PostToolUseFailure' })).not.toContain(CLOSE_SESSION_HINT)
+    const prUse = (id: string) => toolUse(id, 'Bash', { command: post })
+    const skill = toolUse('s', 'Skill', { skill: 'close-session' })
+    expect(hint(post, { transcript_path: transcript('g-after.jsonl', [prUse('p1'), skill]) })).not.toContain(CLOSE_SESSION_HINT)
+    const earlier = transcript('g-earlier.jsonl', [prUse('p1'), toolResult('p1', 'ok'), skill, prUse('p2')])
+    expect(hint(post, { transcript_path: earlier })).toContain(CLOSE_SESSION_HINT)
+  })
+
   it('says to invoke close-session after a successful main-session merge-pr.ts, unless invoked after it', () => {
     const merge = 'pnpm exec tsx scripts/github/merge-pr.ts 12'
     const merged = (extra: object = {}) => context(run(call(merge, { tool_response: { stdout: '{"merged": true}' }, ...extra })))
