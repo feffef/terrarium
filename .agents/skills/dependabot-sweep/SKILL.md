@@ -18,7 +18,8 @@ edits no file.
      comment there; otherwise open one labelled `needs-triage`
      (`docs/agents/triage-labels.md`). Either way, say what the major would buy
      us and what it risks, from its release notes and our use of it. Then
-     comment on the PR, linking the issue, that a person decides.
+     comment on the PR, linking the issue and naming the new version(s), that a
+     person decides.
    - **GitHub Actions** (`ecosystem: github_actions`): review it as below
      and post the verdict; `merge-pr.ts` refuses it, so a human merges it.
    - **npm minor/patch**: safe only when the PR's checks are green, the release
