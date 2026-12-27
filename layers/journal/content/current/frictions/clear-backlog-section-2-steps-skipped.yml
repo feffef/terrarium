@@ -9,6 +9,8 @@ related:
     rule: The slip is what the orchestrator wrote in chat, not a skipped step.
   - entry: closing-keyword-in-pr-body
     rule: merge-pr.ts refused a PR body's negated or labelled keyword; here the issue should close and its label was never set.
+notes: |-
+  2026-12-27 review: the stored occurrence shows the grilling skip; the same session also logged merge-pr.ts refusing two PRs for a missing ready-for-agent label
 occurrences:
   - session: session_013zxzeNwGcPRbRTCvKFaBqB
     date: "2026-12-26"

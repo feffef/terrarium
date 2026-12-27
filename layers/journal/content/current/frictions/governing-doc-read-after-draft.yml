@@ -1,6 +1,6 @@
 name: governing-doc-read-after-draft
 summary: >-
-  A doc that governs what an agent writes or explains (a Tenant's glossary or content, the Platform overview) is read only after the agent drafted or added text it governs.
+  A doc that governs what an agent writes or plans (a Tenant's glossary or content, the Platform overview, a full ADR) is read only after the agent drafted the text or built the plan it governs, or not at all. 
 cause: >-
   A doc that governs new text (a Tenant Skill's voice or title rule, the Tenant's own GLOSSARY.md or ADR, docs/agents/domain.md for a glossary term, the Glass Box overview CLAUDE.md names before explaining the Platform) is read after the agent drafted or added the text, or not at all, and a reviewer, a hint or the rule's late load finds the miss. Signals: 'without first reading', 'plain-words voice rule', 'domain.md', a Tenant GLOSSARY.md read after the draft, a reviewer correcting wording or a term the doc already settles, 'explained X without reading the overview'. Since PR #3753 (2026-11-28) the digest, audit-skills and frictions-to-fixes Skills (and the survey brief) say to read the Journal glossary first, covering script and Bash writes the guard misses. The same happens to what a plan must read first: on 2026-12-25 (NbWT) builds were planned without the full ADRs they touched.
 surface: safe
