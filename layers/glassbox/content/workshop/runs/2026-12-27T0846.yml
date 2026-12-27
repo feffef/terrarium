@@ -1,0 +1,25 @@
+session: session_013zxzeSESJbfKePuGo2yqzs
+mode: autonomous
+focus: "Stale or missing, giving an unattended agent's shell commands /dev/null
+  as stdin so a command that reads input can't hang: no page teaches it, though
+  a SessionStart hook does it. It is the first gap on the memory page, no open PR
+  touches Glass Box, and it fits the Claude Code hooks Lesson."
+writer: yes
+changes:
+  - "hooks/10.hooks | Teaches CLAUDE_ENV_FILE and exec </dev/null, with the
+    Terrarium hook as an Excerpt and a Why bullet on the heredoc call that got a
+    socket as stdin. Re-pinned. Untangled the fail-closed passage, the Stop hook
+    paragraph (now a list) and the cloud-session sentence; trimmed wording to
+    stay under the soft word cap. The claim check found too-strong sentences on
+    the hook's reach and wording, fixed by the writer | the memory page's gap:
+    no page taught it"
+  - workshop/pages/index | The stdin gap deleted | solved
+pagesRead:
+  - hooks/10.hooks
+  - hooks/20.blocking-hooks
+  - hooks/22.hook-failure-modes
+  - hooks/25.stop-hooks
+  - hooks/30.hook-added-context
+  - hooks/40.session-transcripts
+  - agents/30.cloud-sessions
+  - walkthroughs/40.session-log-lands-on-main
