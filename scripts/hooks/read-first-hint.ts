@@ -106,9 +106,9 @@ function seen(records: Record<string, unknown>[], docs: ReadFirst[], trace: Retu
     || hinted.includes(pointer(r))).map((r) => r.doc))
 }
 
+type Block = NonNullable<Parameters<typeof opensPrBlock>[0]>
 /** The record holding the latest call `isIt` matches: the one this hook fires
  *  for, once written. -1 when none is written, so the whole transcript counts. */
-type Block = NonNullable<Parameters<typeof opensPrBlock>[0]>
 const lastCall = (records: Record<string, unknown>[], isIt: (b: Block) => boolean) => records.findLastIndex((r) => r.type === 'assistant'
   && [prop(prop(r, 'message'), 'content')].flat().some((b) => prop(b, 'type') === 'tool_use' && isIt(b as Block)))
 const isMerge = (b: Block) => b.name === 'Bash' && typeof b.input?.command === 'string'
