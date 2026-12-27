@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeT59EMQchtpgrgufyC
 startedAt: 2026-12-27T02:07:03Z
-endedAt: 2026-12-27T02:31:04Z
+endedAt: 2026-12-27T02:44:41Z
 kind: autonomous
 goal: Scheduled Frictions to Fixes run
-status: in-review
-outcome: Ledger update and two Skill fixes are open as pull requests; four issues filed
-summary: "A scheduled run of frictions-to-fixes, all agent-initiated under that Skill. It surveyed 17 sessions, designed eight picks, filed a regression issue (#4445) and three design issues (#4446, #4447, #4448), and left the triage-summary fix over the issue cap. It opened #4449 (Friction Ledger) and #4450 (dependabot-sweep's major case and clear-backlog's waiting turn), both reviewed and waiting on CI. Merging them and the closing ledger PR are still to come."
+status: completed
+outcome: Two Skill fixes and the Friction Ledger update merged; four issues filed
+summary: "A scheduled run of frictions-to-fixes, all agent-initiated under that Skill. It surveyed 17 sessions, designed eight picks, filed a regression issue (#4445) and three design issues (#4446, #4447, #4448), and left the triage-summary fix over the issue cap. It merged #4449 (Friction Ledger), #4450 (dependabot-sweep's major case and clear-backlog's waiting turn) and #4451 (the record of #4450's fixes). A grouped Dependabot PR holding a 0.x minor beside safe bumps is now left for a person as a whole."
 prs:
   - "4449"
   - "4450"
+  - "4451"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -99,23 +100,36 @@ frictions:
   - description: Design agent could not reach docs.github.com to check what closing a Dependabot PR does.
     solution: Allow docs.github.com in the environment's network settings.
     severity: nit
-durationSec: 1441
+  - description: A bare cd into the builder's worktree moved the session's working directory, and later commands had to move it back.
+    solution: Use git -C or absolute paths for a subagent's worktree, as dispatch-subagents says.
+    severity: nit
+  - description: Reviewing ledger YAML and two short Skill edits took eight reviewer agents of about 70k to 155k tokens each.
+    solution: Let a ledger-only PR or a follow-up of a few lines be reviewed by one reviewer.
+    severity: moderate
+  - description: "pr-workflow's simple-change test does not say whether a small ledger record counts; I judged #4451 simple and read it myself."
+    solution: Say in pr-workflow.md whether a ledger-only record is a simple change.
+    severity: nit
+durationSec: 2258
 models:
-  claude-sonnet-5-6: 152
+  claude-sonnet-5-6: 201
 toolCounts:
   Read: 3
-  Skill: 7
-  Bash: 56
+  Skill: 9
+  Bash: 76
   Agent: 11
-  Write: 5
+  Write: 8
   ToolSearch: 3
   TaskStop: 1
   SendMessage: 1
   ScheduleWakeup: 1
-  mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 1
+  mcp__github__subscribe_pr_activity: 3
+  ReadNotifications: 3
   mcp__Claude_Code_Remote__send_later: 1
+  PushNotification: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
 filesEdited:
+  - layers/journal/content/current/frictions/dependabot-ignore-comment-filtered.yml
+  - layers/journal/content/current/frictions/waiting-turn-reminder-contradicts-skill.yml
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/skills/dependabot-sweep/SKILL.md
   - layers/journal/content/current/skills/dependabot-sweep.yml
@@ -133,7 +147,6 @@ filesEdited:
   - layers/journal/content/current/frictions/clear-backlog-workflow-prompt-gaps.yml
   - layers/journal/content/current/frictions/closing-keyword-in-pr-body.yml
   - layers/journal/content/current/frictions/counts-not-tallied.yml
-  - layers/journal/content/current/frictions/dependabot-ignore-comment-filtered.yml
   - layers/journal/content/current/frictions/dependabot-routine-fires-per-pr.yml
   - layers/journal/content/current/frictions/dispatch-read-guard-deny.yml
   - layers/journal/content/current/frictions/double-background.yml
@@ -160,7 +173,6 @@ filesEdited:
   - layers/journal/content/current/frictions/stop-hook-nag.yml
   - layers/journal/content/current/frictions/visitor-context-file-noise.yml
   - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
-  - layers/journal/content/current/frictions/waiting-turn-reminder-contradicts-skill.yml
   - layers/journal/content/current/frictions/workflow-builder-resume-fails.yml
   - layers/journal/content/current/frictions/audit-skills-step5-skipped-without-behaviour-check.yml
   - layers/journal/content/current/frictions/bare-cd-moves-session-cwd.yml
@@ -596,74 +608,74 @@ subagents:
     durationSec: 405
     toolCalls: 25
     modelCalls: 18
-    tokenShare: 13.6
+    tokenShare: 11.8
   - type: general-purpose
     task: Design fixes for eight picks
     durationSec: 216
     toolCalls: 28
     modelCalls: 13
-    tokenShare: 12.1
+    tokenShare: 10.6
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 339
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 7.2
+    tokenShare: 6.3
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 353
     toolCalls: 12
     modelCalls: 10
-    tokenShare: 6.9
+    tokenShare: 6
   - type: general-purpose
     task: Build dependabot and waiting-turn fixes
     model: sonnet
     durationSec: 850
     toolCalls: 23
     modelCalls: 15
-    tokenShare: 5.4
+    tokenShare: 4.7
   - type: general-purpose
     task: Standards review of ledger follow-up
     model: sonnet
     durationSec: 417
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of ledger follow-up
     model: sonnet
     durationSec: 439
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of doc fixes
     model: sonnet
     durationSec: 614
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 3.1
+    tokenShare: 2.7
   - type: general-purpose
     task: Spec review of doc fixes
     model: sonnet
     durationSec: 611
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 2.4
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of wording follow-up
     model: sonnet
     durationSec: 123
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 1.7
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review of wording follow-up
     model: sonnet
     durationSec: 119
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 0.9
 gitBranch: claude/eager-ptolemy-qu8h46
 entrypoint: remote_trigger
 cliVersion: 2.1.358
