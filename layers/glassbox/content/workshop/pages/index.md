@@ -27,6 +27,10 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - Giving an unattended agent's shell commands `/dev/null` as stdin, so a command that reads input can't hang (nearest "Claude Code hooks", `hooks/10.hooks.md`).
+- Driving GitHub over its REST API with `gh api`: parameters that turn a read into a write, a `PATCH` that replaces a whole field, cutting large output (nearest "MCP servers", `claude-code/50.mcp-servers.md`).
+- Hiding content without leaving invisible tab stops: a list clipped away visually still holds focusable links (nearest "Focus management", `web-standards/33.focus-management.md`).
+- Reaching into a child component from a scoped style with Vue's `:deep()` (nearest "Vue components", `nuxt-vue/50.vue-components.md`).
+- A browser dropping a whole CSS declaration it can't parse, such as a shorthand with one value it doesn't support (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
 
 ### Too long
 
