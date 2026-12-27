@@ -20,9 +20,7 @@
 //
 // `gh`-absent fallback (issue #505): the `gh` binary is missing in some remote
 // sessions, so with a `GH_TOKEN`/`GITHUB_TOKEN` the same listing is produced
-// via `curl` (see `lib/github-client.ts`). Only when neither path is usable
-// does the helper exit, with an actionable message pointing at the MCP
-// fallback rather than a bare ENOENT.
+// via `curl` (see `lib/github-client.ts`).
 //
 // `--closed` lists closed issues instead, same shape: the survey brief uses it
 // to look for an already-fixed cause without paging `list_issues` (issue #2877).
@@ -33,7 +31,7 @@
 //   JSON: { number, title, labels, updatedAt }, plus stateReason on a closed
 //   issue. Newest-updated-first.
 import { fail, root, runIfMain } from '../lib/cli.ts'
-import { decodeHtmlEntities, listAll, NO_ACCESS_MESSAGE, resolveAccess, type Access } from '../lib/github-client.ts'
+import { decodeHtmlEntities, listAll, resolveAccess } from '../lib/github-client.ts'
 
 const DEFAULT_LIMIT = 50
 
@@ -91,35 +89,8 @@ export function openIssues(records: RawIssueApiRecord[], limit = DEFAULT_LIMIT):
 
 // ── Command ──────────────────────────────────────────────────────────────────
 
-// Every `gh`-absent failure mode ends with this caveat instead of a raw
-// ENOENT/HTTP error — the whole point of the helper is to keep an agent off the
-// overflow-prone MCP listing, so when it can't, it says exactly how to use that
-// path safely (issue #505, closing the loop on #494/#131/#143).
-const MCP_FALLBACK_CAVEAT =
-  'Fall back to the GitHub MCP tools mcp__github__search_issues / ' +
-  'mcp__github__list_issues with minimal_output:true and a narrow query ' +
-  '(labels/state) to avoid the tool-result overflow this helper exists to ' +
-  'prevent (issues #494/#131/#143).'
-
-const withCaveat = (err: unknown): Error => {
-  const msg = err instanceof Error ? err.message : String(err)
-  return new Error(`${msg}. ${MCP_FALLBACK_CAVEAT}`, { cause: err })
-}
-
 export function listOpenIssues(limit = DEFAULT_LIMIT, cwd = root, state: IssueState = 'open'): OpenIssue[] {
-  let access: Access
-  try {
-    access = resolveAccess(cwd)
-  } catch (err) {
-    throw err instanceof Error && err.message === NO_ACCESS_MESSAGE ? withCaveat(err) : err
-  }
-  const list = () => openIssues(listAll<RawIssueApiRecord>(access, 'issues', { state }), limit)
-  if (access.strategy === 'gh') return list()
-  try {
-    return list()
-  } catch (err) {
-    throw withCaveat(err) // any REST-path failure, so every `gh`-absent mode steers to the safe MCP path
-  }
+  return openIssues(listAll<RawIssueApiRecord>(resolveAccess(cwd), 'issues', { state }), limit)
 }
 
 // ── CLI ───────────────────────────────────────────────────────────────────────
