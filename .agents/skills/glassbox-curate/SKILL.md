@@ -54,13 +54,13 @@ The only thing that decides the mode is whether the invocation has an argument.
    is otherwise `glassbox-update`'s), and, in a PR that waits for the owner
    (rule 6), `layers/glassbox/app/utils/subjects.ts`, this Skill, the
    `glassbox-lesson` docs and the page checks.
-6. A PR that holds any of these waits for the owner's merge: a new Lesson (one
-   that isn't central is written, in drafts, only if the owner asked for or
-   confirmed it), a new Subject (with its
-   `layers/glassbox/app/utils/subjects.ts` entry), a split or a move between
-   Subjects, a change to this Skill, the `glassbox-lesson` docs or the page
-   checks. Build it, say in the PR body that it waits for the
+6. A PR that holds any of these waits for the owner's merge: a new Lesson, a
+   new Subject (with its `layers/glassbox/app/utils/subjects.ts` entry), a split
+   or a move between Subjects, a change to this Skill, the `glassbox-lesson`
+   docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
+   Write a Lesson that isn't central (it goes in drafts) only if the owner asked
+   for or confirmed it.
 7. Every run does every step that applies to its change; a small change skips
    none. Only two lanes skip anything, one step each. A rename or move-only run skips the writer and records
    `writer: "no: rename-only"`; it owes a word-level diff showing only link
@@ -117,12 +117,11 @@ there was nothing to pick, every file above is read in full.
 
    Within a group, take the first item. Skip one that carries a line saying an
    earlier run failed on it. Take one that needs a new Lesson (rule 6 leaves
-   its PR for the owner); if that Lesson isn't central and the owner didn't ask
-   for it, whether to write it is a question for the owner. Check it still
-   stands: grep the guide for its key terms and read where they appear. If it
-   no longer stands, doesn't suit a guide page (a Skill-detail gap, say), or
-   only a question for the owner is left, note it and take the next; step 7
-   deletes or moves it.
+   its PR for the owner); one rule 6 doesn't let you write is a question for
+   the owner. Check the item still stands: grep the guide for its key terms and
+   read where they appear. If it no longer stands, doesn't suit a guide page (a
+   Skill-detail gap, say), or only a question for the owner is left, note it
+   and take the next; step 7 deletes or moves it.
 3. **Nothing to pick.** If items are left but open PRs block all of them, and
    one of those PRs is yours with checks still running or is a
    `glassbox-update` PR (it touches every page), subscribe to its activity and
