@@ -11,15 +11,15 @@ edits no file.
    On `[]`, stop: there is nothing to do.
 2. Handle each PR by the first case that fits. Every GitHub body starts with
    the ADR-0017 header line.
-   - **A major** (any package's major moves, or a 0.x minor): look for an open
-     issue about that package with
-     `pnpm exec tsx scripts/github/list-open-issues.ts 200` and comment there;
-     otherwise open one labelled `needs-triage`
+   - **A major** (any package's major moves, or a 0.x minor): a PR whose
+     comments already link the issue and say a person decides on this version
+     needs nothing more. For any other, look for an open issue about that
+     package with `pnpm exec tsx scripts/github/list-open-issues.ts 200` and
+     comment there; otherwise open one labelled `needs-triage`
      (`docs/agents/triage-labels.md`). Either way, say what the major would buy
      us and what it risks, from its release notes and our use of it. Then
-     comment on the PR `@dependabot ignore this major version`, or on a
-     grouped PR `@dependabot ignore <package> major version`; for a 0.x
-     minor say `minor` instead of `major`, so its patches keep coming.
+     comment on the PR, linking the issue and naming the new version(s), that a
+     person decides.
    - **GitHub Actions** (`ecosystem: github_actions`): review it as below
      and post the verdict; `merge-pr.ts` refuses it, so a human merges it.
    - **npm minor/patch**: safe only when the PR's checks are green, the release
@@ -34,6 +34,6 @@ edits no file.
      `pnpm exec tsx scripts/github/merge-pr.ts <number>`. If not, comment on
      the PR with why and leave it for a human; never close it. A `merge-pr.ts`
      refusal counts as not safe: quote it.
-3. Done when every listed PR is merged, ignored with its issue linked, or
-   carries a comment from this run saying why a human must act. Close with
+3. Done when every listed PR is merged or carries a comment saying why a person
+   must act (a major's links its issue). Close with
    `close-session`, listing each PR and its outcome.

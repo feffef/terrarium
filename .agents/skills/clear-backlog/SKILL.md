@@ -20,8 +20,9 @@ a push notification, then write only the questions. A grilling wait makes no
 tool calls; in a §3 interrupt the other branches keep going. Write to the owner
 only for a question, something that needs them (a `needs-owner`, a failure you
 can't fix, a PR only they may merge) and the report. A turn that only waits on
-agents ends with no text. Each time you write, repeat in full, under its `Q`
-number, every question still unanswered.
+agents ends with no text, or one short line if the harness asks for one, which
+repeats no question. Each time you write, repeat in full, under its `Q` number,
+every question still unanswered.
 
 Two saved workflows do the agent work, so their steps can't be skipped:
 `clear-backlog-explore` (§1) and `clear-backlog-build` (§3). Invoking this
