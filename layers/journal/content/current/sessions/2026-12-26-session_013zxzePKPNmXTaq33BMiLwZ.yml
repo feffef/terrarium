@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePKPNmXTaq33BMiLwZ
 startedAt: 2026-12-26T23:08:33Z
-endedAt: 2026-12-27T00:02:52Z
+endedAt: 2026-12-27T00:03:44Z
 kind: interactive
 goal: Compare scheduled jobs on Sonnet 5.6 and 5.5, and cut the issues they file
-status: in-review
-outcome: "Comparison delivered; a stricter, back-tested bar for filing issues is in PR #4439, waiting for the owner"
-summary: "The owner asked for two agents to compare the scheduled Routines before and after their move to Sonnet 5.6, then for an Opus agent to find out why more issues and work appeared. The nine switched Routines cost about twice as much a day, and more work explains part of that. I first read the owner's clear-backlog runs as extra input; the owner corrected that they run it because so many issues arrive, so the advice moved to filing fewer. On the owner's request, PR #4439 raises the bar at which frictions-to-fixes and audit-skills file issues. The owner then asked for a back-test against the ledger and git history, weighing severity and fix quality. Over the issues filed since 8 November, the first version would have lost one important fix (#3957) and delayed two (#3395, #4375), so the owner approved two exceptions and a wording change, now in the PR. The grades are two subagents' judgement. The number of three runs and the reworded checklist item were my choices and are flagged for the owner. Seedlings from harvest were the largest group of issues in that period. Issue #4435, also requested, checks /harvest after three days on 5.6."
+status: completed
+outcome: "Comparison delivered; a stricter, back-tested bar for filing issues landed in PR #4439"
+summary: "The owner asked for two agents to compare the scheduled Routines before and after their move to Sonnet 5.6, then for an Opus agent to find out why more issues and work appeared. The nine switched Routines cost about twice as much a day, and more work explains part of that. I first read the owner's clear-backlog runs as extra input; the owner corrected that they run it because so many issues arrive, so the advice moved to filing fewer. On the owner's request, PR #4439 raises the bar at which frictions-to-fixes and audit-skills file issues. The owner then asked for a back-test against the ledger and git history, weighing severity and fix quality. Over the issues filed since 8 November, the first version would have lost one important fix (#3957) and delayed two (#3395, #4375), so the owner approved two exceptions and a wording change, and merged the PR. The grades are two subagents' judgement. The number of three runs and the reworded checklist item were my choices, flagged to the owner before the merge. Seedlings from harvest were the largest group of issues in that period. Issue #4435, also requested, checks /harvest after three days on 5.6."
 prs:
   - "4439"
 docsRead:
@@ -106,13 +106,16 @@ frictions:
   - description: Review found the one-run exception for audit-skills could refile the same run daily or count every missing session log as live damage.
     solution: Walk a new exception through consecutive daily runs and the scorecard's standing findings before committing it.
     severity: nit
-durationSec: 3258
+  - description: Started pnpm gate:scoped while code-review was still running on the back-test follow-up; review findings then changed the files, so that gate run was stopped and thrown away.
+    solution: Start the gate only once review is clean, as docs/agents/pr-workflow.md orders the steps.
+    severity: nit
+durationSec: 3311
 models:
-  claude-opus-5-6: 195
+  claude-opus-5-6: 206
 toolCounts:
-  Skill: 10
+  Skill: 11
   mcp__claude-code-remote__list_triggers: 1
-  Bash: 69
+  Bash: 72
   Agent: 13
   ToolSearch: 2
   SendMessage: 2
@@ -120,8 +123,9 @@ toolCounts:
   mcp__claude-code-remote__get_trigger: 1
   TaskStop: 2
   mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 4
+  ReadNotifications: 6
   mcp__claude-code-remote__send_later: 1
+  mcp__claude-code-remote__delete_trigger: 1
 filesEdited:
   - .agents/prune-trials/2026-12-25-audit-skills.yml
   - .agents/skills/audit-skills/SKILL.md
@@ -464,26 +468,26 @@ subagents:
     durationSec: 290
     toolCalls: 169
     modelCalls: 19
-    tokenShare: 12.9
+    tokenShare: 12.7
   - type: general-purpose
     task: Research Sonnet 5.6 vs 5.5
     durationSec: 246
     toolCalls: 54
     modelCalls: 11
-    tokenShare: 8.2
+    tokenShare: 8
   - type: general-purpose
     task: Trace where the extra work came from
     model: opus
     durationSec: 805
     toolCalls: 32
     modelCalls: 18
-    tokenShare: 7.4
+    tokenShare: 7.3
   - type: general-purpose
     task: Standards review of filing-bar change
     durationSec: 1637
     toolCalls: 14
     modelCalls: 6
-    tokenShare: 3.2
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of filing-bar change
     durationSec: 1649
@@ -495,13 +499,13 @@ subagents:
     durationSec: 1787
     toolCalls: 10
     modelCalls: 6
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Spec re-review of the fixes
     durationSec: 1803
     toolCalls: 12
     modelCalls: 7
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of wording follow-up
     durationSec: 1870
@@ -513,19 +517,19 @@ subagents:
     durationSec: 1869
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Judge held-back regression issues
     durationSec: 2501
     toolCalls: 27
     modelCalls: 12
-    tokenShare: 6.6
+    tokenShare: 6.4
   - type: general-purpose
     task: Judge held-back audit-skills issues
     durationSec: 2568
     toolCalls: 32
     modelCalls: 14
-    tokenShare: 8.7
+    tokenShare: 8.6
   - type: general-purpose
     task: Standards review of the exceptions
     durationSec: 2718
@@ -537,7 +541,7 @@ subagents:
     durationSec: 2709
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.1
+    tokenShare: 2
 gitBranch: claude/optimistic-newton-nmmmnu
 entrypoint: remote_mobile
 cliVersion: 2.1.358
