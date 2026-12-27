@@ -1,14 +1,17 @@
 name: review-call-sha-typed-wrong
 surface: safe
 summary: "A session typed a wrong commit sha into a follow-up code-review call, so the merge was refused and the review ran again. see: review-call-sha-guard-denial; merge-pr-review-args-amend-after-printing."
-cause: "For a follow-up review the agent writes the code-review args by hand instead of pasting verdict-line.ts --review-call output; a mistyped full sha passes the guard (it only asks for a hex sha) and merge-pr.ts refuses at merge. Signals: 'wrong full commit sha', 'merge-pr refused', 'third review round'."
-status: tracked
-ref: "#4408"
+cause: "For a follow-up review the agent writes the code-review args by hand instead of pasting verdict-line.ts --review-call output; a mistyped full sha passes the guard (it only asks for a hex sha) and merge-pr.ts refuses at merge. Signals: 'wrong full commit sha', 'merge-pr refused', 'third review round'. PR #4438 (2026-12-26) has the guard deny a sha that is not a commit; a wrong sha that fails at merge in a session started after it is a new occurrence."
+status: open
 related:
   - entry: review-call-sha-guard-denial
     rule: That entry is the guard denying a call with no sha, costing one retry; here a wrong sha passed and the merge was refused.
   - entry: merge-pr-review-args-amend-after-printing
     rule: That entry is a printed sha made stale by an amend; here the sha was typed wrong.
+fixes:
+  - pr: 4438
+    date: "2026-12-26"
+    summary: "The sha guard now denies a code-review call whose sha is not a commit, and a denied or errored call no longer counts as a review for merge-pr.ts."
 occurrences:
   - session: session_013zxzeSKf5TcY4sGMriTZMm
     date: "2026-12-26"

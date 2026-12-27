@@ -42,3 +42,8 @@ occurrences:
     severity: minor
     description: "CLAUDE.md wants close-session before a turn that opens a PR ends; several turns ended after PR 4384 opened, because glassbox-curate closes only when it stops."
     solution: "Let glassbox-curate say its stop step is when to close, or have CLAUDE.md allow a Loop Skill to close once."
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: minor
+    description: "Opened PR 4417 and let turns end while waiting on run 2 subagents before invoking close-session, against CLAUDE.md."
+    solution: "glassbox-curate step 7.5 could name close-session beside opening the PR."

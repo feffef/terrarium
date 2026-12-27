@@ -149,3 +149,18 @@ occurrences:
     severity: minor
     description: "Digest draft said archived links now work; only recently archived entries are reached. Fact-check caught it."
     solution: "Read the linked issues, not only the PR body, before stating what a fix reaches."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "Review found my Adding a site correction incomplete: no lesson chip, no GitHub label step, then imprecise on what the test checks"
+    solution: "Read the matching lesson and rule before rewriting a walkthrough stop"
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: minor
+    description: "Review found the post linking the fixed code as proof of the bug, and overclaiming how far the fix reaches."
+    solution: "When a post tells a before-and-after, pin the bug link to the fix commit's parent while drafting."
+  - session: session_013zxzeQQR2GgN3pNFLakT6p
+    date: "2026-12-27"
+    severity: minor
+    description: "Digest draft said a lesson was added that was only extended, and misplaced whose safety filter it was; fact-check caught both."
+    solution: "Check added versus modified files before writing what a PR did."

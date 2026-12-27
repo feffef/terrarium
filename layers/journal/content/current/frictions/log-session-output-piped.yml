@@ -14,3 +14,8 @@ occurrences:
     severity: nit
     description: "Piped log-session output through grep once, which the log-session Skill forbids."
     solution: "Run it unfiltered."
+  - session: session_013zxzeRa7hkDxPdLNetAq3p
+    date: "2026-12-26"
+    severity: nit
+    description: "Piped extract output through tail and the log-session --pending output through head, though the Skill and log-session forbid filtering script output."
+    solution: "Redirect to a scratchpad file and read it whole."

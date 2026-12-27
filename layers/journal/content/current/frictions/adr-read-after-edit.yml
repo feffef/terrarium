@@ -1,7 +1,7 @@
 name: adr-read-after-edit
 surface: guard-or-hook
 summary: Agents read a governing ADR only after the hint that names it fired on their first edit, and the late read seldom changed the work.
-cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08). On 2026-12-22 (QKa5, minor) an edit made before checking open Prune Trials had to be reverted."
+cause: "Since PR #2431, adr-read-hint.ts names an unread ADR whose rule governs a file after an Edit or Write (PR #2570: a git commit) to it, so a session that edits first reads the ADR afterwards; the page or edit was already right. Signals: 'the post-write hook prompted the read', 'read only after the first edit', 'the late read changed nothing', 'hint worked as designed'. A session may also skip the full read the hint names when its edits were small and fact-checked (Qwyp, P3ac 2026-12-07/08). On 2026-12-22 (QKa5, minor) an edit made before checking open Prune Trials had to be reverted. On 2026-12-26 (NwGc, minor) a builder read five ADRs in full after edits none of them changed, one loaded for a tinkerfund-campaign SKILL.md edit that looked misfired (unverified)."
 status: open
 ref: "Comes from PR #2431, the fix for full-adr-read-skipped (acting on an ADR summary without the full ADR)."
 related:
@@ -117,3 +117,8 @@ occurrences:
     severity: nit
     description: "A builder that edited through Python scripts got the ADR hints for its files only after its first commit"
     solution: "In rules() of clear-backlog-build.js, ask for the Edit tool on repo files (that this fixes it is unverified)"
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: minor
+    description: "Retro: a builder read five ADRs in full after edits that none changed; adr-0028 loading for a tinkerfund-campaign SKILL.md edit looks misfired (unverified)."
+    solution: "Check the paths in .claude/rules/adr-0028.md."

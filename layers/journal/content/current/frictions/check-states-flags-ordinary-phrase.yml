@@ -40,3 +40,8 @@ occurrences:
     severity: nit
     description: "The state check flagged my own clear-backlog note for wording issue 4156 as merged; I reworded it before committing."
     solution: "Run check-states --text on each note draft, not only on the diff at the end."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: nit
+    description: "check-states read '23 merged and #4417' as calling #4417 merged, and regeneration brought the flagged sentence back once."
+    solution: "Put wording fixes in the draft source, not in the generated entry."

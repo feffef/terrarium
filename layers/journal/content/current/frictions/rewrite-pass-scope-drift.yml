@@ -53,3 +53,8 @@ occurrences:
     severity: moderate
     description: "My plain rewrite of audit-skills dropped or changed several rules; restoring them took four review rounds and repeated probes."
     solution: "Before committing a rewrite, list every rule of the old file and tick each against the new text."
+  - session: session_013zxzeQPTESegXo7AFi9Mfs
+    date: "2026-12-26"
+    severity: minor
+    description: "My survey brief rewrite dropped a screening rule and two reasons; review caught them, costing a second probe and review."
+    solution: "Diff a rewrite line by line against the old text before the first probe."

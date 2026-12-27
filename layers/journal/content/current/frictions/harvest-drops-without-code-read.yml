@@ -23,3 +23,8 @@ occurrences:
     severity: minor
     description: "Several dropped clusters carry thin evidence for the unfiled test; I judged them on issue titles in the digest, not each body."
     solution: "Read the closed issue bodies, or let the digest print each Seedling's idea text for closed ones too."
+  - session: session_013zxzeRa7hkDxPdLNetAq3p
+    date: "2026-12-26"
+    severity: minor
+    description: "Spent a long stretch reading closed issue titles and grepping to drop 23 clusters; several drops rest on titles and earlier verdicts, not the closed issues' bodies."
+    solution: "Ledger entry harvest-dropped-cluster-evidence-cost already tracks the cost; a one-line drop form for clusters an open Seedling or ruling covers would cut it."

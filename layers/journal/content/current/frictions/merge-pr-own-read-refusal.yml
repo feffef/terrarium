@@ -43,3 +43,13 @@ occurrences:
     severity: minor
     description: "Merge refused: own-read verdict exceeded its file cap after my review fix touched five files, forcing a second review round"
     solution: "Before posting an own-read verdict, count files against simpleChangeRefusal, as pr-workflow.md says"
+  - session: session_013zxzeNwL59x6Drj341cDcG
+    date: "2026-12-26"
+    severity: nit
+    description: "merge-pr.ts refused the own-read verdict for a one-bullet follow-up because it spanned three files, costing another review round."
+    solution: "Count the simple-change file cap before posting an own-read verdict."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: minor
+    description: "Posted an own-read verdict without counting the diff against the file cap (pr-workflow.md); merge-pr refused it and a third review ran."
+    solution: "Check the cap in simpleChangeRefusal before choosing own-read."

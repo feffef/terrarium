@@ -1,7 +1,7 @@
 name: session-id-hand-typed
 surface: guard-or-hook
-summary: Agents typed or guessed their own session id and got it wrong.
-cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session."
+summary: Agents typed or guessed a session or comment id instead of copying it, and got it wrong.
+cause: "A session id is copied from another session's PR body or guessed from a system reminder instead of read from the tool that reports it, so a commit trailer or post names the wrong session. Signals: 'another session's id', 'wrong by one letter', commit-msg hook correcting a trailer, get_session. On 2026-12-25 and 26 the same hand-typing hit other ids: a GitHub comment anchor typed from memory, and a truncated session id in an issue draft."
 status: open
 notes: |-
   2026-10-28 design: a guard or prose line dropped: .githooks/commit-msg corrects a wrong trailer and github-provenance-guard.ts denies a wrong id on a post and hands back the right one, so a slip costs one retry, and a guard edit is Human-only.
@@ -95,3 +95,13 @@ occurrences:
     severity: nit
     description: "Typed a Claude-Session id from memory into a commit message draft and mangled it before relying on the commit hook trailer instead."
     solution: "Copy the id from the system prompt or let the hook add the trailer."
+  - session: session_013zxzeQfzPfpBzqDxPyx7CS
+    date: "2026-12-25"
+    severity: minor
+    description: "Typed a GitHub comment anchor id from memory into the draft; it did not exist and was caught before commit."
+    solution: "Fetch the comment's html_url before writing any comment link."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "Typed a truncated, garbled session id into a regression issue draft; caught by grepping the draft before posting."
+    solution: "Copy full ids from the session log filenames."

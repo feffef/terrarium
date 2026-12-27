@@ -141,3 +141,8 @@ occurrences:
     severity: minor
     description: "Briefed subagents before reading dispatch-subagents; the guard denied all 17 calls and they were sent again."
     solution: "audit-skills step 1 could name dispatch-subagents before its first dispatch."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: minor
+    description: "Sent 17 auditor dispatches before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked all of them."
+    solution: "audit-skills step 2 could say to read dispatch-subagents before the first brief."

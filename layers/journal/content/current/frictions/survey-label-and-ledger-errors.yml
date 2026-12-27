@@ -39,3 +39,8 @@ occurrences:
     severity: nit
     description: "The ledger commit left three summaries without the see: links survey-brief.md section 2 asks for; review found them"
     solution: "Have ledger-content.spec.ts require see: for each related link"
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: minor
+    description: "Survey's rewritten ledger summaries omitted required see: links and one appended occurrence did not fit its entry's summary; code review caught both."
+    solution: "A check in ledger-content.spec that each summary names its related entries."

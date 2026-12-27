@@ -95,3 +95,8 @@ occurrences:
     severity: moderate
     description: "Skipped part of audit-skills step 2: most subagent findings went into notes without my checking their sources or all being marked unverified."
     solution: "Have each draft note mark verified and unverified claims for the lead to confirm."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: minor
+    description: "Verified only part of the auditors' findings against sources (audit-skills step 2); several notes say the rest rests on the auditor."
+    solution: "Have each auditor return its claims as checkable commands the lead can run in one pass."

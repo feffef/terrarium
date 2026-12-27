@@ -51,3 +51,8 @@ occurrences:
     severity: moderate
     description: "Suggested checklist items without checking which ones scripts already enforce; the owner had to ask, and one approved dependabot-sweep item turned out mostly redundant."
     solution: "Before proposing a check, grep merge-pr.ts and the gate for an existing one."
+  - session: session_013zxzeQ2eLFUzmXJRRvn69R
+    date: "2026-12-26"
+    severity: minor
+    description: "The confirmed ADR-0015 rule wording still overstated the lock check, which hashes only SKILL.md; escalation review caught it."
+    solution: "Checkers should test a replacement sentence against the script's exact scope, not only the original claim."

@@ -422,3 +422,48 @@ occurrences:
     severity: nit
     description: "Posted the verdict with a heredoc and gh api in one command; the provenance guard refused it."
     solution: "Write the body with the Write tool first."
+  - session: session_013zxzePBDzvg7Wt9ymcxid6
+    date: "2026-12-26"
+    severity: nit
+    description: "Provenance guard refused gh api -F body=@$S/file; a shell variable in the body path cannot be read."
+    solution: "Write the literal absolute path."
+  - session: session_013zxzeQ2eLFUzmXJRRvn69R
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard refused two gh api issue posts whose body file the same Bash command was meant to create."
+    solution: "Write the body with the Write tool first, as github-integration.md already says."
+  - session: session_013zxzeRH9VgJKqVuXZ2ZfSc
+    date: "2026-12-26"
+    severity: minor
+    description: "gh api writes blocked twice by the provenance guard: body path through a shell variable, then a body file written in the same command"
+    solution: "Write the body with the Write tool, then run gh api alone with a literal absolute path"
+  - session: session_013zxzeQmJtAhe7PXoBRP3rq
+    date: "2026-12-26"
+    severity: nit
+    description: "A PR command that wrote its body file in the same step was blocked twice by the provenance guard."
+    solution: "Write the body with the Write tool first, then run gh api alone."
+  - session: session_013zxzeT2fANGbWBfug5c7MF
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard blocked the first issue-creating command, which built titles and body paths from shell variables."
+    solution: "github-integration.md already asks for literal absolute paths; one literal gh api call per issue."
+  - session: session_013zxzeSRiDVfEdqdm48h7U1
+    date: "2026-12-26"
+    severity: nit
+    description: "The provenance guard denied two writes: a body file created in the same command, and a bare Dependabot command without the header."
+    solution: "Write body files in an earlier call and start every body with the header, as github-integration.md says."
+  - session: session_013zxzeRa7hkDxPdLNetAq3p
+    date: "2026-12-26"
+    severity: nit
+    description: "A gh api issue post with the body path in a shell variable was refused by the provenance guard; both posts were redone with a literal path."
+    solution: "Write the literal absolute path from the start, as github-integration.md says; the Skill step could say so."
+  - session: session_013zxzeNwGcPRbRTCvKFaBqB
+    date: "2026-12-26"
+    severity: minor
+    description: "Provenance guard blocked whole commands three times: a shell helper for gh api, and a body file written in the same command."
+    solution: "Write bodies with Write first and call gh api literally, as the guard message says."
+  - session: session_013zxzeS8Gix2sZtARujaFXD
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard refused an issue body passed through a shell variable path."
+    solution: "Use a literal absolute path for -F body=@."
