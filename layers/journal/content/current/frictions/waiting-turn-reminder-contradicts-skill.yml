@@ -2,7 +2,7 @@ name: waiting-turn-reminder-contradicts-skill
 surface: outside
 summary: "While waiting on helpers, a reminder kept asking the agent to report progress although the Skill says a waiting turn ends with no text. see: clear-backlog-chat-rules-slips (The agent wrote chat lines on its own; here a harness reminder asked for them.); blocked-waiting (The agent slept or polled to wait; here the harm is a reminder that contradicts the Skill.)"
 cause: "clear-backlog SKILL.md has a waiting turn end with no text, but the harness repeatedly reminds the agent to tell the user something, and the agent gets two opposite instructions. Signals: 'reminders kept asking for a progress line', 'waiting turns end with no text'."
-status: open
+status: tracked
 related:
   - entry: clear-backlog-chat-rules-slips
     rule: The agent wrote chat lines on its own; here a harness reminder asked for them.

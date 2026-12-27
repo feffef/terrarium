@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: nit
-    description: "check-states flagged one of my own note sentences as a wrong issue state (a close of a ticket written next to the word open); I reworded it and re-ran."
-    solution: "Reword the flagged sentence at drafting time; the checker already says to."
   - session: session_013zxzeS2RzxKUDtLif6Ctn8
     date: "2026-12-14"
     severity: nit

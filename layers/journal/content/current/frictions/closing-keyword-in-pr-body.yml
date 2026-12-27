@@ -14,21 +14,6 @@ fixes:
     date: "2026-12-12"
     summary: "merge-pr.ts's closing-keyword pattern no longer matches a keyword inside a hyphenated word (a Skill name such as frictions-to-fixes followed by ', #N')."
 occurrences:
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: minor
-    description: "merge-pr.ts refused twice: its closing-keyword check read 'frictions-to-fixes, #4068' in the PR body as closing issue 4068; I rewrote the body twice before it passed."
-    solution: "merge-pr.ts should say which phrase matched, and the PR-body advice in pr-workflow should warn that 'fixes' inside a Skill name counts."
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: minor
-    description: "merge-pr.ts refused the closing ledger PR #4074 because 'fix, #4073' in my body read as a closing keyword, the very false positive I had just filed as #4070; one body rewrite."
-    solution: "Land the regex fix in #4070; until then word ledger PR bodies without 'fix' or 'fixes' before a #N."
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: nit
-    description: "My first #4085 body quoted test-case phrases that GitHub reads as closing keywords (Closes #42, fix #3897); run-summary --state showed it, I reworded the body."
-    solution: "Write PR bodies without literal closing-keyword examples; the pr-workflow.md closing-keyword paragraph could say so."
   - session: session_013zxzeSsGrmo4j8Ma8spN3F
     date: "2026-12-13"
     severity: nit

@@ -22,16 +22,6 @@ fixes:
     date: "2026-12-24"
     summary: "audit-skills append-note.ts adds a missing auditSummary and prune-observations --scorecard lists checked Skills with no note (#4344)."
 occurrences:
-  - session: session_013zxzePRCsM2AbasUFMRhW5
-    date: "2026-12-12"
-    severity: minor
-    description: "The open-issues step prints numbers and labels as JSON, so extracting area:tinkerfund issues needed an ad hoc grep, then a Python parse."
-    solution: "Let list-open-issues.ts take --label area:<focus> and print one line per issue (scripts/github/list-open-issues.ts)."
-  - session: session_013zxzeNeMcKVFnz1y5Q3Lyj
-    date: "2026-12-12"
-    severity: minor
-    description: "Step 3 needs issue bodies but the digest lists titles only, so I fetched 300 issues into a file and grepped it by hand."
-    solution: "Let the digest or a helper search issue bodies by keyword (open #3953 covers a related change)."
   - session: session_013zxzeQQcRpRzknNcsrywJ5
     date: "2026-12-13"
     severity: minor

@@ -34,11 +34,6 @@ fixes:
     date: "2026-11-28"
     summary: "digest, audit-skills and frictions-to-fixes (and its survey brief) read layers/journal/GLOSSARY.md before writing Journal content."
 occurrences:
-  - session: session_013zxzePsrFy938GbujDEaYa
-    date: "2026-12-12"
-    severity: nit
-    description: "I edited the Midden sample in layers/midden without reading layers/midden/GLOSSARY.md, which the tenant-glossary rule asks for."
-    solution: "Read the Tenant glossary when starting a sample in a layer."
   - session: session_013zxzeQE3vkH6hmhf9NTFxs
     date: "2026-12-15"
     severity: minor

@@ -6,6 +6,8 @@ status: open
 related:
   - entry: proposal-criterion-not-asked
     rule: The criterion was the agent's own and unasked; here the rule was untested against history.
+notes: |-
+  2026-12-27 design: replay a new filing or selection rule over all recorded cases (CLAUDE.md) dropped: one occurrence, caught before merge; a full replay is costly for every ordering rule
 occurrences:
   - session: session_013zxzePKPNmXTaq33BMiLwZ
     date: "2026-12-26"

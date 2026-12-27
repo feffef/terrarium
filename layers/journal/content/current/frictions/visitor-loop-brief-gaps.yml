@@ -31,11 +31,6 @@ fixes:
     date: "2026-12-22"
     summary: "Homepage focus is scoped to one click; the brief prefers pages that look different over three of any kind (#4262)."
 occurrences:
-  - session: session_013zxzePRCsM2AbasUFMRhW5
-    date: "2026-12-12"
-    severity: minor
-    description: "Informed visitors each wrote their own page-text walker script, and the context file's page list is truncated at '(+19 more pages)'."
-    solution: "Ship a text-walker script in .agents/skills/visitor-loop/scripts/ and make context.ts print the full page list."
   - session: session_013zxzeQQcRpRzknNcsrywJ5
     date: "2026-12-13"
     severity: nit

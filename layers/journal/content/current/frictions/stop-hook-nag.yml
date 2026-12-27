@@ -24,11 +24,6 @@ fixes:
     date: "2026-11-04"
     summary: "ADR-0003/0004 and pr-workflow.md: agents may push early and often, the PR opens only after review and the gate; git-conventions says to push when the Stop hook asks."
 occurrences:
-  - session: session_013zxzeSAfMDBJ7SSXKp5uBG
-    date: "2026-12-12"
-    severity: nit
-    description: "The Stop hook demanded about fifteen times that I commit an untracked .throwaway_dummy, an empty file created at 00:48 by no step of mine; I left it uncommitted each time."
-    solution: "Have the hook name the file and skip empty files, or ignore the .throwaway_dummy path."
   - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
     date: "2026-12-13"
     severity: minor

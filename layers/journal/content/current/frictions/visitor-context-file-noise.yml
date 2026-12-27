@@ -15,11 +15,6 @@ fixes:
     date: "2026-12-04"
     summary: "Visitor context file keeps the first 10 pages per folder and prints a count line for the rest"
 occurrences:
-  - session: session_013zxzePRCsM2AbasUFMRhW5
-    date: "2026-12-12"
-    severity: nit
-    description: "A logged idea (Jump to Rewards) was already built, which the UI tester had to spend a check to discover; context file does not mark built ideas."
-    solution: "Have .agents/skills/visitor-loop/scripts/ideas.ts or SKILL.md step 3 drop ideas whose issue or page shows them built."
   - session: session_013zxzeQQcRpRzknNcsrywJ5
     date: "2026-12-13"
     severity: minor

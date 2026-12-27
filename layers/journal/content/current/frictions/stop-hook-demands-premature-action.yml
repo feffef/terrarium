@@ -13,16 +13,6 @@ fixes:
     date: "2026-12-16"
     summary: "Subscribe Stop hook counts a PR only when its create call succeeded (tool_use paired with its tool_result) and tests gh api flags on that segment only; the close-session half is unchanged."
 occurrences:
-  - session: session_013zxzeNnnNYWYaqAx4vXGzg
-    date: "2026-12-12"
-    severity: nit
-    description: "The close-session Stop hook demanded closure while the run still waited on a builder and the closing ledger PR, forcing an early in-review log."
-    solution: "Have the Stop hook skip when background agents or an open own-PR remain."
-  - session: session_013zxzeSsdh35JHzJ7JJoZqX
-    date: "2026-12-12"
-    severity: minor
-    description: "The Stop hook demanded close-session while step 12 still waited on a reader, so I logged mid-run and had no authored file ready; the next Stop reported no log written."
-    solution: "Make the closure hook skip while a subagent is running or the Skill says more PRs follow, or have blog-post step 12 say to log in-review first."
   - session: session_013zxzeSsGrmo4j8Ma8spN3F
     date: "2026-12-13"
     severity: nit
