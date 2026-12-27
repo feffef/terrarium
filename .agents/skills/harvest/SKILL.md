@@ -96,8 +96,7 @@ with none, both.
    once. For each:
    - Write the body to a scratchpad file as [`body-template.md`](body-template.md)
      says (read it first). If the Seedling changes what visitors or the owner
-     see, list as its open questions the pages, values and look `clear-backlog`
-     §2 names.
+     see, list open questions on its pages, values and look (`clear-backlog` §2).
    - `harvest check-body <file> --extract <extract.json> --title "Seedling: ..."`
      must print `ok`.
    - Post it with `gh api`: that title, the label `ready-for-human`, its area

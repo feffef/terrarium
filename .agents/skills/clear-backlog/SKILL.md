@@ -86,8 +86,8 @@ on any pick you could not verify. Where its format differs, this list wins:
   §3 interrupts continue the count. Label every option `a)`, `b)`, `c)`, so
   the owner can answer `1a, 2c, 3b`.
 - Each question gives one line on what the issue is and one on the choice,
-  then the options, your pick and why. Flag a pick you changed from the
-  triage agent's. The owner never needs to open a ticket.
+  then the options, your pick and why. Flag any pick, listed ones too, that you
+  changed from the triage agent's. The owner never needs to open a ticket.
 - Ask a question (an issue's key `question` or one of its `followUps`) only
   where the pick is in real doubt: the repo and earlier answers don't settle it,
   and its options change what the owner sees or pays for.
