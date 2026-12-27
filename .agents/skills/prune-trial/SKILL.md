@@ -200,7 +200,7 @@ Three exceptions and one refusal:
 - **ADRs** (`docs/adr/`) and their summary rules change in a trial
   only when a Trusted user starts it (ADR-0027); every ADR edit waits for a human
   merge (ADR-0004).
-- **Installed Skills** (`skills-lock.json`) — the Gate rejects the edit.
+- **Installed Skills** (`skills-lock.json`) — never edited (ADR-0015).
 - **Session logs** — the record, not instructions.
 - **Retiring a Skill or a Routine, including your own** — file a `needs-triage`
   issue (`docs/agents/issue-tracker.md`'s "Filing an issue"), never act; `audit-skills` records the same class of signal as an
