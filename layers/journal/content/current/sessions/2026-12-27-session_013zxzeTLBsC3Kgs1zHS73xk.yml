@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeTLBsC3Kgs1zHS73xk
 startedAt: 2026-12-27T07:36:30Z
-endedAt: 2026-12-27T10:04:59Z
+endedAt: 2026-12-27T10:11:21Z
 kind: interactive
 goal: Clear the backlog of eight open issues
 status: in-review
-outcome: Five pull requests merged; two wait for the owner's merge
-summary: "Human-instructed: the owner ran /clear-backlog and answered two question rounds, which approved every change. 4443 (merged, PR 4457): harvest's refuter searches issues for an earlier ruling before filing. 4445 (merged, PR 4458): the drafts-caught-by-fact-check ledger entry is accepted at moderate. 4446 (merged, PR 4459): clear-backlog asks only where the pick is in doubt; visible changes are always asked; the grilling Skill call stays. 4452 (merged, PR 4462): the docs no longer route a missing gh to curl. 4431 (merged by the owner's account, PR 4463): the close-session hint also fires for a PR opened with gh api. 4447 (PR 4460, owner merges): glassbox-curate holds an unasked non-central Lesson for the owner. 4448 (PR 4461, owner merges): a triggered dependabot-sweep handles only its own PR; an unsettled PR is picked up only by a hand run. 4435 stays on hold until harvest has run three times on the new model. What kept working in the workflow: findings files with one-line replies, fix-diff-only re-checks, and a fresh review that caught a real defect in 4448 (a wait that would never have woken)."
+outcome: Six pull requests merged; one waits for the owner's merge
+summary: "Human-instructed: the owner ran /clear-backlog and answered two question rounds, which approved every change. 4443 (merged, PR 4457): harvest's refuter searches issues for an earlier ruling before filing. 4445 (merged, PR 4458): the drafts-caught-by-fact-check ledger entry is accepted at moderate. 4446 (merged, PR 4459): clear-backlog asks only where the pick is in doubt; visible changes are always asked; the grilling Skill call stays. 4452 (merged, PR 4462): the docs no longer route a missing gh to curl. 4431 (merged by the owner's account, PR 4463): the close-session hint also fires for a PR opened with gh api. 4448 (merged by the owner's account, PR 4461): a triggered dependabot-sweep handles only its own PR; an unsettled PR is picked up only by a hand run. 4447 (PR 4460, owner merges): glassbox-curate holds an unasked non-central Lesson for the owner. 4435 stays on hold until harvest has run three times on the new model. What kept working in the workflow: findings files with one-line replies, fix-diff-only re-checks, and a fresh review that caught a real defect in 4448 (a wait that would never have woken)."
 prs:
   - "4457"
   - "4458"
@@ -178,22 +178,22 @@ frictions:
   - description: Ended the turn after merging four PRs without re-invoking close-session (CLAUDE.md, ADR-0009); the Stop hook caught it.
     solution: "clear-backlog section 5: say to invoke close-session after the last merge, not only log the retro."
     severity: minor
-durationSec: 8909
+durationSec: 9291
 models:
-  claude-sonnet-5-6: 285
+  claude-sonnet-5-6: 291
 toolCounts:
   Read: 3
-  Skill: 7
-  Bash: 79
+  Skill: 8
+  Bash: 81
   Workflow: 4
   ToolSearch: 2
   mcp__claude-code-remote__get_trigger: 1
   PushNotification: 2
-  WrapUp: 7
+  WrapUp: 8
   Agent: 2
   SendMessage: 33
   mcp__claude-code-remote__subscribe_pr_activity: 7
-  ReadNotifications: 15
+  ReadNotifications: 16
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - docs/agents/github-integration.md
@@ -1772,7 +1772,7 @@ subagents:
     durationSec: 5059
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards claude/stoic-gates-7es5vt-4452 r1
     model: claude-sonnet-5-6
@@ -1786,7 +1786,7 @@ subagents:
     durationSec: 5032
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards claude/stoic-gates-7es5vt-4446 r1
     model: claude-sonnet-5-6
@@ -1870,7 +1870,7 @@ subagents:
     durationSec: 5020
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Standards claude/stoic-gates-7es5vt-4448 r2
     model: claude-sonnet-5-6
@@ -1947,7 +1947,7 @@ subagents:
     durationSec: 319
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: "triage #4452"
     model: claude-sonnet-5-6
@@ -2073,7 +2073,7 @@ subagents:
     durationSec: 4863
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Standards claude/stoic-gates-7es5vt-4446 r1
     model: claude-sonnet-5-6
@@ -2129,7 +2129,7 @@ subagents:
     durationSec: 4872
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards claude/stoic-gates-7es5vt-4448 r1
     model: claude-sonnet-5-6
