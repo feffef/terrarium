@@ -22,9 +22,9 @@ async function expectStaysPut(button: Locator) {
   const before = (await button.boundingBox())!
   await button.click()
   const after = (await button.boundingBox())!
-  // Under 1px: a whole-pixel scroll can leave half a pixel of layout offset.
-  expect(Math.abs(after.x - before.x)).toBeLessThan(1)
-  expect(Math.abs(after.y - before.y)).toBeLessThan(1)
+  // A whole-pixel scroll can leave half a pixel of layout offset.
+  expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(0.5)
+  expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(0.5)
 }
 
 describe('atlas Tenant', async () => {

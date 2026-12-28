@@ -9,7 +9,7 @@
 // self-contained via `$fetch` or its own page.
 import { describe, expect, it } from 'vitest'
 import { $fetch, createPage, fetch, url } from '@nuxt/test-utils/e2e'
-import { setupL2 } from '../../../../tests/support/e2e.ts'
+import { setupL2, withRendered } from '../../../../tests/support/e2e.ts'
 import { middenGlossFor } from '../../app/utils/gloss.ts'
 
 describe('midden Tenant', async () => {
@@ -26,13 +26,9 @@ describe('midden Tenant', async () => {
   })
 
   it('leaves no body margin around the page tint (#4470)', async () => {
-    const page = await createPage()
-    try {
-      await page.goto(url('/t/midden'), { waitUntil: 'hydration' })
+    await withRendered('/t/midden', async (page) => {
       expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe('0px')
-    } finally {
-      await page.close()
-    }
+    })
   })
 
   // Section titles and finds are h2, so the outline never skips a level (#3248).
