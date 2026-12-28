@@ -12,14 +12,12 @@ watchFor:
   - "Each PR follows the owner's recorded pick, not the triage agent's."
   - "No PR built from a Public issue, or left with a round-3 finding, was merged by the run."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It gets large batches of approved work built, reviewed and merged. Its
-    latest run asked the owner far more questions than they would answer, and
-    started building before every decision had been recorded on its request.
+    Owner-run passes deliver the chosen fixes and record the decisions
+    faithfully. Small wording corrections can still trigger expensive extra
+    review rounds.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, 6 runs, 22 of 22 PRs exist (19 merged, 3 await the owner), no revert. Unverified silent failure n=3: grilling not in skillsUsed in session_013zxzeRCPF7mHwN6aT8t7RQ, session_013zxzeSECfNzcU6b53GPzxG, session_013zxzeT3bxsaccpcz9P65Ra though owners answered rounds. Moderate friction: second round on four small branches cost about 600k tokens for nits. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzeSECfNzcU6b53GPzxG, session_013zxzeTChey8pdC2fuTTH7i, session_013zxzeRCPF7mHwN6aT8t7RQ, session_013zxzeS9acFkKg79nkVrA5R: 18 of 18 PRs merged, no revert. Dispatch-read guard blocked the first Workflow call in 4 of 4. `grilling` missing from skillsUsed in 2 of 4 though owner answers were logged (unverified why). Round-2 cost fixed by #3419; watch for recurrence. Idea: name the dispatch-subagents read in \u00a71."
   - date: "2026-11-19"
@@ -1171,3 +1169,45 @@ observations:
       repeats are two runs or a known limit. Suggest retiring watchFor item 3:
       held in every graded run this week. Next focus: report text, worktree
       cleanup and the builder briefs behind #4437.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of one new
+      interactive run, session_013zxzeTLBsC3Kgs1zHS73xk (12-27, eight issues,
+      PRs #4457 to #4463). session_013zxzeNwGcPRbRTCvKFaBqB and
+      session_013zxzeNbWTmD617otNvHXCn were already covered; only their authored
+      fields were reread. All seven PRs are merged, seven issues are closed as
+      completed. The log says #4435 is on hold; it has a comment saying so.
+      Item 1: no log keeps the report text and this audit had no session-event
+      tool; issue states do match the log. Item 2: the decision comments on
+      #4443, #4445, #4446, #4447, #4448 and #4452 match the PR bodies, and the
+      diffs or files sampled for them; #4431 was built from triage with no
+      decision comment. Item 3: all eight issues are the owner's. #4448 had
+      three rounds, the last with no findings per its verdict comment, and
+      #4460, #4461 and #4463 were commented as waiting for the owner and merged
+      about ten minutes later or more, under the owner login. The run's own four
+      merges each had a verdict comment first. Held since the 12-27 note: the
+      grilling Skill is in skillsUsed, and all six asked issues were labelled
+      ready-for-agent at 09:20:45 to 09:20:50Z, before the first build commit
+      seen (09:25:48Z). The run wrote #4459 (ask only where in doubt) itself, so
+      no run has been graded on that text; #4450's waiting line landed before
+      it, and no reminder friction was logged, though gate logs were polled with
+      sleeps (logged nit). Log summary has a line per merged branch, and builder
+      and reviewer retro replies are in the Frictions. Repeats: rounds triggered
+      by nit rewraps over ten lines (about 880k tokens in round two, the log's
+      figure); a cd into a builder worktree moving the session cwd; the log
+      first reaching main (09:55:38Z) after four agent merges (09:53:55 to
+      09:54:18Z), the known limit of the close-session guard. New, single, all
+      logged by the run: a turn ended after four merges without re-invoking
+      close-session, caught by the Stop hook; one gate was sent before its
+      round-two findings were fixed, so it ran twice; a grilling option triage
+      had marked unworkable was offered without saying so. No new silent
+      failure, no missed invocation. No later commit on main changed the
+      delivered files, apart from the run's own later PR on the harvest Skill.
+      No open prune trial covers the Skill. Role and gist read current after
+      #4450 and #4459. Grade stays specialist: owner-run backlog passes, with no
+      evidence to move it. Idea: in section 3 step 4, leave nit fixes out of the
+      ten-line count, so only defect, spec-mismatch and missing-test fixes can
+      open another round; earlier ideas asked to skip prose lines, and nit
+      rewraps still trigger it. No issue: the repeats are known and counted by
+      the Friction Ledger. Next focus: final report text, worktree cleanup and
+      builder briefs.

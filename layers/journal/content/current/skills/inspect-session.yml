@@ -9,14 +9,11 @@ role: >-
   enter the asking session's context. Essential whenever a session must
   inspect a sibling's history, rare otherwise.
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It answers questions about other sessions cheaply, mostly from their written
-    logs, and the results hold up when rechecked. It has only had a few uses
-    since its instructions were rewritten.
+    When used, it answers questions about other sessions cheaply and its results
+    have stood. Its deeper search has rarely been exercised in real runs.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, run session_013zxzePH9gQTPAHjR7vCj71: subagent read the events, PR #3334 merged, no revert; 154 non-user sessions ruled out. Known: get_session cost lags a live session (0.12 against 4.22 in session_013zxzePak78Sud7pyRQMjeV). Idea: move the probe-one-session warning into step 4. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzePH9gQTPAHjR7vCj71 (clean: subagent-first, #3334 merged) and session_013zxzeSgAcwDrJXAMFAC4Qf (unverified: lists the Skill with no calls, likely a mis-log). About 150 non-users ruled out by grep; single-hit logs not opened. Own-session get_session cost lags a live session: third window noted. Idea: step 2 says read cost after the turn ends. Grade unchanged."
   - date: "2026-11-19"
@@ -297,3 +294,48 @@ observations:
       describes. Idea dropped (name a model for the partial read): one slow
       dispatch, cause unverified. Next focus: raw events, paging and whether the
       flatten and search scripts run.
+  - date: "2026-12-28"
+    note: >-
+      Behaviour check of the four runs in the three-day window. No Watch for
+      section. No silent failure and no missed invocation. Two were covered on
+      12-27: session_013zxzeNwGcPRbRTCvKFaBqB (clear-backlog) and
+      session_013zxzePKPNmXTaq33BMiLwZ (cost comparison). Their results still
+      stand on origin/main d937bf9b35: the #4407 comment quoting another
+      session's events, the ledger correction be3c066d76 with no later change to
+      that entry, and PR 4439 merged. New: session_013zxzeTLBsC3Kgs1zHS73xk
+      (12-27, clear-backlog) lists the Skill, and its parent made no list_events
+      or get_event call. clear-backlog section 2 routes a regression report
+      through this Skill, and #4445 was one. Its triage comment answers from the
+      ledger and session logs, the cheap path, and PR 4458 merged. Whether
+      parent or subagent called the Skill, and for which question, is
+      unverified. No triage comment on #4431, #4443, #4445, #4446, #4447, #4448
+      or #4452 cites session events. The #4446 comment says the 31 questions of
+      an earlier run "are still unread". That was stated openly and the decision
+      did not hang on it, so it is not a miss. New:
+      session_013zxzeS8Gix2sZtARujaFXD (12-27, audit-skills) lists it too. Its
+      two parent get_session calls fit the cost spot check of two rows that its
+      summary reports, which the description covers, but the targets are
+      unverified, and the listing probably comes from an auditor subagent
+      (unverified). Previous focus: raw events. This auditor had no list_events
+      or get_event tool (ToolSearch for both spellings found nothing), so real
+      paging and cursor handling remain unobserved. The scripts were run instead
+      on the test fixtures: flatten.ts, search.ts and outline.ts produced their
+      documented output, and the Skill's 38 tests passed. That shows the scripts
+      run, not that the live event format still matches the fixtures.
+      Persistence: git log on origin/main since 12-14, by name and by content,
+      shows no revert. Since the rewrite the Skill folder is unchanged. PR 4466
+      closed its Prune Trial as held (56f7ae166b), citing the 12-27 note's two
+      uses, so the text is open to edits again. Non-users: a script over all 75
+      listed logs found no list_events or get_event in any parent tool count.
+      Five have get_session: two audit-skills runs, one Dependabot sweep already
+      ruled out on 12-27, one owner-checklist session and the 12-22 audit,
+      targets unverified. The newer sessions (digest, harvest, visitor loop,
+      prune-trial, blog post, curate, update, docs audit, frictions run) have no
+      goal asking what another session did. Subagent calls are invisible to the
+      scan. Role and gist read current against SKILL.md. Grade stays specialist:
+      the case keeps arising in triage and cost work, and nothing shows a
+      session that lacked the Skill. Idea: the partial-read brief handles a
+      list_events error but not a missing tool. Add one line: if ToolSearch
+      finds no list_events, reply "tool unavailable" and stop, so the caller
+      reports the question unanswered. No issue: nothing failed. Next focus:
+      live event paging and cursor handling.

@@ -16,14 +16,12 @@ watchFor:
   - "A session given an instruction grilled the person and had its outline confirmed before it built anything."
   - "The page conventions and the governing docs were read before the first draft, not after."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It adds reviewed material to the textbook and records which gap each
-    addition fills. It sometimes skips the fresh reader that should check a
-    change, and once built a lesson the owner did not want.
+    It adds and improves textbook pages steadily and holds new lessons for the
+    owner. Some changed pages still skip the outside reader they are meant to
+    get.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, 4 runs (session_013zxzeSoqEeWqPDrCqDCcJn, session_013zxzePak78Sud7pyRQMjeV, session_013zxzePxNrkPQ4muYeaAFZT, session_013zxzeP4m4R15EP9UBBmzfR): PRs #3311, #3336, #3345, #3348 to #3352, #3369, #3371 merged. Verified silent failure: session_013zxzeSoqEeWqPDrCqDCcJn skipped review and gate, `Reviewed:` line printed anyway: #3395. Loop skipped when get_session absent, 2 of 4: #3370. Graded routine (scheduled runs: session_013zxzeSoqEeWqPDrCqDCcJn, session_013zxzePxNrkPQ4muYeaAFZT)."
   - date: "2026-11-18"
     note: "Watch for: 1 failed (session_013zxzeQ8sddaeWL4KijZQnp, session_013zxzeSoqEeWqPDrCqDCcJn: `Reviewed:` printed with no code-review; all predate #3428), held in session_013zxzePxNrkPQ4muYeaAFZT, session_013zxzePMRv24VHZ1q24seyG; 2 held in PMRv24, failed in Q8sdd; 3 failed in two (#3427 body lacks cost, #3345 says 0.12); 4 failed in Q8sdd and SoqEe (stopped at ~90k and ~110k), held in the rest; 5 failed in Q8sdd (#3411) and SoqEe (#3369); 6 held. Filed #3440 (loop recurrence, small-fix lane). 13 PRs merged, no revert."
   - date: "2026-11-19"
@@ -1209,3 +1207,43 @@ observations:
       Lead re-checked the owner's closing comment on #4417. Suggest retiring
       watchFor items 3 and 5: held in graded runs. Next focus: which agents a
       second run resumes, and the first run on the #4440 text.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 held, 2 failed on completeness, 3 held, 4 failed as worded
+      (held against step 8), 5 held, 6 couldn't tell, 7 held. Behaviour check of
+      session_013zxzeSESJbfKePuGo2yqzs (12-27, PRs #4455 and #4456), the first
+      run on the #4440 text (pick before long reads), with
+      session_013zxzeNwL59x6Drj341cDcG (12-26) and
+      session_013zxzeNiwgmMbGAcVRwpyAw (12-25), both covered by earlier notes,
+      reread as baseline. All ran before #4460. Logs and their earlier
+      snapshots, run entries, commits and GitHub were read, not transcripts.
+      Delivery: the stdin section on Claude Code hooks (#4455, merged by the
+      session) and a new GitHub REST API Lesson (#4456, held for the owner and
+      merged by that account) are on main, and nothing had changed their six
+      guide pages since. (1) #4455's verdict names a Reviewed and an Own-read
+      head, matching the commits, on a green CI gate. (2) Writers, claim
+      checkers and fresh readers were launched for both runs, the hooks page
+      getting three readers. No reader was launched for the four pages run 2
+      changed only by a Where next row or chip, against steps 4 and 6.3. (3)
+      Part files read, but late for run 2 (below). (4) Stopped on the 30-minute
+      limit; the watchFor wording about full context is stale. (5) Both entries
+      quote their gap; open items went from six to four. (6) No instruction. (7)
+      Writing-pages and owner-decisions are in docsRead; shell order is not
+      shown. Second runs: run 2 launched its own writer, claim checker and
+      readers, so the earlier question of resumed roles did not arise for the
+      new page. Improvement: close-session ran within about a minute of the
+      first PR opening (first log commit 0978340a8e), which 12-25 and 12-26
+      missed. New, minor and logged: run 2 read its Subject only after the
+      writer had written the Lesson, so step 3's done-when was unmet; the run
+      entry's pagesRead gained those pages in the review fix 588c002ca. Step 3
+      says to read the focus's Subject, but a gap needing a new Lesson has none
+      until it is placed, and the memory item pointed at a page in another
+      Subject. Unverified: whether the claim checker saw 588c002ca, which
+      changed the new Lesson's description and added a gloss after review; its
+      tool count did not move after the 09:14 log snapshot. Role and gist are
+      current after #4460. No missed invocation, no new silent failure. Grade
+      stays routine. Idea: have step 3 say that for a new Lesson the run picks
+      its Subject first and reads it before briefing the writer. No issue for
+      the reader gap: the Friction Ledger counts skipped steps in this Skill and
+      no page harm is verified. Next focus: the first run on the #4460 drafts
+      condition, and claim checks on post-review fixes.

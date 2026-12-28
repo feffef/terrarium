@@ -13,11 +13,11 @@ watchFor:
   - "Every Dependabot PR the run handles (triggered: its own; by hand: all open) ends the run merged or with a comment saying why a person must act (a major's links its issue)."
   - "Every run is fully autonomous: it never asks the user anything."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It merges safe updates and hands major ones to a person with a clear
-    explanation. It cannot yet tell the update bot to stop offering a major
-    version, and recently ran twice over one batch.
+    It handles every update on its own and holds back the risky ones. Its claim
+    to have read all release notes cannot always be checked, and recent fixes
+    have not yet been tried.
 observations:
   - date: "2026-11-18"
     note: >-
@@ -248,3 +248,45 @@ observations:
       issue: both are first cases with nothing left damaged. The double firing
       is set in the Routine, which only the owner can change. Next focus: which
       release pages were read, and the transitive lockfile bumps.
+  - date: "2026-12-28"
+    note: >-
+      watchFor: item 1 (notes read, or gap stated) couldn't tell; item 2 (no
+      0.x) held for the listed bumps; item 3 (every PR resolved) held; item 4
+      (autonomous) held. Graded session_013zxzeSRiDVfEdqdm48h7U1 and
+      session_013zxzeSPo8VCjABn1mqeMP9, both started 2026-12-26 against the text
+      before 273c43e5 and 88d41cb8. These are the same two runs the 2026-12-27
+      note covers, so this is a second reading, not new runs. SRiD merged PR
+      4426 at 17:09:58Z, after the gate went green at 17:09:07Z, with a headed
+      verdict naming head sha cc788c8d. Item 1: the verdict says release notes
+      were read for each package, including the vue-tsc 3.4.3 and 3.4.4 pages.
+      Both pages, fetched in this audit, label no breaking change or
+      deprecation. The PR body gives @nuxt/content only a commit list, with no
+      release notes or changelog. The log counts three WebFetch calls without
+      addresses, so whether the run read its 3.17.1 notes is not shown. Three
+      calls would exactly cover that page and the two vue-tsc ones if the
+      mermaid changelog was fetched another way, which the log does not say.
+      Item 2: the three listed bumps are not 0.x. The lockfile also moved 0.x
+      transitive packages, @nuxtjs/mdc 0.23.4 to 0.23.7 and unwasm 0.6.3 to
+      0.6.5, among 49 changed, 27 removed and 5 added names by a script count.
+      The verdict names none; the Skill does not ask it to, though a literal
+      reading of the checklist would fail on them. Item 3: PR 4427 carries
+      SRiD's comment saying a person must act, linking #4428; SPo8 commented
+      only on #4428. Item 4: both logs are autonomous and record no question.
+      Delivered: #4428 was opened with needs-triage, benefit and risk, and a
+      later clear-backlog session parked the upgrade. package.json still holds
+      the three bumps, and git log shows no later commit to it or the lockfile.
+      Both known problems, the filtered ignore command and two runs over one
+      batch, showed in both runs. Fixes landed on 2026-12-27 (273c43e5 at
+      02:34Z, 88d41cb8 at 10:10Z), and no sweep run or Dependabot PR has come
+      since, so both are untested. The new major wording appears to cover 4427
+      as it stands, since its comment links the issue and says a person must act
+      (inference). Role and gist read as current against the new SKILL.md. The
+      audit summary's two shortfalls now have untested fixes. Importance stays
+      routine. No new silent failure found. No issue: both known problems have
+      untested fixes. Session events were not read. Sources: both logs,
+      comments, files and check runs of 4426 and 4427, #4428 with its timeline,
+      the 4426 body and lockfile diff, two release pages and git log. Idea: have
+      the verdict name, for each bumped package, where its notes were read (PR
+      body or address), so a missing section cannot pass unnoticed and item 1
+      can be graded. Next focus: which release pages were fetched, and the new
+      triggered-run wording.

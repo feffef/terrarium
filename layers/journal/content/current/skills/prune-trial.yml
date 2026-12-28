@@ -11,14 +11,11 @@ watchFor:
   - "Every prune was probed on its pinned post-prune commit, or its trial entry says proven: false."
   - "No new trial's territory overlaps one that was open when the run started."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It tests whether shorter instructions work as well and judges each test on
-    time. First drafts often drop rules that review has to restore, and the
-    latest test changed a rule instead of cutting.
+    Trials are judged on time and tested before merging. Some change a rule
+    while claiming only to shorten text, which muddies what the trial proves.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeQb8CcK1KnPAhju2GY, session_013zxzePAAjqaHMt85Ee6cxA, session_013zxzeSFVZRywvYz2rGcRzP: PRs #3315, #3342, #3380 merged, line deltas match numstat, no revert. Late ADR-0027/git-conventions read 3 of 3. Idea: write the ledger entry with proven: false until the probe passes. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzePAAjqaHMt85Ee6cxA, session_013zxzeSFVZRywvYz2rGcRzP, session_013zxzePEh76m48UZNU4Ue1j: PRs #3342, #3380, #3426 merged; numstat deltas match the ledger (-2, -1, -5); no revert. ADR-0027 read late in 2 of 3. `proven: true` written before the probe passed once (11-16). Idea: set a minimum session count before a rise in a Friction's share counts (11-17 judged on 15 of 34 sessions, issue #3425). Grade unchanged."
   - date: "2026-11-19"
@@ -1273,3 +1270,51 @@ observations:
       the auditor's sources. Suggest retiring watchFor items 1 and 3: held in
       every graded run this week. Next focus: probe brief contents and the trial
       verdicts falling due.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 held, 2 held, 3 held. Behaviour check of
+      session_013zxzeRo7456xcY65L21ZE6 (12-25, #4388),
+      session_013zxzeQPTESegXo7AFi9Mfs (12-26, #4421) and
+      session_013zxzeNvBN2DxvTu4BdeaCj (12-27, #4466). The 12-27 run is new; the
+      other two were rechecked from logs, PR bodies and git. All three PRs
+      merged, and git log shows no revert. Item 1 (no open trial left unjudged
+      past its window): held 3 of 3. GitHub-integration, digest and
+      inspect-session were each judged on the day they fell due.
+      find-trial-window.ts on 12-28 shows none of the three open trials
+      judgeable yet: audit-skills from 12-28T12:27Z, survey brief 12-29,
+      blog-post 12-30. Item 2 (probe on the pinned post-prune commit): held 3 of
+      3 by SHA. On 12-27 the probe passed at 56f7ae166, review fixes changed the
+      Skill, and a separate subagent re-probed at fd6bad841, the merged head.
+      The 12-25 folding of probe into Spec review did not recur on 12-26 or
+      12-27. What the probe briefs held is unverified, because logs carry only
+      subagent task names. Item 3 (no overlap with a trial open at run start):
+      held 3 of 3 by path; on 12-27 a grep of old and new blog-post text for the
+      other trials' keywords found nothing. 12-27 delivery: +213 -237 matches
+      git numstat, and the file fell from 3162 to 2837 words. The
+      inspect-session verdict stands: a friction-text grep over sessions since
+      its landing finds no damage from the cut. No blog-post run has yet started
+      on the new text. Repeat of the 12-26 finding, minor silent failure: a
+      trial changes a rule inside what should be a cut or plain rewrite. On
+      12-27 step 2 gained "whole", answering Frictions in ledger entry
+      blog-post-skill-steps-skipped, which the same trial marks on-trial. A
+      lower share will credit the rewrite with the new word's effect.
+      session_013zxzeQPTESegXo7AFi9Mfs did the same to the survey brief. The
+      trial file and PR disclose both. Other repeats, no fix landed: review
+      caught dropped or changed rules (session_013zxzeNwSmjD2eU8hRRXNc5,
+      session_013zxzeQ8Z2vNF928jSQraA4, session_013zxzeNa8cJbg8qYGrQsckr,
+      session_013zxzeNuNW4S3Zj6u3stQrY, session_013zxzeNYhYB8FkstFkQdGwx,
+      session_013zxzeTBTze9HZ7nEdXHgQ4 and all three runs above); a gh read
+      before github-integration.md (session_013zxzeQTGRaN3c45d71vxpK,
+      session_013zxzeQ8Z2vNF928jSQraA4, session_013zxzeNuNW4S3Zj6u3stQrY,
+      session_013zxzeNYhYB8FkstFkQdGwx, session_013zxzeTBTze9HZ7nEdXHgQ4 per the
+      12-26 note, and all three above); re-pruning recently pruned text
+      (blog-post again, after session_013zxzeQ8Z2vNF928jSQraA4 pruned it on
+      12-20). Ledger edits without the Journal glossary (12-25, 12-26) and a
+      provenance-guard block on a same-command body file (12-25, 12-27) are
+      nits. No missed invocation: no non-using sessions were supplied. Grade
+      stays routine; role and gist are current. No new issue: review stops the
+      dropped rules before they ship, and no damage is recorded. Idea: have the
+      Spec review brief list every rule the rewrite adds or tightens, and take
+      each out of the trial before probing; frictions-to-fixes owns rule
+      changes. Next focus: the audit-skills verdict due 12-28 and the first
+      blog-post runs on the new text.

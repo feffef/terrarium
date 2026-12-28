@@ -8,14 +8,12 @@ role: >-
   bugs as issues and logs ideas and learnings for `harvest`; it opens no PR. An
   idea that contradicts `decisions.md` is dropped.
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Its visitors find real faults on the sites that get fixed quickly. A few
-    faults are filed as mere ideas rather than bugs, and rarely something that
-    works is reported as broken.
+    Visits regularly find real faults and file them for follow-up. The
+    supposedly uninformed visitor still sees internal instructions, and an
+    occasional duplicate idea slips through.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeQWcqG69ABe1v6X1WD, session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQsCq5g9jeQpmsULPZ: issues #3316, #3346, #3347, #3381 exist, retro comments on #3244 present, no PRs. Dispatch guide blocked 2 of 3 after 184c36f06; the third used the Skill. Idea: cap pages per section for one-page focus. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzePoe14MeL6kTvYZMX8, session_013zxzeQsCq5g9jeQpmsULPZ, session_013zxzeNkrnZpMkYb9UUBh2t: issues #3346, #3347, #3381, #3430 exist with retro comments on #3244, no PRs, no revert. Dispatch-read guard blocked 2 of 3; trial evidence now 4 of 5 post-prune runs (ADR-0027 bars restoring the line). Idea: exempt read-only visitor dispatches from the guard or name the read in step 2."
   - date: "2026-11-19"
@@ -1238,3 +1236,48 @@ observations:
       reports were again unread, and the 12-28 homepage run has not happened.
       Lead confirmed #4429 is still open. Next focus: individual visitor reports
       and the homepage run.
+  - date: "2026-12-28"
+    note: >-
+      Audit of runs session_013zxzeSm2ZT4tSdrcqcAvUC (12-25, Midden),
+      session_013zxzeT2fANGbWBfug5c7MF (12-26, Tinkerfund) and
+      session_013zxzeSWPzSyjZbix2Y6ZSn (12-27, Glass Box, new to audit). No new
+      silent failure and no missed invocation; one known one repeats. No
+      watchFor list or non-using session. SKILL.md changed only in d86659bfd (a
+      GitHub tool pointer); role and gist are current. The 12-27 rotation row
+      (5, Glass Box) is right. Delivery of 12-27, by gh api: #4467 to #4470 are
+      open with needs-triage and the session header, holding six faults (two,
+      two, one, one). The log has 25 ideas and two learnings, and harvest filed
+      Seedlings #4471 to #4473 from them an hour later. No fix yet. Source on
+      origin/main supports #4467 (no focus trap; link inside summary), #4468
+      (the .focus rule lacks overflow-wrap; Lately links only checked pages,
+      which a code comment gives as deliberate, so triage may see item 2
+      differently) and #4470 (no body margin reset for Atlas, Midden or home).
+      Rendered claims were not re-measured; #4467 discloses its Enter-key claim
+      as untested. Earlier filings #4423 to #4425 and #4394 to #4397 are closed
+      completed. No revert appears in git log for the Skill's name. Repeat: a
+      duplicate got through step 3. The 12-27 ideas ask to extend or relabel the
+      Journal card's "up to mid-November", which the 12-21 run had logged six
+      days earlier in nearly the same words, yet the 12-27 summary says no
+      duplicate is known to have been let through. The note on the 12-24 run
+      recorded a similar history-ending slip. Harvest dropped the topic unfiled.
+      Best guess: the context file lists logged ideas only for the focus, so an
+      off-focus item is caught only if the run reads the whole week's list;
+      whether it did is not in the log. Other repeats: git before
+      git-conventions.md in 3 of 3; the provenance guard refusing filings in 3
+      of 3, including 12-27 after the d86659bfd rewording; the blind lens
+      loading project instructions in 3 of 3, the brief unchanged. Retros
+      returned in 3 of 3. New, single and nit: 12-27 judged Glass Box wording
+      without reading the Tenant glossary (self-logged), and its visitor retro
+      found the brief's overflow recipe misses spilling text. The 12-27 summary
+      gives yield per lens in words, not counts. No clear 12-27 fault sat among
+      ideas. Yield on 12-27: the UI tester gave most bugs, the blind visitor one
+      (body margin), the content editor none confirmed. Grade stays routine.
+      Idea: in step 3, check each idea that lies outside the focus with ideas.ts
+      list --days 7 --match and its page path, since the context file cannot
+      hold it; that command surfaces both earlier mid-November entries. No open
+      prune trial file names the Skill. No issue: one duplicate idea did no
+      damage, the Friction Ledger counts late git reads and guard refusals, and
+      the blind lens's extra context has harmed nothing. Individual visitor
+      reports were not read, and the 12-28 homepage run has not happened. Next
+      focus: individual visitor reports and whether the logged-ideas list was
+      read.

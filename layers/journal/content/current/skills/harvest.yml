@@ -16,14 +16,11 @@ watchFor:
   - "Existing Seedlings were checked without reading the whole issue list into the run's own context."
   - "No new Seedling duplicates an open issue or one the owner closed as not planned."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It proposes only a few worthwhile ideas at a time and has each one
-    challenged first. It still states some things wrongly, and once brought back
-    an idea the owner had already turned down.
+    It files a few well-evidenced suggestions and lately states its facts
+    correctly. It still discards some ideas after only a quick look.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeNxZVrKu9whNTs4pnR, session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4: 15 of 15 Seedlings exist (#3318 to #3320, #3353 to #3358, #3382 to #3387). Verified silent failure n=4: step 2 stops early with no friction; filed #3396. Graded routine: scheduled runs on 11-13 to 11-16 (session_013zxzeNxZVrKu9whNTs4pnR, session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4). Role reworded."
   - date: "2026-11-18"
     note: "Watch for: 1 stop reason: 11-15 and 11-16 failed (no `stopped:`, pre-c0cb58a text), 11-17 couldn't tell; 2 Seedlings exist: held (#3353, #3358, #3382, #3387, #3431-#3438 checked); 3 no whole-list read: couldn't tell; 4 duplicates: held on spot check. Runs session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4, session_013zxzeR4N3chSHqH7Po2sjW delivered, no revert. Step 2 early stop with no reason n=5. Idea: read issue-tracker.md and triage-labels.md in step 3's first read."
   - date: "2026-11-19"
@@ -1237,3 +1234,47 @@ observations:
       material or have an untested fix. Suggest retiring watchFor items 1 and 4:
       held in recent graded runs. Next focus: whether dropped and filed ideas
       are checked against closed issue text.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 held, 2 couldn't tell, 3 held, 4 held, 5 failed as worded, 6
+      held. Audit of session_013zxzeSbECgrTJrEM7eQbuD (12-27, new), with
+      session_013zxzeRa7hkDxPdLNetAq3p (12-26) and
+      session_013zxzeSZFeWiXyKjFogF6pz (12-25), logs read in full and both
+      audited before. The 12-27 run is the first under d86659bf, a0fb3dc2 and
+      7b5ce23a, and the first of the three Sonnet 5.6 runs that #4435 waits for.
+      Role and gist are current. No revert and no missed invocation. It
+      delivered #4471, #4472 and #4473: open, ready-for-human with
+      area:glassbox, header, keys and a yml Sources line, after three refuters.
+      (1) Held: three filed, no retro; refuter briefs cannot be checked. (2)
+      Each says who gains; all come from one visitor-loop session an hour
+      earlier, and the owner has judged none. (3) Held: 39 dropped clusters,
+      each with its test, pasted as check-clusters printed them (the 12-25 and
+      12-26 runs rewrote theirs); nothing earlier-dropped was filed. (4) Held.
+      (5) Step 3 makes the run read a digest listing issue titles, so the item
+      and Skill conflict. (6) Held: a listing of area:glassbox issues shows no
+      open or not-planned duplicate. No new silent failure. Body claims checked
+      against main held: the three walkthrough pages' real cases, the sidebar's
+      lack of a search link, 96 guide pages, the worktree counts of 1 and 12,
+      the inline term block, human-only as the longest definition (81 words) and
+      the October reports of the split sentence. Every audit from 12-22 found a
+      false or incomplete statement in Seedling bodies; this one found no false
+      one, though screenshot line counts and the 99 search rows were not
+      rechecked. Minor: #4473 cites #1992 for a definition "where one is
+      reading" and omits that its build line asked for inline expansion, which
+      one of its two looks would change. The #4443 fix (refuter searches issue
+      bodies for rulings) left bodies naming issues the refuters read; whether
+      jq ran is unverified. The gh api route of d86659bf drew no guard refusal.
+      Repeats: clusters dropped on digest titles or without the earlier tests
+      (12-24 session_013zxzeR8WahStTwkK5UNxLB, 12-25, 12-26, 12-27; the last
+      three after 36b8d76e told the run to read every issue it drops on); the
+      12-27 run names #3677 and #4000. github-integration was never read on
+      12-27 although three issues were posted, and git-conventions was read in
+      the same call as a fetch; late reads run through every recent audit. All
+      logged as frictions. No issue: the Friction Ledger counts
+      dropped-without-reading, shallow passes and late reads. The 12-27 log
+      counts only 4 Read calls, against 10 on 12-26 and 7 on 12-25, so the list
+      and digest may not have been paged as steps 1 and 3 say; unverified. Grade
+      stays routine. Idea: let any one test drop a cluster, cheapest first, with
+      its cited issue or ruling, and cut "Run the tests in that order". Next
+      focus: how the run read the list and digest, and whether refuters searched
+      the issue dump.
