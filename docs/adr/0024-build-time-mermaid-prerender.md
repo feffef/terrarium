@@ -10,11 +10,12 @@ and the production app read the committed SVGs.
 - **Every page, in every Tenant.** A ```` ```mermaid ```` block shows its
   committed SVG. The browser never downloads mermaid.
 - **Rendering needs a browser, so it happens when a diagram is written.** After
-  adding or editing a diagram, the author runs the render script and commits
+  adding or editing a diagram, or changing the `mermaid` version, the author runs the render script and commits
   the SVG changes. The production container has no browser, and the app must
   never need one.
 - **The gate checks the SVGs without a browser.** It fails when a diagram has
-  no SVG, an SVG is empty or matches no diagram, or an SVG could run code.
+  no SVG, an SVG is empty or matches no diagram, another `mermaid` version than
+  the installed one drew it, or it could run code.
 - **Colours follow the Tenant and dark mode.** Each colour in the SVG reads a
   `--diagram-*` CSS variable, which a Tenant maps to its own tokens.
 - **Fonts and layout are fixed when the diagram is drawn.** Mermaid places
@@ -36,7 +37,7 @@ browser must run before the build and leave a static file.
 
 Committing that file keeps CI and production free of the render step, and
 lets a reviewer see each diagram change in the PR diff. Drawing is
-deterministic, so the same source always gives the same SVG and the gate's
+deterministic, so one `mermaid` version always gives the same SVG for a source and the gate's
 check stays meaningful.
 
 A font per Tenant lets a diagram match the type of the page around it.

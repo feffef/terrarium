@@ -11,9 +11,6 @@ const ELEMENTS = new Set(
     + 'lineargradient radialgradient stop clippath mask filter fegaussianblur feturbulence '
     + 'fedisplacementmap fecomposite fecolormatrix fedropshadow').split(' '),
 )
-// Admitted for mermaid's HTML labels and theme (ADR-0024); mermaid 13 draws neither.
-const HTML_ELEMENTS = new Set(['foreignobject', 'div', 'span', 'p', 'br', 'style'])
-
 const HAZARDS: [RegExp, string][] = [
   // Browsers decode entities before acting on a value, so only the five that
   // can't spell a keyword pass; write any other character literally.
@@ -24,11 +21,11 @@ const HAZARDS: [RegExp, string][] = [
   [/url\((?!\s*["']?#)|@import/i, 'loads an external resource'],
 ]
 
-/** Why `markup` is unsafe to inject, or undefined. `html` admits mermaid's extra elements. */
-export function svgHazard(markup: string, { html = false } = {}): string | undefined {
+/** Why `markup` is unsafe to inject, or undefined. */
+export function svgHazard(markup: string): string | undefined {
   for (const [, name] of markup.matchAll(/<([a-z][^\s/>]*)/gi)) {
     const tag = name!.toLowerCase()
-    if (!ELEMENTS.has(tag) && !(html && HTML_ELEMENTS.has(tag))) return `uses <${name}>`
+    if (!ELEMENTS.has(tag)) return `uses <${name}>`
   }
   return HAZARDS.find(([pattern]) => pattern.test(markup))?.[1]
 }

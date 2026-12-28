@@ -21,7 +21,7 @@ import {
   SENTINELS,
   themeSvg,
 } from '../../scripts/gate/render-mermaid.ts'
-import { diffMermaid } from '../../scripts/gate/validate-mermaid-svgs.ts'
+import { diffMermaid, staleVersion } from '../../scripts/gate/validate-mermaid-svgs.ts'
 
 describe('mermaidKey()', () => {
   it('is deterministic for the same source', () => {
@@ -207,5 +207,16 @@ describe('diffMermaid()', () => {
       missing: [],
       orphaned: ['cccc'],
     })
+  })
+})
+
+describe('staleVersion()', () => {
+  it('accepts an SVG the installed mermaid drew', () => {
+    expect(staleVersion('<svg data-mermaid-version="13.0.0">', '13.0.0')).toBeUndefined()
+  })
+
+  it('names the version of an SVG another mermaid drew', () => {
+    expect(staleVersion('<svg data-mermaid-version="12.4.1">', '13.0.0')).toBe('12.4.1')
+    expect(staleVersion('<svg>', '13.0.0')).toBe('unknown')
   })
 })
