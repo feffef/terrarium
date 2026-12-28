@@ -301,7 +301,7 @@ describe('L2 smoke render', async () => {
           // Boxes are sized when the SVG is drawn, so a label outside its box, or
           // a font that didn't load, means the page differs from it (ADR-0024).
           await page.evaluate(() => document.fonts.ready)
-          const { labels, spilled, unloaded } = await page.locator('.mermaid-diagram svg').evaluateAll((svgs) => {
+          const { textless, spilled, unloaded } = await page.locator('.mermaid-diagram svg').evaluateAll((svgs) => {
             const bare = (family: string) => family.split(',')[0]!.replace(/["']/g, '').trim()
             const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => bare(f.family)))
             const found = svgs.flatMap((svg) => [...svg.querySelectorAll('g.node, g.edgeLabel')].flatMap((g) => {
@@ -310,18 +310,18 @@ describe('L2 smoke render', async () => {
                 const r = t.getBoundingClientRect()
                 return {
                   text: t.textContent!.trim(),
-                  font: bare(getComputedStyle(t).fontFamily),
                   out: r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom,
                 }
               })
             }))
+            const fonts = svgs.flatMap((svg) => [...svg.querySelectorAll('text')].map((t) => bare(getComputedStyle(t).fontFamily)))
             return {
-              labels: found.length,
+              textless: svgs.filter((svg) => !svg.querySelector('text')).length,
               spilled: found.filter((l) => l.out).map((l) => l.text),
-              unloaded: [...new Set(found.filter((l) => !loaded.has(l.font)).map((l) => l.font))],
+              unloaded: [...new Set(fonts.filter((font) => !loaded.has(font)))],
             }
           })
-          expect(labels, `no diagram labels found on ${route}`).toBeGreaterThan(0)
+          expect(textless, `diagrams without text labels on ${route}`).toBe(0)
           expect(spilled, `labels outside their box on ${route}`).toEqual([])
           expect(unloaded, `diagram fonts not loaded on ${route}`).toEqual([])
           // The whole point of #379: the ~600 KB mermaid renderer must never be
