@@ -12,6 +12,8 @@ changes:
     Re-pinned. The claim check found three too-strong sentences, fixed by the
     writer. The index.vue rule was not used, since it works without :deep() |
     the memory page's gap: no page taught it"
+  - "web-standards/20.svg | The v-html watch item now names :deep() as the
+    exception | code review: it read as contradicting the new passage"
   - "workshop/pages/index | The :deep() gap deleted | solved"
 pagesRead:
   - nuxt-vue/10.layers
