@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSh2iYEcjVtPgCKTQv
 startedAt: 2026-12-28T09:50:41Z
-endedAt: 2026-12-28T11:32:12Z
+endedAt: 2026-12-28T11:37:40Z
 kind: interactive
 goal: Clear the open backlog
-status: in-review
-outcome: All five pull requests open or merged; landing the last one
-summary: "The owner ran /clear-backlog (human-instructed). Ten issues were triaged; the owner accepted every pick, approved three before/after samples and asked that clear-backlog say outright that each group gets its own branch and PR. #4475 was closed with the owner's ruling and #4435 stays on hold until /harvest has three runs. Eight issues are in five branches, built and reviewed by workflow agents: PRs #4491 (#4479) and #4492 (#4477, #4478) merged, #4493 (#4488) has auto-merge on from the owner's account, #4494 (#4467 to #4469) waits for a human merge and #4495 (#4470) is being merged by the agent."
+status: completed
+outcome: All five pull requests merged; one issue closed by ruling, one stays on hold
+summary: "The owner ran /clear-backlog (human-instructed). Ten issues were triaged; the owner accepted every pick and approved three before/after samples. #4475 was closed with the owner's ruling and #4435 stays on hold until /harvest has three runs. The other eight were built and reviewed by workflow agents and merged. #4491: dependabot-sweep may read public third-party repos without add_repo, and says how. #4492 (merged by the owner): clear-backlog starts no further round over nit-only fixes, files triage evidence per issue instead of printing it, and states that running it permits one branch per group (the last at the owner's request). #4493 (merged by the owner): four underlines use longhand properties so Safari before 26.2 keeps them; not tested in Safari, and seven other shorthands were left alone as a judgement call. #4494 (merged by the owner): Glass Box phone menu keeps the keyboard inside, the workshop no longer scrolls sideways, Lately skips memory-page changes and the header wraps. #4495: no white frame around the home page, Atlas and Midden; one Atlas test tolerance widened to 0.5px."
 prs:
   - "4491"
   - "4492"
@@ -183,23 +183,39 @@ frictions:
   - description: A PR body written in the same Bash call as gh api was blocked by the provenance guard, so the call had to be redone.
     solution: Write body files in an earlier call, as github-integration.md says.
     severity: nit
-durationSec: 6090
+  - description: "Workflow retro: any fixed nit resumes its reviewer for a re-check that found nothing (two reviewers reported it)."
+    solution: In rules() of clear-backlog-build.js, name an axis in recheck only for a refusal, an answered owner-call or a fixed non-nit.
+    severity: minor
+  - description: "Workflow retro: the further-round trigger counts raw changed lines, so a one-sentence edit plus rewrap passes 10."
+    solution: In clear-backlog SKILL.md step 4, leave prose rewraps out of the count.
+    severity: minor
+  - description: "Workflow retro: the read-the-whole-ADR hint for ADR-0006 and ADR-0016 fired after the edit, costing two late reads."
+    solution: Raise the hint at the first Read of a governed file (the ADR hint hook under scripts/hooks/).
+    severity: minor
+  - description: "Workflow retro: read-only reviewers cannot verify red/green, typecheck or lint results, only decisions.md claims."
+    solution: Have builders save check logs beside decisions.md for reviewers to read.
+    severity: nit
+  - description: log-session refused to run because the shell had drifted into a branch worktree.
+    solution: cd to the main checkout before authoring the log.
+    severity: nit
+durationSec: 6419
 models:
-  claude-sonnet-5-6: 267
+  claude-sonnet-5-6: 305
 toolCounts:
-  Bash: 88
-  Skill: 7
+  Bash: 94
+  Skill: 8
   Workflow: 4
   Read: 10
   Agent: 1
   ToolSearch: 2
   PushNotification: 2
   SendUserFile: 1
-  SendMessage: 17
+  SendMessage: 21
   mcp__claude-code-remote__subscribe_pr_activity: 5
-  ReadNotifications: 7
-  Write: 11
+  ReadNotifications: 13
+  Write: 12
   mcp__claude-code-remote__send_later: 1
+  mcp__claude-code-remote__delete_trigger: 1
 filesEdited:
   - layers/atlas/tests/e2e/atlas.spec.ts
   - layers/midden/tests/e2e/midden.spec.ts
@@ -613,6 +629,9 @@ ruleUse:
       - rule: .claude/rules/adr-0005.md
         via: native
         trigger: .agents/skills/code-review/SKILL.md
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
     reported: []
   - by: general-purpose
     subagent: 8
@@ -695,6 +714,8 @@ ruleUse:
         via: start
       - rule: .claude/rules/adr-0017.md
         via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
     reported: []
   - by: general-purpose
     subagent: 12
@@ -709,6 +730,8 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
         via: hint
     reported: []
   - by: workflow-subagent
@@ -1514,21 +1537,21 @@ subagents:
     durationSec: 552
     toolCalls: 30
     modelCalls: 26
-    tokenShare: 2.2
+    tokenShare: 2
   - type: general-purpose
     task: build claude/cb-body-margin
     model: claude-sonnet-5-6
     durationSec: 1549
     toolCalls: 84
     modelCalls: 31
-    tokenShare: 5
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards claude/cb-clear-backlog-skill r1
     model: claude-sonnet-5-6
     durationSec: 948
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: Standards claude/cb-body-margin r1
     model: claude-sonnet-5-6
@@ -1542,84 +1565,84 @@ subagents:
     durationSec: 1246
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: build claude/cb-glassbox-header-menu-workshop
     model: claude-sonnet-5-6
-    durationSec: 1435
-    toolCalls: 90
-    modelCalls: 27
-    tokenShare: 4.6
+    durationSec: 1886
+    toolCalls: 92
+    modelCalls: 29
+    tokenShare: 5.5
   - type: general-purpose
     task: build claude/cb-old-safari-underlines
     model: claude-sonnet-5-6
     durationSec: 1255
     toolCalls: 88
     modelCalls: 33
-    tokenShare: 4.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Standards claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
-    durationSec: 1130
-    toolCalls: 13
-    modelCalls: 8
-    tokenShare: 1.1
+    durationSec: 1891
+    toolCalls: 18
+    modelCalls: 13
+    tokenShare: 2
   - type: general-purpose
     task: Spec claude/cb-clear-backlog-skill r1
     model: claude-sonnet-5-6
     durationSec: 949
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 1.3
+    tokenShare: 1.2
   - type: general-purpose
     task: build claude/cb-public-repo-reads
     model: claude-sonnet-5-6
     durationSec: 989
     toolCalls: 42
     modelCalls: 17
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: build claude/cb-clear-backlog-skill
     model: claude-sonnet-5-6
     durationSec: 1253
     toolCalls: 99
     modelCalls: 27
-    tokenShare: 4.2
+    tokenShare: 3.9
   - type: general-purpose
     task: Spec claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
-    durationSec: 1132
-    toolCalls: 12
-    modelCalls: 9
-    tokenShare: 1.3
+    durationSec: 1888
+    toolCalls: 15
+    modelCalls: 12
+    tokenShare: 2.1
   - type: general-purpose
     task: Both claude/cb-public-repo-reads r1
     model: claude-sonnet-5-6
-    durationSec: 926
-    toolCalls: 11
-    modelCalls: 9
-    tokenShare: 1.3
+    durationSec: 1884
+    toolCalls: 13
+    modelCalls: 11
+    tokenShare: 1.5
   - type: workflow-subagent
     task: build claude/cb-body-margin
     model: claude-sonnet-5-6
     durationSec: 419
     toolCalls: 57
     modelCalls: 21
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: Standards claude/cb-clear-backlog-skill r1
     model: claude-sonnet-5-6
     durationSec: 38
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards claude/cb-body-margin r1
     model: claude-sonnet-5-6
     durationSec: 30
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Spec claude/cb-body-margin r1
     model: claude-sonnet-5-6
@@ -1633,14 +1656,14 @@ subagents:
     durationSec: 340
     toolCalls: 64
     modelCalls: 18
-    tokenShare: 2.5
+    tokenShare: 2.3
   - type: workflow-subagent
     task: build claude/cb-old-safari-underlines
     model: claude-sonnet-5-6
     durationSec: 416
     toolCalls: 74
     modelCalls: 26
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: workflow-subagent
     task: Standards claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
@@ -1654,21 +1677,21 @@ subagents:
     durationSec: 43
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: build claude/cb-public-repo-reads
     model: claude-sonnet-5-6
     durationSec: 70
     toolCalls: 28
     modelCalls: 10
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: build claude/cb-clear-backlog-skill
     model: claude-sonnet-5-6
     durationSec: 206
     toolCalls: 72
     modelCalls: 16
-    tokenShare: 2.1
+    tokenShare: 1.9
   - type: workflow-subagent
     task: Spec claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
@@ -1682,21 +1705,21 @@ subagents:
     durationSec: 18
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 0.4
+    tokenShare: 0.3
   - type: workflow-subagent
     task: Both claude/cb-public-repo-reads r1
     model: claude-sonnet-5-6
     durationSec: 40
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: Spec claude/cb-old-safari-underlines r1
     model: claude-sonnet-5-6
     durationSec: 32
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: Spec claude/cb-body-margin r2
     model: claude-sonnet-5-6
@@ -1724,77 +1747,77 @@ subagents:
     durationSec: 22
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 0.6
+    tokenShare: 0.5
   - type: workflow-subagent
     task: "triage #4479"
     model: claude-sonnet-5-6
     durationSec: 206
     toolCalls: 28
     modelCalls: 12
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: workflow-subagent
     task: "triage #4468"
     model: claude-sonnet-5-6
     durationSec: 245
     toolCalls: 37
     modelCalls: 20
-    tokenShare: 2.9
+    tokenShare: 2.6
   - type: workflow-subagent
     task: "triage #4469"
     model: claude-sonnet-5-6
     durationSec: 257
     toolCalls: 25
     modelCalls: 14
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: workflow-subagent
     task: "triage #4477"
     model: claude-sonnet-5-6
     durationSec: 318
     toolCalls: 56
     modelCalls: 32
-    tokenShare: 5
+    tokenShare: 4.6
   - type: workflow-subagent
     task: "triage #4488"
     model: claude-sonnet-5-6
     durationSec: 268
     toolCalls: 35
     modelCalls: 20
-    tokenShare: 2.4
+    tokenShare: 2.2
   - type: workflow-subagent
     task: "triage #4467"
     model: claude-sonnet-5-6
     durationSec: 357
     toolCalls: 28
     modelCalls: 16
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4470"
     model: claude-sonnet-5-6
     durationSec: 281
     toolCalls: 29
     modelCalls: 16
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4475"
     model: claude-sonnet-5-6
     durationSec: 199
     toolCalls: 29
     modelCalls: 12
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: workflow-subagent
     task: "triage #4435"
     model: claude-sonnet-5-6
     durationSec: 245
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: "triage #4478"
     model: claude-sonnet-5-6
     durationSec: 435
     toolCalls: 33
     modelCalls: 16
-    tokenShare: 2.6
+    tokenShare: 2.4
 gitBranch: claude/modest-noether-u9865j
 entrypoint: remote_mobile
 cliVersion: 2.1.358
