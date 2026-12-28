@@ -2,7 +2,7 @@
 
 Skills are part of what this project delivers, as much as the app's code. Each
 one lives in the repo and changes through a gated PR, like any other code. A
-workflow script a Skill runs is part of that Skill, and a schedule that runs a
+workflow script a Skill runs is part of that Skill, and a Routine that runs a
 Skill lives outside the repo.
 
 ## Scope
@@ -22,8 +22,9 @@ Skill lives outside the repo.
   Skill that runs it, and that Skill names it. It is a real file in
   `.claude/workflows/<name>.js`, and the gate treats it as one of its Skill's
   files.
-- **Schedules.** A scheduled run is a Skill plus a timer set outside the repo
-  (a Routine). The Skill holds what the run does; the timer holds only when.
+- **Routines.** A Routine runs a Skill on a schedule or a GitHub event, set
+  outside the repo. The Skill holds what the run does; the Routine holds only
+  when.
 
 ## Why
 
@@ -36,7 +37,7 @@ Skill lives outside the repo.
 - Claude Code loads a workflow from `.claude/workflows/` by name and refuses
   to save one through a link, so a workflow cannot sit in its Skill's folder.
   The Skill naming it keeps the ownership clear.
-- A schedule kept outside the Skill can change without a PR, and the same
+- A trigger kept outside the Skill can change without a PR, and the same
   Skill can still run by hand.
 
 ## Rejected alternatives
