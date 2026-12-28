@@ -292,6 +292,20 @@ describe('L2 smoke render', async () => {
           await expectHydrated(page, route)
           await page.locator('.mermaid-diagram svg').first().waitFor({ state: 'attached', timeout: 10_000 })
           expect(await page.locator('.mermaid-diagram svg').count()).toBeGreaterThan(0)
+          // Boxes are sized when the SVG is drawn, so a label outside its box
+          // means the page shows another font or size than that one (ADR-0024).
+          await page.evaluate(() => document.fonts.ready)
+          const spilled = await page.locator('.mermaid-diagram svg').evaluateAll((svgs) => svgs.flatMap((svg) =>
+            [...svg.querySelectorAll('g.node, g.edgeLabel')].flatMap((g) => {
+              const box = g.querySelector('rect, polygon, circle, ellipse, path')!.getBoundingClientRect()
+              return [...g.querySelectorAll('text')]
+                .filter((t) => {
+                  const r = t.getBoundingClientRect()
+                  return r.left < box.left || r.right > box.right
+                })
+                .map((t) => t.textContent!.trim())
+            })))
+          expect(spilled, `labels wider than their box on ${route}`).toEqual([])
           // The whole point of #379: the ~600 KB mermaid renderer must never be
           // fetched. No requested URL may name mermaid.
           const mermaidRequests = requests.filter((u) => /mermaid/i.test(u))
