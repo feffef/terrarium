@@ -9,6 +9,10 @@ a decision only the owner can make. The owner is present twice: at the start
 and for one **interaction phase** in the middle (the grilling, then any UI
 samples). Everything else runs unattended.
 
+**Never ask about branches.** Each group of issues gets its own branch and PR.
+The owner starting `/clear-backlog` is their explicit permission to create and
+push those branches, even when the session is pinned to one branch.
+
 **Hard rule: no builder or reviewer runs until that phase is over.** After the
 explore run the session only grills, then prototypes, then starts the first §3
 run with every branch together. An issue that needs no grilling waits too. After
@@ -81,10 +85,10 @@ With no `grill` results and no sample to show, go to §3.
 
 Send a push notification with the `PushNotification` tool:
 `grilling ready: N questions`. Then run the `grilling` Skill on one list,
-built from the `grill` results. Before asking a question, read its issue's file
-(§1) and verify each pick's claim against its source (CLAUDE.md), via
-`inspect-session` for a regression report; say so on any pick you could not
-verify. Where its format differs, this list wins:
+built from the `grill` results. Before asking, verify each pick's claim against
+its source (CLAUDE.md), via `inspect-session` for a regression report; say so
+on any pick you could not verify. For an asked question, read its issue's file
+(§1) first. Where its format differs, this list wins:
 
 - Keep the `Q` numbering running across the whole run: follow-up rounds and
   §3 interrupts continue the count. Label every option `a)`, `b)`, `c)`, so
@@ -110,9 +114,6 @@ verify. Where its format differs, this list wins:
 - Include Public issues (a Trusted user's yes is the approval ADR-0020
   requires) and proposals to close an issue as obsolete or superseded. Close
   only on a yes.
-- **Never ask about branches.** Each group of issues gets its own branch and
-  PR. The owner starting `/clear-backlog` is their explicit permission to create
-  and push those branches, even when the session is pinned to one branch.
 - Answers may raise new questions. Keep each follow-up round to those alone.
 
 The answers are the owner's confirmation. Record an answer on its issue
