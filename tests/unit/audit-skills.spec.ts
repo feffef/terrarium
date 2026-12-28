@@ -4,6 +4,7 @@
 // the Skill.
 import { describe, expect, it } from 'vitest'
 import {
+  auditWindows,
   adrHintReport,
   adrReadReport,
   buildDocReadCounts,
@@ -110,6 +111,26 @@ describe('lastAuditStart()', () => {
 
   it('falls back when no audit completed', () => {
     expect(lastAuditStart([audit('2026-07-05T00:00:00Z', { completed: false })], 'fallback')).toBe('fallback')
+  })
+})
+
+describe('auditWindows()', () => {
+  const ended = (session: string, endedAt: string) => sess({ session, startedAt: endedAt, endedAt })
+  const audit = (startedAt: string) => sess({ session: 'audit', trigger: 'audit-skills', startedAt, endedAt: startedAt })
+  const ids = (sessions: Session[]) => sessions.map((s) => s.session).sort()
+
+  it('rereads what ended just before the last audit started, and costs a full week', () => {
+    const all = [audit('2026-07-10T00:00:00Z'), ended('week', '2026-07-05T00:00:00Z'), ended('early', '2026-07-09T23:49:00Z'), ended('late', '2026-07-09T23:51:00Z')]
+    const got = auditWindows(all, '2026-07-04T00:00:00.000Z')
+    expect(got.since).toBe('2026-07-09T23:50:00.000Z')
+    expect(ids(got.unread)).toEqual(['audit', 'late'])
+    expect(ids(got.costed)).toEqual(['audit', 'early', 'late', 'week'])
+  })
+
+  it('reaches past a week for both when the last audit is older', () => {
+    const got = auditWindows([audit('2026-07-01T00:00:00Z'), ended('gap', '2026-07-02T00:00:00Z')], '2026-07-04T00:00:00.000Z')
+    expect(ids(got.unread)).toEqual(['audit', 'gap'])
+    expect(ids(got.costed)).toEqual(['audit', 'gap'])
   })
 })
 

@@ -192,8 +192,8 @@ export interface ManuallyRescuedClosure {
 
 export interface Scorecard {
   /** `LANDING_SLACK_MS` before the last completed audit started. `sessions` ended
-   *  at or after it: a missed or failed audit loses none, and only a session that
-   *  ended around the audit's start, or logged again since, comes up twice. */
+   *  at or after it, so a missed or failed audit loses none; a few come up twice
+   *  (one that ended near that start, or that a hand-run audit read). */
   since: string
   /** Our own Skills, longest unobserved first. */
   skills: SkillRow[]
@@ -315,6 +315,13 @@ export function issuesNamingSkill(records: readonly IssueRecord[], skill: string
 export function lastAuditStart(sessions: readonly Session[], fallback: string): string {
   const starts = sessions.filter((s) => s.trigger === AUDIT && s.completed).map((s) => s.startedAt)
   return starts.reduce((a, b) => (a > b ? a : b), '') || fallback
+}
+
+/** What an audit still has to read, and the runs whose cost it may still have to
+ *  record: a week of them, or more when the last audit is further back. */
+export function auditWindows(sessions: readonly Session[], weekAgo: string): { since: string; unread: Session[]; costed: Session[] } {
+  const since = new Date(Date.parse(lastAuditStart(sessions, weekAgo)) - LANDING_SLACK_MS).toISOString()
+  return { since, unread: pickWindow(sessions, since), costed: pickWindow(sessions, since < weekAgo ? since : weekAgo) }
 }
 
 /** One row per Skill in `own`, the longest unobserved first (never observed
@@ -909,8 +916,7 @@ export function scorecard(cwd = root, now = Date.now()): Scorecard {
   const all = readSessions(cwd, skillNames)
   const weekAgo = daysBefore(now, DEFAULT_WINDOW_DAYS)
   const week = pickWindow(all, weekAgo)
-  const since = new Date(Date.parse(lastAuditStart(all, weekAgo)) - LANDING_SLACK_MS).toISOString()
-  const unread = pickWindow(all, since)
+  const { since, unread, costed } = auditWindows(all, weekAgo)
   const started = earliestStart(unread, unread.map((s) => s.session)) ?? since
   const scan = readOrphanCandidates(weekAgo, cwd)
   const orphans = findOrphanedSessions(scan.refs, readKnownSessionIds(cwd), readCommitFileChanges(cwd))
@@ -918,7 +924,7 @@ export function scorecard(cwd = root, now = Date.now()): Scorecard {
     since,
     skills: buildSkillRows(readOwnSkills(cwd, skillNames), readInventory(cwd), unread, readLandings(cwd, started)),
     sessions: unread.map(({ session, file, kind, goal, startedAt, endedAt, skillsUsed }) => ({ session, file, kind, goal, startedAt, endedAt, skillsUsed })),
-    routineRuns: pickRoutineRuns(since < weekAgo ? unread : week, readRecordedRuns(cwd)),
+    routineRuns: pickRoutineRuns(costed, readRecordedRuns(cwd)),
     orphanedSessions: orphans.orphaned,
     orphanScan: scan.status,
     orphanSuppressionLog: orphans.suppressed,

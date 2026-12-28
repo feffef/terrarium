@@ -33,8 +33,8 @@ disable-model-invocation: true
    `layers/journal/tenant.config.ts`, says what each field holds).
    `observations` is your memory: what you examined, open suspicions, rulings,
    where to look next. Keep one short, dated entry, rewrite it for each Skill you
-   examine, and drop what is settled. Change any other field only when evidence
-   contradicts it.
+   examine, and drop what is settled. Change `gist`, `role`, `importance` or
+   `auditSummary` only when evidence contradicts it.
 8. **Record what each listed Routine run cost,** from `get_session`, with
    `scripts/session/prune-routine-runs.ts` (its header says how).
 9. **Only report.** Change nothing but those entries and costs. Propose a change
