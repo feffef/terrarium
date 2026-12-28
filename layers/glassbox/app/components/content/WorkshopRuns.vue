@@ -59,7 +59,7 @@ const { data } = await useAsyncData('glassbox-workshop-runs', async () => {
 summary { cursor: pointer; }
 .head { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 12px var(--gb-mono); color: var(--gb-muted); }
 .mode { text-transform: uppercase; letter-spacing: 0.08em; }
-.focus { display: block; margin-top: 6px; font-weight: 600; }
+.focus { display: block; margin-top: 6px; font-weight: 600; overflow-wrap: anywhere; }
 details:not([open]) .focus { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .session { margin: 8px 0 0; font: 12px var(--gb-mono); }
 .changes { margin: 8px 0 0; padding-left: 1.2em; font-size: 15px; overflow-wrap: anywhere; }

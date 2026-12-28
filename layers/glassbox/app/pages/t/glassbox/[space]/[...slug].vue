@@ -87,7 +87,7 @@ useSeoMeta({ description: () => page.value?.description })
 
 <template>
   <main class="gb gb-doc" :class="{ 'menu-open': menuOpen, 'gb-bare': live }" @keydown.esc="closeMenu">
-    <a v-if="!live" class="gb-skip-link" href="#gb-content">Skip to lesson</a>
+    <a v-if="!live" class="gb-skip-link" href="#gb-content" :inert="menuOpen">Skip to lesson</a>
     <a v-else-if="page" class="gb-skip-link" href="#update-log">Skip to the update log</a>
     <GlassboxSidebar
       v-if="!live"
@@ -100,7 +100,7 @@ useSeoMeta({ description: () => page.value?.description })
       @close="closeMenu"
     />
 
-    <div class="gb-main">
+    <div class="gb-main" :inert="menuOpen">
       <header class="gb-header">
         <GlassboxBrand :to="live ? '/t/glassbox/guide' : base" />
         <GlassboxUpdated v-if="page && !live" placement="header" :date="page.revisionDate" :source="source" />

@@ -30,11 +30,12 @@ export function glassboxGuidePath(stem: string) {
 }
 
 /** The newest changes across curate runs (given newest first), for the workshop's "Lately" list.
- *  A run entry that only records a page was checked and left alone ("No change") is not a change. */
+ *  A run entry that only records a page was checked and left alone ("No change") is not a change,
+ *  and the memory page's own upkeep would crowd out the rest (#4468). */
 export function glassboxLatelyChanges(runs: Array<{ stem: string, changes: GlassboxRunChange[] }>, limit = 5) {
   return runs
     .flatMap((run) => run.changes.flatMap((change) =>
-      'page' in change && !/^no change/i.test(change.what) ? [{ stem: run.stem, page: change.page, what: change.what }] : []))
+      'page' in change && change.page !== 'workshop/pages/index' && !/^no change/i.test(change.what) ? [{ stem: run.stem, page: change.page, what: change.what }] : []))
     .slice(0, limit)
 }
 
