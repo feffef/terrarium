@@ -2,8 +2,8 @@ problem: >
   clear-backlog SKILL.md states its chat and waiting rules in one dense
   paragraph, edited several times (#4007, a265936012, edf68d7a52) and slipped
   again after #4007 (ledger clear-backlog-chat-rules-slips, 2026-12-22, a filler
-  line the harness asked for). They are now one list, and justifications
-  elsewhere in the Skill are gone. Chosen after the criterion-1 search subagent
+  line the harness asked for). They are now one list, and some justifications
+  elsewhere in the Skill are cut. Chosen after the criterion-1 search subagent
   this run (instruction corpus, guard records, tracker issue bodies in part,
   Friction Ledger) ranked clear-backlog first. §2's asking rules (#4459, #4446)
   are left alone. SKILL.md: 40 lines added, 46 removed.
