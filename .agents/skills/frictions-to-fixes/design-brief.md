@@ -32,13 +32,13 @@ and a risk call the main session can act on.
 - Explore the source the fix would change, and the full ADR behind any summary
   rule that governs it. Name the files, exactly what changes in each, and the size.
 - Before "add a line to doc X", check that anyone opens X: run
-  `pnpm exec tsx scripts/session/audit-skills.ts > {SCRATCH_DIR}/audit-skills.json`
+  `pnpm exec tsx scripts/session/audit-skills.ts --doc-reads > {SCRATCH_DIR}/doc-reads.json`
   and look it up with
-  `jq '.docReadCounts | with_entries(select(.key|test("<doc>")))' {SCRATCH_DIR}/audit-skills.json`.
+  `jq 'with_entries(select(.key|test("<doc>")))' {SCRATCH_DIR}/doc-reads.json`.
   A doc at 0 is where a prose fix goes to die: prune the instruction that
   caused the Friction, or recommend a mechanism that reaches the session (a
   `PreToolUse` guard, a gate check), or a home that is read. A count only
-  corroborates; the `docReadCounts` docstring in `scripts/session/audit-skills.ts`
+  corroborates; the `buildDocReadCounts` docstring in `scripts/session/audit-skills.ts`
   says why it undercounts.
 - Keep the fix off prose inside an open Prune Trial's territory
   (ADR-0027; `pnpm exec tsx .agents/skills/prune-trial/scripts/trial-territory.ts <files or words>...`

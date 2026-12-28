@@ -24,8 +24,7 @@
 // `--write` regenerates the pins in the Inventory from the current tree (run it
 // after a legitimate install); the default (CI) mode verifies on-disk against
 // the pins and fails on any drift, missing file, or unpinned entry. An installed Skill
-// with no Inventory entry yet is skipped: `audit-skills` creates its entry (and
-// so its pin) once the Skill is first observed in use.
+// with no Inventory entry is skipped (ADR-0015).
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

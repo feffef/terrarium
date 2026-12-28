@@ -1,31 +1,32 @@
-// The audit-skills helper (ADR-0015): the deterministic half of the `audit-skills`
-// Skill. It gathers — usage of every Skill across the last N days of session
-// logs, the Inventory entries, which own Skills get a behaviour check, and the
-// closure-completeness signals — and prints compact JSON. Every judgement stays
-// with the Skill's session.
+// The audit-skills helper (ADR-0015): the facts the `audit-skills` Skill starts
+// from, as compact JSON: our own Skills (never installed ones) with the date each
+// was last observed, the sessions no audit has read yet, the Routine runs
+// without a recorded cost, and the closure-completeness signals. Every
+// judgement stays with the Skill's session.
 //
-// Usage:  tsx scripts/session/audit-skills.ts [--days N] [--briefs DIR]
-//         tsx scripts/session/audit-skills.ts --skill NAME --since ISO   (one Skill's usage instead)
+// Usage:  tsx scripts/session/audit-skills.ts
+//         tsx scripts/session/audit-skills.ts --doc-reads   (how many of the last 7 days' sessions opened each doc)
+//         tsx scripts/session/audit-skills.ts --skill NAME --since ISO   (one Skill's usage)
 //         tsx scripts/session/audit-skills.ts --adr-reads --since ISO [--until ISO]   (governing ADRs read in full)
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, matchesGlob } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 import { isContentPath } from './transcript-trace.ts'
 import { adrHint, isExternalSession, type AdrHint } from '../../shared/schemas/session.ts'
 import { git, SESSION_TRAILER } from '../lib/git.ts'
-import { asRecord, frontmatterBlock } from '../lib/frontmatter.ts'
 import { listAll, resolveAccess, type Access } from '../lib/github-client.ts'
 import { readProvenanceHeader } from '../lib/provenance-header.ts'
 import { toOpenIssue, type OpenIssue, type RawIssueApiRecord } from '../github/list-open-issues.ts'
+import { ROUTINES_DIR } from './prune-routine-runs.ts'
 import { ARCHIVED_SESSIONS_DIR, readSessionLogs, SESSIONS_DIR } from './journal-files.ts'
 import { fail, flagValue, root, runIfMain } from '../lib/cli.ts'
 import { adrDocNumber, loadRules, RULES_DIR, ruleAdr, rulePaths, type RuleFile } from '../lib/adr-rules.ts'
 
-/** The observation window, in days before now. Time-based rather than a session
- *  count, so the scheduled Routines' own runs can't shrink it to a couple of days. */
+/** The Routine whose last completed run marks what is still unread. */
+const AUDIT = 'audit-skills'
+/** Days the closure signals and `--doc-reads` look back, and how far the unread
+ *  sessions reach when no completed audit is on record. */
 export const DEFAULT_WINDOW_DAYS = 7
-/** An own Skill used in at least this many windowed sessions gets a behaviour check. */
-export const BEHAVIOUR_CHECK_MIN_USES = 3
 
 /** Calendar window bounding the work-commit scan behind `manuallyRescuedClosures`
  *  ONLY. The orphan check uses the scorecard window instead, and reports its
@@ -68,7 +69,7 @@ export const REC = '\x1e' // record separator
 /** One parsed, internal (non-external) session log. */
 export interface Session {
   session: string
-  /** Repo-relative path of the log — what a behaviour-check subagent reads. */
+  /** Repo-relative path of the log. */
   file: string
   kind: string
   goal: string
@@ -78,13 +79,9 @@ export interface Session {
   endedAt: string
   /** Skill names only, filtered to real Skills on disk (issue #545). */
   skillsUsed: string[]
-  /** Skills a friction or learning names — where a Skill's absence is felt. */
-  mentioned: string[]
-  /** `skillsUsed` entries a human reached for (a slash command or a direct ask). */
-  humanInvoked: string[]
   /** A friction `description` carries `HUMAN_PROMPTED_CLOSURE` (`close-session`). */
   humanPromptedClosure: boolean
-  /** `docsRead` paths, feeding `docReadCounts`. */
+  /** `docsRead` paths, feeding `buildDocReadCounts`. */
   docsRead: string[]
   /** `docsReadBySubagents` paths (a subset of `docsRead`), feeding `skillQuery`. */
   docsReadBySubagents: string[]
@@ -92,13 +89,12 @@ export interface Session {
   adrHints: AdrHint[]
   /** The Routine that fired it (`entrypoint: remote_trigger`), else null. */
   trigger: string | null
+  /** The log's `status` is `completed`. */
+  completed: boolean
 }
-/** A windowed session as printed — what the Skill judges "kind of work" from. */
-export type WindowSession = Omit<Session, 'humanPromptedClosure' | 'docsRead' | 'docsReadBySubagents' | 'mentioned' | 'humanInvoked' | 'trigger' | 'filesEdited' | 'adrHints'>
+/** An unread session as printed. */
+export type WindowSession = Omit<Session, 'humanPromptedClosure' | 'docsRead' | 'docsReadBySubagents' | 'completed' | 'trigger' | 'filesEdited' | 'adrHints'>
 export interface OnDiskSkill {
-  description: string
-  /** False when its frontmatter sets `disable-model-invocation: true`. */
-  modelInvoked: boolean
   /** `scripts/` paths (any depth) its SKILL.md names — its resources, watched for
    *  changes alongside its own folder. */
   scripts: string[]
@@ -116,45 +112,27 @@ export interface Observation {
   note: string
 }
 export interface InventoryEntry {
-  category: string
-  importance: string
-  role: string
-  /** Human-written acceptance checks for each run (ADR-0015). */
-  watchFor?: string[]
-  observations: Observation[]
-}
-export interface SkillRow {
-  name: string
-  onDisk: boolean
-  inventoried: boolean
-  /** An installed Skill — its SKILL.md is not ours to patch. */
-  installed: boolean
-  modelInvoked: boolean
-  category: string | null
-  importance: string | null
-  role: string | null
+  /** The owner's goals for each run (ADR-0015). */
   watchFor: string[]
   observations: Observation[]
-  description: string | null
-  /** Windowed sessions that used it, and their ids (resolve against `window`). */
-  useCount: number
+}
+/** One of our own Skills; installed ones are never audited (ADR-0015). */
+export interface SkillRow {
+  name: string
+  /** Date of its newest observation; `null` when it has none. */
+  lastObserved: string | null
+  /** Ids of the unread `sessions` that used it. */
   usedIn: string[]
-  /** Windowed sessions whose frictions or learnings name it — candidates to read, not a count. */
-  mentionedIn: string[]
-  /** Windowed sessions where a human invoked it. */
-  humanInvokedIn: string[]
-  /** Across every session log on record, current and archived. */
-  allTimeUses: number
-  lastUsed: string | null
+  watchFor: string[]
+  observations: Observation[]
   /** What landed touching this Skill's folder or a script it names since the
-   *  earliest `usedIn` run started, newest first. Empty: every run is graded
-   *  against the files on disk. Otherwise a run whose `startedAt` precedes a
-   *  landing answers to the text before it (`git show <sha>^:<path>`) —
-   *  untested by it, not broken (#1479, #1515). The CLI warns on stderr for
-   *  each behaviour-checked Skill this is non-empty for. */
+   *  earliest `usedIn` run started, newest first. A run whose `startedAt`
+   *  precedes a landing answers to the text before it (`git show <sha>^:<path>`):
+   *  untested by it, not broken (#1479, #1515). */
   changes: Landing[]
 }
-/** One Routine's windowed runs; the agent looks up each id's usage (issue #2239). */
+/** One Routine's runs whose cost is not recorded yet; the agent looks up each id's
+ *  usage (issue #2239). */
 export interface RoutineRuns {
   routine: string
   runs: { session: string; startedAt: string; durationSeconds: number }[]
@@ -210,14 +188,14 @@ export interface ManuallyRescuedClosure {
 }
 
 export interface Scorecard {
-  windowDays: number
-  /** Sessions ending at or after this instant are in the window. */
+  /** When the last completed audit started. `sessions` ended at or after it, so
+   *  each is read by exactly one audit, and a missed audit loses none. */
   since: string
-  window: WindowSession[]
+  /** Our own Skills, longest unobserved first. */
   skills: SkillRow[]
+  /** The unread sessions, newest first. */
+  sessions: WindowSession[]
   routineRuns: RoutineRuns[]
-  /** Own Skills used in ≥ `BEHAVIOUR_CHECK_MIN_USES` windowed sessions (≥ 1 with a `watchFor`). */
-  behaviourChecks: string[]
   orphanedSessions: OrphanedSession[]
   /** Read before trusting an empty `orphanedSessions`: `scanned: false` means
    *  nothing was looked at (issue #738). */
@@ -228,19 +206,6 @@ export interface Scorecard {
   orphanSuppressionLog: OrphanSuppressionEntry[]
   humanPromptedClosures: HumanPromptedClosure[]
   manuallyRescuedClosures: ManuallyRescuedClosure[]
-  /** Path → how many windowed sessions opened it.
-   *
-   *  **This docstring is the single home for how to read a doc-read count**
-   *  (read by `frictions-to-fixes`). A doc a Skill tells you
-   *  to read, sitting at 0, is evidence the pointer isn't landing — but only
-   *  ever *corroborating* evidence, for three independent reasons: a
-   *  topic-scoped doc reads 0 because that work didn't come up; a shell read
-   *  is credited only when its output shows the doc (`shell-reads.ts`' header
-   *  lists the gaps); and since subagent reads
-   *  are folded into the parent's list (`transcript-trace.ts`'s
-   *  `foldSubagentTrace`), "opened" can mean a subagent opened it, not the
-   *  session that hit the friction. Never a finding alone. */
-  docReadCounts: Record<string, number>
 }
 
 // ── Pure core (unit-tested) ───────────────────────────────────────────────────
@@ -341,71 +306,33 @@ export function issuesNamingSkill(records: readonly IssueRecord[], skill: string
   return records.filter((r) => namesSkill(`${r.title}\n${r.body ?? ''}`, skill)).flatMap((r) => toOpenIssue(r) ?? [])
 }
 
-/** Skill name → the ids of the sessions that used it (or, via `field`, named or
- *  human-invoked it), in the given order. */
-export function tallyUsage(
-  sessions: readonly Session[],
-  field: 'skillsUsed' | 'mentioned' | 'humanInvoked' = 'skillsUsed',
-): Map<string, string[]> {
-  const byName = new Map<string, string[]>()
-  for (const s of sessions) {
-    for (const name of new Set(s[field])) byName.set(name, [...(byName.get(name) ?? []), s.session])
-  }
-  return byName
+/** When the newest completed audit started, else `fallback`. A hand-run audit
+ *  doesn't count: at worst its sessions are read again. */
+export function lastAuditStart(sessions: readonly Session[], fallback: string): string {
+  const starts = sessions.filter((s) => s.trigger === AUDIT && s.completed).map((s) => s.startedAt)
+  return starts.reduce((a, b) => (a > b ? a : b), '') || fallback
 }
 
-/** Skill name → the newest `endedAt` of any session that used it. */
-export function lastUsed(sessions: readonly Session[]): Map<string, string> {
-  const out = new Map<string, string>()
-  for (const s of sessions) {
-    for (const name of s.skillsUsed) {
-      const cur = out.get(name)
-      if (!cur || s.endedAt > cur) out.set(name, s.endedAt)
-    }
-  }
-  return out
-}
-
-/** One row per Skill that is on disk, inventoried, or used — so a gap shows
- *  either way (on disk but uninventoried, inventoried but gone). Sorted by name. */
+/** One row per Skill in `own`, the longest unobserved first (never observed
+ *  leads), ties by name. */
 export function buildSkillRows(
-  onDisk: Map<string, OnDiskSkill>,
-  inventory: Map<string, InventoryEntry>,
-  windowSessions: readonly Session[],
-  allSessions: readonly Session[],
-  installed: ReadonlySet<string>,
+  own: ReadonlyMap<string, OnDiskSkill>,
+  inventory: ReadonlyMap<string, InventoryEntry>,
+  unread: readonly Session[],
   landings: readonly Landing[] = [],
 ): SkillRow[] {
-  const windowed = tallyUsage(windowSessions)
-  const mentioned = tallyUsage(windowSessions, 'mentioned')
-  const humanInvoked = tallyUsage(windowSessions, 'humanInvoked')
-  const allTime = tallyUsage(allSessions)
-  const last = lastUsed(allSessions)
-  const names = new Set<string>([...onDisk.keys(), ...inventory.keys(), ...allTime.keys()])
-  return [...names].sort().map((name) => {
-    const entry = inventory.get(name)
-    const usedIn = windowed.get(name) ?? []
+  return [...own].map(([name, { scripts }]) => {
+    const { watchFor = [], observations = [] } = inventory.get(name) ?? {}
+    const usedIn = unread.filter((s) => s.skillsUsed.includes(name)).map((s) => s.session)
     return {
       name,
-      onDisk: onDisk.has(name),
-      inventoried: inventory.has(name),
-      installed: installed.has(name),
-      modelInvoked: onDisk.get(name)?.modelInvoked ?? false,
-      category: entry?.category ?? null,
-      importance: entry?.importance ?? null,
-      role: entry?.role ?? null,
-      watchFor: entry?.watchFor ?? [],
-      observations: entry?.observations ?? [],
-      description: onDisk.get(name)?.description ?? null,
-      useCount: usedIn.length,
+      lastObserved: observations.map((o) => o.date).sort().at(-1) ?? null,
       usedIn,
-      mentionedIn: mentioned.get(name) ?? [],
-      humanInvokedIn: humanInvoked.get(name) ?? [],
-      allTimeUses: allTime.get(name)?.length ?? 0,
-      lastUsed: last.get(name) ?? null,
-      changes: pickSkillChanges(landings, name, onDisk.get(name)?.scripts ?? [], earliestStart(windowSessions, usedIn)),
+      watchFor,
+      observations,
+      changes: pickSkillChanges(landings, name, scripts, earliestStart(unread, usedIn)),
     }
-  })
+  }).sort((a, b) => (a.lastObserved ?? '').localeCompare(b.lastObserved ?? '') || a.name.localeCompare(b.name))
 }
 
 // The `scripts/**/*.ts` and `.agents/skills/<name>/scripts/**/*.ts` paths a
@@ -446,69 +373,29 @@ export function pickSkillChanges(landings: readonly Landing[], name: string, scr
   })
 }
 
-/** A behaviour-check subagent reads a run in full only for this many days: the
- *  audit runs daily over a 7-day window, so older runs were read by earlier
- *  audits and their findings sit in the observations (#3364). */
-export const BRIEF_RUN_DAYS = 3
-
-/** Observations listed in a brief stop at this many, newest first: notes run
- *  300-500 words, and an older one is a read of the Inventory entry away. */
-export const OBSERVATIONS_SHOWN = 7
-
-/** The data half of a behaviour-check brief (step 2): what the parent would
- *  otherwise assemble by hand from the scorecard. The ask itself is the
- *  Skill's `brief.md`. */
-export function buildBrief(row: SkillRow, window: readonly WindowSession[], now = Date.now()): string {
-  const byId = new Map(window.map((w) => [w.session, w]))
-  const newestFirst = (ids: readonly string[]) =>
-    ids.map((id) => byId.get(id)).filter((w): w is WindowSession => Boolean(w)).sort((a, b) => b.startedAt.localeCompare(a.startedAt))
-  const runLine = (w: WindowSession) => `- ${w.session} · ${w.startedAt} · ${w.file}`
-  const lines = [`# ${row.name}`, '', `SKILL.md: ${SKILLS_DIR}/${row.name}/SKILL.md`, '', '## Changes since the earliest run started']
-  if (row.changes.length) {
-    lines.push('A run whose `startedAt` precedes a landing is graded against the text before it (`git show <sha>^:<path>`).')
-    for (const c of row.changes) lines.push(`- ${c.sha} · ${c.landedAt} · ${c.paths.join(', ')}`)
-  } else lines.push('None: every run is graded against the files on disk.')
-  lines.push('', `## Runs (last ${BRIEF_RUN_DAYS} days; log files to read)`)
-  const since = now - BRIEF_RUN_DAYS * 86_400_000
-  const runs = newestFirst(row.usedIn).filter((w) => Date.parse(w.startedAt) >= since)
-  lines.push(...(runs.length ? runs.map(runLine) : ['None.']))
-  if (row.modelInvoked) {
-    const used = new Set(row.usedIn)
-    lines.push('', '## Sessions that did not use it (rule each in or out)')
-    const others = window.filter((w) => !used.has(w.session)).sort((a, b) => b.startedAt.localeCompare(a.startedAt))
-    lines.push(...others.map((w) => `${runLine(w)} · goal: ${w.goal} · skillsUsed: ${w.skillsUsed.join(', ') || 'none'}`))
-  }
-  if (row.watchFor.length) {
-    lines.push('', '## Watch for (the owner\'s checklist: grade each item held, failed or couldn\'t tell, with evidence)')
-    lines.push(...row.watchFor.map((w, i) => `${i + 1}. ${w}`))
-  }
-  lines.push('', '## Observations (what is already known)')
-  const obs = [...row.observations].reverse().sort((a, b) => b.date.localeCompare(a.date)).map((o) => `- ${o.date}: ${o.note.replace(/\s+/g, ' ').trim()}`)
-  const kept = obs.slice(0, OBSERVATIONS_SHOWN)
-  const n = kept.length
-  lines.push(...(n ? kept : ['None.']))
-  if (n < obs.length) lines.push(`(${obs.length - n} older observations left out; read them in ${INVENTORY_DIR}/${row.name}.yml if the history matters)`)
-  return lines.join('\n') + '\n'
-}
-
-/** Own, on-disk Skills used often enough in the window to judge their behaviour;
- *  one with a `watchFor` checklist needs only a single use. */
-export function pickBehaviourChecks(rows: readonly SkillRow[], minUses = BEHAVIOUR_CHECK_MIN_USES): string[] {
-  return rows.filter((r) => r.onDisk && !r.installed && r.useCount >= (r.watchFor.length ? 1 : minUses)).map((r) => r.name)
-}
-
-/** Routine-fired sessions grouped by Routine, sorted by name, keeping input order within one. */
-export function pickRoutineRuns(sessions: readonly Session[]): RoutineRuns[] {
+/** Routine-fired sessions not in `recorded`, grouped by Routine, sorted by name,
+ *  keeping input order within one. */
+export function pickRoutineRuns(sessions: readonly Session[], recorded: ReadonlySet<string> = new Set()): RoutineRuns[] {
   const byRoutine = new Map<string, RoutineRuns['runs']>()
   for (const s of sessions) {
-    if (!s.trigger) continue
+    if (!s.trigger || recorded.has(s.session)) continue
     const durationSeconds = Math.round((Date.parse(s.endedAt) - Date.parse(s.startedAt)) / 1000)
     byRoutine.set(s.trigger, [...(byRoutine.get(s.trigger) ?? []), { session: s.session, startedAt: s.startedAt, durationSeconds }])
   }
   return [...byRoutine].sort(([a], [b]) => a.localeCompare(b)).map(([routine, runs]) => ({ routine, runs }))
 }
 
-/** Path → how many sessions opened it; a session reading a path twice counts once. */
+/** Path → how many sessions opened it; a session reading a path twice counts once.
+ *
+ *  **This docstring is the single home for how to read a doc-read count** (read
+ *  by `frictions-to-fixes`). A doc a Skill tells you to read, sitting at 0, is
+ *  evidence the pointer isn't landing — but only ever *corroborating* evidence,
+ *  for three independent reasons: a topic-scoped doc reads 0 because that work
+ *  didn't come up; a shell read is credited only when its output shows the doc
+ *  (`shell-reads.ts`' header lists the gaps); and since subagent reads are folded
+ *  into the parent's list (`transcript-trace.ts`'s `foldSubagentTrace`), "opened"
+ *  can mean a subagent opened it, not the session that hit the friction. Never a
+ *  finding alone. */
 export function buildDocReadCounts(sessions: readonly Session[]): Record<string, number> {
   const counts = new Map<string, number>()
   for (const s of sessions) {
@@ -516,9 +403,6 @@ export function buildDocReadCounts(sessions: readonly Session[]): Record<string,
   }
   return Object.fromEntries([...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))
 }
-
-/** A `skillsUsed` reason saying a human, not the agent, reached for the Skill. */
-const HUMAN_INVOKED = /slash command|\b(?:user|owner|human)\b.{0,20}\b(?:ask|asked|invoked|requested)\b/i
 
 /** Whether `text` names `skill` as a whole token — `grilling` never matches inside
  *  `grill-with-docs`, and `/code-review` matches. */
@@ -534,11 +418,6 @@ export function toSession(raw: Record<string, unknown>, file: string, skillNames
   const used = (Array.isArray(raw.skillsUsed) ? raw.skillsUsed : [])
     .filter((u: Record<string, unknown>) => skillNames.has(String(u.name ?? '')))
   const frictions = Array.isArray(raw.frictions) ? raw.frictions : []
-  const learnings = Array.isArray(raw.learnings) ? raw.learnings : []
-  const prose = [
-    ...frictions.flatMap((fr: Record<string, unknown>) => [fr.description, fr.solution]),
-    ...learnings,
-  ].map((t) => String(t ?? '')).join('\n')
   return {
     session: String(raw.session ?? ''),
     file,
@@ -547,10 +426,6 @@ export function toSession(raw: Record<string, unknown>, file: string, skillNames
     startedAt: String(raw.startedAt ?? ''),
     endedAt: String(raw.endedAt ?? ''),
     skillsUsed: used.map((u: Record<string, unknown>) => String(u.name)),
-    mentioned: [...skillNames].filter((n) => namesSkill(prose, n)),
-    humanInvoked: used
-      .filter((u: Record<string, unknown>) => HUMAN_INVOKED.test(String(u.reason ?? '')))
-      .map((u: Record<string, unknown>) => String(u.name)),
     humanPromptedClosure: hasHumanPromptedClosure(frictions.map((fr: Record<string, unknown>) => String(fr.description ?? ''))),
     // transcript-trace.ts's noise rule, reapplied on read to clean older logs.
     docsRead: (Array.isArray(raw.docsRead) ? raw.docsRead : [])
@@ -560,6 +435,7 @@ export function toSession(raw: Record<string, unknown>, file: string, skillNames
     filesEdited: (Array.isArray(raw.filesEdited) ? raw.filesEdited : []).map(String),
     adrHints: adrHint.array().catch([]).parse(raw.adrHints ?? []),
     trigger: raw.entrypoint === 'remote_trigger' && raw.trigger ? String(raw.trigger) : null,
+    completed: raw.status === 'completed',
   }
 }
 
@@ -920,24 +796,6 @@ export function readLandings(cwd = root, since: string): Landing[] {
   return parseLandings(raw)
 }
 
-/** Parse a SKILL.md's YAML frontmatter (between the first two `---` fences). A
- *  single malformed frontmatter (e.g. an unquoted `key: value` colon inside a
- *  plain-scalar `description`) warns to stderr and degrades to `{}` rather than
- *  aborting the whole run — one bad Skill shouldn't block auditing every other
- *  one. `label` is only for that warning. */
-function readFrontmatter(text: string, label: string): Record<string, unknown> {
-  const block = frontmatterBlock(text)
-  if (!block) return {}
-  try {
-    return asRecord(parseYaml(block.yaml))
-  } catch (err) {
-    console.error(
-      `audit-skills: warning: ${label}'s SKILL.md frontmatter failed to parse (${err instanceof Error ? err.message.split('\n')[0] : String(err)}) — treating its description as empty`,
-    )
-    return {}
-  }
-}
-
 /** Real Skill directory names under `.agents/skills/` — those containing a
  *  SKILL.md. The single read `filterSkillsUsed` cross-checks `skillsUsed`
  *  entries against (issue #545); also backs `readOnDiskSkills` below so the
@@ -952,18 +810,11 @@ function readSkillNames(cwd = root): Set<string> {
   return out
 }
 
-function readOnDiskSkills(cwd: string, skillNames: ReadonlySet<string>): Map<string, OnDiskSkill> {
-  const out = new Map<string, OnDiskSkill>()
-  for (const name of skillNames) {
-    const text = readFileSync(join(cwd, SKILLS_DIR, name, 'SKILL.md'), 'utf8')
-    const fm = readFrontmatter(text, name)
-    out.set(name, {
-      description: String(fm.description ?? '').replace(/\s+/g, ' ').trim(),
-      modelInvoked: fm['disable-model-invocation'] !== true,
-      scripts: scriptsNamedIn(text),
-    })
-  }
-  return out
+/** Our own Skills: on disk and not in the installed Skills' lockfile. */
+export function readOwnSkills(cwd: string, skillNames: ReadonlySet<string>): Map<string, OnDiskSkill> {
+  const installed = readLock(cwd)
+  return new Map([...skillNames].filter((name) => !installed.has(name)).map((name) =>
+    [name, { scripts: scriptsNamedIn(readFileSync(join(cwd, SKILLS_DIR, name, 'SKILL.md'), 'utf8')) }]))
 }
 
 function readInventory(cwd = root): Map<string, InventoryEntry> {
@@ -975,9 +826,6 @@ function readInventory(cwd = root): Map<string, InventoryEntry> {
     if (!raw || typeof raw !== 'object' || !raw.name) continue
     const observations = Array.isArray(raw.observations) ? raw.observations : []
     out.set(String(raw.name), {
-      category: String(raw.category ?? ''),
-      importance: String(raw.importance ?? ''),
-      role: String(raw.role ?? '').replace(/\s+/g, ' ').trim(),
       watchFor: Array.isArray(raw.watchFor) ? raw.watchFor.map((w) => String(w).replace(/\s+/g, ' ').trim()) : [],
       observations: observations.map((o: Record<string, unknown>) => ({
         date: String(o.date ?? ''),
@@ -994,6 +842,15 @@ function readLock(cwd = root): Set<string> {
   if (!existsSync(file)) return new Set()
   const lock = JSON.parse(readFileSync(file, 'utf8')) as { skills?: Record<string, unknown> }
   return new Set(Object.keys(lock.skills ?? {}))
+}
+
+/** Every session id a Routine file already holds a cost for. */
+function readRecordedRuns(cwd: string): Set<string> {
+  const dir = join(cwd, ROUTINES_DIR)
+  return new Set(readdirSync(dir).filter((f) => f.endsWith('.yml')).flatMap((f) => {
+    const { runs } = parseYaml(readFileSync(join(dir, f), 'utf8')) as { runs?: { session: string }[] }
+    return (runs ?? []).map((r) => r.session)
+  }))
 }
 
 // ── GitHub IO (thin shell) ───────────────────────────────────────────────────
@@ -1041,27 +898,28 @@ export function readOrphanCandidates(since: string, cwd = root): OrphanCandidate
 
 // ── Command ─────────────────────────────────────────────────────────────────
 
-export function scorecard(windowDays = DEFAULT_WINDOW_DAYS, cwd = root, now = Date.now()): Scorecard {
+const daysBefore = (now: number, days: number) => new Date(now - days * 86_400_000).toISOString()
+
+export function scorecard(cwd = root, now = Date.now()): Scorecard {
   const skillNames = readSkillNames(cwd)
   const all = readSessions(cwd, skillNames)
-  const since = new Date(now - windowDays * 86_400_000).toISOString()
-  const window = pickWindow(all, since)
-  const skills = buildSkillRows(readOnDiskSkills(cwd, skillNames), readInventory(cwd), window, all, readLock(cwd), readLandings(cwd, since))
-  const scan = readOrphanCandidates(since, cwd)
+  const weekAgo = daysBefore(now, DEFAULT_WINDOW_DAYS)
+  const week = pickWindow(all, weekAgo)
+  const since = lastAuditStart(all, weekAgo)
+  const unread = pickWindow(all, since)
+  const started = earliestStart(unread, unread.map((s) => s.session)) ?? since
+  const scan = readOrphanCandidates(weekAgo, cwd)
   const orphans = findOrphanedSessions(scan.refs, readKnownSessionIds(cwd), readCommitFileChanges(cwd))
   return {
-    windowDays,
     since,
-    window: window.map(({ session, file, kind, goal, startedAt, endedAt, skillsUsed }) => ({ session, file, kind, goal, startedAt, endedAt, skillsUsed })),
-    skills,
-    routineRuns: pickRoutineRuns(window),
-    behaviourChecks: pickBehaviourChecks(skills),
+    skills: buildSkillRows(readOwnSkills(cwd, skillNames), readInventory(cwd), unread, readLandings(cwd, started)),
+    sessions: unread.map(({ session, file, kind, goal, startedAt, endedAt, skillsUsed }) => ({ session, file, kind, goal, startedAt, endedAt, skillsUsed })),
+    routineRuns: pickRoutineRuns(week, readRecordedRuns(cwd)),
     orphanedSessions: orphans.orphaned,
     orphanScan: scan.status,
     orphanSuppressionLog: orphans.suppressed,
-    humanPromptedClosures: findHumanPromptedClosures(window),
-    manuallyRescuedClosures: findManuallyRescuedClosures(readSessionTrailers(cwd), window),
-    docReadCounts: buildDocReadCounts(window),
+    humanPromptedClosures: findHumanPromptedClosures(week),
+    manuallyRescuedClosures: findManuallyRescuedClosures(readSessionTrailers(cwd), week),
   }
 }
 
@@ -1102,23 +960,13 @@ function main(): void {
     process.stdout.write(JSON.stringify(skillReport(skill, since)) + '\n')
     return
   }
-  const daysArg = flagValue(argv, '--days')
-  const days = daysArg ? Number(daysArg) : DEFAULT_WINDOW_DAYS
-  if (!Number.isInteger(days) || days <= 0) fail('--days must be a positive integer')
-  const card = scorecard(days)
-  for (const row of card.skills) {
-    if (card.behaviourChecks.includes(row.name) && row.changes.length) {
-      console.error(`audit-skills: warning: ${row.name} changed while its runs were happening (${row.changes.length} landing(s), see its \`changes\`) — a run that started before one is graded against the earlier text`)
-    }
+  if (argv.includes('--doc-reads')) {
+    const week = pickWindow(readSessions(root, readSkillNames()), daysBefore(Date.now(), DEFAULT_WINDOW_DAYS))
+    process.stdout.write(JSON.stringify(buildDocReadCounts(week), null, 2) + '\n')
+    return
   }
-  const briefsDir = flagValue(argv, '--briefs')
-  if (briefsDir) {
-    mkdirSync(briefsDir, { recursive: true })
-    for (const row of card.skills) {
-      if (card.behaviourChecks.includes(row.name)) writeFileSync(join(briefsDir, `${row.name}.md`), buildBrief(row, card.window))
-    }
-  }
-  process.stdout.write(JSON.stringify(card, null, 2) + '\n')
+  if (argv.length) fail(`unknown arguments: ${argv.join(' ')}`)
+  process.stdout.write(JSON.stringify(scorecard(), null, 2) + '\n')
 }
 
 runIfMain(import.meta.url, main)

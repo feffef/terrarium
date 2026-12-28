@@ -13,4 +13,4 @@ auditSummary:
   text: "Produces Lessons that merge, but the owner has had to correct reading order and quality after the fact. Its checks cover files, not prose quality."
 observations:
   - date: "2026-11-18"
-    note: "2026-11-18: no runs in the window, nothing to grade. SKILL.md Orient step confirmed on main; orient.ts change (#3375) touches only the script. Open from earlier notes: post-merge quality gap behind #3162. Idea: final step to reread the Lesson for antecedents and order and grep for digit-plus-unit counts. Grade unchanged."
+    note: "Examined: notes through 2026-11-18, which graded no new run; no session log lists the Skill in skillsUsed, though glassbox-curate has its writer follow it for new Lessons. Open suspicions: its checks may miss prose quality and reading order, as when the owner found two flaws after a Lesson merged (#3162); unproven for current text. Look next: read a newly published Lesson against the sources it cites, checking antecedents, order and counts."

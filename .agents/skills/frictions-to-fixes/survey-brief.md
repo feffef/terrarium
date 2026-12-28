@@ -126,7 +126,7 @@ alone. Drop what a later in-window session or merged fix already resolved fast;
 dig only where nothing resolved it.
 
 1. **Drop what isn't ours to change:** a candidate whose only fix edits an
-   installed Skill's `SKILL.md` (ADR-0015; that is `audit-skills`' job).
+   installed Skill's `SKILL.md` (ADR-0015).
 2. **Drop what is on trial:** a fix that would restore prose inside an open
    Prune Trial's territory (`.agents/prune-trials/`) is the trial's evidence
    (ADR-0027). Quote the matching `territory` path or keyword verbatim; with no
