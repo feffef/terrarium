@@ -39,7 +39,7 @@ import {
   type CommitFileChange,
   type InventoryEntry,
   type Landing,
-  type OnDiskSkill,
+  type OwnSkill,
   type RawIssueBodyRecord,
   type RawPullRequestApiRecord,
   type Session,
@@ -114,7 +114,7 @@ describe('lastAuditStart()', () => {
 })
 
 describe('buildSkillRows()', () => {
-  const own = new Map<string, OnDiskSkill>([
+  const own = new Map<string, OwnSkill>([
     ['blog-post', { scripts: ['scripts/blog.ts'] }],
     ['harvest', { scripts: [] }],
     ['unseen', { scripts: [] }],

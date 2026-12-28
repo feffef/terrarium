@@ -27,9 +27,12 @@ const AUDIT = 'audit-skills'
 /** Days the closure signals and `--doc-reads` look back, and how far the unread
  *  sessions reach when no completed audit is on record. */
 export const DEFAULT_WINDOW_DAYS = 7
+/** A log lands on `main` shortly after its session's `endedAt`, so the last audit
+ *  may have missed one that ended just before it started. */
+export const LANDING_SLACK_MS = 10 * 60_000
 
 /** Calendar window bounding the work-commit scan behind `manuallyRescuedClosures`
- *  ONLY. The orphan check uses the scorecard window instead, and reports its
+ *  ONLY. The orphan check looks back `DEFAULT_WINDOW_DAYS` instead, and reports its
  *  cutoff in `orphanScan.since` so a short window can't pass as a clean sweep
  *  (issue #738). A rescue is a *timing* signal about a recent close, so a short
  *  window costs it nothing. */
@@ -93,8 +96,8 @@ export interface Session {
   completed: boolean
 }
 /** An unread session as printed. */
-export type WindowSession = Omit<Session, 'humanPromptedClosure' | 'docsRead' | 'docsReadBySubagents' | 'completed' | 'trigger' | 'filesEdited' | 'adrHints'>
-export interface OnDiskSkill {
+export type UnreadSession = Omit<Session, 'humanPromptedClosure' | 'docsRead' | 'docsReadBySubagents' | 'completed' | 'trigger' | 'filesEdited' | 'adrHints'>
+export interface OwnSkill {
   /** `scripts/` paths (any depth) its SKILL.md names — its resources, watched for
    *  changes alongside its own folder. */
   scripts: string[]
@@ -188,13 +191,14 @@ export interface ManuallyRescuedClosure {
 }
 
 export interface Scorecard {
-  /** When the last completed audit started. `sessions` ended at or after it, so
-   *  each is read by exactly one audit, and a missed audit loses none. */
+  /** `LANDING_SLACK_MS` before the last completed audit started. `sessions` ended
+   *  at or after it: a missed or failed audit loses none, and only a session that
+   *  ended around the audit's start, or logged again since, comes up twice. */
   since: string
   /** Our own Skills, longest unobserved first. */
   skills: SkillRow[]
   /** The unread sessions, newest first. */
-  sessions: WindowSession[]
+  sessions: UnreadSession[]
   routineRuns: RoutineRuns[]
   orphanedSessions: OrphanedSession[]
   /** Read before trusting an empty `orphanedSessions`: `scanned: false` means
@@ -316,7 +320,7 @@ export function lastAuditStart(sessions: readonly Session[], fallback: string): 
 /** One row per Skill in `own`, the longest unobserved first (never observed
  *  leads), ties by name. */
 export function buildSkillRows(
-  own: ReadonlyMap<string, OnDiskSkill>,
+  own: ReadonlyMap<string, OwnSkill>,
   inventory: ReadonlyMap<string, InventoryEntry>,
   unread: readonly Session[],
   landings: readonly Landing[] = [],
@@ -798,7 +802,7 @@ export function readLandings(cwd = root, since: string): Landing[] {
 
 /** Real Skill directory names under `.agents/skills/` — those containing a
  *  SKILL.md. The single read `filterSkillsUsed` cross-checks `skillsUsed`
- *  entries against (issue #545); also backs `readOnDiskSkills` below so the
+ *  entries against (issue #545); also backs `readOwnSkills` below so the
  *  directory listing logic isn't duplicated. */
 function readSkillNames(cwd = root): Set<string> {
   const dir = join(cwd, SKILLS_DIR)
@@ -811,7 +815,7 @@ function readSkillNames(cwd = root): Set<string> {
 }
 
 /** Our own Skills: on disk and not in the installed Skills' lockfile. */
-export function readOwnSkills(cwd: string, skillNames: ReadonlySet<string>): Map<string, OnDiskSkill> {
+export function readOwnSkills(cwd: string, skillNames: ReadonlySet<string>): Map<string, OwnSkill> {
   const installed = readLock(cwd)
   return new Map([...skillNames].filter((name) => !installed.has(name)).map((name) =>
     [name, { scripts: scriptsNamedIn(readFileSync(join(cwd, SKILLS_DIR, name, 'SKILL.md'), 'utf8')) }]))
@@ -905,7 +909,7 @@ export function scorecard(cwd = root, now = Date.now()): Scorecard {
   const all = readSessions(cwd, skillNames)
   const weekAgo = daysBefore(now, DEFAULT_WINDOW_DAYS)
   const week = pickWindow(all, weekAgo)
-  const since = lastAuditStart(all, weekAgo)
+  const since = new Date(Date.parse(lastAuditStart(all, weekAgo)) - LANDING_SLACK_MS).toISOString()
   const unread = pickWindow(all, since)
   const started = earliestStart(unread, unread.map((s) => s.session)) ?? since
   const scan = readOrphanCandidates(weekAgo, cwd)
@@ -914,7 +918,7 @@ export function scorecard(cwd = root, now = Date.now()): Scorecard {
     since,
     skills: buildSkillRows(readOwnSkills(cwd, skillNames), readInventory(cwd), unread, readLandings(cwd, started)),
     sessions: unread.map(({ session, file, kind, goal, startedAt, endedAt, skillsUsed }) => ({ session, file, kind, goal, startedAt, endedAt, skillsUsed })),
-    routineRuns: pickRoutineRuns(week, readRecordedRuns(cwd)),
+    routineRuns: pickRoutineRuns(since < weekAgo ? unread : week, readRecordedRuns(cwd)),
     orphanedSessions: orphans.orphaned,
     orphanScan: scan.status,
     orphanSuppressionLog: orphans.suppressed,

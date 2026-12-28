@@ -408,10 +408,10 @@ Close-up: `issues`.
 ### 7. Do the skills do their job? — `audit-skills`
 
 1. `audit-skills` starts on its timer.
-2. It reads the last seven days of `logs` and the `inventory` through a
-   script (via `scripts`).
-3. One checker per skill in `helper-agents` compares what each run promised
-   with what landed. A failure that persists or left damage also becomes an issue.
+2. It reads the `logs` no audit has read yet and the `inventory` through a
+   script (via `scripts`). Only our own skills are audited.
+3. It chooses where to look deeper and checks what landed against what each
+   skill promised. A finding it can prove becomes an issue.
 4. It updates `inventory` entries and records what each routine run cost. It
    never edits a skill's text.
 5. It opens a pull request in `prs`; if nothing changed, there is none.
@@ -671,7 +671,7 @@ merges comes from ADR-0004; what each routine may change, from its `SKILL.md`
 |---|---|---|---|
 | `frictions-to-fixes` | the session logs from shortly before the last ledger update, the friction ledger, `issues`, `prs`, the history of `main`, the open trials | the friction ledger; fixes in `rules`, `skills`, `scripts` or `code`, via helpers' pull requests; issues | its own review passed and the fix is low risk; never guards, hooks or maintainer-only files |
 | `audit-docs` | the docs, our own skills, the Journal's explainer pages, the last two days of changes, the open trials | fixes to docs and skills; rarely an issue | the fixes touch current docs and our own skills; any change to a file only the maintainer may merge (every decision record included), or a journal page move that changes its address, goes in a second pull request |
-| `audit-skills` | seven days of session logs, the inventory, our skills' text, git history, GitHub | inventory entries; what each routine run cost; issues for failures that persist or left damage | only inventory entries and routine run costs change, and every grade change cites at least two sessions |
+| `audit-skills` | the session logs no audit has read yet, the inventory, our own skills' text, git history, GitHub | inventory entries; what each routine run cost; issues for proven findings | only our own skills' inventory entries and routine run costs change |
 | `prune-trial` | the open trials, frictions since each cut, how often the friction ledger's entries recurred, the issue tracker, all agent guidance | one cut per run, its trial entry, restored lines, issues that propose a guard or report moderate damage | the change is prose that can be undone; a decision record changes only in a trial the maintainer started |
 | `visitor-loop` | a preview of the site, the visitors' reports, a week of the focus's changes, logged ideas and open issues, its `decisions.md` | its own session log: ideas, learnings, frictions; issues for confirmed bugs | it changes nothing else |
 | `digest` | each finished day's merged pull requests, commits and session logs | one digest per day; moves older logs and digests to `archived` | the change is digests and the move |

@@ -203,7 +203,7 @@ Three exceptions and one refusal:
 - **Installed Skills** (`skills-lock.json`) — never edited (ADR-0015).
 - **Session logs** — the record, not instructions.
 - **Retiring a Skill or a Routine, including your own** — file a `needs-triage`
-  issue (`docs/agents/issue-tracker.md`'s "Filing an issue"), never act; `audit-skills` files the same class of signal, so
-  search for its issue and comment there rather than filing twice. Nothing breaks when a Skill stops running, so no verdict could tell you
-  it was a mistake. Two runs in a row that open no trial (a failed probe aside) is the
-  signal to file yours.
+  issue (`docs/agents/issue-tracker.md`'s "Filing an issue"), never act; search for
+  an open one first. Nothing breaks when a Skill stops running, so no verdict could
+  tell you it was a mistake. Two runs in a row that open no trial (a failed probe
+  aside) is the signal to file yours.

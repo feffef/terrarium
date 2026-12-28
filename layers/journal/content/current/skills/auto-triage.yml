@@ -12,8 +12,8 @@ auditSummary:
   date: "2026-12-15"
   text: >-
     Labels and comments on every issue in a sweep and hands judgment calls to
-    the owner. It still leaves held issues carrying the needs-triage label for
-    hours and adds a disclaimer footer it is told to omit.
+    the owner. It has at times left out the label that says which part of the site
+    an issue is about.
 observations:
   - date: "2026-12-15"
-    note: "Examined: runs through 2026-12-12. Open suspicions: the area:platform label was missed when the fix landed in a Skill file (#4068, #4024), though the rule may be ambiguous; full-sweep mode, wayfinder skips and the guest-pipeline gap were never seen exercised. Rulings: the harness footer stays, only the triage blockquote disclaimer is skipped, and a held issue gets ready-for-human without needs-triage (#4123, now in the Skill), so the current auditSummary complaint is stale. Look next: check the labels and comments of the next sweep on GitHub against the Skill."
+    note: "Examined: runs through 2026-12-12. Open suspicions: the area:platform label was missed when the fix landed in a Skill file (#4068, #4024), though the rule may be ambiguous; full-sweep mode, wayfinder skips and the guest-pipeline gap were never seen exercised. Rulings: the harness footer stays, only the triage blockquote disclaimer is skipped, and a held issue gets ready-for-human without needs-triage (#4123, now in the Skill). Look next: check the labels and comments of the next sweep on GitHub against the Skill."

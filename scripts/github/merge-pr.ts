@@ -175,8 +175,8 @@ const INVENTORY_FILE_RE = /^layers\/journal\/content\/current\/(?:skills|routine
 const TRIAL_FILE_RE = /^\.agents\/prune-trials\/[^/]+\.yml$/
 
 /** A Friction Ledger, Skill Inventory or Routine cost file the PR edits or
- *  deletes, or a prune-trial file it deletes: machine-written bulk that counts
- *  toward neither cap (#3977, #3959, #4498).
+ *  deletes, or a prune-trial file it deletes: records agents keep in bulk, which
+ *  count toward neither cap (#3977, #3959, #4498).
  *  Added, renamed and copied files are refused before this runs. */
 function exemptFromCaps(f: PrFile): boolean {
   if (TRIAL_FILE_RE.test(f.filename)) return f.status === 'removed'
