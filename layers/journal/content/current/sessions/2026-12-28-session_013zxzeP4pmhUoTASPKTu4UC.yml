@@ -1,0 +1,288 @@
+schemaVersion: 1
+session: session_013zxzeP4pmhUoTASPKTu4UC
+startedAt: 2026-12-28T17:05:35Z
+endedAt: 2026-12-28T17:11:19Z
+kind: autonomous
+goal: Scheduled harvest of the last week of ideas and learnings
+status: completed
+outcome: "Two home page Seedlings filed (#4504 and #4505) for the owner to decide"
+summary: |-
+  Scheduled harvest Routine, no human prompt; all work agent-initiated under the harvest Skill. Extracted 132 entries (115 ideas, 17 learnings) and put every one in 50 clusters. Two home page clusters passed and each survived a read-only refuter: a meta description for search and shared links (#4504), and hero jar creatures that link to their Atlas pages, above phone width only (#4505). check-clusters, check-body and check-posted passed; no comment on an existing Seedling. Most entries from before today were dropped on the 2026-12-27 run's digest verdicts and issue titles, not on a fresh read of code or issue bodies, under cluster groupings that differ somewhat from that run's. Retro, since only two were filed: one candidate, that every run re-judges entries already dropped because past drop lists name clusters and not entries, was not filed because the open Ledger entries harvest-list-read-cost and harvest-dropped-cluster-evidence-cost hold that cost (dropped: ledger; not sent to a refuter). check-clusters printed:
+
+  check-clusters: ok
+  clusters: 50 checked, 2 passed (0 then refuted), 48 dropped in all
+  - Home hero rewording: dropped unrejected
+  - Home Midden opening sentence: dropped unrejected
+  - Home real Friction as proof: dropped unrejected
+  - Home new-since-last-visit marks: dropped worth
+  - Home copy and card polish: dropped worth
+  - Home layout and small affordances: dropped worth
+  - Home keyboard scroll learning: dropped worth
+  - Session log landing time learning: dropped worth
+  - Mermaid 13 learnings: dropped worth
+  - Stale diagram check idea: dropped unacted
+  - Safari underline learning: dropped worth
+  - Filing-bar record ideas: dropped simplifying
+  - Glass Box wording nits: dropped worth
+  - Glass Box guard and hint terms: dropped worth
+  - Glass Box terms page: dropped unrejected
+  - Glass Box Subject intro: dropped unrejected
+  - Glass Box replay of a real PR: dropped unrejected
+  - Glass Box related list and title case: dropped worth
+  - Workshop length and summaries: dropped unrejected
+  - Journal history stops at 11 November: dropped unfiled
+  - Journal wording and one-visitor features: dropped worth
+  - Journal frictions timeline and story strip: dropped unrejected
+  - Journal intro placement: dropped unrejected
+  - Journal Skill audit notes: dropped unfiled
+  - Blog copy and one-visitor features: dropped worth
+  - Blog month headings: dropped unfiled
+  - Blog About clamp on phones: dropped unrejected
+  - Blog index and followed stories: dropped unrejected
+  - Atlas prose and small display: dropped worth
+  - Atlas phone webs: dropped unrejected
+  - Atlas dial phases and dates: dropped unrejected
+  - Tinkerfund copy that reads oddly: dropped worth
+  - Tinkerfund epitaphs and pre-launch notes: dropped unfiled
+  - Tinkerfund features from one visit: dropped worth
+  - Tinkerfund phone layout totals and cap: dropped worth
+  - Midden wording and extra finds: dropped worth
+  - Midden drawing links and timeline: dropped worth
+  - Midden term glosses: dropped unrejected
+  - One-session tool and visit learnings: dropped worth
+  - Swept Digest links: dropped unfiled
+  - Instruction versus script fixes: dropped worth
+  - Dependabot comment filter: dropped ledger
+  - Published post edit fact-check: dropped worth
+  - Harvest placeholder regex: dropped worth
+  - Ask before writing a Lesson: dropped unfiled
+  - Logo test strength: dropped worth
+  - Backlog log and branch tooling ideas: dropped simplifying
+  - Test hook and visit tooling ideas: dropped simplifying
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: app/pages/index.vue
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: brief the two refuters
+  - name: retro
+    reason: read as a file for step 6
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: closure
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran git fetch in the digest call before reading git-conventions.md, against CLAUDE.md's read-first rule; no harm.
+    solution: Name git-conventions.md in harvest step 3, where the run first needs it.
+    severity: nit
+  - description: Made gh api calls before reading github-integration.md, against CLAUDE.md's read-first rule; no harm.
+    solution: Name the doc in harvest step 3, before the first issue read.
+    severity: nit
+  - description: A bare cd into the Midden artifacts folder moved the shell's working directory for a later call.
+    solution: Use absolute paths or a subshell.
+    severity: nit
+  - description: Dropped many harvest clusters on the last run's digest verdicts and issue titles without rereading code or issue bodies, against step 3.
+    solution: Have harvest extract mark entries a past run dropped, so only new or re-raised ones need judging.
+    severity: minor
+  - description: harvest block repeated the whole source session on stderr for entries from one session.
+    solution: harvest block could omit the ideas and learnings lists from stderr.
+    severity: nit
+  - description: Skipped harvest step 3's trial-territory check until after filing; run late, it found no open Prune Trial on either Seedling.
+    solution: Run trial-territory.ts for passing clusters before writing the unrejected line.
+    severity: minor
+durationSec: 344
+models:
+  claude-sonnet-5-6: 72
+toolCounts:
+  Bash: 26
+  Read: 11
+  Skill: 4
+  Agent: 2
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/visitor-loop/decisions.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/harvest/scripts/harvest.ts
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: files issues only"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on both Seedling bodies
+      - path: .claude/rules/adr-0025.md
+        value: in-scope
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: steered
+        why: Seedlings say a person merges index.vue
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0018.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: in-scope
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/harvest/body-template.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: "Refute: hero jar creatures unlinked"
+    durationSec: 39
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 8.9
+  - type: general-purpose
+    task: "Refute: home page lacks description"
+    durationSec: 37
+    toolCalls: 10
+    modelCalls: 7
+    tokenShare: 11.3
+gitBranch: claude/eager-cerf-jd1ii5
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: harvest
+landedBy: Stop
