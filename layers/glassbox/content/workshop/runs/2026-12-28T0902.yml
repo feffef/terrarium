@@ -5,5 +5,22 @@ focus: "Stale or missing, reaching into a child component from a scoped style
   home page use it. It is the next gap on the memory page, the open PR 4486
   does not touch its page, and it fits the Vue components Lesson."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "nuxt-vue/50.vue-components | Teaches how scoped marks elements and what
+    :deep() reaches, with the Tinkerfund demo bar as the Excerpt, a watch item
+    and a Try it step; explains .value, lifecycle hooks and Tinkerfund.
+    Re-pinned. The claim check found three too-strong sentences, fixed by the
+    writer. The index.vue rule was not used, since it works without :deep() |
+    the memory page's gap: no page taught it"
+  - "workshop/pages/index | The :deep() gap deleted | solved"
+pagesRead:
+  - nuxt-vue/10.layers
+  - nuxt-vue/20.auto-imports
+  - nuxt-vue/30.file-routing
+  - nuxt-vue/40.virtual-modules
+  - nuxt-vue/50.vue-components
+  - nuxt-vue/60.nitro
+  - nuxt-vue/70.data-fetching
+  - nuxt-vue/80.hydration
+  - web-standards/10.css-custom-properties
+  - web-standards/20.svg
