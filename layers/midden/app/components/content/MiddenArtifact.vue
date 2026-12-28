@@ -260,8 +260,9 @@ const stampStyle = computed(() => {
 .midden-find__remains a, .midden-find__prov a {
   overflow-wrap: anywhere;
   color: var(--midden-muted);
-  /* Thickness stays out of the shorthand: Safari before 26.2 drops it whole. */
-  text-decoration: underline var(--midden-rule);
+  /* Longhands: Safari before 26.2 can't read these values in the shorthand. */
+  text-decoration-line: underline;
+  text-decoration-color: var(--midden-rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   padding-block: 4px;

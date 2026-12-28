@@ -288,7 +288,8 @@ useHead({ title: 'The Stores · The Midden' })
   color: var(--midden-muted);
   padding-block: 0.25rem;
   margin-block: -0.25rem;
-  text-decoration: underline var(--midden-rule);
+  text-decoration-line: underline;
+  text-decoration-color: var(--midden-rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
