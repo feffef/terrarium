@@ -19,6 +19,7 @@ describe('svgHazard', () => {
     '<use xlink:href="https://evil.example/s.svg#a"/>',
     '<image href=x />',
     '<foreignObject><div>x</div></foreignObject>',
+    '<style>.n{fill:red}</style>',
     '<iframe src="x"/>',
     '<set attributeName="href" to="#x"/>',
     '<animate attributeName="xlink:href" values="#a"/>',
@@ -37,14 +38,5 @@ describe('svgHazard', () => {
   ])('rejects %s', (markup) => {
     expect(svgHazard(markup)).toBeDefined()
     expect(safeSvg.safeParse(markup).success).toBe(false)
-  })
-
-  it('admits mermaid\'s HTML labels and style only when asked, and still checks inside them', () => {
-    const mermaid = '<style>.n path{stroke:url(#g)}.a&gt;*{fill:red}</style><foreignObject><p>label</p></foreignObject>'
-    expect(svgHazard(mermaid, { html: true })).toBeUndefined()
-    expect(svgHazard(mermaid)).toBeDefined()
-    expect(svgHazard('<foreignObject><p onclick=alert(1)>x</p></foreignObject>', { html: true })).toBeDefined()
-    expect(svgHazard('<style>.n{fill:url(https://evil.example)}</style>', { html: true })).toBeDefined()
-    expect(svgHazard('<style>@import "https://evil.example/x.css";</style>', { html: true })).toBeDefined()
   })
 })

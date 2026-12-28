@@ -14,7 +14,8 @@ and the production app read the committed SVGs.
   the SVG changes. The production container has no browser, and the app must
   never need one.
 - **The gate checks the SVGs without a browser.** It fails when a diagram has
-  no SVG, an SVG is empty or matches no diagram, or an SVG could run code.
+  no SVG, an SVG is empty or matches no diagram, another `mermaid` version than
+  the installed one drew it, or it could run code.
 - **Colours follow the Tenant and dark mode.** Each colour in the SVG reads a
   `--diagram-*` CSS variable, which a Tenant maps to its own tokens.
 - **Fonts and layout are fixed when the diagram is drawn.** Mermaid places
