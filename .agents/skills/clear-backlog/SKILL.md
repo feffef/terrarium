@@ -10,12 +10,13 @@ and for one **interaction phase** in the middle (the grilling, then any UI
 samples). Everything else runs unattended.
 
 **Never ask about branches:** each group of issues gets its own branch and PR,
-and `/clear-backlog` is the owner's permission to push them, even in a session
-pinned to one branch.
+and `/clear-backlog` is the owner's permission to create and push them, even in a
+session pinned to one branch.
 
 **Hard rule: no builder or reviewer runs until the interaction phase (§2) is
-over,** not even for an issue that needs no grilling. After it, ask the owner
-only §3 `needs-owner` questions, together.
+over.** After the explore run, only grill, then prototype, then start the first
+§3 run with every branch; an issue that needs no grilling waits too. After that,
+ask the owner only §3 `needs-owner` questions, together.
 
 **Write to the owner only** a question, what needs them (a `needs-owner`, a
 failure you can't fix, a PR only they may merge) and the report.
@@ -41,11 +42,12 @@ or merge: you do, and you resume the build agents (§3).
 If `git rev-parse --is-shallow-repository` prints `true`, run
 `git fetch --unshallow` first: triage reads the history.
 
-Resolve the set with step 1 of `.agents/skills/auto-triage/SKILL.md` (Read
-it; it is user-invoked) in its default mode, and add every open
-`ready-for-agent` issue. Only when that combined set is empty, resolve it in
-`full-sweep` mode instead (this run is the human direction it needs). Either way, leave out every issue with a `wayfinder:*` label;
-the `wayfinder` Skill drives those with the owner.
+Resolve the set with step 1 of `.agents/skills/auto-triage/SKILL.md` (Read it;
+it is user-invoked) in its default mode, and add every open `ready-for-agent`
+issue. Only when that combined set is empty, resolve it in `full-sweep` mode
+instead (this run is the human direction it needs). Either way, leave out every
+issue with a `wayfinder:*` label; the `wayfinder` Skill drives those with the
+owner.
 
 Run `clear-backlog-explore` with
 `{ session, issues: [{ number, mode, notes?, reserved?, uncommented? }] }`.
@@ -92,7 +94,7 @@ on any pick you could not verify. For an asked question, read its issue's file
   the owner can answer `1a, 2c, 3b`.
 - Each question gives one line on what the issue is and one on the choice,
   then the options, your pick and why. Flag any pick, listed ones too, that you
-  changed from the triage agent's.
+  changed from the triage agent's. The owner never needs to open a ticket.
 - Ask a question (an issue's key `question` or one of its `followUps`) only
   where the pick is in real doubt: the repo and earlier answers don't settle it,
   and its options change what the owner sees or pays for.
@@ -182,8 +184,8 @@ Act on each branch's `status`:
   checks, commit, and reply with one line: `BUILT <HEAD sha>`. Then run the
   workflow on that branch with `review: true`, `round: 1`, its `question` and
   the `answer`; later rounds pass both too.
-- `failed`: read the run's `journal.jsonl` for the cause, then fix the brief and re-run the
-  branch, or report it.
+- `failed`: read the run's `journal.jsonl` for the cause, then fix the brief and
+  re-run the branch, or report it.
 - `reviewed`: the loop below.
 
 For each `reviewed` branch, in round N:
