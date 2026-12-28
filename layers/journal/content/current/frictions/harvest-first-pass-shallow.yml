@@ -44,3 +44,8 @@ occurrences:
     severity: nit
     description: "I piped harvest extract through tail -20 although step 3 says never to filter script output; it printed only three lines, so nothing was lost."
     solution: "None needed; the step already says it."
+  - session: session_013zxzeSbECgrTJrEM7eQbuD
+    date: "2026-12-27"
+    severity: minor
+    description: "Skipped part of harvest step 3: dropped clusters got only their failing test, without the earlier tests being run."
+    solution: "Run the tests in order, or let the Skill say a settled ruling or issue may drop a cluster first."

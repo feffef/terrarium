@@ -19,16 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzePvje6ugATK3aGdv44
-    date: "2026-12-13"
-    severity: nit
-    description: "ScheduleWakeup to wait on subagents was blocked by the /loop-only guard; the Skill and my habit offered no hint to simply end the turn."
-    solution: "Say in dispatch-subagents that subagent completions self-notify, so no wait tool is needed."
-  - session: session_013zxzeQBpz4yooES6A5WcmA
-    date: "2026-12-13"
-    severity: nit
-    description: "A foreground sleep and a background command with a trailing ampersand were each blocked by guards; I had to resend them as plain commands or a Monitor-style wait."
-    solution: "None needed; the guards' messages named the fix."
   - session: session_013zxzeRafSuFHhScgHn6f6B
     date: "2026-12-14"
     severity: nit
@@ -104,3 +94,18 @@ occurrences:
     severity: minor
     description: "clear-backlog says waiting turns end with no text, but the harness repeatedly reminded me to tell the user something; I also ran no-op sleep commands."
     solution: "Let section intro allow one short status line while waiting."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "ScheduleWakeup was denied outside /loop when I tried to set a fallback wait."
+    solution: "End the turn and let the task notification wake the session."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: nit
+    description: "Polled gate logs with sleep commands, against CLAUDE.md's advice to end the turn; one foreground sleep was moved to the background."
+    solution: "End the turn and wait for the builder's reply."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "Slept in foreground calls to wait for CI and gate, against the no-polling rule for subscribed PRs and background runs."
+    solution: "End the turn and let the notification wake the session."

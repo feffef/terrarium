@@ -17,11 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzePvje6ugATK3aGdv44
-    date: "2026-12-13"
-    severity: nit
-    description: "The post-edit hook demanded reading ADRs 0001, 0005, 0020 and 0027 in full for a two-line Skill edit; I read only 0023 and 0017."
-    solution: "Scope the ADR read hint to ADRs whose decision the edit touches, not every rule whose paths match a Skill."
   - session: session_013zxzeS2RzxKUDtLif6Ctn8
     date: "2026-12-14"
     severity: nit

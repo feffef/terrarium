@@ -11,11 +11,6 @@ fixes:
     date: "2026-10-25"
     summary: "dispatch-subagents §3 and clear-backlog-build.js now say run git as git -C <worktree-root>, never cd: the Bash tool keeps its cwd and parallel calls share it."
 occurrences:
-  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
-    date: "2026-12-13"
-    severity: nit
-    description: "A Bash cd into a content folder carried to later calls, changing the working directory until the harness reset it."
-    solution: "Use absolute paths and git -C instead of cd."
   - session: session_013zxzePjrYQaTRmHUNgtpMM
     date: "2026-12-22"
     severity: nit
@@ -51,3 +46,13 @@ occurrences:
     severity: nit
     description: "After cd into a builder worktree the harness reported it as the primary directory and forbade cd back to the root."
     solution: "Use git -C and subshells for worktree commands."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "A bare cd into the builder's worktree moved the session's working directory, and later commands had to move it back."
+    solution: "Use git -C or absolute paths for a subagent's worktree, as dispatch-subagents says."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: nit
+    description: "A cd into a builder worktree in the orchestrator shell repeatedly moved the primary working directory."
+    solution: "clear-backlog section 3: use git -C and subshells, never cd into a worktree."

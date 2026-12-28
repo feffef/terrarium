@@ -2,7 +2,7 @@ name: mechanism-claim-from-recall
 summary: >-
   Agents or their reviewer helpers described how a script, guard, rule or the code behaves from memory, or claimed "only", "every" or "nothing" without checking the whole set.
 cause: >-
-  How a script, guard, rule, harness setting, data format or the code's current state behaves is written from recall instead of read from its source, or a scope claim (only, every, nothing, never) is made after checking one item of the set; this includes a reviewer or rater subagent's own finding. A reviewer, the owner or a later check finds it false. glassbox-improve's lead now proposes only facts found in the source (PR #2626). Signals: a claim about what merge-pr.ts, a guard, an ADR rule or a config does; "only X changed"; a reviewer finding a check proved false.
+  How a script, guard, rule, harness setting, data format or the code's current state behaves is written from recall instead of read from its source, or a scope claim (only, every, nothing, never) is made after checking one item of the set; this includes a reviewer or rater subagent's own finding. A reviewer, the owner or a later check finds it false. glassbox-improve's lead now proposes only facts found in the source (PR #2626). Signals: a claim about what merge-pr.ts, a guard, an ADR rule or a config does; "only X changed"; a reviewer finding a check proved false. On 2026-12-26 (PKPN) the owner was asked to waive a Prune Trial before its file was read; it did not cover the text.
 surface: safe
 status: accepted
 acceptedSeverity: moderate
@@ -51,3 +51,8 @@ occurrences:
     severity: minor
     description: "The confirmed ADR-0015 rule wording still overstated the lock check, which hashes only SKILL.md; escalation review caught it."
     solution: "Checkers should test a replacement sentence against the script's exact scope, not only the original claim."
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: nit
+    description: "Asked the owner to waive a Prune Trial before reading its file; it covered only survey-brief.md, not the text to change."
+    solution: "Read the trial file's territory before asking for a waiver."

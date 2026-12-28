@@ -22,11 +22,6 @@ fixes:
     date: "2026-12-24"
     summary: "audit-skills append-note.ts adds a missing auditSummary and prune-observations --scorecard lists checked Skills with no note (#4344)."
 occurrences:
-  - session: session_013zxzeQQcRpRzknNcsrywJ5
-    date: "2026-12-13"
-    severity: minor
-    description: "Assembling the context file and filling the brief's placeholders took hand-written Python (four sources, two JSON and text formats, three lens variants), about eight tool calls."
-    solution: ".agents/skills/visitor-loop/scripts/: add a script that writes the context file and the three filled briefs from a focus."
   - session: session_013zxzeSGXZuW1UVhuGV3z2a
     date: "2026-12-16"
     severity: minor

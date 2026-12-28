@@ -1,8 +1,9 @@
 name: followup-review-overcost
 surface: safe
 summary: pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found.
-cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc)."
-status: open
+cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: nit rewraps over 10 lines set off second rounds on five branches and a third on one (about 880k subagent tokens in round two, only nits, TLBs), and ledger YAML plus two short Skill edits took eight reviewer agents (T59E)."
+status: tracked
+ref: "#4477"
 related:
   - entry: prepush-gate-review-skipped
     rule: Review was skipped, or the author's own read replaced it on a change that was not simple.
@@ -111,3 +112,13 @@ occurrences:
     severity: minor
     description: "A one-page Digest with file moves took three subagents, about 300k tokens."
     solution: "Let a fact-checked Digest-and-archive diff take one combined reviewer (owner's approval needed)."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: moderate
+    description: "Reviewing ledger YAML and two short Skill edits took eight reviewer agents of about 70k to 155k tokens each."
+    solution: "Let a ledger-only PR or a follow-up of a few lines be reviewed by one reviewer."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: moderate
+    description: "Round-two review triggered by nit rewraps over 10 lines on five branches, then round three on one; round two alone used about 880k subagent tokens and found only nits."
+    solution: "clear-backlog section 3 step 4: count only fix lines for defect, spec-mismatch or missing-test findings."

@@ -28,3 +28,8 @@ occurrences:
     severity: minor
     description: "Spent a long stretch reading closed issue titles and grepping to drop 23 clusters; several drops rest on titles and earlier verdicts, not the closed issues' bodies."
     solution: "Ledger entry harvest-dropped-cluster-evidence-cost already tracks the cost; a one-line drop form for clusters an open Seedling or ruling covers would cut it."
+  - session: session_013zxzeSbECgrTJrEM7eQbuD
+    date: "2026-12-27"
+    severity: minor
+    description: "Dropped clusters on issues #3677 and #4000 from their digest titles without reading them, against harvest step 3."
+    solution: "Fetch every cited issue body in one jq call before writing the checks file."

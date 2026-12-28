@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
-    date: "2026-12-13"
-    severity: nit
-    description: "First Agent call was blocked by the dispatch-read guard because I had not yet read dispatch-subagents; CLAUDE.md names that trigger and I skipped it."
-    solution: "Read the Skill when the step list says to dispatch a subagent, before writing the brief."
   - session: session_013zxzeRM1RNLs9iEVxQMLzd
     date: "2026-12-14"
     severity: nit
@@ -141,3 +136,8 @@ occurrences:
     severity: minor
     description: "Sent 17 auditor dispatches before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked all of them."
     solution: "audit-skills step 2 could say to read dispatch-subagents before the first brief."
+  - session: session_013zxzeSnVs4ZvZnLezo6bWK
+    date: "2026-12-28"
+    severity: nit
+    description: "Dispatched the fact-checker before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked it."
+    solution: "The digest Skill's fact-check step could name dispatch-subagents."

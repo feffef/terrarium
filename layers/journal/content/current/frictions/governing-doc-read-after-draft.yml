@@ -114,3 +114,33 @@ occurrences:
     severity: nit
     description: "Edited a Journal Skill Inventory entry without reading layers/journal/GLOSSARY.md, which the tenant-glossary rule requires."
     solution: "Read the glossary when the rule loads, before the first edit in the layer."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "Design agent read ADR-0003, 0004 and 0005 after drafting its designs."
+    solution: "design-brief could name the ADRs to read first."
+  - session: session_013zxzeQQ3D9v7bsstCNtDMX
+    date: "2026-12-27"
+    severity: nit
+    description: "tenant-glossary rule: edited the Journal's midden-survey Inventory entry without reading layers/journal/GLOSSARY.md."
+    solution: "No wording harm found; read the glossary before editing under a layer."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: minor
+    description: "Retro, builder: ADRs and a glossary loaded by path only after edits were made; two Journal edits were rejected until the glossary was read."
+    solution: "clear-backlog-build.js builder prompt: read the ADRs and glossary governing the files before the first edit."
+  - session: session_013zxzeNXCFh2pLwVKg4TPyP
+    date: "2026-12-27"
+    severity: nit
+    description: "Wrote prose about how the clear-backlog procedure works without reading the Glass Box overview CLAUDE.md requires first."
+    solution: "Have blog-post name the overview at step 2, or narrow the CLAUDE.md trigger for single-event blog posts."
+  - session: session_013zxzeSWPzSyjZbix2Y6ZSn
+    date: "2026-12-27"
+    severity: nit
+    description: "Skipped the tenant-glossary rule: judged Glass Box wording findings without reading layers/glassbox/GLOSSARY.md."
+    solution: ".agents/skills/visitor-loop/SKILL.md step 3 could name the focus Tenant's glossary among the sources to check against."
+  - session: session_013zxzeSnVs4ZvZnLezo6bWK
+    date: "2026-12-28"
+    severity: nit
+    description: "Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first."
+    solution: "The digest Skill could list the overview beside the glossary it already requires."

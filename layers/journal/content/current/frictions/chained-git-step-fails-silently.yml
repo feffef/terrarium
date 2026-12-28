@@ -2,7 +2,7 @@ name: chained-git-step-fails-silently
 summary: >-
   A git add or commit chained with other commands can fail unseen, leaving the agent to review or gate the wrong state; chaining them is the slip even when the commit lands.
 cause: >-
-  A git add with an ignored pathspec, or a commit given both -m and -F, errors; `&&` skips the commit (or the commit fails unseen) and the session carries on, reading an older HEAD or running the gate on an uncommitted tree. git-conventions.md covers only a branch rename or create chained with the commit. Signals: 'git add' error, 'HEAD stayed on an old commit', 'git log -1 showed an older commit', 'both -m and -F'.
+  A git add with an ignored pathspec, or a commit given both -m and -F, errors; `&&` skips the commit (or the commit fails unseen) and the session carries on, reading an older HEAD or running the gate on an uncommitted tree. git-conventions.md covers only a branch rename or create chained with the commit. Signals: 'git add' error, 'HEAD stayed on an old commit', 'git log -1 showed an older commit', 'both -m and -F'. Chaining git add and commit in one call is logged as a breach of git-conventions even when nothing failed.
 surface: safe
 status: open
 related:
@@ -13,11 +13,6 @@ fixes:
     date: "2026-10-25"
     summary: "Its git-conventions section now also covers a git add of an ignored path and a commit given both -m and -F, and says to read git log -1 before the gate."
 occurrences:
-  - session: session_013zxzeRSbmc3gvgSSqquLPW
-    date: "2026-12-13"
-    severity: nit
-    description: "Committed with both -m and -F; git failed, and I redid it. Cost one retry."
-    solution: "Use only -F, as git-conventions says."
   - session: session_013zxzePEbPoywe1fosGHAQA
     date: "2026-12-22"
     severity: nit
@@ -58,3 +53,8 @@ occurrences:
     severity: nit
     description: "Chained a file edit with git add in one call, against git-conventions' one state-changing command per call."
     solution: "Give each git state change its own call."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "Chained git add and git commit in one call, against git-conventions."
+    solution: "One state-changing git command per call."

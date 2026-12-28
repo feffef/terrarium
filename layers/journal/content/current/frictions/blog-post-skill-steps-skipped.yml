@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-15"
     summary: "blog-post Steps now say run every step, skip only when the owner names it, ask if unsure"
 occurrences:
-  - session: session_013zxzeRMpnNj3N7MphNMFiH
-    date: "2026-12-13"
-    severity: minor
-    description: "Step 6 says re-run the step 4 overlap grep on the revised winner; I ran it only before drafting and never again on the revised text."
-    solution: "Make step 6's done-line name the grep output, so a skip shows."
   - session: session_013zxzePzXLnqffrG7N1EZe9
     date: "2026-12-20"
     severity: nit

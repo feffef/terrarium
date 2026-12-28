@@ -22,31 +22,6 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeNaVCHngbE318pNXby
-    date: "2026-12-13"
-    severity: minor
-    description: "The provenance guard blocked two gh api calls: a body path through a shell variable, and a body file written in the same command as the call."
-    solution: "State in audit-skills step 4 that the body file is written first and its absolute path typed literally."
-  - session: session_013zxzePvje6ugATK3aGdv44
-    date: "2026-12-13"
-    severity: nit
-    description: "First PR-creation call built its body file path in the shell and the provenance guard blocked it; needed a separate Write then -F body=@path."
-    solution: "Put the write-then-@path recipe in pr-workflow's step for opening a PR, not only in github-integration."
-  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
-    date: "2026-12-13"
-    severity: nit
-    description: "A bash heredoc wrote the PR body and ran gh api in one command; the provenance guard blocked it because the file did not exist yet, so I redid it in two calls."
-    solution: "The glassbox-update or pr-workflow doc could say to write bodies with the Write tool first."
-  - session: session_013zxzeSsGrmo4j8Ma8spN3F
-    date: "2026-12-13"
-    severity: nit
-    description: "The first PR-body gh api call wrote the body file in the same command; the provenance guard blocked it and I redid it in two calls."
-    solution: "pr-workflow Closing a scheduled run's PR could say: write the body with Write first, then call gh api alone."
-  - session: session_013zxzeQQcRpRzknNcsrywJ5
-    date: "2026-12-13"
-    severity: nit
-    description: "The provenance guard blocked my first gh api call because the body file was written in the same Bash command; github-integration.md says to write it first, which I had skipped."
-    solution: "Write the body file with the Write tool before the gh api call; visitor-loop SKILL.md step 4 could name the gh api -F body=@path recipe."
   - session: session_013zxzeRM1RNLs9iEVxQMLzd
     date: "2026-12-14"
     severity: nit
@@ -432,3 +407,38 @@ occurrences:
     severity: nit
     description: "Provenance guard refused an issue body passed through a shell variable path."
     solution: "Use a literal absolute path for -F body=@."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: minor
+    description: "Provenance guard denied two of my gh api calls: a shell-variable body path, then a body file written in the same command."
+    solution: "Write the body with the Write tool, then pass a literal absolute path."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: nit
+    description: "The provenance guard blocked posting the verdict because the same command wrote the body file, a documented trap."
+    solution: "Write the body with the Write tool first, then run gh api alone, as github-integration.md says."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "PR body file written in the same command as gh api was blocked by the provenance guard."
+    solution: "github-integration.md already says so; write the body in an earlier call."
+  - session: session_013zxzeNXCFh2pLwVKg4TPyP
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard refused a PR body passed as -F body=@$S/file; the path must be literal."
+    solution: "github-integration.md already says so; type the absolute path."
+  - session: session_013zxzeNvBN2DxvTu4BdeaCj
+    date: "2026-12-27"
+    severity: nit
+    description: "Wrote the PR body file in the same command as gh api, so the provenance guard blocked the call."
+    solution: "Write the body with the Write tool first, as github-integration.md says."
+  - session: session_013zxzeSWPzSyjZbix2Y6ZSn
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard blocked one call that posted four issues with variable body paths, which the GitHub doc already forbids."
+    solution: "Write the body files first, then one literal gh api call per issue (docs/agents/github-integration.md)."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "Provenance guard refused the PR body written in the same command as gh api."
+    solution: "Write the body with the Write tool first."

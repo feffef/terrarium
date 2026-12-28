@@ -15,3 +15,8 @@ occurrences:
     severity: moderate
     description: "Review found defects in my edited notes and summaries, so the 16 Inventory entries were regenerated twice."
     solution: "Before review, check summaries for the 40-word target and each note's retire suggestions and hedges; a script could check lengths."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: minor
+    description: "Review found four overstated audit summaries, fixed in two follow-up commits and extra review calls."
+    solution: "Check each summary against its note's repeat count before appending."

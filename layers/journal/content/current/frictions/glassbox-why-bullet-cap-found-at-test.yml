@@ -2,7 +2,7 @@ name: glassbox-why-bullet-cap-found-at-test
 summary: "A Glass Box Why bullet's word limit shows only when the page spec runs, so an edit failed the test and was redone. see: word-count-methods-disagree."
 cause: "glassbox-pages.spec.ts fails a Why bullet outside 12-65 own words; writers and hand edits do not see the count while editing. Signals: 'Why bullet', 'word cap', 'own words', a page test failing after a precision fix."
 surface: safe
-status: open
+status: tracked
 related:
   - entry: word-count-methods-disagree
     rule: Two counting methods disagreed near a cap.
@@ -17,3 +17,13 @@ occurrences:
     severity: nit
     description: "A precision fix I made by hand pushed a Why bullet past its word limit; the page test failed and it was reverted."
     solution: "Run the page spec after any hand edit to a Why bullet, before committing."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: minor
+    description: "Claim corrections broke the Why-bullet word cap twice; one surfaced in tests, two more only in review."
+    solution: "Run the glassbox-pages spec after every wording fix, before committing."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "Stdin Why bullet exceeded its own-word limit three times in a row; each try cost a test run."
+    solution: "page-checks could print the own-word count for a bullet on demand."

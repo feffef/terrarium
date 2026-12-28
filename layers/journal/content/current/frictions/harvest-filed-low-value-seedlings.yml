@@ -1,6 +1,6 @@
 name: harvest-filed-low-value-seedlings
 summary: "harvest filed many Seedlings that were outdated, low value, duplicate or already built, and the owner had to have them culled. see: harvest-first-pass-shallow."
-cause: "harvest filed Seedlings against a quota without checking that the idea was worth it, unbuilt and not already tracked; a review of 95 open Seedlings closed 63. PR #4279 (2026-12-22) caps a run at 3, drops the quota, has a second agent try to disprove each and records drops; PR #4285 shows open Seedlings' idea text in the digest. A new occurrence is a low-value or already-built Seedling filed by a run after those merged."
+cause: "harvest filed Seedlings against a quota without checking that the idea was worth it, unbuilt and not already tracked; a review of 95 open Seedlings closed 63. PR #4279 (2026-12-22) caps a run at 3, drops the quota, has a second agent try to disprove each and records drops; PR #4285 shows open Seedlings' idea text in the digest. A new occurrence is a low-value or already-built Seedling filed by a run after those merged. PR #4457 (2026-12-27) has the refuter search issue bodies, closed ones included, for an earlier ruling against an idea (the skip link #4430 had been dropped on #4116)."
 surface: safe
 status: open
 related:
@@ -16,6 +16,9 @@ fixes:
   - pr: 4353
     date: "2026-12-24"
     summary: "harvest's already-built check lists merges with a path-limited git log and check-clusters prints the dropped list (#4337)."
+  - pr: 4457
+    date: "2026-12-27"
+    summary: "harvest's refuter searches issue bodies for an earlier ruling before an idea is filed."
 occurrences:
   - session: session_013zxzePEbPoywe1fosGHAQA
     date: "2026-12-22"

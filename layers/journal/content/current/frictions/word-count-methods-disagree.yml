@@ -12,11 +12,6 @@ notes: |-
   2026-12-18 design: no change: the append-note half is fixed by b1d080a20; the digest count disagreement is one nit with no refusal
   2026-12-25 design: no change dropped: nothing newer in the entry since 12-14; audit-skills brief.md now names wc -w as the checker count, and digest/SKILL.md is in an open trial
 occurrences:
-  - session: session_013zxzeRSbmc3gvgSSqquLPW
-    date: "2026-12-13"
-    severity: nit
-    description: "Subagents disagreed on prose word count (245 vs 289 vs my 250); the Skill gives no counting method near the cap."
-    solution: "State in the digest Skill how to count words (links stripped) or give a script."
   - session: session_013zxzeS2RzxKUDtLif6Ctn8
     date: "2026-12-14"
     severity: minor

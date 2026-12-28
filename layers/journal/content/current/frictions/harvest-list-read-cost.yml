@@ -45,11 +45,6 @@ fixes:
     date: "2026-12-10"
     summary: "harvest digest prints issues closed completed only from the last 30 days (--all for the rest), step 3 runs list-merges-since with --merges-only, and check-clusters accepts only three verified stop forms."
 occurrences:
-  - session: session_013zxzeT4czDWs8QJwB5Q76J
-    date: "2026-12-13"
-    severity: nit
-    description: "The digest alone took three Read pages and the evidence greps about ten Bash calls; checking about 25 product ideas against code was the bulk of the run."
-    solution: "None needed; the cost matches the Skill's no-budget-cap rule."
   - session: session_013zxzeQnLe3WPU1gofEEFEP
     date: "2026-12-14"
     severity: minor
@@ -70,3 +65,8 @@ occurrences:
     severity: minor
     description: "Reading the 108-line list and 665-line digest in pages cost about 60,000 tokens before any cluster was checked."
     solution: "Already held by Ledger entry harvest-list-read-cost."
+  - session: session_013zxzeSbECgrTJrEM7eQbuD
+    date: "2026-12-27"
+    severity: minor
+    description: "harvest block printed the whole source session (all 40 ideas) on stderr for each of three clusters from one session, several thousand tokens repeated."
+    solution: "harvest block: omit the ideas and learnings lists from stderr, or print each session once per call for many clusters."
