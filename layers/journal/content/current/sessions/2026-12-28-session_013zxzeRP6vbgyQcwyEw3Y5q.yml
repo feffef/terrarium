@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRP6vbgyQcwyEw3Y5q
 startedAt: 2026-12-28T12:11:19Z
-endedAt: 2026-12-28T13:05:21Z
+endedAt: 2026-12-28T14:02:01Z
 kind: interactive
 goal: Make the automatic check of the site's own Skills simpler and cheaper
-status: in-review
-outcome: The check is rewritten as ten goals and reads each session once; it waits for the owner to merge
-summary: "The owner asked how the scheduled audit-skills run could be simpler and more effective. A subagent read eight recent runs, issue #4498 collected reports from the sessions that had run it, and the owner then asked for a brave, complete rewrite and settled its goals in an interview. The main waste was structural: one auditor per Skill, so the same log was read once per Skill it used, on several days. The rewrite states ten goals, lists only sessions no audit has read, and turns the long notes into one short memory per Skill. All of this was human-instructed: the owner approved the design, closed the open Prune Trial without a verdict, and set the new watchFor items, including an average cost of at most 10 USD per run. A budget line in the Skill and a twice-weekly run were proposed and rejected. Three review rounds found gaps, mainly misstated rulings in the condensed memories and docs still describing the old audit. Still open: the PR needs a human merge, the new Skill has had no real run, and the comparison after seven runs is owed on #4498."
+status: completed
+outcome: The check is rewritten as ten goals and reads each session once; the owner merged it
+summary: "The owner asked how the scheduled audit-skills run could be simpler and more effective. A subagent read eight recent runs, issue #4498 collected reports from the sessions that had run it, and the owner then asked for a brave, complete rewrite and settled its goals in an interview. The main waste was structural: one auditor per Skill, so the same log was read once per Skill it used, on several days. The rewrite states ten goals, lists only sessions no audit has read, and turns the long notes into one short memory per Skill. All of this was human-instructed: the owner approved the design, closed the open Prune Trial without a verdict, and set the new watchFor items, including an average cost of at most 10 USD per run. A budget line in the Skill and a twice-weekly run were proposed and rejected. Three review rounds found gaps, mainly misstated rulings in the condensed memories and docs still describing the old audit. The owner merged the PR. Still open: the new Skill has had no real run yet, and the comparison after seven runs is owed on #4498."
 prs:
   - "4500"
 docsRead:
@@ -102,16 +102,21 @@ frictions:
   - description: The log report lists 30 docs as not counted as read via shell, mostly from greps and heredocs that only mention a path.
     solution: Leave out commands that only write or grep a path from the list.
     severity: nit
-durationSec: 3243
+  - description: "The owner, not the review, caught three gaps in the new Skill text: an instruction nobody could parse, no mention of git or GitHub as evidence, and a watchFor list missing what the cut could break."
+    solution: Show the owner the finished Skill text and its watchFor before the first review and gate run.
+    severity: moderate
+durationSec: 6643
 models:
-  claude-opus-5-6: 216
+  claude-opus-5-6: 243
 toolCounts:
-  Skill: 7
-  Bash: 90
+  Skill: 9
+  Bash: 98
   Agent: 10
   Write: 4
   MarkChapter: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 5
+  mcp__claude-code-remote__send_later: 2
 filesEdited:
   - layers/journal/content/current/skills/auto-triage.yml
   - layers/journal/content/current/skills/audit-skills.yml
@@ -663,64 +668,64 @@ subagents:
     durationSec: 355
     toolCalls: 48
     modelCalls: 14
-    tokenShare: 11.3
+    tokenShare: 10.6
   - type: general-purpose
     task: Condense audit notes, group A
     model: sonnet
     durationSec: 1617
     toolCalls: 19
     modelCalls: 13
-    tokenShare: 7.3
+    tokenShare: 6.8
   - type: general-purpose
     task: Condense audit notes, group B
     model: sonnet
     durationSec: 1549
     toolCalls: 24
     modelCalls: 16
-    tokenShare: 7.5
+    tokenShare: 7.1
   - type: general-purpose
     task: Condense audit notes, group C
     model: sonnet
     durationSec: 1542
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 8.8
+    tokenShare: 8.3
   - type: general-purpose
     task: Standards review of the rewrite
     durationSec: 1818
     toolCalls: 16
     modelCalls: 6
-    tokenShare: 5.6
+    tokenShare: 5.3
   - type: general-purpose
     task: Spec review of the rewrite
     durationSec: 1880
     toolCalls: 22
     modelCalls: 8
-    tokenShare: 5.7
+    tokenShare: 5.3
   - type: general-purpose
     task: Standards review of the follow-up
     durationSec: 287
     toolCalls: 12
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2.8
   - type: general-purpose
     task: Spec review of the follow-up
     durationSec: 344
     toolCalls: 15
     modelCalls: 8
-    tokenShare: 3.5
+    tokenShare: 3.3
   - type: general-purpose
     task: Standards review of last commits
     durationSec: 659
     toolCalls: 6
     modelCalls: 3
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of last commits
     durationSec: 667
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 2.2
+    tokenShare: 2
 gitBranch: claude/bold-babbage-cz0kab
 entrypoint: remote_mobile
 cliVersion: 2.1.358
