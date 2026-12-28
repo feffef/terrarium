@@ -1,13 +1,11 @@
 name: clear-backlog-section-2-steps-skipped
 surface: safe
-summary: "Clear-backlog runs skipped required steps of the grilling section, such as calling the grilling Skill or relabelling approved issues. see: clear-backlog-chat-rules-slips (The slip is what the orchestrator wrote in chat, not a skipped step.); closing-keyword-in-pr-body (merge-pr.ts refused a PR body's negated or labelled keyword; here the issue should close and its label was never set.)"
+summary: "Clear-backlog runs skipped required steps of the grilling section, such as calling the grilling Skill or relabelling approved issues. see: clear-backlog-chat-rules-slips (The slip is what the orchestrator wrote in chat, not a skipped step.)"
 cause: "The orchestrator runs clear-backlog SKILL.md section 2 from memory and skips a step: the Done step (never calls the grilling Skill or reads it), or setting ready-for-agent once a sample is approved, which merge-pr.ts then refuses at merge. Signals: 'skipped the section 2', 'not relabelled ready-for-agent'."
 status: open
 related:
   - entry: clear-backlog-chat-rules-slips
     rule: The slip is what the orchestrator wrote in chat, not a skipped step.
-  - entry: closing-keyword-in-pr-body
-    rule: merge-pr.ts refused a PR body's negated or labelled keyword; here the issue should close and its label was never set.
 notes: |-
   2026-12-27 review: the stored occurrence shows the grilling skip; the same session also logged merge-pr.ts refusing two PRs for a missing ready-for-agent label
   2026-12-28 survey: issue #4446 closed by PR #4459, which fixes the question flood but keeps the grilling call and Done clause, so it is not recorded as a fix here; status reset from tracked.

@@ -18,11 +18,6 @@ fixes:
     date: "2026-11-24"
     summary: "Owner accepted the run cost (about 1.7M subagent tokens, 15 per-Skill agents); each run now records a focus per Skill for the next run's brief, no agent cut."
 occurrences:
-  - session: session_013zxzeNaVCHngbE318pNXby
-    date: "2026-12-13"
-    severity: minor
-    description: "Fifteen sonnet subagents and fifteen 300 to 500 word notes make the run long and token-heavy for mostly clean verdicts."
-    solution: "Skip the subagent check for a Skill whose Skill text and scripts did not change and whose last note was clean."
   - session: session_013zxzeS2RzxKUDtLif6Ctn8
     date: "2026-12-14"
     severity: minor

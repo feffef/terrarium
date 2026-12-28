@@ -11,11 +11,6 @@ fixes:
     date: "2026-10-25"
     summary: "dispatch-subagents §3 and clear-backlog-build.js now say run git as git -C <worktree-root>, never cd: the Bash tool keeps its cwd and parallel calls share it."
 occurrences:
-  - session: session_013zxzeQzfYVvY8ZpY6SwgJ3
-    date: "2026-12-13"
-    severity: nit
-    description: "A Bash cd into a content folder carried to later calls, changing the working directory until the harness reset it."
-    solution: "Use absolute paths and git -C instead of cd."
   - session: session_013zxzePjrYQaTRmHUNgtpMM
     date: "2026-12-22"
     severity: nit

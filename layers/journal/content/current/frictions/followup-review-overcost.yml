@@ -2,7 +2,8 @@ name: followup-review-overcost
 surface: safe
 summary: pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found.
 cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: nit rewraps over 10 lines set off second rounds on five branches and a third on one (about 880k subagent tokens in round two, only nits, TLBs), and ledger YAML plus two short Skill edits took eight reviewer agents (T59E)."
-status: open
+status: tracked
+ref: "#4477"
 related:
   - entry: prepush-gate-review-skipped
     rule: Review was skipped, or the author's own read replaced it on a change that was not simple.

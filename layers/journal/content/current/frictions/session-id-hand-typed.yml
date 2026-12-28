@@ -10,11 +10,6 @@ notes: |-
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
   2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
-  - session: session_013zxzeNaVCHngbE318pNXby
-    date: "2026-12-13"
-    severity: nit
-    description: "My first draft of issue #4091 cited a session id I had made up; a grep against the sessions folder caught it before posting."
-    solution: "Have the draft step copy ids from the scorecard, never from memory; check-states could also check ids against the sessions folder."
   - session: session_013zxzeRM1RNLs9iEVxQMLzd
     date: "2026-12-14"
     severity: nit

@@ -33,11 +33,6 @@ occurrences:
     severity: nit
     description: "Some briefs for review subagents left out CLAUDE.md's standing asks on sourcing counts and throwaway scripts."
     solution: "Keep one stock closing paragraph for every brief."
-  - session: session_013zxzeRMpnNj3N7MphNMFiH
-    date: "2026-12-13"
-    severity: nit
-    description: "Subagent briefs omitted CLAUDE.md's ask that subagents write files only in a scratchpad subfolder named for themselves; none wrote files, so no harm."
-    solution: "Add the scratchpad-subfolder sentence to the blog-post briefs' standard asks."
   - session: session_013zxzeRhpYwvx4beFngYa3Q
     date: "2026-12-23"
     severity: nit

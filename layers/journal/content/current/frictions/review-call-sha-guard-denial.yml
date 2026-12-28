@@ -14,16 +14,6 @@ notes: |-
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
   2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
-  - session: session_013zxzeRSbmc3gvgSSqquLPW
-    date: "2026-12-13"
-    severity: minor
-    description: "First code-review call lacked the head sha; the guard blocked it. After a prose-only follow-up commit, merge-pr refused because the review named the older head, forcing a full second review round."
-    solution: "Make all wording edits before the review, and take the args from verdict-line.ts --review-call at the final head."
-  - session: session_013zxzeRMpnNj3N7MphNMFiH
-    date: "2026-12-13"
-    severity: nit
-    description: "My first code-review call lacked the head sha and the guard blocked it; a heredoc via python also left stray backslashes in the post, found only at a later look."
-    solution: "Run verdict-line --review-call first, and write posts with the Write tool, not shell heredocs with escaped backticks."
   - session: session_013zxzeP6patWtWDz2oboPDS
     date: "2026-12-14"
     severity: nit
