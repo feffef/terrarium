@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRRTomZnP1vYKYdcV9
 startedAt: 2026-12-28T11:17:32Z
-endedAt: 2026-12-28T11:32:00Z
-kind: delegated
+endedAt: 2026-12-28T11:49:19Z
+kind: interactive
 goal: Try the mermaid 13 major upgrade on a branch without regressions
 status: completed
-outcome: Branch pushed with a green gate; no PR, the owner decides whether to upgrade
-summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, make the adjustments, show the biggest render differences and give pros and cons. All adjustments were agent-made within that ask. Mermaid 13 ignores two old config keys, computes text colours from backgrounds, marks the SVG as an image (hiding labels from screen readers), draws right-angled edges and draws labels as SVG text. The render script now handles each and fails on ignored config and computed root colours. All six diagrams were redrawn and compared in light and dark; the gate passed. Firefox and Safari were not checked. Issue #4428 had been parked to stay on 12.4.1; that decision is still the owner's."
+outcome: Branch pushed and font rendering checked in three engines; no PR yet, the owner decides
+summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, make the adjustments, show the biggest render differences and give pros and cons. Mermaid 13 ignores two old config keys, computes text colours from backgrounds, marks the SVG as an image, draws right-angled edges and draws labels as SVG text. The render script now handles each. The owner then accepted the swapped branches and bordered labels and asked for proof that fonts render in browsers as shown: Chromium, Firefox and WebKitGTK load the web font and keep every label in its box. An end-to-end check for that was added (agent-initiated, within that ask). Real Safari and Windows were not tested. Issue #4428 had been parked to stay on 12.4.1; that decision is still the owner's."
 prs: []
 docsRead:
   - path: docs/agents/git-conventions.md
@@ -31,15 +31,17 @@ frictions:
   - description: First gh api call ran before reading github-integration.md, against CLAUDE.md's read-before-GitHub rule.
     solution: Read the doc before the first GitHub call, not after the rule hint.
     severity: nit
-durationSec: 868
+durationSec: 1906
 models:
-  claude-sonnet-5-6: 114
+  claude-sonnet-5-6: 165
 toolCounts:
-  Bash: 44
-  Read: 5
-  SendUserFile: 1
+  Bash: 63
+  Read: 7
+  SendUserFile: 2
   Skill: 2
+  Edit: 1
 filesEdited:
+  - tests/e2e/smoke.spec.ts
   - app/assets/mermaid/60133119c3475931.svg
   - app/assets/mermaid/712dae8896bd2b6c.svg
   - app/assets/mermaid/77acf22eae3dfc68.svg
