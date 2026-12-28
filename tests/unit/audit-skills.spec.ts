@@ -1,12 +1,12 @@
 // Unit tests for the audit-skills helper's pure core (ADR-0015) — the window,
-// the usage join, the behaviour-check pick, and the closure-completeness
+// what is still unread, and the closure-completeness
 // signals. The FS/GitHub IO is a thin shell over these, exercised by running
 // the Skill.
 import { describe, expect, it } from 'vitest'
 import {
+  auditWindows,
   adrHintReport,
   adrReadReport,
-  buildBrief,
   buildDocReadCounts,
   buildSkillRows,
   findHumanPromptedClosures,
@@ -18,13 +18,11 @@ import {
   HUMAN_PROMPTED_CLOSURE,
   isSessionLogPath,
   issueSessionRef,
-  lastUsed,
-  OBSERVATIONS_SHOWN,
+  lastAuditStart,
   parseCommitFileChanges,
   parseLandings,
   parseMergedPullRequests,
   parseSessionTrailers,
-  pickBehaviourChecks,
   pickRoutineRuns,
   pickSkillChanges,
   pickWindow,
@@ -34,21 +32,21 @@ import {
   REC,
   RESCUED_GAP_HOURS,
   RESOLVED_ORPHANED_SESSIONS,
+  readOwnSkills,
   resolvedMisfilePath,
   scriptsNamedIn,
   SEP,
-  tallyUsage,
   toSession,
   type CommitFileChange,
   type InventoryEntry,
   type Landing,
-  type OnDiskSkill,
+  type OwnSkill,
   type RawIssueBodyRecord,
   type RawPullRequestApiRecord,
   type Session,
   type SessionTrailerRef,
-  type SkillRow,
 } from '../../scripts/session/audit-skills.ts'
+import { root } from '../../scripts/lib/cli.ts'
 
 function sess(over: Partial<Session> = {}): Session {
   return {
@@ -59,14 +57,13 @@ function sess(over: Partial<Session> = {}): Session {
     startedAt: '2026-07-05T09:00:00Z',
     endedAt: '2026-07-05T10:00:00Z',
     skillsUsed: [],
-    mentioned: [],
-    humanInvoked: [],
     humanPromptedClosure: false,
     docsRead: [],
     docsReadBySubagents: [],
     filesEdited: [],
     adrHints: [],
     trigger: null,
+    completed: true,
     ...over,
   }
 }
@@ -98,77 +95,89 @@ describe('pickWindow()', () => {
   })
 })
 
-describe('tallyUsage() / lastUsed()', () => {
-  const sessions = [
-    sess({ session: 's1', endedAt: '2026-07-01T00:00:00Z', skillsUsed: ['blog-post', 'blog-post'] }),
-    sess({ session: 's2', endedAt: '2026-07-03T00:00:00Z', skillsUsed: ['blog-post', 'tdd'] }),
-  ]
+describe('lastAuditStart()', () => {
+  const audit = (startedAt: string, over: Partial<Session> = {}) => sess({ startedAt, trigger: 'audit-skills', ...over })
 
-  it('lists each using session once, even when a Skill is named twice in one log', () => {
-    expect(tallyUsage(sessions).get('blog-post')).toEqual(['s1', 's2'])
-    expect(tallyUsage(sessions).get('tdd')).toEqual(['s2'])
+  it('takes the newest completed audit Routine run', () => {
+    const sessions = [
+      audit('2026-07-03T00:00:00Z'),
+      audit('2026-07-04T00:00:00Z'),
+      audit('2026-07-05T00:00:00Z', { completed: false }),
+      sess({ startedAt: '2026-07-06T00:00:00Z', trigger: 'digest' }),
+      sess({ startedAt: '2026-07-07T00:00:00Z', skillsUsed: ['audit-skills'] }),
+    ]
+    expect(lastAuditStart(sessions, 'fallback')).toBe('2026-07-04T00:00:00Z')
   })
 
-  it('reports the newest endedAt per Skill', () => {
-    expect(lastUsed(sessions).get('blog-post')).toBe('2026-07-03T00:00:00Z')
+  it('falls back when no audit completed', () => {
+    expect(lastAuditStart([audit('2026-07-05T00:00:00Z', { completed: false })], 'fallback')).toBe('fallback')
+  })
+})
+
+describe('auditWindows()', () => {
+  const ended = (session: string, endedAt: string) => sess({ session, startedAt: endedAt, endedAt })
+  const audit = (startedAt: string) => sess({ session: 'audit', trigger: 'audit-skills', startedAt, endedAt: startedAt })
+  const ids = (sessions: Session[]) => sessions.map((s) => s.session).sort()
+
+  it('rereads what ended just before the last audit started, and costs a full week', () => {
+    const all = [audit('2026-07-10T00:00:00Z'), ended('week', '2026-07-05T00:00:00Z'), ended('early', '2026-07-09T23:49:00Z'), ended('late', '2026-07-09T23:51:00Z')]
+    const got = auditWindows(all, '2026-07-04T00:00:00.000Z')
+    expect(got.since).toBe('2026-07-09T23:50:00.000Z')
+    expect(ids(got.unread)).toEqual(['audit', 'late'])
+    expect(ids(got.costed)).toEqual(['audit', 'early', 'late', 'week'])
+  })
+
+  it('reaches past a week for both when the last audit is older', () => {
+    const got = auditWindows([audit('2026-07-01T00:00:00Z'), ended('gap', '2026-07-02T00:00:00Z')], '2026-07-04T00:00:00.000Z')
+    expect(ids(got.unread)).toEqual(['audit', 'gap'])
+    expect(ids(got.costed)).toEqual(['audit', 'gap'])
   })
 })
 
 describe('buildSkillRows()', () => {
-  const onDisk = new Map<string, OnDiskSkill>([
-    ['blog-post', { description: 'author a post', modelInvoked: false, scripts: ['scripts/blog.ts'] }],
-    ['ghost', { description: 'never inventoried', modelInvoked: true, scripts: [] }],
+  const own = new Map<string, OwnSkill>([
+    ['blog-post', { scripts: ['scripts/blog.ts'] }],
+    ['harvest', { scripts: [] }],
+    ['unseen', { scripts: [] }],
   ])
   const inventory = new Map<string, InventoryEntry>([
-    ['blog-post', { category: 'platform-operation', importance: 'routine', role: 'blogs', observations: [{ date: '2026-07-05', note: 'n' }] }],
-    ['retired', { category: 'general-engineering', importance: 'peripheral', role: 'gone from disk', observations: [] }],
+    ['blog-post', { watchFor: ['a goal'], observations: [{ date: '2026-07-05', note: 'new' }, { date: '2026-07-01', note: 'old' }] }],
+    ['harvest', { watchFor: [], observations: [{ date: '2026-07-02', note: 'n' }] }],
+    ['tdd', { watchFor: [], observations: [] }],
   ])
-  const old = sess({ session: 'old', endedAt: '2026-06-01T00:00:00Z', skillsUsed: ['blog-post'] })
-  const recent = sess({ session: 'new', endedAt: '2026-07-05T00:00:00Z', skillsUsed: ['blog-post'] })
-  const rows = buildSkillRows(onDisk, inventory, [recent], [old, recent], new Set(['ghost']))
-  const row = (n: string) => rows.find((r) => r.name === n)!
+  const run = sess({ session: 'run', startedAt: '2026-07-04T00:00:00Z', skillsUsed: ['blog-post', 'tdd'] })
 
-  it('unions every name across the sources, sorted', () => {
-    expect(rows.map((r) => r.name)).toEqual(['blog-post', 'ghost', 'retired'])
+  it('lists only the given Skills, the longest unobserved first', () => {
+    const rows = buildSkillRows(own, inventory, [run])
+    expect(rows.map((r) => [r.name, r.lastObserved])).toEqual([['unseen', null], ['harvest', '2026-07-02'], ['blog-post', '2026-07-05']])
   })
 
-  it('joins description, invocation mode, grade, windowed and all-time usage', () => {
-    expect(row('blog-post')).toMatchObject({
-      onDisk: true, inventoried: true, installed: false, modelInvoked: false, importance: 'routine',
-      description: 'author a post', useCount: 1, usedIn: ['new'], allTimeUses: 2, lastUsed: '2026-07-05T00:00:00Z',
-      observations: [{ date: '2026-07-05', note: 'n' }],
-    })
+  it('joins the goals, the memory and the unread runs', () => {
+    const rows = buildSkillRows(own, inventory, [run, sess({ session: 'other' })])
+    expect(rows.find((r) => r.name === 'blog-post')).toMatchObject({ usedIn: ['run'], watchFor: ['a goal'], observations: [{ note: 'new' }, { note: 'old' }] })
+    expect(rows.find((r) => r.name === 'unseen')).toMatchObject({ usedIn: [], watchFor: [], observations: [], changes: [] })
   })
 
-  it('lists windowed sessions that named or human-invoked a Skill', () => {
-    const named = sess({ session: 'named', endedAt: '2026-07-06T00:00:00Z', mentioned: ['blog-post'], humanInvoked: ['blog-post'] })
-    const r = buildSkillRows(onDisk, inventory, [named], [named], new Set()).find((x) => x.name === 'blog-post')!
-    expect(r).toMatchObject({ mentionedIn: ['named'], humanInvokedIn: ['named'], useCount: 0 })
-  })
-
-  it('flags an uninventoried installed Skill, unused', () => {
-    expect(row('ghost')).toMatchObject({
-      installed: true, inventoried: false, modelInvoked: true, useCount: 0, allTimeUses: 0, lastUsed: null, observations: [],
-    })
-  })
-
-  it('flags an inventoried Skill gone from disk', () => {
-    expect(row('retired')).toMatchObject({ onDisk: false, inventoried: true, description: null })
-  })
-
-  it('lists what landed on a Skill\'s folder or scripts since its earliest windowed run started', () => {
+  it('lists what landed on a Skill\'s folder or scripts since its earliest unread run started', () => {
     const landings: Landing[] = [
       { sha: 'l3', landedAt: '2026-07-04T23:00:00.000Z', paths: ['scripts/blog.ts', 'scripts/other.ts'] },
       { sha: 'l2', landedAt: '2026-07-04T12:00:00.000Z', paths: ['.agents/skills/blog-post/SKILL.md', 'CLAUDE.md'] },
       { sha: 'l1', landedAt: '2026-07-03T12:00:00.000Z', paths: ['.agents/skills/blog-post/SKILL.md'] },
     ]
-    const early = sess({ session: 'early', startedAt: '2026-07-04T00:00:00Z', endedAt: '2026-07-04T01:00:00Z', skillsUsed: ['blog-post'] })
-    const r = buildSkillRows(onDisk, inventory, [recent, early], [recent, early], new Set(), landings)
-    expect(r.find((x) => x.name === 'blog-post')?.changes).toEqual([
+    const rows = buildSkillRows(own, inventory, [run], landings)
+    expect(rows.find((r) => r.name === 'blog-post')?.changes).toEqual([
       { sha: 'l3', landedAt: '2026-07-04T23:00:00.000Z', paths: ['scripts/blog.ts'] },
       { sha: 'l2', landedAt: '2026-07-04T12:00:00.000Z', paths: ['.agents/skills/blog-post/SKILL.md'] },
     ])
-    expect(r.find((x) => x.name === 'ghost')?.changes).toEqual([])
+    expect(rows.find((r) => r.name === 'harvest')?.changes).toEqual([])
+  })
+})
+
+describe('readOwnSkills()', () => {
+  it('leaves out installed Skills and keeps ours', () => {
+    const own = readOwnSkills(root, new Set(['audit-skills', 'tdd']))
+    expect([...own.keys()]).toEqual(['audit-skills'])
+    expect(own.get('audit-skills')?.scripts).toContain('scripts/session/audit-skills.ts')
   })
 })
 
@@ -204,23 +213,8 @@ describe('scriptsNamedIn() / parseLandings() / pickSkillChanges() — a run answ
   })
 })
 
-describe('pickBehaviourChecks()', () => {
-  const r = (name: string, useCount: number, over: Partial<SkillRow> = {}) =>
-    ({ name, useCount, installed: false, onDisk: true, watchFor: [], ...over }) as SkillRow
-
-  it('picks own, on-disk Skills at or above the threshold', () => {
-    const rows = [r('often', 3), r('rare', 2), r('pack', 9, { installed: true }), r('gone', 9, { onDisk: false })]
-    expect(pickBehaviourChecks(rows, 3)).toEqual(['often'])
-  })
-
-  it('checks a Skill with a watchFor list from its first use', () => {
-    const rows = [r('listed', 1, { watchFor: ['x'] }), r('unused', 0, { watchFor: ['x'] }), r('plain', 1)]
-    expect(pickBehaviourChecks(rows, 3)).toEqual(['listed'])
-  })
-})
-
 describe('pickRoutineRuns()', () => {
-  it('groups Routine-fired sessions by Routine, sorted by name, and skips the rest', () => {
+  it('groups Routine-fired sessions by Routine, sorted by name, and skips the rest and those already recorded', () => {
     const sessions = [
       sess({ session: 'd2', trigger: 'digest' }),
       sess({ session: 'a1', trigger: 'audit-skills' }),
@@ -232,6 +226,7 @@ describe('pickRoutineRuns()', () => {
       { routine: 'audit-skills', runs: [{ ...at, session: 'a1' }] },
       { routine: 'digest', runs: [{ ...at, session: 'd2' }, { ...at, session: 'd1' }] },
     ])
+    expect(pickRoutineRuns(sessions, new Set(['a1', 'd2']))).toEqual([{ routine: 'digest', runs: [{ ...at, session: 'd1' }] }])
   })
 })
 
@@ -267,33 +262,20 @@ describe('toSession() — external exclusion (ADR-0009)', () => {
       startedAt: '2026-07-19T23:00:00Z',
       endedAt: '2026-07-20T00:00:00Z',
       skillsUsed: ['tdd'],
-      mentioned: [],
-      humanInvoked: [],
       humanPromptedClosure: true,
       docsRead: ['CLAUDE.md'],
       docsReadBySubagents: [],
       filesEdited: [],
       adrHints: [],
       trigger: null,
+      completed: false,
     })
   })
 
-  it('finds Skills named in frictions and learnings, and the ones a human invoked', () => {
-    const names = new Set(['code-review', 'grilling', 'grill-with-docs', 'tdd'])
-    const raw = {
-      session: 's',
-      endedAt: '2026-07-20T00:00:00Z',
-      skillsUsed: [
-        { name: 'grill-with-docs', reason: '(invoked as a slash command)' },
-        { name: 'grilling', reason: 'its engine' },
-        { name: 'tdd', reason: 'owner asked for it' },
-      ],
-      frictions: [{ severity: 'major', description: 'bug caught only by /code-review', solution: 'run grill-with-docs first' }],
-      learnings: ['tdd pays off'],
-    }
-    const s = toSession(raw, 'f.yml', names)!
-    expect(s.mentioned.sort()).toEqual(['code-review', 'grill-with-docs', 'tdd'])
-    expect(s.humanInvoked).toEqual(['grill-with-docs', 'tdd'])
+  it('marks a log completed only by its status', () => {
+    const log = { session: 's', endedAt: '2026-07-20T00:00:00Z', status: 'completed' }
+    expect(toSession(log, 'f.yml', skillNames)?.completed).toBe(true)
+    expect(toSession({ ...log, status: 'blocked' }, 'f.yml', skillNames)?.completed).toBe(false)
   })
 
   it('names the Routine only for a Routine-fired log (entrypoint remote_trigger)', () => {
@@ -920,87 +902,6 @@ describe('findManuallyRescuedClosures()', () => {
     const sessions = [sess({ session: 's', endedAt: '2026-07-13T02:00:00Z' })] // 2h gap
     expect(findManuallyRescuedClosures(refs, sessions, RESCUED_GAP_HOURS)).toEqual([]) // below default 6h
     expect(findManuallyRescuedClosures(refs, sessions, 1)).toHaveLength(1) // above a 1h threshold
-  })
-})
-
-describe('buildBrief()', () => {
-  const win = (session: string, startedAt: string, skillsUsed: string[] = []) => ({
-    session,
-    file: `${session}.yml`,
-    kind: 'autonomous',
-    goal: `goal of ${session}`,
-    startedAt,
-    endedAt: startedAt,
-    skillsUsed,
-  })
-  const row = (over: Partial<SkillRow> = {}): SkillRow => ({
-    name: 'demo',
-    onDisk: true,
-    inventoried: true,
-    installed: false,
-    modelInvoked: false,
-    category: null,
-    importance: null,
-    role: null,
-    watchFor: [],
-    observations: [],
-    description: null,
-    useCount: 0,
-    usedIn: [],
-    mentionedIn: [],
-    humanInvokedIn: [],
-    allTimeUses: 0,
-    lastUsed: null,
-    changes: [],
-    ...over,
-  })
-
-  it('lists only runs from the last 3 days, newest first, with their log files', () => {
-    const now = Date.parse('2026-10-20T12:00:00Z')
-    const w = [
-      win('old', '2026-10-17T11:59:59Z', ['demo']),
-      win('edge', '2026-10-17T12:00:00Z', ['demo']),
-      win('new', '2026-10-20T00:00:00Z', ['demo']),
-    ]
-    const out = buildBrief(row({ usedIn: w.map((x) => x.session) }), w, now)
-    const runs = out.split('\n').filter((l) => l.startsWith('- '))
-    expect(runs.map((l) => l.split(' ')[1])).toEqual(['new', 'edge'])
-    expect(runs[0]).toContain('new.yml')
-    expect(out).not.toContain('Sessions that did not use it')
-  })
-
-  it('does not cap the recent runs by count', () => {
-    const now = Date.parse('2026-10-20T12:00:00Z')
-    const w = Array.from({ length: 15 }, (_, i) => win(`s${i}`, `2026-10-20T${String(i).padStart(2, '0')}:00:00Z`, ['demo']))
-    const out = buildBrief(row({ usedIn: w.map((x) => x.session) }), w, now)
-    expect(out.split('\n').filter((l) => l.startsWith('- s'))).toHaveLength(15)
-  })
-
-  it('lists the watchFor items, numbered, before the observations, only when there are some', () => {
-    const out = buildBrief(row({ watchFor: ['first', 'second'] }), [])
-    expect(out).toContain('1. first\n2. second')
-    expect(out.indexOf('## Watch for')).toBeLessThan(out.indexOf('## Observations'))
-    expect(buildBrief(row(), [])).not.toContain('Watch for')
-  })
-
-  it('lists the newest observations first, cuts them at the shown count and says where the rest are', () => {
-    const observations = Array.from({ length: 40 }, (_, i) => ({ date: `2026-10-${String(i + 1).padStart(2, '0')}`, note: 'x' }))
-    const out = buildBrief(row({ observations }), [])
-    const lines = out.split('\n').filter((l) => l.startsWith('- 2026-10-'))
-    expect(lines).toHaveLength(OBSERVATIONS_SHOWN)
-    expect(lines[0]).toContain('2026-10-40')
-    expect(out).toContain(`${40 - OBSERVATIONS_SHOWN} older observations left out; read them in layers/journal/content/current/skills/`)
-  })
-
-  it('gives a model-invoked Skill the sessions that did not use it, and names each landing', () => {
-    const w = [win('a', '2026-10-02T00:00:00Z', ['demo']), win('b', '2026-10-01T00:00:00Z', ['other'])]
-    const out = buildBrief(
-      row({ modelInvoked: true, usedIn: ['a'], changes: [{ sha: 'abc123', landedAt: '2026-10-03T00:00:00Z', paths: ['x'] }], observations: [{ date: '2026-10-01', note: 'one\n  two' }] }),
-      w,
-    )
-    expect(out).toContain('b · 2026-10-01T00:00:00Z · b.yml · goal: goal of b · skillsUsed: other')
-    expect(out).toContain('abc123 · 2026-10-03T00:00:00Z · x')
-    expect(out).toContain('- 2026-10-01: one two')
   })
 })
 

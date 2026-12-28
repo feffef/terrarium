@@ -505,6 +505,13 @@ describe('simpleChangeRefusal() (#3483)', () => {
       expect(simpleChangeRefusal([{ ...ledger(1, 1, 'renamed'), previousFilename: 'x.yml' }])).toContain('f1.yml')
     })
 
+    it('accepts an audit PR of many Skill Inventory and Routine cost edits (#4498)', () => {
+      const entry = (dir: string, n: number) => file(`layers/journal/content/current/${dir}/e${n}.yml`, 30, 10)
+      const files = Array.from({ length: 12 }, (_, i) => [entry('skills', i), entry('routines', i)]).flat()
+      expect(simpleChangeRefusal(files)).toBeNull()
+      expect(simpleChangeRefusal([...files, file('.agents/skills/audit-skills/SKILL.md', 11)])).toMatch(/11 lines/)
+    })
+
     it('does not exempt a yml elsewhere', () => {
       expect(simpleChangeRefusal([file('layers/journal/content/current/other/f.yml', 40)])).toMatch(/lines/)
     })

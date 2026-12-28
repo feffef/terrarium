@@ -52,7 +52,7 @@ describe('diffLock()', () => {
     expect(res.findings).toEqual([{ name: 'beta', kind: 'missing' }])
   })
 
-  it('skips an installed Skill with no Inventory entry yet (audit-skills adds it on first use)', () => {
+  it('skips an installed Skill with no Inventory entry', () => {
     const res = diffLock(
       names,
       inv({ alpha: { cataloged: true, pin: H_A } }), // beta absent from the Inventory map

@@ -42,9 +42,12 @@ path. It adds no file, changes no code, hook, Skill or rule frontmatter (bar an
 ADR or agent doc. The file and line caps and the refused paths are
 `simpleChangeRefusal` in `scripts/github/merge-pr.ts`, which refuses an own-read
 verdict past them; count against it before you skip a review, never judge by how
-plain the diff looks. A follow-up commit after a review takes the same test; a
-larger one gets `code-review` on its own diff. A later push to an open PR that
-changes only prose or docs may skip `gate:scoped` and rely on CI's gate; if
+plain the diff looks. An `audit-skills` diff that only
+edits existing Skill Inventory and Routine cost files also takes an own read,
+after a fresh subagent has checked its facts (ADR-0004); one that adds a file
+gets `code-review`. A follow-up commit after a review takes the
+simple-change test; a larger one gets `code-review` on its own diff. A later push to an
+open PR that changes only prose or docs may skip `gate:scoped` and rely on CI's gate; if
 `gate:scoped` passed but CI failed, check for base drift, then log a `major`
 Friction.
 

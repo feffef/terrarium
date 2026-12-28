@@ -19,6 +19,14 @@ export const skillSchema = z
   .object({
     name: z.string(),
     category: z.enum(['platform-operation', 'general-engineering']),
+    // How much the Skill matters when its kind of work comes up, not how often it
+    // runs (ADR-0015). This is the grades' home:
+    // - essential: broad; its absence is felt across many kinds of session.
+    // - routine: it is a Routine's job and scheduled sessions run it.
+    // - specialist: essential within one kind of work, even a rare one.
+    // - supporting: useful, but work proceeds without it.
+    // - peripheral: marginal or superseded.
+    // A change needs at least two sessions as evidence.
     importance: z.enum(['essential', 'routine', 'specialist', 'supporting', 'peripheral']),
     // ≤ 12 words, plain language, no ADR/PR/session references — what a
     // first-time visitor reads before (optionally) opening `role` below.
@@ -27,8 +35,8 @@ export const skillSchema = z
     // (visitor-loop fix, 2026-09-26).
     gist: z.string().optional(),
     // The Skill's role and importance to this project, not a copy of its
-    // own description, and free of PR/issue/session ids (ADR-0015). Length:
-    // `.agents/skills/audit-skills/SKILL.md` step 5.
+    // own description, and free of PR/issue/session ids (ADR-0015). At most
+    // about 50 words.
     role: z.string(),
     // Integrity pin for installed Skills only (those keyed in
     // skills-lock.json): sha256 of the installed `SKILL.md`, verified by
@@ -36,21 +44,21 @@ export const skillSchema = z
     // (ADR-0015). Machine-managed — do NOT hand-edit; regenerate with
     // `pnpm verify:skills-lock --write`. Absent on our own Skills.
     installedSha256: z.string().optional(),
-    // What to watch for in each run: plain, checkable sentences a behaviour
-    // check grades as held, failed or couldn't tell. Owner-written (ADR-0015);
+    // The goals `audit-skills` judges each run by: plain, checkable sentences.
+    // The owner's, never edited by the audit (ADR-0015);
     // no PR/issue/session ids, like `role`. Not rendered on the site.
     watchFor: z
       .array(z.string().refine((v) => !/#\d+|session_01/.test(v), 'cites a PR, issue or session id; those go in observations'))
       .optional(),
     // The audit's overall verdict on how well the Skill does its job, shown on the
-    // Skills page (`audit-skills/SKILL.md` step 5 says how it is written).
+    // Skills page: two plain sentences, no ids or jargon.
     // `date` is when it was last written; the page dims an old line
     // (`auditIsStale`) so a past problem doesn't read as current.
     auditSummary: z.object({ date: utcDate, text: z.string() }).optional(),
     // `audit-skills`' own record, shown only on the Skill's own page
-    // (ADR-0015). Each entry is one run's citable finding; PR/issue/session
-    // ids go here, not in `role`. How long entries stay:
-    // `audit-skills/SKILL.md` step 5.
+    // (ADR-0015). Its memory between runs: what it examined, open suspicions,
+    // rulings, where to look next. The newest `date` is when the Skill was last
+    // examined. PR/issue/session ids go here, not in `role`.
     observations: z.array(
       z.object({
         date: utcDate,
@@ -190,7 +198,7 @@ export default defineTenant({
     // its *role and importance to this project*. Installed Skills come wholesale
     // from `mattpocock/skills` (skills-lock.json), so this is where they get
     // Terrarium-specific context (ADR-0015). The
-    // `audit-skills` Skill keeps it current.
+    // `audit-skills` Skill keeps our own Skills' entries current.
     skills: {
       type: 'data',
       source: '**/*.yml',

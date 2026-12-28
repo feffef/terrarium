@@ -4,7 +4,9 @@
 // Usage: tsx scripts/session/prune-routine-runs.ts [--append <usage.jsonl> --scorecard <scorecard.json>]
 //   Edits `layers/journal/content/current/routines/*.yml` in place and prints
 //   what it dropped. `--append` first adds each scorecard `routineRuns` run the
-//   file lacks, its tokens and cost from a `get_session` `usage` line per session.
+//   file lacks. <usage.jsonl> holds one line per run: its `session` id plus
+//   `input_tokens`, `output_tokens`, `cache_read_tokens`, `cache_write_tokens` and
+//   `cost_usd` as `get_session` gives them.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isMap, isSeq, parseDocument, type YAMLSeq } from 'yaml'

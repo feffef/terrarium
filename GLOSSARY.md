@@ -91,11 +91,11 @@ never edited (ADR-0015). Every other Skill is ours.
 
 ### Skill Inventory
 An **Inventory** of the Skills in use, each with its **role** and
-**importance**, kept current by `audit-skills`.
+**importance**. `audit-skills` keeps the entries of our own Skills current.
 
 ### Importance (of a Skill)
 How essential a Skill is when its kind of work comes up, never how often it
-runs. The grades are defined in `audit-skills` (ADR-0015).
+runs. The grades are defined in the Inventory schema (ADR-0015).
 
 ### Role (of a Skill)
 A Skill Inventory entry's plain-prose account of what the Skill is for on this
