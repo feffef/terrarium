@@ -1,22 +1,22 @@
 schemaVersion: 1
 session: session_013zxzeSFWJW7fxtqgE3yPX5
 startedAt: 2026-12-28T04:02:35Z
-endedAt: 2026-12-28T04:12:17Z
+endedAt: 2026-12-28T04:17:08Z
 kind: autonomous
 goal: Nightly docs audit
 status: in-review
-outcome: Sweep PR open; an ADR-0005 wording fix still to go up for a human merge
-summary: "Scheduled audit-docs run (agent-initiated by the Routine). Three reviewers and one independent checker. Verdicts on the six checked findings: 2 CONFIRMED (A3, B1), 4 CONFIRMED-BUT (A4, A5, C1, C3), 0 WRONG. Three more were unchecked because their files are outside the Skill's editable list. Five fixes are in PR #4483. The ADR-0005 fix follows in an escalation PR."
+outcome: Sweep PR merged; ADR-0005 wording fix in gate before a human merge
+summary: "Scheduled audit-docs run (agent-initiated by the Routine). Three reviewers and one independent checker. Verdicts on the six checked findings: 2 CONFIRMED (A3, B1), 4 CONFIRMED-BUT (A4, A5, C1, C3), 0 WRONG. Three more were unchecked because their files are outside the Skill's editable list. Five fixes merged in PR #4483. The ADR-0005 fix is on the restarted branch, waiting on its gate before the escalation PR."
 prs:
   - "4483"
 docsRead:
+  - path: docs/adr/0005-skill-model.md
+    reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
-    reason: (no reason given)
-  - path: docs/adr/0005-skill-model.md
     reason: (no reason given)
   - path: .agents/skills/log-session/SKILL.md
     reason: (read before editing)
@@ -42,6 +42,26 @@ docsRead:
     reason: (no reason given)
   - path: docs/research/content-client-queries-without-wasm.md
     reason: (no reason given)
+  - path: docs/adr/TEMPLATE.md
+    reason: (no reason given)
+  - path: GLOSSARY.md
+    reason: (read before editing)
+  - path: docs/design/02-single-site-template-requirements.md
+    reason: (no reason given)
+  - path: docs/design/05-platform-requirements-neutral.md
+    reason: (no reason given)
+  - path: docs/design/04-single-site-template-design-second-draft.md
+    reason: (no reason given)
+  - path: docs/design/06-single-site-template-design-combined-draft.md
+    reason: (no reason given)
+  - path: docs/design/01-single-site-template-breakdown.md
+    reason: (no reason given)
+  - path: docs/design/09-final-design-draft.md
+    reason: (no reason given)
+  - path: docs/diagrams/interactive-map/spec.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/close-session/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/guest-build/SKILL.md
@@ -54,12 +74,8 @@ docsRead:
     reason: (no reason given)
   - path: docs/adr/0020-requester-trust-tiers.md
     reason: (no reason given)
-  - path: docs/diagrams/interactive-map/spec.md
-    reason: (no reason given)
   - path: .agents/skills/clear-backlog/SKILL.md
     reason: (no reason given)
-  - path: GLOSSARY.md
-    reason: (read before editing)
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
 skillsUsed:
@@ -83,18 +99,23 @@ frictions:
   - description: audit-docs' editable list names neither docs/diagrams/ nor non-ADR rules, so three findings there went unapplied.
     solution: Say in audit-docs 'What you may edit' whether docs/diagrams/ and .claude/rules/ are Live or Skip.
     severity: minor
-durationSec: 581
+durationSec: 872
 models:
-  claude-sonnet-5-6: 66
+  claude-sonnet-5-6: 99
 toolCounts:
-  Bash: 22
-  Skill: 4
-  Agent: 7
+  Bash: 33
+  Skill: 7
+  Agent: 9
   ToolSearch: 2
   TaskStop: 1
   Write: 2
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__send_later: 1
+  Read: 2
 filesEdited:
+  - .claude/rules/adr-0005.md
+  - docs/adr/0005-skill-model.md
   - .agents/skills/log-session/SKILL.md
   - GLOSSARY.md
   - layers/journal/content/current/pages/routines.md
@@ -118,15 +139,23 @@ docsReadBySubagents:
   - .agents/skills/glassbox-walkthrough/SKILL.md
   - .agents/skills/glassbox-curate/SKILL.md
   - docs/research/content-client-queries-without-wasm.md
+  - docs/adr/TEMPLATE.md
+  - GLOSSARY.md
+  - docs/design/02-single-site-template-requirements.md
+  - docs/design/05-platform-requirements-neutral.md
+  - docs/design/04-single-site-template-design-second-draft.md
+  - docs/design/06-single-site-template-design-combined-draft.md
+  - docs/design/01-single-site-template-breakdown.md
+  - docs/design/09-final-design-draft.md
+  - docs/diagrams/interactive-map/spec.md
+  - .agents/skills/audit-skills/SKILL.md
   - .agents/skills/close-session/SKILL.md
   - .agents/skills/guest-build/SKILL.md
   - docs/agents/environment-caveats.md
   - .agents/skills/writing-for-agents/SKILL.md
   - .agents/skills/dependabot-sweep/SKILL.md
   - docs/adr/0020-requester-trust-tiers.md
-  - docs/diagrams/interactive-map/spec.md
   - .agents/skills/clear-backlog/SKILL.md
-  - GLOSSARY.md
   - layers/glassbox/GLOSSARY.md
 ruleUse:
   - by: main
@@ -150,11 +179,14 @@ ruleUse:
         via: native
         trigger: docs/agents/pr-workflow.md
       - rule: .claude/rules/adr-0029.md
-        via: hint
+        via: native
+        trigger: .claude/rules/adr-0005.md
       - rule: .claude/rules/adr-0030.md
-        via: hint
+        via: native
+        trigger: docs/adr/0005-skill-model.md
       - rule: .claude/rules/adr-0004-human-merge.md
-        via: hint
+        via: native
+        trigger: docs/adr/0005-skill-model.md
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported:
@@ -412,48 +444,96 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Audit docs: freshness lens"
     durationSec: 110
     toolCalls: 30
     modelCalls: 16
-    tokenShare: 18.1
+    tokenShare: 14.4
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 104
     toolCalls: 20
     modelCalls: 10
-    tokenShare: 15.2
+    tokenShare: 12.1
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 113
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 15.7
+    tokenShare: 12.4
   - task: placeholder
     durationSec: 2
     toolCalls: 1
     modelCalls: 1
-    tokenShare: 1.2
+    tokenShare: 1
   - type: general-purpose
     task: Fact-check audit findings
     durationSec: 104
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 13.4
+    tokenShare: 10.6
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 29
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.9
+    tokenShare: 3.9
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 11
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 2.2
+    tokenShare: 1.7
+  - type: general-purpose
+    task: Standards review of ADR fix
+    durationSec: 316
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 5.5
+  - type: general-purpose
+    task: Spec review of ADR fix
+    durationSec: 308
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 4.5
 gitBranch: claude/festive-mayer-rzbhe6
 entrypoint: remote_trigger
 cliVersion: 2.1.358
