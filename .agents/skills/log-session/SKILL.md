@@ -29,8 +29,6 @@ Be honest, **especially about friction**; a flattering log is worse than none.
 
 ## 1. Author the interpretive entry
 
-Never filter `log-session.ts` output (`grep`, `head`): its refusals and warnings print there.
-
 Write a small YAML file (e.g. under your scratchpad) with **only** these authored
 fields; a derived field (`startedAt`, `models`, `filesEdited`, …) is rejected or ignored.
 
@@ -108,6 +106,8 @@ your own system-prompt commit template (a local session uses its raw UUID,
 ids, issue #99).
 
 ## 2. Write the scratch
+
+Never filter `log-session.ts` output (`grep`, `head`): its refusals and warnings print there.
 
 First print the rules and docs to pick `reported` from (step 3):
 
