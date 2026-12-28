@@ -62,12 +62,15 @@ explore, before reporting any, compare it with each issue's comments and labels
 `gh issue view` is blocked in a cloud session).
 
 `pnpm exec tsx .agents/skills/clear-backlog/scripts/run-summary.ts <output>
---triage` prints each issue's result, the `missing` ones and a `grouping`: one
-branch per group of issues in which every pair shares a file or is clearly
-related. Adjust the grouping where you know better; a grouping you are unsure of is a grilling question. The summary runs several thousand
-characters per issue and ends with the workflow's `logs`, which carry harness
-warnings about an agent's output: write it to a file and `Read` it in parts, and
-relay each warning to the owner. Go to §2.
+--triage --dir <scratchpad>/clear-backlog` prints each issue's result, the
+`missing` ones and a `grouping`: one branch per group of issues in which every
+pair shares a file or is clearly related. Adjust the grouping where you know
+better; a grouping you are unsure of is a grilling question. Each issue's
+`background`, `staleClaims`, `sideFindings` and `optionChecks` go to
+`issue-<n>.md` in that folder, which lasts through §3; `Read` one only for a
+question you ask or a brief you write. The summary ends with the workflow's
+`logs`, which carry harness warnings about an agent's output: relay each warning
+to the owner. Go to §2.
 
 **Done:** every issue has a result, or is in `missing` and goes to the
 report with that word.
@@ -78,9 +81,10 @@ With no `grill` results and no sample to show, go to §3.
 
 Send a push notification with the `PushNotification` tool:
 `grilling ready: N questions`. Then run the `grilling` Skill on one list,
-built from the `grill` results. Before asking, verify each pick's claim against
-its source (CLAUDE.md), via `inspect-session` for a regression report; say so
-on any pick you could not verify. Where its format differs, this list wins:
+built from the `grill` results. Before asking a question, read its issue's file
+(§1) and verify each pick's claim against its source (CLAUDE.md), via
+`inspect-session` for a regression report; say so on any pick you could not
+verify. Where its format differs, this list wins:
 
 - Keep the `Q` numbering running across the whole run: follow-up rounds and
   §3 interrupts continue the count. Label every option `a)`, `b)`, `c)`, so
@@ -106,8 +110,9 @@ on any pick you could not verify. Where its format differs, this list wins:
 - Include Public issues (a Trusted user's yes is the approval ADR-0020
   requires) and proposals to close an issue as obsolete or superseded. Close
   only on a yes.
-- If the session may push only its own branch, the first round asks whether
-  each group may have its own branch (`docs/agents/issue-tracker.md`).
+- **Never ask about branches.** Each group of issues gets its own branch and
+  PR. The owner starting `/clear-backlog` is their explicit permission to create
+  and push those branches, even when the session is pinned to one branch.
 - Answers may raise new questions. Keep each follow-up round to those alone.
 
 The answers are the owner's confirmation. Record an answer on its issue
@@ -140,11 +145,12 @@ fast checks and no gate, then runs one fresh review round: a Standards and a
 Spec reviewer, each giving every finding a `kind`. This loop's rounds and
 re-checks are the review before opening the PR (`pr-workflow.md`).
 
-Write each `brief` from the explore result, with only claims you verified
-against source: the Spec reviewer takes the brief as the spec, so a wrong claim
-becomes binding. Give it the result's `staleClaims` (what the issue gets wrong
-now), the picked option's `optionChecks` (premises already settled, and the
-`unverified` ones the agent settles first), its `files`, and a trimmed
+Write each `brief` from the explore result and its issues' files (§1), with only
+claims you verified against source: the Spec reviewer takes the brief as the
+spec, so a wrong claim becomes binding. Give it the result's `staleClaims`
+(what the issue gets wrong now), the picked option's `optionChecks` (premises
+already settled, and the `unverified` ones the agent settles first), its
+`files`, and a trimmed
 `background` of what was tried and dropped. Add a `sideFinding` only when it
 touches the branch's files. Take the decision from the owner's pick, not from
 the triage agent's `pick` and `why`. A brief's file list never names a Skill
@@ -209,7 +215,8 @@ For each `reviewed` branch, in round N:
    step 2. After 2 re-checks in a round, what is still open is that round's
    result.
 4. **Next round.** If a `defect` is still open after round N's re-checks, or
-   round N's fix commits together changed more than 10 lines
+   round N had a `defect`, `spec-mismatch` or `missing-test` finding and its fix
+   commits together changed more than 10 lines
    (`git -C <worktree> diff --shortstat <first sha before>..HEAD`), or a
    `missing-test` is still open after round N's re-checks on a branch above 50
    changed lines (`--shortstat origin/main...HEAD`), or you judge the branch

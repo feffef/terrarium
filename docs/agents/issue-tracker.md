@@ -30,7 +30,8 @@ for the tool to run, above all to write, see
   issue #865 found one only during implementation (#1176).
 - **Several issues pinned to one caller-set branch** (CLAUDE.md, "Stay on the
   branch your session started on"): flag it upfront and ask whether separate
-  branches are allowed. Don't bundle unrelated issues into one PR and wait for
+  branches are allowed, unless the Skill that started the session settles it
+  (`clear-backlog` §2). Don't bundle unrelated issues into one PR and wait for
   an objection after the push.
 - **Filing an issue.** Write what would be costly to derive again: the
   background, what you checked and found, and why it matters. Make clear which
