@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePgTeBWHrmvvsmK1qW
 startedAt: 2026-12-28T00:46:39Z
-endedAt: 2026-12-28T01:07:41Z
-kind: autonomous
+endedAt: 2026-12-28T12:22:32Z
+kind: interactive
 goal: Weekly check of the Platform's own Skills
 status: completed
-outcome: Inventory notes and run costs landed; one repeated logging gap was filed
-summary: "Scheduled audit-skills run; all of it was agent-initiated. Sixteen Sonnet auditors checked one Skill each and one more collected the cost of ten Routine runs. No Skill had a new serious silent failure and no missed invocation was found. Step 3 closure scan: orphanScan scanned true since 2026-12-21 (155 merged PRs, 192 issues), no orphaned sessions, no suppression entries, no human-prompted or rescued closures. Filed issue 4475: log-session still leaves review-found defects out of frictions after its fix. Other repeats are counted by the Friction Ledger or already covered by an issue. No importance or role changed. PR 4476 with the notes, summaries and costs is merged."
+outcome: Inventory notes landed; the one filed issue was accepted as is; run assessment shared for a redesign
+summary: "Scheduled audit-skills run, agent-initiated. Sixteen Sonnet auditors checked one Skill each and one more collected the cost of ten Routine runs. No Skill had a new serious silent failure and no missed invocation was found. Step 3 closure scan: orphanScan scanned true since 2026-12-21 (155 merged PRs, 192 issues), no orphaned sessions, no suppression entries, no human-prompted or rescued closures. PR 4476 with the notes, summaries and costs is merged. Issue 4475, filed by the run, was later closed as not planned: the owner accepts the few review catches missing from friction lists. The owner then asked, human-instructed, for this run's assessment of wasted tokens and unhelpful instructions to reach the session redesigning audit-skills; a direct message was refused, so it went as a comment on issue 4498."
 prs:
   - "4476"
 docsRead:
@@ -87,10 +87,10 @@ skillsUsed:
     reason: (no reason given)
   - name: log-session
     reason: (no reason given)
-  - name: audit-skills
-    reason: (invoked as a slash command)
   - name: inspect-session
     reason: (no reason given)
+  - name: audit-skills
+    reason: (invoked as a slash command)
 frictions:
   - description: Ran git fetch and log in the same call that first read git-conventions.md.
     solution: Read the doc in its own call before any git command.
@@ -119,19 +119,29 @@ frictions:
   - description: check-states read ordinary prose about an open issue as claiming it closed; reworded.
     solution: Keep an issue number and another issue's state in separate sentences.
     severity: nit
-durationSec: 1262
+  - description: SendMessage to another cloud session was refused for this scheduled session's credential.
+    solution: Use a shared issue between a scheduled run and another session.
+    severity: minor
+  - description: Wrote filler waiting turns and a no-op shell command between subagent hand-backs.
+    solution: End the turn and let the completion notification wake the session.
+    severity: minor
+durationSec: 41753
 models:
-  claude-sonnet-5-6: 164
+  claude-sonnet-5-6: 192
 toolCounts:
-  Bash: 47
-  Skill: 6
+  Bash: 52
+  Skill: 8
   Agent: 21
-  Write: 3
+  Write: 4
   mcp__github__subscribe_pr_activity: 1
   PushNotification: 1
-  ReadNotifications: 2
+  ReadNotifications: 3
   mcp__Claude_Code_Remote__send_later: 1
   mcp__Claude_Code_Remote__delete_trigger: 1
+  ToolSearch: 1
+  ListAgents: 1
+  SendMessage: 1
+  mcp__Claude_Code_Remote__get_session: 1
 filesEdited:
   - layers/journal/content/current/skills/harvest.yml
   - layers/journal/content/current/skills/close-session.yml
@@ -265,6 +275,7 @@ ruleUse:
       - path: docs/agents/issue-tracker.md
       - path: layers/journal/GLOSSARY.md
       - path: .agents/skills/audit-skills/brief.md
+      - path: .agents/skills/inspect-session/SKILL.md
   - by: general-purpose
     subagent: 0
     answered: false
@@ -824,113 +835,113 @@ subagents:
     durationSec: 25
     toolCalls: 14
     modelCalls: 5
-    tokenShare: 1.5
+    tokenShare: 1.3
   - task: Check audit-docs behaviour
     model: sonnet
     durationSec: 133
     toolCalls: 24
     modelCalls: 13
-    tokenShare: 4.2
+    tokenShare: 3.8
   - task: Check audit-skills behaviour
     model: sonnet
     durationSec: 217
     toolCalls: 38
     modelCalls: 15
-    tokenShare: 5.5
+    tokenShare: 4.9
   - task: Check blog-post behaviour
     model: sonnet
     durationSec: 98
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 2.7
+    tokenShare: 2.4
   - task: Check clear-backlog behaviour
     model: sonnet
     durationSec: 135
     toolCalls: 17
     modelCalls: 12
-    tokenShare: 3.7
+    tokenShare: 3.3
   - task: Check close-session behaviour
     model: sonnet
     durationSec: 218
     toolCalls: 28
     modelCalls: 20
-    tokenShare: 5.2
+    tokenShare: 4.7
   - task: Check dependabot-sweep behaviour
     model: sonnet
     durationSec: 106
     toolCalls: 14
     modelCalls: 10
-    tokenShare: 2.5
+    tokenShare: 2.2
   - task: Check digest behaviour
     model: sonnet
     durationSec: 121
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 3.1
+    tokenShare: 2.8
   - task: Check dispatch-subagents behaviour
     model: sonnet
     durationSec: 276
     toolCalls: 27
     modelCalls: 16
-    tokenShare: 5.6
+    tokenShare: 5.1
   - task: Check frictions-to-fixes behaviour
     model: sonnet
     durationSec: 152
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 4.4
+    tokenShare: 3.9
   - task: Check glassbox-curate behaviour
     model: sonnet
     durationSec: 140
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 3.3
+    tokenShare: 2.9
   - task: Check glassbox-update behaviour
     model: sonnet
     durationSec: 142
     toolCalls: 25
     modelCalls: 20
-    tokenShare: 5.4
+    tokenShare: 4.9
   - task: Check harvest behaviour
     model: sonnet
     durationSec: 223
     toolCalls: 38
     modelCalls: 23
-    tokenShare: 6.2
+    tokenShare: 5.6
   - task: Check inspect-session behaviour
     model: sonnet
     durationSec: 149
     toolCalls: 27
     modelCalls: 16
-    tokenShare: 6.9
+    tokenShare: 6.2
   - task: Check log-session behaviour
     model: sonnet
     durationSec: 275
     toolCalls: 19
     modelCalls: 15
-    tokenShare: 4.4
+    tokenShare: 4
   - task: Check prune-trial behaviour
     model: sonnet
     durationSec: 126
     toolCalls: 17
     modelCalls: 10
-    tokenShare: 2.9
+    tokenShare: 2.6
   - task: Check visitor-loop behaviour
     model: sonnet
     durationSec: 129
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 3.5
+    tokenShare: 3.2
   - task: Standards review of Inventory diff
     durationSec: 55
     toolCalls: 12
     modelCalls: 9
-    tokenShare: 2.8
+    tokenShare: 2.5
   - task: Spec review of Inventory diff
     durationSec: 88
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 2.7
+    tokenShare: 2.5
   - task: Standards review of summary fixes
     durationSec: 4
     toolCalls: 2
@@ -940,7 +951,7 @@ subagents:
     durationSec: 26
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 1
+    tokenShare: 0.9
 gitBranch: claude/loving-tesla-w3nvdz
 entrypoint: remote_trigger
 cliVersion: 2.1.358
