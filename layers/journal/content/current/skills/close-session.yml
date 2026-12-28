@@ -12,8 +12,8 @@ watchFor:
 auditSummary:
   date: "2026-12-28"
   text: >-
-    Every session that changed code left a log, which is what it is for. A few
-    sessions ended a turn without it and needed a reminder.
+    Every session that changed code left a log, which is what it is for. A few sessions still
+    ended a turn before running it.
 observations:
   - date: "2026-11-18"
     note: "Behaviour check, 44 runs (11-15 to 11-18): all logs on main, all completed, 0 human-prompted, 0 in-review; timings fit the merges (20 PRs checked). Stale in-review log session_013zxzeRCPF7mHwN6aT8t7RQ re-closed within a minute of the last merge, so the earlier stale-log note is resolved. Two visitor-loop runs list close-session without log-session in skillsUsed (accounting gap, unverified why). Step 2 look-back still uncheckable from logs. Idea: a `lookback` tag."

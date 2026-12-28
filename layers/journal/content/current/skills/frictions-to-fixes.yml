@@ -14,8 +14,8 @@ auditSummary:
   date: "2026-12-28"
   text: >-
     It reliably turns the worst recurring problems into merged fixes or
-    questions for the owner. A fix that misses the limit for new issues can be
-    forgotten.
+    questions for the owner. Design problems are still often noticed only when
+    someone later reviews the fix.
 observations:
   - date: "2026-11-18"
     note: "Watch for: item 1 (top three rule) held in all four runs; item 2 (designed clusters end fixed, filed or noted) held on 11-17 08:21, others not checked. Runs session_013zxzeRLqFejsZTowNzt1Lt, session_013zxzeSyRCdzfotAbmBuiPp, session_013zxzeSZQpKBLnM3DK1cPRQ, session_013zxzeQgh4aLo2xMP4FzXZJ: PRs #3328-#3330, #3365-#3367, #3402, #3408-#3413 merged, no revert. \u00a75.4 simple-change test cannot pass for a generated ledger diff, 4 of 4 (#3397). Unverified: #3407 may be an owner-declined entry. Idea: scripted ledger diffs need gate plus a decisions read only."

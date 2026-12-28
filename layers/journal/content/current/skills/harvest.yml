@@ -18,8 +18,9 @@ watchFor:
 auditSummary:
   date: "2026-12-28"
   text: >-
-    It files a few well-evidenced suggestions and lately states its facts
-    correctly. It still discards some ideas after only a quick look.
+    It files a few suggestions backed by real evidence and leaves weak ones
+    out. It often discards ideas after only a quick look at what others wrote
+    about them.
 observations:
   - date: "2026-11-18"
     note: "Watch for: 1 stop reason: 11-15 and 11-16 failed (no `stopped:`, pre-c0cb58a text), 11-17 couldn't tell; 2 Seedlings exist: held (#3353, #3358, #3382, #3387, #3431-#3438 checked); 3 no whole-list read: couldn't tell; 4 duplicates: held on spot check. Runs session_013zxzeRGXYTuwyQrcDEwRpw, session_013zxzeT29epAaAQNqmHmeU4, session_013zxzeR4N3chSHqH7Po2sjW delivered, no revert. Step 2 early stop with no reason n=5. Idea: read issue-tracker.md and triage-labels.md in step 3's first read."
@@ -1271,7 +1272,8 @@ observations:
       12-27 although three issues were posted, and git-conventions was read in
       the same call as a fetch; late reads run through every recent audit. All
       logged as frictions. No issue: the Friction Ledger counts
-      dropped-without-reading, shallow passes and late reads. The 12-27 log
+      dropped-without-reading, shallow passes and late reads. Watch item
+      5 conflicting with step 3 is the owner's call. The 12-27 log
       counts only 4 Read calls, against 10 on 12-26 and 7 on 12-25, so the list
       and digest may not have been paged as steps 1 and 3 say; unverified. Grade
       stays routine. Idea: let any one test drop a cluster, cheapest first, with
