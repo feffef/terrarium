@@ -21,6 +21,11 @@ export const DIAGRAM_TOKENS: Record<string, string> = {
   edgeLabelBackground: '--diagram-edge-label-bg',
   clusterBkg: '--diagram-cluster-bg',
   clusterBorder: '--diagram-cluster-border',
+  // Mermaid computes these from a background unless set.
+  nodeTextColor: '--diagram-node-text',
+  flowchartEdgeLabelColor: '--diagram-node-text',
+  stateEdgeLabelColor: '--diagram-node-text',
+  titleColor: '--diagram-node-text',
 }
 
 // Sensible fallbacks (mermaid's own `base`-theme defaults) used when a Tenant
@@ -34,6 +39,10 @@ export const DIAGRAM_TOKEN_FALLBACKS: Record<string, string> = {
   edgeLabelBackground: '#e8e8e8',
   clusterBkg: '#ffffff',
   clusterBorder: '#aaaa33',
+  nodeTextColor: '#333333',
+  flowchartEdgeLabelColor: '#333333',
+  stateEdgeLabelColor: '#333333',
+  titleColor: '#333333',
 }
 
 /** A diagram's render font (ADR-0024). `face`, `weight` and `woff2` (a

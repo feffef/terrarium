@@ -16,7 +16,8 @@ import {
 } from '../../app/utils/mermaid.ts'
 import {
   leftoverSentinels,
-  relaxNodeLabelOverflow,
+  derivedColours,
+  exposeLabels,
   SENTINELS,
   themeSvg,
 } from '../../scripts/gate/render-mermaid.ts'
@@ -127,10 +128,10 @@ describe('themeSvg()', () => {
   })
 
   it('does not false-flag a non-sentinel hex in the #f0aX01 family', () => {
-    // #f0a901 matched the old hand-written regex but is not a live sentinel (only a
+    // #f0af01 matched the old hand-written regex but is not a live sentinel (only a
     // handful of tokens exist) — detection now keys off SENTINELS, so it's ignored.
-    expect(Object.values(SENTINELS)).not.toContain('#f0a901')
-    expect(leftoverSentinels('fill:#f0a901')).toEqual([])
+    expect(Object.values(SENTINELS)).not.toContain('#f0af01')
+    expect(leftoverSentinels('fill:#f0af01')).toEqual([])
   })
 })
 
@@ -168,29 +169,19 @@ describe('layer render fonts', () => {
   })
 })
 
-describe('relaxNodeLabelOverflow()', () => {
-  // Mermaid emits a node label as a foreignObject fixed to the build-font text
-  // width, wrapping a left-anchored `display: table-cell` div. The browser clips
-  // at that width, truncating labels under a wider display font (ADR-0024's baked
-  // geometry). The transform un-clips it and re-centres the overflow.
-  const nodeLabel =
-    '<foreignObject width="121.65625" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>Human prompt</p></span></div></foreignObject>'
-
-  it('adds overflow:visible and a centred flex wrapper to a node label', () => {
-    const out = relaxNodeLabelOverflow(nodeLabel)
-    expect(out).toContain('<foreignObject width="121.65625" height="30" style="overflow: visible;">')
-    expect(out).toContain('display: flex; align-items: center; justify-content: center;')
-    expect(out).not.toContain('display: table-cell')
+describe('derivedColours()', () => {
+  it('names a root colour mermaid computed, and passes one a token sets', () => {
+    const svg =
+      '<svg style="--_tc:var(--mermaid-titleColor,color(from var(--_cb) srgb r g b));--_nt:var(--mermaid-nodeTextColor,var(--diagram-node-text, #333333))">'
+    expect(derivedColours(svg)).toEqual(['--mermaid-titleColor'])
   })
+})
 
-  it('preserves the measured foreignObject width (geometry is untouched)', () => {
-    expect(relaxNodeLabelOverflow(nodeLabel)).toContain('width="121.65625"')
-  })
-
-  it('leaves an edge label (labelBkg / no nodeLabel span) untouched', () => {
-    const edgeLabel =
-      '<foreignObject width="48.89" height="30"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>writes</p></span></div></foreignObject>'
-    expect(relaxNodeLabelOverflow(edgeLabel)).toBe(edgeLabel)
+describe('exposeLabels()', () => {
+  it('swaps the root role="img" for one that leaves the labels readable', () => {
+    expect(exposeLabels('<svg id="a" role="img" x="1"><g role="img"/></svg>')).toBe(
+      '<svg id="a" role="graphics-document document" x="1"><g role="img"/></svg>',
+    )
   })
 })
 
