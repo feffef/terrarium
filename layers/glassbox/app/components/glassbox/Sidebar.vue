@@ -25,7 +25,8 @@ const countOf = (subject: ReturnType<typeof glassboxDirectory>[number]) =>
     <section v-if="subjects.length">
       <p class="gb-label">Subjects</p>
       <details v-for="subject in subjects" :key="subject.slug" :open="subject.slug === currentSubject">
-        <summary>
+        <!-- The link fills the row, so it is the row's one tab stop. -->
+        <summary tabindex="-1">
           <NuxtLink :to="`${base}/${subject.slug}`" :aria-current="path === `/${subject.slug}` ? 'page' : undefined">
             <span class="name">{{ subject.name }}</span>
             <span class="count" :class="{ done: countOf(subject).done }" role="img" :aria-label="countOf(subject).title" :title="countOf(subject).title">{{ countOf(subject).text }}</span>

@@ -203,7 +203,7 @@ body:has(.gb) { margin: 0; }
 @media (max-width: 640px) {
   .gb .gb-brand { grid-template-columns: 20px auto; }
   .gb .gb-brand::before { grid-row: span 2; }
-  .gb .gb-brand span { margin: 0; font-size: 12px; }
+  .gb .gb-brand span { margin: 0; font-size: 12px; text-wrap: balance; }
   .gb .gb-brand span::before { content: none; }
 }
 
@@ -224,6 +224,8 @@ body:has(.gb) { margin: 0; }
   text-wrap: balance;
 }
 @media (min-width: 1024px) {
+  /* Where date and source link don't fit beside the brand, they take a second row. */
+  .gb .gb-header { flex-wrap: wrap; row-gap: 2px; }
   .gb.gb-doc { display: grid; grid-template-columns: 272px minmax(0, 1fr); }
   .gb.gb-doc.gb-bare { grid-template-columns: minmax(0, 1fr); }
   .gb.gb-doc .gb-sidebar {

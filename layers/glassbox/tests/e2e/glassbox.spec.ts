@@ -192,6 +192,45 @@ describe('glassbox Tenant', async () => {
     })
   })
 
+  // The open phone menu covers the page, so the keyboard stays in the menu (#4467).
+  it('keeps the page behind the open phone menu inert, one tab stop per Subject row', async () => {
+    await withRendered('/t/glassbox/guide/nuxt-vue/layers', async (page) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      const menu = page.locator('button.gb-menu')
+      const inert = () => page.locator('.gb-main, .gb-skip-link').evaluateAll((els) => els.map((el) => el.hasAttribute('inert')))
+      await menu.click()
+      await expect.poll(inert).toEqual([true, true])
+      // From the close button: each Subject row is one stop, its link.
+      await page.locator('#gb-nav .close').focus()
+      await page.keyboard.press('Tab')
+      expect(await page.evaluate('document.activeElement?.matches("#gb-nav summary a")')).toBe(true)
+      await page.keyboard.press('Tab')
+      expect(await page.evaluate('document.activeElement?.tagName')).toBe('A')
+
+      // Closing hands focus back to the opener, which sits in the once-inert page.
+      await page.keyboard.press('Escape')
+      await expect.poll(inert).toEqual([false, false])
+      await expect.poll(() => menu.evaluate((el) => el === el.ownerDocument.activeElement)).toBe(true)
+
+      // Widening with the menu open turns the sidebar into a column, so nothing stays inert.
+      await menu.click()
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await expect.poll(inert).toEqual([false, false])
+    })
+  })
+
+  // A long file path in a run's heading must wrap, not widen the page (#4468).
+  it('does not scroll the workshop sideways on a phone with every run open', async () => {
+    await withRendered('/t/glassbox/workshop', async (page) => {
+      await page.setViewportSize({ width: 390, height: 800 })
+      const overflow = await page.evaluate(`(() => {
+        document.querySelectorAll('.runs details').forEach((d) => { d.open = true })
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth
+      })()`)
+      expect(overflow).toBe(0)
+    })
+  })
+
   // The workshop is a live record of one page: no Subject menu, no edition date, and a link to the guide.
   it('serves the workshop without a sidebar or edition date, linking to the guide', async () => {
     const html = await $fetch<string>('/t/glassbox/workshop')
