@@ -1,16 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeSh2iYEcjVtPgCKTQv
 startedAt: 2026-12-28T09:50:41Z
-endedAt: 2026-12-28T11:28:04Z
+endedAt: 2026-12-28T11:30:19Z
 kind: interactive
 goal: Clear the open backlog
 status: in-review
-outcome: One PR merged, two waiting for the owner's merge, two branches still being gated
-summary: "The owner ran /clear-backlog (human-instructed). Ten issues were triaged; the owner accepted every pick, approved three before/after samples and asked that clear-backlog say outright that each group gets its own branch and PR. #4475 was closed with the owner's ruling and #4435 stays on hold until /harvest has three runs. Eight issues are in five branches, built and reviewed by workflow agents. PR #4491 (#4479) merged; PRs #4492 (#4477, #4478) and #4493 (#4488) wait for a human merge; the Glass Box and margin branches are being gated."
+outcome: Two PRs merged, two open for merge, one branch still being gated
+summary: "The owner ran /clear-backlog (human-instructed). Ten issues were triaged; the owner accepted every pick, approved three before/after samples and asked that clear-backlog say outright that each group gets its own branch and PR. #4475 was closed with the owner's ruling and #4435 stays on hold until /harvest has three runs. Eight issues are in five branches, built and reviewed by workflow agents. PRs #4491 (#4479) and #4492 (#4477, #4478) merged; #4493 (#4488) has auto-merge on from the owner's account; #4494 (#4467 to #4469) waits for a human merge; the margin branch (#4470) is being gated."
 prs:
   - "4491"
   - "4492"
   - "4493"
+  - "4494"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -187,12 +188,15 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/claude-cb-body-margin, /home/user/terrarium/.claude/worktrees/claude-cb-glassbox-header-menu-workshop"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 5842
+  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/claude-cb-body-margin"
+    solution: Push each, or remove it if its work is meant to be dropped.
+    severity: minor
+durationSec: 5978
 models:
-  claude-sonnet-5-6: 213
+  claude-sonnet-5-6: 246
 toolCounts:
-  Bash: 72
-  Skill: 5
+  Bash: 80
+  Skill: 6
   Workflow: 4
   Read: 10
   Agent: 1
@@ -200,9 +204,10 @@ toolCounts:
   PushNotification: 2
   SendUserFile: 1
   SendMessage: 17
-  mcp__claude-code-remote__subscribe_pr_activity: 3
-  ReadNotifications: 1
-  Write: 5
+  mcp__claude-code-remote__subscribe_pr_activity: 4
+  ReadNotifications: 6
+  Write: 8
+  mcp__claude-code-remote__send_later: 1
 filesEdited:
   - layers/atlas/tests/e2e/atlas.spec.ts
   - layers/midden/tests/e2e/midden.spec.ts
@@ -1517,21 +1522,21 @@ subagents:
     durationSec: 552
     toolCalls: 30
     modelCalls: 26
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: build claude/cb-body-margin
     model: claude-sonnet-5-6
     durationSec: 1302
     toolCalls: 80
     modelCalls: 28
-    tokenShare: 5.1
+    tokenShare: 4.8
   - type: general-purpose
     task: Standards claude/cb-clear-backlog-skill r1
     model: claude-sonnet-5-6
     durationSec: 948
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Standards claude/cb-body-margin r1
     model: claude-sonnet-5-6
@@ -1545,13 +1550,13 @@ subagents:
     durationSec: 1246
     toolCalls: 9
     modelCalls: 9
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: build claude/cb-glassbox-header-menu-workshop
     model: claude-sonnet-5-6
-    durationSec: 1145
-    toolCalls: 87
-    modelCalls: 25
+    durationSec: 1435
+    toolCalls: 90
+    modelCalls: 27
     tokenShare: 4.7
   - type: general-purpose
     task: build claude/cb-old-safari-underlines
@@ -1559,7 +1564,7 @@ subagents:
     durationSec: 1255
     toolCalls: 88
     modelCalls: 33
-    tokenShare: 4.8
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
@@ -1573,42 +1578,42 @@ subagents:
     durationSec: 949
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: build claude/cb-public-repo-reads
     model: claude-sonnet-5-6
     durationSec: 989
     toolCalls: 42
     modelCalls: 17
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: build claude/cb-clear-backlog-skill
     model: claude-sonnet-5-6
     durationSec: 1253
     toolCalls: 99
     modelCalls: 27
-    tokenShare: 4.5
+    tokenShare: 4.3
   - type: general-purpose
     task: Spec claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
     durationSec: 1132
     toolCalls: 12
     modelCalls: 9
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Both claude/cb-public-repo-reads r1
     model: claude-sonnet-5-6
     durationSec: 926
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: workflow-subagent
     task: build claude/cb-body-margin
     model: claude-sonnet-5-6
     durationSec: 419
     toolCalls: 57
     modelCalls: 21
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: workflow-subagent
     task: Standards claude/cb-clear-backlog-skill r1
     model: claude-sonnet-5-6
@@ -1636,14 +1641,14 @@ subagents:
     durationSec: 340
     toolCalls: 64
     modelCalls: 18
-    tokenShare: 2.7
+    tokenShare: 2.5
   - type: workflow-subagent
     task: build claude/cb-old-safari-underlines
     model: claude-sonnet-5-6
     durationSec: 416
     toolCalls: 74
     modelCalls: 26
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: Standards claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
@@ -1664,21 +1669,21 @@ subagents:
     durationSec: 70
     toolCalls: 28
     modelCalls: 10
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: workflow-subagent
     task: build claude/cb-clear-backlog-skill
     model: claude-sonnet-5-6
     durationSec: 206
     toolCalls: 72
     modelCalls: 16
-    tokenShare: 2.3
+    tokenShare: 2.1
   - type: workflow-subagent
     task: Spec claude/cb-glassbox-header-menu-workshop r1
     model: claude-sonnet-5-6
     durationSec: 43
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: Standards claude/cb-old-safari-underlines r1
     model: claude-sonnet-5-6
@@ -1706,7 +1711,7 @@ subagents:
     durationSec: 33
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Standards claude/cb-body-margin r2
     model: claude-sonnet-5-6
@@ -1720,7 +1725,7 @@ subagents:
     durationSec: 31
     toolCalls: 10
     modelCalls: 5
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: workflow-subagent
     task: Spec claude/cb-clear-backlog-skill r2
     model: claude-sonnet-5-6
@@ -1741,49 +1746,49 @@ subagents:
     durationSec: 245
     toolCalls: 37
     modelCalls: 20
-    tokenShare: 3.1
+    tokenShare: 2.9
   - type: workflow-subagent
     task: "triage #4469"
     model: claude-sonnet-5-6
     durationSec: 257
     toolCalls: 25
     modelCalls: 14
-    tokenShare: 2
+    tokenShare: 1.9
   - type: workflow-subagent
     task: "triage #4477"
     model: claude-sonnet-5-6
     durationSec: 318
     toolCalls: 56
     modelCalls: 32
-    tokenShare: 5.4
+    tokenShare: 5.1
   - type: workflow-subagent
     task: "triage #4488"
     model: claude-sonnet-5-6
     durationSec: 268
     toolCalls: 35
     modelCalls: 20
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: "triage #4467"
     model: claude-sonnet-5-6
     durationSec: 357
     toolCalls: 28
     modelCalls: 16
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: workflow-subagent
     task: "triage #4470"
     model: claude-sonnet-5-6
     durationSec: 281
     toolCalls: 29
     modelCalls: 16
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: workflow-subagent
     task: "triage #4475"
     model: claude-sonnet-5-6
     durationSec: 199
     toolCalls: 29
     modelCalls: 12
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: "triage #4435"
     model: claude-sonnet-5-6
@@ -1797,7 +1802,7 @@ subagents:
     durationSec: 435
     toolCalls: 33
     modelCalls: 16
-    tokenShare: 2.8
+    tokenShare: 2.7
 gitBranch: claude/modest-noether-u9865j
 entrypoint: remote_mobile
 cliVersion: 2.1.358
