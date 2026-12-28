@@ -1,14 +1,17 @@
 schemaVersion: 1
 session: session_013zxzeRRTomZnP1vYKYdcV9
 startedAt: 2026-12-28T11:17:32Z
-endedAt: 2026-12-28T11:49:19Z
+endedAt: 2026-12-28T12:01:50Z
 kind: interactive
-goal: Try the mermaid 13 major upgrade on a branch without regressions
-status: completed
-outcome: Branch pushed and font rendering checked in three engines; no PR yet, the owner decides
-summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, make the adjustments, show the biggest render differences and give pros and cons. Mermaid 13 ignores two old config keys, computes text colours from backgrounds, marks the SVG as an image, draws right-angled edges and draws labels as SVG text. The render script now handles each. The owner then accepted the swapped branches and bordered labels and asked for proof that fonts render in browsers as shown: Chromium, Firefox and WebKitGTK load the web font and keep every label in its box. An end-to-end check for that was added (agent-initiated, within that ask). Real Safari and Windows were not tested. Issue #4428 had been parked to stay on 12.4.1; that decision is still the owner's."
-prs: []
+goal: Upgrade mermaid to version 13 without regressions
+status: in-review
+outcome: PR 4497 open and waiting for CI, then a human merge
+summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, show the biggest render differences with pros and cons, check that fonts render in browsers as shown, then open the PR. The owner accepted swapped branches and bordered edge labels. The render script now handles ignored config, computed text colours, the SVG role and curved edges. Chromium, Firefox and WebKitGTK load the web font and keep labels in their boxes. Review found more diagram types with unthemed colours and a label guard that would fail non-flowcharts; both were fixed. An end-to-end label guard was agent-initiated within the font ask. The full gate passed on the PR head. Real Safari and Windows are untested."
+prs:
+  - "4497"
 docsRead:
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/adr/0024-build-time-mermaid-prerender.md
@@ -19,11 +22,23 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/verifying-ui-changes.md
     reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/owner-decisions.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
 skillsUsed:
   - name: close-session
     reason: session end
   - name: log-session
     reason: session log
+  - name: code-review
+    reason: three rounds before the PR
+  - name: dispatch-subagents
+    reason: read before reviewer briefs
 frictions:
   - description: Edited a Glass Box page sentence without reading the Tenant glossary or owner-decisions (rules glassbox-content, tenant-glossary).
     solution: Read both before any edit under layers/glassbox, even a one-sentence fact fix.
@@ -31,35 +46,54 @@ frictions:
   - description: First gh api call ran before reading github-integration.md, against CLAUDE.md's read-before-GitHub rule.
     solution: Read the doc before the first GitHub call, not after the rule hint.
     severity: nit
-durationSec: 1906
+  - description: "Review found defects in my work: unthemed colours for ER and other diagrams, a guard failing non-flowcharts, a garbled lesson sentence."
+    solution: Probe every diagram type and reread edited sentences before review.
+    severity: minor
+  - description: Three review rounds of two fresh agents each, about 600k subagent tokens, mostly for tiny follow-up diffs.
+    solution: For a follow-up of a few lines, let pr-workflow allow one combined reviewer.
+    severity: moderate
+  - description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
+    solution: Read dispatch-subagents first and paste the printed review args whole.
+    severity: nit
+durationSec: 2658
 models:
-  claude-sonnet-5-6: 165
+  claude-sonnet-5-6: 227
 toolCounts:
-  Bash: 63
-  Read: 7
+  Bash: 80
+  Read: 8
   SendUserFile: 2
-  Skill: 2
+  Skill: 7
   Edit: 1
+  Agent: 8
+  Write: 1
+  mcp__claude-code-remote__subscribe_pr_activity: 1
 filesEdited:
   - tests/e2e/smoke.spec.ts
+  - app/components/MermaidDiagram.vue
+  - app/utils/svg.ts
+  - layers/glassbox/content/guide/pages/web-standards/20.svg.md
+  - app/utils/mermaid.ts
+  - layers/glassbox/content/guide/pages/nuxt-content/60.mermaid-pre-rendering.md
+  - tests/unit/mermaid-render.spec.ts
   - app/assets/mermaid/60133119c3475931.svg
   - app/assets/mermaid/712dae8896bd2b6c.svg
   - app/assets/mermaid/77acf22eae3dfc68.svg
   - app/assets/mermaid/aeb25335a07e4981.svg
   - app/assets/mermaid/cdaff053e5b5823b.svg
   - app/assets/mermaid/e0f5c18483f9739a.svg
-  - app/utils/mermaid.ts
-  - app/utils/svg.ts
-  - layers/glassbox/content/guide/pages/nuxt-content/60.mermaid-pre-rendering.md
   - package.json
   - pnpm-lock.yaml
   - scripts/gate/render-mermaid.ts
-  - tests/unit/mermaid-render.spec.ts
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0024.md
+docsReadBySubagents:
+  - .agents/skills/glassbox-lesson/writing-pages.md
+  - layers/glassbox/GLOSSARY.md
 ruleUse:
   - by: main
     answered: true
@@ -79,7 +113,8 @@ ruleUse:
       - rule: .claude/rules/adr-0018.md
         via: hint
       - rule: .claude/rules/adr-0027.md
-        via: hint
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
       - rule: .claude/rules/adr-0028.md
         via: hint
       - rule: .claude/rules/tenant-layers.md
@@ -104,19 +139,22 @@ ruleUse:
         via: hint
       - rule: .claude/rules/mermaid-lanes.md
         via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
-        why: ran gate:scoped; major bump stays human-merged
+        why: reviewed, gated, left merge to human
       - path: .claude/rules/adr-0009.md
         value: duplicate
         why: "skill: close-session says it"
       - path: .claude/rules/adr-0003.md
         value: steered
-        why: pushed branch, held PR while unconfirmed
+        why: opened the PR after review and gate
       - path: .claude/rules/adr-0017.md
-        value: confirmed
-        why: "agreed: commit trailer checked"
+        value: steered
+        why: headed PR body and comment
       - path: .claude/rules/adr-0001.md
         value: unrelated
       - path: .claude/rules/adr-0004-human-merge.md
@@ -157,6 +195,203 @@ ruleUse:
         value: unrelated
       - path: docs/agents/verifying-ui-changes.md
       - path: docs/adr/0024-build-time-mermaid-prerender.md
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0007.md
+        via: hint
+      - rule: .claude/rules/adr-0024.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0007.md
+        via: hint
+      - rule: .claude/rules/adr-0024.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/web-standards/20.svg.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0024.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0007.md
+        via: hint
+    reported: []
+subagents:
+  - task: Standards review of mermaid 13
+    denied: true
+  - task: Spec review of mermaid 13
+    denied: true
+  - task: Standards review of mermaid 13
+    durationSec: 43
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 5
+  - task: Spec review of mermaid 13
+    durationSec: 93
+    toolCalls: 14
+    modelCalls: 11
+    tokenShare: 8.3
+  - task: Standards review of fix commit
+    durationSec: 195
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 2.8
+  - task: Spec review of fix commit
+    durationSec: 234
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 3.4
+  - task: Standards review of last fix
+    durationSec: 345
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.2
+  - task: Spec review of last fix
+    durationSec: 367
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 2.7
 gitBranch: claude/peaceful-galileo-7j2gwd
 entrypoint: remote_mobile
 cliVersion: 2.1.358
