@@ -44,9 +44,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Claims to check
 
-A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
-
-- *Cloud sessions* (`agents/30.cloud-sessions.md`): that the environment's setup script can stand in for a project settings file's hooks and permission rules. The docs offer it for installing a project thread's dependencies; none read says it covers permissions.
+None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
 ### Soft decisions
 
