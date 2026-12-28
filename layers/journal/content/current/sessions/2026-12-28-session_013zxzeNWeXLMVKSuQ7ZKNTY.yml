@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeNWeXLMVKSuQ7ZKNTY
 startedAt: 2026-12-28T02:07:00Z
-endedAt: 2026-12-28T02:27:45Z
+endedAt: 2026-12-28T02:35:44Z
 kind: autonomous
 goal: Scheduled Frictions to Fixes run
-status: in-review
-outcome: Ledger and doc-fix PRs merged, closing ledger PR pending
-summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal) and dropped one rewrite pick with a note. The ledger PR #4480 and the doc-fix PR #4481 (Glass Box Why-bullet cap, log-session output rule placement) are merged. Still open: the closing ledger PR that records the two fixes."
+status: completed
+outcome: Three PRs merged and three issues filed
+summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal, an owner decision) and dropped one rewrite pick with a note. Merged: the ledger PR #4480, the doc-fix PR #4481 (Glass Box Why-bullet cap, log-session output rule placement) and the closing ledger PR #4482. Whether the two doc fixes work will show in later sessions."
 prs:
   - "4480"
   - "4481"
+  - "4482"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -87,18 +88,20 @@ frictions:
   - description: Survey brief 2.2 does not say what to do with a once-seen minor Friction matching no entry.
     solution: State it in survey-brief.md once its Prune Trial ends.
     severity: nit
-durationSec: 1245
+durationSec: 1724
 models:
-  claude-sonnet-5-6: 137
+  claude-sonnet-5-6: 158
 toolCounts:
-  Skill: 6
-  Bash: 55
+  Skill: 8
+  Bash: 61
   Agent: 5
   Read: 2
-  Write: 6
-  mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 2
+  Write: 9
+  mcp__github__subscribe_pr_activity: 3
+  ReadNotifications: 3
   mcp__Claude_Code_Remote__send_later: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
+  PushNotification: 1
 filesEdited:
   - .agents/skills/glassbox-lesson/writing-pages.md
   - .agents/skills/log-session/SKILL.md
@@ -409,34 +412,34 @@ subagents:
     durationSec: 360
     toolCalls: 28
     modelCalls: 20
-    tokenShare: 20.8
+    tokenShare: 19.2
   - type: general-purpose
     task: Design friction fixes
     durationSec: 176
     toolCalls: 27
     modelCalls: 16
-    tokenShare: 13.1
+    tokenShare: 12.1
   - type: general-purpose
     task: Build two doc fixes
     model: sonnet
     durationSec: 422
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 7.4
+    tokenShare: 6.8
   - type: general-purpose
     task: Standards review of doc diff
     model: sonnet
     durationSec: 468
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 5.4
+    tokenShare: 4.9
   - type: general-purpose
     task: Spec review of doc diff
     model: sonnet
     durationSec: 460
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.6
+    tokenShare: 4.2
 gitBranch: claude/eager-ptolemy-9tgr95
 entrypoint: remote_trigger
 cliVersion: 2.1.358
