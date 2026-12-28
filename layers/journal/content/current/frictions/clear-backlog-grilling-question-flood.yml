@@ -1,9 +1,12 @@
 name: clear-backlog-grilling-question-flood
 surface: safe
 summary: Clear-backlog put so many questions to the owner that they refused to answer and had an agent sort out which ones needed them.
-cause: "clear-backlog SKILL.md section 2 puts each issue's key question and follow-ups into one grilling list with no filter for what only the owner can decide, so a large backlog yields dozens of questions (31 for 14 issues). Signals: 'refused to answer', 'N questions', 'decide what needs input'."
-status: tracked
-ref: "Issue #4446"
+cause: "clear-backlog SKILL.md section 2 puts each issue's key question and follow-ups into one grilling list with no filter for what only the owner can decide, so a large backlog yields dozens of questions (31 for 14 issues). Signals: 'refused to answer', 'N questions', 'decide what needs input'. PR #4459 (2026-12-27) has section 2 ask a question only where the pick is in real doubt, or for a visible change, and list the other picks for one joint yes."
+status: open
+fixes:
+  - pr: 4459
+    date: "2026-12-27"
+    summary: "clear-backlog asks the owner only where the pick is in real doubt; other picks get one joint yes."
 occurrences:
   - session: session_013zxzeNwGcPRbRTCvKFaBqB
     date: "2026-12-26"

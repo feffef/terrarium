@@ -48,3 +48,8 @@ occurrences:
     severity: minor
     description: "Chained git add with commit, and test runs with commit and push, against git-conventions' Keep git apart rule"
     solution: "Run each state-changing git command in its own call, after reading the test result"
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: minor
+    description: "Chained a git commit after a failing test with ';' against git-conventions, so a test-failing page was committed once."
+    solution: "Read the test's result in its own call before committing."

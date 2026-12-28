@@ -40,3 +40,8 @@ occurrences:
     severity: nit
     description: "check-states read '23 merged and #4417' as calling #4417 merged, and regeneration brought the flagged sentence back once."
     solution: "Put wording fixes in the draft source, not in the generated entry."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "check-states read ordinary prose about an open issue as claiming it closed; reworded."
+    solution: "Keep an issue number and another issue's state in separate sentences."

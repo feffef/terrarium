@@ -478,3 +478,33 @@ occurrences:
     severity: nit
     description: "Ran git and gh api before reading git-conventions.md and github-integration.md; the hooks pointed to them afterwards."
     solution: "Read both at the start of a scheduled run."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "Main session and survey agent ran git before reading git-conventions.md, against CLAUDE.md."
+    solution: "Read the doc as the run's first step."
+  - session: session_013zxzeQQ3D9v7bsstCNtDMX
+    date: "2026-12-27"
+    severity: nit
+    description: "Chained three GitHub searches in one call before reading github-integration.md, which says to run a search alone."
+    solution: "Read the doc before the first gh call."
+  - session: session_013zxzeNvBN2DxvTu4BdeaCj
+    date: "2026-12-27"
+    severity: nit
+    description: "Listed issues with gh api before reading github-integration.md; a hook prompted the read."
+    solution: "Read the doc before the first gh call, as CLAUDE.md says."
+  - session: session_013zxzeSWPzSyjZbix2Y6ZSn
+    date: "2026-12-27"
+    severity: nit
+    description: "Ran git fetch in the same call that first read git-conventions.md, against CLAUDE.md's read-first rule; no harm."
+    solution: "Read the doc in its own call before any git command beyond the read-only list."
+  - session: session_013zxzeSbECgrTJrEM7eQbuD
+    date: "2026-12-27"
+    severity: minor
+    description: "Made gh api reads and posted three issues without ever reading docs/agents/github-integration.md, against CLAUDE.md; posts landed correctly."
+    solution: "harvest step 5 names that doc beside issue-tracker.md."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git fetch and log in the same call that first read git-conventions.md."
+    solution: "Read the doc in its own call before any git command."

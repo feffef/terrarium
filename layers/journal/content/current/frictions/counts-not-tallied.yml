@@ -2,7 +2,7 @@ name: counts-not-tallied
 summary: >-
   Agents stated counts in PR bodies, issues, chat, briefs and notifications without counting, and had to correct them.
 cause: >-
-  A number (verdict counts, line totals, items in a list, running agents) is written from an estimate, memory or a report not yet final, in a GitHub body, a chat reply, a subagent brief or a notification, instead of being tallied from every item. Signals: "about N", a corrected count, "without counting", "without tallying", "from memory".
+  A number (verdict counts, line totals, items in a list, running agents) is written from an estimate, memory or a report not yet final, in a GitHub body, a chat reply, a subagent brief or a notification, instead of being tallied from every item. Signals: "about N", a corrected count, "without counting", "without tallying", "from memory". On 2026-12-26 (PKPN) a count reported to the owner came from an unchecked back-test script that compared the wrong one of two same-day fixes.
 surface: safe
 status: accepted
 acceptedSeverity: moderate
@@ -44,3 +44,13 @@ occurrences:
     severity: minor
     description: "First rewrite dropped details (error strings, review trigger, list_issues alternative) and a hand-counted line delta went stale; both caught by code-review and cost a follow-up commit, a second review round and gate wait."
     solution: "Diff old and new for dropped details before the first review, and take the line delta from numstat only after the last edit."
+  - session: session_013zxzePKPNmXTaq33BMiLwZ
+    date: "2026-12-26"
+    severity: minor
+    description: "My back-test script compared against the wrong one of two fixes merged on the same day, misclassifying two of 45 issues; a subagent caught it after I had reported the count to the owner."
+    solution: "Reuse regressionCheck from prune-friction-ledger.ts, which orders fixes by merge time, instead of a hand-written copy."
+  - session: session_013zxzeNXCFh2pLwVKg4TPyP
+    date: "2026-12-27"
+    severity: minor
+    description: "Review found the reply said 'four days earlier' for runs three days apart, and it called 24 a whole run's count when it was one round."
+    solution: "Compute each relative time and count from the source before the first review."

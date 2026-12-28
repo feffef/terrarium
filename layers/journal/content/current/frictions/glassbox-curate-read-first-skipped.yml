@@ -27,3 +27,8 @@ occurrences:
     severity: nit
     description: "Skipped step 1's guide index file reads (three 40KB files) because step 2 found nothing to pick; the Skill says never skip them."
     solution: "Let step 1 say the index read is owed only when a focus exists."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: minor
+    description: "Second run's focus Subject was read only after writing, when the new page's folder was known; pagesRead was added late."
+    solution: "For a new Lesson, read the Subject it will join before briefing the writer."

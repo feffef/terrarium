@@ -432,3 +432,38 @@ occurrences:
     severity: nit
     description: "Provenance guard refused an issue body passed through a shell variable path."
     solution: "Use a literal absolute path for -F body=@."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: minor
+    description: "Provenance guard denied two of my gh api calls: a shell-variable body path, then a body file written in the same command."
+    solution: "Write the body with the Write tool, then pass a literal absolute path."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: nit
+    description: "The provenance guard blocked posting the verdict because the same command wrote the body file, a documented trap."
+    solution: "Write the body with the Write tool first, then run gh api alone, as github-integration.md says."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "PR body file written in the same command as gh api was blocked by the provenance guard."
+    solution: "github-integration.md already says so; write the body in an earlier call."
+  - session: session_013zxzeNXCFh2pLwVKg4TPyP
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard refused a PR body passed as -F body=@$S/file; the path must be literal."
+    solution: "github-integration.md already says so; type the absolute path."
+  - session: session_013zxzeNvBN2DxvTu4BdeaCj
+    date: "2026-12-27"
+    severity: nit
+    description: "Wrote the PR body file in the same command as gh api, so the provenance guard blocked the call."
+    solution: "Write the body with the Write tool first, as github-integration.md says."
+  - session: session_013zxzeSWPzSyjZbix2Y6ZSn
+    date: "2026-12-27"
+    severity: nit
+    description: "Provenance guard blocked one call that posted four issues with variable body paths, which the GitHub doc already forbids."
+    solution: "Write the body files first, then one literal gh api call per issue (docs/agents/github-integration.md)."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "Provenance guard refused the PR body written in the same command as gh api."
+    solution: "Write the body with the Write tool first."

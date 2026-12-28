@@ -17,3 +17,13 @@ occurrences:
     severity: nit
     description: "A precision fix I made by hand pushed a Why bullet past its word limit; the page test failed and it was reverted."
     solution: "Run the page spec after any hand edit to a Why bullet, before committing."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: minor
+    description: "Claim corrections broke the Why-bullet word cap twice; one surfaced in tests, two more only in review."
+    solution: "Run the glassbox-pages spec after every wording fix, before committing."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "Stdin Why bullet exceeded its own-word limit three times in a row; each try cost a test run."
+    solution: "page-checks could print the own-word count for a bullet on demand."

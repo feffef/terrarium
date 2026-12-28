@@ -58,3 +58,8 @@ occurrences:
     severity: minor
     description: "My survey brief rewrite dropped a screening rule and two reasons; review caught them, costing a second probe and review."
     solution: "Diff a rewrite line by line against the old text before the first probe."
+  - session: session_013zxzeNvBN2DxvTu4BdeaCj
+    date: "2026-12-27"
+    severity: moderate
+    description: "My plain rewrite of blog-post changed some wording's force and missed a second stale section name; review caught both."
+    solution: "Diff sentence by sentence and grep the old section names before probing."

@@ -154,3 +154,8 @@ occurrences:
     severity: nit
     description: "The code-review call was first made without the head sha the printed args held; a guard blocked it."
     solution: "Paste verdict-line's printed args whole, as the guard says."
+  - session: session_013zxzeSnVs4ZvZnLezo6bWK
+    date: "2026-12-28"
+    severity: nit
+    description: "Called code-review with the fixed point only, not the printed args with the head sha; the guard blocked it."
+    solution: "Paste the printed review-call args whole."

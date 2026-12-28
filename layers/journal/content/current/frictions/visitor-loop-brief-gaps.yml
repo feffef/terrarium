@@ -86,3 +86,8 @@ occurrences:
     severity: nit
     description: "Visitor brief permits git log without naming git-conventions.md, so a visitor ran git log before reading it."
     solution: "Name the doc in the git line of .agents/skills/visitor-loop/visitor-brief.md."
+  - session: session_013zxzeSWPzSyjZbix2Y6ZSn
+    date: "2026-12-27"
+    severity: minor
+    description: "Visitor retro: the blind visitor's context already held CLAUDE.md and the glossaries, so the visit was not blind."
+    solution: ".agents/skills/visitor-loop/visitor-brief.md: tell the blind visitor to disregard repo context, or dispatch it without that context."

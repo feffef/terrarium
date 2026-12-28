@@ -96,3 +96,18 @@ occurrences:
     severity: nit
     description: "Started pnpm gate:scoped while code-review was still running on the back-test follow-up; review findings then changed the files, so that gate run was stopped and thrown away."
     solution: "Start the gate only once review is clean, as docs/agents/pr-workflow.md orders the steps."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "Stopped a running gate to fix two review nits, then ran it again."
+    solution: "Wait for every review before starting the gate."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: moderate
+    description: "Edited pages while gate:scoped ran, so two gate runs had to be stopped and repeated."
+    solution: "Collect review findings and commit fixes before starting the gate, not beside the review."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: minor
+    description: "Sent one branch's gate before its round-two findings were fixed, so it was gated twice."
+    solution: "Gate a branch only once its latest round has no open findings."

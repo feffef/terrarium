@@ -1,9 +1,12 @@
 name: glassbox-lesson-rejected-after-build
 surface: safe
 summary: A whole lesson was written, checked and reviewed before the owner closed it as not interesting or relevant.
-cause: "A glassbox-curate run takes a gap that needs a new Lesson and runs the whole write, check and review cycle before the owner is asked whether the topic is wanted (rule 6 only holds the PR for their merge). Signals: 'closed as not interesting or relevant', a new Lesson PR closed unmerged, a gap only one Tenant uses."
-status: tracked
-ref: "Issue #4447"
+cause: "A glassbox-curate run takes a gap that needs a new Lesson and runs the whole write, check and review cycle before the owner is asked whether the topic is wanted (rule 6 only holds the PR for their merge). Signals: 'closed as not interesting or relevant', a new Lesson PR closed unmerged, a gap only one Tenant uses. PR #4460 (2026-12-27) has a run hold an unasked non-central Lesson as an owner question instead of building it."
+status: open
+fixes:
+  - pr: 4460
+    date: "2026-12-27"
+    summary: "glassbox-curate no longer builds an unasked non-central Lesson; it lists it under Waiting for owner decision."
 occurrences:
   - session: session_013zxzeNwL59x6Drj341cDcG
     date: "2026-12-26"

@@ -44,3 +44,8 @@ occurrences:
     severity: minor
     description: "Survey's rewritten ledger summaries omitted required see: links and one appended occurrence did not fit its entry's summary; code review caught both."
     solution: "A check in ledger-content.spec that each summary names its related entries."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: moderate
+    description: "Review found ledger defects: two summaries not updated, a partial-fit moderate in the wrong entry, and #4445 quoting a post-fix friction."
+    solution: "After the survey, re-check each touched summary; quote an original friction dated before the latest fix."

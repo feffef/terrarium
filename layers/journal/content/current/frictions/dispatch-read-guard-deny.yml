@@ -141,3 +141,8 @@ occurrences:
     severity: minor
     description: "Sent 17 auditor dispatches before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked all of them."
     solution: "audit-skills step 2 could say to read dispatch-subagents before the first brief."
+  - session: session_013zxzeSnVs4ZvZnLezo6bWK
+    date: "2026-12-28"
+    severity: nit
+    description: "Dispatched the fact-checker before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked it."
+    solution: "The digest Skill's fact-check step could name dispatch-subagents."

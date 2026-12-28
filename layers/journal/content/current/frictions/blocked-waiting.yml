@@ -104,3 +104,18 @@ occurrences:
     severity: minor
     description: "clear-backlog says waiting turns end with no text, but the harness repeatedly reminded me to tell the user something; I also ran no-op sleep commands."
     solution: "Let section intro allow one short status line while waiting."
+  - session: session_013zxzeT59EMQchtpgrgufyC
+    date: "2026-12-27"
+    severity: nit
+    description: "ScheduleWakeup was denied outside /loop when I tried to set a fallback wait."
+    solution: "End the turn and let the task notification wake the session."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: nit
+    description: "Polled gate logs with sleep commands, against CLAUDE.md's advice to end the turn; one foreground sleep was moved to the background."
+    solution: "End the turn and wait for the builder's reply."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "Slept in foreground calls to wait for CI and gate, against the no-polling rule for subscribed PRs and background runs."
+    solution: "End the turn and let the notification wake the session."

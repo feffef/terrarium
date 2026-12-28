@@ -157,3 +157,18 @@ occurrences:
     severity: minor
     description: "Digest draft said a lesson was added that was only extended, and misplaced whose safety filter it was; fact-check caught both."
     solution: "Check added versus modified files before writing what a PR did."
+  - session: session_013zxzeSESJbfKePuGo2yqzs
+    date: "2026-12-27"
+    severity: nit
+    description: "Review found a hand-typed round publishedAt and a Why cite to a file holding no reason."
+    solution: "Writer brief should ask for publishedAt from the date command."
+  - session: session_013zxzeNXCFh2pLwVKg4TPyP
+    date: "2026-12-27"
+    severity: minor
+    description: "Review found the first draft lacked links for the old procedure and the owner's choice, and cited a log summary line for who did what."
+    solution: "Run each sentence of the winning draft against the citation reference before the first review."
+  - session: session_013zxzeSnVs4ZvZnLezo6bWK
+    date: "2026-12-28"
+    severity: minor
+    description: "Digest draft had eight wrong or overstated claims (frequency, scope, an over-general hooks claim); the fact-check caught them."
+    solution: "Read each PR body and diff before writing its sentence, not only the title and diff head."

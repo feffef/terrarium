@@ -85,3 +85,8 @@ occurrences:
     severity: minor
     description: "Verified only part of the auditors' findings against sources (audit-skills step 2); several notes say the rest rests on the auditor."
     solution: "Have each auditor return its claims as checkable commands the lead can run in one pass."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: minor
+    description: "audit-skills step 2: verified only the findings escalated, not every subagent finding against its source."
+    solution: "Verify each finding or record it as unverified in its note."

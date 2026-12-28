@@ -2,7 +2,7 @@ name: required-doc-read-truncated
 summary: >-
   Agents read a required doc through a shell pipe whose output was cut, so part of it went unread.
 cause: >-
-  A required doc (GLOSSARY, git-conventions, github-integration, issue-tracker, triage-labels, guards, …) was read through a cat, head or sed chain, often several docs in one call, and the output hit the tool's size cap or a head -N limit, so the rest was never seen; the truncation is easy to miss. Signals: "truncated at 30KB", "output went to a file", "head -300 cut it", "read only its first 2KB".
+  A required doc (GLOSSARY, git-conventions, github-integration, issue-tracker, triage-labels, guards, …) was read through a cat, head or sed chain, often several docs in one call, and the output hit the tool's size cap or a head -N limit, so the rest was never seen; the truncation is easy to miss. Signals: "truncated at 30KB", "output went to a file", "head -300 cut it", "read only its first 2KB". A grep excerpt or a diff plus first section standing in for the whole doc is the same harm (PFdf, PgTe, 2026-12-27/28).
 surface: safe
 status: accepted
 acceptedSeverity: moderate
@@ -44,3 +44,13 @@ occurrences:
     severity: minor
     description: "Ran a gh api issue search before reading github-integration.md, then read only its first 40 lines."
     solution: "Read the doc whole before the first gh call, as CLAUDE.md says."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: minor
+    description: "Did not read github-integration.md whole before opening the PR; saw only its diff and first section (CLAUDE.md, before your first GitHub operation)."
+    solution: "Read the doc whole before the first gh api call."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: nit
+    description: "Read only a grep excerpt of triage-labels.md before filing issue 4475, not the doc."
+    solution: "Read the doc whole, as CLAUDE.md asks before filing."

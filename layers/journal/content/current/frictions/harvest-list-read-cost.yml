@@ -70,3 +70,8 @@ occurrences:
     severity: minor
     description: "Reading the 108-line list and 665-line digest in pages cost about 60,000 tokens before any cluster was checked."
     solution: "Already held by Ledger entry harvest-list-read-cost."
+  - session: session_013zxzeSbECgrTJrEM7eQbuD
+    date: "2026-12-27"
+    severity: minor
+    description: "harvest block printed the whole source session (all 40 ideas) on stderr for each of three clusters from one session, several thousand tokens repeated."
+    solution: "harvest block: omit the ideas and learnings lists from stderr, or print each session once per call for many clusters."
