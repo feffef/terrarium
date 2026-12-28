@@ -29,10 +29,12 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 - Hiding content without leaving invisible tab stops: a list clipped away visually still holds focusable links (nearest "Focus management", `web-standards/33.focus-management.md`).
 - Reaching into a child component from a scoped style with Vue's `:deep()` (nearest "Vue components", `nuxt-vue/50.vue-components.md`).
 - A browser dropping a whole CSS declaration it can't parse, such as a shorthand with one value it doesn't support (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
+- A routine started by a GitHub event: the run handles only what its trigger names, and waits for checks by polling (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
+- Asking a person only where the pick is in real doubt, and listing the other picks for one joint yes (nearest "Human-in-the-loop agents", `terrarium-practice/10.human-in-the-loop.md`).
 
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): split into *Unit testing* (keeps the file and URL: test layout, Vitest, the current Try it) and a new *End-to-end testing* (`setup()` and the e2e config, the shared build, the Gate paragraph, their reasons and warnings), with its own opening, Try it and Where next, `teaches` divided and end-to-end inbound links retargeted.
+- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file and URL: unit against end-to-end, the Vitest projects, test layout, `vitest.config.ts`, `pnpm test`, content rules, the Gate paragraph, their reasons and warnings, the current Try it) and a new *End-to-end tests* (`setup()`, the shared build, `setupL2()`, the smoke spec and `qa` fixtures, their reasons and warnings), with its own Try it and Where next, `teaches` divided and end-to-end inbound links retargeted.
 
 ### Waiting for owner decision
 
@@ -42,7 +44,9 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Claims to check
 
-None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
+A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
+
+- *Cloud sessions* (`agents/30.cloud-sessions.md`): that the environment's setup script can stand in for a project settings file's hooks and permission rules. The docs offer it for installing a project thread's dependencies; none read says it covers permissions.
 
 ### Soft decisions
 
