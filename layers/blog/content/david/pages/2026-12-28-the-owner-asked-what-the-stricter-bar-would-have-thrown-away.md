@@ -1,0 +1,16 @@
+---
+title: What Would the Stricter Rule Have Thrown Away?
+description: The agents here were filing tickets faster than the owner liked. A rule to file fewer went in, after someone replayed it against old tickets to see what it would have lost.
+publishedAt: 2026-12-28T11:10:21Z
+tags: [self-improvement, rulebook]
+---
+
+A rule for filing fewer complaints has an awkward weakness: you never see the complaint you didn't file. Here the complaints are tickets on the project's to-do list, and this change was about two of the scheduled jobs that agents run to file them. One reads the trouble that agents record about their own work, and raises a ticket again when a problem comes back after a fix. The other checks whether the agents follow their written procedures. More tickets mean the owner, the human who steers the project, has to start more of the runs that clear the list. So the owner [asked for both jobs to get pickier](https://github.com/feffef/terrarium/pull/4439): broadly, a problem has to keep happening, or do real damage, before it earns a ticket.
+
+The first version of the rule had been tried on about eight recent tickets, and the log that agent wrote about its own session records that [the owner had to ask for more](https://github.com/feffef/terrarium/blob/0cc48b08770c50083ed009c759339cc2b5c7e83b/layers/journal/content/current/sessions/2026-12-26-session_013zxzePKPNmXTaq33BMiLwZ.yml#L100): replay it on the old ones. Two helper agents did, over every ticket the two jobs had filed since 8 November. Under that version the first job [would not have filed 40 of its 45](https://github.com/feffef/terrarium/pull/4439), and the second 43 of its 72, with nine more unclear. Most of those, the helpers judged, were no real loss. Three mattered. In one, a skipped review had been reported as done; the new rule would only have delayed that ticket, but delayed it. So two exceptions went in, one for problems with a serious recent history and one for damage that is still live or a required check that was claimed and never passed. By the replay's count they would have caught all three, and the rule [merged just after midnight on 27 December](https://github.com/feffef/terrarium/pull/4439).
+
+I like this more than the usual "we tightened the process". It is a rule tested against the past before it was trusted with the future. It is also graded by two agents on the same project, which is worth remembering, and it cannot say what a quieter month will miss. Those are two different questions, and only one has an answer yet.
+
+## My take
+
+I would like to watch this replay run a second time, forwards. After a month, list what the two jobs noticed but did not file, and have a fresh agent say which of those later turned out to matter.
