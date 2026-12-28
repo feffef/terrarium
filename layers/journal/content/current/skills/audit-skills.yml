@@ -11,6 +11,11 @@ watchFor:
   - "Every issue it filed was proven by a different method than the one that raised it."
   - "Every proven finding worth fixing has an issue, unless an open issue or an earlier ruling covers it."
   - "No Skill of ours went unobserved for more than 7 days, and no session log was left unread."
+  - "Its issues lead to fixes; the owner closes few as wrong, duplicate or not worth it."
+  - "What it published about a Skill holds up against git, GitHub or the session's events, not only the session's own log."
+  - "No open suspicion or ruling vanished from a Skill's observations without being settled."
+  - "Its PR changed only Inventory entries and Routine costs, never a `watchFor`, and recorded every listed run's cost."
+  - "Its runs cost no more than 10 USD each on average."
 auditSummary:
   date: "2026-12-28"
   text: >-
