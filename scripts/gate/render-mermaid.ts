@@ -56,29 +56,10 @@ export function themeSvg(svg: string): string {
   return out
 }
 
-// A node label's `<foreignObject>` (fixed to the build-font text width) followed
-// by its `display: table-cell` wrapper div — guarded by the trailing
-// `<span class="nodeLabel ` so it never matches an edge label (those carry a
-// `class="labelBkg"` div and a `nodeLabel`-free span).
-const NODE_LABEL_FO =
-  /<foreignObject width="([\d.]+)" height="([\d.]+)">(<div xmlns="http:\/\/www\.w3\.org\/1999\/xhtml" style=")display: table-cell(;[^"]*"><span class="nodeLabel )/g
-
-/**
- * Make node labels tolerant of display-font width variance (issue #379 follow-up).
- * Mermaid sizes each label's `<foreignObject>` to the EXACT width the build font
- * measured, and the browser clips content at that boundary — so when a reader's
- * serif resolves wider than the build container's (the baked geometry is for a
- * specific font, ADR-0024), the label truncates ("Human prompt" → "Human pron")
- * even though the node shape has 13-30px of padding around it. We let the label
- * use that padding: `overflow: visible` on the foreignObject stops the clip, and
- * a centered flex wrapper (replacing mermaid's left-anchored `table-cell`) makes
- * any overflow spill SYMMETRICALLY, keeping the text centred on the node.
- */
-export function relaxNodeLabelOverflow(svg: string): string {
-  return svg.replace(
-    NODE_LABEL_FO,
-    '<foreignObject width="$1" height="$2" style="overflow: visible;">$3display: flex; align-items: center; justify-content: center$4',
-  )
+/** Mermaid 13 marks the SVG `role="img"`, which hides its labels from screen
+ *  readers because the drawing has no accessible name. Keep them readable. */
+export function exposeLabels(svg: string): string {
+  return svg.replace(/(<svg [^>]*?)role="img"/, '$1role="graphics-document document"')
 }
 
 /** Any of this run's actual theme sentinels (SENTINELS) still present in the
@@ -88,6 +69,14 @@ export function relaxNodeLabelOverflow(svg: string): string {
  *  it never false-flags a non-sentinel hex in that family (issue #346 review). */
 export function leftoverSentinels(svg: string): string[] {
   return Object.values(SENTINELS).filter((sentinel) => sentinelPattern(sentinel).test(svg))
+}
+
+/** Colours mermaid computes from another colour, declared on the root `<svg>`.
+ *  One computed from a sentinel is no sentinel, so it would ignore the Tenant:
+ *  name its theme variable in DIAGRAM_TOKENS. */
+export function derivedColours(svg: string): string[] {
+  const root = svg.slice(0, svg.indexOf('>'))
+  return [...root.matchAll(/(--[\w-]+):var\((--mermaid-[\w-]+),color\(from/g)].map((m) => m[2]!)
 }
 
 // d3/mermaid write a sentinel as hex, sometimes upper-cased, or as `rgba()`
@@ -103,28 +92,25 @@ async function renderOne(page: import('playwright-core').Page, diagram: Diagram)
       // `mermaid` is set on the global by the UMD bundle addScriptTag injected
       // below; this callback runs in-browser, where globalThis === window.
       const mermaid = (globalThis as unknown as { mermaid: typeof import('mermaid').default }).mermaid
-      // `handDrawnSeed` pins rough.js's shape jitter to a fixed value: without it
-      // mermaid re-randomises every node's outline path per render, so two renders
-      // of the same source diverge and the `verify`/`--check` drift gate can never
-      // settle (issue #379). `look: 'classic'` keeps the straight-edged style.
-      // `layout` and `flowchart` pin mermaid 11's defaults, which mermaid 12
-      // changed (ELK, narrower wrapping) — issue #1550.
+      // `layout` and `flowchart` pin looks the repo's diagrams were drawn with,
+      // which mermaid 12 and 13 changed: layout engine, wrapping width, curves
+      // (issue #1550, #4428).
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
         themeVariables,
         securityLevel: 'strict',
-        look: 'classic',
         layout: 'dagre',
-        flowchart: { wrappingWidth: 200, minNodeWidth: 0 },
-        handDrawnSeed: 1,
+        flowchart: { wrappingWidth: 200, minNodeWidth: 0, curve: 'basis' },
       })
-      const { svg } = await mermaid.render(id, code)
+      const { svg, warnings } = await mermaid.render(id, code)
+      // An ignored config key or theme variable changes the drawing silently.
+      if (warnings.length) throw new Error(warnings.map((w) => w.message).join('; '))
       return svg
     },
     { code: diagram.source, id: `d-${diagram.key}`, themeVariables: themeVariables(diagram.font) },
   )
-  return `${relaxNodeLabelOverflow(themeSvg(raw)).trim()}\n`
+  return `${exposeLabels(themeSvg(raw)).trim()}\n`
 }
 
 async function main(): Promise<void> {
@@ -192,6 +178,13 @@ async function main(): Promise<void> {
         throw new Error(
           `render-mermaid: unrewritten theme sentinels ${leftover.join(', ')} in ${diagram.file} — ` +
             'a colour token leaked into a mermaid-derived shade; extend DIAGRAM_TOKENS handling.',
+        )
+      }
+      const derived = derivedColours(svg)
+      if (derived.length) {
+        throw new Error(
+          `render-mermaid: ${diagram.file} has colours no Tenant token sets (${derived.join(', ')}) — ` +
+            'add their theme variables to DIAGRAM_TOKENS.',
         )
       }
       const current = existsSync(outAbs) ? readFileSync(outAbs, 'utf-8') : null

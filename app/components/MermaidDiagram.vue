@@ -55,9 +55,9 @@ const width = computed(() => svg.value?.match(/max-width:\s*([\d.]+px)/)?.[1])
 </style>
 
 <!-- The default render font, Gelasio (app/utils/mermaid.ts, ADR-0024): ship the
-     face the SVG was measured in so labels don't clip under a wider fallback
+     face the SVG was measured in so labels don't spill under a wider fallback
      (issue #379). A layer with its own font serves it from its own CSS. Unscoped
-     so the @font-face is global; it only applies where the baked <style> names it. -->
+     so the @font-face is global; it only applies where a baked SVG names it. -->
 <style>
 @font-face {
   font-family: 'Gelasio';
