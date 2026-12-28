@@ -3,10 +3,10 @@ category: platform-operation
 importance: routine
 gist: Improves and extends the Glass Box guide from its memory page backlog, one reviewed PR per focus.
 role: >-
-  Improves the Glass Box guide from its memory page's backlog: one reviewed,
-  gated PR per item until nothing is left or 30 minutes pass, leaving open for
-  the owner any PR its rule 6 holds. With an instruction it researches the topic
-  and builds it. Merges on green otherwise.
+  Improves the Glass Box guide from its memory page's backlog until nothing is
+  left or 30 minutes pass; with an instruction, researches and builds that
+  instead. Either way: one reviewed, gated PR per item, merged on green unless
+  its rule 6 holds it for the owner.
 watchFor:
   - "A run that merges its PR first ran the code-review Skill and the gate, and the PR's `Reviewed:` line says what really ran."
   - "Every run used the writer, the claim checker and a fresh reader, with no step skipped because the change was small."
