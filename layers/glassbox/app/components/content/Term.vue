@@ -24,7 +24,10 @@ const entry = computed(() => terms?.value[glassboxTermId(glassboxSlotText(slots)
 button {
   all: unset;
   cursor: pointer;
-  text-decoration: underline 1px dotted var(--gb-accent);
+  text-decoration-line: underline;
+  text-decoration-color: var(--gb-accent);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 button::after {
