@@ -1,0 +1,248 @@
+schemaVersion: 1
+session: session_013zxzeSnVs4ZvZnLezo6bWK
+startedAt: 2026-12-28T00:15:39Z
+endedAt: 2026-12-28T00:25:39Z
+kind: autonomous
+goal: Write the Journal Digest for 2026-12-27 and archive aged-out content
+status: in-review
+outcome: Digest and archive sweep opened as PR 4474; gate green, merge pending
+summary: Scheduled digest run (agent-initiated under the digest Skill, no human input). Wrote the 2026-12-27 Digest, fixed eight claims the fact-check found wrong or overstated, moved the 2026-12-20 Digest to the archive, ran a two-axis review and the scoped gate, and opened PR 4474.
+prs:
+  - "4474"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/dependabot-sweep/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: digest
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: fact-check and review briefs
+  - name: code-review
+    reason: review before the PR
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Digest draft had eight wrong or overstated claims (frequency, scope, an over-general hooks claim); the fact-check caught them.
+    solution: Read each PR body and diff before writing its sentence, not only the title and diff head.
+    severity: minor
+  - description: Dispatched the fact-checker before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked it.
+    solution: The digest Skill's fact-check step could name dispatch-subagents.
+    severity: nit
+  - description: Called code-review with the fixed point only, not the printed args with the head sha; the guard blocked it.
+    solution: Paste the printed review-call args whole.
+    severity: nit
+  - description: Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first.
+    solution: The digest Skill could list the overview beside the glossary it already requires.
+    severity: nit
+durationSec: 600
+models:
+  claude-sonnet-5-6: 49
+toolCounts:
+  Bash: 19
+  Read: 1
+  Write: 1
+  Agent: 4
+  Skill: 5
+  ToolSearch: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-27.md
+  - layers/journal/content/archived/pages/digests/2026-12-20.md
+  - layers/journal/content/current/pages/digests/2026-12-20.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+docsReadBySubagents:
+  - .agents/skills/digest/SKILL.md
+  - .agents/skills/harvest/SKILL.md
+  - .agents/skills/visitor-loop/SKILL.md
+  - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+  - .agents/skills/dependabot-sweep/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-27.md
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-27.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: digest opens the PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+      - path: .claude/rules/adr-0010.md
+        value: duplicate
+        why: "skill: digest says the same"
+      - path: .claude/rules/tenant-glossary.md
+        value: duplicate
+        why: "skill: digest requires the glossary"
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0008.md
+        value: in-scope
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/pr-workflow.md
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fact-check 2026-12-27 Digest
+    model: sonnet
+    denied: true
+  - type: general-purpose
+    task: Fact-check 2026-12-27 Digest
+    model: sonnet
+    durationSec: 94
+    toolCalls: 12
+    modelCalls: 8
+    tokenShare: 25.5
+  - type: general-purpose
+    task: Standards review of Digest diff
+    model: sonnet
+    durationSec: 42
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 10.5
+  - type: general-purpose
+    task: Spec review of Digest diff
+    model: sonnet
+    durationSec: 47
+    toolCalls: 9
+    modelCalls: 5
+    tokenShare: 8.7
+gitBranch: claude/compassionate-lovelace-5eyii0
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: digest
+landedBy: Stop
