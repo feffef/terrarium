@@ -11,7 +11,7 @@ const ELEMENTS = new Set(
     + 'lineargradient radialgradient stop clippath mask filter fegaussianblur feturbulence '
     + 'fedisplacementmap fecomposite fecolormatrix fedropshadow').split(' '),
 )
-// Admitted for mermaid's HTML labels and theme (ADR-0024); mermaid 13 draws neither.
+// Admitted for mermaid's HTML labels and theme (ADR-0024); mermaid 13 draws neither (removal: follow-up to #4428).
 const HTML_ELEMENTS = new Set(['foreignobject', 'div', 'span', 'p', 'br', 'style'])
 
 const HAZARDS: [RegExp, string][] = [

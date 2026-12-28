@@ -26,6 +26,12 @@ export const DIAGRAM_TOKENS: Record<string, string> = {
   flowchartEdgeLabelColor: '--diagram-node-text',
   stateEdgeLabelColor: '--diagram-node-text',
   titleColor: '--diagram-node-text',
+  classEdgeLabelColor: '--diagram-node-text',
+  erEdgeLabelColor: '--diagram-node-text',
+  erRowOddTextColor: '--diagram-node-text',
+  requirementEdgeLabelColor: '--diagram-node-text',
+  c4EdgeLabelColor: '--diagram-node-text',
+  kanbanColumnLabel2: '--diagram-node-text',
 }
 
 // Sensible fallbacks (mermaid's own `base`-theme defaults) used when a Tenant
@@ -43,6 +49,12 @@ export const DIAGRAM_TOKEN_FALLBACKS: Record<string, string> = {
   flowchartEdgeLabelColor: '#333333',
   stateEdgeLabelColor: '#333333',
   titleColor: '#333333',
+  classEdgeLabelColor: '#333333',
+  erEdgeLabelColor: '#333333',
+  erRowOddTextColor: '#333333',
+  requirementEdgeLabelColor: '#333333',
+  c4EdgeLabelColor: '#333333',
+  kanbanColumnLabel2: '#333333',
 }
 
 /** A diagram's render font (ADR-0024). `face`, `weight` and `woff2` (a

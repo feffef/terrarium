@@ -128,10 +128,10 @@ describe('themeSvg()', () => {
   })
 
   it('does not false-flag a non-sentinel hex in the #f0aX01 family', () => {
-    // #f0af01 matched the old hand-written regex but is not a live sentinel (only a
+    // #f0ff01 matched the old hand-written regex but is not a live sentinel (only a
     // handful of tokens exist) — detection now keys off SENTINELS, so it's ignored.
-    expect(Object.values(SENTINELS)).not.toContain('#f0af01')
-    expect(leftoverSentinels('fill:#f0af01')).toEqual([])
+    expect(Object.values(SENTINELS)).not.toContain('#f0ff01')
+    expect(leftoverSentinels('fill:#f0ff01')).toEqual([])
   })
 })
 

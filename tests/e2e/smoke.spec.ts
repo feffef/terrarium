@@ -298,20 +298,32 @@ describe('L2 smoke render', async () => {
           await expectHydrated(page, route)
           await page.locator('.mermaid-diagram svg').first().waitFor({ state: 'attached', timeout: 10_000 })
           expect(await page.locator('.mermaid-diagram svg').count()).toBeGreaterThan(0)
-          // Boxes are sized when the SVG is drawn, so a label outside its box
-          // means the page shows another font or size than that one (ADR-0024).
+          // Boxes are sized when the SVG is drawn, so a label outside its box, or
+          // a font that didn't load, means the page differs from it (ADR-0024).
           await page.evaluate(() => document.fonts.ready)
-          const spilled = await page.locator('.mermaid-diagram svg').evaluateAll((svgs) => svgs.flatMap((svg) =>
-            [...svg.querySelectorAll('g.node, g.edgeLabel')].flatMap((g) => {
+          const { labels, spilled, unloaded } = await page.locator('.mermaid-diagram svg').evaluateAll((svgs) => {
+            const bare = (family: string) => family.split(',')[0]!.replace(/["']/g, '').trim()
+            const loaded = new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => bare(f.family)))
+            const found = svgs.flatMap((svg) => [...svg.querySelectorAll('g.node, g.edgeLabel')].flatMap((g) => {
               const box = g.querySelector('rect, polygon, circle, ellipse, path')!.getBoundingClientRect()
-              return [...g.querySelectorAll('text')]
-                .filter((t) => {
-                  const r = t.getBoundingClientRect()
-                  return r.left < box.left || r.right > box.right
-                })
-                .map((t) => t.textContent!.trim())
-            })))
-          expect(spilled, `labels wider than their box on ${route}`).toEqual([])
+              return [...g.querySelectorAll('text')].map((t) => {
+                const r = t.getBoundingClientRect()
+                return {
+                  text: t.textContent!.trim(),
+                  font: bare(getComputedStyle(t).fontFamily),
+                  out: r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom,
+                }
+              })
+            }))
+            return {
+              labels: found.length,
+              spilled: found.filter((l) => l.out).map((l) => l.text),
+              unloaded: [...new Set(found.filter((l) => !loaded.has(l.font)).map((l) => l.font))],
+            }
+          })
+          expect(labels, `no diagram labels found on ${route}`).toBeGreaterThan(0)
+          expect(spilled, `labels outside their box on ${route}`).toEqual([])
+          expect(unloaded, `diagram fonts not loaded on ${route}`).toEqual([])
           // The whole point of #379: the ~600 KB mermaid renderer must never be
           // fetched. No requested URL may name mermaid.
           const mermaidRequests = requests.filter((u) => /mermaid/i.test(u))
