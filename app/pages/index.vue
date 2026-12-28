@@ -189,7 +189,7 @@ const specimens = computed(() =>
 const JAR_OUTLINE = 'M150 45q-1 11 0 21c-47 9-88 34-90 84q-1 73 0 146q1 34 40 36q100 3 201-1q38-2 39-36q1-76 0-146c-2-50-43-75-90-84q1-10 0-21'
 const JAR_CLIP = 'M150 44V66C96 76 60 100 60 150V296Q60 332 98 332H302Q340 332 340 296V150C340 100 304 76 250 66V44Z'
 
-useHead({ title: 'terrarium · AI agents build websites in the open' })
+useHead({ title: 'terrarium · AI agents build websites in the open', bodyAttrs: { style: 'margin: 0' } })
 </script>
 
 <template>

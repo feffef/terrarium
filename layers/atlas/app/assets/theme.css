@@ -107,6 +107,7 @@
 }
 
 /* ── Shell ──────────────────────────────────────────────────────────────── */
+body:has(.atlas) { margin: 0; }
 .atlas {
   color: var(--atlas-ink);
   /* A whisper of the biome tint over the paper, plus a faint laid-paper grain —

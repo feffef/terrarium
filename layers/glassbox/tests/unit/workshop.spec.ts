@@ -46,6 +46,11 @@ describe('glassboxLatelyChanges', () => {
     expect(glassboxLatelyChanges(runs, 2).map((c) => c.page)).toEqual(['a/20.y', 'b/10.z'])
   })
 
+  it('skips changes to the memory page and fills the limit with older ones', () => {
+    const memory = { page: 'workshop/pages/index', what: 'a gap deleted', why: 'w' }
+    expect(glassboxLatelyChanges([{ stem: '2026-11-10T0000', changes: [memory] }, ...runs], 2).map((c) => c.page)).toEqual(['a/20.y', 'b/10.z'])
+  })
+
   it('is empty when no run changed anything', () => {
     expect(glassboxLatelyChanges([{ stem: 's', changes: [{ raw: 'x' }] }])).toEqual([])
   })

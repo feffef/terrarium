@@ -58,6 +58,12 @@ describe('L2 smoke render', async () => {
       await expectCleanHydration('/')
     })
 
+    it('leaves no body margin around the page tint (#4470)', async () => {
+      await withRendered('/', async (page) => {
+        expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe('0px')
+      })
+    })
+
     it('navigates home client-side from the server payload, without the client DB (ADR-0028)', async () => {
       const page = await createPage()
       try {

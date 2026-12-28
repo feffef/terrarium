@@ -96,7 +96,9 @@
 
 .tf-page a:where(:not(.tf-btn)), .tf-link {
   color: color-mix(in srgb, var(--tf-link) 60%, currentColor);
-  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   transition: text-decoration-color var(--tf-dur) var(--tf-ease);
 }

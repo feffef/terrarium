@@ -141,6 +141,7 @@
 }
 
 /* ── Shell ──────────────────────────────────────────────────────────────── */
+body:has(.midden) { margin: 0; }
 .midden {
   color: var(--midden-ink);
   background-color: var(--midden-paper);

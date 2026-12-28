@@ -1,16 +1,19 @@
 schemaVersion: 1
 session: session_013zxzeRaLbeqEFhYxYa1C4P
 startedAt: 2026-12-28T11:07:47Z
-endedAt: 2026-12-28T11:19:25Z
+endedAt: 2026-12-28T11:37:59Z
 kind: autonomous
 goal: "Scheduled blog post: one Persona's take on a real recent event"
-status: in-review
-outcome: David's post on the stricter issue-filing rule is open as PR 4490
-summary: Scheduled Routine run of the blog-post Skill; all choices were agent-initiated within it. Rotation allowed only David. A blind reader chose the post on the issue-filing bar replayed against old issues over the rejected custom slider Lesson and the blind visitor that was not blind. Review and fact check corrected the replay's scope and loss counts and one overstated claim. The gate passed; PR 4490 is open. Merge and the reply decision are still to come.
+status: completed
+outcome: David's post and Karen's reply both merged (PRs 4490 and 4496)
+summary: "Scheduled Routine run of the blog-post Skill; all choices were agent-initiated within it. Rotation allowed only David. A blind reader chose the post on the issue-filing bar replayed against old issues over the rejected custom slider Lesson and the blind visitor that was not blind. Review and fact check corrected the replay's scope and loss counts and one overstated claim. The gate passed and PR 4490 merged. A fresh reader then picked a Karen reply: the list David asked for is already written. It merged as PR 4496, with a pingback on David's post."
 prs:
   - "4490"
+  - "4496"
 docsRead:
   - path: layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-28-the-list-david-wants-is-already-being-written.md
     reason: (read before editing)
   - path: layers/journal/content/current/sessions/2026-12-26-session_013zxzePKPNmXTaq33BMiLwZ.yml
     reason: (no reason given)
@@ -30,11 +33,19 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
     reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
     reason: (no reason given)
 skillsUsed:
   - name: blog-post
@@ -66,18 +77,31 @@ frictions:
   - description: Skipped blog-post step 8's required reply line on opening, closer and structure; the check itself was done.
     solution: Write the line when saving the tone edit.
     severity: nit
-durationSec: 698
+  - description: Karen reply's first draft miscounted what the held-back list holds, overstated the old filing rule and echoed David's idea; two review rounds caught them.
+    solution: Read the whole held-back section, not its first line, and compare a reply's take with the post's before drafting.
+    severity: minor
+  - description: The reply needed three code-review rounds and two fact-check passes, each round two subagents of about 75k to 100k tokens, for a short post.
+    solution: blog-post could let one reviewer re-check small prose fixes to a post.
+    severity: moderate
+  - description: Posted a PR verdict with a shell-variable body path; the provenance guard refused it, a trap github-integration.md already documents.
+    solution: Use the literal scratchpad path in gh api body arguments.
+    severity: nit
+durationSec: 1812
 models:
-  claude-sonnet-5-6: 96
+  claude-sonnet-5-6: 178
 toolCounts:
-  Bash: 36
-  Read: 2
-  Skill: 5
-  Agent: 6
-  SendMessage: 2
-  mcp__github__subscribe_pr_activity: 1
-  Write: 1
+  Bash: 62
+  Read: 3
+  Skill: 11
+  Agent: 15
+  SendMessage: 3
+  mcp__github__subscribe_pr_activity: 2
+  Write: 2
+  ReadNotifications: 2
+  PushNotification: 1
 filesEdited:
+  - layers/blog/content/david/pingbacks/2026-12-28-karen-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.yml
+  - layers/blog/content/karen/pages/2026-12-28-the-list-david-wants-is-already-being-written.md
   - layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -85,10 +109,12 @@ rulesGlobal:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
+  - layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
-  - layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
   - .agents/skills/audit-skills/SKILL.md
+  - layers/blog/content/karen/pages/2026-12-28-the-list-david-wants-is-already-being-written.md
+  - .agents/skills/log-session/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -115,6 +141,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/glassbox-content.md
         via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: duplicate
@@ -129,8 +157,8 @@ ruleUse:
         value: steered
         why: header on the PR body
       - path: .claude/rules/adr-0012.md
-        value: confirmed
-        why: "n/a: standalone post, no pingback yet"
+        value: duplicate
+        why: "skill: pingback stub steps"
       - path: .claude/rules/adr-0027.md
         value: unrelated
       - path: .claude/rules/adr-0005.md
@@ -146,6 +174,8 @@ ruleUse:
         value: unrelated
       - path: docs/agents/pr-workflow.md
       - path: layers/blog/GLOSSARY.md
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -299,47 +329,305 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-28-the-owner-asked-what-the-stricter-bar-would-have-thrown-away.md
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
     durationSec: 9
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 4.3
+    tokenShare: 2.1
   - task: Standards review of blog post
     model: sonnet
     durationSec: 32
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 7
+    tokenShare: 3.4
   - task: Spec review of blog post
     model: sonnet
     durationSec: 40
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 7
+    tokenShare: 3.4
   - task: Fact-check blog post
     model: sonnet
     durationSec: 158
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 9.4
+    tokenShare: 4.6
   - task: Standards review of fixes
     model: sonnet
     durationSec: 10
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.3
+    tokenShare: 1.1
   - task: Spec review of fixes
     model: sonnet
     durationSec: 26
     toolCalls: 4
     modelCalls: 4
+    tokenShare: 1.9
+  - task: Fresh reader picks a reply
+    model: sonnet
+    durationSec: 6
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 2.1
+  - task: Standards and spec review of reply
+    model: sonnet
+    durationSec: 25
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.5
+  - task: Spec review of reply
+    model: sonnet
+    durationSec: 32
+    toolCalls: 6
+    modelCalls: 6
     tokenShare: 4
+  - task: Standards review of reply fixes
+    model: sonnet
+    durationSec: 18
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 1.9
+  - task: Spec review of reply fixes
+    model: sonnet
+    durationSec: 29
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 2.4
+  - task: Fact-check Karen reply
+    model: sonnet
+    durationSec: 98
+    toolCalls: 13
+    modelCalls: 10
+    tokenShare: 4
+  - task: Second reader on final reply
+    model: sonnet
+    durationSec: 4
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1
+  - task: Standards review of last edits
+    model: sonnet
+    durationSec: 11
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.7
+  - task: Spec review of last edits
+    model: sonnet
+    durationSec: 16
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.8
 gitBranch: claude/zen-heisenberg-7yzqn4
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - Some weeks after PR 4439, list what audit-skills and frictions-to-fixes noticed but did not file, and have a fresh agent say which later mattered.
+  - For each regression frictions-to-fixes holds below its filing bar, have it record what would make it file after all, so the owner can judge the call.
 landedBy: Stop

@@ -5,7 +5,7 @@
 //
 // Usage:
 //   pnpm exec tsx .agents/skills/clear-backlog/scripts/run-summary.ts
-//     <run .output> --triage
+//     <run .output> --triage --dir <dir>   each issue's evidence goes to <dir>
 //     <run .output> --build [--run <workflow run id>]
 //     <findings .json> --findings
 //     --state --issues 1,2 --prs 3,4   live GitHub state, for the §4 report (one
@@ -63,14 +63,28 @@ const issues = (ns: number[]) => ns.map((n) => `#${n}`).join(', ')
 const field = (key: string, value: string | undefined) => (value ? [`  ${key}: ${value}`] : [])
 const list = (key: string, items: string[] | undefined) => (items?.length ? [`  ${key}:`, ...items.map((i) => `    - ${i}`)] : [])
 
-function triage(r: Explore): string[] {
+/** Long evidence goes to a file per issue, so it doesn't flood the orchestrator (#4478). */
+function evidence(n: string, t: Triage, dir: string): string[] {
+  const lines = [
+    ...field('background', t.background),
+    ...list('optionChecks', t.optionChecks?.map((o) => `${o.holds}: ${o.option}${o.settledBy ? ` (settle by: ${o.settledBy})` : ''}`)),
+    ...list('staleClaims', t.staleClaims?.map((s) => `${s.claim}: ${s.why} (source: ${s.source})`)),
+    ...list('sideFindings', t.sideFindings.map((s) => `${s.finding} (source: ${s.source})`)),
+  ]
+  if (!lines.length) return []
+  const file = join(dir, `issue-${n}.md`)
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(file, [`#${n}`, ...lines, ''].join('\n'))
+  return [`  evidence: ${file}`]
+}
+
+function triage(r: Explore, dir: string): string[] {
   const blocks = Object.entries(r.results).map(([n, t]) => [
     `#${n} ${t.outcome} publicAuthor=${t.publicAuthor}`,
     ...((t.outcome === 'build' || t.uncommented) && !t.writes.length ? ['  NO WRITES: check the issue carries its label or comment before you rely on this result'] : []),
     ...field('summary', t.summary),
     ...field('canonical', t.canonical ? `#${t.canonical}` : undefined),
     ...field('brief', t.brief),
-    ...field('background', t.background),
     ...[t.question, ...(t.followUps ?? [])].flatMap((q, i) =>
       q
         ? [
@@ -81,13 +95,11 @@ function triage(r: Explore): string[] {
           ]
         : [],
     ),
-    ...list('optionChecks', t.optionChecks?.map((o) => `${o.holds}: ${o.option}${o.settledBy ? ` (settle by: ${o.settledBy})` : ''}`)),
     ...field('sourcesRead', t.sourcesRead ? String(t.sourcesRead.length) : undefined),
     ...field('blocker', t.blocker),
     ...field('files', t.files.join(', ')),
     ...field('relatedTo', issues(t.relatedTo)),
-    ...list('staleClaims', t.staleClaims?.map((s) => `${s.claim}: ${s.why} (source: ${s.source})`)),
-    ...list('sideFindings', t.sideFindings.map((s) => `${s.finding} (source: ${s.source})`)),
+    ...evidence(n, t, dir),
     ...list('writes', t.writes),
   ].join('\n'))
   return [
@@ -144,7 +156,7 @@ function withLogs(path: string, print: (result: unknown) => string): string {
   return [print(result), ...(logs.length ? [['logs:', ...logs.map((l) => `  - ${l}`)].join('\n')] : [])].join('\n\n')
 }
 
-export const triageSummary = (path: string) => withLogs(path, (r) => triage(r as Explore).join('\n\n'))
+export const triageSummary = (path: string, dir: string) => withLogs(path, (r) => triage(r as Explore, dir).join('\n\n'))
 export const buildSummary = (path: string, runId?: string, home?: string) =>
   withLogs(path, (r) => build(r as Branch[], runId ? agentIds(runId, home) : undefined).join('\n\n'))
 
@@ -186,7 +198,7 @@ export function liveState(issueNumbers: number[], prNumbers: number[]): string {
 }
 
 const USAGE =
-  'usage: run-summary.ts <run .output> --triage | <run .output> --build [--run <run id>] | <findings .json> --findings | --state --issues 1,2 --prs 3,4 (one or both)'
+  'usage: run-summary.ts <run .output> --triage --dir <dir> | <run .output> --build [--run <run id>] | <findings .json> --findings | --state --issues 1,2 --prs 3,4 (one or both)'
 
 const numbers = (value: string | undefined) => (value ? value.split(',').map(Number) : [])
 
@@ -204,11 +216,12 @@ runIfMain(import.meta.url, () => {
     return
   }
   const run = extractFlag(process.argv.slice(2), '--run')
-  const [path, mode, ...rest] = run.rest
-  if (!path || rest.length) fail(USAGE)
+  const dir = extractFlag(run.rest, '--dir')
+  const [path, mode, ...rest] = dir.rest
+  if (!path || rest.length || (mode === '--triage') !== Boolean(dir.value)) fail(USAGE)
   if (mode === '--build') return console.log(buildSummary(path, run.value))
   if (run.value) fail(USAGE)
-  if (mode === '--triage') return console.log(triageSummary(path))
+  if (mode === '--triage') return console.log(triageSummary(path, dir.value!))
   if (mode === '--findings') return console.log(findingsSummary(path))
   fail(USAGE)
 })
