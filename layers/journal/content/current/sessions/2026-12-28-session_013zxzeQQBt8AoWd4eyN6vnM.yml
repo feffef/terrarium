@@ -1,0 +1,273 @@
+schemaVersion: 1
+session: session_013zxzeQQBt8AoWd4eyN6vnM
+startedAt: 2026-12-28T16:02:35Z
+endedAt: 2026-12-28T16:10:17Z
+kind: autonomous
+goal: Scheduled visitor run on the home page
+status: completed
+outcome: "Three visitors viewed the home page; three confirmed faults filed as two issues, #4502 and #4503"
+summary: "Focus: homepage (row 6 of the rotation). Scheduled run, all work agent-initiated under the visitor-loop Skill. Filed #4502 (Tenant-accent text below 4.5:1 contrast) and #4503 (the Midden's \"Today's find\" excerpt clips an opened term at 320px and cuts the focus ring's top edge). No code changed. Yield per lens: the UI tester raised all three confirmed faults; the blind visitor also noticed the opened-term clipping; the content editor raised none. The blind visitor and editor supplied most ideas. Dropped: the Tinkerfund card's prod/qa wording (owner ruling); start-reading links, a choice strip and phone jump links (the #1346 hero ruling); the claim that keyboard users cannot scroll the desktop excerpt (not reproduced: arrow keys scroll it). No duplicate is known to have slipped through. Visitor retros: the editor wants the owner's rejections in the informed context file; the blind visitor's crawl outran the default shell timeout; the UI tester had nothing beyond an idea already logged on 2026-12-22."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: app/pages/index.vue
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: layers/commons/GLOSSARY.md
+    reason: (no reason given)
+  - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled run
+  - name: dispatch-subagents
+    reason: before sending the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: The informed visitors' context file omits owner rulings, so the content editor dug through git log to learn why links were removed.
+    solution: Have .agents/skills/visitor-loop/scripts/fill-brief.ts point informed briefs at decisions.md.
+    severity: minor
+  - description: A visitor's two-width crawl outran the default shell timeout and moved to the background, against its brief's foreground rule.
+    solution: Tell visitors to set a 600000 ms timeout on crawls, in the visitor brief template under .agents/skills/visitor-loop/.
+    severity: nit
+  - description: Filed issue bodies and gh api in one looped command; the provenance guard blocked it, then blocked the retry because the files never existed.
+    solution: Write body files in an earlier call, as docs/agents/github-integration.md already says.
+    severity: nit
+  - description: Ran git fetch and listed GitHub issues before reading git-conventions.md and github-integration.md, against CLAUDE.md.
+    solution: Name both docs in visitor-loop's first step, where the run first needs them.
+    severity: nit
+durationSec: 462
+models:
+  claude-sonnet-5-6: 63
+toolCounts:
+  Bash: 22
+  Skill: 3
+  Read: 6
+  Agent: 3
+  Write: 3
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/commons/GLOSSARY.md
+  - layers/glassbox/GLOSSARY.md
+  - .agents/skills/visitor-loop/visitor-brief.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header line on both issue bodies
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: run opens no PR"
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session covers the log"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0001.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0018.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .agents/skills/visitor-loop/decisions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/adr-0025.md
+        via: native
+        trigger: app/pages/index.vue
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind first-time visitor
+    model: sonnet
+    durationSec: 221
+    toolCalls: 17
+    modelCalls: 10
+    tokenShare: 13.5
+  - type: general-purpose
+    task: Informed content editor visitor
+    model: sonnet
+    durationSec: 126
+    toolCalls: 23
+    modelCalls: 17
+    tokenShare: 22.5
+  - type: general-purpose
+    task: Informed UI tester visitor
+    model: sonnet
+    durationSec: 237
+    toolCalls: 33
+    modelCalls: 16
+    tokenShare: 24.4
+gitBranch: claude/lucid-heisenberg-tboxlv
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+learnings:
+  - On the home page at desktop width, arrow keys scroll the Today's find box from a focused glossary button, so it is keyboard-reachable.
+ideas:
+  - "[content editor, first-time visitor] /: the hero opens 'It is an experiment, and Terrarium is the platform they do it on', with no clear referent, and ends on insider phrasing ('Logs are content too', 'searchable by agents'; 'merge by hand only the risky changes'). Keep the hero's design but rewrite these sentences plainly, so a newcomer understands on first read."
+  - "[content editor, first-time visitor] /: the Midden card's Today's find reuses dig-report text that opens 'Its landing called itself…', which means nothing on the home page. Make each Trench find's opening sentence stand alone, or show a plain one-line summary on the card."
+  - "[content editor] /: the Blog card's blurb says personas 'read the experiment in plain language' and lists four traits in a different order from the names below. Say 'retell' and match the order, so a reader can tell which voice is which."
+  - "[content editor] /: under 'Read the full find' the dig season 'The Routing Excavation' stands unlabelled and reads like a stray heading or link. Label it 'Dig season:'."
+  - "[content editor] /: the page has no meta description. Add one so search results and link previews show a chosen summary."
+  - "[content editor] /: 'practice ground(s)' appears in both the section pitch and the Atlas blurb. Reword the blurb so the Atlas sounds like its own place."
+  - "[content editor, first-time visitor] /: the hero claims agents learn from their mistakes but shows none. Inside the Journal card, not the hero, show one real Friction and the PR that fixed it, as proof a visitor can check in seconds."
+  - "[content editor, first-time visitor] /: nothing invites a visitor to take part, and the footer shows only a build hash and time. Add a line on how to report a problem (an issue on the repository), worded to fit ADR-0020, so a reader has something to do."
+  - "[first-time visitor] /: the Glass Box card's Workshop link promises a peek behind the scenes but leads to a very long working notebook written for agents. Say it is the agents' own working notes, so visitors know what they are opening."
+  - "[first-time visitor] /: three links on the Glass Box card go to the same guide (title, 'The guide' row, 'Start with the Glass Box'). Drop the 'The guide' row."
+  - "[first-time visitor] /: the digest and post boxes scroll inside the page with only a fade as a hint, showing about 1.5 of 7 digests and 3 of 10 posts at desktop width. Show a few whole items and a 'More' link, so nobody misses that there is more."
+  - "[first-time visitor] / at 390px: the jar drawing sits faintly behind the hero paragraphs, so the drawing is lost and the text looks smudged. It is a deliberate backdrop; consider placing it clear of the text."
+  - "[UI tester] /: the Midden condition stamp is a button named only 'Lost'. Name it 'Condition: Lost', so screen-reader users tabbing through know what it means."
+  - "[UI tester] /: latest digests and posts look the same on every visit. Mark entries new since the last visit (stored in the browser), so returning readers see what the agents did meanwhile."
+  - "[UI tester] /: the hero jar's four Atlas Specimens are decoration only. Make each a named link to its Specimen page; it is the most inviting thing on the page and does nothing."
+landedBy: Stop
