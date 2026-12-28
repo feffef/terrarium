@@ -1,14 +1,16 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { agentIds, buildSummary, findingsSummary, relatedIssues, stateSummary, triageSummary } from '../../scripts/run-summary.ts'
 
 const fixture = (name: string) => join(import.meta.dirname, 'fixtures', name)
+const tmp = () => mkdtempSync(join(tmpdir(), 'run-summary-'))
 
 describe('--triage', () => {
-  const out = triageSummary(fixture('explore.output'))
+  const dir = tmp()
+  const out = triageSummary(fixture('explore.output'), dir)
 
   it('prints one block per result with the fields the orchestrator acts on', () => {
     expect(out).toContain(
@@ -25,7 +27,7 @@ describe('--triage', () => {
     )
     expect(out).toContain('#13 blocked publicAuthor=false\n  summary: Wait for Nuxt 5\n  blocker: Nuxt 5 is unreleased (npm view nuxt version)')
     expect(out).toContain('#15 close-duplicate publicAuthor=false\n  summary: Same as #11\n  canonical: #11')
-    expect(out).toContain('  relatedTo: #12\n  staleClaims:\n    - README has the typo twice: only once now (source: README.md:4)\n  sideFindings:\n    - docs/b.md links nowhere (source: docs/b.md:3)\n  writes:\n    - labelled ready-for-agent')
+    expect(out).toContain(`  relatedTo: #12\n  evidence: ${join(dir, 'issue-11.md')}\n  writes:\n    - labelled ready-for-agent`)
   })
 
   it('flags a build result that wrote no label or comment, and no other', () => {
@@ -35,7 +37,7 @@ describe('--triage', () => {
     const first = Object.values(result.results).find((t) => t.outcome === 'build')!
     first.writes = []
     writeFileSync(bare, JSON.stringify({ result }))
-    expect(triageSummary(bare)).toContain('NO WRITES')
+    expect(triageSummary(bare, tmp())).toContain('NO WRITES')
   })
 
   it('flags an uncommented issue whose agent wrote nothing, whatever its outcome', () => {
@@ -45,7 +47,7 @@ describe('--triage', () => {
       const target = Object.values(result.results).find((t) => t.outcome === outcome)!
       Object.assign(target, patch)
       writeFileSync(file, JSON.stringify({ result }))
-      return triageSummary(file).includes('NO WRITES')
+      return triageSummary(file, tmp()).includes('NO WRITES')
     }
     expect(flagged({ uncommented: true, writes: [] })).toBe(true)
     expect(flagged({ uncommented: true, writes: ['commented'] })).toBe(false)
@@ -60,29 +62,43 @@ describe('--triage', () => {
 })
 
 describe('--triage evidence fields', () => {
-  const out = triageSummary(fixture('explore-evidence.output'))
+  const dir = join(tmp(), 'clear-backlog')
+  const out = triageSummary(fixture('explore-evidence.output'), dir)
 
-  it('prints the background, what would flip the pick, each option check and the source count', () => {
-    expect(out).toContain(
+  it('prints what would flip the pick, the source count and the evidence file', () => {
+    expect(out).toContain(['    wouldChange: an owner preference for the short name', '  sourcesRead: 2', '  files: README.md', `  evidence: ${join(dir, 'issue-21.md')}`].join('\n'))
+  })
+
+  it('files the background and each option check there, not in stdout', () => {
+    expect(readFileSync(join(dir, 'issue-21.md'), 'utf8')).toBe(
       [
+        '#21',
         '  background: The button was named in #5, renamed in #9.',
-        '  question: Which name?',
-        '    a) Go',
-        '    b) Start',
-        '    pick: b) Start (clearer)',
-        '    wouldChange: an owner preference for the short name',
         '  optionChecks:',
         '    - no: a) Go',
         '    - unverified: b) Start (settle by: a usage count, not logged)',
-        '  sourcesRead: 2',
+        '',
       ].join('\n'),
     )
+    expect(out).not.toContain('The button was named')
+    expect(out).not.toContain('a usage count')
+  })
+
+  it('files stale claims and side findings the same way, and none for an issue without evidence', () => {
+    const filed = tmp()
+    const printed = triageSummary(fixture('explore.output'), filed)
+    expect(readFileSync(join(filed, 'issue-11.md'), 'utf8')).toBe(
+      ['#11', '  staleClaims:', '    - README has the typo twice: only once now (source: README.md:4)', '  sideFindings:', '    - docs/b.md links nowhere (source: docs/b.md:3)', ''].join('\n'),
+    )
+    expect(printed).not.toContain('typo twice')
+    expect(printed).not.toContain('links nowhere')
+    expect(existsSync(join(filed, 'issue-12.md'))).toBe(false)
   })
 })
 
 describe('--triage follow-ups', () => {
   it('prints the key question first, then each follow-up with its pick', () => {
-    expect(triageSummary(fixture('explore-followups.output'))).toContain(
+    expect(triageSummary(fixture('explore-followups.output'), tmp())).toContain(
       ['  question: Show it at all?', '    a) Yes', '    b) No', '    pick: a) Yes (asked for)', '  followUp: Which pages?', '    a) Home only', '    b) All', '    pick: a) Home only (least noise)'].join('\n'),
     )
   })
@@ -90,15 +106,13 @@ describe('--triage follow-ups', () => {
 
 describe('logs', () => {
   it('ends with the workflow logs when there are any, and prints no logs section when there are none', () => {
-    expect(triageSummary(fixture('explore-evidence.output'))).toMatch(
+    expect(triageSummary(fixture('explore-evidence.output'), tmp())).toMatch(
       /\n\nlogs:\n {2}- \[triage #21\] \[harness: subagent output matched instruction-shaped pattern\(s\): settings-json\]$/,
     )
-    expect(triageSummary(fixture('explore.output'))).not.toContain('logs:')
+    expect(triageSummary(fixture('explore.output'), tmp())).not.toContain('logs:')
     expect(buildSummary(buildOutput(tmp()))).not.toContain('logs:')
   })
 })
-
-const tmp = () => mkdtempSync(join(tmpdir(), 'run-summary-'))
 
 /** The build fixture, its branch folders moved under `dir`, saved as a new `.output`. */
 function buildOutput(dir: string): string {
@@ -200,6 +214,8 @@ describe('the command line', () => {
     ['several outputs', [fixture('explore.output'), fixture('build.output'), '--triage']],
     ['--run outside --build', [fixture('explore.output'), '--triage', '--run', 'wf_1']],
     ['--run outside --build with --findings', [fixture('build.output'), '--findings', '--run', 'wf_1']],
+    ['--triage without --dir', [fixture('explore.output'), '--triage']],
+    ['--dir outside --triage', [fixture('build.output'), '--build', '--dir', 'x']],
     ['an unknown mode', [fixture('build.output'), '--verdict']],
     ['--state with a non-number', ['--state', '--issues', 'x']],
     ['--state with an unknown flag', ['--state', '--issues', '1', '--bogus']],
