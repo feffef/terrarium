@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRRTomZnP1vYKYdcV9
 startedAt: 2026-12-28T11:17:32Z
-endedAt: 2026-12-28T12:01:50Z
+endedAt: 2026-12-28T12:10:21Z
 kind: interactive
 goal: Upgrade mermaid to version 13 without regressions
-status: in-review
-outcome: PR 4497 open and waiting for CI, then a human merge
-summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, show the biggest render differences with pros and cons, check that fonts render in browsers as shown, then open the PR. The owner accepted swapped branches and bordered edge labels. The render script now handles ignored config, computed text colours, the SVG role and curved edges. Chromium, Firefox and WebKitGTK load the web font and keep labels in their boxes. Review found more diagram types with unthemed colours and a label guard that would fail non-flowcharts; both were fixed. An end-to-end label guard was agent-initiated within the font ask. The full gate passed on the PR head. Real Safari and Windows are untested."
+status: completed
+outcome: "PR 4497 merged: the site's diagrams are now drawn with mermaid 13"
+summary: "Human-instructed: check what mermaid 12.4.1 to 13.0.0 needs, try it on a branch, show the biggest render differences with pros and cons, check that fonts render in browsers as shown, then open the PR. The owner accepted swapped branches and bordered edge labels, and the PR was merged. The render script now handles ignored config, computed text colours, the SVG role and curved edges. Chromium, Firefox and WebKitGTK load the web font and keep labels in their boxes. Review found more diagram types with unthemed colours and a label guard that would fail non-flowcharts; both were fixed. The label guard was agent-initiated within the font ask. Real Safari and Windows are untested."
 prs:
   - "4497"
 docsRead:
@@ -55,11 +55,11 @@ frictions:
   - description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
     solution: Read dispatch-subagents first and paste the printed review args whole.
     severity: nit
-durationSec: 2658
+durationSec: 3168
 models:
-  claude-sonnet-5-6: 227
+  claude-sonnet-5-6: 247
 toolCounts:
-  Bash: 80
+  Bash: 83
   Read: 8
   SendUserFile: 2
   Skill: 7
@@ -67,6 +67,9 @@ toolCounts:
   Agent: 8
   Write: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 4
+  mcp__claude-code-remote__send_later: 1
+  mcp__claude-code-remote__delete_trigger: 1
 filesEdited:
   - tests/e2e/smoke.spec.ts
   - app/components/MermaidDiagram.vue
@@ -366,32 +369,32 @@ subagents:
     durationSec: 43
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 5
+    tokenShare: 4.4
   - task: Spec review of mermaid 13
     durationSec: 93
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 8.3
+    tokenShare: 7.4
   - task: Standards review of fix commit
     durationSec: 195
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.8
+    tokenShare: 2.4
   - task: Spec review of fix commit
     durationSec: 234
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 3.4
+    tokenShare: 3
   - task: Standards review of last fix
     durationSec: 345
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.2
+    tokenShare: 1.9
   - task: Spec review of last fix
     durationSec: 367
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.7
+    tokenShare: 2.4
 gitBranch: claude/peaceful-galileo-7j2gwd
 entrypoint: remote_mobile
 cliVersion: 2.1.358
