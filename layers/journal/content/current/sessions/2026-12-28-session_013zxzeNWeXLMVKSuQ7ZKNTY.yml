@@ -1,19 +1,28 @@
 schemaVersion: 1
 session: session_013zxzeNWeXLMVKSuQ7ZKNTY
 startedAt: 2026-12-28T02:07:00Z
-endedAt: 2026-12-28T02:23:19Z
+endedAt: 2026-12-28T02:25:47Z
 kind: autonomous
 goal: Scheduled Frictions to Fixes run
 status: in-review
-outcome: Ledger PR opened, three issues filed, two doc fixes being built
-summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal), dropped one rewrite pick with a note, pruned the ledger and opened the ledger PR #4480. A Sonnet subagent is building two small doc fixes (Glass Box Why-bullet cap, log-session output rule placement). Still open: merge both PRs and record the doc fixes in the ledger."
+outcome: Ledger and doc-fix PRs open, three issues filed
+summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal), dropped one rewrite pick with a note, and opened the ledger PR #4480 and the doc-fix PR #4481 (Glass Box Why-bullet cap, log-session output rule placement). Still open: merge both and record the doc fixes in the ledger."
 prs:
   - "4480"
+  - "4481"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
     reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-docs/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (read before editing)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (read before editing)
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
   - path: .agents/skills/frictions-to-fixes/survey-brief.md
@@ -34,11 +43,7 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/environment-caveats.md
     reason: (no reason given)
-  - path: .agents/skills/log-session/SKILL.md
-    reason: (no reason given)
   - path: .agents/skills/close-session/SKILL.md
-    reason: (no reason given)
-  - path: .agents/skills/glassbox-lesson/writing-pages.md
     reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
     reason: (no reason given)
@@ -46,9 +51,11 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/dependabot-sweep/SKILL.md
     reason: (no reason given)
-  - path: .agents/skills/audit-docs/SKILL.md
-    reason: (no reason given)
   - path: layers/glassbox/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0005-skill-model.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
     reason: (no reason given)
 skillsUsed:
   - name: frictions-to-fixes
@@ -58,6 +65,8 @@ skillsUsed:
   - name: close-session
     reason: at PR open
   - name: log-session
+    reason: (no reason given)
+  - name: code-review
     reason: (no reason given)
 frictions:
   - description: Ran git status and log before reading git-conventions.md, as did both subagents; the hook prompted the read.
@@ -78,17 +87,21 @@ frictions:
   - description: Survey brief 2.2 does not say what to do with a once-seen minor Friction matching no entry.
     solution: State it in survey-brief.md once its Prune Trial ends.
     severity: nit
-durationSec: 979
+durationSec: 1126
 models:
-  claude-sonnet-5-6: 88
+  claude-sonnet-5-6: 118
 toolCounts:
-  Skill: 3
-  Bash: 39
-  Agent: 3
+  Skill: 5
+  Bash: 47
+  Agent: 5
   Read: 2
-  Write: 2
-  mcp__github__subscribe_pr_activity: 1
+  Write: 5
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 1
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
+  - .agents/skills/glassbox-lesson/writing-pages.md
+  - .agents/skills/log-session/SKILL.md
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
   - layers/journal/content/current/frictions/audit-skills-run-cost.yml
   - layers/journal/content/current/frictions/bare-cd-moves-session-cwd.yml
@@ -154,17 +167,32 @@ rulesGlobal:
   - .claude/rules/adr-0009.md
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0005.md
+  - .claude/rules/adr-0027.md
+adrHints:
+  - adr: 5
+    via: path
+    readAfter: true
+    by: subagent
+  - adr: 27
+    via: path
+    readAfter: true
+    by: subagent
 docsReadBySubagents:
+  - .agents/skills/log-session/SKILL.md
   - docs/agents/guards.md
   - docs/agents/environment-caveats.md
-  - .agents/skills/log-session/SKILL.md
   - .agents/skills/close-session/SKILL.md
   - .agents/skills/glassbox-lesson/writing-pages.md
   - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/glassbox-update/SKILL.md
   - .agents/skills/dependabot-sweep/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
+  - .agents/skills/writing-for-agents/SKILL.md
   - layers/glassbox/GLOSSARY.md
+  - docs/adr/0005-skill-model.md
+  - docs/adr/0027-prune-trials.md
 ruleUse:
   - by: main
     answered: true
@@ -308,14 +336,16 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
       - rule: .claude/rules/adr-0005.md
-        via: hint
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
       - rule: .claude/rules/adr-0015.md
         via: hint
       - rule: .claude/rules/adr-0021.md
         via: native
         trigger: layers/glassbox/GLOSSARY.md
       - rule: .claude/rules/adr-0027.md
-        via: hint
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
       - rule: .claude/rules/adr-0029.md
         via: hint
       - rule: .claude/rules/adr-0030.md
@@ -326,6 +356,52 @@ ruleUse:
       - rule: .claude/rules/glossary-terms.md
         via: native
         trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/writing-for-agents/SKILL.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/audit-docs/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
     reported: []
 subagents:
   - type: general-purpose
@@ -333,20 +409,34 @@ subagents:
     durationSec: 360
     toolCalls: 28
     modelCalls: 20
-    tokenShare: 30.7
+    tokenShare: 22.6
   - type: general-purpose
     task: Design friction fixes
     durationSec: 176
     toolCalls: 27
     modelCalls: 16
-    tokenShare: 19.2
+    tokenShare: 14.2
   - type: general-purpose
     task: Build two doc fixes
     model: sonnet
-    durationSec: 349
-    toolCalls: 9
-    modelCalls: 6
-    tokenShare: 7.6
+    durationSec: 422
+    toolCalls: 19
+    modelCalls: 11
+    tokenShare: 8
+  - type: general-purpose
+    task: Standards review of doc diff
+    model: sonnet
+    durationSec: 468
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 5.8
+  - type: general-purpose
+    task: Spec review of doc diff
+    model: sonnet
+    durationSec: 460
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 5
 gitBranch: claude/eager-ptolemy-9tgr95
 entrypoint: remote_trigger
 cliVersion: 2.1.358
