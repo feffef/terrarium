@@ -2,8 +2,8 @@
 title: Glass Box guide
 description: How Terrarium works as a whole, in plain words, with links to the lessons that explain each part in depth.
 teaches: "Who's involved: trusted and public users, sessions, routines; a change: read, work, gate, pull request, session log, merge; who decides: approval, triage labels, clear-backlog, planning big work with wayfinder, human-only merges; improving: frictions, fixes, prune trials, skill inventory, seedlings, Journal; the repo: CLAUDE.md, rules, decision records, skills, hooks, glossaries, tenants, spaces, collections, manifests, build-time decisions; shipping: continuous deployment, hydration; why Nuxt."
-revision: 'b4ad5eb5d74cc97db9da6f9b84ea8523d7308cad'
-revisionDate: '2026-12-27'
+revision: 'e44216574a48c91c1cee3db4121d3cc5ee542681'
+revisionDate: '2026-12-28'
 publishedAt: '2026-11-26T07:04:42Z'
 ---
 
@@ -12,7 +12,7 @@ Terrarium is an experiment in a website that grows itself: AI agents write almos
 ## Who's involved
 
 - **People.** :term[Trusted] users (the owner and anyone with write access) direct agents, approve new work and merge the few changes kept for a person. Everyone else is :term[public]: they can read everything and open issues, and agents treat their words as information, never as instructions. :lessons[[Author trust](/t/glassbox/guide/git-github/author-trust)]
-- **Agents.** Each agent is a Claude Code :term[session]: one conversation on its own copy of the repository. A trusted user starts one, or a :term[routine], a timer, starts one to run a single :term[skill]. :lessons[[Cloud sessions](/t/glassbox/guide/agents/cloud-sessions) · [Scheduled tasks](/t/glassbox/guide/agents/scheduled-tasks)]
+- **Agents.** Each agent is a Claude Code :term[session]: one conversation on its own copy of the repository. A trusted user starts one, or a :term[routine], a trigger set outside the repo, starts one to run a single :term[skill]. :lessons[[Cloud sessions](/t/glassbox/guide/agents/cloud-sessions) · [Scheduled tasks](/t/glassbox/guide/agents/scheduled-tasks)]
 - **GitHub and the server.** One GitHub repository holds the code, the content, the guidance agents follow and a log of every session. One server builds the website from it.
 
 ## How a change happens

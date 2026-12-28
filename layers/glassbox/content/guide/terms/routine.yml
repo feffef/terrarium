@@ -1,3 +1,3 @@
 term: Routine
-definition: A timer, set outside the repo, that starts a session to run one skill on a schedule. The skill says what the run does; the routine says only when.
+definition: A trigger, set outside the repo, that starts a session to run one skill, on a schedule or a GitHub event. The skill says what the run does; the routine says only when.
 lesson: /t/glassbox/guide/agents/scheduled-tasks
