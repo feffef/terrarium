@@ -1,0 +1,26 @@
+problem: >
+  clear-backlog SKILL.md states its chat and waiting rules in one dense
+  paragraph, narrowed repeatedly (#4007, a265936012, edf68d7a52) and still
+  slipped (ledger clear-backlog-chat-rules-slips). They are now one list, and
+  justifications elsewhere in the Skill are gone. Chosen after the criterion-1
+  search subagent this run (instruction corpus, guard records, tracker issue
+  bodies in part, Friction Ledger) ranked clear-backlog first. §2's asking
+  rules (#4459, #4446) are left alone. SKILL.md: 34 lines added, 42 removed.
+territory:
+  paths:
+    - .agents/skills/clear-backlog/SKILL.md
+  keywords:
+    - clear-backlog
+    - interaction phase
+    - needs-owner
+    - waiting turn
+opened: 2026-12-28
+proven: false
+check: >
+  Damage is a major or blocker Friction where a clear-backlog run started a
+  builder before the interaction phase ended, asked about branches, waited on
+  the owner without a push notification, lost an open question, resumed or
+  briefed an agent wrongly, or left a branch unpushed or a PR unsubscribed,
+  because a sentence this cut removed was gone. Also compare the share of
+  sessions hitting ledger entry clear-backlog-chat-rules-slips. NOT damage: a
+  filler line a harness reminder asked for.

@@ -9,33 +9,32 @@ a decision only the owner can make. The owner is present twice: at the start
 and for one **interaction phase** in the middle (the grilling, then any UI
 samples). Everything else runs unattended.
 
-**Never ask about branches.** Each group of issues gets its own branch and PR.
-The owner starting `/clear-backlog` is their explicit permission to create and
-push those branches, even when the session is pinned to one branch.
+**Never ask about branches:** each group of issues gets its own branch and PR,
+and `/clear-backlog` is the owner's permission to push them, even in a session
+pinned to one branch.
 
-**Hard rule: no builder or reviewer runs until that phase is over.** After the
-explore run the session only grills, then prototypes, then starts the first §3
-run with every branch together. An issue that needs no grilling waits too. After
-that, the owner is asked only a §3 `needs-owner` question, and those go out
-together.
+**Hard rule: no builder or reviewer runs until the interaction phase (§2) is
+over,** not even for an issue that needs no grilling. After it, ask the owner
+only §3 `needs-owner` questions, together.
 
-Wait on the owner (the grilling, a follow-up round, a §3 interrupt) only after
-a push notification, then write only the questions. A grilling wait makes no
-tool calls; in a §3 interrupt the other branches keep going. Write to the owner
-only for a question, something that needs them (a `needs-owner`, a failure you
-can't fix, a PR only they may merge) and the report. A turn that only waits on
-agents ends with no text, or one short line if the harness asks for one, which
-repeats no question. Each time you write, repeat in full, under its `Q` number,
-every question still unanswered.
+**Write to the owner only** a question, what needs them (a `needs-owner`, a
+failure you can't fix, a PR only they may merge) and the report.
 
-Two saved workflows do the agent work, so their steps can't be skipped:
-`clear-backlog-explore` (§1) and `clear-backlog-build` (§3). Invoking this
-Skill is the opt-in. Read the `dispatch-subagents` Skill before your first
-dispatch. Run each by name with the Workflow tool, `args` as a JSON value, and
-pass `session` (this session's id, `session_…`) in both: it becomes the
-ADR-0017 header on every GitHub write. A workflow can't ask the owner, wait on
-CI or merge, so you do those, and resume the build workflow's agents for each
-fix, re-check and gate (§3). A run's `journal.jsonl` shows what its agents did.
+- Before you wait on them, send a push notification, then write only the
+  questions.
+- Each time you write, repeat every unanswered question in full, under its `Q`
+  number.
+- A turn that only waits on agents ends with no text (if the harness asks, one
+  short line with no question).
+- A grilling wait makes no tool calls; during a §3 interrupt the other branches
+  keep going.
+
+Two saved workflows do the agent work, `clear-backlog-explore` (§1) and
+`clear-backlog-build` (§3); invoking this Skill is the opt-in. Read the
+`dispatch-subagents` Skill before your first dispatch. Run each by name with the
+Workflow tool, `args` as a JSON value holding `session` (this session's id,
+`session_…`, for the ADR-0017 header). A workflow can't ask the owner, wait on CI
+or merge: you do, and you resume the build agents (§3).
 
 ## 1. Explore
 
@@ -45,8 +44,7 @@ If `git rev-parse --is-shallow-repository` prints `true`, run
 Resolve the set with step 1 of `.agents/skills/auto-triage/SKILL.md` (Read
 it; it is user-invoked) in its default mode, and add every open
 `ready-for-agent` issue. Only when that combined set is empty, resolve it in
-`full-sweep` mode instead; the owner starting this run is the human direction
-that mode needs. Either way, leave out every issue with a `wayfinder:*` label;
+`full-sweep` mode instead (this run is the human direction it needs). Either way, leave out every issue with a `wayfinder:*` label;
 the `wayfinder` Skill drives those with the owner.
 
 Run `clear-backlog-explore` with
@@ -62,8 +60,7 @@ Explore agents write to GitHub (comments, labels, closes); tell the owner so
 when you start the run. An agent's `writes` is its own claim, and `--triage`
 flags `NO WRITES` for a build or an `uncommented` result with none: after
 explore, before reporting any, compare it with each issue's comments and labels
-(`gh api repos/<owner>/<repo>/issues/<n>/comments`, `.../issues/<n>`; GraphQL
-`gh issue view` is blocked in a cloud session).
+(through `gh api`).
 
 `pnpm exec tsx .agents/skills/clear-backlog/scripts/run-summary.ts <output>
 --triage --dir <scratchpad>/clear-backlog` prints each issue's result, the
@@ -95,7 +92,7 @@ on any pick you could not verify. For an asked question, read its issue's file
   the owner can answer `1a, 2c, 3b`.
 - Each question gives one line on what the issue is and one on the choice,
   then the options, your pick and why. Flag any pick, listed ones too, that you
-  changed from the triage agent's. The owner never needs to open a ticket.
+  changed from the triage agent's.
 - Ask a question (an issue's key `question` or one of its `followUps`) only
   where the pick is in real doubt: the repo and earlier answers don't settle it,
   and its options change what the owner sees or pays for.
@@ -162,9 +159,8 @@ from the Workflow result, before you resume anyone: it writes the findings
 files the builder reads. Per branch it prints the status, the builder's and
 each reviewer's agent id, and each review's findings file with one numbered
 `kind: title` line per finding. Keep each builder's id: a later round's run
-prints only its reviewers. Read nothing more (no findings file, diff, agent
-report, `decisions.md` or `triage.md`) until §4: the builder and reviewers read
-those, and every turn of yours re-reads your whole context.
+prints only its reviewers. Read nothing more until §4: no findings file, diff,
+agent report, `decisions.md` or `triage.md`.
 
 Resume an agent with `SendMessage` to its id, only once its run has ended: a
 resume during the run puts two writers in one worktree. Send the resumes of all
@@ -186,7 +182,7 @@ Act on each branch's `status`:
   checks, commit, and reply with one line: `BUILT <HEAD sha>`. Then run the
   workflow on that branch with `review: true`, `round: 1`, its `question` and
   the `answer`; later rounds pass both too.
-- `failed`: read the journal for the cause, then fix the brief and re-run the
+- `failed`: read the run's `journal.jsonl` for the cause, then fix the brief and re-run the
   branch, or report it.
 - `reviewed`: the loop below.
 
@@ -253,9 +249,7 @@ question or failure is in the report.
 Push each gated branch from its worktree with
 `git push origin HEAD:<branch>`, then in a separate Bash call
 `git fetch origin <branch>` (a build whose
-branch the main checkout holds commits on a `worktree-…` branch). The fetch
-matters: `check:worktrees` counts commits on no remote-tracking ref as
-unpushed. Open its PR with the branch's decisions (its folder's
+branch the main checkout holds commits on a `worktree-…` branch). Open its PR with the branch's decisions (its folder's
 `decisions.md`), its judgement calls (the `skipped` lines of its
 `triage.md`), any cherry-picked PR, and the Human-only paths that `pnpm exec tsx .agents/skills/clear-backlog/scripts/list-human-only-paths.ts
 <worktree>` prints (a non-zero exit means the list couldn't be read: stop
@@ -282,9 +276,7 @@ and make the report match what it prints. Report one line
 per issue: `#N | outcome | PR or "no PR: why" | merged / waits for you
 (why)`. Then do §5 and re-invoke `close-session`. Its log's
 `summary` carries one line per merged or opened branch: what it changed (from
-that branch's `decisions.md`) and any judgement calls left open. In a workflow
-run the orchestrator's log is the Journal's only record of what its agents
-built.
+that branch's `decisions.md`) and any judgement calls left open.
 
 ## 5. Retro
 
