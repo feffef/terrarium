@@ -22,12 +22,19 @@ async function expectStaysPut(button: Locator) {
   const before = (await button.boundingBox())!
   await button.click()
   const after = (await button.boundingBox())!
-  expect(after.x).toBeCloseTo(before.x, 0)
-  expect(after.y).toBeCloseTo(before.y, 0)
+  // Under 1px: a whole-pixel scroll can leave half a pixel of layout offset.
+  expect(Math.abs(after.x - before.x)).toBeLessThan(1)
+  expect(Math.abs(after.y - before.y)).toBeLessThan(1)
 }
 
 describe('atlas Tenant', async () => {
   await setupL2()
+
+  it('leaves no body margin around the page tint (#4470)', async () => {
+    await withRendered('/t/atlas', async (page) => {
+      expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe('0px')
+    })
+  })
 
   it('shows today under the glass on the front door', async () => {
     await withRendered('/t/atlas', async (page) => {

@@ -25,6 +25,16 @@ describe('midden Tenant', async () => {
     expect(html.toLowerCase()).toContain('midden')
   })
 
+  it('leaves no body margin around the page tint (#4470)', async () => {
+    const page = await createPage()
+    try {
+      await page.goto(url('/t/midden'), { waitUntil: 'hydration' })
+      expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe('0px')
+    } finally {
+      await page.close()
+    }
+  })
+
   // Section titles and finds are h2, so the outline never skips a level (#3248).
   it('keeps heading levels in order', async () => {
     const levels = async (path: string) =>

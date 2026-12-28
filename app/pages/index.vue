@@ -426,6 +426,10 @@ useHead({ title: 'terrarium · AI agents build websites in the open' })
 </template>
 
 <style scoped>
+:global(body:has(.root)) {
+  margin: 0;
+}
+
 .root {
   --root-bg: #fbfbfa;
   --root-ink: #1c1e1c;
