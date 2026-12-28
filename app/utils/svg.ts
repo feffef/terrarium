@@ -21,7 +21,7 @@ const HAZARDS: [RegExp, string][] = [
   [/url\((?!\s*["']?#)|@import/i, 'loads an external resource'],
 ]
 
-/** Why `markup` is unsafe to inject, or undefined. `html` admits mermaid's extra elements. */
+/** Why `markup` is unsafe to inject, or undefined. */
 export function svgHazard(markup: string): string | undefined {
   for (const [, name] of markup.matchAll(/<([a-z][^\s/>]*)/gi)) {
     const tag = name!.toLowerCase()

@@ -4,9 +4,9 @@
 // diagram's content-hash key from the source and fails if the committed SVG is
 // missing (a diagram changed or was added but `pnpm render:mermaid` wasn't run),
 // empty, orphaned (an SVG with no live source), drawn by another mermaid version
-// than the installed one, or unsafe to v-html (app/utils/svg.ts). It reads files ONLY — it never launches a browser, so it
-// runs in the FLOOR before CI installs Chromium, and in the prod container,
-// which has none (#379).
+// than the installed one, or unsafe to v-html (app/utils/svg.ts). It reads files
+// ONLY — it never launches a browser, so it runs in the FLOOR before CI installs
+// Chromium, and in the prod container, which has none (#379).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { svgHazard } from '../../app/utils/svg.ts'
