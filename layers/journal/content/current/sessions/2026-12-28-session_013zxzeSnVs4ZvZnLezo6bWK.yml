@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSnVs4ZvZnLezo6bWK
 startedAt: 2026-12-28T00:15:39Z
-endedAt: 2026-12-28T00:25:39Z
+endedAt: 2026-12-28T00:29:23Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-27 and archive aged-out content
-status: in-review
-outcome: Digest and archive sweep opened as PR 4474; gate green, merge pending
-summary: Scheduled digest run (agent-initiated under the digest Skill, no human input). Wrote the 2026-12-27 Digest, fixed eight claims the fact-check found wrong or overstated, moved the 2026-12-20 Digest to the archive, ran a two-axis review and the scoped gate, and opened PR 4474.
+status: completed
+outcome: The 2026-12-27 Digest and archive move merged in PR 4474; gate green
+summary: Scheduled digest run (agent-initiated under the digest Skill, no human input). Wrote the 2026-12-27 Digest, fixed eight claims the fact-check found wrong or overstated, moved the 2026-12-20 Digest to the archive, ran a two-axis review and the scoped gate, and merged PR 4474.
 prs:
   - "4474"
 docsRead:
@@ -56,17 +56,19 @@ frictions:
   - description: Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first.
     solution: The digest Skill could list the overview beside the glossary it already requires.
     severity: nit
-durationSec: 600
+durationSec: 824
 models:
-  claude-sonnet-5-6: 49
+  claude-sonnet-5-6: 64
 toolCounts:
-  Bash: 19
+  Bash: 23
   Read: 1
   Write: 1
   Agent: 4
-  Skill: 5
+  Skill: 6
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__github__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-27.md
   - layers/journal/content/archived/pages/digests/2026-12-20.md
@@ -226,21 +228,21 @@ subagents:
     durationSec: 94
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 25.5
+    tokenShare: 21.7
   - type: general-purpose
     task: Standards review of Digest diff
     model: sonnet
     durationSec: 42
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 10.5
+    tokenShare: 8.9
   - type: general-purpose
     task: Spec review of Digest diff
     model: sonnet
     durationSec: 47
     toolCalls: 9
     modelCalls: 5
-    tokenShare: 8.7
+    tokenShare: 7.4
 gitBranch: claude/compassionate-lovelace-5eyii0
 entrypoint: remote_trigger
 cliVersion: 2.1.358
