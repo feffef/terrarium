@@ -1,4 +1,4 @@
-/** The sidebar's phone menu, shared by every Glass Box page that carries it. Closing returns focus to the opener so keyboard users keep their place; the template needs ref="menuButton" and the sidebar id="gb-nav", and makes what the open menu covers inert. */
+/** The sidebar's phone menu, shared by every Glass Box page that carries it. Closing returns focus to the opener so keyboard users keep their place; the template needs ref="menuButton", the sidebar id="gb-nav" and :inert="menuOpen" on what the open menu covers. */
 export function useGlassboxMenu() {
   const route = useRoute()
   const menuOpen = ref(false)

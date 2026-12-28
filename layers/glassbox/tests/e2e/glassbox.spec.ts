@@ -220,11 +220,13 @@ describe('glassbox Tenant', async () => {
   })
 
   // A long file path in a run's heading must wrap, not widen the page (#4468).
+  // The path is planted, since the live run entries may stop holding one.
   it('does not scroll the workshop sideways on a phone with every run open', async () => {
     await withRendered('/t/glassbox/workshop', async (page) => {
       await page.setViewportSize({ width: 390, height: 800 })
       const overflow = await page.evaluate(`(() => {
         document.querySelectorAll('.runs details').forEach((d) => { d.open = true })
+        document.querySelector('.runs .focus').textContent = 'path/'.repeat(40)
         return document.documentElement.scrollWidth - document.documentElement.clientWidth
       })()`)
       expect(overflow).toBe(0)
