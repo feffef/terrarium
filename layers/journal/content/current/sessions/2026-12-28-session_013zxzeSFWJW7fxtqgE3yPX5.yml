@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSFWJW7fxtqgE3yPX5
 startedAt: 2026-12-28T04:02:35Z
-endedAt: 2026-12-28T04:18:21Z
+endedAt: 2026-12-28T09:49:39Z
 kind: autonomous
 goal: Nightly docs audit
-status: in-review
-outcome: Sweep PR merged; ADR-0005 wording PR waits for a human merge
-summary: "Scheduled audit-docs run (agent-initiated by the Routine). Three reviewers and one independent checker. Verdicts on the six checked findings: 2 CONFIRMED (A3, B1), 4 CONFIRMED-BUT (A4, A5, C1, C3), 0 WRONG. Three more were unchecked because their files are outside the Skill's editable list. Five fixes merged in PR #4483. The ADR-0005 fix is in escalation PR #4484, reviewed and gated, for the owner to merge."
+status: completed
+outcome: Both docs-audit PRs merged
+summary: "Scheduled audit-docs run (agent-initiated by the Routine). Three reviewers and one independent checker. Verdicts on the six checked findings: 2 CONFIRMED (A3, B1), 4 CONFIRMED-BUT (A4, A5, C1, C3), 0 WRONG. Three more were unchecked because their files are outside the Skill's editable list. Five fixes merged in PR #4483. The ADR-0005 fix is in escalation PR #4484, reviewed and gated, and merged after a human-merge wait."
 prs:
   - "4483"
   - "4484"
@@ -100,18 +100,18 @@ frictions:
   - description: audit-docs' editable list names neither docs/diagrams/ nor non-ADR rules, so three findings there went unapplied.
     solution: Say in audit-docs 'What you may edit' whether docs/diagrams/ and .claude/rules/ are Live or Skip.
     severity: minor
-durationSec: 946
+durationSec: 20824
 models:
-  claude-sonnet-5-6: 116
+  claude-sonnet-5-6: 137
 toolCounts:
-  Bash: 37
-  Skill: 8
+  Bash: 41
+  Skill: 9
   Agent: 9
   ToolSearch: 2
   TaskStop: 1
   Write: 4
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 3
+  ReadNotifications: 8
   mcp__Claude_Code_Remote__send_later: 2
   Read: 2
   mcp__Claude_Code_Remote__delete_trigger: 1
@@ -489,54 +489,54 @@ subagents:
     durationSec: 110
     toolCalls: 30
     modelCalls: 16
-    tokenShare: 13.7
+    tokenShare: 11.3
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 104
     toolCalls: 20
     modelCalls: 10
-    tokenShare: 11.5
+    tokenShare: 9.5
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 113
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 11.8
+    tokenShare: 9.8
   - task: placeholder
     durationSec: 2
     toolCalls: 1
     modelCalls: 1
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Fact-check audit findings
     durationSec: 104
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 10.1
+    tokenShare: 8.4
   - type: general-purpose
     task: Standards review of sweep
     durationSec: 29
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 3.7
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of sweep
     durationSec: 11
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1.4
   - type: general-purpose
     task: Standards review of ADR fix
     durationSec: 316
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 5.2
+    tokenShare: 4.3
   - type: general-purpose
     task: Spec review of ADR fix
     durationSec: 308
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4.3
+    tokenShare: 3.6
 gitBranch: claude/festive-mayer-rzbhe6
 entrypoint: remote_trigger
 cliVersion: 2.1.358
