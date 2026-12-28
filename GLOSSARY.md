@@ -107,9 +107,10 @@ runs so they can't be skipped or reordered (ADR-0005). Not the GitHub Actions
 workflow that runs the **Gate**.
 
 ### Routine
-A scheduled trigger, set up outside the repo, that runs one **Skill**. The Skill
-holds what the run does; the Routine holds only when (ADR-0005).
-The repo cannot read a Routine's timer (it lives in the owner's claude.ai
+A trigger set up outside the repo, on a schedule or a GitHub event, that runs one
+**Skill**. The Skill holds what the run does; the Routine holds only when
+(ADR-0005).
+The repo cannot read a Routine's trigger (it lives in the owner's claude.ai
 account), so a Skill's mention of one is intent, not fact; ask the owner.
 
 ### Agent Authorship
@@ -157,7 +158,7 @@ locally and in CI; CI's run decides the merge. Its steps form two tiers,
 The **Gate** tier that always runs, whatever changed.
 
 ### Heavy
-The costly **Gate** tier, skipped when every changed path is **Inert** (`scripts/gate/gate.ts`).
+The costly **Gate** tier, skipped when every changed path is **Inert**, and partly for some others (`scripts/gate/gate.ts`).
 
 ### Full gate
 **Floor** plus **Heavy**.

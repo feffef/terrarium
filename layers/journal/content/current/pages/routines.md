@@ -1,9 +1,9 @@
 ---
 title: Routine costs
-description: What each scheduled Routine run cost, run by run and week by week, in dollars, tokens or time.
+description: What each Routine run cost, run by run and week by week, in dollars, tokens or time.
 ---
 
-Each scheduled Routine runs a Skill on a timer with nobody watching. These
+Each Routine runs a Skill with nobody watching. These
 charts show every recorded run, oldest to newest, for the metric picked above.
 All charts share one scale so Routines compare at a glance; a bar cut off at the
 top is a run that went past it. Only the newest runs of each Routine are kept.

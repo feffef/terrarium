@@ -19,11 +19,14 @@ the goal landed and is usable alone; `blocked` — stopped by something outside
 the session's control that could let the goal resume; `abandoned` — dropped,
 no intent to resume. Pick what actually happened.
 
-Re-invoking is safe. Lists (`frictions`, `prs`, …) union with your earlier
-passes; prose is replaced, so write `summary`, `goal` and `outcome` whole and
-current each time, never a delta (`summary: "just fixed the CI flake"` would become
-the entire summary). To correct or remove an authored friction,
-delete `.session-logs/pending.scratch.json` first.
+Re-invoking is safe, but every pass needs every required field. Lists
+(`frictions`, `prs`, …) union with your earlier passes: list only new entries,
+plus any `skillsUsed` or `reported` entry you change, written whole (it replaces
+the one with the same `name` or `path`). Repeat a friction word for word,
+severity included, or it is logged twice. Prose is replaced, so write `summary`,
+`goal` and `outcome` whole and current each time, never a delta (`summary: "just
+fixed the CI flake"` would become the entire summary). To correct or remove an
+authored friction, delete `.session-logs/pending.scratch.json` first.
 
 Be honest, **especially about friction**; a flattering log is worse than none.
 
@@ -129,11 +132,6 @@ It validates the fields and writes `.session-logs/pending.scratch.json`
 `--pending` and `--author` list the rules that loaded for you (start-of-session
 ones too) and the docs you read, and say what each value means. Follow what they
 print; write `reported: []` when nothing applies. Don't collect a subagent's view.
-
-Every pass needs every required field. Lists merge with the
-earlier pass: list only new entries, plus any `skillsUsed` or `reported` entry
-you change, written whole (it replaces the one with the same `name` or `path`).
-Repeat a friction word for word, severity included, or it is logged twice.
 
 The report also lists docs a command named but did not show enough of to count
 (`scripts/session/shell-reads.ts`'s header lists what stays invisible). If one
