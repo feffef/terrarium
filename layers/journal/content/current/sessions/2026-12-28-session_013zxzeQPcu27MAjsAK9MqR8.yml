@@ -1,14 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeQPcu27MAjsAK9MqR8
 startedAt: 2026-12-28T08:46:01Z
-endedAt: 2026-12-28T09:04:42Z
+endedAt: 2026-12-28T09:32:05Z
 kind: autonomous
 goal: Clear Glass Box memory page items in a scheduled curate run
-status: in-review
-outcome: Focus management lesson now teaches invisible tab stops; PR 4486 open
-summary: "Scheduled glassbox-curate Loop run, all work agent-initiated under that Skill. First focus was the memory page's gap on hiding content without leaving invisible tab stops: added to the Focus management lesson with the Midden stores legend as the case, via a writer subagent, claim checker and fresh readers. PR 4486 opened after code-review and a green gate."
+status: completed
+outcome: Three Glass Box gaps taught and merged (PRs 4486, 4487, 4489)
+summary: "Scheduled glassbox-curate Loop run, all work agent-initiated under that Skill. First focus was the memory page's gap on hiding content without leaving invisible tab stops: added to the Focus management lesson with the Midden stores legend as the case, via a writer subagent, claim checker and fresh readers. PR 4486 merged after code-review and a green gate. Then the :deep() gap merged as PR 4487, and the dropped-CSS-declaration gap merged as PR 4489. The run stopped on its 30-minute limit. A suspected Midden underline bug on old Safari was filed as issue 4488."
 prs:
   - "4486"
+  - "4487"
+  - "4489"
 docsRead:
   - path: .throwaway/glassbox-curate/guide-pages-1.md
     reason: (no reason given)
@@ -34,6 +36,8 @@ docsRead:
     reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
+  - path: layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
+    reason: (read before editing)
   - path: docs/agents/github-integration.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
@@ -46,11 +50,15 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/dispatch-subagents/SKILL.md
     reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
   - path: layers/tinkerfund/GLOSSARY.md
     reason: (no reason given)
-  - path: layers/midden/GLOSSARY.md
-    reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: layers/midden/GLOSSARY.md
     reason: (no reason given)
 skillsUsed:
   - name: glassbox-curate
@@ -73,22 +81,39 @@ frictions:
   - description: First PR-create call wrote the body file in the same command and the provenance guard refused it.
     solution: Write the body file first; github-integration.md already says so.
     severity: nit
-durationSec: 1121
+  - description: Filtered log-session --author output, against the log-session Skill's rule, so three later log updates were refused unseen and main kept the first version.
+    solution: Never filter that output; the Skill says so.
+    severity: moderate
+  - description: "merge-pr.ts refused the first verdict: Reviewed: named the head after a fix, not the reviewed sha."
+    solution: Use verdict-line.ts --own-read --sha after a simple fix, as pr-workflow.md step 4 says.
+    severity: minor
+  - description: Writer and claim checker disagreed twice on a general var() sentence in the third focus; it was cut after the retry.
+    solution: State only the case that was run.
+    severity: minor
+  - description: merge-pr.ts refused an own-read verdict on a three-file follow-up, costing a second two-agent review.
+    solution: Count files against simpleChangeRefusal before choosing own-read.
+    severity: minor
+durationSec: 2764
 models:
-  claude-sonnet-5-6: 117
+  claude-sonnet-5-6: 306
 toolCounts:
-  Bash: 39
+  Bash: 110
   Read: 13
-  Agent: 9
-  SendMessage: 4
-  Skill: 4
-  Write: 1
-  mcp__claude-code-remote__subscribe_pr_activity: 1
+  Agent: 21
+  SendMessage: 12
+  Skill: 11
+  Write: 4
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 9
 filesEdited:
+  - layers/glassbox/content/guide/pages/web-standards/31.focus-indicators.md
+  - layers/glassbox/content/workshop/runs/2026-12-28T0912.yml
+  - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/web-standards/20.svg.md
+  - layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
   - layers/glassbox/content/workshop/runs/2026-12-28T0902.yml
   - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
   - layers/glassbox/content/workshop/runs/2026-12-28T0846.yml
-  - layers/glassbox/content/workshop/pages/index.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -96,9 +121,10 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - layers/tinkerfund/GLOSSARY.md
-  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
-  - layers/midden/GLOSSARY.md
   - .agents/skills/glassbox-curate/SKILL.md
+  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
+  - layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
+  - layers/midden/GLOSSARY.md
 ruleUse:
   - by: main
     answered: true
@@ -135,6 +161,10 @@ ruleUse:
         via: hint
       - rule: .claude/rules/adr-0025.md
         via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -169,6 +199,14 @@ ruleUse:
         value: unrelated
       - path: docs/agents/pr-workflow.md
       - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: .claude/rules/adr-0024.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -370,6 +408,270 @@ ruleUse:
       - rule: .claude/rules/ui-verification.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/glassbox-content.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/content/guide/pages/nuxt-vue/50.vue-components.md
+      - rule: .claude/rules/adr-0024.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0018.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 16
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 17
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 18
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 19
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 20
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Fresh reader: Focus management"
@@ -377,63 +679,143 @@ subagents:
     durationSec: 15
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 0.6
   - type: general-purpose
     task: Write hidden tab stops passage
     model: opus
     durationSec: 554
     toolCalls: 25
     modelCalls: 19
-    tokenShare: 11.7
+    tokenShare: 3.8
   - type: general-purpose
     task: Claim check Focus management
     model: sonnet
     durationSec: 393
     toolCalls: 19
     modelCalls: 18
-    tokenShare: 9.5
+    tokenShare: 3.1
   - type: general-purpose
     task: Fresh re-read Focus management
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 0.6
   - type: general-purpose
     task: Final fresh read
     model: sonnet
     durationSec: 2
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.2
+    tokenShare: 0.4
   - type: general-purpose
     task: Standards review of lesson diff
     durationSec: 45
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.8
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec review of lesson diff
     durationSec: 34
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 3.7
+    tokenShare: 1.2
   - type: general-purpose
     task: "Fresh reader: Vue components"
     model: sonnet
     durationSec: 63
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 0.4
   - type: general-purpose
     task: Write :deep() passage
     model: opus
-    durationSec: 185
+    durationSec: 387
+    toolCalls: 22
+    modelCalls: 14
+    tokenShare: 3
+  - type: general-purpose
+    task: Claim check Vue components
+    model: sonnet
+    durationSec: 979
     toolCalls: 14
-    modelCalls: 7
-    tokenShare: 5.2
+    modelCalls: 14
+    tokenShare: 3
+  - type: general-purpose
+    task: Fresh re-read Vue components
+    model: sonnet
+    durationSec: 321
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.6
+  - type: general-purpose
+    task: Standards review of :deep diff
+    durationSec: 472
+    toolCalls: 11
+    modelCalls: 8
+    tokenShare: 1.4
+  - type: general-purpose
+    task: Spec review of :deep diff
+    durationSec: 457
+    toolCalls: 8
+    modelCalls: 5
+    tokenShare: 1.3
+  - type: general-purpose
+    task: "Fresh reader: Focus indicators"
+    model: sonnet
+    durationSec: 718
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.4
+  - type: general-purpose
+    task: Write dropped-declaration passage
+    model: opus
+    durationSec: 1308
+    toolCalls: 25
+    modelCalls: 19
+    tokenShare: 3.5
+  - type: general-purpose
+    task: Standards review of follow-up diff
+    durationSec: 963
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 0.8
+  - type: general-purpose
+    task: Spec review of follow-up diff
+    durationSec: 953
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 0.6
+  - type: general-purpose
+    task: Claim check Focus indicators
+    model: sonnet
+    durationSec: 1379
+    toolCalls: 14
+    modelCalls: 13
+    tokenShare: 1.7
+  - type: general-purpose
+    task: Fresh re-read Focus indicators
+    model: sonnet
+    durationSec: 1221
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.4
+  - type: general-purpose
+    task: Standards review third diff
+    durationSec: 1347
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 1
+  - type: general-purpose
+    task: Spec review third diff
+    durationSec: 1357
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 1.1
 gitBranch: claude/compassionate-bardeen-25jbyq
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: glassbox-curate
+learnings:
+  - Safari before 26.2 likely drops an unprefixed text-decoration shorthand with a var() colour; Playwright webkit 26.0 does not reproduce it, 18.4 does.
 landedBy: Stop
