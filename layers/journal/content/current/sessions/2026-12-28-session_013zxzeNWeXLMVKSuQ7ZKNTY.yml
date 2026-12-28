@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNWeXLMVKSuQ7ZKNTY
 startedAt: 2026-12-28T02:07:00Z
-endedAt: 2026-12-28T02:25:47Z
+endedAt: 2026-12-28T02:27:45Z
 kind: autonomous
 goal: Scheduled Frictions to Fixes run
 status: in-review
-outcome: Ledger and doc-fix PRs open, three issues filed
-summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal), dropped one rewrite pick with a note, and opened the ledger PR #4480 and the doc-fix PR #4481 (Glass Box Why-bullet cap, log-session output rule placement). Still open: merge both and record the doc fixes in the ledger."
+outcome: Ledger and doc-fix PRs merged, closing ledger PR pending
+summary: "Scheduled, agent-initiated frictions-to-fixes run. A subagent surveyed 23 sessions, appended 62 Friction occurrences and recorded five merged fixes; a second designed five picks. I filed #4477 (regression of the follow-up review overcost fix), #4478 (clear-backlog triage summary size) and #4479 (reading third-party repos after a gh refusal) and dropped one rewrite pick with a note. The ledger PR #4480 and the doc-fix PR #4481 (Glass Box Why-bullet cap, log-session output rule placement) are merged. Still open: the closing ledger PR that records the two fixes."
 prs:
   - "4480"
   - "4481"
@@ -87,21 +87,23 @@ frictions:
   - description: Survey brief 2.2 does not say what to do with a once-seen minor Friction matching no entry.
     solution: State it in survey-brief.md once its Prune Trial ends.
     severity: nit
-durationSec: 1126
+durationSec: 1245
 models:
-  claude-sonnet-5-6: 118
+  claude-sonnet-5-6: 137
 toolCounts:
-  Skill: 5
-  Bash: 47
+  Skill: 6
+  Bash: 55
   Agent: 5
   Read: 2
-  Write: 5
+  Write: 6
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 1
+  ReadNotifications: 2
   mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
   - .agents/skills/glassbox-lesson/writing-pages.md
   - .agents/skills/log-session/SKILL.md
+  - layers/journal/content/current/frictions/glassbox-why-bullet-cap-found-at-test.yml
+  - layers/journal/content/current/frictions/log-session-output-piped.yml
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
   - layers/journal/content/current/frictions/audit-skills-run-cost.yml
   - layers/journal/content/current/frictions/bare-cd-moves-session-cwd.yml
@@ -117,11 +119,9 @@ filesEdited:
   - layers/journal/content/current/frictions/followup-review-overcost.yml
   - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
   - layers/journal/content/current/frictions/glassbox-curate-steps-skipped.yml
-  - layers/journal/content/current/frictions/glassbox-why-bullet-cap-found-at-test.yml
   - layers/journal/content/current/frictions/harvest-check-clusters-errors-unclear.yml
   - layers/journal/content/current/frictions/harvest-list-read-cost.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
-  - layers/journal/content/current/frictions/log-session-output-piped.yml
   - layers/journal/content/current/frictions/merge-pr-review-args-amend-after-printing.yml
   - layers/journal/content/current/frictions/relayed-subagent-claims.yml
   - layers/journal/content/current/frictions/review-call-sha-guard-denial.yml
@@ -409,34 +409,34 @@ subagents:
     durationSec: 360
     toolCalls: 28
     modelCalls: 20
-    tokenShare: 22.6
+    tokenShare: 20.8
   - type: general-purpose
     task: Design friction fixes
     durationSec: 176
     toolCalls: 27
     modelCalls: 16
-    tokenShare: 14.2
+    tokenShare: 13.1
   - type: general-purpose
     task: Build two doc fixes
     model: sonnet
     durationSec: 422
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 8
+    tokenShare: 7.4
   - type: general-purpose
     task: Standards review of doc diff
     model: sonnet
     durationSec: 468
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 5.8
+    tokenShare: 5.4
   - type: general-purpose
     task: Spec review of doc diff
     model: sonnet
     durationSec: 460
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5
+    tokenShare: 4.6
 gitBranch: claude/eager-ptolemy-9tgr95
 entrypoint: remote_trigger
 cliVersion: 2.1.358
