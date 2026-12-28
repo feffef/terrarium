@@ -7,9 +7,10 @@ focus: "Stale or missing, a browser dropping a whole CSS declaration it can't
 writer: yes
 changes:
   - "web-standards/31.focus-indicators | Teaches that an outline declaration with
-    a value the browser can't parse is dropped whole, and that one holding var()
-    gets no fallback; a watch item on a misspelled token name and a Try it step.
-    Re-pinned. The claim check found one too-strong claim, fixed by the writer.
+    a value the browser can't parse is dropped whole, unlike one naming an
+    undefined variable; a watch item on a misspelled token name and a Try it step.
+    Re-pinned. The claim check found the general var() sentence too strong twice, so it
+    was cut.
     The Midden underline was left out: its workaround looks broken on old Safari,
     filed as issue 4488 | the memory page's gap: no page taught it"
   - "workshop/pages/index | The dropped-declaration gap deleted | solved"
