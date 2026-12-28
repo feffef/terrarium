@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Hiding content without leaving invisible tab stops: a list clipped away visually still holds focusable links (nearest "Focus management", `web-standards/33.focus-management.md`).
 - Reaching into a child component from a scoped style with Vue's `:deep()` (nearest "Vue components", `nuxt-vue/50.vue-components.md`).
 - A browser dropping a whole CSS declaration it can't parse, such as a shorthand with one value it doesn't support (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
 - A routine started by a GitHub event: the run handles only what its trigger names, and waits for checks by polling (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
