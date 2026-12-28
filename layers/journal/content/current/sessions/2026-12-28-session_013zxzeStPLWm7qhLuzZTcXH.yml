@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeStPLWm7qhLuzZTcXH
 startedAt: 2026-12-28T13:08:53Z
-endedAt: 2026-12-28T13:21:35Z
+endedAt: 2026-12-28T13:27:28Z
 kind: autonomous
 goal: Daily trial of cutting instructions the agents follow
-status: in-review
-outcome: One earlier cut held; a new trim of the backlog-clearing instructions is open as a change
-summary: Scheduled prune-trial run, all agent-initiated. Judged the audit-skills rewrite as held. Opened a trial that turns clear-backlog's chat and waiting rules into one list and cuts some justifications (PR "#4501"). The search ranked clear-backlog first but its evidence is thin. Open PR "#4500" would close the audit-skills trial without a verdict; its four Friction Ledger entries were left for it to reset.
+status: completed
+outcome: One earlier cut held, and a new trim of the backlog-clearing instructions is merged
+summary: Scheduled prune-trial run, all agent-initiated. Judged the audit-skills rewrite as held. Opened and merged a trial that turns clear-backlog's chat and waiting rules into one list and cuts some justifications (PR "#4501"). The search ranked clear-backlog first but its evidence is thin. Open PR "#4500" would close the audit-skills trial without a verdict; its four Friction Ledger entries were left for it to reset, and it still merges cleanly on main.
 prs:
   - "4501"
 docsRead:
@@ -67,16 +67,21 @@ frictions:
   - description: prune-trial section 1 says to delete a judged trial file but not what to do with Ledger entries still marked on-trial.
     solution: Have section 1 say to reset them with ledger-set.ts and record the verdict.
     severity: minor
-durationSec: 762
+  - description: Waited on the background merge with a sleep call instead of ending the turn.
+    solution: End the turn and let the completion notification wake the session.
+    severity: nit
+durationSec: 1115
 models:
-  claude-sonnet-5-6: 88
+  claude-sonnet-5-6: 116
 toolCounts:
-  Bash: 29
+  Bash: 40
   Read: 5
-  Skill: 6
+  Skill: 7
   Agent: 7
   Write: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 3
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-28-clear-backlog-chat.yml
   - .agents/skills/clear-backlog/SKILL.md
@@ -289,45 +294,45 @@ subagents:
     durationSec: 148
     toolCalls: 19
     modelCalls: 11
-    tokenShare: 16.9
+    tokenShare: 14.1
   - type: general-purpose
     task: Probe pruned clear-backlog text
     model: sonnet
     durationSec: 25
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.5
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of prune
     durationSec: 50
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 5.9
+    tokenShare: 4.9
   - type: general-purpose
     task: Spec review of prune
     durationSec: 58
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 8.7
+    tokenShare: 7.3
   - type: general-purpose
     task: Standards review of fixes
     durationSec: 125
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 5.9
+    tokenShare: 5
   - type: general-purpose
     task: Spec review of fixes
     durationSec: 121
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3.5
+    tokenShare: 2.9
   - type: general-purpose
     task: Re-probe pruned text
     model: sonnet
     durationSec: 110
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.5
+    tokenShare: 2.1
 gitBranch: claude/practical-rubin-y7s6me
 entrypoint: remote_trigger
 cliVersion: 2.1.358
