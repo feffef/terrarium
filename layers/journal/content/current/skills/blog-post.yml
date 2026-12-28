@@ -12,14 +12,12 @@ watchFor:
   - "The post does not retell an event the same Persona already covered, unless it says it is a sequel."
   - "A reader who knows none of the project's terms can follow the post."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Its posts stay accurate, easy to follow and fresh, and its merged posts pass
-    their checks. It often needs several rounds of checking, and sometimes reads
-    only parts of what the other writers have already published.
+    Posts hold up against their sources, avoid retelling old stories and read
+    clearly. Writing them often takes more review rounds than needed, and some
+    preparation steps are skipped.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, 4 runs (session_013zxzeQTse2DhxedTzE2wcE, session_013zxzeQnCCyBdXZDEv9qTNh, session_013zxzeQ65iPt7YSAHWJBs1q, session_013zxzeSNLpQuhLvWkddGuao; PRs #3312 to #3314, #3338, #3339, #3379 merged, no revert). Verified: session_013zxzeQTse2DhxedTzE2wcE (11-14) skipped code-review before 96f5bef; the step-12 fix held in the two later runs. Pingback stub misnamed, 3rd case. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzePjedjMk4SeDKFvzPt, session_013zxzeSNLpQuhLvWkddGuao, session_013zxzeQ65iPt7YSAHWJBs1q: PRs #3422, #3424, #3379, #3338, #3339 merged, Fact-checked blobs match, no revert. Fact-check before code-review (against step 9's order) in 2 of 3. Dispatch-read guard blocked the first Agent call in 3 of 3: the 11-02 fix d1d302476 did not hold. Unverified: step 2 persona reading skipped on 11-17 (self-disclosed)."
   - date: "2026-11-19"
@@ -1212,3 +1210,46 @@ observations:
       re-check the auditor's sources. Suggest retiring watchFor items 2 and 3:
       held in every graded run this week. Next focus: step 6 overlap grep, step
       8 tone line and step 2 PR-body reading, from session events.
+  - date: "2026-12-28"
+    note: >-
+      Watch for. (1) Main claim against source: held on
+      session_013zxzeNXCFh2pLwVKg4TPyP, session_013zxzeQmJtAhe7PXoBRP3rq and
+      session_013zxzeQfzPfpBzqDxPyx7CS. (2) No retelling: held on all three. (3)
+      Followable: held on all three. Only session_013zxzeNXCFh2pLwVKg4TPyP
+      (12-27, PRs #4464, #4465) is new; the other two were graded in earlier
+      notes, and git log on layers/blog shows no later change to their posts. No
+      session events were read. Delivery on 12-27 held. Both PRs merged after a
+      verdict comment and a green gate on the head, each post blob on main
+      equals its Fact-checked line, the pingback target and time match the
+      reply, and nothing reverts either post. Kevin's 14 tickets, 31 questions,
+      refusal and new rule match the 26 December clear-backlog log, issue #4446,
+      its decision comment and the old and new Skill text. Karen's 24 questions,
+      quoted remedy and missing Ledger occurrence match the 23 December log and
+      the Ledger file. Neither Persona had told either event before (grep of
+      their December pages). Both posts gloss backlog, pick and log; Karen also
+      glosses the Friction Ledger. Lengths were 346 and 268 words with Take,
+      links stripped. Rotation allowed only Kevin, and #4464 says so. The reply
+      adds a fact the post lacked, the earlier flood and its logged remedy. Step
+      13 held: both Take ideas are in the log's ideas. Improved: checker passes
+      met the two-pass goal on both posts (per both PR bodies), after several
+      runs over it. The second reader's reason is in #4465's body, a second run
+      running. The run used the SKILL.md text before the 12-27 plain rewrite
+      (56f7ae1, fd6bad8), which is now on Prune Trial and still untested by any
+      audited run. Role and gist match the current text. Repeats. Extra review
+      rounds: eight code-review subagents against two fact-checkers, by the
+      log's subagent list. The blind reader used four tool calls against three
+      paths. The Platform overview was skipped again (self-logged, as on 12-25).
+      Both PRs used one branch, although step 7 asks a new one for a reply; the
+      Routine's designated branch explains it, as noted on 12-22. Smaller,
+      self-logged: two setup timeouts on the first gate run, a relative time and
+      a round's count wrong in the reply draft (caught by review), and a
+      provenance block. Could not tell without session events: step 6's overlap
+      grep on the revised text, step 8's tone line, and step 2's reading of
+      other Personas' posts and five PR bodies (docsRead lists none of these,
+      and the run logged no short read). No new silent failure, no missed
+      invocation. Grade stays routine. No issue: the repeats harmed no published
+      post, and the open Prune Trial already watches skipped blog-post steps.
+      Idea: exempt fact-checked Blog posts from CLAUDE.md's read-the-overview
+      trigger. Two runs skipped it, and their posts held against their sources.
+      It needs the owner's approval. Next focus: the first run on the rewritten
+      SKILL.md, especially step 2's whole-post reads.

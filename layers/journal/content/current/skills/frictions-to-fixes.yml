@@ -11,14 +11,12 @@ watchFor:
   - "The top-three rule is followed: an entry is skipped only for a reason the rule states, not by judgement."
   - "Every Friction cluster the run designed a solution for ends the run fixed immediately, with an issue raised, or with a ledger update saying what design was dropped and why."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It turns recurring problems into fixes and keeps a running record of each
-    one. Review often finds faults in its first designs, and some problems it
-    reported as coming back turned out to be doubtful.
+    It reliably turns the worst recurring problems into merged fixes or
+    questions for the owner. Design problems are still often noticed only when
+    someone later reviews the fix.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeQDRyvj3Vc8GUWHvBv, session_013zxzeRLqFejsZTowNzt1Lt, session_013zxzeSyRCdzfotAbmBuiPp: PRs #3300, #3328 to #3330, #3365 to #3367 merged, issues acted on, no revert. Verified repeat 3 of 3: §5.4 simple-change mismatch, filed #3397. Grade unchanged."
   - date: "2026-11-18"
     note: "Watch for: item 1 (top three rule) held in all four runs; item 2 (designed clusters end fixed, filed or noted) held on 11-17 08:21, others not checked. Runs session_013zxzeRLqFejsZTowNzt1Lt, session_013zxzeSyRCdzfotAbmBuiPp, session_013zxzeSZQpKBLnM3DK1cPRQ, session_013zxzeQgh4aLo2xMP4FzXZJ: PRs #3328-#3330, #3365-#3367, #3402, #3408-#3413 merged, no revert. \u00a75.4 simple-change test cannot pass for a generated ledger diff, 4 of 4 (#3397). Unverified: #3407 may be an owner-declined entry. Idea: scripted ledger diffs need gate plus a decisions read only."
   - date: "2026-11-19"
@@ -1263,3 +1261,45 @@ observations:
       not re-check the auditor's sources. Suggest retiring watchFor item 2: held
       in every graded run this week. Next focus: the first run under the new
       regression bar and the survey-screen trial.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 held, 2 failed. Audit of the frictions-to-fixes runs
+      session_013zxzeRJEE3ri1KD88D77K6 (12-25), session_013zxzePBDzvg7Wt9ymcxid6
+      (12-26) and session_013zxzeT59EMQchtpgrgufyC (12-27). Only the 12-27 run
+      is new, and the grades are its; the other two logs were reread and their
+      verdicts carried. Item 1: a rebuild of the ledger at survey commit
+      9db8002a3 gives 48 still-recurring entries: one filed (#4445), 42 listed
+      in PR #4449 and five on trial. Each unpicked moderate never-fixed entry
+      had a dropped note with no newer occurrence. Item 2: of eight designed
+      entries, two were fixed (#4450), four tracked in three issues (#4446,
+      #4447, #4448) and one dropped with a note. The eighth,
+      clear-backlog-triage-summary-oversized, is only listed as over the cap in
+      the PR body; its ledger entry stays open with no note. New, minor silent
+      failure: section 5 says each fix is dispatched, filed or dropped with its
+      reason kept, and follows that by sending over-cap fixes to the PR
+      description. The survey reads status, ref and notes, so the design is
+      likely to be redone or lost. The run followed the text; the text and watch
+      item 2 disagree. The notes of 12-21 to 12-27 all graded item 2 as held, so
+      the last note's suggestion to retire it should wait. Delivery: #4449,
+      #4450 and #4451 merged on 12-27 with posted verdicts and a green gate, the
+      two fixes entries are on main, the prune deleted no entry, and the fixed
+      text survived the later dependabot-sweep rewrite. All four issues were
+      closed as completed the same day. No missed invocation; no sessions
+      outside the Skill were listed. First run under the new regression bar: it
+      followed the bar, and the owner, closing #4445, accepted the cost instead
+      of adding a fix, as with #4377. For all three design issues the owner
+      chose something other than the proposed design (#4446, #4447, #4448), and
+      triage showed the #4447 test would not have held back the case it left
+      unverified. First run under the survey-screen trial: no label-overload or
+      column-name friction, and the survey took 405 s against 562 s and 625 s;
+      the trial's verdict is not judged here. The escalation path stayed
+      unexercised. Repeats: the provenance guard refused a body file and git or
+      GitHub docs were read late, each again; a design gap surfaced only in
+      review (#4450 named no version); eight reviewer agents were logged as too
+      costly. The run took 2258 s with eleven subagents. Role and gist are
+      current. Grade stays routine, since the run delivered its outcome and the
+      one gap loses a design, not a landed fix. Idea: have section 5 also record
+      each over-cap fix as a ledger note (not worded as dropped), and drop the
+      PR-description listing for it. No issue: a minor gap seen once. Not
+      checked: the survey's ranking and the agents' reasoning. Next focus: the
+      survey's ranking and the design agents' reasoning.

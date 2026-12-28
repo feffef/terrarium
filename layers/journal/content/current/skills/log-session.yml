@@ -11,14 +11,11 @@ role: >-
 watchFor:
   - "The log leaves out no setback that git or GitHub shows, such as a red gate, a fix after review, a revert or an abandoned branch."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Every session leaves an honest record of what went wrong, published promptly
-    to the public site. Small fixes made after review are still sometimes left
-    out of those records.
+    Logs land reliably and are mostly honest and detailed. They still sometimes
+    leave out mistakes that a review caught and fixed.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, 42 logs: all on main with a complete schema, PR claims match GitHub, no revert. Verified: after the 11-15 change, 7 of 19 main-session logs leave loaded rules unrated with answered: true (worst: session_013zxzeRGXYTuwyQrcDEwRpw 20 of 24, session_013zxzeT29epAaAQNqmHmeU4 18 of 24), none logged a friction. Commented on #3340. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, 40 runs: all logs on main, full schema, 72 PRs on main, no revert. Known repeat: loaded-but-unrated rules with `answered: true`, 19 of 40 logs, 10 of 32 after the 11-15 change; worst are harvest runs (all `via: hint`). Cause unverified (script not read). Two visitor-loop runs ruled out. Idea: set `answered` from real coverage or refuse to write while main-session loads are unrated."
   - date: "2026-11-19"
@@ -1270,3 +1267,51 @@ observations:
       are small. The idea is kept. The lead did not re-check the auditor's
       sources. Next focus: session kind and local gate failures against
       transcripts.
+  - date: "2026-12-28"
+    note: >-
+      Watch item (the log leaves out no setback that git or GitHub shows):
+      failed, narrowly. Audit of 35 runs from session_013zxzeRJEE3ri1KD88D77K6
+      (12-25T02:07Z) to session_013zxzeSnVs4ZvZnLezo6bWK (12-28T00:15Z), plus
+      one non-user, against origin/main d937bf9b. All goals, summaries and
+      frictions were read; no transcripts. Commits, verdicts and check runs of
+      all 61 listed PRs were pulled, though commit diffs were opened only where
+      a log looked thin. New misses, among the eleven runs after
+      session_013zxzeQQR2GgN3pNFLakT6p: session_013zxzeTLBsC3Kgs1zHS73xk says in
+      its summary that review caught a real defect on #4448, a wait that would
+      never wake (fix 0e40547ce), but no friction records it.
+      session_013zxzeSESJbfKePuGo2yqzs records review findings but not the
+      claim-check and fresh-reader fixes (1c5c81d6d, bf3637e1b). In the older
+      range, session_013zxzeNwL59x6Drj341cDcG logs run one's review catches but
+      not run two's on #4418 (2812251db, cf3791ffb). The first is the clearest,
+      since the defect was real and the Skill's text since a85deba0 names it.
+      The loss matters because the Friction Ledger counts recurrence from
+      friction entries alone, so a catch told only in a summary never counts.
+      None changed an outcome. This repeats omissions recorded in every note
+      since 12-23; no further change to the Skill has landed since a85deba0. The
+      other new runs with PRs record their catches, or their verdicts show
+      nothing beyond wording. Delivery held: all logs on main, landed by Stop,
+      log-session in skillsUsed, 34 completed and one truthful partial. Of 61
+      PRs, 60 merged; the owner closed #4417, which is logged as major. No
+      non-success check run on any PR commit, no revert commit since 12-24, and
+      no failed workflow run on a run's own branch since 12-25. Final log
+      commits followed the last merge by 19 to 57 seconds in the new runs,
+      except the long interactive session_013zxzePKPNmXTaq33BMiLwZ, covered
+      before. The only frictions dropped between passes are hook-added worktree
+      warnings. No missed invocation: session_013zxzePGxXeTrasGAcyQnHb has a
+      complete log and lists this SKILL.md in docsRead. Repeats: the example
+      goal's "Weekly" wording now appears on an event-triggered sweep
+      (session_013zxzeSPo8VCjABn1mqeMP9); filtering log-session.ts output
+      recurred in session_013zxzeRa7hkDxPdLNetAq3p and
+      session_013zxzeNbWTmD617otNvHXCn; a garbled session id was caught in
+      session_013zxzePBDzvg7Wt9ymcxid6. Older omissions already named in earlier
+      notes, such as session_013zxzeTER623p8jadyP5wRS's wrap nit and the small
+      review follow-ups of session_013zxzeSKf5TcY4sGMriTZMm and
+      session_013zxzeNwGcPRbRTCvKFaBqB, are not counted again. Role and gist are
+      current. The 35 runs hold 223 frictions, three major. Session kind matches
+      entrypoint in all of them; human prompts and local gate failures stay
+      unchecked, for want of a transcript tool. Grade stays essential. Idea:
+      widen the existing friction bullet, without adding one, from defects that
+      review or the gate found to defects any check found, and merge conflicts.
+      Filed #4475: omissions have continued in three or more runs since the fix,
+      one of them a real defect. Next focus: review and claim-check catches in
+      the friction list, against PR commit diffs.

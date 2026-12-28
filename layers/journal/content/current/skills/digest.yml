@@ -12,14 +12,12 @@ watchFor:
   - "Each Digest's session and problem counts match a recount of the session logs by UTC end date."
   - "Nothing older than the retention budget is left in current after the run."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Each finished day gets an accurate summary, and older logs are tidied away
-    on schedule. First drafts often need fixes, such as a broken link, which
-    review catches before the summary is published.
+    Every day gets an accurate summary with correct counts. First drafts
+    regularly overstate things, so the fact check has real work to do before
+    publishing.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeQeBzhDzmSvD9thT22, session_013zxzeQwDvvHbis5TK1nUw5, session_013zxzeSgpoaGQ1bLrtX4DkU: PRs #3324, #3359, #3394 merged, Digests on main, no revert. Dispatch guide blocked the first Agent call in 2 of 3. Cadence word reached code-review in the last run. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzeQwDvvHbis5TK1nUw5, session_013zxzeSgpoaGQ1bLrtX4DkU, session_013zxzePDuDw1pEuTakjKjF7: PRs #3359, #3394, #3439 merged, Digests on main, no revert, no cadence word shipped (8bb55ab8c works). Dispatch-read guard blocked the first Agent call in 3 of 3 (earlier: 4 then 5 of 7). Wrong session id typed in a commit trailer twice, caught before shipping. Idea: name dispatch-subagents in step 3."
   - date: "2026-11-19"
@@ -1187,3 +1185,46 @@ observations:
       no merged Digest. Suggest retiring all three watchFor items: held in every
       graded run this week. Next focus: the unread merge diffs and the step 6
       red-main path.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1, 2 and 3 held. Item 1, every closed UTC day with activity has
+      a Digest on main: held; digest.ts list printed nothing and current holds
+      12-21 to 12-27. Item 2, counts match a recount: held for 12-27; digest.ts
+      gather gives 12 completed sessions and 87 Frictions (7 moderate, 34 minor,
+      46 nit), equal to the footer, and each of its 20 PRs is linked exactly
+      once. Item 3, retention: held; at the run's head, session logs cover seven
+      dates, 12-21 to 12-27. A dry run now lists eleven 12-21 logs only because
+      the run's own 12-28 log landed after its sweep. Behaviour check of the
+      runs session_013zxzeR369dWzQJiGLd4P8y (12-26, #4402),
+      session_013zxzeQQR2GgN3pNFLakT6p (12-27, #4442) and
+      session_013zxzeSnVs4ZvZnLezo6bWK (12-28, #4474, the 12-27 Digest). All
+      three logs were read; transcripts were not. Only the 12-28 run is new, and
+      the first after d504b2d00 (#4453), which removed step 3's line about
+      ending the fact-check brief with the standard asks. Delivery of #4474:
+      merged 2026-12-28T00:29:06Z with a green gate, two files (one new Digest,
+      the 12-20 Digest moved), Reviewed sha equal to the head, 4ac3109b7. The
+      body gives the tally step 6 asks for (24 rows checked, 8 fixed, 1
+      unverifiable), which earlier runs often lacked. The narrative is about 170
+      words, both Blog files and titles match, and no later commit changed the
+      page. Claims about that day's work were checked against PR bodies, file
+      lists, issue bodies, merge times and session Frictions, not full diffs;
+      they hold, including the sourced "past week's" wording. Repeats: the first
+      draft needed fact-check fixes on all three runs (the latest had eight
+      wrong or overstated claims, and its log says to read the diff, not only
+      title and diff head, which step 3 already asks). The dispatch-subagents
+      guard blocked the first brief again on 12-28. Git or GitHub docs were read
+      late on 12-26 and 12-27. Three subagents for a one-page Digest was logged
+      on 12-26 and 12-27, not on 12-28. No issue: the Friction Ledger counts the
+      guard block and late reads, and the fact-check catches were fixed before
+      merge. New and single, both nits: code-review was first called without the
+      head sha and the guard blocked it; the run wrote about how the Platform
+      works without first reading the Glass Box overview CLAUDE.md asks for. Not
+      verified: the full merge diffs, what the fact-check brief held, and the
+      eight fixes themselves. Step 6's red-main path was again not exercised. No
+      silent failure and no missed invocation. Role and gist are current. Grade
+      stays routine. The 12-27 suggestion to retire the three watch items
+      stands. Idea: cut step 4, which has no action, keeping one line that a new
+      Digest needs no index edit, and drop the index intro from step 6's allowed
+      diff. No commit subject among the 16 touching index.md names the Digest.
+      Next focus: full merge diffs behind the claims and the step 6 red-main
+      path.

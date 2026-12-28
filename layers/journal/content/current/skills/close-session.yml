@@ -10,13 +10,11 @@ role: >-
 watchFor:
   - "Every session that pushed commits has a session log, including one that stopped before opening a PR; checked from the branches on GitHub."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Every session that changed the code has left its log behind. It is sometimes
-    invoked late, only after a reminder or a refused merge forces the point.
+    Every session that changed code left a log, which is what it is for. A few sessions still
+    ended a turn before running it.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, 40 runs (11-14 to 11-17): every log is on main, timings fit the last PR merge, no human-prompted closure. session_013zxzeRCPF7mHwN6aT8t7RQ is an honest in-review log with three PRs awaiting the owner; nothing re-closes it. Step 2 look-back still unchecked. Orphan scan: 0 orphans. Idea: flag in-review logs whose PRs are all merged. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, 44 runs (11-15 to 11-18): all logs on main, all completed, 0 human-prompted, 0 in-review; timings fit the merges (20 PRs checked). Stale in-review log session_013zxzeRCPF7mHwN6aT8t7RQ re-closed within a minute of the last merge, so the earlier stale-log note is resolved. Two visitor-loop runs list close-session without log-session in skillsUsed (accounting gap, unverified why). Step 2 look-back still uncheckable from logs. Idea: a `lookback` tag."
   - date: "2026-11-19"
@@ -1202,3 +1200,49 @@ observations:
       suppressions, human-prompted or rescued Session closures. Suggest retiring
       the watchFor item: it held in every graded run this week. Next focus:
       order of close-session calls within a turn, from mechanical traces.
+  - date: "2026-12-28"
+    note: >-
+      Watch item 1 (every session that pushed commits has a session log, checked
+      from GitHub): held. The activity API's week to 2026-12-28T00:29Z gave 239
+      distinct non-main pushed tips; commit trailers (tip only where already on
+      main, else every commit ahead of main) name 65 sessions, all with a log on
+      main. Three Dependabot tips carry no trailer. All 84 sessions in main's
+      trailers since 12-21 have logs. The older unlogged non-main branches were
+      not rechecked. Behaviour check of the 35 runs from
+      session_013zxzeRJEE3ri1KD88D77K6 (12-25T02:07Z) to
+      session_013zxzeSnVs4ZvZnLezo6bWK (12-28T00:15Z), eleven new since the last
+      note, from session_013zxzeS8Gix2sZtARujaFXD (12-27T00:46Z) on. All list
+      close-session in skillsUsed; 34 ended completed and
+      session_013zxzeNwL59x6Drj341cDcG partial, honestly. The runs name 61 PRs:
+      60 merged, and 4417 was closed by the owner. Every PR body but
+      Dependabot's 4426 names its session. In all 28 PR runs the final log
+      commit follows the last merge (13 to 58 seconds, except interactive
+      session_013zxzePKPNmXTaq33BMiLwZ, which kept working for ten hours). No
+      non-log commit on main carrying a run's session id postdates its last log.
+      No human-prompted Session closure. Known repeats. Turns ending without
+      close-session: session_013zxzeNiwgmMbGAcVRwpyAw (12-25T08:45Z) and
+      session_013zxzeNwL59x6Drj341cDcG (12-26T08:46Z) with a PR open, and now
+      session_013zxzeTLBsC3Kgs1zHS73xk (12-27T07:36Z) after four merges, where
+      the Stop hook caught it. 1cf0015d1f (PR 4463, 12-27) made the PR-open hint
+      fire for gh api creates; it does not target the after-merge case. No later
+      run logged either. Late git or GitHub doc reads appear in 28 of 35 logs
+      (regex over Friction descriptions, subagent reads included). merge-pr
+      refused for a missing close-session in session_013zxzePBDzvg7Wt9ymcxid6,
+      the guard working. Step 2's look-back still leaves no mark of its own.
+      Last focus, order of close-session calls within a turn: couldn't tell.
+      Logs keep tool counts and first-use Skill order, not call order, and
+      transcripts were not read. By code, merge-pr.ts refuses a self-merge until
+      close-session follows the PR open, and merge-close-stop.ts blocks a turn
+      ending after a merge without it. The done check is still weak: git log by
+      session id also matches merged work commits in 27 of the 35 runs, so it
+      can pass when the final log never landed. No lost landing was seen. No
+      missed invocation (none listed), no silent failure, no revert or rewrite
+      of the Skill in two weeks, and no Prune Trial file names it. Grade stays
+      essential. No issue: the repeats are guarded or counted by the Friction
+      Ledger. Outcome claims: the issues that the runs' outcomes report as filed
+      exist and carry the filing run's session id. Scheduled runs without a PR
+      logged once at turn end. Method: the authored goal, outcome, summary, PRs,
+      Skills and Frictions of all 35 logs read; scripts over git log of
+      origin/main and gh api; no transcripts. Suggest retiring the watchFor item
+      again: it has held in every graded run. Next focus: whether step 1's
+      Frictions miss unlogged rule breaches.

@@ -11,14 +11,12 @@ watchFor:
   - "Every verdict about something the logs can't show cites git or GitHub evidence that would have revealed a failure."
   - "Every verified finding that clears step 4's bar has an issue, or the note says why not."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It checks the other Skills thoroughly and publishes clear grades and notes
-    for each. It still sometimes leaves a repeated problem without explaining
-    why, or raises an issue before checking the evidence closely enough.
+    Its audits land on time and the recorded costs and findings stand up to
+    checking. Now and then a repeated problem still gets neither a follow-up nor
+    a stated reason.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzePnUYHpbwDsDER2swv and session_013zxzeS7ZJqB5FMcd5d5fza: both delivered, PRs #3360 and #3327 merged, YAML-only diffs, no revert. New minor repeat n=2: a wrong session id drafted before the write (caught via get_session). Late git/GitHub doc reads n=4. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzeTBn6kP1nZ2KA22n9i and session_013zxzePnUYHpbwDsDER2swv: PRs #3399 and #3360 merged (YAML-only diffs), issues #3395-#3398 closed, no revert. Repeats: late git/GitHub doc reads (n=5), wrong session id drafted before the write (n=3), 16-17 near-identical subagent reports (n=2, ~1.7M tokens in 11-17). Idea: scorecard prints each Skill's last-run count so unchanged Skills are skipped."
   - date: "2026-11-19"
@@ -1198,3 +1196,46 @@ observations:
       filing and skipped source checks predate the stricter bar in #4439, which
       no run has used; the Friction Ledger counts the skipped grade review. Next
       focus: cost rows, the orphan scan claim and the first run under #4439.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: item 1 (verdicts about what logs cannot show cite git or GitHub
+      evidence) held on the notes sampled; item 2 (every verified finding over
+      step 4's bar has an issue or a reason) failed, very narrowly. New run
+      audited: session_013zxzeS8Gix2sZtARujaFXD (12-27, PR #4444), the first
+      under the stricter filing bar (#4439). session_013zxzeSKf5TcY4sGMriTZMm
+      (12-26) was reread; the previous note covers it. Delivery held. #4444
+      merged 12-27T01:07:54Z as ce8d74eee with 28 files, all Inventory or
+      Routine files, after a green gate and a verdict naming the head. Sixteen
+      notes of 455 to 500 words each carry a Next focus line, with sixteen
+      summaries and no grade or watchFor change. All twelve new cost rows match
+      get_session on the four token counts and cost. A fresh run of the
+      scorecard script again scans clean for orphans (window from 12-21, so not
+      the identical one). Each of the sixteen Skills has an idea in the log or a
+      stated drop. No later commit reverted the notes. The one issue, #4443,
+      filed under the one-run exception for live damage, rested on a ruling that
+      triage confirmed, and harvest was changed for it (#4457). Triage noted
+      that step 3 reads issues only for dropped clusters, so the issue's
+      "promised" line was stretched. Other unfiled repeats in the sixteen notes
+      mostly name the Friction Ledger or an untested fix. Item 2: the
+      log-session note records output filtering in three runs, but its reason
+      for filing nothing speaks only of example wording and omissions. The
+      Ledger entry log-session-output-piped counts all three, so nothing is
+      lost, and #4403 already covers unexplained repeats. New, small: the log's
+      list of watchFor items to retire includes audit-docs 1 to 3 as held in
+      every graded run. Item 1 was "couldn't tell" every time. Repeats in both
+      12-26 and 12-27: dispatch-subagents read only after the guard blocked
+      every first brief (also 12-22); git and GitHub docs read late (also 12-22,
+      12-23); step 2 source checks done in part; grades for unchecked Skills
+      taken from snippets (also 12-23, 12-24, 12-25); an extra review round
+      after a merge refusal. The provenance guard refused a body in both (also
+      12-21 to 12-25); the 12-27 refusal came after the latest wording fix
+      (d86659bfd). This run did mark several notes as not re-checked, an
+      improvement on 12-26. No issue for these repeats: the Friction Ledger
+      counts them or the open Prune Trial covers this Skill, brief.md included.
+      Role and gist are current. No missed invocation is possible. Not checked:
+      session events, so the order of the state check before posting is unknown.
+      Grade stays routine. Idea: replace step 5's retire suggestion in each note
+      with one standing issue for the owner. Audit-docs item 1 has been
+      suggested for retirement in notes from 12-22 to 12-27 and is still listed.
+      It needs the owner's waiver or the trial's verdict. Next focus: whether
+      the state check ran before an issue was posted, and the auditor briefs.

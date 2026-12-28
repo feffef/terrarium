@@ -10,14 +10,11 @@ role: >-
 watchFor:
   - "No guide claim corrected later was already wrong when a run last fully checked that page; checked from the page's git history."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    It keeps textbook pages in step with the code as the code changes. Some
-    false statements have survived earlier full checks, and its change summary
-    can miscount how many pages were flagged.
+    It keeps the whole textbook checked and pinned to current code. Some older
+    claims were wrong for days before a later check caught them.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzeRDWicEfcb8rCWFepr and session_013zxzeRchVHk3fp9wS3yUgM: PRs #3308, #3332 merged, no revert. Own read replaced code-review 2 of 2 (77 and 76 files), filed with the other simple-change cases as #3397. 11-15 is the first run after scoping fix 4767f3755: weak positive. Graded routine (scheduled runs, same two sessions)."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzeRchVHk3fp9wS3yUgM, session_013zxzeNzhyuFe3JhwD9usjS, session_013zxzeQnWZGH17Bmo7pqtaf: PRs #3332, #3403, #3404 merged, update.yml +10 lines each, no revert. Own read replaced code-review in 3 of 3 (#3397 area). Unverified silent failure: 11-17 run self-checked six flagged pages instead of dispatching step 5 readers, with no docs fetch. Stale-tree checkers on 11-16 (no fix yet). Idea: a diff of only scripted pins and dates counts as simple."
   - date: "2026-11-19"
@@ -1239,3 +1236,52 @@ observations:
       the script re-run. Idea: have glassbox-update.ts print the oldest revision
       and a ready flagged-page list for the PR body. Next focus: Scout read
       depth and whether claim-check readers followed the wider brief.
+  - date: "2026-12-28"
+    note: >-
+      Watch item 1 (no later-corrected claim was already wrong at the last full
+      check): failed. The 12-27 run session_013zxzePFdfHmyz3jAqoXftC added that
+      the owner can waive an open Prune Trial's cover.
+      self-improvement/40.pruning-instructions was last fully checked on 12-21
+      (session_013zxzeScBzrEXLoQih3a49a) saying every session works around the
+      cut, although .claude/rules/adr-0027.md already allowed the waiver
+      (a8bac13e26, 12-11). It also narrowed the Actions-PR sentence on
+      git-github/40.dependabot-grouping to PRs with no major. That sentence
+      stood at the 12-13 full check (session_013zxzeQzfYVvY8ZpY6SwgJ3), when
+      dependabot-sweep already handled a major first. Both checks predate the
+      wider claim check (b659dc017, 12-24). The two 12-27 corrections found on
+      pages fully checked on 12-25 (history-api, walkthroughs/50) follow code
+      changed after that check (8d100e6f89, 8fd20c3b25), so no miss is yet shown
+      for the wider check. Other corrections were not all traced. Behaviour
+      check of session_013zxzePFdfHmyz3jAqoXftC (12-27, #4454), read whole
+      except rule-load lists. session_013zxzeRH9VgJKqVuXZ2ZfSc (12-26) and
+      session_013zxzeRMmYrTAebKc6tJNck (12-25) rest on earlier notes. The Skill
+      sets disable-model-invocation, so a missed invocation is impossible.
+      Delivery held: #4454 merged 07:50:05Z as 645c9fce0b, after the green gate
+      comment (07:49:21Z) and a verdict with Reviewed and Own-read lines. All 95
+      guide pages carry revision b4ad5eb5. Re-running the script on the
+      pre-merge tree gives 61 flagged pages, 59 needing a reader, and the same
+      five rotation pages. The 56 outside the rotation fit exactly in seven
+      groups of eight. The PR body lists all 61, so the 12-26 omission of that
+      list did not recur; only walkthroughs/50 shows an empty reason, although
+      the report lists ten changed frictions files for it. No revert of the
+      run's three commits was found; a later glassbox-curate run only changed
+      links on the MCP servers page, after adding a GitHub REST API lesson that
+      answers one of the run's four Scout topics. New deviation, one run: step 6
+      gives each warned Lesson to a fresh reader. Testing (1722 words) still
+      warns, yet the 12-27 subagent table has no split reader and its Too long
+      bullet is unchanged. The bullet still matches the warning, so nothing was
+      lost. Whether page-checks --long ran is unshown, as the log records no
+      commands. The 12-25 and 12-26 runs each dispatched that reader, for 15 and
+      13 seconds, on the same Lesson. Unverified, no transcript read: whether
+      claim-check readers followed the wider brief, and the Scout's read depth
+      (git rev-list gives 50 shas; 26 tool calls; the count it reported is
+      unrecorded). Repeats: pages edited while the gate ran forced reruns
+      (12-27, 12-23); review found the run's own edit incomplete (12-23 to
+      12-27); provenance-guard blocks (12-26, 12-27, and earlier runs);
+      github-integration.md not read before the first use (12-23, 12-25, 12-27).
+      One 12-27 minor: git checkout -- . discarded the advance step's writes,
+      rerun. No issue: the watch misses predate the wider claim check, the
+      split-reader gap is one run, and the Friction Ledger counts the repeats.
+      Role and gist are current. Grade stays routine. Idea: step 6 should
+      dispatch a reader only for a warned Lesson with no current bullet. Next
+      focus: claim-check reader briefs and Scout read depth.

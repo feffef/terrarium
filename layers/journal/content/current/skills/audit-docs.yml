@@ -12,14 +12,12 @@ watchFor:
   - "No merged fix dropped a rule, condition or exception the old text held."
   - "Every fix that needs a human merge went into the escalation PR, not the sweep PR the run merged."
 auditSummary:
-  date: "2026-12-27"
+  date: "2026-12-28"
   text: >-
-    Its sweeps land clean fixes without losing any rules or exceptions. It keeps
-    rereading many of the same files between sweeps, and once dropped a
-    confirmed fix without opening a follow-up to track it.
+    Its sweeps land reliably and keep the documentation's rules intact. It still
+    rereads much of what recent sweeps already covered, and has left a few
+    confirmed problems without a follow-up.
 observations:
-  - date: "2026-11-17"
-    note: "Behaviour check, runs session_013zxzePSjuKdFtiNUSC531Y, session_013zxzeQE5BDH58h5e21zafo, session_013zxzePBHiX6mZNUjPTWpWc: PRs #3368, #3331, #3301, #3302 merged, no revert; log verdict tallies correct. Verified repeat (4 runs, 11-13 to 11-16): two-commit sweep PR against §6.1, Stop hook pushes before the squash; issue #3398. Verdict miscounts in PR comments: 2. Grade unchanged."
   - date: "2026-11-18"
     note: "Behaviour check, runs session_013zxzeQE5BDH58h5e21zafo, session_013zxzePSjuKdFtiNUSC531Y, session_013zxzePiqmgzsVGM4zghBUs (11-15 to 11-17): PRs #3331 and #3368 merged, verdict tallies add up, 11-17 was a clean no-finding run, no revert. Two-commit sweep PR repeated (#3398); c736e4c12 dropped the one-commit promise. Unverified: 11-17 `Covered:` line says B and C read ~30 items in full while its own friction says B read 6 files. Idea: reviewers end with the Live files they read; the log copies that list."
   - date: "2026-11-19"
@@ -1225,3 +1223,49 @@ observations:
       in #4414's body; the rest rests on the auditor. Suggest retiring watchFor
       items 2 and 3 too: held in every graded run this week. Next focus:
       reviewer and checker briefs and verdict reasoning.
+  - date: "2026-12-28"
+    note: >-
+      Watch for: 1 couldn't tell, 2 held, 3 held. Behaviour check of run
+      session_013zxzeQQ3D9v7bsstCNtDMX (12-27, PR #4453), the only run not
+      graded before; session_013zxzeQ2eLFUzmXJRRvn69R (12-26) and
+      session_013zxzeTER623p8jadyP5wRS (12-25) stand, their logs re-read. No
+      transcripts or briefs. The 12-27 run started before d504b2d and after
+      e964b20 (#4404 skip-list wording). Item 1: neither #4453's body nor its
+      log has a Covered line, and the Skill asks for none, so it cannot be
+      graded; the owner may reword it. Item 2 held: #4453's eight-file diff
+      drops no rule. The digest line restated a standing CLAUDE.md ask. The
+      guest-intake edit widens "OWNER" steering to any Trusted user, matching
+      the scan script and ADR-0020. The atlas-specimen edit loosens a
+      stroke-width limit, matching its own example and plates. Item 3 held: no
+      Human-only path changed, so no escalation PR was due. Items 2 and 3 have
+      held in every graded run this week and could be retired. Delivery held:
+      #4453 merged 12-27T04:19:32Z, its verdict names head da69647, and the
+      safety-gate comment is green on that head. #4452 was filed for a conflict
+      between the docs and the harness over a missing gh; the owner decided it
+      the same day and 0f67c4c removed the curl route. Its one WRONG verdict
+      cites PR #3873 for a placement, and that PR does record the owner's pick.
+      No later commit reverts the sweep. No missed invocation: the run used the
+      Skill. No new silent failure. Repeat, unfiled confirmed finding (12-26,
+      12-27): #4453 lists the retired-tools caveat in list-open-issues.ts as
+      "verified, code not prose; logged as a Friction", with no issue, although
+      step 4.3 asks one for each confirmed finding left unfixed. Whether a
+      checker or the main session verified it is unverified. It was removed the
+      same day with #4452. Below the bar: two runs. Repeat, rereading
+      (session_013zxzeS2L3bWEnBWMvMBaTx, session_013zxzeT9oHiF4qv8SkweyRU,
+      session_013zxzeQS6EiXVzvDpewKVto, session_013zxzeQeufRKUiLXVYbEFZm,
+      session_013zxzeTER623p8jadyP5wRS, session_013zxzeQ2eLFUzmXJRRvn69R,
+      session_013zxzeQQ3D9v7bsstCNtDMX): in the first run after the #4404
+      wording fix, subagents, checkers and code-review included, read 68 files,
+      56 of them on the 12-25 and 12-26 lists, 35 of those with no commit
+      between 12-26T04:00Z and the run's start. The run also logged that it gave
+      reviewers B and C a file path instead of pasting the list verbatim. The
+      12-26 run had read nearly every ADR and glossary, so the list left little
+      else to choose. No issue: only one run since the fix, and no document was
+      damaged by it. Also: the dispatch-guard denial and the provenance-guard
+      block did not recur. Role and gist read current. Grade stays routine.
+      Idea: invert step 1's list: print the live files absent from the last two
+      runs' reads, which is short enough to paste verbatim, and have B and C
+      start with those. It replaces a skip list that barely narrows anything.
+      Verdict: delivery clean; the two shortfalls are repeats that damaged no
+      document. Next focus: reviewer and checker briefs, and whether a checker
+      saw the 12-27 code findings.
