@@ -25,7 +25,7 @@ fixes a human must merge.
   `skills-lock.json`) with their sibling files, the journal's facing pages
   `layers/journal/content/current/pages/{history,index,routines}.md`,
   and Skill Inventory entries (`layers/journal/content/current/skills/*.yml`;
-  never their `importance` grade).
+  never their `importance` grade), and `.claude/rules/*`.
 - **Decisions:** `docs/adr/*`. An ADR states the current decision
   (ADR-0030). Fix a drifted one in place, but never change what it decided.
   Every ADR edit escalates.
@@ -36,8 +36,8 @@ fixes a human must merge.
   them (ADR-0015).
 - **Skip:** Tenant content that makes no claim about the Terrarium
   (`GLOSSARY-MAP.md`'s Relationships section names those Tenants), Glass Box
-  pages (`glassbox-update` keeps them), `docs/proposals/<N>-*.md` bodies and
-  `.out-of-scope/*.md`.
+  pages (`glassbox-update` keeps them), `docs/proposals/<N>-*.md` bodies,
+  `.out-of-scope/*.md`, `docs/design/*` and `docs/diagrams/**`.
 
 ## 1. Review with the six lenses
 
