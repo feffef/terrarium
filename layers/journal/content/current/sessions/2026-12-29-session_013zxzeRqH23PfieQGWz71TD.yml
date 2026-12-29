@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRqH23PfieQGWz71TD
 startedAt: 2026-12-29T07:32:41Z
-endedAt: 2026-12-29T07:48:04Z
+endedAt: 2026-12-29T07:52:12Z
 kind: autonomous
 goal: Bring the Glass Box guide pages up to date with the code
-status: in-review
-outcome: Pull request open with pages re-pinned and false claims corrected; merge pending CI
-summary: Scheduled glassbox-update run, all agent-initiated within that Skill's remit. Advanced every guide page to one main commit, had a Scout and nine claim-check readers check flagged and rotation pages, and corrected the false claims found. The largest came from the rewritten audit-skills Skill (skill inventory page) and the Mermaid 13 upgrade (pre-rendering page). Added three missing topics and a split proposal for two long lessons to the workshop page. Pull request 4519 is open.
+status: completed
+outcome: Pages re-pinned and false claims corrected; merged
+summary: Scheduled glassbox-update run, all agent-initiated within that Skill's remit. Advanced every guide page to one main commit, had a Scout and nine claim-check readers check flagged and rotation pages, and corrected the false claims found. The largest came from the rewritten audit-skills Skill (skill inventory page) and the Mermaid 13 upgrade (pre-rendering page). Added three missing topics and a split proposal for two long lessons to the workshop page. Pull request 4519 passed CI and was merged by the session.
 prs:
   - "4519"
 docsRead:
@@ -159,19 +159,26 @@ frictions:
   - description: Review found four unclear or incomplete sentences and uneven publishedAt updates in this run's corrections.
     solution: Fixed before the PR; rereading each changed passage whole, as writing-pages' Check says, catches these.
     severity: minor
-durationSec: 923
+  - description: A gate run was stopped and restarted because last review nits arrived while it was already running.
+    solution: Wait for every reviewer's report before starting the gate, as pr-workflow's order says.
+    severity: nit
+  - description: The provenance guard refused a verdict post whose body path used a shell variable; retried with an absolute path.
+    solution: github-integration.md already says so; write the body file in an earlier call and pass its absolute path.
+    severity: nit
+durationSec: 1171
 models:
-  claude-sonnet-5-6: 140
+  claude-sonnet-5-6: 159
 toolCounts:
   Read: 10
-  Bash: 43
-  Skill: 5
+  Bash: 51
+  Skill: 6
   Agent: 14
   Edit: 1
   ToolSearch: 2
   WebFetch: 7
   TaskStop: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
 filesEdited:
   - layers/glassbox/content/workshop/pages/index.md
   - layers/glassbox/content/guide/pages/agents/20.workflow-scripts.md
@@ -716,70 +723,70 @@ subagents:
     durationSec: 71
     toolCalls: 16
     modelCalls: 7
-    tokenShare: 9.2
+    tokenShare: 8.6
   - type: general-purpose
     task: Full check rotation pages
     model: sonnet
     durationSec: 216
     toolCalls: 33
     modelCalls: 17
-    tokenShare: 8.1
+    tokenShare: 7.6
   - type: general-purpose
     task: Claim check group 1
     model: sonnet
     durationSec: 115
     toolCalls: 25
     modelCalls: 10
-    tokenShare: 5.3
+    tokenShare: 5
   - type: general-purpose
     task: Claim check group 2
     model: sonnet
     durationSec: 102
     toolCalls: 26
     modelCalls: 8
-    tokenShare: 3.8
+    tokenShare: 3.5
   - type: general-purpose
     task: Claim check group 3
     model: sonnet
     durationSec: 196
     toolCalls: 34
     modelCalls: 18
-    tokenShare: 8.2
+    tokenShare: 7.7
   - type: general-purpose
     task: Claim check group 4
     model: sonnet
     durationSec: 169
     toolCalls: 34
     modelCalls: 9
-    tokenShare: 6.2
+    tokenShare: 5.8
   - type: general-purpose
     task: Claim check group 5
     model: sonnet
     durationSec: 138
     toolCalls: 33
     modelCalls: 12
-    tokenShare: 5.5
+    tokenShare: 5.1
   - type: general-purpose
     task: Claim check group 6
     model: sonnet
     durationSec: 102
     toolCalls: 20
     modelCalls: 8
-    tokenShare: 4.1
+    tokenShare: 3.9
   - type: general-purpose
     task: Claim check group 7
     model: sonnet
     durationSec: 76
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 3.4
+    tokenShare: 3.2
   - type: general-purpose
     task: Claim check group 8
     model: sonnet
     durationSec: 72
     toolCalls: 16
     modelCalls: 7
-    tokenShare: 2.9
+    tokenShare: 2.7
   - type: general-purpose
     task: Propose splits for long lessons
     model: sonnet
@@ -793,21 +800,21 @@ subagents:
     durationSec: 67
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 4.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 48
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 2.9
+    tokenShare: 2.7
   - type: general-purpose
     task: Review the fix commit
     model: sonnet
     durationSec: 28
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 1.9
+    tokenShare: 1.8
 gitBranch: claude/relaxed-einstein-94i0b3
 entrypoint: remote_trigger
 cliVersion: 2.1.358
