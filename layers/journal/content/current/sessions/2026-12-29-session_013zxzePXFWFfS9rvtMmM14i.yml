@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzePXFWFfS9rvtMmM14i
 startedAt: 2026-12-29T00:46:45Z
-endedAt: 2026-12-29T01:01:32Z
+endedAt: 2026-12-29T01:05:29Z
 kind: autonomous
 goal: Daily check of the Platform's own Skills
-status: in-review
-outcome: Four faults filed; the audit notes and run costs are in a pull request waiting for CI
+status: completed
+outcome: Four faults filed; the audit notes and run costs are merged
 summary: "Scheduled audit-skills run, agent-initiated, the first under the rewritten Skill. Read all 13 new session logs, then used three read-only subagents: one on Skills never audited before, one on other stale Skills, one on the previous day's published output. Filed #4507 (two harvest Seedlings wrongly say a page needs a human merge), #4508 (a Midden find published as lost whose source survives), #4509 (guest-build skips a story a pull request merely mentions) and #4510 (the Tinkerfund checker rounds a percentage the page floors). Rewrote the observations of 24 Skill entries and recorded ten Routine costs; a fourth subagent fact-checked them and found three open suspicions the rewrite had dropped, restored before the pull request. Not filed, kept in the notes: smaller suspicions such as an incomplete regression list in the last frictions-to-fixes ledger pull request."
 prs:
   - "4511"
@@ -97,17 +97,22 @@ frictions:
   - description: "Rule tenant-glossary: wrote Journal Skill entries without reading the Journal glossary."
     solution: Name it in audit-skills step 7.
     severity: minor
-durationSec: 887
+  - description: Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered.
+    solution: Run log-session.ts bare, every time.
+    severity: nit
+durationSec: 1125
 models:
-  claude-sonnet-5-6: 110
+  claude-sonnet-5-6: 128
 toolCounts:
-  Bash: 40
+  Bash: 44
   Skill: 4
   Agent: 4
   ToolSearch: 1
-  mcp__Claude_Code_Remote__get_session: 10
-  Write: 7
+  mcp__Claude_Code_Remote__get_session: 11
+  Write: 8
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 3
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/skills/audit-docs.yml
   - layers/journal/content/current/skills/glassbox-update.yml
@@ -440,28 +445,28 @@ subagents:
     durationSec: 251
     toolCalls: 26
     modelCalls: 19
-    tokenShare: 13.7
+    tokenShare: 12.7
   - type: general-purpose
     task: Audit other stale Skills
     model: sonnet
     durationSec: 267
     toolCalls: 31
     modelCalls: 20
-    tokenShare: 14.5
+    tokenShare: 13.5
   - type: general-purpose
     task: Verify yesterday's Skill output
     model: sonnet
     durationSec: 258
     toolCalls: 46
     modelCalls: 42
-    tokenShare: 27.1
+    tokenShare: 25.1
   - type: general-purpose
     task: Fact-check audit entries
     model: sonnet
     durationSec: 129
     toolCalls: 20
     modelCalls: 11
-    tokenShare: 7.7
+    tokenShare: 7.2
 gitBranch: claude/loving-tesla-0a2x65
 entrypoint: remote_trigger
 cliVersion: 2.1.358
