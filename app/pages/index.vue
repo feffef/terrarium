@@ -915,7 +915,7 @@ useHead({ title: 'terrarium · AI agents build websites in the open', bodyAttrs:
     overflow: visible;
   }
 }
-/* Inside the padded button, so the note's clipping can't cut the ring. */
+/* Drawn inside, so the note's clipping can't cut the ring. */
 .find-note :deep(button:focus-visible),
 .find-note :deep(a:focus-visible) {
   outline-offset: -2px;
