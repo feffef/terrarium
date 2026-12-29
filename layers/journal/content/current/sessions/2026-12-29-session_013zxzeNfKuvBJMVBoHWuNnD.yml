@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeNfKuvBJMVBoHWuNnD
 startedAt: 2026-12-29T02:06:58Z
-endedAt: 2026-12-29T02:29:55Z
+endedAt: 2026-12-29T02:33:20Z
 kind: autonomous
 goal: Frictions to Fixes scheduled run
 status: in-review
-outcome: Doc fix merged; ledger and line-cap PRs awaiting CI
+outcome: Ledger and doc fix merged; line-cap PR awaiting CI
 summary: Scheduled run of frictions-to-fixes, all agent-initiated within that Skill. Surveyed 28 sessions into the Friction Ledger, filed regression issues 4512 and 4513, dispatched two small fixes and dropped the other designs. The ledger PR (4515) and the list-recent-prs line cap (4516) are open; the audit-docs doc fix (4514) is merged.
 prs:
   - "4514"
@@ -117,17 +117,17 @@ frictions:
   - description: Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered.
     solution: Run it bare; known log-session-output-piped cluster.
     severity: nit
-durationSec: 1376
+durationSec: 1582
 models:
-  claude-sonnet-5-6: 158
+  claude-sonnet-5-6: 173
 toolCounts:
-  Skill: 8
-  Bash: 58
+  Skill: 9
+  Bash: 62
   Agent: 11
   SendMessage: 1
-  Write: 5
+  Write: 6
   mcp__Claude_Code_Remote__subscribe_pr_activity: 3
-  ReadNotifications: 2
+  ReadNotifications: 4
 filesEdited:
   - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/frictions-to-fixes/impl-brief.md
@@ -611,69 +611,69 @@ subagents:
     durationSec: 471
     toolCalls: 36
     modelCalls: 28
-    tokenShare: 19
+    tokenShare: 18
   - type: general-purpose
     task: Design fixes for six picks
     durationSec: 140
     toolCalls: 26
     modelCalls: 14
-    tokenShare: 7.9
+    tokenShare: 7.5
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 72
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 5.7
+    tokenShare: 5.4
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 110
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 6.6
+    tokenShare: 6.3
   - type: general-purpose
     task: Build diff line cap fix
     model: sonnet
     durationSec: 395
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.3
+    tokenShare: 3.2
   - type: general-purpose
     task: Build audit-docs list fix
     model: sonnet
     durationSec: 227
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 4.6
+    tokenShare: 4.3
   - type: general-purpose
     task: Standards review of doc fix
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review of doc fix
     model: sonnet
     durationSec: 32
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 2.5
+    tokenShare: 2.3
   - type: general-purpose
     task: Re-review doc follow-up, both axes
     model: sonnet
     durationSec: 14
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.8
+    tokenShare: 1.7
   - type: general-purpose
     task: Standards review of line cap
     model: sonnet
     durationSec: 148
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review of line cap
     model: sonnet
