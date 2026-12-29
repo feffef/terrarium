@@ -1,9 +1,9 @@
 // Unit tests for the guest-build pre-filter's pure core: the Public/Trusted
 // screen (ADR-0020's `authorAssociation` split), the PR-record filter, and
-// the "already has an open or merged linked PR" timeline check.
+// the "already has an open or merged closing PR" timeline check.
 import { describe, expect, it } from 'vitest'
 import {
-  hasOpenOrMergedLinkedPr,
+  hasOpenOrMergedClosingPr,
   isPublicAuthor,
   toGuestReadyIssue,
   type RawReadyIssueApiRecord,
@@ -57,37 +57,36 @@ describe('toGuestReadyIssue()', () => {
   })
 })
 
-describe('hasOpenOrMergedLinkedPr()', () => {
-  it('is false with no cross-referenced events', () => {
-    expect(hasOpenOrMergedLinkedPr([{ event: 'labeled' }])).toBe(false)
+describe('hasOpenOrMergedClosingPr()', () => {
+  const xref = (body: string | null, state: string, mergedAt: string | null = null): RawTimelineEventRecord => ({
+    event: 'cross-referenced',
+    source: { issue: { pull_request: { merged_at: mergedAt }, state, body } },
   })
-  it('is true for a cross-reference to a still-open PR', () => {
-    const events: RawTimelineEventRecord[] = [
-      { event: 'labeled' },
-      { event: 'cross-referenced', source: { issue: { pull_request: { merged_at: null }, state: 'open' } } },
-    ]
-    expect(hasOpenOrMergedLinkedPr(events)).toBe(true)
+  const skips = (...events: RawTimelineEventRecord[]) => hasOpenOrMergedClosingPr(events, 600)
+  const MERGED = '2026-07-17T01:00:00Z'
+
+  it('is true for an open PR that closes the issue', () => {
+    expect(skips({ event: 'labeled' }, xref('Closes #600', 'open'))).toBe(true)
   })
-  it('is true for a cross-reference to a merged PR (state closed)', () => {
-    const events: RawTimelineEventRecord[] = [
-      {
-        event: 'cross-referenced',
-        source: { issue: { pull_request: { merged_at: '2026-07-17T01:00:00Z' }, state: 'closed' } },
-      },
-    ]
-    expect(hasOpenOrMergedLinkedPr(events)).toBe(true)
+  it('is true for a merged PR that closes the issue', () => {
+    expect(skips(xref('Closes #600', 'closed', MERGED))).toBe(true)
   })
-  it('is false for a cross-reference to a closed, unmerged PR (abandoned)', () => {
-    const events: RawTimelineEventRecord[] = [
-      { event: 'cross-referenced', source: { issue: { pull_request: { merged_at: null }, state: 'closed' } } },
-    ]
-    expect(hasOpenOrMergedLinkedPr(events)).toBe(false)
+  it('is false for an open or merged PR that only mentions the issue', () => {
+    expect(skips(xref('Follow-up to #600', 'open'), xref('See #600', 'closed', MERGED))).toBe(false)
   })
-  it('is false for a cross-reference whose source is not a pull request', () => {
-    const events: RawTimelineEventRecord[] = [{ event: 'cross-referenced', source: { issue: { state: 'open' } } }]
-    expect(hasOpenOrMergedLinkedPr(events)).toBe(false)
+  it('is false for a closing keyword naming another issue', () => {
+    expect(skips(xref('Closes #6000. Unlike #600.', 'open'))).toBe(false)
+  })
+  it('is false for a closed, unmerged PR (abandoned)', () => {
+    expect(skips(xref('Closes #600', 'closed'))).toBe(false)
+  })
+  it('is false for a PR with a null body', () => {
+    expect(skips(xref(null, 'open'))).toBe(false)
+  })
+  it('is false for a source that is not a pull request', () => {
+    expect(skips({ event: 'cross-referenced', source: { issue: { state: 'open', body: 'Closes #600' } } })).toBe(false)
   })
   it('is false for an empty event list', () => {
-    expect(hasOpenOrMergedLinkedPr([])).toBe(false)
+    expect(skips()).toBe(false)
   })
 })
