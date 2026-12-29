@@ -1,27 +1,26 @@
 // The guest-build pre-filter (issue: token cost of firing the full
 // `guest-build` procedure — see `.agents/skills/guest-build/SKILL.md` and
 // ADR-0023 — on every `/loop` tick even when there is nothing new to build).
-// `guest-build` itself is model-invoked and spends real tokens per tick
-// scanning `ready-for-agent`, screening authorship, and checking for an
-// already-open PR. This script does the same "is there anything to do at
-// all" check as a plain, non-LLM `gh api`/REST call, so a tight polling
-// interval only wakes the model when there's an actual guest-authored
-// candidate.
+// Each `guest-build` tick spends real tokens scanning `ready-for-agent`,
+// screening authorship, and checking for an existing PR. This script does the
+// same "is there anything to do at all" check as a plain, non-LLM `gh api`/REST
+// call, so a tight polling interval only wakes the model when there's an actual
+// guest-authored candidate.
 //
 // Guest vs. Trusted is ADR-0020's line; `scripts/lib/author-trust.ts` holds the
 // `authorAssociation` values.
 //
-// "Already has a linked PR" is checked via the issue's timeline
-// (`cross-referenced` events whose source is a PR that's still open or was
-// merged) rather than a local state file — stateless and correct across
-// session restarts, at the cost of one extra API call per *candidate* (never
-// per issue: only guest-authored `ready-for-agent` issues reach this check,
-// which should be rare outside an active guest demo).
+// "Already has a PR" is checked via the issue's timeline (`cross-referenced`
+// events whose source is an open or merged PR whose body closes the issue; a
+// mere mention doesn't count) rather than a local state file — stateless and
+// correct across session restarts, at the cost of one extra API call per
+// *candidate* (never per issue: only guest-authored `ready-for-agent` issues
+// reach this check, which should be rare outside an active guest demo).
 //
 // Fetch strategy (`gh`, else `curl`): `lib/github-client.ts`.
 //
 // Usage:  tsx .agents/skills/guest-build/scripts/poll-guest-tickets.ts
-//   Prints the guest-authored, not-yet-linked `ready-for-agent` issues as
+//   Prints the guest-authored, not-yet-built `ready-for-agent` issues as
 //   compact JSON: [{ number, title, authorAssociation, htmlUrl }, ...].
 //   Empty array when there's nothing for guest-build to do.
 //
@@ -36,6 +35,7 @@ import { decodeHtmlEntities, listAll, resolveAccess } from '../../../../scripts/
 import type { RawIssueApiRecord } from '../../../../scripts/github/list-open-issues.ts'
 import { hasMarker, isMarkerFresh } from '../../../../scripts/github/guest-label.ts'
 import { PUBLIC_ASSOCIATIONS } from '../../../../scripts/lib/author-trust.ts'
+import { parseClosingKeywordIssues } from '../../../../scripts/github/merge-pr.ts'
 import { root, runIfMain } from '../../../../scripts/lib/cli.ts'
 
 const READY_FOR_AGENT_LABEL = 'ready-for-agent'
@@ -61,7 +61,7 @@ export interface GuestReadyIssue {
 }
 
 /** One raw timeline-event record, trimmed to the `cross-referenced` shape
- *  the linked-PR check needs, plus the `created_at`/`label` fields the
+ *  the closing-PR check needs, plus the `created_at`/`label` fields the
  *  `guest-in-flight` marker-staleness check (`scripts/github/guest-label.ts`)
  *  needs from the same fetch. */
 export interface RawTimelineEventRecord {
@@ -72,6 +72,7 @@ export interface RawTimelineEventRecord {
     issue?: {
       pull_request?: { merged_at: string | null }
       state?: string
+      body?: string | null
     }
   }
 }
@@ -97,17 +98,17 @@ export function toGuestReadyIssue(raw: RawReadyIssueApiRecord): GuestReadyIssue 
   }
 }
 
-/** True when `events` contains a `cross-referenced` event pointing at a pull
- *  request that is still open, or was merged — the "already has an open or
- *  merged linked PR" skip condition `guest-build`'s own procedure names. A
- *  cross-reference to a *closed, unmerged* PR doesn't count: that PR was
- *  abandoned, so the issue is still fair game. */
-export function hasOpenOrMergedLinkedPr(events: RawTimelineEventRecord[]): boolean {
+/** True when `events` cross-references a pull request that is open or merged
+ *  and whose body closes `issueNumber`: `guest-build`'s "already has a PR"
+ *  skip. A closed, unmerged PR was abandoned, so the issue is still fair game. */
+export function hasOpenOrMergedLinkedPr(events: RawTimelineEventRecord[], issueNumber: number): boolean {
   return events.some((e) => {
     if (e.event !== 'cross-referenced') return false
-    const pr = e.source?.issue?.pull_request
+    const source = e.source?.issue
+    const pr = source?.pull_request
     if (!pr) return false
-    return e.source?.issue?.state === 'open' || pr.merged_at !== null
+    if (source.state !== 'open' && pr.merged_at === null) return false
+    return parseClosingKeywordIssues(source.body ?? '').includes(issueNumber)
   })
 }
 
@@ -126,7 +127,7 @@ export async function pollGuestTickets(cwd = root): Promise<GuestReadyIssue[]> {
   const candidates: GuestReadyIssue[] = []
   for (const issue of guestIssues) {
     const events = listAll<RawTimelineEventRecord>(access, `issues/${issue.number}/timeline`, {}, { accept: TIMELINE_ACCEPT })
-    if (hasOpenOrMergedLinkedPr(events)) continue
+    if (hasOpenOrMergedLinkedPr(events, issue.number)) continue
     const labels = rawLabelsByNumber.get(issue.number) ?? []
     if (hasMarker(labels) && isMarkerFresh(events)) continue
     candidates.push(issue)

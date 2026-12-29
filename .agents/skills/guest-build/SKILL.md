@@ -29,10 +29,11 @@ owner merges every guest PR (ADR-0023).
 
 ## What it acts on
 
-Scan open issues labelled `ready-for-agent` whose author is Public (a guest, ADR-0023). **Skip any that already has an open
-or merged linked PR** — check before dispatching, so a tight loop never
-double-builds a story already in flight. **Also skip any that already carries a
-fresh `guest-in-flight` marker** — see "Concurrency" below;
+Scan open issues labelled `ready-for-agent` whose author is Public (a guest, ADR-0023). **Skip any that an open
+or merged PR already closes** (a mere mention doesn't count) — check before
+dispatching, so a tight loop never double-builds a story already in flight.
+**Also skip any that already carries a fresh `guest-in-flight` marker** — see
+"Concurrency" below;
 `pnpm exec tsx .agents/skills/guest-build/scripts/poll-guest-tickets.ts` prints
 the candidates (JSON; `[]` when none) and already applies both skips.
 
