@@ -19,7 +19,8 @@ fixes a human must merge.
 ## What you may edit
 
 - **Live** (fix these): `CLAUDE.md`, `GLOSSARY.md`, `GLOSSARY-MAP.md`,
-  `README.md`, `SECURITY.md`, `docs/agents/*`, `docs/research/*`,
+  `README.md`, `SECURITY.md`, `docs/agents/*`, `.claude/rules/*` (Human-only,
+  so it escalates), `docs/research/*`,
   `docs/proposals/README.md`, `tests/README.md`, `deploy/README.md`, each
   `layers/<tenant>/GLOSSARY.md`, our own Skills (not keyed in
   `skills-lock.json`) with their sibling files, the journal's facing pages
@@ -36,8 +37,8 @@ fixes a human must merge.
   them (ADR-0015).
 - **Skip:** Tenant content that makes no claim about the Terrarium
   (`GLOSSARY-MAP.md`'s Relationships section names those Tenants), Glass Box
-  pages (`glassbox-update` keeps them), `docs/proposals/<N>-*.md` bodies and
-  `.out-of-scope/*.md`.
+  pages (`glassbox-update` keeps them), `docs/proposals/<N>-*.md` bodies,
+  `.out-of-scope/*.md`, `docs/design/*` and `docs/diagrams/**`.
 
 ## 1. Review with the six lenses
 
