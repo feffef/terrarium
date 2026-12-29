@@ -137,8 +137,8 @@ a human directs a brave re-triage; an agent never picks it on its own.
    It then applies its own
    labels and posts its own single comment, with the provenance header and no disclaimer; on an issue with no comments it always posts one, so the issue no longer counts as uncommented. A label
    update **replaces** the set, so each passes the complete final label set and
-   preserves any `wayfinder:*` label. A result of grill sets `ready-for-human`
-   and removes `needs-triage` in that set. Each returns to you — not in its
+   preserves any `wayfinder:*` label. An issue held for the owner gets `ready-for-human`,
+   not `needs-triage`, in that set. Each returns to you — not in its
    brief, which stays path-free — the repo files a `ready-for-agent` fix would
    touch.
 3. **Report** a one-line-per-issue roll-up (`#N | category | state | rationale |

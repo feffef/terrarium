@@ -72,7 +72,7 @@ Some ideas don't fit a platform that serves only content built from
 committed files, with no store visitors write to (ADR-0001). The tell: the
 idea needs something to
 persist past the visitor's own visit for *other* visitors to see (an account,
-a login, a comment or review, a shopping cart, a live chat), needs a fresh
+a login, a comment or review, a live chat), needs a fresh
 runtime fetch of outside data (a live feed, an API call nothing here already
 integrates), or needs a file upload. None of those have a server-side write
 path on this platform, and adding one means a new dependency, which the

@@ -123,7 +123,7 @@ unfixed `wrong` claim.
 The Space landing (`/t/journal/current`) is a live dashboard that queries this
 Space's collections at request time (`layers/journal/GLOSSARY.md`, "What lives
 where"), so a new Digest appears with no `index.md` edit. Edit `index.md`'s
-editorial intro (its Markdown body, above the dashboard) and title/description
+editorial intro (its `lead`) and title/description
 only when the standing introduction should change, never to add a per-run
 overview or digest list (ADR-0010).
 
