@@ -10,11 +10,6 @@ notes: |-
   2026-12-18 design: new id check dropped: commit-msg hook and provenance guard already catch trailers and posts; nit costing one retry
   2026-12-21 design: no change dropped: commit-msg hook and provenance guard catch every slip; one more nit (NkLH), flat rate
 occurrences:
-  - session: session_013zxzeRM1RNLs9iEVxQMLzd
-    date: "2026-12-14"
-    severity: nit
-    description: "Mistyped this session's id from memory in a commit message and the PR body; the commit hook and the provenance guard each corrected or blocked it."
-    solution: "Copy the id from the guard or trailer text, never retype it."
   - session: session_013zxzeQcU5DNZ2WP8QbfpNK
     date: "2026-12-15"
     severity: nit
@@ -85,3 +80,13 @@ occurrences:
     severity: nit
     description: "Typed a truncated, garbled session id into a regression issue draft; caught by grepping the draft before posting."
     solution: "Copy full ids from the session log filenames."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: nit
+    description: "Typed a session id from memory into an issue draft; a check against the logs caught it before posting."
+    solution: "Copy ids from command output only."
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    date: "2026-12-29"
+    severity: nit
+    description: "Typed this session's id wrongly into four issue drafts; caught before posting."
+    solution: "Copy the id from the environment variable or commit template, never retype it."

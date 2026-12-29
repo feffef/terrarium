@@ -1,0 +1,28 @@
+name: clear-backlog-further-round-on-nit-rewraps
+surface: safe
+summary: "clear-backlog started another full review round because nit fixes changed more than ten lines, and the round found little. see: followup-review-overcost."
+cause: "clear-backlog SKILL.md section 3 started a new review round whenever a round's fix commits together changed more than 10 raw lines, whatever the findings, so nit rewraps set off rounds on prose branches. PR #4492 (2026-12-28T11:28Z, issue #4477) starts one only after a defect, spec-mismatch or missing-test finding; a session started after it that runs another round after a nit-only one is a new occurrence. Signals: 'over-10-changed-lines', 'round two', 'second review round after nit-only fixes'."
+status: open
+related:
+  - entry: followup-review-overcost
+    rule: That entry is pr-workflow's reviews of tiny pushes and follow-ups, or re-checks; here clear-backlog's line count started a further round.
+fixes:
+  - pr: 4492
+    date: "2026-12-28"
+    summary: "The over-10-lines trigger for another review round applies only if that round had a defect, spec-mismatch or missing-test finding."
+occurrences:
+  - session: session_013zxzeSCUjLoLvnVohGf5nr
+    date: "2026-12-22"
+    severity: minor
+    description: "Retro (reviewers) and own view: the over-10-changed-lines trigger ran second rounds on four prose branches; the round-2 results seen were nits or clean."
+    solution: "In clear-backlog section 3 step 4, run a further round only after a defect or spec-mismatch; round 1 did catch real ones, so keep round 1."
+  - session: session_013zxzeTLBsC3Kgs1zHS73xk
+    date: "2026-12-27"
+    severity: moderate
+    description: "Round-two review triggered by nit rewraps over 10 lines on five branches, then round three on one; round two alone used about 880k subagent tokens and found only nits."
+    solution: "clear-backlog section 3 step 4: count only fix lines for defect, spec-mismatch or missing-test findings."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: minor
+    description: "A second review round ran on the Skill branch after nit-only fixes, the over-review #4477 reports."
+    solution: "The #4477 branch limits the size trigger to rounds with real findings."

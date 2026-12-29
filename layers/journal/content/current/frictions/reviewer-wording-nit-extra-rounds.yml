@@ -11,8 +11,8 @@ related:
 notes: |-
   2026-12-17 design: a wording-nit tolerance clause in pr-workflow.md step 4 dropped: step 4 is open Prune Trial territory (2026-12-15-pr-workflow-simple-change), 'review each fix' is deliberate, code-review is installed; revisit at 3 occurrences once the trial closes
 occurrences:
-  - session: session_013zxzeRM1RNLs9iEVxQMLzd
-    date: "2026-12-14"
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
     severity: minor
-    description: "Subagent reviewers disagreed on small wording, with one flagging jargon (gate) and another flagging 'section' versus 'passage'; the Skill gives no tolerance for such nits, so I spent two extra rounds."
-    solution: "Let the Skill say that a wording nit that is not factually wrong needs no re-review."
+    description: "Writer and claim checker disagreed twice on a general var() sentence in the third focus; it was cut after the retry."
+    solution: "State only the case that was run."

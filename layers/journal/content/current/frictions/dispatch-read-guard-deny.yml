@@ -26,31 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeRM1RNLs9iEVxQMLzd
-    date: "2026-12-14"
-    severity: nit
-    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; CLAUDE.md names that trigger and I skipped it."
-    solution: "List the dispatch-subagents read in the digest Skill's step 3, where it dispatches the fact-check."
-  - session: session_013zxzeS2RzxKUDtLif6Ctn8
-    date: "2026-12-14"
-    severity: minor
-    description: "First Workflow call was blocked by the dispatch-read guard until I read dispatch-subagents; I also had no explicit opt-in for Workflow, so I fell back to 16 Agent calls."
-    solution: "Name dispatch-subagents in audit-skills step 1 or 2 (the same guard fires on most runs), and say Agent, not Workflow, is the dispatch tool."
-  - session: session_013zxzeQGpdDPunzR7Yg9diM
-    date: "2026-12-14"
-    severity: nit
-    description: "First Agent dispatch was blocked by the dispatch-read guard because I had not read dispatch-subagents yet; I retried after reading it."
-    solution: "The glassbox-update step 3 could say to read dispatch-subagents before the Scout."
-  - session: session_013zxzePqY6gEkSrLsuu53XD
-    date: "2026-12-14"
-    severity: nit
-    description: "Guards blocked three calls first try: Agent before reading dispatch-subagents, code-review args without the head sha, and a gh api body file written in the same command."
-    solution: "State these preconditions in blog-post step text where they bite."
-  - session: session_013zxzeRafSuFHhScgHn6f6B
-    date: "2026-12-14"
-    severity: nit
-    description: "Ran git status/log and a first Agent call before reading git-conventions.md and dispatch-subagents SKILL.md; the read-first hook and dispatch-read guard denied or reminded me, costing a retry."
-    solution: "Read the two CLAUDE.md-named docs at the start of any scheduled run that dispatches agents and uses git."
   - session: session_013zxzeQP1wYvSazvsooqfoe
     date: "2026-12-15"
     severity: nit
@@ -141,3 +116,8 @@ occurrences:
     severity: nit
     description: "Dispatched the fact-checker before reading dispatch-subagents (CLAUDE.md, before a subagent brief); the guard blocked it."
     solution: "The digest Skill's fact-check step could name dispatch-subagents."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: nit
+    description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
+    solution: "Read dispatch-subagents first and paste the printed review args whole."

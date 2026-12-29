@@ -1,0 +1,16 @@
+name: new-skill-text-gaps-passed-review
+summary: "Review passed new Skill text with an unreadable instruction and missing items, and the owner found them. see: rewrite-pass-scope-drift."
+cause: "New instructions written from a design interview are reviewed against the diff, so an instruction no reader can parse, a missing source of evidence or a watchFor list that omits what the change could break gets through. Signals: 'the owner, not the review, caught', 'nobody could parse', 'watchFor list missing'."
+surface: safe
+status: open
+related:
+  - entry: rewrite-pass-scope-drift
+    rule: That entry is a rewrite that changed existing meaning and review caught it; here new text had gaps that review missed.
+notes: |-
+  2026-12-29 design: show new Skill text to the owner before review dropped: one occurrence on a rewrite the owner specified and merged by hand; the step would cost every new Skill text
+occurrences:
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: moderate
+    description: "The owner, not the review, caught three gaps in the new Skill text: an instruction nobody could parse, no mention of git or GitHub as evidence, and a watchFor list missing what the cut could break."
+    solution: "Show the owner the finished Skill text and its watchFor before the first review and gate run."

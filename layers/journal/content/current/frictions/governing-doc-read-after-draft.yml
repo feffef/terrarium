@@ -144,3 +144,28 @@ occurrences:
     severity: nit
     description: "Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first."
     solution: "The digest Skill could list the overview beside the glossary it already requires."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: nit
+    description: "Wrote prose on how scheduled jobs work without reading the Glass Box overview CLAUDE.md requires first."
+    solution: "blog-post step 2 could name the overview if the rule applies to blog posts."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: minor
+    description: "Edited a Glass Box page sentence without reading the Tenant glossary or owner-decisions (rules glassbox-content, tenant-glossary)."
+    solution: "Read both before any edit under layers/glassbox, even a one-sentence fact fix."
+  - session: session_013zxzeStPLWm7qhLuzZTcXH
+    date: "2026-12-28"
+    severity: minor
+    description: "Planned a prune without reading the full ADR-0027 or invoking writing-for-agents before editing a Skill."
+    solution: "prune-trial could name both reads at the start of its step 3."
+  - session: session_013zxzeS3zG5Ki2wPH7XDsLq
+    date: "2026-12-29"
+    severity: nit
+    description: "Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first."
+    solution: "Have the digest Skill name the overview, or say Digests do not need it."
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    date: "2026-12-29"
+    severity: minor
+    description: "Did not read the Glass Box overview that CLAUDE.md asks for before a cross-cutting review."
+    solution: "Have audit-skills name it in step 1, or say an audit does not need it."

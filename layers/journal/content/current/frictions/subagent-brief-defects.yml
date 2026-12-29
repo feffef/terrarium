@@ -53,11 +53,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeReJUcNF8awrDktEhr
-    date: "2026-12-14"
-    severity: nit
-    description: "The writer used a real dated stub filename in prose, against the no-dates rule, because my brief asked for a real example; I replaced it with a made-up name."
-    solution: "Curate step 5 could tell the writer that examples in prose are made up when the real name holds a date."
   - session: session_013zxzePzEV6tzh83yYnHbAi
     date: "2026-12-17"
     severity: minor
@@ -108,3 +103,8 @@ occurrences:
     severity: nit
     description: "audit-docs §1: pointed reviewers B and C at a file holding the already-read list instead of pasting it verbatim into briefs."
     solution: "Let the step allow a file path; retyping a long list risks errors."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: nit
+    description: "Design brief picks said session ids were their last characters, which was false for two, so the designer's file globs failed twice."
+    solution: "Give full session ids in picks."

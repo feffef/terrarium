@@ -24,11 +24,6 @@ fixes:
     date: "2026-12-20"
     summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
-  - session: session_013zxzePqY6gEkSrLsuu53XD
-    date: "2026-12-14"
-    severity: moderate
-    description: "Every small edit after a fact-check changed the blob, forcing another checker dispatch to keep Fact-checked equal to the head; four extra passes on one post."
-    solution: "Let a gloss-only or fixes-from-the-checker edit be source-read by the author and named in the PR body without a full re-dispatch."
   - session: session_013zxzeRdsgF5QMsU66xE4Z9
     date: "2026-12-16"
     severity: minor
@@ -79,3 +74,8 @@ occurrences:
     severity: minor
     description: "The fact-checker ran three times against the blog-post goal of two, because review fixes landed between passes."
     solution: "Collect the second code-review's notes before the first fact-check dispatch."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: moderate
+    description: "blog-post step 9's two-pass goal was missed: fact-checker ran once and re-checked twice, with two code-review rounds, as review and checker findings changed the blob."
+    solution: "Apply every review note before the first checker pass and keep wording fixes out of later rounds."

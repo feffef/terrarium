@@ -33,3 +33,8 @@ occurrences:
     severity: minor
     description: "Dropped clusters on issues #3677 and #4000 from their digest titles without reading them, against harvest step 3."
     solution: "Fetch every cited issue body in one jq call before writing the checks file."
+  - session: session_013zxzeP4pmhUoTASPKTu4UC
+    date: "2026-12-28"
+    severity: minor
+    description: "Dropped many harvest clusters on the last run's digest verdicts and issue titles without rereading code or issue bodies, against step 3."
+    solution: "Have harvest extract mark entries a past run dropped, so only new or re-raised ones need judging."

@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-22"
     summary: "Prune keeps accepted, tracked and on-trial entries and lists leftover mentions of a deleted entry (#4119)."
 occurrences:
-  - session: session_013zxzeP6patWtWDz2oboPDS
-    date: "2026-12-14"
-    severity: moderate
-    description: "prune-friction-ledger.ts deleted accepted entries with no horizon occurrence (misread-owner-instruction, earlier audit-skills-run-cost), losing the owner's acceptance; the survey restored one by hand and I left the other."
-    solution: "Make the prune script keep accepted entries, or have the brief say whether accepted entries may be pruned."
   - session: session_013zxzeSe7bFixLVroqTCizs
     date: "2026-12-15"
     severity: minor
@@ -58,3 +53,8 @@ occurrences:
     severity: minor
     description: "The ledger prune deleted five entries and left four others naming them, each reworded by hand."
     solution: "Have prune-friction-ledger.ts drop the dangling see: mention when it deletes an entry."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: minor
+    description: "Ledger prune deleted two entries but left three summaries naming them, needing a hand-written rewording script."
+    solution: "prune-friction-ledger could strip the see: reference itself."

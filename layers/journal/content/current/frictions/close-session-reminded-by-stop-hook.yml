@@ -1,6 +1,6 @@
 name: close-session-reminded-by-stop-hook
 summary: "A session ended a turn without invoking close-session when it should have, after a merge or a PR opening. see: close-session-rerun-per-merge; stop-hook-demands-premature-action."
-cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Since PR #3837 (2026-12-01) clear-backlog says to invoke close-session at PR open, and since PR #3836 the subscribe Stop hook counts a gh api PR creation. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'. Since PR #4245 (2026-12-21) a merge with no close-session is refused, so that harm sits in close-session-rerun-per-merge; here only a turn ending without the log recurs. On 2026-12-25 (Niwg) several turns ended after a PR opened with no close-session, because glassbox-curate closes only when it stops, against CLAUDE.md. PR #4463 (2026-12-27) makes the close-session hint also fire for a PR opened with gh api; it had matched only the MCP tool. A turn that ends after such a PR with no close-session, in a session started after 2026-12-27T10:04Z, is a new occurrence."
+cause: "Comes from close-session-bypassed-by-hand-log and PR #2937 (the Stop hook merge-close-stop.ts, which blocks the end of a turn once after a merge without close-session): the hook now catches the slip, so the original harm (the owner having to ask for the log) is not recurring here; that entry keeps the hand-written-log occurrences. Since PR #3837 (2026-12-01) clear-backlog says to invoke close-session at PR open, and since PR #3836 the subscribe Stop hook counts a gh api PR creation. Signals: 'the Stop hook had to remind me', 'did not re-invoke close-session until the Stop hook flagged it', 'prompted by the Stop hook after the first merge'. Since PR #4245 (2026-12-21) a merge with no close-session is refused, so that harm sits in close-session-rerun-per-merge; here only a turn ending without the log recurs. On 2026-12-25 (Niwg) several turns ended after a PR opened with no close-session, because glassbox-curate closes only when it stops, against CLAUDE.md. PR #4463 (2026-12-27) makes the close-session hint also fire for a PR opened with gh api; it had matched only the MCP tool. A turn that ends after such a PR with no close-session, in a session started after 2026-12-27T10:04Z, is a new occurrence. On 2026-12-29 (PXFW) a turn ended after close-session was invoked but before the log scratch was written, while a merge ran."
 surface: guard-or-hook
 status: open
 ref: "Comes from close-session-bypassed-by-hand-log, fix PR #2937"
@@ -55,3 +55,13 @@ occurrences:
     severity: minor
     description: "Ended the turn after merging four PRs without re-invoking close-session (CLAUDE.md, ADR-0009); the Stop hook caught it."
     solution: "clear-backlog section 5: say to invoke close-session after the last merge, not only log the retro."
+  - session: session_013zxzePFdfHmyz3jAqoXftC
+    date: "2026-12-27"
+    severity: minor
+    description: "read-first-hint.ts fires its close-session hint only for mcp__github__create_pull_request, which cloud sessions no longer have."
+    solution: "Match a gh api pull-request create as transcript-trace.ts already does."
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    date: "2026-12-29"
+    severity: nit
+    description: "Ended a turn after close-session before writing the log scratch, while the merge ran; the Stop hook flagged it."
+    solution: "Write the log in the same turn that invokes close-session."

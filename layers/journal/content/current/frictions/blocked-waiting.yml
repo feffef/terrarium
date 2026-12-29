@@ -19,11 +19,6 @@ fixes:
     date: "2026-10-30"
     summary: "CLAUDE.md: in the main session end your turn and let the completion notification wake you; never wait with pgrep -f"
 occurrences:
-  - session: session_013zxzeRafSuFHhScgHn6f6B
-    date: "2026-12-14"
-    severity: nit
-    description: "Called ScheduleWakeup to wait on a subagent; the loop-only guard blocked it, since a subagent self-notifies."
-    solution: "The prune-trial Skill could say once that waiting on a subagent means ending the turn."
   - session: session_013zxzeQP1wYvSazvsooqfoe
     date: "2026-12-15"
     severity: nit
@@ -109,3 +104,18 @@ occurrences:
     severity: nit
     description: "Slept in foreground calls to wait for CI and gate, against the no-polling rule for subscribed PRs and background runs."
     solution: "End the turn and let the notification wake the session."
+  - session: session_013zxzePgTeBWHrmvvsmK1qW
+    date: "2026-12-28"
+    severity: minor
+    description: "Wrote filler waiting turns and a no-op shell command between subagent hand-backs."
+    solution: "End the turn and let the completion notification wake the session."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran no-op Bash calls while waiting on agents instead of ending the turn, against clear-backlog."
+    solution: "End the turn; the hand-back wakes the session."
+  - session: session_013zxzeStPLWm7qhLuzZTcXH
+    date: "2026-12-28"
+    severity: nit
+    description: "Waited on the background merge with a sleep call instead of ending the turn."
+    solution: "End the turn and let the completion notification wake the session."

@@ -11,13 +11,13 @@ fixes:
     date: "2026-12-15"
     summary: "glassbox-curate step 7.3: read newly linked guide pages before completing pagesRead"
 occurrences:
-  - session: session_013zxzeReJUcNF8awrDktEhr
-    date: "2026-12-14"
-    severity: minor
-    description: "The Spec reviewer found pagesRead missing linked pages (two Nuxt Content lessons, others); I had not read pages the new Lesson links, and read two afterwards."
-    solution: "When the writer adds Where next rows, list its linked pages in the next brief step and read them before the review."
   - session: session_013zxzeNwL59x6Drj341cDcG
     date: "2026-12-26"
     severity: minor
     description: "Review found a linked page missing from run 1's pagesRead, a changing count and a review fix that broke a bullet's word limit."
     solution: "All fixed before the PRs opened; a check of linked pages against pagesRead would catch the first."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: nit
+    description: "Code review found an unclear antecedent and a linked page missing from pagesRead on the first focus."
+    solution: "Fixed before the PR opened."

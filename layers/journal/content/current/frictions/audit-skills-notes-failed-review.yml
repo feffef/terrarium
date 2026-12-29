@@ -1,7 +1,7 @@
 name: audit-skills-notes-failed-review
 surface: safe
 summary: "An audit-skills run's own edited Inventory notes and summaries failed review and had to be regenerated. see: audit-skills-draft-notes-miss-format; append-note-length-refusal-rework."
-cause: "The audit-skills lead edits Inventory notes and summaries after the subagents draft them, and their content (word target, retire suggestions, hedges) is checked only at review. Signals: 'edited notes and summaries', 'regenerated twice'."
+cause: "The audit-skills lead edits Inventory notes and summaries after the subagents draft them, and their content (word target, retire suggestions, hedges) is checked only at review. Signals: 'edited notes and summaries', 'regenerated twice'. PR #4500 (2026-12-28) condensed each Skill's observations to one short entry and replaced the full code-review of the audit's PR with a fact check and the author's own read."
 status: open
 ref: "Prune Trial opened 2026-12-25, closed unjudged 2026-12-28 on the owner's word: the Skill was rewritten (#4498)"
 related:
@@ -9,6 +9,10 @@ related:
     rule: That entry is a subagent draft in the wrong format; here the run's own edited notes and summaries failed review.
   - entry: append-note-length-refusal-rework
     rule: That entry is the length refusal and trim cycle; here the run's notes and summaries failed review.
+fixes:
+  - pr: 4500
+    date: "2026-12-28"
+    summary: "The rewrite keeps one short observations entry per Skill and reviews the audit PR with a fact check."
 occurrences:
   - session: session_013zxzeS8Gix2sZtARujaFXD
     date: "2026-12-27"

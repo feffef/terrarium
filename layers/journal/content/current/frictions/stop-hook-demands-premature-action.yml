@@ -13,16 +13,6 @@ fixes:
     date: "2026-12-16"
     summary: "Subscribe Stop hook counts a PR only when its create call succeeded (tool_use paired with its tool_result) and tests gh api flags on that segment only; the close-session half is unchanged."
 occurrences:
-  - session: session_013zxzeRwMA8hThnVq3L7RwZ
-    date: "2026-12-14"
-    severity: minor
-    description: "Stop hook said I had opened a PR without subscribing three times, before any PR existed, only because I had pushed the branch."
-    solution: "Make the Stop hook check for an open PR on the branch, not just a pushed branch."
-  - session: session_013zxzePqY6gEkSrLsuu53XD
-    date: "2026-12-14"
-    severity: nit
-    description: "The Stop hook asked to subscribe to a PR that had already merged."
-    solution: "Skip the subscribe reminder once the PR is merged."
   - session: session_013zxzeR9Xrd6nBggtDUnMFV
     date: "2026-12-15"
     severity: nit

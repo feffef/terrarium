@@ -1,12 +1,15 @@
 name: clear-backlog-triage-summary-oversized
 surface: safe
 summary: "The clear-backlog triage summary was so large that reading it filled much of the orchestrator's context. see: harvest-list-read-cost (The oversized read is harvest's ideas list.)"
-cause: "clear-backlog's triage summary (run-summary --triage) prints every issue's full result, 123 KB for a 14-issue run, and the orchestrator has to read it whole. Signals: 'triage summary', 'read whole into the orchestrator context', an oversized output."
-status: tracked
-ref: "#4478"
+cause: "The clear-backlog triage summary printed every issue's full result (123 KB for 14 issues) and the orchestrator read it whole. PR #4492 (2026-12-28) moved the long parts into one file per issue under a required --dir flag; an oversized triage summary in a session started after it is a new occurrence. Signals: 'triage summary', 'read whole into the orchestrator context'."
+status: open
 related:
   - entry: harvest-list-read-cost
     rule: The oversized read is harvest's ideas list.
+fixes:
+  - pr: 4492
+    date: "2026-12-28"
+    summary: "run-summary.ts --triage writes each issue's detail to its own file instead of printing it."
 occurrences:
   - session: session_013zxzeNwGcPRbRTCvKFaBqB
     date: "2026-12-26"

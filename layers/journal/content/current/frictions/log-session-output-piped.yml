@@ -1,7 +1,7 @@
 name: log-session-output-piped
 surface: safe
 summary: A session piped the session-log script's output through head or grep, which the log-session Skill forbids.
-cause: "log-session.ts output is piped through head or grep to shorten it, against the log-session Skill's own instruction, so report lines can be lost. Signals: 'piped log-session', 'through head', 'through grep'."
+cause: "log-session.ts output is piped through head or grep to shorten it, against the log-session Skill's own instruction, so report lines can be lost. Signals: 'piped log-session', 'through head', 'through grep'. PR #4481 (2026-12-28T02:27Z) moved the warning beside the commands. On 2026-12-28 (QPcu, moderate, after it) filtering hid three refusals, so main kept the first version of the log; on 2026-12-29 (PXFW) a call was piped into head."
 status: open
 fixes:
   - pr: 4481
@@ -23,3 +23,13 @@ occurrences:
     severity: nit
     description: "Piped extract output through tail and the log-session --pending output through head, though the Skill and log-session forbid filtering script output."
     solution: "Redirect to a scratchpad file and read it whole."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: moderate
+    description: "Filtered log-session --author output, against the log-session Skill's rule, so three later log updates were refused unseen and main kept the first version."
+    solution: "Never filter that output; the Skill says so."
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    date: "2026-12-29"
+    severity: nit
+    description: "Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered."
+    solution: "Run log-session.ts bare, every time."

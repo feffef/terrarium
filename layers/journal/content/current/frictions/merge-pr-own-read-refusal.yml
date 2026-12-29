@@ -48,3 +48,8 @@ occurrences:
     severity: minor
     description: "Posted an own-read verdict without counting the diff against the file cap (pr-workflow.md); merge-pr refused it and a third review ran."
     solution: "Check the cap in simpleChangeRefusal before choosing own-read."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: minor
+    description: "merge-pr.ts refused an own-read verdict on a three-file follow-up, costing a second two-agent review."
+    solution: "Count files against simpleChangeRefusal before choosing own-read."

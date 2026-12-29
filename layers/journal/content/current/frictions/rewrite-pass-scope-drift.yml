@@ -1,6 +1,6 @@
 name: rewrite-pass-scope-drift
 summary: >-
-  A rewrite, reword or trim changed what the text meant, dropping or tightening a rule, and review had to catch it.
+  A rewrite, reword or trim changed what the text meant, dropping or tightening a rule, and review had to catch it. see: new-skill-text-gaps-passed-review; edit-leaves-contradicting-sibling.
 cause: >-
   An agent rewriting a Skill, doc, definition or brief to a stated goal (plain rewrite, prune, simplify, compression) works from a mental checklist instead of diffing old against new rule by rule: it drops a rule, pointer, qualifier, why or recipe step (a gate log, a timeout recipe) that was the only statement of it, or adds a stricter rule. Signals: "lost a rule", "dropped ... exception", "a prune must not change meaning", "review caught both", "cut ... while simplifying", "all three reviewers caught it".
 surface: safe
@@ -8,6 +8,8 @@ status: open
 related:
   - entry: edit-leaves-contradicting-sibling
     rule: A rewrite or trim lost meaning in the text it changed; there an edit left a sibling statement contradicting it.
+  - entry: new-skill-text-gaps-passed-review
+    rule: That entry is new text with gaps that review missed; here a rewrite changed existing meaning and review caught it.
 notes: |-
   2026-10-23 design: a rewrite-discipline line dropped: the two newer sessions were caught by code-review before merge, no session shipped the drift, and the candidate homes sit in open Prune Trial territory.
   2026-11-17: simplify-cut-drops-needed-instruction joined here: a trim that cuts a needed line is the same slip as a rewrite that drops a rule.
@@ -19,11 +21,6 @@ notes: |-
   2026-12-26 design: no change dropped: Ro74 moderate (4 rounds) still caught before merge; prune-trial already says keep every rule; revisit if drift ships past review
   2026-12-28 design: no change dropped: BdeaCj (moderate) was still caught by review before merge, and both sessions had opened the prune-trial and writing-for-agents rules; revisit if drift ships past review
 occurrences:
-  - session: session_013zxzeRafSuFHhScgHn6f6B
-    date: "2026-12-14"
-    severity: minor
-    description: "The probe-then-review order left the rewrite weakening five rules; the plain rewrite dropped reasons ('wrongly suggests', merge-ref snapshot) that the review had to restore, costing a second review round."
-    solution: "When rewriting plainly, keep each rule's one-clause reason; cut only restatements."
   - session: session_013zxzeNwSmjD2eU8hRRXNc5
     date: "2026-12-18"
     severity: minor
@@ -59,3 +56,13 @@ occurrences:
     severity: moderate
     description: "My plain rewrite of blog-post changed some wording's force and missed a second stale section name; review caught both."
     solution: "Diff sentence by sentence and grep the old section names before probing."
+  - session: session_013zxzeStPLWm7qhLuzZTcXH
+    date: "2026-12-28"
+    severity: moderate
+    description: "The first cut of clear-backlog dropped two phrases and an ordering rule; review caught it, costing a second review and probe."
+    solution: "Word-diff each removed sentence for a rule before committing a prune."
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    date: "2026-12-29"
+    severity: minor
+    description: "Rewriting 24 observations at once dropped three open suspicions; the fact check caught them."
+    solution: "Diff each old note clause by clause before committing, as the watchFor item asks."

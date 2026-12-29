@@ -16,3 +16,8 @@ occurrences:
     severity: nit
     description: "All e2e runs write the same e2e.log, so reviewers could not check the builder's red-then-green claims."
     solution: "e2eCheck in clear-backlog-build.js: keep a separate log for each red run and name it in triage.md."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: nit
+    description: "Workflow retro: read-only reviewers cannot verify red/green, typecheck or lint results, only decisions.md claims."
+    solution: "Have builders save check logs beside decisions.md for reviewers to read."

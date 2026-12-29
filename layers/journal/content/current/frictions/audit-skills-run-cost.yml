@@ -1,10 +1,9 @@
 name: audit-skills-run-cost
 surface: safe
 summary: A scheduled audit-skills run spent a large share of its tokens on many per-Skill subagent reports that mostly repeated known observations.
-cause: "audit-skills dispatches one subagent per Skill (15 to 18 per run, about 1.7M tokens); each report runs 600 to 900 words and mostly repeats known observations, and the run then writes a 300 to 500 word note per Skill. Since PR #3377 each reads the last 3 days and reports a repeat in one line; since PR #3643 each run records a focus per Skill, and the owner accepted the cost; the count is unchanged. Signals: 'fifteen subagent reports', 'token-heavy for mostly clean verdicts', '16 per-Skill checks'."
-status: accepted
-acceptedSeverity: moderate
-ref: "Issue #3637: the owner accepts the cost (2026-11-24); the entry was pruned on 2026-12-10 and refiled for two window occurrences."
+cause: "Before PR #4500, audit-skills dispatched one auditor per Skill (15 to 18 a run, about 1.7M tokens) whose long reports mostly repeated known observations. PR #4500 (2026-12-28T14:01Z) reads each session once, drops the per-Skill auditor and keeps one short observation per Skill; a run started after it is judged against issue #4498 (about 15.60 USD a run before). Signals: 'subagent reports', 'token-heavy for mostly clean verdicts', 'per-Skill checks'."
+status: open
+ref: "Issue #4498 (open) collects how the rewritten Skill does; the owner had accepted the old cost (#3637)."
 related:
   - entry: append-note-length-unchecked
     rule: That entry is note length the script does not check; here the cost is the number and size of per-Skill reports.
@@ -17,12 +16,10 @@ fixes:
   - pr: 3643
     date: "2026-11-24"
     summary: "Owner accepted the run cost (about 1.7M subagent tokens, 15 per-Skill agents); each run now records a focus per Skill for the next run's brief, no agent cut."
+  - pr: 4500
+    date: "2026-12-28"
+    summary: "audit-skills rewritten as ten goals: each session read once, no per-Skill auditors."
 occurrences:
-  - session: session_013zxzeS2RzxKUDtLif6Ctn8
-    date: "2026-12-14"
-    severity: minor
-    description: "Fifteen subagent reports each ran 600-900 words and mostly repeated known observations, so writing 15 notes of 300-500 words cost a large share of the session."
-    solution: "Skip the behaviour check for a Skill with no text change and a clean last note, as the previous run also proposed."
   - session: session_013zxzeQE3vkH6hmhf9NTFxs
     date: "2026-12-15"
     severity: minor

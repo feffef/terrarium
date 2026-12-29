@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-16"
     summary: "survey-brief §3: check direct commits on a named doc path before never-fixed; confirm only likely picks."
 occurrences:
-  - session: session_013zxzeP6patWtWDz2oboPDS
-    date: "2026-12-14"
-    severity: minor
-    description: "The survey labelled run-timing-words-in-prose never-fixed, but #4024 (append-note.ts refuses cadence words) had already retired it; only the design agent found that."
-    solution: "Survey brief step 3: check the mechanism with git log -S against the occurrence dates, not only titles and issues."
   - session: session_013zxzeQSRa7rX29RbY99ybZ
     date: "2026-12-18"
     severity: minor
