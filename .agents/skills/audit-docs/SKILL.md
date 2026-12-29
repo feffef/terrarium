@@ -19,13 +19,14 @@ fixes a human must merge.
 ## What you may edit
 
 - **Live** (fix these): `CLAUDE.md`, `GLOSSARY.md`, `GLOSSARY-MAP.md`,
-  `README.md`, `SECURITY.md`, `docs/agents/*`, `docs/research/*`,
+  `README.md`, `SECURITY.md`, `docs/agents/*`, `.claude/rules/*` (Human-only,
+  so it escalates), `docs/research/*`,
   `docs/proposals/README.md`, `tests/README.md`, `deploy/README.md`, each
   `layers/<tenant>/GLOSSARY.md`, our own Skills (not keyed in
   `skills-lock.json`) with their sibling files, the journal's facing pages
   `layers/journal/content/current/pages/{history,index,routines}.md`,
   and Skill Inventory entries (`layers/journal/content/current/skills/*.yml`;
-  never their `importance` grade), and `.claude/rules/*`.
+  never their `importance` grade).
 - **Decisions:** `docs/adr/*`. An ADR states the current decision
   (ADR-0030). Fix a drifted one in place, but never change what it decided.
   Every ADR edit escalates.
