@@ -46,10 +46,11 @@ plain the diff looks. An `audit-skills` diff that only
 edits existing Skill Inventory and Routine cost files also takes an own read,
 after a fresh subagent has checked its facts (ADR-0004); one that adds a file
 gets `code-review`. A follow-up commit after a review takes the
-simple-change test; a larger one gets `code-review` on its own diff. A later push to an
-open PR that changes only prose or docs may skip `gate:scoped` and rely on CI's gate; if
-`gate:scoped` passed but CI failed, check for base drift, then log a `major`
-Friction.
+simple-change test, except that one which only applies that review's findings
+may change meaning; a larger one gets `code-review` on its own diff. A later
+push to an open PR that changes only prose or docs may skip `gate:scoped` and
+rely on CI's gate; if `gate:scoped` passed but CI failed, check for base drift,
+then log a `major` Friction.
 
 ## Assembling several stories into one integration PR
 
