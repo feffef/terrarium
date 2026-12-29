@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeNfKuvBJMVBoHWuNnD
 startedAt: 2026-12-29T02:06:58Z
-endedAt: 2026-12-29T02:28:24Z
+endedAt: 2026-12-29T02:29:34Z
 kind: autonomous
 goal: Frictions to Fixes scheduled run
 status: in-review
-outcome: Ledger PR and one doc-fix PR open; one code fix still building
-summary: Scheduled run of frictions-to-fixes, all agent-initiated within that Skill. Surveyed 28 sessions into the Friction Ledger, filed regression issues 4512 and 4513, dispatched two small fixes and dropped the other designs. The ledger PR (4515) and the audit-docs doc fix (4514) are open; the list-recent-prs line cap is still being built.
+outcome: Doc fix merged; ledger and line-cap PRs awaiting CI
+summary: Scheduled run of frictions-to-fixes, all agent-initiated within that Skill. Surveyed 28 sessions into the Friction Ledger, filed regression issues 4512 and 4513, dispatched two small fixes and dropped the other designs. The ledger PR (4515) and the list-recent-prs line cap (4516) are open; the audit-docs doc fix (4514) is merged.
 prs:
   - "4514"
   - "4515"
+  - "4516"
 docsRead:
   - path: .agents/skills/frictions-to-fixes/survey-brief.md
     reason: (no reason given)
@@ -46,6 +47,8 @@ docsRead:
   - path: docs/design/README.md
     reason: (no reason given)
   - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
   - path: docs/adr/0005-skill-model.md
     reason: (no reason given)
@@ -108,20 +111,17 @@ frictions:
   - description: Ran a no-op shell call while waiting on background work instead of ending the turn.
     solution: End the turn; the notification wakes the session.
     severity: nit
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-abb83de7510398225"
-    solution: Push each, or remove it if its work is meant to be dropped.
-    severity: minor
-durationSec: 1286
+durationSec: 1356
 models:
-  claude-sonnet-5-6: 129
+  claude-sonnet-5-6: 151
 toolCounts:
-  Skill: 6
-  Bash: 49
-  Agent: 9
+  Skill: 7
+  Bash: 56
+  Agent: 11
   SendMessage: 1
-  Write: 3
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
-  ReadNotifications: 1
+  Write: 5
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 3
+  ReadNotifications: 2
 filesEdited:
   - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/frictions-to-fixes/impl-brief.md
@@ -237,6 +237,7 @@ docsReadBySubagents:
   - docs/diagrams/interactive-map/README.md
   - docs/design/README.md
   - .agents/skills/log-session/SKILL.md
+  - .agents/skills/blog-post/SKILL.md
   - docs/adr/0005-skill-model.md
   - docs/adr/0015-audit-skills-and-conditional-importance.md
   - docs/adr/0021-multi-context-domain-docs.md
@@ -572,68 +573,108 @@ ruleUse:
       - rule: .claude/rules/adr-0021.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey friction logs and ledger
     durationSec: 471
     toolCalls: 36
     modelCalls: 28
-    tokenShare: 22
+    tokenShare: 19.5
   - type: general-purpose
     task: Design fixes for six picks
     durationSec: 140
     toolCalls: 26
     modelCalls: 14
-    tokenShare: 9.1
+    tokenShare: 8.1
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 72
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 6.6
+    tokenShare: 5.9
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 110
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 7.7
+    tokenShare: 6.8
   - type: general-purpose
     task: Build diff line cap fix
     model: sonnet
-    durationSec: 57
-    toolCalls: 9
-    modelCalls: 7
-    tokenShare: 2.5
+    durationSec: 395
+    toolCalls: 10
+    modelCalls: 8
+    tokenShare: 3.4
   - type: general-purpose
     task: Build audit-docs list fix
     model: sonnet
     durationSec: 227
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 5.3
+    tokenShare: 4.7
   - type: general-purpose
     task: Standards review of doc fix
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 2
   - type: general-purpose
     task: Spec review of doc fix
     model: sonnet
     durationSec: 32
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 2.8
+    tokenShare: 2.5
   - type: general-purpose
     task: Re-review doc follow-up, both axes
     model: sonnet
     durationSec: 14
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.9
+  - type: general-purpose
+    task: Standards review of line cap
+    model: sonnet
+    durationSec: 148
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 1.5
+  - type: general-purpose
+    task: Spec review of line cap
+    model: sonnet
+    durationSec: 143
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.1
 gitBranch: claude/eager-ptolemy-4bfcdc
 entrypoint: remote_trigger
 cliVersion: 2.1.358
