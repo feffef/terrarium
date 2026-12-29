@@ -1,9 +1,8 @@
 name: followup-review-overcost
 surface: safe
-summary: pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found.
-cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-22 (SCUj) the over-10-changed-lines trigger ran second rounds on four prose branches. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: nit rewraps over 10 lines set off second rounds on five branches and a third on one (about 880k subagent tokens in round two, only nits, TLBs), and ledger YAML plus two short Skill edits took eight reviewer agents (T59E)."
-status: tracked
-ref: "#4477"
+summary: "pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found. see: clear-backlog-further-round-on-nit-rewraps; prepush-gate-review-skipped."
+cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: ledger YAML plus two short Skill edits took eight reviewer agents (T59E). On 2026-12-28 full rounds followed tiny follow-ups outside clear-backlog (RRTo, about 600k subagent tokens; RaLb, a short blog reply), and late owner watchFor items re-ran the gate four times and code-review three (RP6v). clear-backlog's further-round trigger is its own entry."
+status: open
 related:
   - entry: prepush-gate-review-skipped
     rule: Review was skipped, or the author's own read replaced it on a change that was not simple.
@@ -13,6 +12,8 @@ related:
     rule: That entry is a normal first review round on several clear-backlog branches finding little; here the change was a tiny push or small follow-up.
   - entry: reviewer-wording-nit-extra-rounds
     rule: That entry is reviewers disagreeing on wording so each fix drew another round; here the review cost far more than it found on a small push.
+  - entry: clear-backlog-further-round-on-nit-rewraps
+    rule: That entry is clear-backlog's line count starting a further round; here the review of a tiny push or follow-up cost far more than it found.
 notes: |-
   2026-10-28 design: a looser follow-up review bar dropped: three of six predate the simple-change bar, the others read pr-workflow.md and followed it, and ADR-0004 rejects skipping review for prose. dropped: a policy change for a human, not a fix.
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
@@ -52,11 +53,6 @@ occurrences:
     severity: minor
     description: "Whole-PR and follow-up code-review (four subagents) on a mostly mechanical re-pin of 88 pages was heavy; the follow-up was four files and over the own-read caps."
     solution: "Let a pin-only glassbox-update diff count as simple in the review rule, or review only the hand-edited files."
-  - session: session_013zxzeSCUjLoLvnVohGf5nr
-    date: "2026-12-22"
-    severity: minor
-    description: "Retro (reviewers) and own view: the over-10-changed-lines trigger ran second rounds on four prose branches; the round-2 results seen were nits or clean."
-    solution: "In clear-backlog section 3 step 4, run a further round only after a defect or spec-mismatch; round 1 did catch real ones, so keep round 1."
   - session: session_013zxzeRKqiwHtSiGs2Cqrst
     date: "2026-12-23"
     severity: minor
@@ -117,8 +113,18 @@ occurrences:
     severity: moderate
     description: "Reviewing ledger YAML and two short Skill edits took eight reviewer agents of about 70k to 155k tokens each."
     solution: "Let a ledger-only PR or a follow-up of a few lines be reviewed by one reviewer."
-  - session: session_013zxzeTLBsC3Kgs1zHS73xk
-    date: "2026-12-27"
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
     severity: moderate
-    description: "Round-two review triggered by nit rewraps over 10 lines on five branches, then round three on one; round two alone used about 880k subagent tokens and found only nits."
-    solution: "clear-backlog section 3 step 4: count only fix lines for defect, spec-mismatch or missing-test findings."
+    description: "The reply needed three code-review rounds and two fact-check passes, each round two subagents of about 75k to 100k tokens, for a short post."
+    solution: "blog-post could let one reviewer re-check small prose fixes to a post."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: moderate
+    description: "Three review rounds of two fresh agents each, about 600k subagent tokens, mostly for tiny follow-up diffs."
+    solution: "For a follow-up of a few lines, let pr-workflow allow one combined reviewer."
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: moderate
+    description: "The full gate ran four times and code-review three times, because each round of fixes and the owner's late watchFor items needed a new pass."
+    solution: "Settle watchFor, the owner's own field, in the design interview, and start the gate only after review findings are fixed."

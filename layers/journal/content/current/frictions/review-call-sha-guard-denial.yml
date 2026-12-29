@@ -149,3 +149,13 @@ occurrences:
     severity: nit
     description: "Called code-review with the fixed point only, not the printed args with the head sha; the guard blocked it."
     solution: "Paste the printed review-call args whole."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: nit
+    description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
+    solution: "Read dispatch-subagents first and paste the printed review args whole."
+  - session: session_013zxzeStPLWm7qhLuzZTcXH
+    date: "2026-12-28"
+    severity: nit
+    description: "First code-review call omitted the head sha and the guard blocked it."
+    solution: "Paste the args verdict-line.ts --review-call prints, whole."

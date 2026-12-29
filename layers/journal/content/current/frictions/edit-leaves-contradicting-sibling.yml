@@ -57,3 +57,18 @@ occurrences:
     severity: nit
     description: "Review found docs/diagrams/interactive-map/spec.md still stated the old audit-skills filing rule; my grep had not covered docs/diagrams."
     solution: "Grep the whole repo for a changed rule, not chosen folders."
+  - session: session_013zxzeReyQvcK67BmvkS1ZD
+    date: "2026-12-28"
+    severity: minor
+    description: "Changed the routine definition but left timer wording in other places; review found it."
+    solution: "Grep every phrasing of a changed fact before committing, as CLAUDE.md already says."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: nit
+    description: "Review of the follow-up found a docstring still naming the removed svgHazard option."
+    solution: "Grep for the parameter name in comments when removing it."
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: minor
+    description: "The first commit left other docs describing the old audit (the interactive map spec, a test title, a script comment) and ADR-0004 without the new lighter review; CLAUDE.md asks for that grep in the same edit."
+    solution: "Grep for the old behaviour's phrasings (seven days, one checker per Skill), not only for deleted file names."

@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "Review found a linked page missing from run 1's pagesRead, a changing count and a review fix that broke a bullet's word limit."
     solution: "All fixed before the PRs opened; a check of linked pages against pagesRead would catch the first."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: nit
+    description: "Code review found an unclear antecedent and a linked page missing from pagesRead on the first focus."
+    solution: "Fixed before the PR opened."

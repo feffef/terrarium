@@ -1,6 +1,6 @@
 name: audit-skills-step5-skipped-without-behaviour-check
 summary: "audit-skills runs skipped the summary and grade review for Skills that had runs but no behaviour check. see: skill-step-hand-scripted."
-cause: "audit-skills SKILL.md step 5 asked a summary for every Skill with runs while Skills with no behaviour check get no subagent report, so the run left them out. PR #4359 (2026-12-24) narrows the summary to checked Skills and keeps the grade review for every Skill; a run started after it that skips either is a new occurrence. Signals: 'step 5', 'no behaviour check', 'grade review'. On 2026-12-27 (S8Gi) a run graded unchecked Skills from notes and a grep instead of their full logs. On 2026-12-28 (PgTe) a run graded unchecked Skills from script snippets of notes and logs."
+cause: "audit-skills SKILL.md step 5 asked a summary for every Skill with runs while Skills with no behaviour check get no subagent report, so the run left them out. PR #4359 (2026-12-24) narrows the summary to checked Skills and keeps the grade review for every Skill; a run started after it that skips either is a new occurrence. Signals: 'step 5', 'no behaviour check', 'grade review'. On 2026-12-27 (S8Gi) a run graded unchecked Skills from notes and a grep instead of their full logs. On 2026-12-28 (PgTe) a run graded unchecked Skills from script snippets of notes and logs. PR #4500 (2026-12-28) removed the numbered steps and requires no Skill to go unobserved for more than 7 days; a Skill left unobserved past that in a run started after it is a new occurrence."
 surface: safe
 status: open
 ref: "Prune Trial opened 2026-12-25, closed unjudged 2026-12-28 on the owner's word: the Skill was rewritten (#4498)"
@@ -14,6 +14,9 @@ fixes:
   - pr: 4359
     date: "2026-12-24"
     summary: "audit-skills writes a summary only for Skills whose behaviour the run checked; append-note.ts adds a missing summary field and the scorecard lists checked Skills with no note."
+  - pr: 4500
+    date: "2026-12-28"
+    summary: "The rewrite drops step 5; the script lists when each Skill was last observed."
 occurrences:
   - session: session_013zxzeQg47n6nUFfB6TWkRg
     date: "2026-12-23"

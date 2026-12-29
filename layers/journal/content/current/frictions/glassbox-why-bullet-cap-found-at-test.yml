@@ -31,3 +31,8 @@ occurrences:
     severity: nit
     description: "Stdin Why bullet exceeded its own-word limit three times in a row; each try cost a test run."
     solution: "page-checks could print the own-word count for a bullet on demand."
+  - session: session_013zxzeReyQvcK67BmvkS1ZD
+    date: "2026-12-28"
+    severity: nit
+    description: "Review fixes broke a Why-bullet word cap and a description length cap; the page test caught both."
+    solution: "Run the Glass Box page spec right after each prose edit."

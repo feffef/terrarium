@@ -1,7 +1,7 @@
 name: blog-post-skill-steps-skipped
 surface: safe
 summary: A blog-post run skipped a Skill step (the reaction step, the read of other Personas' newest posts) on a scope limit it invented, and the owner had to ask why.
-cause: "blog-post SKILL.md steps 2 and 12 are skipped on the agent's own reading of the ask ('the owner asked for one post'), noted in the PR body or log but never put to the owner, so the owner finds the gap afterwards. Signals: 'skipped blog-post step 12', 'a scope limit I invented', 'grepping post names instead of reading the newest posts'."
+cause: "blog-post SKILL.md steps 2 and 12 are skipped on the agent's own reading of the ask ('the owner asked for one post'), noted in the PR body or log but never put to the owner, so the owner finds the gap afterwards. Signals: 'skipped blog-post step 12', 'a scope limit I invented', 'grepping post names instead of reading the newest posts'. PR #4466 (2026-12-27T13:26Z, a Prune Trial) rewrote SKILL.md plainly; step 2 now says to read the three posts whole. On 2026-12-28 (RaLb, after it) a run skipped step 8's required reply line."
 status: on-trial
 ref: "Prune Trial opened 2026-12-27 (.agents/prune-trials/2026-12-27-blog-post-skill.yml): territory .agents/skills/blog-post/SKILL.md"
 related:
@@ -13,6 +13,9 @@ fixes:
   - pr: 3329
     date: "2026-11-15"
     summary: "blog-post Steps now say run every step, skip only when the owner names it, ask if unsure"
+  - pr: 4466
+    date: "2026-12-27"
+    summary: "Prune Trial: SKILL.md rewritten plainly so step 2's reads and step 9's goal stand out."
 occurrences:
   - session: session_013zxzePzXLnqffrG7N1EZe9
     date: "2026-12-20"
@@ -34,3 +37,8 @@ occurrences:
     severity: nit
     description: "blog-post step 2: read only the openings and closers of other Personas' newest posts, not the whole posts."
     solution: "Read them whole."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: nit
+    description: "Skipped blog-post step 8's required reply line on opening, closer and structure; the check itself was done."
+    solution: "Write the line when saving the tone edit."

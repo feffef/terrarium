@@ -1,6 +1,6 @@
 name: skill-needs-more-branches-than-session
 summary: "A scheduled or batch Skill assumes one branch per group or per PR, but the session is restricted to one branch, so the question reaches the owner late or a second PR has to wait. see: glassbox-curate-steps-skipped."
-cause: "A scheduled or batch Skill needs more branches than the session may push (clear-backlog a branch per group, audit-docs two PRs, frictions-to-fixes a branch per fix) and does not raise it up front. PR #4354 (2026-12-24) makes clear-backlog ask in the first grilling round; audit-docs and frictions-to-fixes are unchanged. Signals: 'one branch', 'per-group branches', 'push only the session branch', 'the escalation PR must wait'."
+cause: "A scheduled or batch Skill needs more branches than the session may push (clear-backlog a branch per group, audit-docs two PRs, frictions-to-fixes a branch per fix) and does not raise it up front. PR #4354 (2026-12-24) makes clear-backlog ask in the first grilling round; audit-docs and frictions-to-fixes are unchanged. Signals: 'one branch', 'per-group branches', 'push only the session branch', 'the escalation PR must wait'. PR #4492 (2026-12-28) makes running clear-backlog the permission for one branch per group, replacing #4354's question; audit-docs and frictions-to-fixes are unchanged."
 surface: safe
 status: open
 related:
@@ -12,6 +12,9 @@ fixes:
   - pr: 4354
     date: "2026-12-24"
     summary: "clear-backlog's first grilling round asks whether each group may have its own branch."
+  - pr: 4492
+    date: "2026-12-28"
+    summary: "Running clear-backlog is itself the permission for one branch and PR per group."
 occurrences:
   - session: session_013zxzeSCUjLoLvnVohGf5nr
     date: "2026-12-22"

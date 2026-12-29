@@ -108,3 +108,8 @@ occurrences:
     severity: nit
     description: "audit-docs §1: pointed reviewers B and C at a file holding the already-read list instead of pasting it verbatim into briefs."
     solution: "Let the step allow a file path; retyping a long list risks errors."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: nit
+    description: "Design brief picks said session ids were their last characters, which was false for two, so the designer's file globs failed twice."
+    solution: "Give full session ids in picks."

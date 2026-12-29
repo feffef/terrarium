@@ -483,3 +483,33 @@ occurrences:
     severity: nit
     description: "Ran git fetch and log in the same call that first read git-conventions.md."
     solution: "Read the doc in its own call before any git command."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git status and log before reading git-conventions.md, as did both subagents; the hook prompted the read."
+    solution: "Read the doc in its own call before any git command."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git fetch, checkout and status in the call that first read git-conventions.md, against CLAUDE.md's read-first rule."
+    solution: "Read the doc in its own call before any git command."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: nit
+    description: "First gh api call ran before reading github-integration.md, against CLAUDE.md's read-before-GitHub rule."
+    solution: "Read the doc before the first GitHub call, not after the rule hint."
+  - session: session_013zxzeStPLWm7qhLuzZTcXH
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git fetch and log before reading git-conventions.md, and gh api before github-integration.md."
+    solution: "Read both in their own call at the start of a scheduled run."
+  - session: session_013zxzeQQBt8AoWd4eyN6vnM
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git fetch and listed GitHub issues before reading git-conventions.md and github-integration.md, against CLAUDE.md."
+    solution: "Name both docs in visitor-loop's first step, where the run first needs them."
+  - session: session_013zxzeP4pmhUoTASPKTu4UC
+    date: "2026-12-28"
+    severity: nit
+    description: "Ran git fetch in the digest call before reading git-conventions.md, against CLAUDE.md's read-first rule; no harm."
+    solution: "Name git-conventions.md in harvest step 3, where the run first needs it."

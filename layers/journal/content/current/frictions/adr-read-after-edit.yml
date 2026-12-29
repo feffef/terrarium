@@ -107,3 +107,8 @@ occurrences:
     severity: minor
     description: "Retro: a builder read five ADRs in full after edits that none changed; adr-0028 loading for a tinkerfund-campaign SKILL.md edit looks misfired (unverified)."
     solution: "Check the paths in .claude/rules/adr-0028.md."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: minor
+    description: "Workflow retro: the read-the-whole-ADR hint for ADR-0006 and ADR-0016 fired after the edit, costing two late reads."
+    solution: "Raise the hint at the first Read of a governed file (the ADR hint hook under scripts/hooks/)."

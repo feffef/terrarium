@@ -79,3 +79,8 @@ occurrences:
     severity: minor
     description: "The fact-checker ran three times against the blog-post goal of two, because review fixes landed between passes."
     solution: "Collect the second code-review's notes before the first fact-check dispatch."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: moderate
+    description: "blog-post step 9's two-pass goal was missed: fact-checker ran once and re-checked twice, with two code-review rounds, as review and checker findings changed the blob."
+    solution: "Apply every review note before the first checker pass and keep wording fixes out of later rounds."

@@ -1,7 +1,7 @@
 name: builder-defects-caught-by-review
 surface: safe
 summary: "A clear-backlog builder handed over work with defects, such as a stale comment or a test that guards nothing, and review had to catch them. see: clear-backlog-workflow-prompt-gaps; spec-reviewer-cannot-verify-builder-checks."
-cause: "A builder's change (clear-backlog, or a frictions-to-fixes fix such as a comment whose own skip test could not pass) reaches review with a stale component header, a false e2e comment, a test that passes without the line it guards, or a UI defect, each costing a fix and a re-check round. Signals: 'Review found defects', 'non-guarding test', 'passed without the line it guarded'."
+cause: "A builder's change (clear-backlog, or a frictions-to-fixes fix such as a comment whose own skip test could not pass) reaches review with a stale component header, a false e2e comment, a test that passes without the line it guards, or a UI defect, each costing a fix and a re-check round. Signals: 'Review found defects', 'non-guarding test', 'passed without the line it guarded'. The same happens to a session's own build without a builder (RRTo 2026-12-28: unthemed diagram colours, a guard failing non-flowcharts; RP6v: an untested reading window)."
 status: open
 related:
   - entry: clear-backlog-workflow-prompt-gaps
@@ -26,3 +26,13 @@ occurrences:
     severity: minor
     description: "Review found the built dependabot comment named no version, so its own skip test could not pass; one fix round."
     solution: "Design text should state what the written comment must contain."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: minor
+    description: "Review found defects in my work: unthemed colours for ER and other diagrams, a guard failing non-flowcharts, a garbled lesson sentence."
+    solution: "Probe every diagram type and reread edited sentences before review."
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: minor
+    description: "Review found the new reading window had no test, and that logs landing around an audit's start could be missed."
+    solution: "Extract the window logic as a pure function and test it when first written."

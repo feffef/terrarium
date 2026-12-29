@@ -172,3 +172,23 @@ occurrences:
     severity: minor
     description: "Digest draft had eight wrong or overstated claims (frequency, scope, an over-general hooks claim); the fact-check caught them."
     solution: "Read each PR body and diff before writing its sentence, not only the title and diff head."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: minor
+    description: "Writer subagent's first draft had six wrong or too-strong sentences and a later contradiction, caught by the claim check."
+    solution: "The claim check worked; three writer rounds were needed."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: minor
+    description: "First draft overstated the replay's ticket scope, dropped its some-loss category and said 'that agent' with no antecedent; review caught all three."
+    solution: "Check each number's scope against the source table before drafting."
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: minor
+    description: "Review found three condensed memories misstating a ruling, such as calling #4300's unbuilt fix a ruling, though each had been read against its issue first."
+    solution: "When condensing notes, quote the issue's closing comment for each ruling before writing it."
+  - session: session_013zxzeS3zG5Ki2wPH7XDsLq
+    date: "2026-12-29"
+    severity: minor
+    description: "Digest draft had four wrong or overstated claims (scope, time share, unmeasured saving, fix type); the fact-check caught them."
+    solution: "Read each PR's own \"not proven\" and \"what changes\" text before summarising its effect."

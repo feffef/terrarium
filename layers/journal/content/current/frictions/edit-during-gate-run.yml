@@ -111,3 +111,13 @@ occurrences:
     severity: minor
     description: "Sent one branch's gate before its round-two findings were fixed, so it was gated twice."
     solution: "Gate a branch only once its latest round has no open findings."
+  - session: session_013zxzeRRTomZnP1vYKYdcV9
+    date: "2026-12-28"
+    severity: moderate
+    description: "Edited files while gate:scoped ran; it aborted before the build and the full run had to be repeated."
+    solution: "Follow pr-workflow step 5 and wait for the gate before applying review fixes."
+  - session: session_013zxzeRP6vbgyQcwyEw3Y5q
+    date: "2026-12-28"
+    severity: minor
+    description: "I edited files while a gate run was still going, against pr-workflow step 5, so its result did not count."
+    solution: "Collect fixes in the scratchpad until the running gate finishes."

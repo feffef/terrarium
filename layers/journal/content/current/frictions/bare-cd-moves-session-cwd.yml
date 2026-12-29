@@ -56,3 +56,13 @@ occurrences:
     severity: nit
     description: "A cd into a builder worktree in the orchestrator shell repeatedly moved the primary working directory."
     solution: "clear-backlog section 3: use git -C and subshells, never cd into a worktree."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: nit
+    description: "log-session refused to run because the shell had drifted into a branch worktree."
+    solution: "cd to the main checkout before authoring the log."
+  - session: session_013zxzeP4pmhUoTASPKTu4UC
+    date: "2026-12-28"
+    severity: nit
+    description: "A bare cd into the Midden artifacts folder moved the shell's working directory for a later call."
+    solution: "Use absolute paths or a subshell."

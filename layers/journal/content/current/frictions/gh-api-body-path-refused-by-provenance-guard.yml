@@ -442,3 +442,38 @@ occurrences:
     severity: nit
     description: "Provenance guard refused the PR body written in the same command as gh api."
     solution: "Write the body with the Write tool first."
+  - session: session_013zxzeNWeXLMVKSuQ7ZKNTY
+    date: "2026-12-28"
+    severity: nit
+    description: "Provenance guard refused three parallel issue posts because the body path was a shell variable, which github-integration.md forbids."
+    solution: "Type the literal absolute path."
+  - session: session_013zxzeSFWJW7fxtqgE3yPX5
+    date: "2026-12-28"
+    severity: nit
+    description: "Wrote the PR body and posted it in one command; the provenance guard blocked it."
+    solution: "github-integration.md already says to write the body in an earlier call."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: nit
+    description: "First PR-create call wrote the body file in the same command and the provenance guard refused it."
+    solution: "Write the body file first; github-integration.md already says so."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: nit
+    description: "A PR body written in the same Bash call as gh api was blocked by the provenance guard, so the call had to be redone."
+    solution: "Write body files in an earlier call, as github-integration.md says."
+  - session: session_013zxzeRaLbeqEFhYxYa1C4P
+    date: "2026-12-28"
+    severity: nit
+    description: "Posted a PR verdict with a shell-variable body path; the provenance guard refused it, a trap github-integration.md already documents."
+    solution: "Use the literal scratchpad path in gh api body arguments."
+  - session: session_013zxzeQQBt8AoWd4eyN6vnM
+    date: "2026-12-28"
+    severity: nit
+    description: "Filed issue bodies and gh api in one looped command; the provenance guard blocked it, then blocked the retry because the files never existed."
+    solution: "Write body files in an earlier call, as docs/agents/github-integration.md already says."
+  - session: session_013zxzeS3zG5Ki2wPH7XDsLq
+    date: "2026-12-29"
+    severity: nit
+    description: "Wrote the PR verdict body and posted it in one command; the provenance guard blocked it."
+    solution: "Write the body file first, as github-integration.md says."

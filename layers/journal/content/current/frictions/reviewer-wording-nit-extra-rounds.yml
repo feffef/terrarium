@@ -16,3 +16,8 @@ occurrences:
     severity: minor
     description: "Subagent reviewers disagreed on small wording, with one flagging jargon (gate) and another flagging 'section' versus 'passage'; the Skill gives no tolerance for such nits, so I spent two extra rounds."
     solution: "Let the Skill say that a wording nit that is not factually wrong needs no re-review."
+  - session: session_013zxzeQPcu27MAjsAK9MqR8
+    date: "2026-12-28"
+    severity: minor
+    description: "Writer and claim checker disagreed twice on a general var() sentence in the third focus; it was cut after the retry."
+    solution: "State only the case that was run."
