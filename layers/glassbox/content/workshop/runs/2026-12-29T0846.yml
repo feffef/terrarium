@@ -2,5 +2,13 @@ session: session_013zxzeTGmyRwLpRDwVJQ8nM
 mode: autonomous
 focus: "Stale or missing, a routine started by a GitHub event: the run handles only what its trigger names and waits for checks by polling. It is the first gap on the memory page, no open PR touches Glass Box, and it fits the Scheduled tasks Lesson."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "agents/40.scheduled-tasks | Teaches what a GitHub-event run does: triggers, a new session per event, dropped events, and dependabot-sweep handling only the pull request its trigger names and re-reading checks after a sleep; a Why bullet and a watch item; lede and description no longer assume only timers. Re-pinned. The claim check found the why, cost and watch sentences too strong, fixed by the writer | the memory page's gap: no page taught it"
+  - workshop/pages/index | The GitHub-event routine gap deleted | solved
+pagesRead:
+  - agents/10.subagents
+  - agents/20.workflow-scripts
+  - agents/30.cloud-sessions
+  - agents/40.scheduled-tasks
+  - agents/45.session-timers
+  - agents/50.inspecting-past-sessions

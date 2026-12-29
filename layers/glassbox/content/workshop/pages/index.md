@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- A routine started by a GitHub event: the run handles only what its trigger names, and waits for checks by polling (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
 - Asking a person only where the pick is in real doubt, and listing the other picks for one joint yes (nearest "Human-in-the-loop agents", `terrarium-practice/10.human-in-the-loop.md`).
 - The `inert` attribute behind a hand-made open menu: lifted before focus returns to the opener, and cleared when the window widens (nearest "Focus management", `web-standards/33.focus-management.md`).
 - Writing a skill as goals instead of steps, as `audit-skills` does (nearest "Claude Code skills", `claude-code/30.skills.md`).
