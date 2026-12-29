@@ -296,8 +296,8 @@ describe('L2 smoke render', async () => {
       }
     })
 
-    // #4503: an excerpt cut to 7 lines must not hide an open gloss or a focused term.
-    it('shows the whole Midden note on a phone while a term is focused or open', async () => {
+    // #4503: an excerpt cut to 7 lines must not hide an open gloss or a focused control.
+    it('shows the whole Midden note on a phone while a term or link is focused or open', async ({ skip }) => {
       const page = await createPage()
       try {
         await page.setViewportSize({ width: 390, height: 844 })
@@ -305,12 +305,20 @@ describe('L2 smoke render', async () => {
         const note = page.locator('.find-note')
         const clipped = () => note.evaluate((el) => el.scrollHeight - el.clientHeight)
         const terms = note.locator('.midden-gloss__term')
-        // The rotating find may carry no gloss.
+        const links = note.locator('a')
+        // The rotating find may carry neither a gloss nor a link.
+        if (await terms.count() === 0 && await links.count() === 0) skip()
+        // Links first: after a click, a script's focus no longer counts as focus-visible.
+        for (const controls of [links, terms]) {
+          if (await controls.count() === 0) continue
+          const control = controls.last()
+          await control.focus()
+          expect(await clipped()).toBeLessThanOrEqual(1)
+          expect(await control.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe('-2px')
+          await control.blur()
+        }
         if (await terms.count() === 0) return
         const term = terms.last()
-        await term.focus()
-        expect(await clipped()).toBeLessThanOrEqual(1)
-        expect(await term.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe('-2px')
         await term.click()
         await term.blur()
         expect(await clipped()).toBeLessThanOrEqual(1)
