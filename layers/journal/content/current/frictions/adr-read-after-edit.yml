@@ -17,21 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeS2RzxKUDtLif6Ctn8
-    date: "2026-12-14"
-    severity: nit
-    description: "I edited audit-skills.yml before reading ADR-0015, which the post-edit hook then asked for; the edit proved right."
-    solution: "The adr-0015 rule loads at the first Inventory edit; read the ADR in step 5 when starting to write notes."
-  - session: session_013zxzeRwMA8hThnVq3L7RwZ
-    date: "2026-12-14"
-    severity: nit
-    description: "ADR-0004, ADR-0026 and ADR-0027 were pointed to only after my edit named them, so I read them late; they confirmed the edits."
-    solution: "None needed; the late read was harmless here."
-  - session: session_013zxzePqY6gEkSrLsuu53XD
-    date: "2026-12-14"
-    severity: nit
-    description: "A hook asked for the full ADR-0012 read after a blog edit; I only counted its words and moved on, since the edit was a gloss."
-    solution: "Read the ADR when the hook says so, or make the hook skip posts that are not reactions."
   - session: session_013zxzeRH33LC5JSeYT8GWoA
     date: "2026-12-16"
     severity: minor

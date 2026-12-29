@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeS2RzxKUDtLif6Ctn8
-    date: "2026-12-14"
-    severity: nit
-    description: "check-states.ts flagged two ordinary phrases (a closed issue cited near an open one) as state mismatches; I reworded both."
-    solution: "Known: make check-states skip a state word that is not adjacent to the number it names."
   - session: session_013zxzeSeNiobFdAML6psWNy
     date: "2026-12-17"
     severity: nit

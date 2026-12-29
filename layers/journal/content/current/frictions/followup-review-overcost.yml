@@ -2,7 +2,8 @@ name: followup-review-overcost
 surface: safe
 summary: "pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found. see: clear-backlog-further-round-on-nit-rewraps; prepush-gate-review-skipped."
 cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: ledger YAML plus two short Skill edits took eight reviewer agents (T59E). On 2026-12-28 full rounds followed tiny follow-ups outside clear-backlog (RRTo, about 600k subagent tokens; RaLb, a short blog reply), and late owner watchFor items re-ran the gate four times and code-review three (RP6v). clear-backlog's further-round trigger is its own entry."
-status: open
+status: tracked
+ref: "#4512"
 related:
   - entry: prepush-gate-review-skipped
     rule: Review was skipped, or the author's own read replaced it on a change that was not simple.
@@ -23,11 +24,6 @@ fixes:
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
 occurrences:
-  - session: session_013zxzeRM1RNLs9iEVxQMLzd
-    date: "2026-12-14"
-    severity: minor
-    description: "Each prose fix after review changed the head, so code-review ran three times (six subagents), and verdict-line.ts --review-call on verdict-line.ts path was first tried at scripts/gate/ and failed."
-    solution: "Fix known wording problems from the fact-check and a first standards pass before the first review, and name scripts/github/verdict-line.ts in the digest Skill."
   - session: session_013zxzeQmLcCUgtejDEMfTeg
     date: "2026-12-16"
     severity: minor

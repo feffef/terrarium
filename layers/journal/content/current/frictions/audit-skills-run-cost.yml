@@ -20,11 +20,6 @@ fixes:
     date: "2026-12-28"
     summary: "audit-skills rewritten as ten goals: each session read once, no per-Skill auditors."
 occurrences:
-  - session: session_013zxzeS2RzxKUDtLif6Ctn8
-    date: "2026-12-14"
-    severity: minor
-    description: "Fifteen subagent reports each ran 600-900 words and mostly repeated known observations, so writing 15 notes of 300-500 words cost a large share of the session."
-    solution: "Skip the behaviour check for a Skill with no text change and a clean last note, as the previous run also proposed."
   - session: session_013zxzeQE3vkH6hmhf9NTFxs
     date: "2026-12-15"
     severity: minor

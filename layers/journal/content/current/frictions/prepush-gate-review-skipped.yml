@@ -58,11 +58,6 @@ fixes:
     date: "2026-12-19"
     summary: "pr-workflow.md recipe steps 4-5 cut of what merge-pr.ts already refuses (Reviewed: line, own-read refusal, blog fact-checker), every rule kept (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeQGpdDPunzR7Yg9diM
-    date: "2026-12-14"
-    severity: minor
-    description: "I skipped the code-review review subagents on an 87-file pin-bump diff (not a simple change by the file count) and read the diff myself, a disclosed shortcut."
-    solution: "pr-workflow's simple-change test could name a pin-only glassbox-update diff so scheduled runs know the allowed review."
   - session: session_013zxzeQ8Z2vNF928jSQraA4
     date: "2026-12-20"
     severity: nit

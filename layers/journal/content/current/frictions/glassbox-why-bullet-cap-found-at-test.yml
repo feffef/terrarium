@@ -1,11 +1,8 @@
 name: glassbox-why-bullet-cap-found-at-test
-summary: "A Glass Box Why bullet's word limit shows only when the page spec runs, so an edit failed the test and was redone. see: word-count-methods-disagree."
+summary: "A Glass Box Why bullet's word limit shows only when the page spec runs, so an edit failed the test and was redone."
 cause: "glassbox-pages.spec.ts fails a Why bullet outside 12-65 own words; writers and hand edits do not see the count while editing. Signals: 'Why bullet', 'word cap', 'own words', a page test failing after a precision fix."
 surface: safe
 status: open
-related:
-  - entry: word-count-methods-disagree
-    rule: Two counting methods disagreed near a cap.
 fixes:
   - pr: 4481
     date: "2026-12-28"

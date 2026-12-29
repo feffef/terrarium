@@ -35,11 +35,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeRafSuFHhScgHn6f6B
-    date: "2026-12-14"
-    severity: minor
-    description: "The search subagent ranked glassbox-curate first as 'no enforcement', but the ledger showed it was pruned twice and judged held; I only caught this by reading the ledger and the trial history myself."
-    solution: "Give the search subagent the list of past trial territories (git log of .agents/prune-trials) so it skips them."
   - session: session_013zxzeSe7bFixLVroqTCizs
     date: "2026-12-15"
     severity: nit

@@ -58,11 +58,6 @@ fixes:
     date: "2026-12-26"
     summary: "Prune Trial: the survey brief confirms only the labels the run acts on."
 occurrences:
-  - session: session_013zxzeP6patWtWDz2oboPDS
-    date: "2026-12-14"
-    severity: minor
-    description: "Survey brief step 2.2 says seen twice, once at moderate or above, which is ambiguous; append auto-reopened an accepted entry on a single graded-moderate outlier with no brief guidance on re-accepting."
-    solution: "State in the brief whether one moderate opens an entry and who may re-accept a ceiling."
   - session: session_013zxzeSe7bFixLVroqTCizs
     date: "2026-12-15"
     severity: minor

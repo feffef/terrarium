@@ -26,11 +26,6 @@ fixes:
     date: "2026-10-16"
     summary: "Made the shell-read advisory's text neutral: it no longer calls a disputed credit a false positive and tells the agent to check the transcript for the earlier reader."
 occurrences:
-  - session: session_013zxzePVve1qL1XHszJFGti
-    date: "2026-12-08"
-    severity: nit
-    description: "I printed only the word count of ADR-0021, 0008, 0005, 0015 and 0027 after a hook said to read them in full, so the read did not count. The rule check and edit came first."
-    solution: "Fire the read-in-full hint before the edit, or let a wc -w of a named ADR not satisfy it."
   - session: session_013zxzeRP6vbgyQcwyEw3Y5q
     date: "2026-12-28"
     severity: nit
