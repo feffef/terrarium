@@ -1,7 +1,7 @@
 schemaVersion: 1
 session: session_013zxzeNfKuvBJMVBoHWuNnD
 startedAt: 2026-12-29T02:06:58Z
-endedAt: 2026-12-29T02:29:34Z
+endedAt: 2026-12-29T02:29:55Z
 kind: autonomous
 goal: Frictions to Fixes scheduled run
 status: in-review
@@ -111,12 +111,18 @@ frictions:
   - description: Ran a no-op shell call while waiting on background work instead of ending the turn.
     solution: End the turn; the notification wakes the session.
     severity: nit
-durationSec: 1356
+  - description: After merging PR 4514, updated the log with log-session alone, so the Stop hook blocked the turn to demand close-session.
+    solution: Invoke close-session after each merge, as the hook hint says.
+    severity: nit
+  - description: Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered.
+    solution: Run it bare; known log-session-output-piped cluster.
+    severity: nit
+durationSec: 1376
 models:
-  claude-sonnet-5-6: 151
+  claude-sonnet-5-6: 158
 toolCounts:
-  Skill: 7
-  Bash: 56
+  Skill: 8
+  Bash: 58
   Agent: 11
   SendMessage: 1
   Write: 5
@@ -605,48 +611,48 @@ subagents:
     durationSec: 471
     toolCalls: 36
     modelCalls: 28
-    tokenShare: 19.5
+    tokenShare: 19
   - type: general-purpose
     task: Design fixes for six picks
     durationSec: 140
     toolCalls: 26
     modelCalls: 14
-    tokenShare: 8.1
+    tokenShare: 7.9
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 72
     toolCalls: 15
     modelCalls: 9
-    tokenShare: 5.9
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 110
     toolCalls: 11
     modelCalls: 10
-    tokenShare: 6.8
+    tokenShare: 6.6
   - type: general-purpose
     task: Build diff line cap fix
     model: sonnet
     durationSec: 395
     toolCalls: 10
     modelCalls: 8
-    tokenShare: 3.4
+    tokenShare: 3.3
   - type: general-purpose
     task: Build audit-docs list fix
     model: sonnet
     durationSec: 227
     toolCalls: 19
     modelCalls: 12
-    tokenShare: 4.7
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards review of doc fix
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Spec review of doc fix
     model: sonnet
@@ -660,7 +666,7 @@ subagents:
     durationSec: 14
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Standards review of line cap
     model: sonnet
@@ -674,7 +680,7 @@ subagents:
     durationSec: 143
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 1
 gitBranch: claude/eager-ptolemy-4bfcdc
 entrypoint: remote_trigger
 cliVersion: 2.1.358
