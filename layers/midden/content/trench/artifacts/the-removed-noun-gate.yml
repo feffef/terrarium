@@ -30,7 +30,7 @@ remains:
     url: https://github.com/feffef/terrarium/blob/dcdebefa2e4d2effaa455f15f5e0b44329af8d12/tests/unit/check-docs-drift.spec.ts
 assessedAt: 2026-07-29
 inscription:
-  text: "Cheap docs-drift check (issue #442, split off #439’s audit-docs sweep): a
+  text: "Cheap docs-drift check (issue #442, split off #439's audit-docs sweep): a
     removed/renamed mechanism noun ... tends to keep being *mentioned* in prose
     long after the mechanism it names has moved on"
   source: "scripts/check-docs-drift.ts, header (PR #477)"

@@ -4,9 +4,10 @@ description: The least legible finds — a squashed first milestone, a discarded
 ---
 
 Some things leave a body to catalogue. Others leave only the knowledge that they
-once existed: the first two finds here are graded *lost*, with nothing left to
-quote. The rest left a faint outline — a word kept only to prove a point, names
-coined for jobs never built — and are graded for what survives of them.
+once existed: the first find here is graded *lost*, with nothing left to quote.
+The rest left something to read — a dashboard's pages, a word kept only to prove
+a point, names coined for jobs never built — and are graded for what survives of
+them.
 
 ::midden-artifact{slug="the-squashed-milestone"}
 ::

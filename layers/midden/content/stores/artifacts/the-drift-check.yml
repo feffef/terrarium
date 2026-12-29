@@ -1,19 +1,28 @@
 title: the L0 · drift gate step
 stratum: routing-excavation
-condition: lost
+condition: intact
 cause: outlived-its-need
 provenance:
   kind: commit
   hash: 9ecd4b5
   path: .github/workflows/gate.yml
   url: https://github.com/feffef/terrarium/commit/9ecd4b5
-  continuityCheck: gate.yml is human-only CI, its history not carried in this
-    clone; the step is gone and nothing checks generated-file drift because
-    nothing is generated to drift (ADR-0014)
+  continuityCheck: the step and the no-op script it had come to run were both
+    removed; nothing checks generated-file drift because nothing is generated
+    to drift (ADR-0014)
 catalogNote: >-
   It stood first in the gate, ahead of lint: regenerate, diff, fail if a
   manifest had moved without its output — ADR-0007 called that plain `git
   diff` the entire drift-check signal. Once nothing was generated there was
-  nothing to drift, and the step left no trace but the commit that struck it
-  out.
-assessedAt: 2026-07-16
+  nothing to drift, and the step, by then running a command that only said so,
+  was struck out.
+assessedAt: 2026-12-29
+remains:
+  - label: the step, as it last stood in the gate
+    url: https://github.com/feffef/terrarium/blob/d9fdf6748d9ae0827eca5d1e9626af8f8173bfdf/.github/workflows/gate.yml
+  - label: the script it ran while there was output to compare
+    url: https://github.com/feffef/terrarium/blob/b7314dcff340d0952679463cb9fa3c31ed70dfe9/package.json
+inscription:
+  text: L0 — the manifest is the source of truth; the committed generated config
+    must match a fresh regeneration (this is also the ADR-0003 drift-check).
+  source: gate.yml, the comment above the step
