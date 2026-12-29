@@ -1,7 +1,7 @@
 name: audit-skills-run-cost
 surface: safe
 summary: A scheduled audit-skills run spent a large share of its tokens on many per-Skill subagent reports that mostly repeated known observations.
-cause: "audit-skills dispatches one subagent per Skill (15 to 18 per run, about 1.7M tokens); each report runs 600 to 900 words and mostly repeats known observations, and the run then writes a 300 to 500 word note per Skill. Since PR #3377 each reads the last 3 days and reports a repeat in one line; since PR #3643 each run records a focus per Skill, and the owner accepted the cost; the count is unchanged. Signals: 'fifteen subagent reports', 'token-heavy for mostly clean verdicts', '16 per-Skill checks'. PR #4500 (2026-12-28T14:01Z) rewrote the Skill as ten goals: each session is read once, there is no per-Skill auditor, and observations are one short entry. A run started after it is judged against issue #4498 (about 15.60 USD per run before)."
+cause: "Before PR #4500, audit-skills dispatched one auditor per Skill (15 to 18 a run, about 1.7M tokens) whose long reports mostly repeated known observations. PR #4500 (2026-12-28T14:01Z) reads each session once, drops the per-Skill auditor and keeps one short observation per Skill; a run started after it is judged against issue #4498 (about 15.60 USD a run before). Signals: 'subagent reports', 'token-heavy for mostly clean verdicts', 'per-Skill checks'."
 status: open
 ref: "Issue #4498 (open) collects how the rewritten Skill does; the owner had accepted the old cost (#3637)."
 related:

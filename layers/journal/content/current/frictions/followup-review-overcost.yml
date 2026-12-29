@@ -1,6 +1,6 @@
 name: followup-review-overcost
 surface: safe
-summary: "pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found. see: clear-backlog-further-round-on-nit-rewraps; prepush-gate-review-skipped."
+summary: "pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found. see: clear-backlog-further-round-on-nit-rewraps; clear-backlog-review-round-low-yield; prepush-gate-review-skipped; reviewer-findings-mostly-wrong; reviewer-wording-nit-extra-rounds."
 cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: ledger YAML plus two short Skill edits took eight reviewer agents (T59E). On 2026-12-28 full rounds followed tiny follow-ups outside clear-backlog (RRTo, about 600k subagent tokens; RaLb, a short blog reply), and late owner watchFor items re-ran the gate four times and code-review three (RP6v). clear-backlog's further-round trigger is its own entry."
 status: tracked
 ref: "#4512"
@@ -124,3 +124,8 @@ occurrences:
     severity: moderate
     description: "The full gate ran four times and code-review three times, because each round of fixes and the owner's late watchFor items needed a new pass."
     solution: "Settle watchFor, the owner's own field, in the design interview, and start the gate only after review findings are fixed."
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: minor
+    description: "Workflow retro: any fixed nit resumes its reviewer for a re-check that found nothing (two reviewers reported it)."
+    solution: "In rules() of clear-backlog-build.js, name an axis in recheck only for a refusal, an answered owner-call or a fixed non-nit."

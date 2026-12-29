@@ -1,6 +1,6 @@
 name: builder-defects-caught-by-review
 surface: safe
-summary: "A clear-backlog builder handed over work with defects, such as a stale comment or a test that guards nothing, and review had to catch them. see: clear-backlog-workflow-prompt-gaps; spec-reviewer-cannot-verify-builder-checks."
+summary: "A change from a builder or the session itself reached review with defects, such as a stale comment or a test that guards nothing. see: clear-backlog-workflow-prompt-gaps; spec-reviewer-cannot-verify-builder-checks."
 cause: "A builder's change (clear-backlog, or a frictions-to-fixes fix such as a comment whose own skip test could not pass) reaches review with a stale component header, a false e2e comment, a test that passes without the line it guards, or a UI defect, each costing a fix and a re-check round. Signals: 'Review found defects', 'non-guarding test', 'passed without the line it guarded'. The same happens to a session's own build without a builder (RRTo 2026-12-28: unthemed diagram colours, a guard failing non-flowcharts; RP6v: an untested reading window)."
 status: open
 related:
