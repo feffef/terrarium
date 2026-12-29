@@ -14,5 +14,5 @@ auditSummary:
     When used, it answers questions about other sessions cheaply and its results
     have stood. Its deeper search has rarely been exercised in real runs.
 observations:
-  - date: "2026-12-28"
-    note: "Examined: runs through 2026-12-27. Open suspicions: unproven that live event paging, cursor handling and the flatten and search scripts work as written, since no audit read raw events and scripts were only run on fixtures; a long read may skip step 4's full read (session_013zxzeNwGcPRbRTCvKFaBqB, unproven). Rulings: #4260 closed not planned, its real cause being a usage limit found only in events. Look next: check a posted triage claim that cites events (#4407) against those events; how a subagent caller pages them."
+  - date: "2026-12-29"
+    note: "Examined: the logs since 2026-12-28. An audit run invoked it only after its get_session calls (session_013zxzePgTeBWHrmvvsmK1qW). Open suspicions: live event paging, cursor handling and the flatten and search scripts are unproven, as no audit read raw events; a long read may skip step 4's full read (session_013zxzeNwGcPRbRTCvKFaBqB). Rulings: #4260 closed not planned, its real cause being a usage limit found only in events. Look next: a posted claim that cites events (#4407) against those events."

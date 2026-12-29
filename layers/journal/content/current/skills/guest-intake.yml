@@ -8,4 +8,6 @@ role: >-
   `grilling` and `domain-modeling`'s voice, then hands off to `guest-build` via
   `ready-for-agent`. Essential while the pipeline runs, only in the
   owner's bounded demo windows, so rarely used.
-observations: []
+observations:
+  - date: "2026-12-29"
+    note: "Examined: first audit; the Skill, its scan script and ignore file. Open suspicions: the scan keeps only 100 issues with no warning (20 open now); its ignored cursor may not survive a fresh container. Look next: a real intake window."

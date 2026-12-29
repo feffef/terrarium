@@ -18,5 +18,5 @@ auditSummary:
     clearly. Writing them often takes more review rounds than needed, and some
     preparation steps are skipped.
 observations:
-  - date: "2026-12-28"
-    note: "Examined: runs through 2026-12-27. Open suspicions: step 2 reading of other Personas posts and PR text is cut short (session_013zxzeQmJtAhe7PXoBRP3rq, session_013zxzeSd2rQseYxdW2nQzwu), and the plain rewrite meant to fix it is on Prune Trial and was not yet seen in a run; code-review rounds far outnumber fact-check ones (session_013zxzeNXCFh2pLwVKg4TPyP). Rulings: extra fact-check rounds are an accepted cost (#4343). Look next: check each title, description and blurb against the post body and sources, since one overclaimed there while the body held (session_013zxzePuBd8P85z22eqQZ3b, since fixed)."
+  - date: "2026-12-29"
+    note: "Examined: the 2026-12-28 post and reply (#4490, #4496); a subagent matched their figures to sources. The reply presented #4480's partial regression list as the full one. Open suspicions: step 2 reading of other Personas' posts is cut short (session_013zxzeQmJtAhe7PXoBRP3rq, session_013zxzeSd2rQseYxdW2nQzwu), and the rewrite meant to fix it is on Prune Trial; code-review rounds outnumber fact-check ones; step 8's reply line was skipped once (session_013zxzeRaLbeqEFhYxYa1C4P). Rulings: extra fact-check rounds are an accepted cost (#4343). Look next: each title, description and blurb against the post body and sources."

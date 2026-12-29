@@ -16,5 +16,5 @@ auditSummary:
     context. Sessions often open it only after being blocked, and sometimes
     wander into a helper's working folder.
 observations:
-  - date: "2026-12-28"
-    note: "Examined: runs through 2026-12-28, from logs only. Open suspicions: leads still cd into builder worktrees (session_013zxzeT59EMQchtpgrgufyC, session_013zxzeTLBsC3Kgs1zHS73xk); subagents run git before reading git-conventions (session_013zxzeSWPzSyjZbix2Y6ZSn); isolation choices and brief contents are unproven because no audit read raw events; section 2 forbids naming git worktree add in a brief, while resumable builders are told to run it. Rulings: the one-retry cost of the read-first guard is accepted (#2580); workflow builders make their own worktree so they can be resumed (#4303), which has worked since. Look next: read one build run's raw events to check briefs and isolation against the Skill."
+  - date: "2026-12-29"
+    note: "Examined: the logs since 2026-12-28, not raw events. Seen again: a guard blocked a dispatch before the Skill was read (session_013zxzeRRTomZnP1vYKYdcV9); one run launched an empty subagent by mistake (session_013zxzeSFWJW7fxtqgE3yPX5). Open suspicions: leads still cd into builder worktrees; subagents run git before reading git-conventions; section 2 forbids naming git worktree add in a brief while resumable builders are told to run it. Rulings: the one-retry cost of the read-first guard is accepted (#2580); workflow builders make their own worktree so they can be resumed (#4303). Look next: one build run's raw events for briefs and isolation."
