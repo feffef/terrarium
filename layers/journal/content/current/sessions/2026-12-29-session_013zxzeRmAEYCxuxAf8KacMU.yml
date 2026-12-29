@@ -1,0 +1,365 @@
+schemaVersion: 1
+session: session_013zxzeRmAEYCxuxAf8KacMU
+startedAt: 2026-12-29T13:08:51Z
+endedAt: 2026-12-29T13:24:59Z
+kind: autonomous
+goal: Scheduled Prune Trial run
+status: in-review
+outcome: One trial judged as held; a new trial on glassbox-curate is in PR 4532
+summary: 'Agent-initiated scheduled run. The survey-brief trial was judged held: no major or blocker damage, and both related Friction rates fell. A search subagent ranked glassbox-curate first; restated "Done when" lines and a stop-excuse list were cut as a new trial. Review found two bars lost by the cut and one misleading claim; all were fixed, re-probed on Sonnet and re-reviewed.'
+prs:
+  - "4532"
+docsRead:
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (read before editing)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/guards.md
+    reason: (no reason given)
+  - path: .agents/skills/log-session/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0027-prune-trials.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: prune-trial
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git status and log in the same call that printed git-conventions.md, against CLAUDE.md's read-first rule.
+    solution: Read the doc in its own call first.
+    severity: nit
+  - description: Ran gh api reads before reading github-integration.md, against CLAUDE.md's read-first rule; a hook flagged it.
+    solution: Read the doc before the first gh call.
+    severity: nit
+  - description: Review found my prune dropped the I1 and I2 completion bars and overclaimed in the trial entry; one fix round, re-probe and re-review.
+    solution: Before cutting a Done-when line, check the step body states the same bar.
+    severity: minor
+durationSec: 968
+models:
+  claude-sonnet-5-6: 82
+toolCounts:
+  Bash: 28
+  Skill: 5
+  Agent: 7
+  Read: 1
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/prune-trials/2026-12-29-glassbox-curate-done-when.yml
+  - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/prune-trials/2026-12-26-frictions-survey-screen.yml
+  - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
+  - layers/journal/content/current/frictions/glassbox-curate-read-first-skipped.yml
+  - layers/journal/content/current/frictions/glassbox-curate-steps-skipped.yml
+  - layers/journal/content/current/frictions/survey-label-and-ledger-errors.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
+  - docs/agents/guards.md
+  - .agents/skills/log-session/SKILL.md
+  - .agents/skills/digest/SKILL.md
+  - .agents/skills/harvest/SKILL.md
+  - .agents/skills/auto-triage/SKILL.md
+  - .agents/skills/visitor-loop/SKILL.md
+  - .agents/skills/visitor-loop/visitor-brief.md
+  - .agents/skills/glassbox-update/SKILL.md
+  - docs/adr/0027-prune-trials.md
+  - .agents/skills/writing-for-agents/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: shaped verdict and new trial
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: review and gate before PR
+      - path: .claude/rules/adr-0003.md
+        value: steered
+        why: opened PR without asking
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on PR body
+      - path: .claude/rules/adr-0005.md
+        value: duplicate
+        why: "skill: prune-trial ships via gated PR"
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: log-session covers it"
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: docs/agents/git-conventions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Find prose that already failed
+    durationSec: 181
+    toolCalls: 24
+    modelCalls: 11
+    tokenShare: 21.8
+  - type: general-purpose
+    task: Probe pruned curate Skill
+    model: sonnet
+    durationSec: 19
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.9
+  - type: general-purpose
+    task: Standards review of prune diff
+    durationSec: 27
+    toolCalls: 4
+    modelCalls: 3
+    tokenShare: 6.4
+  - type: general-purpose
+    task: Spec review of prune diff
+    durationSec: 69
+    toolCalls: 13
+    modelCalls: 8
+    tokenShare: 9.2
+  - type: general-purpose
+    task: Re-probe pruned curate Skill
+    model: sonnet
+    durationSec: 14
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 3
+  - type: general-purpose
+    task: Standards review of follow-up
+    durationSec: 20
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 4.4
+  - type: general-purpose
+    task: Spec review of follow-up
+    durationSec: 21
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 4.8
+gitBranch: claude/practical-rubin-6zn5zc
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: prune-trial
+landedBy: Stop
