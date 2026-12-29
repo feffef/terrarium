@@ -1,0 +1,258 @@
+schemaVersion: 1
+session: session_013zxzeP2cpS3mzBdoiKiyAa
+startedAt: 2026-12-29T17:05:46Z
+endedAt: 2026-12-29T17:12:29Z
+kind: autonomous
+goal: Weekly ideas and learnings harvest (scheduled run)
+status: completed
+outcome: One Seedling filed (#4537) and one comment added to an open Seedling (#4334)
+summary: |
+  Scheduled harvest Routine, no human prompt; all work agent-initiated under the harvest Skill. Extracted 133 entries (118 ideas, 15 learnings) and put every one in 49 clusters. One cluster passed and survived a read-only refuter: give Mermaid its own Dependabot pull request (#4537). The screen-reader wording of the Atlas hour mark was added to #4334 as a comment. A PushNotification told the owner. Only one was filed, so the retro step looked for a Seedling: the list read cost and dropped-cluster evidence cost are held by the Ledger entries harvest-list-read-cost and harvest-dropped-cluster-evidence-cost, and #4435 (check harvest on Sonnet 5.6) is open; no candidate was sent to a refuter and none was refuted. Most older entries were dropped on the 27 and 28 December runs' verdicts, not on a fresh read of code or every closed issue.
+  check-clusters printed:
+  check-clusters: ok
+  clusters: 49 checked, 1 passed (0 then refuted), 47 dropped in all
+  - Atlas winter sightings: dropped unrejected
+  - Atlas new features from one visit: dropped worth
+  - Atlas prose, date format and dial notes: dropped worth
+  - Touch scrolling test learning: dropped worth
+  - Diagram before-and-after in PRs: dropped worth
+  - Glass Box menu focus on window widening: dropped worth
+  - Stale diagram check idea: dropped worth
+  - Home new-since-last-visit marks: dropped worth
+  - Home copy and card polish: dropped worth
+  - Home layout and small affordances: dropped worth
+  - Home hero, Midden opening and Friction proof: dropped worth
+  - Home keyboard scroll learning: dropped worth
+  - Session log landing time learning: dropped worth
+  - Mermaid 13 learnings: dropped worth
+  - Safari underline learning: dropped worth
+  - Filing-bar record ideas: dropped worth
+  - Glass Box wording nits: dropped worth
+  - Glass Box related list and title case: dropped worth
+  - Glass Box guard and hint terms: dropped unrejected
+  - Glass Box terms page: dropped unrejected
+  - Glass Box Subject intro: dropped unrejected
+  - Glass Box replay of a real PR: dropped unrejected
+  - Workshop length, links and summaries: dropped unrejected
+  - Journal history stops at 11 November: dropped unfiled
+  - Journal wording and one-visitor features: dropped worth
+  - Journal frictions timeline and story strip: dropped unrejected
+  - Journal intro placement: dropped unrejected
+  - Journal Skill audit notes: dropped unfiled
+  - Blog copy and one-visitor features: dropped worth
+  - Blog month headings: dropped unfiled
+  - Blog About clamp on phones: dropped unrejected
+  - Blog index and followed stories: dropped unrejected
+  - Tinkerfund copy that reads oddly: dropped worth
+  - Tinkerfund epitaphs and pre-launch notes: dropped unfiled
+  - Tinkerfund features from one visit: dropped worth
+  - Tinkerfund phone layout, totals and cap: dropped worth
+  - Midden wording and extra finds: dropped worth
+  - Midden drawing links and timeline: dropped worth
+  - Midden term glosses: dropped unrejected
+  - One-session tool and visit learnings: dropped worth
+  - Swept Digest links: dropped unfiled
+  - Instruction versus script fixes: dropped worth
+  - Dependabot comment filter: dropped ledger
+  - Ask before writing a Lesson: dropped unfiled
+  - Logo test strength: dropped worth
+  - Backlog, log and branch tooling ideas: dropped worth
+  - Test, hook and visit tooling ideas: dropped worth
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: layers/atlas/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/dependabot-sweep/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: .agents/skills/auto-triage/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0004-objective-safety-gate.md
+    reason: (no reason given)
+  - path: docs/adr/0024-build-time-mermaid-prerender.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled run
+  - name: dispatch-subagents
+    reason: refuter brief
+  - name: retro
+    reason: harvest step 6, read as a file
+  - name: writing-for-agents
+    reason: called by retro step 1
+  - name: close-session
+    reason: closure
+  - name: log-session
+    reason: closure
+frictions:
+  - description: Never read docs/agents/git-conventions.md or github-integration.md before git and gh commands, against CLAUDE.md, though hooks reminded me.
+    solution: harvest step 1 and step 5 could name both docs next to the first command that needs them.
+    severity: minor
+  - description: "harvest step 3: dropped many older clusters on earlier runs' verdicts, without a fresh code search, per-session git log or reading every issue cited."
+    solution: Have the check-clusters record carry each past drop by entry id, so a run does not re-judge it.
+    severity: minor
+  - description: First check-clusters draft left one entry out because my throwaway script listed a wrong entry number; fixed and rerun.
+    solution: Copy entry numbers from the list file rather than typing them from memory.
+    severity: nit
+durationSec: 404
+models:
+  claude-sonnet-5-6: 72
+toolCounts:
+  Bash: 30
+  Read: 6
+  Skill: 4
+  Agent: 1
+  PushNotification: 1
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0004.md
+docsReadBySubagents:
+  - docs/agents/git-conventions.md
+  - docs/adr/0004-objective-safety-gate.md
+  - docs/adr/0024-build-time-mermaid-prerender.md
+  - docs/agents/github-integration.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0007.md
+        via: hint
+      - rule: .claude/rules/adr-0024.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: in-scope
+      - path: .claude/rules/adr-0016.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: in-scope
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: dependabot.yml is not on the list"
+      - path: .claude/rules/adr-0007.md
+        value: unrelated
+      - path: .claude/rules/adr-0024.md
+        value: confirmed
+        why: "agreed: a version change needs redrawn SVGs"
+      - path: .claude/rules/adr-0012.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0020.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: harvest limits what a run changes"
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session covers it"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: headed the Seedling and comment
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: steered
+        why: read the Atlas glossary for rulings
+      - path: .agents/skills/harvest/body-template.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Refute Mermaid Dependabot group claim
+    durationSec: 56
+    toolCalls: 14
+    modelCalls: 7
+    tokenShare: 16
+gitBranch: claude/eager-cerf-j5teh3
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: harvest
+landedBy: Stop
