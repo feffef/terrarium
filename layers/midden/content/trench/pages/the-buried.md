@@ -1,6 +1,6 @@
 ---
 title: The Buried
-description: The least legible finds — a squashed first milestone, a discarded dashboard, the Platform's first glossary, and the coined job-names that never grew into work.
+description: A squashed first milestone, a discarded dashboard, the Platform's first glossary, and the coined job-names that never grew into work.
 ---
 
 Some things leave a body to catalogue. Others leave only the knowledge that they

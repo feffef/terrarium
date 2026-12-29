@@ -7,9 +7,9 @@ provenance:
   hash: 9ecd4b5
   path: .github/workflows/gate.yml
   url: https://github.com/feffef/terrarium/commit/9ecd4b5
-  continuityCheck: the step and the no-op script it had come to run were both
-    removed; nothing checks generated-file drift because nothing is generated
-    to drift (ADR-0014)
+  continuityCheck: the step and the script it had come to run, which by then
+    did nothing, were both removed; nothing checks generated-file drift because
+    nothing is generated to drift (ADR-0014)
 catalogNote: >-
   It stood first in the gate, ahead of lint: regenerate, diff, fail if a
   manifest had moved without its output — ADR-0007 called that plain `git
