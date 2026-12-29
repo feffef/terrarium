@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeTGmyRwLpRDwVJQ8nM
 startedAt: 2026-12-29T08:46:01Z
-endedAt: 2026-12-29T09:05:03Z
+endedAt: 2026-12-29T09:13:39Z
 kind: autonomous
 goal: Clear gaps from the Glass Box memory page
 status: partial
-outcome: One gap merged, a second still being checked
-summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. Run one taught what a routine started by a GitHub event does, on the Scheduled tasks lesson (PR 4527, merged). Run two is teaching how an agent asks a person only where the pick is in real doubt, on the Human-in-the-loop agents lesson, and is still in checking. Claim checks found several overstated sentences in the first draft of each.
+outcome: Two gaps done, a third being gated
+summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. It taught runs started by a GitHub event on Scheduled tasks (PR 4527, merged), asking a person only on real doubt on Human-in-the-loop agents (PR 4528), and is adding the inert attribute to Focus management. Claim checks and reviews found overstated or unsourced sentences in the writer's drafts, all fixed before landing.
 prs:
   - "4527"
+  - "4528"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -33,6 +34,14 @@ docsRead:
   - path: .throwaway/glassbox-curate/subject-1.md
     reason: (no reason given)
   - path: .throwaway/glassbox-curate/subject-2.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-3.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-4.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-5.md
+    reason: (no reason given)
+  - path: .throwaway/glassbox-curate/subject-6.md
     reason: (no reason given)
   - path: .agents/skills/dependabot-sweep/SKILL.md
     reason: (no reason given)
@@ -77,25 +86,27 @@ frictions:
   - description: Stop hook asked to commit while a writer subagent was still editing, so an unchecked draft was committed.
     solution: The hook could skip files while a background writer runs.
     severity: nit
-durationSec: 1142
+durationSec: 1658
 models:
-  claude-sonnet-5-6: 165
+  claude-sonnet-5-6: 230
 toolCounts:
-  Bash: 53
-  Read: 17
-  Skill: 6
-  Write: 3
-  Agent: 12
-  SendMessage: 6
+  Bash: 74
+  Read: 23
+  Skill: 8
+  Write: 4
+  Agent: 16
+  SendMessage: 7
   ToolSearch: 1
-  TaskStop: 1
-  mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 2
+  TaskStop: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 5
   mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-29T0846.yml
-  - layers/glassbox/content/guide/pages/terrarium-practice/10.human-in-the-loop.md
+  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/workshop/runs/2026-12-29T0908.yml
+  - layers/glassbox/content/guide/pages/terrarium-practice/10.human-in-the-loop.md
   - layers/glassbox/content/workshop/runs/2026-12-29T0858.yml
   - layers/glassbox/content/guide/pages/agents/40.scheduled-tasks.md
 rulesGlobal:
@@ -152,6 +163,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/adr-0022.md
         via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -190,6 +203,8 @@ ruleUse:
       - path: docs/agents/pr-workflow.md
       - path: docs/agents/github-integration.md
       - path: .agents/skills/glassbox-lesson/writing-pages.md
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -446,6 +461,108 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/app/components/glassbox/Sidebar.vue
+      - rule: .claude/rules/tenant-layers.md
+        via: native
+        trigger: layers/glassbox/app/components/glassbox/Sidebar.vue
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: native
+        trigger: layers/glassbox/app/components/glassbox/Sidebar.vue
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Fresh reader for Scheduled tasks
@@ -453,84 +570,112 @@ subagents:
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.1
   - type: general-purpose
     task: Write event-trigger passage
     model: opus
     durationSec: 231
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 5.1
+    tokenShare: 3.4
   - type: general-purpose
     task: Claim-check changed sentences
     model: sonnet
     durationSec: 193
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 4.5
+    tokenShare: 3
   - type: general-purpose
     task: Fresh reader re-read
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.7
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 42
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 3
+    tokenShare: 2
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 40
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 3.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Fresh reader for HITL page
     model: sonnet
     durationSec: 55
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.1
   - type: general-purpose
     task: Write asking-on-doubt passage
     model: opus
     durationSec: 349
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 5.3
+    tokenShare: 3.5
   - type: general-purpose
     task: Claim-check asking passage
     model: sonnet
     durationSec: 431
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 3.5
+    tokenShare: 2.3
   - type: general-purpose
     task: Fresh reader re-read HITL
     model: sonnet
     durationSec: 225
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.7
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 400
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 415
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 3.5
+    tokenShare: 2.3
+  - type: general-purpose
+    task: Fresh reader for Focus management
+    model: sonnet
+    durationSec: 681
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.7
+  - type: general-purpose
+    task: Write inert menu passage
+    model: opus
+    durationSec: 768
+    toolCalls: 8
+    modelCalls: 4
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Claim-check and spec review
+    model: sonnet
+    durationSec: 869
+    toolCalls: 15
+    modelCalls: 11
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Standards review
+    model: sonnet
+    durationSec: 821
+    toolCalls: 6
+    modelCalls: 6
+    tokenShare: 2.1
 gitBranch: claude/compassionate-bardeen-zfkuh7
 entrypoint: remote_trigger
 cliVersion: 2.1.358
