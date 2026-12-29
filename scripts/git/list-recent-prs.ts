@@ -29,6 +29,7 @@ import { root, fail, runIfMain } from '../lib/cli.ts'
 const DEFAULT_LIMIT = 20
 const MAX_FILES = 30
 const MAX_DIFF_LINES = 15
+const MAX_LINE_CHARS = 300
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -115,6 +116,7 @@ export function withChange(pr: RecentPr, nameOnly: string, patch: string): Recen
       return !inHeader && /^(@@|[+-])/.test(l)
     })
     .slice(0, MAX_DIFF_LINES)
+    .map((l) => l.slice(0, MAX_LINE_CHARS))
   return { ...pr, files: files.slice(0, MAX_FILES), diff }
 }
 

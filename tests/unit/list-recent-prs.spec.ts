@@ -133,4 +133,7 @@ describe('withChange()', () => {
     expect(out.files).toHaveLength(30)
     expect(out.diff).toHaveLength(15)
   })
+  it('cuts each diff line at 300 characters', () => {
+    expect(withChange(pr, 'x', `+${'a'.repeat(1000)}`).diff).toEqual([`+${'a'.repeat(299)}`])
+  })
 })
