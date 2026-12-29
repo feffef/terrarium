@@ -243,6 +243,13 @@ const overflow = props.entries.length - listed.length
   text-transform: uppercase;
   color: var(--tile-accent);
 }
+/* These two accents miss 4.5:1 at this size (#4502). */
+.tile--blog .teaser-label {
+  color: color-mix(in srgb, var(--tile-accent) 75%, var(--bl-ink));
+}
+.tile--atlas .teaser-label {
+  color: color-mix(in srgb, var(--tile-accent) 75%, var(--atlas-ink));
+}
 
 .cta {
   margin: 0 0.8rem 0.9rem;
