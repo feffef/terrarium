@@ -3,7 +3,7 @@
 // the "already has an open or merged closing PR" timeline check.
 import { describe, expect, it } from 'vitest'
 import {
-  hasOpenOrMergedLinkedPr,
+  hasOpenOrMergedClosingPr,
   isPublicAuthor,
   toGuestReadyIssue,
   type RawReadyIssueApiRecord,
@@ -57,12 +57,12 @@ describe('toGuestReadyIssue()', () => {
   })
 })
 
-describe('hasOpenOrMergedLinkedPr()', () => {
+describe('hasOpenOrMergedClosingPr()', () => {
   const xref = (body: string | null, state: string, mergedAt: string | null = null): RawTimelineEventRecord => ({
     event: 'cross-referenced',
     source: { issue: { pull_request: { merged_at: mergedAt }, state, body } },
   })
-  const skips = (...events: RawTimelineEventRecord[]) => hasOpenOrMergedLinkedPr(events, 600)
+  const skips = (...events: RawTimelineEventRecord[]) => hasOpenOrMergedClosingPr(events, 600)
   const MERGED = '2026-07-17T01:00:00Z'
 
   it('is true for an open PR that closes the issue', () => {

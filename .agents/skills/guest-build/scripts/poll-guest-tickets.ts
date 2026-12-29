@@ -10,12 +10,11 @@
 // Guest vs. Trusted is ADR-0020's line; `scripts/lib/author-trust.ts` holds the
 // `authorAssociation` values.
 //
-// "Already has a PR" is checked via the issue's timeline (`cross-referenced`
-// events whose source is an open or merged PR whose body closes the issue; a
-// mere mention doesn't count) rather than a local state file — stateless and
-// correct across session restarts, at the cost of one extra API call per
-// *candidate* (never per issue: only guest-authored `ready-for-agent` issues
-// reach this check, which should be rare outside an active guest demo).
+// "Already has a PR" (`hasOpenOrMergedClosingPr`) is read from the issue's
+// timeline rather than a local state file — stateless and correct across
+// session restarts, at the cost of one extra API call per *candidate* (never
+// per issue: only guest-authored `ready-for-agent` issues reach this check,
+// which should be rare outside an active guest demo).
 //
 // Fetch strategy (`gh`, else `curl`): `lib/github-client.ts`.
 //
@@ -101,7 +100,7 @@ export function toGuestReadyIssue(raw: RawReadyIssueApiRecord): GuestReadyIssue 
 /** True when `events` cross-references a pull request that is open or merged
  *  and whose body closes `issueNumber`: `guest-build`'s "already has a PR"
  *  skip. A closed, unmerged PR was abandoned, so the issue is still fair game. */
-export function hasOpenOrMergedLinkedPr(events: RawTimelineEventRecord[], issueNumber: number): boolean {
+export function hasOpenOrMergedClosingPr(events: RawTimelineEventRecord[], issueNumber: number): boolean {
   return events.some((e) => {
     if (e.event !== 'cross-referenced') return false
     const source = e.source?.issue
@@ -127,7 +126,7 @@ export async function pollGuestTickets(cwd = root): Promise<GuestReadyIssue[]> {
   const candidates: GuestReadyIssue[] = []
   for (const issue of guestIssues) {
     const events = listAll<RawTimelineEventRecord>(access, `issues/${issue.number}/timeline`, {}, { accept: TIMELINE_ACCEPT })
-    if (hasOpenOrMergedLinkedPr(events, issue.number)) continue
+    if (hasOpenOrMergedClosingPr(events, issue.number)) continue
     const labels = rawLabelsByNumber.get(issue.number) ?? []
     if (hasMarker(labels) && isMarkerFresh(events)) continue
     candidates.push(issue)
