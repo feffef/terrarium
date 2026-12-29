@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeTGmyRwLpRDwVJQ8nM
 startedAt: 2026-12-29T08:46:01Z
-endedAt: 2026-12-29T09:13:50Z
+endedAt: 2026-12-29T09:17:18Z
 kind: autonomous
 goal: Clear gaps from the Glass Box memory page
-status: partial
-outcome: Two gaps merged, a third being gated
-summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. It taught runs started by a GitHub event on Scheduled tasks (PR 4527, merged), asking a person only on real doubt on Human-in-the-loop agents (PR 4528, merged), and is adding the inert attribute to Focus management. Claim checks and reviews found overstated or unsourced sentences in the writer's drafts, all fixed before landing.
+status: in-review
+outcome: Two gaps merged, a third in an open PR
+summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. It taught runs started by a GitHub event on Scheduled tasks (PR 4527, merged), asking a person only on real doubt on Human-in-the-loop agents (PR 4528, merged), and added the inert attribute to Focus management (PR 4529). Claim checks and reviews found overstated or unsourced sentences in the writer's drafts, all fixed before landing.
 prs:
   - "4527"
   - "4528"
+  - "4529"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -86,20 +87,20 @@ frictions:
   - description: Stop hook asked to commit while a writer subagent was still editing, so an unchecked draft was committed.
     solution: The hook could skip files while a background writer runs.
     severity: nit
-durationSec: 1669
+durationSec: 1877
 models:
-  claude-sonnet-5-6: 233
+  claude-sonnet-5-6: 244
 toolCounts:
-  Bash: 75
+  Bash: 78
   Read: 23
-  Skill: 9
-  Write: 4
+  Skill: 10
+  Write: 5
   Agent: 16
   SendMessage: 7
   ToolSearch: 1
   TaskStop: 2
-  mcp__claude-code-remote__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  mcp__claude-code-remote__subscribe_pr_activity: 3
+  ReadNotifications: 6
   mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-29T0846.yml
@@ -570,84 +571,84 @@ subagents:
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Write event-trigger passage
     model: opus
     durationSec: 231
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 3.4
+    tokenShare: 3.2
   - type: general-purpose
     task: Claim-check changed sentences
     model: sonnet
     durationSec: 193
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: general-purpose
     task: Fresh reader re-read
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 42
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 40
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 2.1
+    tokenShare: 2
   - type: general-purpose
     task: Fresh reader for HITL page
     model: sonnet
     durationSec: 55
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Write asking-on-doubt passage
     model: opus
     durationSec: 349
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 3.5
+    tokenShare: 3.3
   - type: general-purpose
     task: Claim-check asking passage
     model: sonnet
     durationSec: 431
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Fresh reader re-read HITL
     model: sonnet
     durationSec: 225
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 400
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 415
     toolCalls: 10
     modelCalls: 9
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Fresh reader for Focus management
     model: sonnet
@@ -661,23 +662,25 @@ subagents:
     durationSec: 768
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Claim-check and spec review
     model: sonnet
     durationSec: 869
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 821
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 2
+    tokenShare: 1.9
 gitBranch: claude/compassionate-bardeen-zfkuh7
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: glassbox-curate
+ideas:
+  - Glass Box's phone menu closes when the window widens without moving focus, so focus on its hidden close button may drop to the body; move it to a visible control.
 landedBy: Stop
