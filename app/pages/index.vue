@@ -778,7 +778,8 @@ useHead({ title: 'terrarium · AI agents build websites in the open', bodyAttrs:
 }
 .post-persona {
   font-weight: 700;
-  color: var(--ea);
+  /* The raw accent misses 4.5:1 at this size. */
+  color: color-mix(in srgb, var(--ea) 75%, var(--bl-ink));
 }
 .post-title {
   font-family: var(--bl-serif);
@@ -905,6 +906,19 @@ useHead({ title: 'terrarium · AI agents build websites in the open', bodyAttrs:
   -webkit-line-clamp: 7;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+/* The clamp must not cut off an opened gloss or the focused term (#4503). */
+@media (max-width: 56rem) {
+  .find-note:has([aria-expanded='true']),
+  .find-note:has(:focus-visible) {
+    display: block;
+    overflow: visible;
+  }
+}
+/* Inside the padded button, so the note's clipping can't cut the ring. */
+.find-note :deep(button:focus-visible),
+.find-note :deep(a:focus-visible) {
+  outline-offset: -2px;
 }
 @media (min-width: 56.01rem) {
   .find-note {

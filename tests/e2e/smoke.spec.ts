@@ -18,9 +18,34 @@
 // pageerror, which the listeners assert stay empty.
 import { describe, expect, it } from 'vitest'
 import { $fetch, createPage, fetch, url } from '@nuxt/test-utils/e2e'
+import type { Locator } from 'playwright-core'
 import { attrs, entryRoutes, expectCleanHydration, expectHydrated, mermaidPageRoutes, setupL2, withRendered } from '../support/e2e.ts'
 import { SITES } from '../../app/utils/sites.ts'
 import { CONDITION_GRADES } from '../../layers/midden/app/utils/condition.ts'
+
+// WCAG contrast of each matched element's text. Colours are composited on a
+// canvas, which reads any CSS colour syntax.
+function contrastRatios(locator: Locator) {
+  return locator.evaluateAll((els) => els.map((el) => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+    const backgrounds = []
+    for (let n: Element | null = el; n; n = n.parentElement) backgrounds.unshift(getComputedStyle(n).backgroundColor)
+    const paintThenLuminance = (colours: string[]) => {
+      for (const c of colours) {
+        ctx.fillStyle = c
+        ctx.fillRect(0, 0, 1, 1)
+      }
+      const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
+        const s = v / 255
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+    }
+    const back = paintThenLuminance(['#fff', ...backgrounds])
+    const front = paintThenLuminance([getComputedStyle(el).color])
+    return { text: el.textContent!.trim(), ratio: (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05) }
+  }))
+}
 
 describe('L2 smoke render', async () => {
   await setupL2()
@@ -107,7 +132,7 @@ describe('L2 smoke render', async () => {
       expect(html).toContain('<title>Not found · Commons</title>')
     })
 
-    // WCAG 1.4.3 (#4284). Colours are composited on a canvas, which reads any CSS colour syntax.
+    // WCAG 1.4.3 (#4284).
     it('keeps the shared footer’s text at 4.5:1 contrast or better in light mode', async () => {
       const page = await createPage()
       try {
@@ -118,27 +143,39 @@ describe('L2 smoke render', async () => {
           ['/', '.site-footer-build a'],
         ] as const) {
           await page.goto(url(route), { waitUntil: 'hydration' })
-          const ratios = await page.locator(selector).evaluateAll((els) => els.map((el) => {
-            const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
-            const backgrounds = []
-            for (let n: Element | null = el; n; n = n.parentElement) backgrounds.unshift(getComputedStyle(n).backgroundColor)
-            const paintThenLuminance = (colours: string[]) => {
-              for (const c of colours) {
-                ctx.fillStyle = c
-                ctx.fillRect(0, 0, 1, 1)
-              }
-              const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
-                const s = v / 255
-                return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-              })
-              return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
-            }
-            const back = paintThenLuminance(['#fff', ...backgrounds])
-            const front = paintThenLuminance([getComputedStyle(el).color])
-            return { text: el.textContent!.trim(), ratio: (Math.max(back, front) + 0.05) / (Math.min(back, front) + 0.05) }
-          }))
+          const ratios = await contrastRatios(page.locator(selector))
           expect(ratios.length, `${route}: ${selector}`).toBeGreaterThan(0)
           for (const { text, ratio } of ratios) expect(ratio, `${route}: ${text}`).toBeGreaterThanOrEqual(4.5)
+        }
+      } finally {
+        await page.close()
+      }
+    })
+
+    // WCAG 1.4.3 (#4502). The Persona and the Biome rotate daily, so every one of
+    // their accents (read off the tiles' room links) is put in today's place.
+    it('keeps the Blog and Atlas tiles’ accented text at 4.5:1 for every Persona and Biome', async () => {
+      const page = await createPage()
+      try {
+        for (const colorScheme of ['light', 'dark'] as const) {
+          await page.emulateMedia({ colorScheme })
+          await page.goto(url('/'), { waitUntil: 'hydration' })
+          for (const [tile, target, property, selector] of [
+            ['.tile--blog', '.tile--blog .post', '--ea', '.tile--blog .post-persona, .tile--blog .teaser-label'],
+            ['.tile--atlas', '.tile--atlas', '--biome-accent', '.tile--atlas .teaser-label'],
+          ] as const) {
+            const accents = await page.locator(`${tile} a.room`).evaluateAll((els) =>
+              els.map((el) => (el as HTMLElement).style.getPropertyValue('--ea')))
+            expect(accents.length, tile).toBeGreaterThan(0)
+            for (const accent of accents) {
+              await page.locator(target).evaluateAll((els, [name, value]) => {
+                for (const el of els) (el as HTMLElement).style.setProperty(name!, value!)
+              }, [property, accent])
+              const ratios = await contrastRatios(page.locator(selector))
+              expect(ratios.length, selector).toBeGreaterThan(0)
+              for (const { text, ratio } of ratios) expect(ratio, `${colorScheme} ${accent}: ${text}`).toBeGreaterThanOrEqual(4.5)
+            }
+          }
         }
       } finally {
         await page.close()
@@ -254,6 +291,29 @@ describe('L2 smoke render', async () => {
         for (const sel of ['.tagline a', '.find-more', '.find-note a', '.find-note .midden-gloss__term']) {
           for (const h of await heights(sel)) expect(h, sel).toBeGreaterThanOrEqual(24)
         }
+      } finally {
+        await page.close()
+      }
+    })
+
+    // #4503: an excerpt cut to 7 lines must not hide an open gloss or a focused term.
+    it('shows the whole Midden note on a phone while a term is focused or open', async () => {
+      const page = await createPage()
+      try {
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.goto(url('/'), { waitUntil: 'hydration' })
+        const note = page.locator('.find-note')
+        const clipped = () => note.evaluate((el) => el.scrollHeight - el.clientHeight)
+        const terms = note.locator('.midden-gloss__term')
+        // The rotating find may carry no gloss.
+        if (await terms.count() === 0) return
+        const term = terms.last()
+        await term.focus()
+        expect(await clipped()).toBeLessThanOrEqual(1)
+        expect(await term.evaluate((el) => getComputedStyle(el).outlineOffset)).toBe('-2px')
+        await term.click()
+        await term.blur()
+        expect(await clipped()).toBeLessThanOrEqual(1)
       } finally {
         await page.close()
       }
