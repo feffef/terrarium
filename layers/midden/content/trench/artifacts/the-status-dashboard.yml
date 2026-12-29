@@ -1,6 +1,6 @@
 title: the status-Tenant dashboard
 stratum: routing-excavation
-condition: lost
+condition: intact
 cause: closed-by-owner
 provenance:
   kind: commit
@@ -17,4 +17,12 @@ catalogNote: >-
   about page explaining the build. Under three hours later ADR-0008 ruled that
   status mislabelled a logbook; the Tenant became the Journal, and the
   dashboard framing was not invited along.
-assessedAt: 2026-07-16
+assessedAt: 2026-12-29
+remains:
+  - label: the landing page, as it last stood
+    url: https://github.com/feffef/terrarium/blob/0a3195362929189a71f65309a767feb2d6bc4407/tenants/status/content/current/pages/index.md
+  - label: the about page it pointed at
+    url: https://github.com/feffef/terrarium/blob/0a3195362929189a71f65309a767feb2d6bc4407/tenants/status/content/current/pages/about.md
+inscription:
+  text: The Platform's own status report and domain model (current Space).
+  source: the landing page's description frontmatter
