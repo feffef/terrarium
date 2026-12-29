@@ -1,0 +1,257 @@
+schemaVersion: 1
+session: session_013zxzeS3zG5Ki2wPH7XDsLq
+startedAt: 2026-12-29T00:15:25Z
+endedAt: 2026-12-29T00:23:30Z
+kind: autonomous
+goal: Write the Journal Digest for 2026-12-28 and archive aged-out content
+status: in-review
+outcome: Digest and archive move opened as PR 4506
+summary: Scheduled digest run, agent-initiated. Wrote the 2026-12-28 Digest, moved 1 Digest and 11 session logs to the archive, had a fresh agent fact-check it, ran code-review and the scoped gate, and opened PR 4506.
+prs:
+  - "4506"
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/audit-skills/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: digest
+    reason: (invoked as a slash command)
+frictions:
+  - description: Digest draft had four wrong or overstated claims (scope, time share, unmeasured saving, fix type); the fact-check caught them.
+    solution: Read each PR's own "not proven" and "what changes" text before summarising its effect.
+    severity: minor
+  - description: Review found the Digest summary used a project term and was unclear to an outsider.
+    solution: Reread the summary alone before committing.
+    severity: nit
+  - description: Wrote prose on how the Platform works without reading the Glass Box overview CLAUDE.md requires first.
+    solution: Have the digest Skill name the overview, or say Digests do not need it.
+    severity: nit
+  - description: list-recent-prs --diff dumped whole generated SVG lines, so a capped call flooded context and ended in an EPIPE error.
+    solution: Have list-recent-prs skip or truncate generated SVG diff lines.
+    severity: minor
+durationSec: 485
+models:
+  claude-sonnet-5-6: 54
+toolCounts:
+  Bash: 21
+  Read: 6
+  Write: 2
+  Skill: 4
+  Agent: 3
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/journal/content/current/pages/digests/2026-12-28.md
+  - layers/journal/content/archived/pages/digests/2026-12-21.md
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeNa8cJbg8qYGrQsckr.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzePU2Hr2hHw53rQqFZb.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzePzmy76Rc3GtB6EZmb.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeQS6EiXVzvDpewKVto.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeRLvDEZPaLZxpUKQCW.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeRuVmhZvsWpsu2GgZf.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeS3xX7xgFn79cKNXXa.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeSDLLCSiCzWVfRcto1.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeScBzrEXLoQih3a49a.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeSrdQvVL5cfGqUgqpD.yml
+  - layers/journal/content/archived/sessions/2026-12-21-session_013zxzeSvXp1sJtLMEqqLnW2.yml
+  - layers/journal/content/current/pages/digests/2026-12-21.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+rulesFollowedUp:
+  - .claude/rules/adr-0010.md
+docsReadBySubagents:
+  - .agents/skills/digest/SKILL.md
+  - .agents/skills/audit-skills/SKILL.md
+  - .agents/skills/clear-backlog/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: native
+        trigger: layers/journal/content/current/pages/digests/2026-12-28.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: docs/adr/0010-digests-derived-append-only-journal-pages.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/adr-0008.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/journal/GLOSSARY.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: steered
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says it"
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: digest says it"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+      - path: .claude/rules/adr-0010.md
+        value: duplicate
+        why: "skill: digest says it"
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0021.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: duplicate
+        why: "skill: digest names the glossary"
+      - path: .claude/rules/adr-0008.md
+        value: duplicate
+        why: "skill: digest says it"
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/pr-workflow.md
+      - path: layers/journal/GLOSSARY.md
+      - path: docs/adr/0010-digests-derived-append-only-journal-pages.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Fact-check 2026-12-28 Digest
+    model: sonnet
+    durationSec: 76
+    toolCalls: 11
+    modelCalls: 6
+    tokenShare: 22.3
+  - type: general-purpose
+    task: Standards review of Digest diff
+    model: sonnet
+    durationSec: 31
+    toolCalls: 7
+    modelCalls: 7
+    tokenShare: 11.3
+  - type: general-purpose
+    task: Spec review of Digest diff
+    model: sonnet
+    durationSec: 30
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 9.8
+gitBranch: claude/compassionate-lovelace-tzu91g
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: digest
+landedBy: Stop
