@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeS3zG5Ki2wPH7XDsLq
 startedAt: 2026-12-29T00:15:25Z
-endedAt: 2026-12-29T00:23:30Z
+endedAt: 2026-12-29T00:28:17Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-28 and archive aged-out content
-status: in-review
-outcome: Digest and archive move opened as PR 4506
-summary: Scheduled digest run, agent-initiated. Wrote the 2026-12-28 Digest, moved 1 Digest and 11 session logs to the archive, had a fresh agent fact-check it, ran code-review and the scoped gate, and opened PR 4506.
+status: completed
+outcome: The 2026-12-28 Digest and archive move merged in PR 4506; gate green
+summary: Scheduled digest run, agent-initiated. Wrote the 2026-12-28 Digest, moved 1 Digest and 11 session logs to the archive, had a fresh agent fact-check it (four claims fixed), ran code-review and the scoped gate, and merged PR 4506 on green CI.
 prs:
   - "4506"
 docsRead:
@@ -50,16 +50,22 @@ frictions:
   - description: list-recent-prs --diff dumped whole generated SVG lines, so a capped call flooded context and ended in an EPIPE error.
     solution: Have list-recent-prs skip or truncate generated SVG diff lines.
     severity: minor
-durationSec: 485
+  - description: Wrote the PR verdict body and posted it in one command; the provenance guard blocked it.
+    solution: Write the body file first, as github-integration.md says.
+    severity: nit
+durationSec: 772
 models:
-  claude-sonnet-5-6: 54
+  claude-sonnet-5-6: 72
 toolCounts:
-  Bash: 21
-  Read: 6
+  Bash: 24
+  Read: 7
   Write: 2
   Skill: 4
   Agent: 3
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 3
+  ToolSearch: 1
+  mcp__github__unsubscribe_pr_activity: 1
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-28.md
   - layers/journal/content/archived/pages/digests/2026-12-21.md
@@ -235,21 +241,21 @@ subagents:
     durationSec: 76
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 22.3
+    tokenShare: 18.2
   - type: general-purpose
     task: Standards review of Digest diff
     model: sonnet
     durationSec: 31
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 11.3
+    tokenShare: 9.2
   - type: general-purpose
     task: Spec review of Digest diff
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 9.8
+    tokenShare: 8
 gitBranch: claude/compassionate-lovelace-tzu91g
 entrypoint: remote_trigger
 cliVersion: 2.1.358
