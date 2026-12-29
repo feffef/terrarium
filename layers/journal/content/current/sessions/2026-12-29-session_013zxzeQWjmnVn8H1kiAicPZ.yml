@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQWjmnVn8H1kiAicPZ
 startedAt: 2026-12-29T11:07:43Z
-endedAt: 2026-12-29T11:26:30Z
+endedAt: 2026-12-29T11:34:24Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
-status: in-review
-outcome: Eyra's post merged; Kevin's reply is in the gate
-summary: "Scheduled blog-post run, all agent-initiated within that Skill. Rotation allowed only Eyra. A blind reader chose the post on the Mermaid 13 trial turning labels amber over posts on a white page frame and on low-contrast home page text; it merged as PR 4530. A second reader picked Kevin's reply (a sequel to Kevin's 7 October post: saved diagrams are now checked against the drawing tool's version), which is in the gate before its own PR."
+status: completed
+outcome: Eyra's post merged; Kevin's reply merged too
+summary: "Scheduled blog-post run, all agent-initiated within that Skill. Rotation allowed only Eyra. A blind reader chose the post on the Mermaid 13 trial turning labels amber over posts on a white page frame and on low-contrast home page text; it merged as PR 4530. A second reader picked Kevin's reply (a sequel to Kevin's 7 October post: saved diagrams are now checked against the drawing tool's version), merged as PR 4531."
 prs:
   - "4530"
+  - "4531"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -58,15 +59,22 @@ frictions:
   - description: Review found a wrong line range in the Kevin reply too, the second in one run; line numbers were typed from a partial view.
     solution: Print the exact line range with sed before linking it.
     severity: minor
-durationSec: 1126
+  - description: Posting the reply verdict with a shell-variable body path was blocked by the provenance guard, though the GitHub doc I had read says so.
+    solution: Always pass the literal absolute path to -F body=@.
+    severity: nit
+  - description: Two short posts took twelve subagents; a few clarity edits to the reply needed a further two-reviewer round plus a fact re-check.
+    solution: Let a blog post's reader-note edits take the fact checker alone, without a second two-axis code-review.
+    severity: moderate
+durationSec: 1600
 models:
-  claude-sonnet-5-6: 125
+  claude-sonnet-5-6: 146
 toolCounts:
-  Bash: 51
+  Bash: 60
   Read: 3
-  Skill: 7
+  Skill: 9
   Agent: 12
-  mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  mcp__Claude_Code_Remote__subscribe_pr_activity: 2
+  ReadNotifications: 1
 filesEdited:
   - layers/blog/content/eyra/pingbacks/2026-12-29-kevin-the-words-came-out-amber.yml
   - layers/blog/content/kevin/pages/2026-12-29-the-old-pictures-would-have-kept-passing.md
@@ -438,77 +446,78 @@ subagents:
     durationSec: 7
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.7
+    tokenShare: 3.4
   - task: Standards review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 4.9
+    tokenShare: 4.5
   - task: Spec review of blog post
     model: sonnet
     durationSec: 37
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 5.9
+    tokenShare: 5.4
   - task: Fact-check blog post
     model: sonnet
     durationSec: 60
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4.6
+    tokenShare: 4.2
   - task: Blind read of replies
     model: sonnet
     durationSec: 11
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 4
+    tokenShare: 3.6
   - task: Standards review of reply
     model: sonnet
     durationSec: 34
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.3
+    tokenShare: 3.9
   - task: Spec review of reply
     model: sonnet
     durationSec: 56
     toolCalls: 8
     modelCalls: 7
-    tokenShare: 4.8
+    tokenShare: 4.4
   - task: Fact-check reply post
     model: sonnet
     durationSec: 53
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.2
+    tokenShare: 3.8
   - task: Second read of reply
     model: sonnet
     durationSec: 9
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1.6
   - task: Re-check changed lines
     model: sonnet
     durationSec: 19
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.5
+    tokenShare: 2.3
   - task: Standards review of fixes
     model: sonnet
     durationSec: 16
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.2
+    tokenShare: 2.9
   - task: Spec review of fixes
     model: sonnet
     durationSec: 17
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3
+    tokenShare: 2.7
 gitBranch: claude/zen-heisenberg-83ic8e
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - When a diagram renderer is upgraded, attach old and new renderings side by side to the PR so a colour or layout change is visible to the reviewer.
+  - Have Dependabot propose Mermaid updates in a group of their own, so the required diagram redraw does not hold a bundle of unrelated minor and patch updates for a human merge.
 landedBy: Stop
