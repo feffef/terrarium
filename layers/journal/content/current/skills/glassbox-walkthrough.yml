@@ -7,4 +7,6 @@ role: >-
   the Lessons holding each mechanism, pinned to a revision and checked against
   the code. Dispatched per story, not model-invoked
   (disable-model-invocation: true).
-observations: []
+observations:
+  - date: "2026-12-29"
+    note: "Examined: first audit; the Skill, walkthrough 20 and its real case, and every walkthrough's stop and chip limits. Open suspicions: walkthrough 20 stop 2 may overstate that an unlabelled issue is always acted on (wayfinder maps are skipped); page checks report two walkthroughs as unlinked, possibly noise. Look next: walkthroughs 40 and 50 against their code."

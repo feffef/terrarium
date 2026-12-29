@@ -22,5 +22,5 @@ auditSummary:
     Its audits land on time, and many of the problems it files get fixed. Some
     published claims were never checked against their source.
 observations:
-  - date: "2026-12-28"
-    note: "Examined: runs through 2026-12-27, plus run comments on issue #4498. Open suspicions: published notes and summaries carry subagent claims nobody checked against sources, sometimes without saying so (session_013zxzeSKf5TcY4sGMriTZMm, session_013zxzeNhgYPzbppfcBdvRnG, session_013zxzeS8Gix2sZtARujaFXD). Rulings: the owner wants lower cost first, more autonomy to find defects, and the same run frequency, and waived the Prune Trial (#4498); the audit no longer has to state why it leaves a repeat unfiled (owner, 2026-12-28). Look next: re-derive published counts and causes by another method, reading the script that fills any log field relied on."
+  - date: "2026-12-29"
+    note: "Examined: the previous run and this first run under the rewrite (#4500). Open suspicions: earlier notes published subagent claims nobody checked against sources (session_013zxzeSKf5TcY4sGMriTZMm, session_013zxzeNhgYPzbppfcBdvRnG, session_013zxzeS8Gix2sZtARujaFXD); several entries here still rest on subagent reports. Rulings: the owner wants lower cost first, more autonomy to find defects and the same run frequency, and waived the Prune Trial; cost and fix rate are judged after seven daily runs (#4498); the audit need not state why it leaves a repeat unfiled (owner, 2026-12-28). Look next: this run's cost against the 10 USD goal; what became of #4507 to #4510."

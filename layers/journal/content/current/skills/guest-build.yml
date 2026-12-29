@@ -8,4 +8,6 @@ role: >-
   composing `frictions-to-fixes`'s dispatch-and-review machinery. Essential
   while the pipeline runs, only in the owner's bounded demo windows, so
   rarely used.
-observations: []
+observations:
+  - date: "2026-12-29"
+    note: "Examined: first audit; the Skill, poll-guest-tickets.ts and ADR-0023; no open guest items. Filed #4509 (a mere PR mention makes the poller skip a story). Open suspicion: step 3's review on a different model may be impossible for some orchestrator models. Look next: the next real pipeline window."
