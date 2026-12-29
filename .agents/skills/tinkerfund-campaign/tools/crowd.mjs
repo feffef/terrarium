@@ -20,7 +20,9 @@ for (const file of process.argv.slice(2)) {
   if (c.backers === 0 && c.pledged > 0) problems.push('pledged without Backers')
   for (const r of c.rewards) if (r.stock !== undefined && r.claimed > r.stock) problems.push(`${r.id}: claimed > stock`)
   for (const s of c.stretchGoals ?? []) if (s.amount <= c.goal) problems.push(`stretch goal ${s.id} is not above the goal`)
-  const pct = Math.round((c.pledged / c.goal) * 100)
+  // Copied from deriveCampaignStatus (status.ts, which plain node can't load),
+  // so this prints the percentage the page shows.
+  const pct = Math.floor((c.pledged / c.goal) * 100)
   console.log(`${c.registry} ${file.split('/').pop()}  ${pct}% funded  launch ${c.launch} → end ${c.end}  ${problems.length ? 'PROBLEMS: ' + problems.join('; ') : 'ok'}`)
   failed ||= problems.length > 0
 }
