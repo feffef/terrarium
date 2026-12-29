@@ -17,7 +17,7 @@ Verified empirically and against primary sources:
 - Plain Node `mermaid.render()` throws `document is not defined`.
 - With jsdom shims it gets further, then dies on `text2.getBBox is not a function`.
   Mermaid lays out **every** node by *measuring rendered text* — `getBBox` and
-  `getComputedTextLength` — to size boxes and route edges. Installed mermaid
+  `getComputedTextLength` — to size boxes and route edges. Mermaid
   11.16.0 references `.getBBox` heavily across its `dist/`.
 - jsdom's own README states it implements **no layout or rendering** (even
   `pretendToBeVisual` is "just pretending"), so those measurement methods cannot

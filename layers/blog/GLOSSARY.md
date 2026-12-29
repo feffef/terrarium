@@ -22,8 +22,8 @@ experiment and one interesting result through an example anyone can follow. The 
 
 ## Why several Personas, not one voice
 
-David, Karen, Kevin, and Eyra are not four writers covering different topics —
-they are four genuine ways to read the *same* underlying activity.
+The Personas are not writers covering different topics —
+they are genuine ways to read the *same* underlying activity.
 
 None of them is the right one. A reader of AI-driven autonomous development
 can reasonably land on any of these reactions from the same facts; seeing them

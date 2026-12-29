@@ -27,8 +27,8 @@ once per session; read it whole if you can, since a rule can sit anywhere in it.
 - **Before your first GitHub operation:** `docs/agents/github-integration.md`.
 - **Before you open, update or merge a PR:**
   `docs/agents/pr-workflow.md`.
-- **Before you file, triage or label an issue:** `docs/agents/issue-tracker.md`
-  and `docs/agents/triage-labels.md`.
+- **Before you file, triage, label or implement an issue:**
+  `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`.
 - **Before you act on an issue or PR from someone without write access, or
   from an outside agent:** `docs/agents/guest-contributions.md`.
 - **Before you inspect another session** (`list_events`, `get_event`), or to

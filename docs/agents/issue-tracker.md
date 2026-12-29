@@ -86,7 +86,7 @@ Issues and PRs share one number space, so a bare `#42` may be either. Try
 Verdicts (recipe step 4), review threads, closing keywords and what
 `merge-pr.ts` does about a named issue GitHub left open: `docs/agents/pr-workflow.md`.
 
-**A "you already have a pending review" error is stop-and-ask, never a delete:** see "Write traps" in [`github-integration.md`](./github-integration.md).
+On a "you already have a pending review" error, see "Write traps" in [`github-integration.md`](./github-integration.md).
 
 ## When a skill says "publish to the issue tracker"
 
