@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Asking a person only where the pick is in real doubt, and listing the other picks for one joint yes (nearest "Human-in-the-loop agents", `terrarium-practice/10.human-in-the-loop.md`).
 - Writing a skill as goals instead of steps, as `audit-skills` does (nearest "Claude Code skills", `claude-code/30.skills.md`).
 - A scheduled run that reads only what is new since its last completed run, with slack for late logs, so a missed run loses nothing (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
 
