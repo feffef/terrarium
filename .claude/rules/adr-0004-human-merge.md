@@ -25,7 +25,8 @@ paths:
 ---
 # Human-only files (ADR-0004)
 
-You just touched a Human-only file: this rule's `paths` are the list. If your
-PR changes one of them, a human merges it. Open the PR as usual and say in its
-description that it waits for a human merge; `scripts/github/merge-pr.ts` refuses to
-merge it.
+The Human-only list is the `paths` frontmatter of
+`.claude/rules/adr-0004-human-merge.md`; not every file you just read is on it.
+If your PR changes a listed file, a human merges it. Open the PR as usual and say
+in its description that it waits for a human merge; `scripts/github/merge-pr.ts`
+refuses to merge it.
