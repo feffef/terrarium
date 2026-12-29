@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRmAEYCxuxAf8KacMU
 startedAt: 2026-12-29T13:08:51Z
-endedAt: 2026-12-29T13:24:59Z
+endedAt: 2026-12-29T13:30:08Z
 kind: autonomous
 goal: Scheduled Prune Trial run
-status: in-review
-outcome: One trial judged as held; a new trial on glassbox-curate is in PR 4532
-summary: 'Agent-initiated scheduled run. The survey-brief trial was judged held: no major or blocker damage, and both related Friction rates fell. A search subagent ranked glassbox-curate first; restated "Done when" lines and a stop-excuse list were cut as a new trial. Review found two bars lost by the cut and one misleading claim; all were fixed, re-probed on Sonnet and re-reviewed.'
+status: completed
+outcome: Survey-brief trial held; new glassbox-curate trial merged in PR 4532
+summary: 'Agent-initiated scheduled run. The survey-brief trial was judged held: no major or blocker damage, and both related Friction rates fell. A search subagent ranked glassbox-curate first; restated "Done when" lines and a stop-excuse list were cut as a new trial. Review found two bars lost by the cut and one misleading claim; all were fixed, re-probed on Sonnet and re-reviewed. PR 4532 then merged.'
 prs:
   - "4532"
 docsRead:
@@ -63,16 +63,22 @@ frictions:
   - description: Review found my prune dropped the I1 and I2 completion bars and overclaimed in the trial entry; one fix round, re-probe and re-review.
     solution: Before cutting a Done-when line, check the step body states the same bar.
     severity: minor
-durationSec: 968
+  - description: After the merge, authored the completed log before re-invoking close-session; log-session refused it.
+    solution: Invoke close-session first after each merge, as the hook hint says.
+    severity: nit
+durationSec: 1277
 models:
-  claude-sonnet-5-6: 82
+  claude-sonnet-5-6: 101
 toolCounts:
-  Bash: 28
-  Skill: 5
+  Bash: 33
+  Skill: 6
   Agent: 7
   Read: 1
-  Write: 2
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  PushNotification: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/prune-trials/2026-12-29-glassbox-curate-done-when.yml
   - .agents/skills/glassbox-curate/SKILL.md
@@ -319,45 +325,45 @@ subagents:
     durationSec: 181
     toolCalls: 24
     modelCalls: 11
-    tokenShare: 21.8
+    tokenShare: 19.5
   - type: general-purpose
     task: Probe pruned curate Skill
     model: sonnet
     durationSec: 19
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.9
+    tokenShare: 2.6
   - type: general-purpose
     task: Standards review of prune diff
     durationSec: 27
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 6.4
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of prune diff
     durationSec: 69
     toolCalls: 13
     modelCalls: 8
-    tokenShare: 9.2
+    tokenShare: 8.3
   - type: general-purpose
     task: Re-probe pruned curate Skill
     model: sonnet
     durationSec: 14
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of follow-up
     durationSec: 20
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4.4
+    tokenShare: 3.9
   - type: general-purpose
     task: Spec review of follow-up
     durationSec: 21
     toolCalls: 8
     modelCalls: 4
-    tokenShare: 4.8
+    tokenShare: 4.3
 gitBranch: claude/practical-rubin-6zn5zc
 entrypoint: remote_trigger
 cliVersion: 2.1.358
