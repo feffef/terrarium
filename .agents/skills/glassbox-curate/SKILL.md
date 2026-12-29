@@ -23,8 +23,6 @@ it found.
 
 ## Pick the mode
 
-The only thing that decides the mode is whether the invocation has an argument.
-
 - **No argument: Loop.** You decide everything and ask nothing, whoever
   started you. Do step 1 once, then steps 2 to 8 per run; step 8 decides
   whether another run starts. Run entry `mode`: `autonomous`.
@@ -96,9 +94,6 @@ Then read each guide index file the orientation names whole, one Read per file.
 Never skip or shorten the index read: the whole guide must be in view to decide
 what to link.
 
-**Done when** you know the open PRs and the memory page's items, and, unless
-there was nothing to pick, every file above is read in full.
-
 ### 2. Choose the focus (Loop only)
 
 1. **Your open PRs.** Do *Merging your PRs*.
@@ -116,23 +111,21 @@ there was nothing to pick, every file above is read in full.
    notes*; *Soft decisions* and *Waiting for owner decision* are not items.
 
    Within a group, take the first item. Skip one that carries a line saying an
-   earlier run failed on it. Take one that needs a new Lesson (rule 6 leaves
-   its PR for the owner); one rule 6 doesn't let you write is a question for
-   the owner. Check the item still stands: grep the guide for its key terms and
-   read where they appear. If it no longer stands, doesn't suit a guide page (a
-   Skill-detail gap, say), or only a question for the owner is left, note it
-   and take the next; step 7 deletes or moves it.
+   earlier run failed on it. Take one that needs a new Lesson; one rule 6
+   doesn't let you write is a question for the owner. Check the item still
+   stands: grep the guide for its key terms and read where they appear. If it
+   no longer stands, doesn't suit a guide page (a Skill-detail gap, say), or
+   only a question for the owner is left, note it and take the next; step 7
+   deletes or moves it.
 3. **Nothing to pick.** If items are left but open PRs block all of them, and
    one of those PRs is yours with checks still running or is a
    `glassbox-update` PR (it touches every page), subscribe to its activity and
-   end your turn: this is a pause, not a stop. Its activity wakes you; start
+   end your turn. This is a pause, not a stop: when its activity wakes you, start
    this step again. Otherwise stop (step 8) and say in your final message which
    items are left and which PR blocks each. If items left only wait for an
    owner answer, first move them to *Waiting for owner decision* in a small PR
    from a fresh branch (never straight to `main`), reading step 1's three
    `docs/agents/` docs before you start it, then stop.
-
-**Done when** you hold one focus.
 
 ### 3. Start the run and read
 
@@ -195,8 +188,6 @@ whether a practice is recorded), build the option you recommend and put the
 question in the PR body, with each move or retitle and its effect on URLs and
 links.
 
-**Done when** every changed sentence was written by the writer with its source.
-
 ### 6. Check
 
 1. A separate sonnet claim checker checks every changed sentence against its
@@ -250,17 +241,12 @@ After a run ends, go to step 2 at once, without waiting for CI or a merge.
 
 Stop only when step 2 finds nothing to pick, or 30 minutes have passed
 (`date -u +%s` now minus the value you noted in step 1). Nothing else is a
-reason: not a PR waiting for CI or the owner, a finished `close-session`, a
-done-looking memory page, a full context or a compaction, or a belief that the
-next scheduled run will do it.
+reason.
 
 **To stop:** do *Merging your PRs* until none of your PRs has checks still
 running (between passes, end your turn; the PR's activity wakes you). Then
 invoke `close-session`, and in your final message say why you stopped and
 name each PR left open.
-
-**Done when** you have started step 2 again, or stopped for one of the two
-reasons above.
 
 ## Merging your PRs
 
@@ -276,35 +262,24 @@ Go through each PR you opened in this session that is still open:
   its branch, resolve it and push.
 - **Checks still running:** leave it for the next pass.
 
-**Done when** each of your PRs is merged, left for a human merge, or has its
-checks still running.
-
 ## Instruction steps
 
 ### I1. Research
 
 Read the guide pages the instruction touches (find them in the guide index
 files), the repo sources behind them, and, for a third-party tool, its official
-docs.
-
-**Done when** you can name every page the instruction affects and what its
-sources say.
+docs, until you can name every page the instruction affects.
 
 ### I2. Grill
 
 Run the `grilling` Skill with the person. Ask until you understand exactly what
 they want, then outline what this session will do: the changes and the PRs. Ask
-them to confirm the outline.
-
-**Done when** the person has confirmed the outline.
+them to confirm the outline, and change nothing until they do.
 
 ### I3. Finish
 
 After the last PR of the outline, do step 8's **To stop** and report what
 landed and what is left open. A later instruction starts again at I1.
-
-**Done when** each of your PRs is merged or named as left open, and
-`close-session` has run.
 
 ## Lenses
 
