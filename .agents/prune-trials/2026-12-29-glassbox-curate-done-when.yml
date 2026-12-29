@@ -2,11 +2,13 @@ problem: >
   glassbox-curate runs skip reads and steps (ledger
   glassbox-curate-steps-skipped and glassbox-curate-read-first-skipped) while
   the Skill restates its steps in "Done when" lines and lists excuses for not
-  stopping. Cut eight restating "Done when" lines, the stop-excuse list and two
-  asides; kept every rule and the "Done when" of steps 3, 4, 6 and 7, where runs
-  have skipped work. Chosen after the criterion-1 search subagent this run
-  (instruction corpus in part, guard records, tracker issue bodies in part,
-  Friction Ledger) ranked it first. SKILL.md: 3 lines added, 29 removed.
+  stopping. Cut eight "Done when" lines, the stop-excuse list and two asides;
+  the bars of I1 and I2 moved into their steps. Kept the "Done when" of steps 3,
+  4, 6 and 7. Runs have also skipped the writer (step 5) and ended the loop
+  early (step 8), whose lines were cut because the step text states the rule.
+  Chosen after the criterion-1 search subagent this run (instruction corpus in
+  part, guard records, tracker issue bodies in part, Friction Ledger) ranked it
+  first. SKILL.md: 10 lines added, 35 removed.
 territory:
   paths:
     - .agents/skills/glassbox-curate/SKILL.md

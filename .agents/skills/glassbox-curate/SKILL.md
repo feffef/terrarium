@@ -111,11 +111,12 @@ what to link.
    notes*; *Soft decisions* and *Waiting for owner decision* are not items.
 
    Within a group, take the first item. Skip one that carries a line saying an
-   earlier run failed on it. Take one that needs a new Lesson; one rule 6 doesn't let you write is a question for
-   the owner. Check the item still stands: grep the guide for its key terms and
-   read where they appear. If it no longer stands, doesn't suit a guide page (a
-   Skill-detail gap, say), or only a question for the owner is left, note it
-   and take the next; step 7 deletes or moves it.
+   earlier run failed on it. Take one that needs a new Lesson; one rule 6
+   doesn't let you write is a question for the owner. Check the item still
+   stands: grep the guide for its key terms and read where they appear. If it
+   no longer stands, doesn't suit a guide page (a Skill-detail gap, say), or
+   only a question for the owner is left, note it and take the next; step 7
+   deletes or moves it.
 3. **Nothing to pick.** If items are left but open PRs block all of them, and
    one of those PRs is yours with checks still running or is a
    `glassbox-update` PR (it touches every page), subscribe to its activity and
@@ -267,13 +268,13 @@ Go through each PR you opened in this session that is still open:
 
 Read the guide pages the instruction touches (find them in the guide index
 files), the repo sources behind them, and, for a third-party tool, its official
-docs.
+docs, until you can name every page the instruction affects.
 
 ### I2. Grill
 
 Run the `grilling` Skill with the person. Ask until you understand exactly what
 they want, then outline what this session will do: the changes and the PRs. Ask
-them to confirm the outline.
+them to confirm the outline, and change nothing until they do.
 
 ### I3. Finish
 
