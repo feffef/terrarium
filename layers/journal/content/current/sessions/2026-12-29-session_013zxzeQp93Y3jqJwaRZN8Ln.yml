@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQp93Y3jqJwaRZN8Ln
 startedAt: 2026-12-29T04:02:45Z
-endedAt: 2026-12-29T04:23:16Z
+endedAt: 2026-12-29T07:19:53Z
 kind: autonomous
 goal: Daily docs audit
-status: in-review
-outcome: "Sweep PR #4517 merged; ADR fixes in #4518 wait for a human merge"
-summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers and two checkers gave 9 CONFIRMED, 3 CONFIRMED-BUT and 1 WRONG. The sweep PR (#4517, seven doc and Skill fixes) merged on green. Five ADR wording fixes are in #4518 for a human to merge; no decision changes. Not applied: moving GLOSSARY.md's \"The repo cannot read a Routine's trigger ... ask the owner\" to CLAUDE.md (WRONG: PR #3182 places it in the glossary); two \"scheduled\" wordings in layers/journal/tenant.config.ts and the Journal index page (unchecked: code and UI copy, outside what the audit edits). No issues filed."
+status: completed
+outcome: "All twelve confirmed doc fixes are merged (#4517, and #4518 by a human)"
+summary: "Scheduled audit-docs run, all agent-initiated. Three reviewers and two checkers gave 9 CONFIRMED, 3 CONFIRMED-BUT and 1 WRONG. The sweep PR (#4517, seven doc and Skill fixes) merged on green. Five ADR wording fixes went to #4518, which a human merged; no decision changed. Not applied: moving GLOSSARY.md's \"The repo cannot read a Routine's trigger ... ask the owner\" to CLAUDE.md (WRONG: PR #3182 places it in the glossary); two \"scheduled\" wordings in layers/journal/tenant.config.ts and the Journal index page (unchecked: code and UI copy, outside what the audit edits). No issues filed."
 prs:
   - "4517"
   - "4518"
@@ -185,14 +185,17 @@ frictions:
   - description: Editing a docs/research note for audit-docs forced a full ADR-0027 read (.claude/rules/adr-0027.md paths).
     solution: Drop docs/research/** from that rule's paths.
     severity: nit
-durationSec: 1231
+  - description: Piped log-session.ts output through grep, which the log-session Skill forbids because refusals print there.
+    solution: Run it unfiltered; the call succeeded, so nothing was lost.
+    severity: nit
+durationSec: 11828
 models:
-  claude-sonnet-5-6: 139
+  claude-sonnet-5-6: 160
 toolCounts:
-  Bash: 46
-  Skill: 6
+  Bash: 51
+  Skill: 7
   Agent: 9
-  ReadNotifications: 4
+  ReadNotifications: 9
   Edit: 1
   SendMessage: 1
   ToolSearch: 1
@@ -768,47 +771,47 @@ subagents:
     durationSec: 127
     toolCalls: 31
     modelCalls: 16
-    tokenShare: 11.3
+    tokenShare: 9.6
   - task: "Docs audit: single-home lens"
     durationSec: 167
     toolCalls: 37
     modelCalls: 14
-    tokenShare: 15.7
+    tokenShare: 13.4
   - task: "Docs audit: coherence lens"
     durationSec: 208
     toolCalls: 48
     modelCalls: 18
-    tokenShare: 17.3
+    tokenShare: 14.8
   - task: Fact-check pool A and B
     durationSec: 237
     toolCalls: 17
     modelCalls: 11
-    tokenShare: 5.3
+    tokenShare: 4.6
   - task: Fact-check pool C
     durationSec: 91
     toolCalls: 12
     modelCalls: 6
-    tokenShare: 3.8
+    tokenShare: 3.2
   - task: Standards review of sweep diff
     durationSec: 33
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4
+    tokenShare: 3.4
   - task: Spec review of sweep diff
     durationSec: 46
     toolCalls: 9
     modelCalls: 7
-    tokenShare: 4
+    tokenShare: 3.4
   - task: Standards review of ADR diff
     durationSec: 321
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 4.1
+    tokenShare: 3.5
   - task: Spec review of ADR diff
     durationSec: 308
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3
+    tokenShare: 2.6
 gitBranch: claude/festive-mayer-egl4b8
 entrypoint: remote_trigger
 cliVersion: 2.1.358
