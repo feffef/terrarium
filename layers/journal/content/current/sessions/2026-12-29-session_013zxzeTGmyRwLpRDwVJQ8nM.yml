@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeTGmyRwLpRDwVJQ8nM
 startedAt: 2026-12-29T08:46:01Z
-endedAt: 2026-12-29T09:03:31Z
+endedAt: 2026-12-29T09:05:03Z
 kind: autonomous
 goal: Clear gaps from the Glass Box memory page
-status: in-review
-outcome: One gap taught in an open PR, a second being checked
-summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. Run one taught what a routine started by a GitHub event does, on the Scheduled tasks lesson (PR 4527, CI green). Run two is teaching how an agent asks a person only where the pick is in real doubt, on the Human-in-the-loop agents lesson, and is still in checking. Claim checks found several overstated sentences in the first draft of each.
+status: partial
+outcome: One gap merged, a second still being checked
+summary: Scheduled glassbox-curate run, all of it agent-initiated under that skill. Run one taught what a routine started by a GitHub event does, on the Scheduled tasks lesson (PR 4527, merged). Run two is teaching how an agent asks a person only where the pick is in real doubt, on the Human-in-the-loop agents lesson, and is still in checking. Claim checks found several overstated sentences in the first draft of each.
 prs:
   - "4527"
 docsRead:
@@ -77,16 +77,16 @@ frictions:
   - description: Stop hook asked to commit while a writer subagent was still editing, so an unchecked draft was committed.
     solution: The hook could skip files while a background writer runs.
     severity: nit
-durationSec: 1050
+durationSec: 1142
 models:
-  claude-sonnet-5-6: 144
+  claude-sonnet-5-6: 165
 toolCounts:
-  Bash: 46
+  Bash: 53
   Read: 17
-  Skill: 4
+  Skill: 6
   Write: 3
-  Agent: 10
-  SendMessage: 4
+  Agent: 12
+  SendMessage: 6
   ToolSearch: 1
   TaskStop: 1
   mcp__claude-code-remote__subscribe_pr_activity: 1
@@ -380,6 +380,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/tenant-glossary.md
         via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
     reported: []
   - by: general-purpose
     subagent: 9
@@ -394,6 +396,56 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Fresh reader for Scheduled tasks
@@ -401,70 +453,84 @@ subagents:
     durationSec: 12
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.6
   - type: general-purpose
     task: Write event-trigger passage
     model: opus
     durationSec: 231
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 6.1
+    tokenShare: 5.1
   - type: general-purpose
     task: Claim-check changed sentences
     model: sonnet
     durationSec: 193
     toolCalls: 11
     modelCalls: 11
-    tokenShare: 5.3
+    tokenShare: 4.5
   - type: general-purpose
     task: Fresh reader re-read
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.2
+    tokenShare: 1
   - type: general-purpose
     task: Standards review
     model: sonnet
     durationSec: 42
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 3.5
+    tokenShare: 3
   - type: general-purpose
     task: Spec review
     model: sonnet
     durationSec: 40
     toolCalls: 8
     modelCalls: 8
-    tokenShare: 3.9
+    tokenShare: 3.3
   - type: general-purpose
     task: Fresh reader for HITL page
     model: sonnet
     durationSec: 55
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.6
   - type: general-purpose
     task: Write asking-on-doubt passage
     model: opus
-    durationSec: 320
-    toolCalls: 14
-    modelCalls: 10
-    tokenShare: 6
+    durationSec: 349
+    toolCalls: 15
+    modelCalls: 11
+    tokenShare: 5.3
   - type: general-purpose
     task: Claim-check asking passage
     model: sonnet
-    durationSec: 252
-    toolCalls: 5
-    modelCalls: 3
-    tokenShare: 2.7
+    durationSec: 431
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 3.5
   - type: general-purpose
     task: Fresh reader re-read HITL
     model: sonnet
     durationSec: 225
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.2
+    tokenShare: 1
+  - type: general-purpose
+    task: Standards review
+    model: sonnet
+    durationSec: 400
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.1
+  - type: general-purpose
+    task: Spec review
+    model: sonnet
+    durationSec: 415
+    toolCalls: 10
+    modelCalls: 9
+    tokenShare: 3.5
 gitBranch: claude/compassionate-bardeen-zfkuh7
 entrypoint: remote_trigger
 cliVersion: 2.1.358
