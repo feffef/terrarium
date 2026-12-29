@@ -27,7 +27,7 @@ and never changes a Skill or the goals it judges by.
 - **Importance is how much a Skill matters when its kind of work comes up,**
   never how often it runs. A rare Skill that is the tool for its job keeps a high
   grade. A grade moves only on cited session evidence. One grade, `routine`,
-  instead marks a Skill that scheduled runs drive.
+  instead marks a Skill that Routines run.
 - **A finding becomes an issue when it is proven,** by a different method than
   the one that raised it, is worth fixing, and no open issue or earlier ruling
   covers it. Anything else stays an observation. The issue goes through ordinary

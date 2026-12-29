@@ -31,7 +31,7 @@ and its own commits.
 - **Landed logs stay as they are.** No other session edits a log, not even to
   fix its wording.
 - **The schema only grows.** No log is ever migrated, so every old log must
-  stay valid. A new optional field is fine at any time. A required, renamed or
+  stay valid. A new optional field needs no new version. A required, renamed or
   narrower field needs a new schema version beside the old one; a log with no
   version is version 1.
 - **The one exception to both:** a Trusted user may remove a field that few

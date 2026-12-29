@@ -3,7 +3,7 @@
 The public site runs in one container that clones `main`, builds it and serves
 the result. It checks for new commits, builds each one beside the live copy,
 and switches only when the build succeeds. So a merge to `main` runs that code
-on the server, and no push to `main` needs a new image.
+on the server, and only a change to `deploy/` needs a new image.
 
 ## Scope
 

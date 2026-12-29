@@ -62,7 +62,7 @@ A font per Tenant lets a diagram match the type of the page around it.
 ## Consequences
 
 - An environment with no Chromium cannot redraw diagrams, but can still build,
-  test and serve the site.
+  unit-test and serve the site.
 
 ## See
 

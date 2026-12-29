@@ -24,7 +24,7 @@ creates or changes content while the site runs.
   Space's collections (ADR-0006).
 - **Isolation means separate tables, not separate images.** Each collection is
   its own table, so a query for one Space cannot return another's Documents.
-  Reads across Tenants are opt-in per Collection (ADR-0025). Every image still
+  Reads across Tenants are opt-in per Collection (ADR-0025). Every build still
   holds every Space, so a site serving one Space ships the others' content too.
 
 ## Why
