@@ -1,0 +1,27 @@
+problem: >
+  harvest runs drop clusters on an earlier run's drop line or an issue title
+  instead of reading the code or the issue (ledger
+  harvest-drops-without-code-read, six runs 12-24 to 12-29, five of them after
+  #4379 reworded the rule), and skip earlier tests of step 3 (ledger
+  harvest-first-pass-shallow). Step 3 now opens with the rule, and the tests are
+  no longer run in a fixed order, since check-clusters asks a drop for the
+  failing test's line alone. SKILL.md rewritten plainly, restatements and asides
+  cut. Chosen after the criterion-1 search subagent this run (tracker issue
+  bodies and Friction Ledger in part; guard records and workflow briefs not
+  read) ranked harvest first. It left open how much the other docs/agents pages
+  and Skills hold. SKILL.md: 64 lines added, 74 removed.
+territory:
+  paths:
+    - .agents/skills/harvest/SKILL.md
+  keywords:
+    - harvest
+opened: 2026-12-30
+proven: true
+check: >
+  Damage is a major or blocker Friction where a harvest run filed a Seedling
+  that was already built, filed, rejected or held by the Ledger, filed more than
+  3, filed without the refuter or the checks, or stopped before every entry had
+  a cluster and a verdict, because a cut sentence or the test order was gone.
+  Also compare the share of sessions hitting harvest-drops-without-code-read and
+  harvest-first-pass-shallow. NOT damage: a refuter or check command catching a
+  wrong claim before filing, or a past worth or refuter drop staying dropped.
