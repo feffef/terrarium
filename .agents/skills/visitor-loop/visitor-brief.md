@@ -22,10 +22,11 @@ and `diff`.
 Rules:
 - Drive the browser with a small `playwright-core` script that opens it with
   `launchChromium()` from `scripts/lib/chromium.ts` (it adds the flags this
-  sandbox needs). Save each script under {SCRIPT_DIR} and run every command
-  from the directory you start in, since `pnpm` fails anywhere else: never
-  `cd`. Run scripts as `pnpm exec tsx {SCRIPT_DIR}/<script>` and give every
-  file they write an absolute path under {SCRATCH_DIR}.
+  sandbox needs). Write each script under {SCRIPT_DIR} with the Write tool (the
+  background guard refuses a heredoc holding `&`) and run every command from
+  the directory you start in, since `pnpm` fails anywhere else: never `cd`. Run
+  scripts as `pnpm exec tsx {SCRIPT_DIR}/<script>` and give every file they
+  write an absolute path under {SCRATCH_DIR}.
 - Use the cheapest tool that answers each question:
   - **Words and links:** read them as text. One script that walks several
     pages and saves each page's visible text and links to its own file, plus
