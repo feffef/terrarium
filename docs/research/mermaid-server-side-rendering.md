@@ -65,13 +65,10 @@ are the only literal hexes that remain, all intentional.
 render time and cannot be CSS variables (ADR-0024, Scope); only the seven
 **colour** tokens become live `var()` refs.
 
-### Arrowheads re-theme; a legacy class does not (harmless)
+### Arrowheads re-theme
 
-The actual flowchart-v2 arrow markers fill from `.marker{fill:var(--diagram-line,
-…)}`, so they re-color correctly. Mermaid also emits an unused legacy
-`.arrowheadPath{fill:#0b0b0b}` and a `.state-start{fill:#000000}` (state diagrams)
-plus black drop-shadow `flood-color`s — none referenced by the rendered
-flowchart, so their baked colours are harmless.
+Flowchart arrowheads are inline paths filled from the line colour, so they follow
+`--diagram-line`.
 
 ## Alternatives considered (all inferior here)
 
