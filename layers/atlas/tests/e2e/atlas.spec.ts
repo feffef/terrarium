@@ -115,6 +115,87 @@ describe('atlas Tenant', async () => {
     })
   })
 
+  // #4533: real touch input over CDP, so the browser itself decides what scrolls.
+  it('lets a finger scroll or pinch over the dial, and turns it on a tap or a sideways drag', async () => {
+    const page = await createPage(undefined, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+    try {
+      await page.goto(url('/t/atlas/canopy/lumina-fabulae'), { waitUntil: 'hydration' })
+      const cdp = await page.context().newCDPSession(page)
+      const dial = page.locator('[role="slider"]')
+      // A point inside the phase ring, below the hub: clear of every rim tick.
+      const below = async () => {
+        // An earlier swipe's fling may still be scrolling the page.
+        let last = -1
+        await expect.poll(async () => {
+          const was = last
+          last = await page.evaluate(() => window.scrollY)
+          return last === was
+        }, { interval: 200 }).toBe(true)
+        await dial.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        const box = (await dial.boundingBox())!
+        return { x: box.x + box.width / 2, y: box.y + box.height * 0.725 }
+      }
+      // `nudge` first moves the finger sideways, past the dial's slop but not the browser's.
+      const swipe = async (dx: number, dy: number, nudge = 0) => {
+        const from = await below()
+        const scrolled = await page.evaluate(() => window.scrollY)
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] })
+        if (nudge) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + nudge, y: from.y }] })
+        for (let i = 1; i <= 10; i++) {
+          const to = { x: from.x + nudge + (dx * i) / 10, y: from.y + (dy * i) / 10 }
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [to] })
+        }
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        return scrolled
+      }
+      const state = async () => ({ day: await dial.getAttribute('aria-valuenow'), url: page.url() })
+
+      await dial.press('End')
+      const start = await state()
+
+      const before = await swipe(0, -200)
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before)
+      expect(await state()).toEqual(start)
+
+      // A swipe that sets out sideways and then scrolls puts the needle back.
+      const beforeBent = await swipe(0, -200, 12)
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(beforeBent)
+      expect(await state()).toEqual(start)
+
+      const at = await below()
+      await page.touchscreen.tap(at.x, at.y)
+      await expect.poll(() => dial.getAttribute('aria-valuenow')).not.toBe(start.day)
+      const tapped = await state()
+      expect(tapped.url).toContain(`?day=${tapped.day}`)
+
+      const unscrolled = await swipe(100, 0)
+      await expect.poll(() => dial.getAttribute('aria-valuenow')).not.toBe(tapped.day)
+      expect(page.url()).toContain(`?day=${await dial.getAttribute('aria-valuenow')}`)
+      expect(await page.evaluate(() => window.scrollY)).toBe(unscrolled)
+
+      // A second finger's cancel (palm rejection) leaves the first one's drag alone.
+      const held = await below()
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [held] })
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: held.x + 60, y: held.y }] })
+      await dial.dispatchEvent('pointercancel', { pointerType: 'touch', isPrimary: false })
+      await expect.poll(() => page.locator('.atlas-almanac.is-scrubbing').count()).toBe(1)
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+
+      const dragged = await state()
+      const { x, y } = await below()
+      const fingers = (apart: number) => [{ x: x - apart, y, id: 1 }, { x: x + apart, y, id: 2 }]
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(20) })
+      for (let apart = 30; apart <= 120; apart += 10) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: fingers(apart) })
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+      await expect.poll(() => page.evaluate(() => window.visualViewport!.scale)).toBeGreaterThan(1)
+      expect(await state()).toEqual(dragged)
+    } finally {
+      await page.close()
+    }
+  })
+
   // issue #342: a prose-text check passes on an unclosed
   // `::almanac`/`::phase-note`/`::sighting` block, which still carries its text
   // once MDC degrades it to plain paragraphs — no console error either way. Assert

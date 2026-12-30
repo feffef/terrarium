@@ -225,11 +225,35 @@ export function specimenByCommonName(
   return { slug: specimenSlugOf(d.path), binomial: toSpecimenView(d).binomial, commonName: d.commonName! }
 }
 
-/** A specimen's primary signature color, or the biome accent fallback — the
- *  color a food-web/relations-web strand or sigrule borrows from its node.
- *  Shared so a specimen's strand color can't drift between the two diagrams. */
+/** Percentage of a signature color that dark mode keeps when inking it: all of it,
+ *  else the most (in steps of 5) that reaches 3.2:1 on the Floor's paper. The two
+ *  colors are theme.css's dark `--atlas-paper` (Floor) and `--atlas-ink`;
+ *  atlas-contrast.spec.ts checks every Specimen against the real ones. Light mode
+ *  overrides it with `--atlas-sig-keep`. */
+function signatureDarkKeep(hex: string): number {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+  const luminance = (c: number[]) =>
+    c.map((v) => v / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i]!, 0)
+  const paper = luminance(rgb('#191510'))
+  const ink = rgb('#e9e2cf')
+  for (let keep = 100; keep > 0; keep -= 5) {
+    const mixed = rgb(hex).map((v, i) => (v * keep + ink[i]! * (100 - keep)) / 100)
+    if ((luminance(mixed) + 0.05) / (paper + 0.05) >= 3.2) return keep
+  }
+  return 0
+}
+
+/** A specimen's primary signature color, inked until it reads on the page, or the
+ *  biome accent fallback — the color a food-web/relations-web strand or sigrule
+ *  borrows from its node. Shared so a specimen's strand color can't drift between
+ *  the two diagrams. */
 export function specimenAccent(s: SpecimenView | undefined): string {
-  return s?.signature?.colors?.[0]?.hex || 'var(--biome-accent)'
+  const hex = s?.signature?.colors?.[0]?.hex
+  return hex
+    ? `color-mix(in srgb, ${hex} var(--atlas-sig-keep, ${signatureDarkKeep(hex)}%), var(--atlas-ink))`
+    : 'var(--biome-accent)'
 }
 
 /** Inline CSS custom properties for a specimen's color signature — `--sig-1..3`,
@@ -239,6 +263,7 @@ export function signatureVars(colors: SignatureColor[] | undefined): Record<stri
   const vars: Record<string, string> = {}
   ;(colors ?? []).slice(0, 3).forEach((c, i) => {
     vars[`--sig-${i + 1}`] = c.hex
+    if (i === 0) vars['--sig-1-keep'] = `${signatureDarkKeep(c.hex)}%`
   })
   return vars
 }

@@ -192,24 +192,60 @@ function pointerAngle(e: PointerEvent): number {
   return (Math.atan2(dx, -dy) * 180) / Math.PI
 }
 
-function onPointerDown(e: PointerEvent) {
-  if (!svgEl.value || (e.pointerType === 'mouse' && e.button !== 0)) return
-  svgEl.value.setPointerCapture(e.pointerId)
+// A finger may be starting a page scroll or a pinch, so it changes nothing until
+// it lifts (a tap) or drags sideways (#4533).
+let pendingPress: { x: number; y: number } | null = null
+let dayBeforeScrub = 0
+const TOUCH_SLOP = 10 // px of jitter that still counts as a tap
+
+function startScrub(e: PointerEvent) {
+  dayBeforeScrub = day.value
+  svgEl.value!.setPointerCapture(e.pointerId)
   scrubbing.value = true
   moved = false
   downAngle = pointerAngle(e)
   dragAngle = unwrapAngle(displayAngle.value, downAngle)
   setDay(angleToDay(dragAngle))
+}
+function onPointerDown(e: PointerEvent) {
+  if (!svgEl.value || (e.pointerType === 'mouse' && e.button !== 0)) return
   e.preventDefault()
+  if (e.pointerType === 'mouse') return startScrub(e)
+  // A second finger means a pinch, not a tap.
+  pendingPress = e.isPrimary ? { x: e.clientX, y: e.clientY } : null
 }
 function onPointerMove(e: PointerEvent) {
+  if (!e.isPrimary) return
+  if (pendingPress) {
+    const dx = Math.abs(e.clientX - pendingPress.x)
+    const dy = Math.abs(e.clientY - pendingPress.y)
+    if (Math.hypot(dx, dy) <= TOUCH_SLOP) return
+    pendingPress = null
+    if (dx <= dy) return
+    startScrub(e)
+    moved = true
+  }
   if (!scrubbing.value) return
   const a = pointerAngle(e)
   if (Math.abs(unwrapAngle(downAngle, a) - downAngle) > 3) moved = true
   dragAngle = unwrapAngle(dragAngle, a)
   setDay(angleToDay(dragAngle))
 }
+function onPointerCancel(e: PointerEvent) {
+  if (!e.isPrimary) return
+  pendingPress = null
+  if (e.pointerType === 'mouse') return endScrub(e)
+  if (!scrubbing.value) return
+  // The browser took the gesture for a scroll or pinch after the needle had moved.
+  scrubbing.value = false
+  setDay(dayBeforeScrub)
+}
 function endScrub(e: PointerEvent) {
+  if (!e.isPrimary) return
+  if (pendingPress) {
+    pendingPress = null
+    startScrub(e)
+  }
   if (!scrubbing.value) return
   scrubbing.value = false
   // A lifted touch pointer no longer exists — release only what is still held.
@@ -302,7 +338,7 @@ function commitDayToUrl() {
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="endScrub"
-      @pointercancel="endScrub"
+      @pointercancel="onPointerCancel"
       @keydown="onKeydown"
     >
       <!-- NOTE: every dynamic geometry binding below uses the `.attr` modifier.
