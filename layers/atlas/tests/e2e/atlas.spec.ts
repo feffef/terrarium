@@ -124,6 +124,13 @@ describe('atlas Tenant', async () => {
       const dial = page.locator('[role="slider"]')
       // A point inside the phase ring, below the hub: clear of every rim tick.
       const below = async () => {
+        // An earlier swipe's fling may still be scrolling the page.
+        let last = -1
+        await expect.poll(async () => {
+          const was = last
+          last = await page.evaluate(() => window.scrollY)
+          return last === was
+        }, { interval: 200 }).toBe(true)
         await dial.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
         const box = (await dial.boundingBox())!
         return { x: box.x + box.width / 2, y: box.y + box.height * 0.725 }
@@ -165,6 +172,14 @@ describe('atlas Tenant', async () => {
       await expect.poll(() => dial.getAttribute('aria-valuenow')).not.toBe(tapped.day)
       expect(page.url()).toContain(`?day=${await dial.getAttribute('aria-valuenow')}`)
       expect(await page.evaluate(() => window.scrollY)).toBe(unscrolled)
+
+      // A second finger's cancel (palm rejection) leaves the first one's drag alone.
+      const held = await below()
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [held] })
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: held.x + 60, y: held.y }] })
+      await dial.dispatchEvent('pointercancel', { pointerType: 'touch', isPrimary: false })
+      await expect.poll(() => page.locator('.atlas-almanac.is-scrubbing').count()).toBe(1)
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
 
       const dragged = await state()
       const { x, y } = await below()

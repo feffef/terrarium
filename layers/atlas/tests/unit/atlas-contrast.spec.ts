@@ -86,6 +86,12 @@ describe('theme.css', () => {
     expect(css).toMatch(/--atlas-ground:\s*color-mix\(in srgb, var\(--biome-tint\) var\(--biome-tint-amount\), var\(--atlas-paper\)\)/)
   })
 
+  it('still holds the dark paper and ink that atlas.ts measures against', () => {
+    const ts = readFileSync(new URL('../../app/utils/atlas.ts', import.meta.url), 'utf8')
+    expect(ts).toContain(`rgb('${scope('.atlas--floor', 'dark')['--atlas-paper']}')`)
+    expect(ts).toContain(`rgb('${scope(':root', 'dark')['--atlas-ink']}')`)
+  })
+
   it('still inks a signature as drawn() and specimenAccent() assume', () => {
     expect(css).toContain('--sig-1-ink: color-mix(in srgb, var(--sig-1) var(--atlas-sig-keep, var(--sig-1-keep, 100%)), var(--atlas-ink));')
     const colors = [{ name: 'a', hex: '#123456' }]

@@ -194,7 +194,7 @@ function pointerAngle(e: PointerEvent): number {
 
 // A finger may be starting a page scroll or a pinch, so it changes nothing until
 // it lifts (a tap) or drags sideways (#4533).
-let touch: { x: number; y: number } | null = null
+let pendingPress: { x: number; y: number } | null = null
 let dayBeforeScrub = 0
 const TOUCH_SLOP = 10 // px of jitter that still counts as a tap
 
@@ -212,15 +212,15 @@ function onPointerDown(e: PointerEvent) {
   e.preventDefault()
   if (e.pointerType === 'mouse') return startScrub(e)
   // A second finger means a pinch, not a tap.
-  touch = e.isPrimary ? { x: e.clientX, y: e.clientY } : null
+  pendingPress = e.isPrimary ? { x: e.clientX, y: e.clientY } : null
 }
 function onPointerMove(e: PointerEvent) {
   if (!e.isPrimary) return
-  if (touch) {
-    const dx = Math.abs(e.clientX - touch.x)
-    const dy = Math.abs(e.clientY - touch.y)
+  if (pendingPress) {
+    const dx = Math.abs(e.clientX - pendingPress.x)
+    const dy = Math.abs(e.clientY - pendingPress.y)
     if (Math.hypot(dx, dy) <= TOUCH_SLOP) return
-    touch = null
+    pendingPress = null
     if (dx <= dy) return
     startScrub(e)
     moved = true
@@ -232,19 +232,18 @@ function onPointerMove(e: PointerEvent) {
   setDay(angleToDay(dragAngle))
 }
 function onPointerCancel(e: PointerEvent) {
-  touch = null
+  if (!e.isPrimary) return
+  pendingPress = null
+  if (e.pointerType === 'mouse') return endScrub(e)
+  if (!scrubbing.value) return
   // The browser took the gesture for a scroll or pinch after the needle had moved.
-  if (scrubbing.value && e.pointerType !== 'mouse') {
-    scrubbing.value = false
-    setDay(dayBeforeScrub)
-    return
-  }
-  endScrub(e)
+  scrubbing.value = false
+  setDay(dayBeforeScrub)
 }
 function endScrub(e: PointerEvent) {
   if (!e.isPrimary) return
-  if (touch) {
-    touch = null
+  if (pendingPress) {
+    pendingPress = null
     startScrub(e)
   }
   if (!scrubbing.value) return
