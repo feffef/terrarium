@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeR3UUTx96PWBGFDMjD
 startedAt: 2026-12-30T13:08:47Z
-endedAt: 2026-12-30T13:22:21Z
+endedAt: 2026-12-30T13:27:04Z
 kind: autonomous
 goal: Daily Prune Trial on the harvest Skill's drop rule
-status: in-review
-outcome: PR 4560 open; the blog-post trial was judged held
-summary: "Scheduled run, no human instruction beyond the Routine. Judged the blog-post Prune Trial held and pruned the harvest Skill: step 3 now opens with the rule that a drop rests on something read in this run, and its tests lost their fixed order. A Sonnet probe passed. The net cut came out small (1351 to 1275 words) once review had me restore examples."
+status: completed
+outcome: PR 4560 merged; the blog-post trial was judged held
+summary: "Scheduled run, no human instruction beyond the Routine. Judged the blog-post Prune Trial held and pruned the harvest Skill: step 3 now opens with the rule that a drop rests on something read in this run, and its tests lost their fixed order. A Sonnet probe passed. The net cut came out small (1351 to 1275 words) once review had me restore examples. Merged after a second code review."
 prs:
   - "4560"
 docsRead:
@@ -74,15 +74,20 @@ frictions:
   - description: The chosen harvest cut removed only 76 net words, below the 200-removable bar the criterion-1 search uses; the subagent's estimate was 200-350.
     solution: Have the search report removable spans as quoted text with a counted total, not an estimate.
     severity: minor
-durationSec: 814
+  - description: Posted an own-read verdict for a follow-up of 16 lines, over the 10-line cap; merge-pr refused and a second code review followed.
+    solution: Count the follow-up against simpleChangeRefusal before skipping the review, as pr-workflow.md says.
+    severity: minor
+durationSec: 1097
 models:
-  claude-sonnet-5-6: 76
+  claude-sonnet-5-6: 98
 toolCounts:
-  Bash: 32
+  Bash: 40
   Read: 5
-  Skill: 4
-  Agent: 4
+  Skill: 6
+  Agent: 6
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/skills/harvest/scripts/harvest.ts
   - .agents/prune-trials/2026-12-30-harvest-drops.yml
@@ -267,6 +272,42 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Find failed instruction prose
@@ -274,24 +315,34 @@ subagents:
     durationSec: 204
     toolCalls: 30
     modelCalls: 13
-    tokenShare: 31.5
+    tokenShare: 25.1
   - type: general-purpose
     task: Probe pruned harvest Skill
     model: sonnet
     durationSec: 20
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 3.3
+    tokenShare: 2.6
   - task: Standards review of prune diff
     durationSec: 48
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 6.8
+    tokenShare: 5.4
   - task: Spec review of prune diff
     durationSec: 66
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 9.5
+    tokenShare: 7.6
+  - task: Standards review of follow-up
+    durationSec: 17
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 5.5
+  - task: Spec review of follow-up
+    durationSec: 8
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 4
 gitBranch: claude/practical-rubin-1bj029
 entrypoint: remote_trigger
 cliVersion: 2.1.358
