@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSb1oXohozSfAjULpJ
 startedAt: 2026-12-30T02:07:05Z
-endedAt: 2026-12-30T02:27:59Z
+endedAt: 2026-12-30T02:38:14Z
 kind: autonomous
 goal: Fix recurring session frictions
-status: in-review
-outcome: Doc fixes and ledger update merged; the closing ledger PR is waiting for CI
-summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent appended the window's frictions to the Friction Ledger; no regression met the bar for an issue. Three picks were designed: one fix for re-reviews after merging main, one for visitor heredoc scripts refused by the background guard, and no change for rewrite drift. PR 4542 (the two doc lines) and PR 4541 (the ledger) are merged. PR 4543 records both fixes and splits the page-conflict cases into their own entry; it is waiting for CI."
+status: completed
+outcome: Two one-line doc fixes and the Friction Ledger updates are merged
+summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent appended the window's frictions to the Friction Ledger; no regression met the bar for an issue, and no issue was filed. Three picks were designed. Fixed: re-reviews caused by merging main after review, and visitor heredoc scripts refused by the background guard (PR 4542). No change for rewrite drift, which review keeps catching. PR 4541 carried the ledger update and PR 4543 recorded both fixes and split the page-conflict cases into their own entry, which has no fix yet."
 prs:
   - "4541"
   - "4542"
@@ -49,6 +49,8 @@ docsRead:
   - path: docs/adr/0005-skill-model.md
     reason: (no reason given)
   - path: docs/adr/0028-navigation-reads-server-payloads.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
     reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
@@ -101,21 +103,27 @@ frictions:
   - description: The harness says push only to the session branch, while the Skill asks for one branch per fix PR; I followed the Skill.
     solution: Have the Routine prompt permit the Skill's extra branches.
     severity: nit
-durationSec: 1255
+  - description: Posted an own-read verdict on a diff that adds a file; merge-pr refused it, costing a two-axis review, another push and CI wait.
+    solution: Check simpleChangeRefusal's no-new-file rule before choosing own read for a ledger split.
+    severity: moderate
+  - description: Review found the closing ledger change left one fixed entry's cause unrewritten and moved-case notes behind; section 8 names neither step.
+    solution: Name the cause rewrite and note handling in frictions-to-fixes section 8.
+    severity: minor
+durationSec: 1869
 models:
-  claude-sonnet-5-6: 167
+  claude-sonnet-5-6: 204
 toolCounts:
-  Skill: 6
+  Skill: 8
   Read: 5
-  Bash: 58
-  Agent: 6
+  Bash: 68
+  Agent: 8
   ToolSearch: 1
   SendMessage: 1
   mcp__github__subscribe_pr_activity: 3
-  Write: 9
-  ReadNotifications: 5
-  mcp__Claude_Code_Remote__send_later: 1
-  mcp__Claude_Code_Remote__delete_trigger: 1
+  Write: 11
+  ReadNotifications: 9
+  mcp__Claude_Code_Remote__send_later: 3
+  mcp__Claude_Code_Remote__delete_trigger: 2
 filesEdited:
   - docs/agents/pr-workflow.md
   - .agents/skills/visitor-loop/visitor-brief.md
@@ -433,32 +441,88 @@ ruleUse:
       - rule: .claude/rules/guards.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey and screen session Frictions
     durationSec: 323
     toolCalls: 34
     modelCalls: 24
-    tokenShare: 19.5
+    tokenShare: 15.2
   - type: general-purpose
     task: Design fixes for picked frictions
     durationSec: 101
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 7.5
+    tokenShare: 5.8
   - type: general-purpose
     task: Build the two doc fixes
     model: sonnet
     durationSec: 209
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 6.1
+    tokenShare: 4.7
   - type: general-purpose
     task: Standards review of doc fixes
     durationSec: 42
     toolCalls: 13
     modelCalls: 6
-    tokenShare: 5.2
+    tokenShare: 4.1
   - type: general-purpose
     task: Spec review of doc fixes
     denied: true
@@ -467,7 +531,19 @@ subagents:
     durationSec: 66
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 1.7
+  - type: general-purpose
+    task: Standards review of closing ledger
+    durationSec: 780
+    toolCalls: 9
+    modelCalls: 5
+    tokenShare: 3.9
+  - type: general-purpose
+    task: Spec review of closing ledger
+    durationSec: 754
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.8
 gitBranch: claude/eager-ptolemy-jp249x
 entrypoint: remote_trigger
 cliVersion: 2.1.358
