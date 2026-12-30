@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePAowQxK27jdyopYcL
 startedAt: 2026-12-30T08:45:59Z
-endedAt: 2026-12-30T09:28:06Z
+endedAt: 2026-12-30T09:33:25Z
 kind: autonomous
 goal: Clear gaps from the Glass Box guide's backlog
-status: in-review
-outcome: Three lesson gaps written; two merged, the third awaiting its checks
-summary: A scheduled glassbox-curate Loop run, no human instruction beyond the routine. Run 1 taught writing a skill's body as goals or exact steps (PR 4548, merged). Run 2 taught reading only what is new since the last completed run (PR 4549, merged); it was first written on Scheduled tasks, then moved to Self-improvement loop to stay under the soft word limit. Run 3 taught lifting a line clamp for focused or opened text (PR 4550). The loop stopped after run 3 because its 30-minute budget had passed.
+status: completed
+outcome: Three lesson gaps written, reviewed and merged
+summary: "A scheduled glassbox-curate Loop run, no human instruction beyond the routine. Run 1 taught writing a skill's body as goals or exact steps (PR 4548). Run 2 taught reading only what is new since the last completed run (PR 4549); it was first written on Scheduled tasks, then moved to Self-improvement loop to stay under the soft word limit. Run 3 taught lifting a line clamp for focused or opened text (PR 4550). All three are merged. The loop stopped after run 3 because its 30-minute budget had passed. Left open: the frictions-to-fixes log window edge case, noted as an idea."
 prs:
   - "4548"
   - "4549"
@@ -127,21 +127,24 @@ frictions:
   - description: Run 3 started at 25 minutes and ran well past the 30-minute Loop budget.
     solution: Have step 8 refuse a new run when the remaining time is less than a run takes.
     severity: minor
-durationSec: 2526
+  - description: A run that adds about 200 words still required reading every page of a sixteen-page subject, about 50k tokens.
+    solution: Let curate step 3 read the focus page and the pages it links to when the change only adds a passage.
+    severity: moderate
+durationSec: 2846
 models:
-  claude-sonnet-5-6: 283
+  claude-sonnet-5-6: 299
 toolCounts:
-  Bash: 97
+  Bash: 101
   Read: 31
-  Skill: 8
-  Write: 9
+  Skill: 9
+  Write: 11
   Agent: 19
   SendMessage: 12
   ToolSearch: 1
   TaskStop: 2
   ScheduleWakeup: 1
   mcp__claude-code-remote__subscribe_pr_activity: 3
-  ReadNotifications: 2
+  ReadNotifications: 4
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-30T0849.yml
   - layers/glassbox/content/guide/pages/web-standards/31.focus-indicators.md
@@ -648,14 +651,14 @@ subagents:
     durationSec: 302
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 4.3
+    tokenShare: 4
   - type: general-purpose
     task: Claim-check skills lesson
     model: sonnet
     durationSec: 1731
     toolCalls: 37
     modelCalls: 27
-    tokenShare: 11.5
+    tokenShare: 10.9
   - type: general-purpose
     task: Fresh reader re-read
     model: sonnet
@@ -690,7 +693,7 @@ subagents:
     durationSec: 188
     toolCalls: 14
     modelCalls: 9
-    tokenShare: 2.7
+    tokenShare: 2.6
   - type: general-purpose
     task: Fresh reader of loop page
     model: sonnet
@@ -711,7 +714,7 @@ subagents:
     durationSec: 42
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Fresh reader of focus page
     model: sonnet
@@ -725,14 +728,14 @@ subagents:
     durationSec: 470
     toolCalls: 22
     modelCalls: 15
-    tokenShare: 3.4
+    tokenShare: 3.2
   - type: general-purpose
     task: Standards review of final loop head
     model: sonnet
     durationSec: 355
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Spec review of final loop head
     model: sonnet
@@ -753,25 +756,27 @@ subagents:
     durationSec: 455
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review of clamp diff
     model: sonnet
     durationSec: 826
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: Spec review of clamp diff
     model: sonnet
     durationSec: 837
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 1.2
+    tokenShare: 1.1
 gitBranch: claude/compassionate-bardeen-m0f4fo
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: glassbox-curate
+learnings:
+  - Headless Chromium scrolls an overflow hidden box to show a focused link inside it, so a line clamp hides opened content rather than the focused link.
 ideas:
   - "Anchor the frictions-to-fixes log window on the last survey commit, not on any commit touching the Friction Ledger folder (extract-frictions.ts lastLedgerCommit): a prune-trial or hand edit can move it past logs after missed runs."
 landedBy: Stop
