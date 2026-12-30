@@ -457,6 +457,14 @@ export function formatAuditDate(date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
+// The verdict is rewritten only when evidence contradicts it (`audit-skills`), so
+// its date alone would hide later audits.
+export function auditDateLine(verdictDate: string, observations: { date: string }[]): string {
+  const newest = [verdictDate, ...observations.map((o) => o.date)].sort().at(-1)!
+  const line = `last audited ${formatAuditDate(newest)}`
+  return newest === verdictDate ? line : `${line} · verdict from ${formatAuditDate(verdictDate)}`
+}
+
 export function countOf(n: number, noun: string): string {
   return `${n} ${noun}${n === 1 ? '' : 's'}`
 }

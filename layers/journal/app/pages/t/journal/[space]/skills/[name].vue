@@ -44,8 +44,8 @@ useSeoMeta({ title: journalTabTitle(space, name), robots: journalRobots(space) }
 
     <section v-if="skill.auditSummary" class="block">
       <div class="section-head"><h2>Audit summary</h2></div>
-      <p class="panel-intro">What the most recent audit concluded about this Skill.</p>
-      <JournalSkillAuditLine :audit="skill.auditSummary" />
+      <p class="panel-intro">The audit's standing verdict on this Skill.</p>
+      <JournalSkillAuditLine :audit="skill.auditSummary" :observations="skill.observations" />
     </section>
 
     <section class="block">

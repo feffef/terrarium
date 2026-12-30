@@ -44,7 +44,7 @@ defineProps<{
                 <template v-else>{{ p.text }}</template>
               </template>
             </p>
-            <JournalSkillAuditLine v-if="s.auditSummary" :audit="s.auditSummary" />
+            <JournalSkillAuditLine v-if="s.auditSummary" :audit="s.auditSummary" :observations="s.observations" />
           </details>
           <p v-else class="role">
             <template v-for="(p, i) in skillRoleParts(s.role)" :key="i">
@@ -54,7 +54,7 @@ defineProps<{
               <template v-else>{{ p.text }}</template>
             </template>
           </p>
-          <JournalSkillAuditLine v-if="s.auditSummary && !s.gist" :audit="s.auditSummary" />
+          <JournalSkillAuditLine v-if="s.auditSummary && !s.gist" :audit="s.auditSummary" :observations="s.observations" />
         </div>
       </template>
 

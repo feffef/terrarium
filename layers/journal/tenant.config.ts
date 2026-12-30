@@ -52,13 +52,15 @@ export const skillSchema = z
       .optional(),
     // The audit's overall verdict on how well the Skill does its job, shown on the
     // Skills page: two plain sentences, no ids or jargon.
-    // `date` is when it was last written; the page dims an old line
-    // (`auditIsStale`) so a past problem doesn't read as current.
+    // `date` is when the verdict was last written, not when the Skill was last
+    // examined; the page dims an old verdict (`auditIsStale`) so a past problem
+    // doesn't read as current.
     auditSummary: z.object({ date: utcDate, text: z.string() }).optional(),
-    // `audit-skills`' own record, shown only on the Skill's own page
+    // `audit-skills`' own record; its notes show only on the Skill's own page
     // (ADR-0015). Its memory between runs: what it examined, open suspicions,
     // rulings, where to look next. The newest `date` is when the Skill was last
-    // examined. PR/issue/session ids go here, not in `role`.
+    // examined, shown as "last audited". PR/issue/session ids go here, not in
+    // `role`.
     observations: z.array(
       z.object({
         date: utcDate,

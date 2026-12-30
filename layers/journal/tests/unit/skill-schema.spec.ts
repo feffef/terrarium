@@ -1,7 +1,7 @@
 // A Skill Inventory note must cite a full session id, not a truncated one (issue #2582).
 import { describe, expect, it } from 'vitest'
 import { skillSchema } from '../../tenant.config'
-import { auditIsStale, formatAuditDate } from '../../app/utils/dashboard'
+import { auditDateLine, auditIsStale, formatAuditDate } from '../../app/utils/dashboard'
 
 const skill = (note: string) => ({
   name: 'blog-post',
@@ -41,6 +41,18 @@ describe('auditIsStale', () => {
   it('dims a line older than 14 days', () => {
     expect(auditIsStale('2026-11-01', now)).toBe(true)
     expect(auditIsStale('2026-11-02', now)).toBe(false)
+  })
+})
+
+describe('auditDateLine', () => {
+  it('dates the last audit by the newest observation, apart from the verdict', () => {
+    expect(auditDateLine('2026-11-01', [{ date: '2026-11-09' }, { date: '2026-11-05' }]))
+      .toBe('last audited Nov 9 · verdict from Nov 1')
+  })
+  it('shows one date when nothing is newer than the verdict', () => {
+    expect(auditDateLine('2026-11-09', [{ date: '2026-11-01' }, { date: '2026-11-09' }]))
+      .toBe('last audited Nov 9')
+    expect(auditDateLine('2026-11-09', [])).toBe('last audited Nov 9')
   })
 })
 
