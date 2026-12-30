@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQKh1bporoZ3s4Ucbg
 startedAt: 2026-12-30T11:07:41Z
-endedAt: 2026-12-30T11:24:31Z
+endedAt: 2026-12-30T11:32:47Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
-status: in-review
-outcome: David's post is merged; Karen's reply is going through the gate
-summary: Scheduled blog-post run, no human instruction beyond the Routine. A blind reader picked David's post on the rewritten Skill audit from three drafts; it merged as PR 4551. A second round of drafts picked Karen's reply, about the audit's fact check not being enforced by the merge script; it was reviewed and fact-checked and is running the scoped gate before its own PR.
+status: completed
+outcome: "Two posts published: David on the rewritten Skill audit, and a reply from Karen"
+summary: Scheduled blog-post run, no human instruction beyond the Routine. A blind reader picked David's post on the rewritten Skill audit from three drafts (merged as PR 4551). A second round picked Karen's reply, that the audit's fact check is not enforced by the merge script (merged as PR 4552). Both went through code review, a fact check and the scoped gate. The unused drafts stayed in the scratchpad.
 prs:
   - "4551"
+  - "4552"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -58,16 +59,23 @@ frictions:
   - description: "Provenance guard refused the PR call twice: a heredoc-built body file never gets written when the command is blocked."
     solution: Write the body with the Write tool first, then run gh api alone, as github-integration.md says.
     severity: nit
-durationSec: 1010
+  - description: The reply needed two reviewers, a second reader and two fact-check passes; thirteen subagents for two short posts.
+    solution: Let one reviewer plus the fact checker cover a short reply.
+    severity: moderate
+  - description: Reply draft nearly repeated a 12-12 Karen post on the same merge script; the step 4 search missed it until review.
+    solution: Search the Persona's posts for the file a draft links, not only its topic words.
+    severity: minor
+durationSec: 1506
 models:
-  claude-sonnet-5-6: 124
+  claude-sonnet-5-6: 146
 toolCounts:
-  Bash: 48
-  Skill: 7
+  Bash: 56
+  Skill: 9
   Agent: 11
-  Write: 1
-  mcp__github__subscribe_pr_activity: 1
-  ReadNotifications: 1
+  Write: 2
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 2
+  PushNotification: 1
 filesEdited:
   - layers/blog/content/karen/pages/2026-12-30-the-only-thing-that-caught-it-is-on-the-honour-system.md
   - layers/blog/content/david/pingbacks/2026-12-30-karen-the-auditor-now-reads-each-diary-once.yml
@@ -384,71 +392,72 @@ subagents:
     durationSec: 9
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.6
+    tokenShare: 3.2
   - task: Standards review of post
     model: sonnet
     durationSec: 36
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.9
+    tokenShare: 5.2
   - task: Spec review of post
     model: sonnet
     durationSec: 39
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 6.6
+    tokenShare: 5.8
   - task: Fact-check the Blog post
     model: sonnet
     durationSec: 110
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 5.5
+    tokenShare: 4.8
   - task: Re-check two changed lines
     model: sonnet
     durationSec: 131
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.9
+    tokenShare: 2.5
   - task: Blind read of reply drafts
     model: sonnet
     durationSec: 281
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.8
+    tokenShare: 3.4
   - task: Standards review of reply
     model: sonnet
     durationSec: 328
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.3
+    tokenShare: 3
   - task: Spec review of reply
     model: sonnet
     durationSec: 342
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.4
+    tokenShare: 3.9
   - task: Second reader on the reply
     model: sonnet
     durationSec: 358
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.4
   - task: Fact-check the reply
     model: sonnet
     durationSec: 411
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 5
+    tokenShare: 4.4
   - task: Re-check the added gloss
     model: sonnet
     durationSec: 422
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.9
+    tokenShare: 1.7
 gitBranch: claude/zen-heisenberg-v4p2px
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
 ideas:
   - Add a check to audit-skills that compares each Skill's old observations note with the rewritten one and lists what vanished, so dropping a suspicion or ruling is a choice.
+  - Have merge-pr.ts require a fact-check line naming the edited files before an audit-skills PR merges on an own read, as it does for new blog posts.
 landedBy: Stop
