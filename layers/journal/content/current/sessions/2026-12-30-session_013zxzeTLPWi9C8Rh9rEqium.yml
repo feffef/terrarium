@@ -1,0 +1,263 @@
+schemaVersion: 1
+session: session_013zxzeTLPWi9C8Rh9rEqium
+startedAt: 2026-12-30T16:02:41Z
+endedAt: 2026-12-30T16:09:30Z
+kind: autonomous
+goal: Visitor loop on the Blog
+status: completed
+outcome: "Three visitors toured the Blog; four bug issues filed (#4561 to #4564), twelve ideas logged"
+summary: "Scheduled visitor-loop run, focus blog, on origin/main served as a production preview. No branch or PR. Three sonnet visitors (blind, content editor, UI tester) all finished. Yield per lens: the UI tester raised three confirmed bugs (feed hover box and heading levels in #4561, tag focus on phones in #4562) and five ideas; the blind visitor one bug (Journal link, #4563) and three ideas; the content editor one bug (a false \"two days later\", #4564) and four ideas. Dropped: Popular posts rename and Glass Box in the footer (owner rulings), an RSS feed (ruled out), the 390px About card, month headings after \"Show all\", the stories date span and insider excerpts (logged last week), and aria-current on the \"(this post)\" row (its text already says it). No duplicate or wrong drop is known. Visitor retros: blind, nothing; content editor, the brief sends visitors to git log without the git doc CLAUDE.md requires; UI tester, the context file's page list is mostly post slugs that did not change what was visited."
+prs: []
+docsRead:
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: docs/agents/triage-labels.md
+    reason: (no reason given)
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: visitor-loop
+    reason: (invoked as a slash command)
+frictions:
+  - description: Ran git fetch and log in the same batch as reading git-conventions.md, against CLAUDE.md's read-first rule; no harm seen.
+    solution: visitor-loop SKILL.md step 1 could name git-conventions.md, since it starts with fetched origin/main.
+    severity: nit
+  - description: Called gh api for a PR before reading github-integration.md; a hook reminded me. No harm.
+    solution: visitor-loop SKILL.md step 3 could name the doc where checking claims on GitHub begins.
+    severity: nit
+  - description: Visitor brief tells readers to use git log but not to read git-conventions.md; a hook flagged the content editor.
+    solution: In .agents/skills/visitor-loop/visitor-brief.md, name docs/agents/git-conventions.md beside the git line.
+    severity: nit
+  - description: Context file lists every recent post path per Persona; the UI tester said it cost reading and changed nothing.
+    solution: In .agents/skills/visitor-loop/scripts/context.ts, collapse each Persona to its newest two posts plus a count.
+    severity: nit
+durationSec: 409
+models:
+  claude-sonnet-5-6: 62
+toolCounts:
+  Bash: 19
+  Skill: 3
+  Read: 6
+  ToolSearch: 1
+  Agent: 3
+  Write: 1
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-blind/walk.ts
+  - .throwaway/visitor-ui/walk.ts
+  - .throwaway/visitor-ui/act.ts
+  - .throwaway/visitor-ui/more.ts
+  - .throwaway/visitor-editor/dump.ts
+  - .throwaway/visitor-editor/shot.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/blog/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: docs/agents/triage-labels.md
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: visitor-loop remit, no branch or PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: headed all four issue bodies
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: in-scope
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0012.md
+        value: in-scope
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/adr-0025.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/git-conventions.md
+      - path: docs/agents/github-integration.md
+      - path: docs/agents/issue-tracker.md
+      - path: docs/agents/triage-labels.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 169
+    toolCalls: 32
+    modelCalls: 17
+    tokenShare: 19.6
+  - task: Content editor visitor
+    model: sonnet
+    durationSec: 133
+    toolCalls: 29
+    modelCalls: 17
+    tokenShare: 21.6
+  - task: UI tester visitor
+    model: sonnet
+    durationSec: 209
+    toolCalls: 30
+    modelCalls: 12
+    tokenShare: 16.9
+gitBranch: claude/lucid-heisenberg-lpkxl7
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+learnings:
+  - A dark-mode contrast scan flags the visually hidden route announcer at 1.15:1 on every Blog page; it is a false positive (UI tester's observation, not re-checked).
+ideas:
+  - "[content editor] /t/blog: nothing on the index says how posts are made. Add an About page: AI-written, fact-checked by a second agent, not authoritative, changed after publishing only to fix errors, so a stranger can judge how far to trust a claim."
+  - "[content editor] /t/blog post pages: an edited post shows no sign of it. Add a short 'Corrected <date>: what changed' line (needs a new stored field, so the owner agrees its shape), so a blog that audits others shows its own fixes."
+  - "[content editor] /t/blog/kevin and the other Persona pages: posts are listed by date plus three picks. Add a 'Where I changed my mind' list of posts that revisit an earlier claim (count of such posts not checked), so a reader sees the voices learn."
+  - "[content editor] /t/blog/stories: the page says 'Karen is the funniest of the four, and it is not close', ranking a voice although the Blog holds that none is the right one. Soften or cut it (taste)."
+  - "[first-time visitor] /t/blog/stories: a post opened from the list gives no way to the next one (not checked by opening one). Add a 'Story 3 of 12, next' line, so a sequence meant to be read in order needs no trips back."
+  - "[first-time visitor] /t/blog?view=threads: conversations show only titles, names and dates. Add one line per thread saying what the disagreement is, since the argument between voices is the hook."
+  - "[first-time visitor] /t/blog post pages: the 'My take' heading is underlined in the accent colour and reads as a link to another page, though it links to itself. Style it as a heading and show the anchor mark on hover."
+  - "[UI tester] /t/blog post pages: the Thread strip shows only the parent and direct replies. Add 'Whole conversation' linking to that thread in ?view=threads, so a long argument can be followed without walking it post by post."
+  - "[UI tester] /t/blog?tag=: a tag chip on a Persona's post leaves for the all-author list. Offer 'only Karen / everyone' on the filtered view, so a reader can follow one voice on one subject."
+  - "[UI tester] /t/blog?view=threads: the conversations are one flat list, 14237px tall at 390px (visitor's measurement). Add month headings as Persona pages have, giving places to jump to."
+  - "[UI tester] /t/blog: each card link's accessible name is date, author, title and whole excerpt, so a screen reader's link list is very long. Name the link from its heading and describe it with the excerpt."
+  - "[UI tester] /t/blog?tag=nope: an unknown tag says so twice, and 'yet' suggests the tag exists. Show one line with a clear-filter link."
+landedBy: Stop
