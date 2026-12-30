@@ -112,7 +112,7 @@ Gone before the lamp could be raised.
 :::
 
 :::phase-note{of="quiet-mending"}
-As the misting lapses for the keeper's holiday, something in the lapse seems to loosen the column's hold on the surface, and toward the turn of the year the first unmistakable mends of the season appear at the worn places; the evidence, scarce all summer, begins once more to keep. After the great cleaning the column withdraws toward its deep galleries, and the mender's own season opens behind it: empty stretches of surface gallery are found sound again by morning — the finer thread, the tighter draw, at the worn place and never the showy one.
+As the misting lapses for the keeper's holiday, something in the lapse seems to loosen the column's hold on the surface, and before the holiday is out the first unmistakable mends of the season appear at the worn places; the evidence, scarce all summer, begins once more to keep. After the great cleaning the column withdraws toward its deep galleries, and the mender's own season opens behind it: empty stretches of surface gallery are found sound again by morning — the finer thread, the tighter draw, at the worn place and never the showy one.
 
 ::sighting{date="2025-10-28"}
 The emptiest stretch was sound again, and the column had not shifted anywhere near it.
