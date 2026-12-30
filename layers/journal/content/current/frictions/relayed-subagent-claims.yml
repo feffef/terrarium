@@ -35,11 +35,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeSe7bFixLVroqTCizs
-    date: "2026-12-15"
-    severity: nit
-    description: "The design agent cited step 8.3 of glassbox-curate for the edit where the real step is 7.3; I had to read the file to place it before briefing the builder."
-    solution: "design-brief could ask for the heading text as well as the step number when naming an edit site."
   - session: session_013zxzeNwSmjD2eU8hRRXNc5
     date: "2026-12-18"
     severity: minor

@@ -7,8 +7,6 @@ surface: outside
 status: open
 ref: "issue #2233: the owner accepts the cost, since the nag comes from the harness-side stop-hook-git-check.sh (issue #1653) and repo rules already say to decline it. Not for a survey to re-propose: the owner alone may revisit pushing the branch early and opening the PR after review, once the pr-workflow.md prune trial is judged"
 related:
-  - entry: stop-hook-demands-premature-action
-    rule: That entry is a repo Stop hook demanding close-session or a subscription too early; here the harness nag asks to commit and push while checks run.
   - entry: push-early-skipped
     rule: The session had simply not pushed as ADR-0003 asks and the hook caught it.
 notes: |-

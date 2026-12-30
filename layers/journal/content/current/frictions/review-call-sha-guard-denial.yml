@@ -14,16 +14,6 @@ notes: |-
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
   2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
-  - session: session_013zxzeQP1wYvSazvsooqfoe
-    date: "2026-12-15"
-    severity: nit
-    description: "The first code-review call omitted the head sha and the guard blocked it; I had printed the args but not pasted them whole."
-    solution: "Paste the verdict-line --review-call output verbatim as the Skill args."
-  - session: session_013zxzeRegYFWpMZktYgL9Bb
-    date: "2026-12-15"
-    severity: nit
-    description: "The first code-review call omitted the head sha and the review-call sha guard denied it; the second call, with the printed args, passed."
-    solution: "None needed; the guard's message named the fix."
   - session: session_013zxzeSPvKUgdFFnbeLpUVq
     date: "2026-12-16"
     severity: nit

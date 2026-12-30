@@ -48,11 +48,6 @@ occurrences:
     severity: minor
     description: "The Karen reply's code-review found a bare issue number in a quote while the gate was already running on that head, so the gate result is wasted and must rerun after the fix."
     solution: "blog-post step 9 could run its link and number lint before the gate, or the gate wait could follow the review."
-  - session: session_013zxzeRegYFWpMZktYgL9Bb
-    date: "2026-12-15"
-    severity: nit
-    description: "I started gate:scoped in the background before code-review, though pr-workflow.md and ADR-0004 order review first; no edit followed, so no rerun."
-    solution: "Start the gate only after the review's findings are fixed; the run only needed the review call printed first."
   - session: session_013zxzeQ8Z2vNF928jSQraA4
     date: "2026-12-20"
     severity: minor
