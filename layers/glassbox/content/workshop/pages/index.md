@@ -27,7 +27,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - Writing a skill as goals instead of steps, as `audit-skills` does (nearest "Claude Code skills", `claude-code/30.skills.md`).
-- A scheduled run that reads only what is new since its last completed run, with slack for late logs, so a missed run loses nothing (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
 - Lifting a line clamp while a term or link inside is focused or open (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
 - Telling a pull request that closes an issue from one that only mentions it, by the issue timeline (nearest "GitHub REST API", `git-github/15.github-rest-api.md`).
 

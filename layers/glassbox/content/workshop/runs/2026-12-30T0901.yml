@@ -1,6 +1,20 @@
 session: session_013zxzePAowQxK27jdyopYcL
 mode: autonomous
-focus: "Stale or missing, a scheduled run that reads only what is new since its last completed run, with slack for late logs. It is the next gap on the memory page, my open PR 4548 does not touch its page, and it fits the Scheduled tasks Lesson."
+focus: "Stale or missing, a scheduled run that reads only what is new since its last completed run, with slack for late logs. It is the next gap on the memory page, my open PR 4548 does not touch its page, and it fits the Self-improvement loop Lesson, which already mentions one such window; on Scheduled tasks it would push that lesson well past the soft word limit."
 writer: "yes"
-changes: []
-pagesRead: []
+changes:
+  - "self-improvement/10.self-improvement-loop | Teaches reading what is new since the last completed run, with slack for late logs, for frictions-to-fixes and audit-skills, with a Why bullet. Re-pinned | the memory page's gap: no page taught it"
+  - workshop/pages/index | The since-last-run gap deleted | solved
+pagesRead:
+  - agents/10.subagents
+  - agents/20.workflow-scripts
+  - agents/30.cloud-sessions
+  - agents/40.scheduled-tasks
+  - agents/45.session-timers
+  - agents/50.inspecting-past-sessions
+  - self-improvement/10.self-improvement-loop
+  - self-improvement/20.session-logs
+  - self-improvement/30.ideas-and-lessons-learned
+  - self-improvement/40.pruning-instructions
+  - self-improvement/45.documentation-audits
+  - self-improvement/50.skill-inventory
