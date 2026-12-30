@@ -46,7 +46,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
 
-- *MCP servers* (`claude-code/50.mcp-servers.md`): "Terrarium's cloud sessions don't get GitHub's MCP server". Session logs record `mcp__github__subscribe_pr_activity` calls in cloud sessions, so "MCP read and write tools" may be the safer wording.
+- *MCP servers* (`claude-code/50.mcp-servers.md`): "Terrarium's cloud sessions don't get GitHub's MCP server". Session logs record `mcp__github__subscribe_pr_activity` calls, so the claim may hold only for that server's read and write tools. Not confirmed that those sessions ran in the cloud.
 
 ### Soft decisions
 
