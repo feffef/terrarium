@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQGaVUd74GpqzVzRuT
 startedAt: 2026-12-30T04:02:35Z
-endedAt: 2026-12-30T04:17:52Z
+endedAt: 2026-12-30T04:22:06Z
 kind: autonomous
 goal: Daily audit of the repo's docs against the code
-status: in-review
-outcome: Five confirmed doc fixes are in a pull request awaiting CI; two questions are filed as issues
-summary: "Scheduled audit-docs run; all work was agent-initiated under the Skill. Three reviewers and one checker gave 2 CONFIRMED, 5 CONFIRMED-BUT, 0 WRONG. Five findings were fixed in sweep PR #4546. Two were left unfixed: the Journal's \"last audited\" date (#4544) and whether the diagram sample-first rule covers Glass Box Routine runs (#4545). No escalation PR was needed."
+status: completed
+outcome: Five confirmed doc fixes merged; two questions are filed as issues
+summary: "Scheduled audit-docs run; all work was agent-initiated under the Skill. Three reviewers and one checker gave 2 CONFIRMED, 5 CONFIRMED-BUT, 0 WRONG. Five findings were fixed in sweep PR #4546, merged on a green gate. Two were left unfixed: the Journal's \"last audited\" date (#4544) and whether the diagram sample-first rule covers Glass Box Routine runs (#4545), which needs the owner's decision. No escalation PR was needed."
 prs:
   - "4546"
 docsRead:
@@ -134,16 +134,21 @@ frictions:
   - description: Skipped layers/journal/GLOSSARY.md before editing Journal Skill Inventory entries, against the tenant-glossary rule.
     solution: Read the Tenant glossary when the first fix under its layer is picked.
     severity: nit
-durationSec: 916
+  - description: "merge-pr.ts refused the PR because 'docs fix: #4544' in the Not applied list read as a closing keyword."
+    solution: "Write 'relates to #N' for unfixed findings; audit-docs' Not applied instruction could say so."
+    severity: minor
+durationSec: 1171
 models:
-  claude-sonnet-5-6: 72
+  claude-sonnet-5-6: 94
 toolCounts:
-  Bash: 28
-  Skill: 4
+  Bash: 33
+  Skill: 5
   Agent: 6
-  ReadNotifications: 3
-  Write: 3
+  ReadNotifications: 6
+  Write: 4
   mcp__Claude_Code_Remote__subscribe_pr_activity: 1
+  Edit: 1
+  PushNotification: 1
 filesEdited:
   - .agents/skills/dispatch-subagents/SKILL.md
   - .agents/skills/frictions-to-fixes/SKILL.md
@@ -560,37 +565,37 @@ subagents:
     durationSec: 119
     toolCalls: 29
     modelCalls: 19
-    tokenShare: 18.3
+    tokenShare: 17.2
   - type: general-purpose
     task: Single-home review of docs
     durationSec: 128
     toolCalls: 30
     modelCalls: 11
-    tokenShare: 14.7
+    tokenShare: 13.8
   - type: general-purpose
     task: Coherence review of docs
     durationSec: 167
     toolCalls: 36
     modelCalls: 12
-    tokenShare: 15.8
+    tokenShare: 14.7
   - type: general-purpose
     task: Fact-check doc audit findings
     durationSec: 210
     toolCalls: 24
     modelCalls: 17
-    tokenShare: 13.1
+    tokenShare: 12.2
   - type: general-purpose
     task: Standards review of sweep diff
     durationSec: 102
     toolCalls: 16
     modelCalls: 9
-    tokenShare: 7.1
+    tokenShare: 6.6
   - type: general-purpose
     task: Spec review of sweep diff
     durationSec: 133
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 5.8
+    tokenShare: 5.4
 gitBranch: claude/festive-mayer-3u70k4
 entrypoint: remote_trigger
 cliVersion: 2.1.358
