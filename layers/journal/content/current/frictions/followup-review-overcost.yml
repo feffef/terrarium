@@ -20,7 +20,7 @@ notes: |-
   2026-12-07 design: let simpleChangeRefusal ignore deleted prune-trial files and ledger status-only edits (merge-pr.ts, Human-only, a policy choice); filed as #3959.
   2026-12-25 survey: SGqu (2026-12-25) a first-push review of a one-page Digest with file moves took three subagents, about 300k tokens.
   2026-12-29 issue #4512: a follow-up that only applies the review's findings and passes simpleChangeRefusal now counts as simple and takes the own read (pr-workflow.md); the owner accepts the remaining cost.
-  2026-12-30 #4539: a findings-only follow-up still adds no file, changes no code, hook, Skill or rule frontmatter, and must pass simpleChangeRefusal (pr-workflow.md).
+  2026-12-30 #4539: the other simple-change limits still apply to a findings-only follow-up (pr-workflow.md).
 fixes:
   - pr: 4040
     date: "2026-12-10"
