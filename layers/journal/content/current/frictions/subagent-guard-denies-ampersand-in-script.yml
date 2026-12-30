@@ -1,11 +1,15 @@
 name: subagent-guard-denies-ampersand-in-script
 surface: guard-or-hook
 summary: "The subagent background guard blocked a command that only carried a script containing an ampersand, so the agent had to resend it; see: double-background (a real double backgrounding)."
-cause: "scripts/hooks/subagent-background-guard.ts denies a subagent's Bash command with a bare ampersand outside quotes and does not parse here-documents (its own comment lists this residual), so a heredoc holding a Playwright script with an ampersand is refused. Signals: 'subagent background guard', 'heredoc', 'ampersand in the script'."
-status: tracked
+cause: "scripts/hooks/subagent-background-guard.ts denies a subagent's Bash command with a bare ampersand outside quotes and does not parse here-documents (its own comment lists this residual), so a heredoc holding a Playwright script with a bare ampersand is refused. Signals: 'subagent background guard', 'heredoc', 'ampersand in the script'. PR #4542 (2026-12-30) made visitor-brief.md tell visitors to write scripts with the Write tool; the guard is unchanged."
+status: open
 related:
   - entry: double-background
     rule: The call really backgrounds twice; here the ampersand is script text.
+fixes:
+  - pr: 4542
+    date: "2026-12-30"
+    summary: "visitor-brief.md: write scripts with the Write tool, since the background guard refuses a heredoc holding a bare ampersand"
 occurrences:
   - session: session_013zxzePGxXeTrasGAcyQnHb
     date: "2026-12-24"

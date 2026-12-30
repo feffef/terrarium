@@ -1,0 +1,27 @@
+name: adjacent-line-conflicts-between-open-prs
+surface: safe
+summary: "Two pull requests open at once edited adjacent lines of one page, so the second conflicted when the first merged and needed a follow-up merge. see: main-moved-while-pr-open."
+cause: "One run or session opens two PRs that edit neighbouring lines of the same page (the glassbox-curate memory page in every case so far) and both wait for the owner, so merging the first leaves the second conflicted. Signals: 'adjacent memory-page lines', 'the second conflicted once the first merged'. Split from main-moved-while-pr-open on 2026-12-30, when PR #4542 addressed only its re-review cause."
+status: open
+related:
+  - entry: main-moved-while-pr-open
+    rule: That entry is a merge of main voiding the review; here two open PRs' own edits collide.
+notes: |-
+  2026-12-26 design: no change dropped: conflicts hit both Stale-or-missing and Soft decisions; blank-line separation fixes neither reliably; Skill already recovers
+  2026-12-30: split from main-moved-while-pr-open, where Niwg (2026-12-25, moderate) had reopened the entry above its accepted minor.
+occurrences:
+  - session: session_013zxzePYEJ7kGmepjXNSZZA
+    date: "2026-12-23"
+    severity: minor
+    description: "Two PRs from one run edited adjacent memory page lines, so the second conflicted once the first merged and the owner had to ask."
+    solution: "Base a run's branch on the previous open curate PR's memory page, or watch the second PR for conflicts when the first merges."
+  - session: session_013zxzeRJkF9hua4YHnnCs1U
+    date: "2026-12-24"
+    severity: minor
+    description: "Two curate runs in one session deleted adjacent memory page lines in separate PRs, so merging one left the other conflicted until resolved."
+    solution: "Put a blank line between memory page items, or stack a later run's branch on the earlier unmerged one for the memory page."
+  - session: session_013zxzeNiwgmMbGAcVRwpyAw
+    date: "2026-12-25"
+    severity: moderate
+    description: "Two curate PRs from one session, both waiting for the owner, edit adjacent memory-page lines and conflict, so one needs a follow-up merge."
+    solution: "Keep memory-page gap entries apart by a blank line, or let a later run branch on the open PR when only the workshop page overlaps."
