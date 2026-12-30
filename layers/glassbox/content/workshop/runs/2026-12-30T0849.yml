@@ -2,5 +2,14 @@ session: session_013zxzePAowQxK27jdyopYcL
 mode: autonomous
 focus: "Stale or missing, writing a skill as goals instead of steps, as audit-skills does: no page teaches it. It is the first gap on the memory page, no open PR touches Glass Box, and it fits the Claude Code skills Lesson."
 writer: "yes"
-changes: []
-pagesRead: []
+changes:
+  - "claude-code/30.skills | Teaches how much of a skill's body to fix (goal and bar for done or exact steps) and when a skill is the wrong tool, with audit-skills as the goals-first example, an Excerpt and a Why bullet. Fixed unclear sentences the fresh reader found. Re-pinned. The claim check found sentences too strong or too narrow, fixed | the memory page's gap: no page taught it"
+  - workshop/pages/index | The goals-instead-of-steps gap deleted | solved
+pagesRead:
+  - claude-code/10.claude-md
+  - claude-code/20.path-specific-rules
+  - claude-code/30.skills
+  - claude-code/40.permissions
+  - claude-code/50.mcp-servers
+  - hooks/10.hooks
+  - self-improvement/50.skill-inventory
