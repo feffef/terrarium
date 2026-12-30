@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePUyLUEsWmDSSFfbKf
 startedAt: 2026-12-30T11:51:07Z
-endedAt: 2026-12-30T12:58:01Z
+endedAt: 2026-12-30T12:59:21Z
 kind: interactive
 goal: Clear the backlog of open issues
 status: in-review
-outcome: One pull request merged, three open; two branches wait on the owner
-summary: "The owner started /clear-backlog. Eight issues were triaged, the owner answered the questions and approved screenshot samples, and #4435 was closed on the owner's yes (keep harvest on Sonnet 5.6). Six branches were built and reviewed, all on the owner's picks. Merged so far: #4555. Open: #4553 (Atlas dial touch scrolling and inked signature colours), #4554 (Journal audit dates), #4555 (Textor absens order, merged), #4556 (pr-workflow follow-up limits, waits for a human merge). The Blog contrast branch and the diagram-sample rule branch wait on two owner questions."
+outcome: Three pull requests merged, one waits for a human merge; two branches wait on the owner
+summary: "The owner started /clear-backlog. Eight issues were triaged, the owner answered the questions and approved screenshot samples, and #4435 was closed on the owner's yes (keep harvest on Sonnet 5.6). Six branches were built and reviewed, all on the owner's picks. Merged: #4553, #4554, #4555. #4553 (Atlas dial touch scrolling and inked signature colours), #4554 (Journal audit dates), #4555 (Textor absens order, merged), #4556 (pr-workflow follow-up limits, waits for a human merge). The Blog contrast branch and the diagram-sample rule branch wait on two owner questions."
 prs:
   - "4553"
   - "4554"
@@ -173,22 +173,22 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/claude-blog-accent-contrast, /home/user/terrarium/.claude/worktrees/claude-diagram-sample-unattended"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 4013
+durationSec: 4094
 models:
-  claude-sonnet-5-6: 201
+  claude-sonnet-5-6: 215
 toolCounts:
-  Bash: 57
+  Bash: 64
   Workflow: 3
-  Skill: 4
+  Skill: 5
   mcp__claude-code-remote__get_session: 7
   ToolSearch: 2
-  PushNotification: 5
+  PushNotification: 6
   Read: 12
   SendUserFile: 2
   SendMessage: 16
   mcp__claude-code-remote__subscribe_pr_activity: 4
   Write: 1
-  ReadNotifications: 2
+  ReadNotifications: 3
   mcp__claude-code-remote__send_later: 1
 filesEdited:
   - docs/agents/pr-workflow.md
@@ -1539,14 +1539,14 @@ subagents:
     durationSec: 1677
     toolCalls: 62
     modelCalls: 26
-    tokenShare: 4.2
+    tokenShare: 4.1
   - type: general-purpose
     task: build claude/atlas-dial-touch-and-signature-ink
     model: claude-sonnet-5-6
     durationSec: 1789
     toolCalls: 113
     modelCalls: 33
-    tokenShare: 7.6
+    tokenShare: 7.5
   - type: general-purpose
     task: Standards claude/pr-workflow-followup-exception r1
     model: claude-sonnet-5-6
@@ -1588,21 +1588,21 @@ subagents:
     durationSec: 1181
     toolCalls: 12
     modelCalls: 11
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: build claude/diagram-sample-unattended
     model: claude-sonnet-5-6
     durationSec: 1522
     toolCalls: 49
     modelCalls: 22
-    tokenShare: 3.1
+    tokenShare: 3
   - type: general-purpose
     task: build claude/blog-accent-contrast
     model: claude-sonnet-5-6
     durationSec: 1166
     toolCalls: 63
     modelCalls: 24
-    tokenShare: 4.7
+    tokenShare: 4.6
   - type: general-purpose
     task: Standards claude/diagram-sample-unattended r1
     model: claude-sonnet-5-6
@@ -1616,7 +1616,7 @@ subagents:
     durationSec: 1367
     toolCalls: 60
     modelCalls: 17
-    tokenShare: 3.7
+    tokenShare: 3.6
   - type: workflow-subagent
     task: Spec claude/atlas-dial-touch-and-signature-ink r2
     model: claude-sonnet-5-6
@@ -1637,14 +1637,14 @@ subagents:
     durationSec: 404
     toolCalls: 25
     modelCalls: 12
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: workflow-subagent
     task: "triage #4534"
     model: claude-sonnet-5-6
     durationSec: 207
     toolCalls: 26
     modelCalls: 13
-    tokenShare: 2.6
+    tokenShare: 2.5
   - type: workflow-subagent
     task: "triage #4520"
     model: claude-sonnet-5-6
@@ -1658,7 +1658,7 @@ subagents:
     durationSec: 290
     toolCalls: 36
     modelCalls: 21
-    tokenShare: 3.8
+    tokenShare: 3.7
   - type: workflow-subagent
     task: "triage #4535"
     model: claude-sonnet-5-6
@@ -1693,7 +1693,7 @@ subagents:
     durationSec: 30
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 0.8
+    tokenShare: 0.7
   - type: workflow-subagent
     task: Standards claude/blog-accent-contrast r1
     model: claude-sonnet-5-6
@@ -1707,7 +1707,7 @@ subagents:
     durationSec: 148
     toolCalls: 47
     modelCalls: 18
-    tokenShare: 2.1
+    tokenShare: 2
   - type: workflow-subagent
     task: build claude/atlas-dial-touch-and-signature-ink
     model: claude-sonnet-5-6
@@ -1721,7 +1721,7 @@ subagents:
     durationSec: 16
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 1
+    tokenShare: 0.9
   - type: workflow-subagent
     task: Standards claude/pr-workflow-followup-exception r1
     model: claude-sonnet-5-6
@@ -1805,7 +1805,7 @@ subagents:
     durationSec: 149
     toolCalls: 54
     modelCalls: 13
-    tokenShare: 1.8
+    tokenShare: 1.7
 gitBranch: claude/laughing-noether-x0vaoe
 entrypoint: remote_mobile
 cliVersion: 2.1.358
