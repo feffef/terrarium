@@ -1,8 +1,11 @@
 // WCAG AA (4.5:1) for the Atlas's text colours on their real ground, in both
 // themes (#3430). Reads theme.css so the stylesheet stays the only home of the
 // colours; `--atlas-faint` is ornament only, so it is deliberately not tested.
+// Each Specimen's signature ink, drawn as small marks, needs 3:1 (#4534).
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { parse } from 'yaml'
+import { signatureVars, specimenAccent, toSpecimenView } from '../../app/utils/atlas.ts'
 
 const css = readFileSync(new URL('../../app/assets/theme.css', import.meta.url), 'utf8')
 
@@ -81,6 +84,41 @@ describe('--atlas-faint', () => {
 describe('theme.css', () => {
   it('still mixes the tint over the paper, as ground() assumes', () => {
     expect(css).toMatch(/--atlas-ground:\s*color-mix\(in srgb, var\(--biome-tint\) var\(--biome-tint-amount\), var\(--atlas-paper\)\)/)
+  })
+
+  it('still inks a signature as drawn() and specimenAccent() assume', () => {
+    expect(css).toContain('--sig-1-ink: color-mix(in srgb, var(--sig-1) var(--atlas-sig-keep, var(--sig-1-keep, 100%)), var(--atlas-ink));')
+    const colors = [{ name: 'a', hex: '#123456' }]
+    const vars = signatureVars(colors)
+    const accent = specimenAccent(toSpecimenView({ path: '/a', signature: { colors, gloss: '' } }))
+    expect(accent).toBe(`color-mix(in srgb, #123456 var(--atlas-sig-keep, ${vars['--sig-1-keep']}), var(--atlas-ink))`)
+  })
+})
+
+/** A signature colour as theme.css draws it in small marks and text. */
+function drawn(hex: string, v: Vars): Rgb {
+  const set = v['--atlas-sig-keep']
+  const keep = parseFloat(set && set !== 'initial' ? set : signatureVars([{ name: '', hex }])['--sig-1-keep']!) / 100
+  const ink = rgb(v['--atlas-ink']!)
+  return rgb(hex).map((c, i) => Math.round(c * keep + ink[i]! * (1 - keep))) as Rgb
+}
+
+const content = new URL('../../content/', import.meta.url)
+const signatures = readdirSync(content, { recursive: true, encoding: 'utf8' })
+  .filter((f) => f.endsWith('.md'))
+  .flatMap((f) => {
+    const hex: string | undefined = parse(readFileSync(new URL(f, content), 'utf8').split('---')[1]!).signature?.colors[0].hex
+    return hex ? [{ file: f, biome: f.split('/')[0]!, hex }] : []
+  })
+
+describe.each(['light', 'dark'] as const)('%s theme signature ink', (theme) => {
+  it('finds the specimens', () => {
+    expect(signatures.length).toBeGreaterThan(0)
+  })
+
+  it.each(signatures)('$file reaches 3:1 on its wing', ({ biome, hex }) => {
+    const v = { ...scope(':root', theme), ...scope(`.atlas--${biome}`, 'light'), ...scope(`.atlas--${biome}`, theme) }
+    expect(contrast(drawn(hex, v), ground(v))).toBeGreaterThanOrEqual(3)
   })
 })
 

@@ -98,7 +98,7 @@ describe('signatureVars()', () => {
       { name: 'c', hex: '#333333' },
       { name: 'd', hex: '#444444' },
     ])
-    expect(vars).toEqual({ '--sig-1': '#111111', '--sig-2': '#222222', '--sig-3': '#333333' })
+    expect(vars).toEqual({ '--sig-1': '#111111', '--sig-1-keep': '55%', '--sig-2': '#222222', '--sig-3': '#333333' })
   })
   it('is empty for no signature', () => {
     expect(signatureVars(undefined)).toEqual({})
