@@ -13,6 +13,7 @@ notes: |-
   2026-12-26: reopened, a moderate occurrence is above the accepted minor.
   2026-12-26 survey: Niwg (2026-12-25) is moderate, above the accepted minor: two curate PRs from one session, both waiting for the owner, conflicted on adjacent memory-page lines (same cause as the stored XNSZZA and nnCs1U cases). Set back to open.
   2026-12-26 design: no change dropped: conflicts hit both Stale-or-missing and Soft decisions; blank-line separation fixes neither reliably; Skill already recovers
+  2026-12-30: split. The 2026-12-26 notes above about Niwg and adjacent-line conflicts concern adjacent-line-conflicts-between-open-prs.
 fixes:
   - pr: 4542
     date: "2026-12-30"
