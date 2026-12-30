@@ -28,11 +28,13 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 - Writing a skill as goals instead of steps, as `audit-skills` does (nearest "Claude Code skills", `claude-code/30.skills.md`).
 - A scheduled run that reads only what is new since its last completed run, with slack for late logs, so a missed run loses nothing (nearest "Scheduled tasks", `agents/40.scheduled-tasks.md`).
+- Lifting a line clamp while a term or link inside is focused or open (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
+- Telling a pull request that closes an issue from one that only mentions it, by the issue timeline (nearest "GitHub REST API", `git-github/15.github-rest-api.md`).
 
 ### Too long
 
-- "Focus management" (`web-standards/33.focus-management.md`, 1848 words): split into *Focus management* (keeps the file and URL: how focus is lost, where to put it, `focus()`, dialogs, when to leave it; the Blog, Commons, Tinkerfund and Glass Box examples; the current Try it) and a new *Invisible tab stops* (the passage and its fixes, the Midden paragraph and Excerpt, the "A link nobody can see" reason), with its own lede, reference (W3C C7), warning, Try it (a clipped link against a `display: none` one) and Where next, `teaches` divided and *Skip links* and *Focus management* linking it.
-- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file and URL: unit against end-to-end, the Vitest projects, test layout, `vitest.config.ts`, `pnpm test`, content rules, the Gate paragraph, their reasons and warnings, the current Try it) and a new *End-to-end tests* (`setup()`, the shared build and its `globalSetup`, `setupL2()`, the smoke spec and `qa` fixtures, their reasons and warnings), with its own Try it and Where next, `teaches` divided and end-to-end inbound links retargeted.
+- "Focus management" (`web-standards/33.focus-management.md`, 1842 words): split into *Focus management* (keeps the file and URL: how focus is lost, where to move it, when to leave it; the `showAll`, Blog and Commons examples; the current Try it), a new *Menu and dialog focus* (the Dialogs paragraph, `inert`, the Drawer and Glass Box menu excerpts, the menu's Why bullet) and a new *Hidden content* (`display: none` against clipping: the invisible tab stops, the Midden Excerpt and its Why bullet), each new one with its own Try it, all cross-linked.
+- "Testing" (`verification/40.testing.md`, 1722 words): trim, don't split: drop the Blog's immutable-link rule, its Excerpt and the short-SHA sentence (Glass Box's page checks already show a content rule in a unit test), and its spec file from `teaches`.
 
 ### Waiting for owner decision
 
@@ -42,7 +44,9 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Claims to check
 
-None now. A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
+A claim a run could not fix goes here; each may be true, so a later run should read the tool's source or run it.
+
+- *MCP servers* (`claude-code/50.mcp-servers.md`): "Terrarium's cloud sessions don't get GitHub's MCP server". Session logs record `mcp__github__subscribe_pr_activity` calls, so the claim may hold only for that server's read and write tools. Not confirmed that those sessions ran in the cloud.
 
 ### Soft decisions
 
