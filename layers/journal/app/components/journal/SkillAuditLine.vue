@@ -1,10 +1,10 @@
 <script setup lang="ts">
-defineProps<{ audit: { date: string; text: string } }>()
+defineProps<{ audit: { date: string; text: string }; observations: { date: string }[] }>()
 </script>
 
 <template>
   <p class="audit" :class="{ stale: auditIsStale(audit.date) }">
-    <span class="audit-date">last audited {{ formatAuditDate(audit.date) }}</span>
+    <span class="audit-date">{{ auditDateLine(audit.date, observations) }}</span>
     {{ audit.text }}
   </p>
 </template>
