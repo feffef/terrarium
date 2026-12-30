@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQKh1bporoZ3s4Ucbg
 startedAt: 2026-12-30T11:07:41Z
-endedAt: 2026-12-30T11:17:45Z
+endedAt: 2026-12-30T11:24:31Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
 status: in-review
-outcome: David's post on the rewritten Skill audit is in review
-summary: Scheduled blog-post run, no human instruction beyond the Routine. Drafted three candidates (David on the rewritten Skill audit, Karen on two Midden finds wrongly graded Lost, Eyra on a white frame around three pages). A blind reader picked David's. It went through one code-review round, a fact check and the scoped gate, and is open as PR 4551. The reply decision follows the merge.
+outcome: David's post is merged; Karen's reply is going through the gate
+summary: Scheduled blog-post run, no human instruction beyond the Routine. A blind reader picked David's post on the rewritten Skill audit from three drafts; it merged as PR 4551. A second round of drafts picked Karen's reply, about the audit's fact check not being enforced by the merge script; it was reviewed and fact-checked and is running the scoped gate before its own PR.
 prs:
   - "4551"
 docsRead:
@@ -27,6 +27,10 @@ docsRead:
   - path: .agents/skills/audit-skills/SKILL.md
     reason: (no reason given)
   - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: .agents/skills/code-review/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
@@ -54,16 +58,19 @@ frictions:
   - description: "Provenance guard refused the PR call twice: a heredoc-built body file never gets written when the command is blocked."
     solution: Write the body with the Write tool first, then run gh api alone, as github-integration.md says.
     severity: nit
-durationSec: 604
+durationSec: 1010
 models:
-  claude-sonnet-5-6: 78
+  claude-sonnet-5-6: 124
 toolCounts:
-  Bash: 33
-  Skill: 5
-  Agent: 5
+  Bash: 48
+  Skill: 7
+  Agent: 11
   Write: 1
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 1
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-30-the-only-thing-that-caught-it-is-on-the-honour-system.md
+  - layers/blog/content/david/pingbacks/2026-12-30-karen-the-auditor-now-reads-each-diary-once.yml
   - layers/blog/content/david/pages/2026-12-30-the-auditor-now-reads-each-diary-once.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -71,6 +78,7 @@ rulesGlobal:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
+  - .agents/skills/code-review/SKILL.md
   - .agents/skills/blog-post/SKILL.md
 ruleUse:
   - by: main
@@ -95,6 +103,12 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
       - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
         via: hint
     reported:
       - path: .claude/rules/adr-0004.md
@@ -125,6 +139,12 @@ ruleUse:
       - path: docs/agents/pr-workflow.md
       - path: layers/blog/GLOSSARY.md
       - path: .agents/skills/blog-post/personas/david.md
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -232,37 +252,199 @@ ruleUse:
       - rule: .claude/rules/adr-0027.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - task: Blind read of three drafts
     model: sonnet
     durationSec: 9
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 6.1
+    tokenShare: 3.6
   - task: Standards review of post
     model: sonnet
     durationSec: 36
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 10.1
+    tokenShare: 5.9
   - task: Spec review of post
     model: sonnet
     durationSec: 39
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 11.3
+    tokenShare: 6.6
   - task: Fact-check the Blog post
     model: sonnet
     durationSec: 110
     toolCalls: 12
     modelCalls: 8
-    tokenShare: 9.4
+    tokenShare: 5.5
   - task: Re-check two changed lines
     model: sonnet
     durationSec: 131
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.9
+    tokenShare: 2.9
+  - task: Blind read of reply drafts
+    model: sonnet
+    durationSec: 281
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.8
+  - task: Standards review of reply
+    model: sonnet
+    durationSec: 328
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 3.3
+  - task: Spec review of reply
+    model: sonnet
+    durationSec: 342
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 4.4
+  - task: Second reader on the reply
+    model: sonnet
+    durationSec: 358
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.6
+  - task: Fact-check the reply
+    model: sonnet
+    durationSec: 411
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 5
+  - task: Re-check the added gloss
+    model: sonnet
+    durationSec: 422
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 1.9
 gitBranch: claude/zen-heisenberg-v4p2px
 entrypoint: remote_trigger
 cliVersion: 2.1.358
