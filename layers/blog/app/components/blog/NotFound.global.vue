@@ -19,7 +19,7 @@ useHead({ title: 'No such Persona · The Blog', bodyAttrs: { class: 'bl-page' } 
     <ul class="nf-cards">
       <li v-for="p in PERSONA_SLUGS" :key="p">
         <NuxtLink :to="`/t/blog/${p}`" :style="{ '--pa': personaMeta(p).accent }">
-          <span class="nf-name">{{ personaMeta(p).name }}</span>
+          <span class="nf-name" :style="{ color: personaTextColour(p) }">{{ personaMeta(p).name }}</span>
           <span class="nf-epithet">{{ personaMeta(p).epithet }}</span>
         </NuxtLink>
       </li>
@@ -45,6 +45,6 @@ useHead({ title: 'No such Persona · The Blog', bodyAttrs: { class: 'bl-page' } 
 }
 .nf-cards a:hover { border-color: var(--pa); }
 .nf-cards a:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
-.nf-name { font-family: var(--bl-mono); font-size: 0.95rem; font-weight: 700; color: color-mix(in srgb, var(--pa) 75%, var(--bl-ink)); }
+.nf-name { font-family: var(--bl-mono); font-size: 0.95rem; font-weight: 700; }
 .nf-epithet { font-family: var(--bl-serif); font-size: 0.95rem; color: var(--bl-ink); }
 </style>

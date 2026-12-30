@@ -81,24 +81,28 @@ describe('accent-coloured small text', () => {
   })
 
   it('takes the mix in theme.css, except for large text', () => {
-    const raw = [...css.matchAll(/^(.*?)(?<![-\w])color: var\(--bl-accent\);/gm)].map((m) => m[1]!.trim())
-    // The feed headline on hover and the post's drop cap.
-    expect(raw).toEqual(['.bl .feed .post-link:hover h2 {', ''])
+    const raw = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter((m) => /(?<![-\w])color: var\(--bl-accent\);/.test(m[2]!))
+      .map((m) => m[1]!.trim().replace(/\s+/g, ' '))
+    expect(raw).toEqual([
+      '.bl .feed .post-link:hover h2',
+      '.bl .prose--cap > p:first-child::first-letter, .bl .prose--cap > div > p:first-child::first-letter',
+    ])
   })
 
   it.each([
     'components/blog/FeedItem.vue',
     'pages/t/blog/index.vue',
     'pages/t/blog/[space]/[...slug].vue',
+    'components/blog/NotFound.global.vue',
   ])('takes the mix for Persona names in %s', (path) => {
     expect(source(path)).toContain(':style="{ color: personaTextColour(')
     expect(source(path)).not.toMatch(/color: personaMeta\(/)
   })
 
-  it('mixes the same share in the script helper and the 404 names', () => {
+  it('mixes the same share in the script helper', () => {
     const textShare = share(css, 'var\\(--bl-accent\\)')
     expect(share(source('utils/personas.ts'), '\\$\\{personaMeta\\(slug\\)\\.accent\\}')).toBe(textShare)
-    expect(share(source('components/blog/NotFound.global.vue'), 'var\\(--pa\\)')).toBe(textShare)
   })
 
   it.each(personaAccents)('keeps white readable on the current %s card', (_, accent) => {
