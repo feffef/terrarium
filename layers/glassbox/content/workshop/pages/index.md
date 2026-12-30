@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Lifting a line clamp while a term or link inside is focused or open (nearest "Focus indicators", `web-standards/31.focus-indicators.md`).
 - Telling a pull request that closes an issue from one that only mentions it, by the issue timeline (nearest "GitHub REST API", `git-github/15.github-rest-api.md`).
 
 ### Too long
