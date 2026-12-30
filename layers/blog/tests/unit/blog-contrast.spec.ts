@@ -80,6 +80,15 @@ describe('accent-coloured small text', () => {
     })
   })
 
+  // The "About me" label sits under the panel's white shine, which lowers
+  // contrast in the dark scheme; take it at full strength.
+  it.each(personaAccents)('keeps the %s label readable on the dark panel shine', (_, accent) => {
+    const alpha = Number(/rgba\(255, 255, 255, ([\d.]+)\)/.exec(dark['--bl-glass-shine']!)?.[1])
+    const shone = mix('#ffffff', alpha * 100, hex(dark, '--bl-surface'))
+    const text = mix(accent, share(css, 'var\\(--bl-accent\\)'), hex(dark, '--bl-ink'))
+    expect(contrast(text, shone)).toBeGreaterThanOrEqual(4.5)
+  })
+
   it('takes the mix in theme.css, except for large text', () => {
     const raw = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
       .filter((m) => /(?<![-\w])color: var\(--bl-accent\);/.test(m[2]!))
