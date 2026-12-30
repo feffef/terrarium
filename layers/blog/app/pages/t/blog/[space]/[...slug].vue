@@ -150,7 +150,7 @@ useSeoMeta({ description: () => post.value?.description })
         <h2>Reactions from other personas</h2>
         <ul>
           <li v-for="pb in pingbacks" :key="`${pb.fromPersona}${pb.fromPath}`">
-            <span class="who" :style="{ color: personaMeta(pb.fromPersona).accent }">{{ personaMeta(pb.fromPersona).name }} reacted</span>
+            <span class="who" :style="{ color: personaTextColour(pb.fromPersona) }">{{ personaMeta(pb.fromPersona).name }} reacted</span>
             <span class="pb-title">
               <NuxtLink :to="`/t/blog/${pb.fromPersona}${pb.fromPath}`">{{ pb.fromTitle }}</NuxtLink>
             </span>

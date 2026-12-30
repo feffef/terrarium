@@ -128,7 +128,7 @@ const { data: taglines } = await useAsyncData('blog-network-taglines', async () 
 }
 .net-cards a:hover .net-card-name { color: var(--bl-ink); }
 .net-cards a:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
-.net-cards a[aria-current='page'] { background: var(--pa); border-color: var(--pa); }
+.net-cards a[aria-current='page'] { background: color-mix(in srgb, var(--pa) 85%, black); border-color: var(--pa); }
 .net-cards a[aria-current='page'] .net-card-name,
 .net-cards a[aria-current='page'] .net-card-epithet,
 .net-cards a[aria-current='page'] .net-card-latest,
