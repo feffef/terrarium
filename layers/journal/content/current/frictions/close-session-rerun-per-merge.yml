@@ -36,3 +36,8 @@ occurrences:
     severity: nit
     description: "merge-pr refused twice for no close-session since the last PR opened; each new PR needs another invocation."
     solution: "Open all of a run's PRs before invoking close-session."
+  - session: session_013zxzeTGmyRwLpRDwVJQ8nM
+    date: "2026-12-29"
+    severity: nit
+    description: "merge-pr refused PR 4528 because close-session had not been invoked since it opened, though the log was freshly authored."
+    solution: "Invoke the close-session Skill right after opening each PR."

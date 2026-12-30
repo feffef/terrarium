@@ -38,3 +38,8 @@ occurrences:
     severity: minor
     description: "Dropped many harvest clusters on the last run's digest verdicts and issue titles without rereading code or issue bodies, against step 3."
     solution: "Have harvest extract mark entries a past run dropped, so only new or re-raised ones need judging."
+  - session: session_013zxzeP2cpS3mzBdoiKiyAa
+    date: "2026-12-29"
+    severity: minor
+    description: "harvest step 3: dropped many older clusters on earlier runs' verdicts, without a fresh code search, per-session git log or reading every issue cited."
+    solution: "Have the check-clusters record carry each past drop by entry id, so a run does not re-judge it."

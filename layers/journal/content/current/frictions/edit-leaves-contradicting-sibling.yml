@@ -72,3 +72,13 @@ occurrences:
     severity: minor
     description: "The first commit left other docs describing the old audit (the interactive map spec, a test title, a script comment) and ADR-0004 without the new lighter review; CLAUDE.md asks for that grep in the same edit."
     solution: "Grep for the old behaviour's phrasings (seven days, one checker per Skill), not only for deleted file names."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: minor
+    description: "Doc-fix design missed that impl-brief reads audit-docs' Live list; review caught it and cost a second review round."
+    solution: "design-brief could ask for consumers of any edited list."
+  - session: session_013zxzeQp93Y3jqJwaRZN8Ln
+    date: "2026-12-29"
+    severity: minor
+    description: "A confirmed CLAUDE.md trigger rewrite broke a spec, because a Human-only hook quotes the trigger; only code review caught it."
+    solution: "audit-docs checkers should grep scripts/hooks for a quoted sentence; read-first-hint.ts quotes CLAUDE.md triggers."

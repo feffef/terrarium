@@ -79,3 +79,8 @@ occurrences:
     severity: moderate
     description: "blog-post step 9's two-pass goal was missed: fact-checker ran once and re-checked twice, with two code-review rounds, as review and checker findings changed the blob."
     solution: "Apply every review note before the first checker pass and keep wording fixes out of later rounds."
+  - session: session_013zxzeQWjmnVn8H1kiAicPZ
+    date: "2026-12-29"
+    severity: moderate
+    description: "Two short posts took twelve subagents; a few clarity edits to the reply needed a further two-reviewer round plus a fact re-check."
+    solution: "Let a blog post's reader-note edits take the fact checker alone, without a second two-axis code-review."

@@ -1,7 +1,7 @@
 name: followup-review-overcost
 surface: safe
 summary: "pr-workflow's review rules sent tiny first pushes and small follow-up commits through full two-agent code-review rounds whose cost far exceeded what they found. see: clear-backlog-further-round-on-nit-rewraps; clear-backlog-review-round-low-yield; prepush-gate-review-skipped; reviewer-findings-mostly-wrong; reviewer-wording-nit-extra-rounds."
-cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: ledger YAML plus two short Skill edits took eight reviewer agents (T59E). On 2026-12-28 full rounds followed tiny follow-ups outside clear-backlog (RRTo, about 600k subagent tokens; RaLb, a short blog reply), and late owner watchFor items re-ran the gate four times and code-review three (RP6v). clear-backlog's further-round trigger is its own entry."
+cause: "pr-workflow.md asks for code-review before a first push (PRs #1853, #1854) and on a larger follow-up; before PR #2321's simple-change bar a 1- to 6-line diff, and since then a prose cut already probed, a 40-line review-fix commit or a 2-line one, ran two-agent rounds costing 120k-370k subagent tokens for little or cosmetic findings. Signals: 'follow-up rule', 'further code-review rounds', 'two review agents for a N-line diff', 'subagent tokens'. PR #4040 (2026-12-10) exempted ledger-only edits and deleted prune-trial files from the simple-change caps. On 2026-12-26 re-check rounds after nit-only fixes found nothing on two branches (NwGc). On 2026-12-27 it rose to moderate: ledger YAML plus two short Skill edits took eight reviewer agents (T59E). On 2026-12-28 full rounds followed tiny follow-ups outside clear-backlog (RRTo, about 600k subagent tokens; RaLb, a short blog reply), and late owner watchFor items re-ran the gate four times and code-review three (RP6v). clear-backlog's further-round trigger is its own entry. PR #4524 (2026-12-29) lets a follow-up that only applies review findings take the author's own read if it passes simpleChangeRefusal. On 2026-12-29 (QWjm) a few clarity edits to a blog reply still drew another two-reviewer round."
 status: accepted
 acceptedSeverity: moderate
 related:
@@ -24,6 +24,9 @@ fixes:
   - pr: 4040
     date: "2026-12-10"
     summary: "merge-pr simpleChangeRefusal exempts Friction Ledger edits and deleted prune-trial files from the 2-file and 10-line caps (closes #3959, #3977)"
+  - pr: 4524
+    date: "2026-12-29"
+    summary: "A follow-up that only applies review findings and passes the simple-change test takes the author's own read."
 occurrences:
   - session: session_013zxzeQmLcCUgtejDEMfTeg
     date: "2026-12-16"
@@ -130,3 +133,8 @@ occurrences:
     severity: minor
     description: "Workflow retro: any fixed nit resumes its reviewer for a re-check that found nothing (two reviewers reported it)."
     solution: "In rules() of clear-backlog-build.js, name an axis in recheck only for a refusal, an answered owner-call or a fixed non-nit."
+  - session: session_013zxzeQWjmnVn8H1kiAicPZ
+    date: "2026-12-29"
+    severity: moderate
+    description: "Two short posts took twelve subagents; a few clarity edits to the reply needed a further two-reviewer round plus a fact re-check."
+    solution: "Let a blog post's reader-note edits take the fact checker alone, without a second two-axis code-review."

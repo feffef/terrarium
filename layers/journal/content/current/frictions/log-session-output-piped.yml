@@ -33,3 +33,18 @@ occurrences:
     severity: nit
     description: "Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered."
     solution: "Run log-session.ts bare, every time."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: nit
+    description: "Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered."
+    solution: "Run it bare; known log-session-output-piped cluster."
+  - session: session_013zxzeQp93Y3jqJwaRZN8Ln
+    date: "2026-12-29"
+    severity: nit
+    description: "Piped log-session.ts output through grep, which the log-session Skill forbids because refusals print there."
+    solution: "Run it unfiltered; the call succeeded, so nothing was lost."
+  - session: session_013zxzeNvN3FeGGff8uk97bP
+    date: "2026-12-30"
+    severity: nit
+    description: "Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered."
+    solution: "Run log-session.ts bare, every time."

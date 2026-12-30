@@ -20,11 +20,6 @@ fixes:
     date: "2026-12-28"
     summary: "audit-skills rewritten as ten goals: each session read once, no per-Skill auditors."
 occurrences:
-  - session: session_013zxzeQE3vkH6hmhf9NTFxs
-    date: "2026-12-15"
-    severity: minor
-    description: "Sixteen subagent hand-backs arrived as long messages in my context (about 7000 words), and I rewrote their findings into notes by hand."
-    solution: "Let behaviour subagents write their report to a scratchpad file and return a short summary, as the data-file pattern already does."
   - session: session_013zxzeQqF23sVhxze5jBbkq
     date: "2026-12-16"
     severity: minor

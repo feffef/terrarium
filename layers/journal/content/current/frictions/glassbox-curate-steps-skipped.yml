@@ -43,6 +43,9 @@ fixes:
   - pr: 4277
     date: "2026-12-22"
     summary: "Step 7.4 is one rule: the claim check is the last thing to touch guide text (#3876)."
+  - pr: 4532
+    date: "2026-12-29"
+    summary: "Prune Trial: cut restated Done-when lines and the stop-excuse list from SKILL.md, keeping the step text."
 occurrences:
   - session: session_013zxzeRJkF9hua4YHnnCs1U
     date: "2026-12-24"

@@ -26,11 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeQP1wYvSazvsooqfoe
-    date: "2026-12-15"
-    severity: nit
-    description: "First Agent call blocked by the dispatch-read guard because I had not yet read dispatch-subagents; CLAUDE.md requires it before any brief."
-    solution: "Read dispatch-subagents right after the Skill step that says to dispatch; the guard caught it at once."
   - session: session_013zxzeQqF23sVhxze5jBbkq
     date: "2026-12-16"
     severity: minor
@@ -121,3 +116,8 @@ occurrences:
     severity: nit
     description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
     solution: "Read dispatch-subagents first and paste the printed review args whole."
+  - session: session_013zxzeT8VtZDFZuVF8xTRgx
+    date: "2026-12-30"
+    severity: nit
+    description: "First fact-check dispatch was blocked: had not read dispatch-subagents before writing the brief."
+    solution: "The digest Skill's fact-check step could name dispatch-subagents."

@@ -2,13 +2,11 @@ name: stop-hook-nag
 summary: >-
   An end-of-turn reminder told agents to commit and push while checks were still running; see: push-early-skipped.
 cause: >-
-  The Stop hook demands commit and push on every turn while a gate, build or fact-check subagent is still running, against ADR-0004's push-after-gate rule. Since PR #2828 (2026-11-04) ADR-0003 and ADR-0004 let agents push their branch early and often (a push opens nothing) and open the PR only after code-review and the gate, so a pushed commit on the Stop hook's ask no longer breaks a rule.
+  The Stop hook demands commit and push on every turn while a gate, build or fact-check subagent is still running, against ADR-0004's push-after-gate rule. Since PR #2828 (2026-11-04) ADR-0003 and ADR-0004 let agents push their branch early and often (a push opens nothing) and open the PR only after code-review and the gate, so a pushed commit on the Stop hook's ask no longer breaks a rule. On 2026-12-29 (TGmy) the ask to commit came while a writer subagent was still editing, and an unchecked draft was committed.
 surface: outside
 status: open
 ref: "issue #2233: the owner accepts the cost, since the nag comes from the harness-side stop-hook-git-check.sh (issue #1653) and repo rules already say to decline it. Not for a survey to re-propose: the owner alone may revisit pushing the branch early and opening the PR after review, once the pr-workflow.md prune trial is judged"
 related:
-  - entry: stop-hook-demands-premature-action
-    rule: That entry is a repo Stop hook demanding close-session or a subscription too early; here the harness nag asks to commit and push while checks run.
   - entry: push-early-skipped
     rule: The session had simply not pushed as ADR-0003 asks and the hook caught it.
 notes: |-
@@ -39,3 +37,8 @@ occurrences:
     severity: nit
     description: "Stop hook flagged two unpushed commits while the gate ran; CLAUDE.md asks to push the branch early."
     solution: "Push right after the first commit."
+  - session: session_013zxzeTGmyRwLpRDwVJQ8nM
+    date: "2026-12-29"
+    severity: nit
+    description: "Stop hook asked to commit while a writer subagent was still editing, so an unchecked draft was committed."
+    solution: "The hook could skip files while a background writer runs."

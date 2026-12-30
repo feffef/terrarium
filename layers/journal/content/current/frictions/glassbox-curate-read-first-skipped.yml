@@ -22,6 +22,9 @@ fixes:
   - pr: 3001
     date: "2026-11-09"
     summary: "glassbox-curate SKILL.md states the Subject read as a Done-when (every Subject page read in full, plus outside pages a change would edit) and drops the removal-only exemption."
+  - pr: 4532
+    date: "2026-12-29"
+    summary: "Prune Trial: cut restated Done-when lines and the stop-excuse list from SKILL.md, keeping the step text."
 occurrences:
   - session: session_013zxzeShxXa1tFosPsurptd
     date: "2026-12-19"
