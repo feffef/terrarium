@@ -1,13 +1,5 @@
 name: audit-skills
 runs:
-  - session: session_013zxzeQi2wG6G8UMWa2bHxB
-    startedAt: 2026-11-28T00:46:34Z
-    durationSeconds: 1116
-    inputTokens: 579
-    outputTokens: 161372
-    cacheReadTokens: 29873398
-    cacheWriteTokens: 1512219
-    costUsd: 8.6602383
   - session: session_013zxzeRuABPzCAHRFWrpMG7
     startedAt: 2026-11-29T00:45:42Z
     durationSeconds: 1399
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 48008241
     cacheWriteTokens: 3573259
     costUsd: 17.8006773
+  - session: session_013zxzePXFWFfS9rvtMmM14i
+    startedAt: 2026-12-29T00:46:45Z
+    durationSeconds: 1124
+    inputTokens: 282
+    outputTokens: 116596
+    cacheReadTokens: 21362264
+    cacheWriteTokens: 817946
+    costUsd: 5.6635094
