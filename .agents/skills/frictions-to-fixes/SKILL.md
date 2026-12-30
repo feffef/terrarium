@@ -110,7 +110,7 @@ evidence and design into §6's brief and the PR description.
 Goal: each dispatched fix is a committed, gate-green, unpushed branch built by a
 Sonnet agent in its own worktree.
 
-Doc-only fixes (Markdown: CLAUDE.md, one of our Skills, a Skill Inventory entry)
+Doc-only fixes (CLAUDE.md, one of our Skills' Markdown, a Skill Inventory entry)
 all go to **one** agent and branch; each code or config fix gets its own. Use
 `model: sonnet` and [`impl-brief.md`](impl-brief.md) with the fixes (problem,
 evidence, design) and `{SCRATCH_DIR}` filled, plus `dispatch-subagents` §3's
