@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSb1oXohozSfAjULpJ
 startedAt: 2026-12-30T02:07:05Z
-endedAt: 2026-12-30T02:22:01Z
+endedAt: 2026-12-30T02:25:04Z
 kind: autonomous
 goal: Fix recurring session frictions
 status: in-review
-outcome: Two one-line doc fixes merged; the ledger update is still waiting for CI
-summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent appended the window's frictions to the Friction Ledger; no regression met the bar for an issue. Three picks were designed: one fix for re-reviews after merging main, one for visitor heredoc scripts refused by the background guard, and no change for rewrite drift. PR 4542 with the two doc lines is merged. PR 4541 carries the ledger and is open. Still open after it: the closing ledger PR (recording the fixes and splitting the memory-page conflicts out of main-moved-while-pr-open)."
+outcome: Doc fixes and ledger update merged; the closing ledger change is being gated
+summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent appended the window's frictions to the Friction Ledger; no regression met the bar for an issue. Three picks were designed: one fix for re-reviews after merging main, one for visitor heredoc scripts refused by the background guard, and no change for rewrite drift. PR 4542 (the two doc lines) and PR 4541 (the ledger) are merged. The closing ledger change records both fixes and splits the page-conflict cases into their own entry; it is pushed and waiting for the gate before its PR opens."
 prs:
   - "4541"
   - "4542"
@@ -97,23 +97,29 @@ frictions:
   - description: Review found the built visitor-brief line overstated the guard (any ampersand, not only a bare one); fixed before merge.
     solution: Check a design's claim about a guard against its source before building.
     severity: nit
-durationSec: 896
+  - description: The harness says push only to the session branch, while the Skill asks for one branch per fix PR; I followed the Skill.
+    solution: Have the Routine prompt permit the Skill's extra branches.
+    severity: nit
+durationSec: 1080
 models:
-  claude-sonnet-5-6: 126
+  claude-sonnet-5-6: 147
 toolCounts:
   Skill: 4
   Read: 5
-  Bash: 43
+  Bash: 53
   Agent: 6
   ToolSearch: 1
   SendMessage: 1
   mcp__github__subscribe_pr_activity: 2
-  Write: 5
-  ReadNotifications: 3
+  Write: 6
+  ReadNotifications: 4
   mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
   - docs/agents/pr-workflow.md
   - .agents/skills/visitor-loop/visitor-brief.md
+  - layers/journal/content/current/frictions/adjacent-line-conflicts-between-open-prs.yml
+  - layers/journal/content/current/frictions/main-moved-while-pr-open.yml
+  - layers/journal/content/current/frictions/subagent-guard-denies-ampersand-in-script.yml
   - layers/journal/content/current/frictions/append-note-length-unchecked.yml
   - layers/journal/content/current/frictions/audit-skills-run-cost.yml
   - layers/journal/content/current/frictions/blocked-waiting.yml
@@ -131,7 +137,6 @@ filesEdited:
   - layers/journal/content/current/frictions/harvest-check-clusters-errors-unclear.yml
   - layers/journal/content/current/frictions/harvest-dropped-cluster-evidence-cost.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
-  - layers/journal/content/current/frictions/main-moved-while-pr-open.yml
   - layers/journal/content/current/frictions/merge-pr-own-read-refusal.yml
   - layers/journal/content/current/frictions/open-issues-json-grepped.yml
   - layers/journal/content/current/frictions/placeholder-guard-denies-quoted-placeholder.yml
@@ -145,7 +150,6 @@ filesEdited:
   - layers/journal/content/current/frictions/session-id-hand-typed.yml
   - layers/journal/content/current/frictions/stop-hook-demands-premature-action.yml
   - layers/journal/content/current/frictions/stop-hook-nag.yml
-  - layers/journal/content/current/frictions/subagent-guard-denies-ampersand-in-script.yml
   - layers/journal/content/current/frictions/visitor-loop-brief-gaps.yml
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
   - layers/journal/content/current/frictions/audit-skills-notes-failed-review.yml
@@ -433,26 +437,26 @@ subagents:
     durationSec: 323
     toolCalls: 34
     modelCalls: 24
-    tokenShare: 23.6
+    tokenShare: 21.4
   - type: general-purpose
     task: Design fixes for picked frictions
     durationSec: 101
     toolCalls: 16
     modelCalls: 11
-    tokenShare: 9.1
+    tokenShare: 8.2
   - type: general-purpose
     task: Build the two doc fixes
     model: sonnet
     durationSec: 209
     toolCalls: 21
     modelCalls: 13
-    tokenShare: 7.3
+    tokenShare: 6.6
   - type: general-purpose
     task: Standards review of doc fixes
     durationSec: 42
     toolCalls: 13
     modelCalls: 6
-    tokenShare: 6.3
+    tokenShare: 5.7
   - type: general-purpose
     task: Spec review of doc fixes
     denied: true
@@ -461,7 +465,7 @@ subagents:
     durationSec: 66
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2.4
 gitBranch: claude/eager-ptolemy-jp249x
 entrypoint: remote_trigger
 cliVersion: 2.1.358
