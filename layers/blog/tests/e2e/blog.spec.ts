@@ -469,6 +469,21 @@ describe('blog Tenant', async () => {
     }
   })
 
+  // The mixed accent must resolve against the Persona's inline accent, not the
+  // theme's (#4520): Kevin's #4f8f6a, 75% over the light ink #1c1b19.
+  it('mixes a Persona page\'s small accent text from that Persona\'s accent', async () => {
+    const page = await createPage()
+    try {
+      await page.goto(url('/t/blog/kevin'), { waitUntil: 'hydration' })
+      const colour = await page.locator('.byline').evaluate((el) => getComputedStyle(el).color)
+      const channels = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(colour)?.slice(1).map(Number)
+      expect(channels, colour).toBeDefined()
+      for (const [i, expected] of [0.2598, 0.4471, 0.3363].entries()) expect(channels![i]).toBeCloseTo(expected, 3)
+    } finally {
+      await page.close()
+    }
+  })
+
   // WCAG 2.5.8 (#3557): the breadcrumb and Back links are tap targets.
   it('keeps the breadcrumb and Back links at least 24px tall on a phone', async () => {
     const page = await createPage()

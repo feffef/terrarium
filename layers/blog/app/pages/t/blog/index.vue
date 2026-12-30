@@ -166,7 +166,7 @@ useSeoMeta({
               <div class="thread" role="group" :aria-label="`Thread: ${members[0]!.title}`">
                 <ol>
                   <li v-for="m in members" :key="`${m.persona}${m.path}`">
-                    <span class="who" :style="{ color: personaMeta(m.persona).accent }">{{ personaMeta(m.persona).name }}</span>
+                    <span class="who" :style="{ color: personaTextColour(m.persona) }">{{ personaMeta(m.persona).name }}</span>
                     <span>
                       <NuxtLink :to="`/t/blog/${m.persona}${m.path}`">{{ m.title }}</NuxtLink>
                       <time class="thread-date" :datetime="m.publishedAt">{{ formatBlogDate(m.publishedAt) }}</time>

@@ -36,7 +36,7 @@ const route = useRoute()
     <NuxtLink class="post-link" :to="`/t/blog/${linkPrefix}${post.path}`">
       <div class="when">
         {{ formatBlogDate(post.publishedAt) }}
-        <span v-if="persona" class="who" :style="{ color: personaMeta(persona).accent }">{{ personaMeta(persona).name }}</span>
+        <span v-if="persona" class="who" :style="{ color: personaTextColour(persona) }">{{ personaMeta(persona).name }}</span>
       </div>
       <h2>{{ post.title }}</h2>
       <p v-if="post.description" class="excerpt">{{ post.description }}</p>

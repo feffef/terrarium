@@ -45,6 +45,6 @@ useHead({ title: 'No such Persona · The Blog', bodyAttrs: { class: 'bl-page' } 
 }
 .nf-cards a:hover { border-color: var(--pa); }
 .nf-cards a:focus-visible { outline: 2px solid var(--pa); outline-offset: 2px; }
-.nf-name { font-family: var(--bl-mono); font-size: 0.95rem; font-weight: 700; color: var(--pa); }
+.nf-name { font-family: var(--bl-mono); font-size: 0.95rem; font-weight: 700; color: color-mix(in srgb, var(--pa) 75%, var(--bl-ink)); }
 .nf-epithet { font-family: var(--bl-serif); font-size: 0.95rem; color: var(--bl-ink); }
 </style>

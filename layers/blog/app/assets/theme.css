@@ -49,6 +49,9 @@ body.bl-page {
 }
 
 .bl {
+  /* The accent for small text, mixed for 4.5:1 (#4520). Declared here, not on
+     :root, so it follows the Persona accent set inline on this element. */
+  --bl-accent-text: color-mix(in srgb, var(--bl-accent) 75%, var(--bl-ink));
   max-width: 44rem;
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
@@ -75,7 +78,7 @@ body.bl-page {
 }
 /* 24px tap target with no layout shift (#3557). */
 .bl .crumb a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--bl-faint); text-decoration: none; }
-.bl .crumb a:hover { color: var(--bl-accent); }
+.bl .crumb a:hover { color: var(--bl-accent-text); }
 .bl .crumb .sep { margin: 0 0.4rem; opacity: 0.6; }
 .bl .crumb .here { color: var(--bl-muted); }
 
@@ -95,7 +98,7 @@ body.bl-page {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--bl-accent);
+  color: var(--bl-accent-text);
   margin: 0 0 0.8rem;
   display: flex;
   align-items: center;
@@ -118,7 +121,7 @@ body.bl-page {
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: var(--bl-accent);
+  color: var(--bl-accent-text);
   margin: 2.75rem 0 0;
 }
 .bl .sprig::before,
@@ -143,7 +146,7 @@ body.bl-page {
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
-.bl .post-nav-link:hover { border-color: var(--bl-accent); color: var(--bl-accent); }
+.bl .post-nav-link:hover { border-color: var(--bl-accent); color: var(--bl-accent-text); }
 .bl .post-nav-newer { text-align: right; align-items: flex-end; }
 .bl .post-nav-dir {
   font-family: var(--bl-mono);
@@ -172,7 +175,7 @@ body.bl-page {
   font-size: 0.78rem;
 }
 .bl .post-nav-back a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--bl-muted); text-decoration: none; }
-.bl .post-nav-back a:hover { color: var(--bl-accent); }
+.bl .post-nav-back a:hover { color: var(--bl-accent-text); }
 
 /* Post feed on the landing */
 .bl .feed { list-style: none; margin: 1.6rem 0 0; padding: 0; }
@@ -220,7 +223,7 @@ body.bl-page {
 .bl .feed .post-link:hover h2 { color: var(--bl-accent); }
 .bl .feed .excerpt { margin: 0; color: var(--bl-muted); font-size: 0.96rem; }
 .bl .feed .reply { font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-muted); margin: -0.5rem 0 0.6rem; }
-.bl .feed .reply a { color: var(--bl-accent); }
+.bl .feed .reply a { color: var(--bl-accent-text); }
 .bl .empty { color: var(--bl-faint); font-style: italic; font-family: var(--bl-serif); }
 .bl .show-all-posts {
   display: block;
@@ -237,7 +240,7 @@ body.bl-page {
 .bl .feed-filter { margin: 0 0 1rem; font-family: var(--bl-mono); font-size: 0.8rem; color: var(--bl-muted); }
 .bl .feed-filter strong { color: var(--bl-ink); }
 /* 24px tap target, inline so row height stays put (#3870). */
-.bl .feed-filter a { padding-block: 5px; color: var(--bl-accent); }
+.bl .feed-filter a { padding-block: 5px; color: var(--bl-accent-text); }
 .bl .start-here {
   display: flex;
   flex-wrap: wrap;
@@ -251,7 +254,7 @@ body.bl-page {
   background: color-mix(in srgb, var(--bl-accent) 9%, var(--bl-surface));
   text-decoration: none;
 }
-.bl .start-here-label { font-family: var(--bl-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--bl-accent); }
+.bl .start-here-label { font-family: var(--bl-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--bl-accent-text); }
 .bl .start-here-text { font-family: var(--bl-serif); font-size: 1.1rem; font-weight: 600; color: var(--bl-ink); }
 .bl .show-all-posts:hover { color: var(--bl-ink); border-color: var(--bl-accent); }
 
@@ -272,11 +275,11 @@ body.bl-page {
   text-decoration: none;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.bl .tag-chip:hover { color: var(--bl-accent); border-color: var(--bl-accent); }
+.bl .tag-chip:hover { color: var(--bl-accent-text); border-color: var(--bl-accent); }
 
 /* One slim line under the post header pointing a newcomer at the Glass Box guide. */
 .bl .new-here { margin: 0 0 1.4rem; font-family: var(--bl-mono); font-size: 0.8rem; color: var(--bl-muted); }
-.bl .new-here a { color: var(--bl-accent); text-decoration: underline; }
+.bl .new-here a { color: var(--bl-accent-text); text-decoration: underline; }
 
 /* Front door (`/t/blog`) sidebar: the aside itself carries NO box of its own
    here (`.about--plain` strips the "About me" panel's chrome) — the Blogger
@@ -368,7 +371,7 @@ body.bl-page {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--bl-accent);
+  color: var(--bl-accent-text);
   margin: 0 0 0.6rem;
 }
 .bl--landing .about .about-prose { font-size: 0.92rem; line-height: 1.55; color: var(--bl-muted); }
@@ -422,7 +425,7 @@ body.bl-page {
 .bl .thread li > :last-child { min-width: 0; }
 /* 24px tap target with no layout shift (#3863). Stays inline: inline-block
    would push the date below a wrapped title. */
-.bl .thread a { padding-block: 5px; color: var(--bl-accent); text-decoration: none; }
+.bl .thread a { padding-block: 5px; color: var(--bl-accent-text); text-decoration: none; }
 .bl .thread a:hover { text-decoration: underline; }
 .bl .thread-here { color: var(--bl-ink); font-weight: 600; }
 .bl .feed-views { display: flex; gap: 1.1rem; margin: 0 0 1.2rem; font-family: var(--bl-mono); font-size: 0.8rem; }
@@ -443,7 +446,7 @@ body.bl-page {
 .bl .prose h2 { font-family: var(--bl-serif); font-size: 1.45rem; line-height: 1.25; margin: 2.1rem 0 0.7rem; }
 .bl .prose h3 { font-family: var(--bl-serif); font-size: 1.18rem; margin: 1.6rem 0 0.5rem; }
 .bl .prose a {
-  color: var(--bl-accent);
+  color: var(--bl-accent-text);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--bl-accent) 45%, transparent);
   text-decoration-thickness: 1px;
@@ -483,7 +486,7 @@ body.bl-page {
 .bl .prose pre code { background: none; border: 0; padding: 0; font-size: 0.86rem; line-height: 1.55; overflow-wrap: normal; }
 .bl .prose ul, .bl .prose ol { margin: 0 0 1.15rem; padding-left: 1.3rem; }
 .bl .prose li { margin: 0.25rem 0; }
-.bl .prose li::marker { color: var(--bl-accent); }
+.bl .prose li::marker { color: var(--bl-accent-text); }
 .bl .prose hr {
   border: 0;
   height: 1px;
@@ -521,10 +524,10 @@ body.bl-page {
 .bl .pingbacks ul { list-style: none; margin: 0; padding: 0; }
 .bl .pingbacks li { padding: 0.7rem 0; border-top: 1px dashed var(--bl-line); }
 .bl .pingbacks li:first-child { border-top: 0; }
-.bl .pingbacks .who { font-family: var(--bl-mono); font-size: 0.74rem; color: var(--bl-accent); text-transform: capitalize; }
+.bl .pingbacks .who { font-family: var(--bl-mono); font-size: 0.74rem; color: var(--bl-accent-text); text-transform: capitalize; }
 .bl .pingbacks .pb-title { display: block; margin: 0.15rem 0; font-family: var(--bl-serif); font-size: 1.05rem; }
 .bl .pingbacks .pb-title a { color: var(--bl-ink); text-decoration: none; font-weight: 600; }
-.bl .pingbacks .pb-title a:hover { color: var(--bl-accent); }
+.bl .pingbacks .pb-title a:hover { color: var(--bl-accent-text); }
 .bl .pingbacks .blurb { color: var(--bl-muted); font-size: 0.92rem; font-style: italic; }
 
 /* Month headings on a Persona's post list; the first row needs no top gap. */
@@ -534,7 +537,7 @@ body.bl-page {
 
 /* Tag directory with meanings: each chip grows into a full-width row. */
 /* Padding and negative margin make a 24px tap target with no layout shift (#3675). */
-.bl .tag-meanings-toggle { display: block; margin: -6px 0 calc(0.6rem - 6px); padding: 6px 0; background: none; border: 0; cursor: pointer; font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-accent); text-decoration: underline; text-align: left; }
+.bl .tag-meanings-toggle { display: block; margin: -6px 0 calc(0.6rem - 6px); padding: 6px 0; background: none; border: 0; cursor: pointer; font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-accent-text); text-decoration: underline; text-align: left; }
 .bl .tag-directory--meanings { flex-direction: column; flex-wrap: nowrap; gap: 0.4rem; }
 .bl .tag-directory--meanings .tag-chip { display: block; border-radius: 10px; padding: 0.4rem 0.7rem; text-align: left; font-size: 0.72rem; }
 .bl .tag-directory--meanings .tag-meaning { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.35; white-space: normal; }

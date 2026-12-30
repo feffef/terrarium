@@ -27,3 +27,8 @@ export const PERSONA_SLUGS = Object.keys(routingMap.blog)
 export function personaMeta(slug: string): PersonaMeta {
   return PERSONAS[slug] ?? { name: slug, accent: '#4f6f8f', epithet: '' }
 }
+
+/** A Persona's accent as a small-text colour: the raw one is below 4.5:1. */
+export function personaTextColour(slug: string): string {
+  return `color-mix(in srgb, ${personaMeta(slug).accent} 75%, var(--bl-ink))`
+}
