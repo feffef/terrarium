@@ -116,8 +116,8 @@ link fails the Glass Box page checks (`link ... resolves to no page`).
 
 ## Diagrams
 
-With a person in the session (not a Loop), first take the sample step in
-`.claude/rules/ui-verification.md`.
+With a person in the session (not a `glassbox-curate` Loop), first take the
+sample step in `.claude/rules/ui-verification.md`.
 
 Optional, and the prose carries every fact: #1985's *Diagrams* section has the
 rules. Hand each to a subagent (`dispatch-subagents`): it drafts the
