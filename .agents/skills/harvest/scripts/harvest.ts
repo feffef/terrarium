@@ -322,7 +322,7 @@ export function loadIssues<T>(extract: string | undefined, fetch: () => T[]): T[
   return extract && existsSync(issuesPath(extract)) ? (JSON.parse(readFileSync(issuesPath(extract), 'utf8')) as T[]) : fetch()
 }
 
-/** The tests of steps 3 and 4 in order, and the fields a cluster record carries. */
+/** The tests of steps 3 and 4, and the fields a cluster record carries. */
 const TESTS = ['worth', 'unbuilt', 'unfiled', 'unrejected', 'ledger', 'simplifying', 'unacted', 'refuter'] as const
 
 /** The most Seedlings one run files. */

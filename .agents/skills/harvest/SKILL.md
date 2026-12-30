@@ -21,9 +21,10 @@ The argument `ideas` or `learnings` harvests that kind alone; with none, both.
    it with Read, about 150 lines a page. Done when the last entry's number
    equals the count `extract` printed; at 0, go to step 7.
 2. **Cluster.** Put every entry in a cluster, near-duplicates together, each
-   labelled **product** (what a visitor or the owner sees or uses) or
-   **workflow** (how agents are instructed, fenced or equipped). Never stop for
-   cost or time.
+   labelled **product** (what a visitor or the owner sees or uses: a Tenant, its
+   content, the UI) or **workflow** (how agents are instructed, fenced or
+   equipped: `CLAUDE.md`, rules, ADRs, Skills, guards, hooks, the gate, scripts
+   agents run). Never stop for cost or time.
 3. **Check relevance.** **Drop a cluster only on what you read or ran in this
    run:** the code itself, the issue's body. An issue title or an earlier run's
    drop line is not evidence. The one exception: what a past run dropped on
@@ -31,13 +32,14 @@ The argument `ideas` or `learnings` harvests that kind alone; with none, both.
 
    Redirect `harvest digest --extract <extract.json>` to
    `<scratchpad>/harvest-digest.txt` and read it all, about 200 lines a page
-   (issues closed `completed` over 30 days ago need `digest --all`). Then write
+   (issues closed `completed` over 30 days ago need `digest --all`), and judge
+   each cluster against it. Then write
    `<scratchpad>/harvest-checks.md`, one block per cluster: a `## <name>` line,
    `label:`, `entries:` (comma-separated numbers), `sessions:` (a count), one
    `<test>: evidence` line per test and a `verdict:`. A cluster that fails a test
    is `verdict: dropped <test>` with that test's line alone; one that passes them
-   all gets its verdict in step 4. A search that printed nothing is evidence only
-   once you know its pattern can match. Never filter script output with `head`
+   all gets its verdict in step 4. Evidence is what you read or ran; a search that
+   printed nothing counts only once you know its pattern can match. Never filter script output with `head`
    or `tail`.
    - `worth`: say who gains and how often it comes up, from evidence: the
      sessions that hit it, a count you ran, the page it is on. Something new
@@ -82,19 +84,21 @@ The argument `ideas` or `learnings` harvests that kind alone; with none, both.
    it cites and write a `refuter:` line with what it read. A cluster that stands
    is `verdict: open`; a refuted one is `verdict: dropped refuter`, and the next
    best takes its place. Once 3 are open, the other passing clusters are
-   `verdict: waiting`. Step 5 starts only when
+   `verdict: waiting`: later runs see them again until they leave the 7 days.
+   Step 5 starts only when
    `harvest check-clusters <that file> --extract <extract.json>` passes.
 5. **File** one Seedling per open cluster; learnings for one doc share one. Read
    `docs/agents/issue-tracker.md` and `triage-labels.md` first. For each:
    - Write the body to a scratchpad file as [`body-template.md`](body-template.md)
-     says. If the Seedling changes what visitors or the owner see, list open
+     says (read it first). If the Seedling changes what visitors or the owner see, list open
      questions on its pages, values and look (`clear-backlog` §2).
    - `harvest check-body <file> --extract <extract.json> --title "Seedling: ..."`
      must print `ok`.
    - Post it with `gh api`: that title, the label `ready-for-human`, its area
      labels (`auto-triage`'s "Area labels") and `-F body=@/absolute/path` (the
      checked file).
-   - Run `harvest check-posted <number> <file>`. On a mismatch, update the issue
+   - `harvest check-posted <number> <file>` must print that the issue stores the
+     checked keys. On a mismatch, update the issue
      once with the file's full body and check again; if it still fails, stop the
      run naming the issue.
    For each `adds #<number>` cluster, comment on that Seedling: the ADR-0017
@@ -102,8 +106,8 @@ The argument `ideas` or `learnings` harvests that kind alone; with none, both.
    output of `harvest block` unchanged. Read each comment back: it holds its
    cluster's key lines. List every number you filed or commented on.
 6. **Retro.** Read and follow `.agents/skills/retro/SKILL.md` (installed, never
-   edited; read the file, since the Skill tool refuses a model call of it), limited to this
-   Skill's steps, `body-template.md` and the helper; problems elsewhere stay
+   edited; read the file, since the Skill tool refuses a model call of it), applied to this
+   run and limited to this Skill's steps, `body-template.md` and the helper; problems elsewhere stay
    Frictions in the session log. Skip a candidate an open issue or open Ledger
    entry holds, and name it. If fewer than 3 were filed, what passes the worth
    test and step 4's refuter becomes one Seedling, titled `Seedling: retro ...`
