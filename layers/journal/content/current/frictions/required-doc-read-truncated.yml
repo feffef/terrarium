@@ -54,3 +54,13 @@ occurrences:
     severity: nit
     description: "Read only a grep excerpt of triage-labels.md before filing issue 4475, not the doc."
     solution: "Read the doc whole, as CLAUDE.md asks before filing."
+  - session: session_013zxzeNiVAPMmTVY4mCzAzn
+    date: "2026-12-29"
+    severity: minor
+    description: "Read only a grep excerpt of issue-tracker.md and not triage-labels.md before filing, against CLAUDE.md."
+    solution: "The visitor-loop step 4 could name both docs to read at that step."
+  - session: session_013zxzeNvN3FeGGff8uk97bP
+    date: "2026-12-30"
+    severity: minor
+    description: "Read only excerpts of issue-tracker.md and triage-labels.md before filing an issue, against CLAUDE.md."
+    solution: "Read both whole before filing."

@@ -442,3 +442,33 @@ occurrences:
     severity: nit
     description: "Wrote the PR verdict body and posted it in one command; the provenance guard blocked it."
     solution: "Write the body file first, as github-integration.md says."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: minor
+    description: "A PR body heredoc plus a variable path was refused by the provenance guard, and the retry failed because the file never got written."
+    solution: "Write bodies with the Write tool and pass an absolute path."
+  - session: session_013zxzeQp93Y3jqJwaRZN8Ln
+    date: "2026-12-29"
+    severity: nit
+    description: "Writing the PR body file and calling gh api in one command was blocked by the provenance guard."
+    solution: "Write the body first, as github-integration.md already says."
+  - session: session_013zxzeRqH23PfieQGWz71TD
+    date: "2026-12-29"
+    severity: nit
+    description: "The provenance guard refused a verdict post whose body path used a shell variable; retried with an absolute path."
+    solution: "github-integration.md already says so; write the body file in an earlier call and pass its absolute path."
+  - session: session_013zxzeQWjmnVn8H1kiAicPZ
+    date: "2026-12-29"
+    severity: nit
+    description: "Posting the reply verdict with a shell-variable body path was blocked by the provenance guard, though the GitHub doc I had read says so."
+    solution: "Always pass the literal absolute path to -F body=@."
+  - session: session_013zxzeNiVAPMmTVY4mCzAzn
+    date: "2026-12-29"
+    severity: nit
+    description: "First issue-filing command built bodies and paths from shell variables; the provenance guard blocked it."
+    solution: "Follow github-integration.md: literal body file paths, written in an earlier call."
+  - session: session_013zxzeNvN3FeGGff8uk97bP
+    date: "2026-12-30"
+    severity: nit
+    description: "A gh api comment with a shell-variable body path was blocked by the provenance guard; retried with the literal path."
+    solution: "Write the absolute body path out, as github-integration.md says."

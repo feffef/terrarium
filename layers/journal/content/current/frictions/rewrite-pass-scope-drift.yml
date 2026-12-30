@@ -66,3 +66,8 @@ occurrences:
     severity: minor
     description: "Rewriting 24 observations at once dropped three open suspicions; the fact check caught them."
     solution: "Diff each old note clause by clause before committing, as the watchFor item asks."
+  - session: session_013zxzeRmAEYCxuxAf8KacMU
+    date: "2026-12-29"
+    severity: minor
+    description: "Review found my prune dropped the I1 and I2 completion bars and overclaimed in the trial entry; one fix round, re-probe and re-review."
+    solution: "Before cutting a Done-when line, check the step body states the same bar."

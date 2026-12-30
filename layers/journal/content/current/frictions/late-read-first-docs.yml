@@ -483,3 +483,33 @@ occurrences:
     severity: nit
     description: "Ran git fetch in the digest call before reading git-conventions.md, against CLAUDE.md's read-first rule; no harm."
     solution: "Name git-conventions.md in harvest step 3, where the run first needs it."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: nit
+    description: "Ran the first gh api reads in the same command that printed github-integration.md, against CLAUDE.md's read-first rule."
+    solution: "Read the doc in its own earlier call."
+  - session: session_013zxzeRqH23PfieQGWz71TD
+    date: "2026-12-29"
+    severity: nit
+    description: "Ran git fetch before reading git-conventions.md, against CLAUDE.md's read-first rule; no harm resulted."
+    solution: "Read the doc before the first git command; the glassbox-update Skill cites it only for shallow clones."
+  - session: session_013zxzeRmAEYCxuxAf8KacMU
+    date: "2026-12-29"
+    severity: nit
+    description: "Ran git status and log in the same call that printed git-conventions.md, against CLAUDE.md's read-first rule."
+    solution: "Read the doc in its own call first."
+  - session: session_013zxzeNiVAPMmTVY4mCzAzn
+    date: "2026-12-29"
+    severity: nit
+    description: "Ran the first git command before reading git-conventions.md (CLAUDE.md); a hook reminded me."
+    solution: "Read it before visitor-loop's first git call."
+  - session: session_013zxzeP2cpS3mzBdoiKiyAa
+    date: "2026-12-29"
+    severity: minor
+    description: "Never read docs/agents/git-conventions.md or github-integration.md before git and gh commands, against CLAUDE.md, though hooks reminded me."
+    solution: "harvest step 1 and step 5 could name both docs next to the first command that needs them."
+  - session: session_013zxzeT8VtZDFZuVF8xTRgx
+    date: "2026-12-30"
+    severity: nit
+    description: "CLAUDE.md read-first rule: fetched and ran git in the same command that printed git-conventions.md."
+    solution: "Read the doc in a call of its own before the first git command."

@@ -118,3 +118,13 @@ occurrences:
     severity: minor
     description: "I edited files while a gate run was still going, against pr-workflow step 5, so its result did not count."
     solution: "Collect fixes in the scratchpad until the running gate finishes."
+  - session: session_013zxzeRqH23PfieQGWz71TD
+    date: "2026-12-29"
+    severity: nit
+    description: "A gate run was stopped and restarted because last review nits arrived while it was already running."
+    solution: "Wait for every reviewer's report before starting the gate, as pr-workflow's order says."
+  - session: session_013zxzeTGmyRwLpRDwVJQ8nM
+    date: "2026-12-29"
+    severity: nit
+    description: "Stopped a running gate to apply claim-check wording, then reran it."
+    solution: "Finish the claim check before starting the gate."

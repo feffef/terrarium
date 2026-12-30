@@ -3,7 +3,6 @@ summary: A cd in the main agent's shell, alone or inside a compound command, mov
 cause: "In the primary session the Bash tool keeps the working directory between calls, so any cd (a bare one, or one chained inside a compound command) into a worktree, the frictions folder, .agents/skills or node_modules persists: later relative paths fail, git or merge-pr runs in the wrong checkout, removing a worktree leaves the shell in a deleted directory, and parallel Bash calls that cd race on the shared directory (a commit pushed to the wrong branch). Signals: 'a cd into', 'chained cd', 'moved the primary working directory', 'had to cd back', 'deleted directory', parallel calls landing in the wrong checkout. On 2026-12-26 (PBDz) after a cd into a builder worktree the harness took it for the primary directory and refused the cd back."
 surface: safe
 status: open
-ref: "fix PR #2507 merged 2026-10-25"
 notes: |-
   2026-10-21 design: a hint or guard on a bare cd, or a reworded cd line in docs, dropped: our own briefs tell sessions to run cd <root> &&, so a guard would flag recommended usage; the harness flags the drift and recovery is one cd. Note for any later edit of dispatch-subagents §3 (open trial territory): its claim that the Bash tool resets cwd between calls is wrong for the primary session.
 fixes:
@@ -66,3 +65,8 @@ occurrences:
     severity: nit
     description: "A bare cd into the Midden artifacts folder moved the shell's working directory for a later call."
     solution: "Use absolute paths or a subshell."
+  - session: session_013zxzeQvX1e78uqeJWvGsXm
+    date: "2026-12-29"
+    severity: nit
+    description: "A cd into a build worktree silently moved the session's primary working directory there until the next cd back."
+    solution: "Use git -C and absolute paths for worktrees."

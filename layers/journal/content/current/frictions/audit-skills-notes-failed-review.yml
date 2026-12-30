@@ -24,3 +24,8 @@ occurrences:
     severity: minor
     description: "Review found four overstated audit summaries, fixed in two follow-up commits and extra review calls."
     solution: "Check each summary against its note's repeat count before appending."
+  - session: session_013zxzeNvN3FeGGff8uk97bP
+    date: "2026-12-30"
+    severity: minor
+    description: "The fact check found wrong claims and dropped rulings in the rewritten Skill notes; fixed before the pull request."
+    solution: "Diff each old note clause by clause and check each count against its log before committing."

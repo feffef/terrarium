@@ -32,3 +32,8 @@ occurrences:
     severity: moderate
     description: "Two curate PRs from one session, both waiting for the owner, edit adjacent memory-page lines and conflict, so one needs a follow-up merge."
     solution: "Keep memory-page gap entries apart by a blank line, or let a later run branch on the open PR when only the workshop page overlaps."
+  - session: session_013zxzeTGmyRwLpRDwVJQ8nM
+    date: "2026-12-29"
+    severity: minor
+    description: "merge-pr refused an own-read verdict after a merge of main added a run entry, costing a second code review."
+    solution: "simpleChangeRefusal could ignore files that arrived only through a merge of main."

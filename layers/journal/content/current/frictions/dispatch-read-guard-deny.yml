@@ -121,3 +121,8 @@ occurrences:
     severity: nit
     description: "First reviewer dispatch and first code-review call were blocked by guards: skill unread, head sha missing from args."
     solution: "Read dispatch-subagents first and paste the printed review args whole."
+  - session: session_013zxzeT8VtZDFZuVF8xTRgx
+    date: "2026-12-30"
+    severity: nit
+    description: "First fact-check dispatch was blocked: had not read dispatch-subagents before writing the brief."
+    solution: "The digest Skill's fact-check step could name dispatch-subagents."

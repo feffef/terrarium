@@ -119,3 +119,8 @@ occurrences:
     severity: nit
     description: "Waited on the background merge with a sleep call instead of ending the turn."
     solution: "End the turn and let the completion notification wake the session."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: nit
+    description: "Ran a no-op shell call while waiting on background work instead of ending the turn."
+    solution: "End the turn; the notification wakes the session."

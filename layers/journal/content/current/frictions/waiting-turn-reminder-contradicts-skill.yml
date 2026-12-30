@@ -1,7 +1,7 @@
 name: waiting-turn-reminder-contradicts-skill
 surface: outside
 summary: "While waiting on helpers, a reminder kept asking the agent to report progress although the Skill says a waiting turn ends with no text. see: clear-backlog-chat-rules-slips (The agent wrote chat lines on its own; here a harness reminder asked for them.); blocked-waiting (The agent slept or polled to wait; here the harm is a reminder that contradicts the Skill.)"
-cause: "clear-backlog SKILL.md had a waiting turn end with no text while the harness repeatedly reminds the agent to tell the user something, two opposite instructions. Since PR #4450 (2026-12-27) a waiting turn may end with one short line if the harness asks. Signals: 'reminders kept asking for a progress line', 'waiting turns end with no text'."
+cause: "clear-backlog SKILL.md had a waiting turn end with no text while the harness repeatedly reminds the agent to tell the user something, two opposite instructions. Since PR #4450 (2026-12-27) a waiting turn may end with one short line if the harness asks. Signals: 'reminders kept asking for a progress line', 'waiting turns end with no text'. On 2026-12-29 (QvX1, after #4450) the harness asked for visible text on each waiting turn, so the run wrote many filler status lines although the Skill allows one short line."
 status: open
 related:
   - entry: clear-backlog-chat-rules-slips
@@ -23,3 +23,8 @@ occurrences:
     severity: minor
     description: "clear-backlog says waiting turns end with no text, but the harness repeatedly reminded me to tell the user something; I also ran no-op sleep commands."
     solution: "Let section intro allow one short status line while waiting."
+  - session: session_013zxzeQvX1e78uqeJWvGsXm
+    date: "2026-12-29"
+    severity: nit
+    description: "clear-backlog asks for silent waiting turns, but the harness demanded visible text on each, producing many filler status lines."
+    solution: "Harness behaviour; the Skill already allows one short line."

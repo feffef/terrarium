@@ -12,3 +12,8 @@ occurrences:
     severity: nit
     description: "A visitor's Bash heredoc holding a Playwright script was blocked by the subagent background guard, apparently for an ampersand in the script."
     solution: "In .agents/skills/visitor-loop/visitor-brief.md, tell visitors to write scripts with the Write tool."
+  - session: session_013zxzeNiVAPMmTVY4mCzAzn
+    date: "2026-12-29"
+    severity: nit
+    description: "Editor visitor's heredoc script was blocked by the subagent background guard over a bare & in a regex."
+    solution: "Visitor brief template in .agents/skills/visitor-loop: write scripts with the Write tool."

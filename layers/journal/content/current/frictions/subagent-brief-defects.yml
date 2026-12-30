@@ -108,3 +108,8 @@ occurrences:
     severity: nit
     description: "Design brief picks said session ids were their last characters, which was false for two, so the designer's file globs failed twice."
     solution: "Give full session ids in picks."
+  - session: session_013zxzeQp93Y3jqJwaRZN8Ln
+    date: "2026-12-29"
+    severity: nit
+    description: "audit-docs step 1: gave reviewers the read-list and trial territory as a file path, not pasted verbatim."
+    solution: "Let the Skill accept a shared brief file."

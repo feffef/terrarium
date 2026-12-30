@@ -1,7 +1,7 @@
 name: reviewer-return-channel-mixed
 surface: safe
 summary: Reviewers and builders in one run were told to hand their result back through different channels, so several reported twice or could not tell which one counted.
-cause: "A review or build brief names StructuredOutput for round 1, while later messages ask for SubagentHandback plus a findings JSON file; the agent gets two contracts and reports on both or asks. Signals: 'StructuredOutput', 'SubagentHandback', 'findings file', 'reported twice'."
+cause: "A review or build brief names StructuredOutput for round 1, while later messages ask for SubagentHandback plus a findings JSON file; the agent gets two contracts and reports on both or asks. Signals: 'StructuredOutput', 'SubagentHandback', 'findings file', 'reported twice'. On 2026-12-29 (QvX1) harness TaskCreate reminders and a SubagentHandback offer reached workflow agents that already return StructuredOutput."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -23,3 +23,8 @@ occurrences:
     severity: nit
     description: "Retro, Both reviewer: the standards-source and glossary reads in reviewPrompt() are boilerplate for a 13-line one-file prose diff; the hand-off tool instruction also changed between turns."
     solution: "Add a small-diff skip clause to reviewPrompt() and name the hand-off tool once in the brief."
+  - session: session_013zxzeQvX1e78uqeJWvGsXm
+    date: "2026-12-29"
+    severity: nit
+    description: "Retro: TaskCreate reminders and a SubagentHandback offer reached workflow agents that track no tasks and already return StructuredOutput."
+    solution: "Harness noise; nothing in the repo to change."

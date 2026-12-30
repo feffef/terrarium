@@ -65,3 +65,13 @@ occurrences:
     severity: nit
     description: "Ended a turn after close-session before writing the log scratch, while the merge ran; the Stop hook flagged it."
     solution: "Write the log in the same turn that invokes close-session."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: nit
+    description: "After merging PR 4514, updated the log with log-session alone, so the Stop hook blocked the turn to demand close-session."
+    solution: "Invoke close-session after each merge, as the hook hint says."
+  - session: session_013zxzeRmAEYCxuxAf8KacMU
+    date: "2026-12-29"
+    severity: nit
+    description: "After the merge, authored the completed log before re-invoking close-session; log-session refused it."
+    solution: "Invoke close-session first after each merge, as the hook hint says."

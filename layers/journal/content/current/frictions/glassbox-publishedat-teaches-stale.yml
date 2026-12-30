@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "Review found my glassbox edits left teaches lines and a changed page's publishedAt stale, and a merge-gate sentence contradicting pr-workflow"
     solution: "When editing a page claim, update teaches and check publishedAt and the source doc in the same edit"
+  - session: session_013zxzeRqH23PfieQGWz71TD
+    date: "2026-12-29"
+    severity: minor
+    description: "Review found four unclear or incomplete sentences and uneven publishedAt updates in this run's corrections."
+    solution: "Fixed before the PR; rereading each changed passage whole, as writing-pages' Check says, catches these."

@@ -65,3 +65,8 @@ occurrences:
     severity: minor
     description: "harvest block printed the whole source session (all 40 ideas) on stderr for each of three clusters from one session, several thousand tokens repeated."
     solution: "harvest block: omit the ideas and learnings lists from stderr, or print each session once per call for many clusters."
+  - session: session_013zxzeP4pmhUoTASPKTu4UC
+    date: "2026-12-28"
+    severity: nit
+    description: "harvest block repeated the whole source session on stderr for entries from one session."
+    solution: "harvest block could omit the ideas and learnings lists from stderr."

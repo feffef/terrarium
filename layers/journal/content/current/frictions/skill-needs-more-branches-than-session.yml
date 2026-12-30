@@ -41,3 +41,8 @@ occurrences:
     severity: nit
     description: "The run's Skill needs a branch per fix PR while the session prompt says to push to no other branch; followed the Skill"
     solution: "Say in the routine prompt that fix branches are allowed"
+  - session: session_013zxzeSh2iYEcjVtPgCKTQv
+    date: "2026-12-28"
+    severity: minor
+    description: "clear-backlog made the owner answer whether groups may have separate branches; the owner asked for the Skill to settle it."
+    solution: "State in clear-backlog that running it permits one branch per group (in this run's Skill branch)."

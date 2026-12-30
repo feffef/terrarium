@@ -97,3 +97,8 @@ occurrences:
     severity: minor
     description: "Workflow retro: the read-the-whole-ADR hint for ADR-0006 and ADR-0016 fired after the edit, costing two late reads."
     solution: "Raise the hint at the first Read of a governed file (the ADR hint hook under scripts/hooks/)."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: nit
+    description: "Doc builder got the read-the-ADR hint for six ADRs only after editing the Skill; none changed the edit."
+    solution: "Known adr-read-after-edit cluster."

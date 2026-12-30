@@ -1,7 +1,7 @@
 name: survey-label-and-ledger-errors
 surface: safe
 summary: "A frictions-to-fixes survey left wrong labels or unfinished ledger work that the design or main session had to catch. see: ledger-candidates-partial-fix-hides-causes; frictions-to-fixes-briefs-mismatch."
-cause: "The survey subagent mislabels a candidate or leaves ledger work undone (a never-fixed label for a cause later commits fixed, a stored 'One occurrence.' cause, no cause rewrite after recorded fixes, a status set after a later fix merged), and the next agent finds it by checking. Signals: 'survey report labelled', 'the design agent found it', 'left work the ledger review had to catch'."
+cause: "The survey subagent mislabels a candidate or leaves ledger work undone (a never-fixed label for a cause later commits fixed, a stored 'One occurrence.' cause, no cause rewrite after recorded fixes, a status set after a later fix merged), and the next agent finds it by checking. Signals: 'survey report labelled', 'the design agent found it', 'left work the ledger review had to catch'. On 2026-12-29 (NfKu) the survey wrote fixes into entry causes as appended history, leaving stale present-tense text that review had to catch."
 status: open
 related:
   - entry: frictions-to-fixes-briefs-mismatch
@@ -45,3 +45,8 @@ occurrences:
     severity: moderate
     description: "Review found ledger defects: two summaries not updated, a partial-fit moderate in the wrong entry, and #4445 quoting a post-fix friction."
     solution: "After the survey, re-check each touched summary; quote an original friction dated before the latest fix."
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: minor
+    description: "Survey wrote fixes into entry causes as appended history, leaving stale present-tense text that review had to catch."
+    solution: "survey-brief step 4 says rewrite; a length or shape check would hold it."

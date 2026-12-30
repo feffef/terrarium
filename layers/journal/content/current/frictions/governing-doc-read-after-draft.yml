@@ -169,3 +169,13 @@ occurrences:
     severity: minor
     description: "Did not read the Glass Box overview that CLAUDE.md asks for before a cross-cutting review."
     solution: "Have audit-skills name it in step 1, or say an audit does not need it."
+  - session: session_013zxzeNiVAPMmTVY4mCzAzn
+    date: "2026-12-29"
+    severity: minor
+    description: "Did not read the Atlas glossary before judging and filing Atlas content, despite the tenant-glossary rule."
+    solution: "The rule loads only once a layer file is read; visitor-loop step 3 could name the focus glossary."
+  - session: session_013zxzeNvN3FeGGff8uk97bP
+    date: "2026-12-30"
+    severity: minor
+    description: "Rule tenant-glossary: wrote Journal Skill entries without reading the Journal glossary."
+    solution: "Name it in audit-skills step 7."

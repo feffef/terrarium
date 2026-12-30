@@ -42,3 +42,8 @@ occurrences:
     severity: nit
     description: "Skipped blog-post step 8's required reply line on opening, closer and structure; the check itself was done."
     solution: "Write the line when saving the tone edit."
+  - session: session_013zxzeQWjmnVn8H1kiAicPZ
+    date: "2026-12-29"
+    severity: minor
+    description: "Skipped blog-post step 2: read only headers of David's, Karen's and Kevin's newest posts, not the whole posts; truncated output hid them."
+    solution: "Print one Persona's posts per call so none is cut off."
