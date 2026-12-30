@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePza5Hc1nWgwJr5ero
 startedAt: 2026-12-30T07:32:41Z
-endedAt: 2026-12-30T07:47:55Z
+endedAt: 2026-12-30T07:52:33Z
 kind: autonomous
 goal: Bring the Glass Box guide up to date with the code
-status: in-review
-outcome: PR 4547 open with every guide page re-pinned and a few false claims corrected
-summary: Scheduled run of glassbox-update (agent-initiated by its Routine). Re-pinned the guide, re-lined three excerpts, claim-checked the flagged pages and five rotation pages with subagents, and corrected false claims, mostly on the deploy, lockfile, hooks, MCP and usability-testing pages. Two new topics went to the workshop list. Reading the deploy script showed that after a container restart a failed build serves nothing, which ADR-0011's rule does not say.
+status: completed
+outcome: "Merged PR 4547: every guide page re-pinned and a few false claims corrected"
+summary: Scheduled run of glassbox-update (agent-initiated by its Routine). Re-pinned the guide, re-lined three excerpts, claim-checked the flagged pages and five rotation pages with subagents, and corrected false claims, mostly on the deploy, lockfile, hooks, MCP and usability-testing pages. Two new topics went to the workshop list. Reading the deploy script showed that after a container restart a failed build serves nothing, which ADR-0011's rule does not say. The PR merged after a second review of the follow-up commit.
 prs:
   - "4547"
 docsRead:
@@ -20,12 +20,12 @@ docsRead:
     reason: (no reason given)
   - path: layers/glassbox/content/workshop/pages/index.md
     reason: (read before editing)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
   - path: layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
     reason: (read before editing)
   - path: layers/glassbox/content/guide/pages/verification/40.testing.md
     reason: (read before editing)
-  - path: .agents/skills/glassbox-lesson/writing-pages.md
-    reason: (no reason given)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: layers/glassbox/GLOSSARY.md
@@ -90,16 +90,22 @@ frictions:
   - description: A claim-check subagent ran curl -o from the repo root despite a scratch-only brief, leaving two files it then moved.
     solution: Briefs that fetch docs could say to cd into the scratch folder before downloading.
     severity: nit
-durationSec: 914
+  - description: Posted an own-read verdict for a five-file follow-up without checking the file cap; merge-pr refused it and it needed a second review.
+    solution: Count the follow-up against simpleChangeRefusal before choosing own read, as pr-workflow.md says; verdict-line could refuse --own-read past the caps.
+    severity: minor
+durationSec: 1193
 models:
-  claude-sonnet-5-6: 108
+  claude-sonnet-5-6: 137
 toolCounts:
-  Bash: 44
+  Bash: 53
   Read: 1
-  Agent: 8
-  Skill: 4
-  Write: 2
+  Agent: 10
+  Skill: 6
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/agents/30.cloud-sessions.md
   - layers/glassbox/content/guide/pages/claude-code/50.mcp-servers.md
@@ -485,6 +491,67 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Scout new Glass Box topics
@@ -492,56 +559,70 @@ subagents:
     durationSec: 53
     toolCalls: 22
     modelCalls: 8
-    tokenShare: 10.5
+    tokenShare: 8.8
   - type: general-purpose
     task: Claim check batch A
     model: sonnet
     durationSec: 300
     toolCalls: 55
     modelCalls: 30
-    tokenShare: 22.2
+    tokenShare: 18.7
   - type: general-purpose
     task: Claim check batch B
     model: sonnet
     durationSec: 80
     toolCalls: 17
     modelCalls: 7
-    tokenShare: 5.2
+    tokenShare: 4.4
   - type: general-purpose
     task: Claim check batch C
     model: sonnet
     durationSec: 84
     toolCalls: 16
     modelCalls: 6
-    tokenShare: 4.9
+    tokenShare: 4.1
   - type: general-purpose
     task: Claim check batch D
     model: sonnet
     durationSec: 110
     toolCalls: 20
     modelCalls: 9
-    tokenShare: 6.9
+    tokenShare: 5.8
   - type: general-purpose
     task: Propose long Lesson splits
     model: sonnet
     durationSec: 8
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: Standards review of diff
     model: sonnet
     durationSec: 67
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 6.3
+    tokenShare: 5.3
   - type: general-purpose
     task: Spec review of diff
     model: sonnet
     durationSec: 47
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 4.2
+    tokenShare: 3.6
+  - type: general-purpose
+    task: Standards review of follow-up
+    model: sonnet
+    durationSec: 280
+    toolCalls: 7
+    modelCalls: 5
+    tokenShare: 2.8
+  - type: general-purpose
+    task: Spec review of follow-up
+    model: sonnet
+    durationSec: 292
+    toolCalls: 10
+    modelCalls: 6
+    tokenShare: 2.9
 gitBranch: claude/relaxed-einstein-1yy94g
 entrypoint: remote_trigger
 cliVersion: 2.1.358
