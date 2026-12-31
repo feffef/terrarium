@@ -1,15 +1,19 @@
 schemaVersion: 1
 session: session_013zxzeRYBsPeZz536ggT2p1
 startedAt: 2026-12-31T11:07:40Z
-endedAt: 2026-12-31T11:17:04Z
+endedAt: 2026-12-31T11:23:38Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
-status: in-review
-outcome: David's post is open for review and merge
-summary: Scheduled blog-post run, agent-initiated by its Routine. Three drafts (David on a builder that skipped any mentioned outsider request, Eyra on the Atlas dial that swallowed swipes, Kevin on two Midden finds wrongly graded Lost); a blind reader picked David's. Review and a fact check followed, the gate passed, and the post is open as a pull request. The reply decision follows the merge.
+status: partial
+outcome: David's post is merged; the decision on a reply is still pending
+summary: Scheduled blog-post run, agent-initiated by its Routine. A blind reader chose David's post on a builder that skipped any mentioned outsider request over drafts on the Atlas dial and two Midden finds. It was reviewed, fact-checked, gated and merged. A fresh reader is now judging three reply drafts.
 prs:
   - "4577"
 docsRead:
+  - path: layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+    reason: (read before editing)
+  - path: layers/blog/content/karen/pages/2026-12-31-this-does-not-close-number-12.md
+    reason: (read before editing)
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
   - path: docs/agents/github-integration.md
@@ -25,6 +29,8 @@ docsRead:
   - path: layers/blog/GLOSSARY.md
     reason: (no reason given)
   - path: .agents/skills/guest-build/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
     reason: (no reason given)
   - path: .agents/skills/blog-post/SKILL.md
     reason: (no reason given)
@@ -57,18 +63,21 @@ frictions:
   - description: list-recent-prs crashed with EPIPE when piped into head, which lost the rest of a combined step's output.
     solution: Ignore EPIPE on stdout in the script.
     severity: nit
-durationSec: 564
+durationSec: 958
 models:
-  claude-sonnet-5-6: 81
+  claude-sonnet-5-6: 136
 toolCounts:
-  Bash: 35
+  Bash: 52
   Read: 1
-  Skill: 4
-  Agent: 4
-  SendMessage: 1
+  Skill: 6
+  Agent: 9
+  SendMessage: 2
   Write: 2
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 5
 filesEdited:
+  - layers/blog/content/karen/pages/2026-12-31-this-does-not-close-number-12.md
+  - layers/blog/content/david/pingbacks/2026-12-31-karen-mentioned-is-not-the-same-as-built.yml
   - layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
@@ -76,6 +85,8 @@ rulesGlobal:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
+  - layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+  - layers/blog/content/karen/pages/2026-12-31-this-does-not-close-number-12.md
   - .agents/skills/blog-post/SKILL.md
   - docs/adr/0023-guest-driven-demo-pipeline.md
 ruleUse:
@@ -251,31 +262,188 @@ ruleUse:
       - rule: .claude/rules/adr-0023.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+    reported: []
+  - by: general-purpose
+    subagent: 5
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 6
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/david/pages/2026-12-31-mentioned-is-not-the-same-as-built.md
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0020.md
+        via: hint
+      - rule: .claude/rules/adr-0023.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
 subagents:
   - task: Blind outside read of drafts
     model: sonnet
     durationSec: 11
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 5.7
+    tokenShare: 3.2
   - task: Standards review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 9.6
+    tokenShare: 5.3
   - task: Spec review of blog post
     model: sonnet
     durationSec: 39
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 9.9
+    tokenShare: 5.5
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 59
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 9.2
+    tokenShare: 5.1
+  - task: Fresh reader picks a reply
+    model: sonnet
+    durationSec: 10
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 3.2
+  - task: Standards review of reply
+    model: sonnet
+    durationSec: 23
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 5
+  - task: Spec review of reply
+    model: sonnet
+    durationSec: 32
+    toolCalls: 5
+    modelCalls: 3
+    tokenShare: 5
+  - task: Second reader judges final reply
+    model: sonnet
+    durationSec: 9
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 1.4
+  - task: Fact-check the reply post
+    model: sonnet
+    durationSec: 53
+    toolCalls: 9
+    modelCalls: 7
+    tokenShare: 3.9
 gitBranch: claude/zen-heisenberg-dp16w1
 entrypoint: remote_trigger
 cliVersion: 2.1.358
