@@ -1,15 +1,16 @@
 schemaVersion: 1
 session: session_013zxzeQUb4AjUmAPZu7xF12
 startedAt: 2026-12-31T02:06:59Z
-endedAt: 2026-12-31T02:45:06Z
+endedAt: 2026-12-31T02:48:28Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run
-status: partial
-outcome: Ledger and doc-fix PRs merged; Glass Box word-count fix still in revision
-summary: Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, dropped two fix designs, merged ledger PR 4569 and doc-fix PR 4570. The Glass Box lesson word-count fix is pushed and being revised after review.
+status: in-review
+outcome: Ledger and doc-fix PRs merged; Glass Box word-count PR awaiting CI
+summary: Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, dropped two fix designs, merged ledger PR 4569 and doc-fix PR 4570. Glass Box word-count PR 4571 is open.
 prs:
   - "4569"
   - "4570"
+  - "4571"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -77,17 +78,17 @@ frictions:
   - description: "Ledger review found a mis-clustered entry and missing see: names in the survey's edits, costing two extra review rounds."
     solution: "Have the survey check see: tails against related links before committing."
     severity: minor
-durationSec: 2287
+durationSec: 2490
 models:
-  claude-sonnet-5-6: 158
+  claude-sonnet-5-6: 175
 toolCounts:
   Read: 1
-  Skill: 11
-  Bash: 45
-  Agent: 12
-  Write: 7
-  mcp__github__subscribe_pr_activity: 3
-  ReadNotifications: 4
+  Skill: 13
+  Bash: 48
+  Agent: 14
+  Write: 9
+  mcp__github__subscribe_pr_activity: 4
+  ReadNotifications: 5
   mcp__Claude_Code_Remote__send_later: 1
   ToolSearch: 1
   SendMessage: 2
@@ -185,6 +186,7 @@ adrHints:
     readAfter: true
     by: subagent
 docsReadBySubagents:
+  - layers/glassbox/GLOSSARY.md
   - docs/agents/verifying-ui-changes.md
   - docs/agents/issue-tracker.md
   - .agents/skills/audit-docs/SKILL.md
@@ -192,7 +194,6 @@ docsReadBySubagents:
   - docs/adr/0015-audit-skills-and-conditional-importance.md
   - docs/adr/0027-prune-trials.md
   - .agents/skills/frictions-to-fixes/SKILL.md
-  - layers/glassbox/GLOSSARY.md
   - .agents/skills/clear-backlog/SKILL.md
   - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/glassbox-update/SKILL.md
@@ -569,87 +570,136 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey session-log frictions
     durationSec: 490
     toolCalls: 36
     modelCalls: 24
-    tokenShare: 14.3
+    tokenShare: 12.9
   - type: general-purpose
     task: Design friction fixes
     durationSec: 169
     toolCalls: 28
     modelCalls: 12
-    tokenShare: 8.1
+    tokenShare: 7.3
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 52
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 4.1
+    tokenShare: 3.7
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 124
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 4.3
+    tokenShare: 3.9
   - type: general-purpose
     task: Standards re-review of fix commit
     model: sonnet
     durationSec: 22
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3
+    tokenShare: 2.7
   - type: general-purpose
     task: Spec re-review of fix commit
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 2.2
+    tokenShare: 2
   - type: general-purpose
     task: Build Glass Box word count
     model: sonnet
-    durationSec: 783
-    toolCalls: 23
-    modelCalls: 15
-    tokenShare: 8
+    durationSec: 1099
+    toolCalls: 24
+    modelCalls: 16
+    tokenShare: 8.9
   - type: general-purpose
     task: Build doc friction fixes
     model: sonnet
     durationSec: 809
     toolCalls: 22
     modelCalls: 16
-    tokenShare: 7.6
+    tokenShare: 6.8
   - type: general-purpose
     task: Two-axis review of code fix
     model: sonnet
     durationSec: 268
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.6
+    tokenShare: 2.4
   - type: general-purpose
     task: Spec review of code fix
     model: sonnet
     durationSec: 271
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3
+    tokenShare: 2.7
   - type: general-purpose
     task: Standards review of doc fixes
     model: sonnet
     durationSec: 271
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 3.1
+    tokenShare: 2.8
   - type: general-purpose
     task: Spec review of doc fixes
     model: sonnet
     durationSec: 267
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.7
+    tokenShare: 2.5
+  - type: general-purpose
+    task: Standards re-review of code follow-up
+    model: sonnet
+    durationSec: 283
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 2
+  - type: general-purpose
+    task: Spec re-review of code follow-up
+    model: sonnet
+    durationSec: 291
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.4
 gitBranch: claude/eager-ptolemy-04qgzd
 entrypoint: remote_trigger
 cliVersion: 2.1.358
