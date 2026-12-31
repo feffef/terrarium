@@ -4,9 +4,8 @@
 `.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md`. Don't re-sync
 it against that generic, reinstallable template (ADR-0005).*
 
-Issues and specs live as GitHub issues. The recipes below name `gh` commands;
-for the tool to run, above all to write, see
-[`github-integration.md`](./github-integration.md), "Which tool works".
+Issues and specs live as GitHub issues. Read and write them with the tool
+[`github-integration.md`](./github-integration.md), "Which tool works", names.
 
 ## Conventions
 
@@ -39,14 +38,8 @@ for the tool to run, above all to write, see
   working theory, so triage doesn't build on a guess. `clear-backlog` decides
   from the issue alone, and anything it can't settle becomes a question for the
   owner. Labels: [`triage-labels.md`](./triage-labels.md).
-- **Create**: `gh issue create --title "..." --body "..."` (heredoc for multi-line bodies).
-- **Read**: `gh issue view <number> --comments`, filtering comments with `jq` and fetching labels too.
-- **List**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'`, with `--label` / `--state` filters as needed.
-- **Comment**: `gh issue comment <number> --body "..."`
-- **Labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: `gh issue close <number> --comment "..."`
 
-`gh` infers the repo from the clone's remote.
+Reading an issue includes its comments and labels.
 
 ## Specs
 
@@ -73,15 +66,13 @@ Atlas spec).
 **PRs as a request surface: yes.** _(Set to `no` to stop treating external PRs
 as feature requests; `/triage` reads this flag.)_
 
-PRs go through the same labels and states as issues, using `gh pr`:
+PRs go through the same labels and states as issues:
 
-- **Read**: `gh pr view <number> --comments`; `gh pr diff <number>` for the diff.
 - **List external PRs**: `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open'` (REST, so it works in a cloud session), then keep only PRs whose `author_association` is in `PUBLIC_ASSOCIATIONS` (`scripts/lib/author-trust.ts`; ADR-0020 says what follows).
-- **Comment / label / close**: `gh pr comment`, `gh pr edit --add-label`/`--remove-label`, `gh pr close`.
 - **The `trusted` label** is applied automatically to same-repo PRs from OWNER, MEMBER or COLLABORATOR authors by `.github/workflows/pr-authorassociation-label.yml` (ADR-0020, issue #443). There is no `public` label. A fork PR is left unlabeled on purpose (see the workflow header), so judge Public by `authorAssociation`, not by the missing label.
 
-Issues and PRs share one number space, so a bare `#42` may be either. Try
-`gh pr view 42`, then fall back to `gh issue view 42`.
+Issues and PRs share one number space, so a bare `#42` may be either: check
+whether `#42` is a PR first.
 
 Verdicts (recipe step 4), review threads, closing keywords and what
 `merge-pr.ts` does about a named issue GitHub left open: `docs/agents/pr-workflow.md`.
@@ -94,17 +85,17 @@ Create a GitHub issue.
 
 ## When a skill says "fetch the relevant ticket"
 
-Run `gh issue view <number> --comments`.
+Read the issue with its comments.
 
 ## Wayfinding operations
 
 Used by `/wayfinder`. The **map** is one issue; its **children** are tickets.
 
-- **Map**: an issue labelled `wayfinder:map` with a Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
+- **Map**: create an issue labelled `wayfinder:map` with a Notes / Decisions-so-far / Fog body.
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (`gh api` on the sub-issues endpoint). Where sub-issues aren't enabled, add it to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, it is assigned to the driving dev.
 - **Label provenance**: the `wayfinder:*` labels aren't in the curated set (`docs/agents/triage-labels.md`). Their `#ededed` color and empty description are expected: GitHub errors on a missing label instead of creating it, so they were created unstyled.
 - **Blocking**: GitHub's **native issue dependencies**, the canonical, UI-visible form. Add an edge with `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`. `<blocker-db-id>` is the blocker's numeric **database id** (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`), not the `#number` or `node_id`. Write each edge as a literal command: the provenance guard denies a stdin or variable-built body (#1900). `issue_dependencies_summary.blocked_by` counts open blockers only and is the live gate. Where dependencies aren't available, put a `Blocked by: #<n>, #<n>` line at the top of the child body. A ticket is unblocked when every blocker is closed.
-- **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to its sub-issues / task list). Drop any with an open blocker (`blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee. First in map order wins.
-- **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
-- **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Frontier query**: list the map's open sub-issues (or open task-list entries). Drop any with an open blocker (`blocked_by > 0`, or an open issue in the `Blocked by` line) or an assignee. First in map order wins.
+- **Claim**: assign it to the driving dev, the session's first write.
+- **Resolve**: comment the answer, then close, then append a context pointer (gist + link) to the map's Decisions-so-far.
 - **Rewriting a map or spec body wholesale**: replace the copied header with this session's (ADR-0017).
