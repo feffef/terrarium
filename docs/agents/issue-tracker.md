@@ -39,8 +39,6 @@ Issues and specs live as GitHub issues. Read and write them with the tool
   from the issue alone, and anything it can't settle becomes a question for the
   owner. Labels: [`triage-labels.md`](./triage-labels.md).
 
-Reading an issue includes its comments and labels.
-
 ## Specs
 
 A spec is an ordinary GitHub issue with no dedicated label. Precedent: #64 (the
@@ -71,8 +69,9 @@ PRs go through the same labels and states as issues:
 - **List external PRs**: `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open'` (REST, so it works in a cloud session), then keep only PRs whose `author_association` is in `PUBLIC_ASSOCIATIONS` (`scripts/lib/author-trust.ts`; ADR-0020 says what follows).
 - **The `trusted` label** is applied automatically to same-repo PRs from OWNER, MEMBER or COLLABORATOR authors by `.github/workflows/pr-authorassociation-label.yml` (ADR-0020, issue #443). There is no `public` label. A fork PR is left unlabeled on purpose (see the workflow header), so judge Public by `authorAssociation`, not by the missing label.
 
-Issues and PRs share one number space, so a bare `#42` may be either: check
-whether `#42` is a PR first.
+Issues and PRs share one number space, so a bare `#42` may be either.
+`gh api repos/{owner}/{repo}/issues/42 --jq .pull_request` prints something only
+for a PR.
 
 Verdicts (recipe step 4), review threads, closing keywords and what
 `merge-pr.ts` does about a named issue GitHub left open: `docs/agents/pr-workflow.md`.
@@ -85,7 +84,7 @@ Create a GitHub issue.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the issue with its comments.
+Read the issue with its comments and labels.
 
 ## Wayfinding operations
 
