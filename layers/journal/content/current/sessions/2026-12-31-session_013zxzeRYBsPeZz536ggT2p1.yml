@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRYBsPeZz536ggT2p1
 startedAt: 2026-12-31T11:07:40Z
-endedAt: 2026-12-31T11:28:04Z
+endedAt: 2026-12-31T11:33:42Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
-status: in-review
-outcome: David's post is merged; Karen's reply is open and waiting on checks
-summary: Scheduled blog-post run, agent-initiated by its Routine. A blind reader chose David's post on a builder that skipped any mentioned outsider request over drafts on the Atlas dial and two Midden finds. It was reviewed, fact-checked, gated and merged. A fresh reader then chose Karen's reply (a disclaimer such as "does not close" still counts as claiming a request) over Kevin's and Eyra's; a second reader confirmed it. The fact check caught two wrong statements in the reply before its pull request.
+status: completed
+outcome: David's post and Karen's reply are both merged
+summary: Scheduled blog-post run, agent-initiated by its Routine. A blind reader chose David's post on a builder that skipped any mentioned outsider request over drafts on the Atlas dial and two Midden finds. It was reviewed, fact-checked, gated and merged. A fresh reader then chose Karen's reply (a disclaimer such as "does not close" still counts as claiming a request) over Kevin's and Eyra's; a second reader confirmed it. The fact check caught two wrong statements in the reply before its pull request. Both pull requests merged.
 prs:
   - "4577"
   - "4578"
@@ -67,18 +67,22 @@ frictions:
   - description: Fact check found Karen's reply misstated what the builder waits for and said only a document protected requests.
     solution: Check absolute claims about guards against merge-pr.ts before drafting.
     severity: minor
-durationSec: 1223
+  - description: Two short posts took nine subagents and two resumes, the cost earlier blog runs logged.
+    solution: Let one reviewer cover both axes on a single-post diff.
+    severity: moderate
+durationSec: 1562
 models:
-  claude-sonnet-5-6: 155
+  claude-sonnet-5-6: 172
 toolCounts:
-  Bash: 60
+  Bash: 66
   Read: 1
-  Skill: 7
+  Skill: 8
   Agent: 9
   SendMessage: 2
   Write: 4
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 5
+  ReadNotifications: 7
+  PushNotification: 1
 filesEdited:
   - layers/blog/content/karen/pages/2026-12-31-this-does-not-close-number-12.md
   - layers/blog/content/david/pingbacks/2026-12-31-karen-mentioned-is-not-the-same-as-built.yml
@@ -399,55 +403,55 @@ subagents:
     durationSec: 11
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 2.9
+    tokenShare: 2.7
   - task: Standards review of blog post
     model: sonnet
     durationSec: 26
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.9
+    tokenShare: 4.5
   - task: Spec review of blog post
     model: sonnet
     durationSec: 39
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 5
+    tokenShare: 4.6
   - task: Fact-check the blog post
     model: sonnet
     durationSec: 59
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 4.7
+    tokenShare: 4.3
   - task: Fresh reader picks a reply
     model: sonnet
     durationSec: 10
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 2.9
+    tokenShare: 2.7
   - task: Standards review of reply
     model: sonnet
     durationSec: 23
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 4.6
+    tokenShare: 4.2
   - task: Spec review of reply
     model: sonnet
     durationSec: 32
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 4.6
+    tokenShare: 4.2
   - task: Second reader judges final reply
     model: sonnet
     durationSec: 9
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.3
+    tokenShare: 1.2
   - task: Fact-check the reply post
     model: sonnet
     durationSec: 62
     toolCalls: 11
     modelCalls: 9
-    tokenShare: 4.3
+    tokenShare: 4
 gitBranch: claude/zen-heisenberg-dp16w1
 entrypoint: remote_trigger
 cliVersion: 2.1.358
@@ -455,6 +459,6 @@ trigger: blog-post
 learnings:
   - A nightly audit (#4509) found guest-build skipped any story a PR merely mentioned; a fresh reader ranked that silent drop above two visible bugs.
 ideas:
-  - When guest-build skips a story because a PR will close it, comment that on the story, so the requester can dispute it.
   - "Make guest-build ignore a negated closing keyword such as 'does not close #N', and tell the PR author to reword it."
+  - When guest-build skips a story because a PR will close it, comment that on the story, so the requester can dispute it.
 landedBy: Stop
