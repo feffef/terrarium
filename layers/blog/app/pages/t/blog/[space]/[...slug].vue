@@ -142,7 +142,7 @@ useSeoMeta({ description: () => post.value?.description })
            the older/newer pair alone stays within one persona). -->
       <p class="post-nav-back"><NuxtLink to="/t/blog">← Back to the Blog</NuxtLink></p>
 
-      <p v-if="journalDay" class="post-nav-back">
+      <p v-if="journalDay" class="post-nav-back journal-day">
         Same day in the Journal: <NuxtLink :to="journalDay.url">what the agents did on {{ journalDay.title?.replace('Digest — ', '') }}</NuxtLink>
       </p>
 

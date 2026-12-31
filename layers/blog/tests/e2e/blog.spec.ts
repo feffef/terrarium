@@ -556,6 +556,71 @@ describe('blog Tenant', async () => {
     }
   })
 
+  // The card link carries the hover box, so what follows it must start below (#4561).
+  it('ends a feed card\'s hover box above its reply line or tag chips', async () => {
+    const page = await createPage()
+    try {
+      const seen = new Set<string>()
+      for (const path of ['/t/blog', '/t/blog/david']) {
+        await page.goto(url(path), { waitUntil: 'hydration' })
+        const cards = await page.locator('.feed .post-link:visible').evaluateAll((links) => links.flatMap((link) => {
+          const next = link.nextElementSibling
+          if (!next) return []
+          return [{ next: next.className, gap: next.getBoundingClientRect().top - link.getBoundingClientRect().bottom }]
+        }))
+        for (const card of cards) {
+          seen.add(card.next)
+          expect(card.gap, `${path} ${card.next}`).toBeGreaterThanOrEqual(0)
+        }
+      }
+      expect([...seen].sort()).toEqual(['reply', 'tag-chips'])
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('titles a Persona page\'s posts one level under its month headings, looking the same (#4561)', async () => {
+    const page = await createPage()
+    try {
+      const look = (selector: string) => page.locator(selector).first().evaluate((el) => {
+        const s = getComputedStyle(el)
+        return [s.fontFamily, s.fontSize, s.fontWeight, s.lineHeight, s.letterSpacing, s.margin, s.color]
+      })
+      await page.goto(url('/t/blog'), { waitUntil: 'hydration' })
+      expect(await page.locator('.feed .post-link h3').count()).toBe(0)
+      const front = await look('.feed .post-link h2')
+      for (const persona of ['david', 'karen', 'kevin', 'eyra']) {
+        await page.goto(url(`/t/blog/${persona}`), { waitUntil: 'hydration' })
+        expect(await page.locator('.feed .post-link h2').count(), persona).toBe(0)
+        expect(await look('.feed .post-link h3'), persona).toEqual(front)
+      }
+      // Hovering still tints the title with the Persona accent.
+      const accent = await page.locator('.about').evaluate((el) => getComputedStyle(el).borderTopColor)
+      await page.locator('.feed .post-link').first().hover()
+      await expect.poll(async () => (await look('.feed .post-link h3')).at(-1)).toBe(accent)
+    } finally {
+      await page.close()
+    }
+  })
+
+  it('underlines the Journal link in the accent text colour, not the Back link (#4563)', async () => {
+    const page = await createPage()
+    try {
+      await page.goto(url('/t/blog/karen/2026-07-08-a-fix-for-a-bug-you-cant-find'), { waitUntil: 'hydration' })
+      const look = (selector: string) => page.locator(selector).evaluate((el) => {
+        const s = getComputedStyle(el)
+        return { line: s.textDecorationLine, color: s.color }
+      })
+      const accentText = (await look('.byline')).color
+      expect(await look('.post-nav-back a[href^="/t/journal/"]')).toEqual({ line: 'underline', color: accentText })
+      const back = await look('.post-nav-back a[href="/t/blog"]')
+      expect(back.line).toBe('none')
+      expect(back.color).not.toBe(accentText)
+    } finally {
+      await page.close()
+    }
+  })
+
   // The reader's place in a feed (#4328).
   describe('the feed keeps the reader\'s place', () => {
     const scrollY = async (page: Page) => (await page.evaluate('window.scrollY')) as number
@@ -564,6 +629,10 @@ describe('blog Tenant', async () => {
     // Clicks without Playwright scrolling the target into view first.
     const clickInPlace = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => (el as HTMLElement).click())
     const allChip = '.net-tags--wide a.tag-chip[href="/t/blog"]'
+    // The line's scroll margin, which keeps its focus outline on screen (#4562).
+    const lineOffset = async (page: Page) => Math.abs(await topOf(page, '.feed-filter') - 12)
+    const lineFocused = (page: Page) => page.locator('.feed-filter').evaluate((el) => el === document.activeElement)
+    const lineOutline = (page: Page) => page.locator('.feed-filter').evaluate((el) => getComputedStyle(el).outlineStyle)
 
     async function withFeed(path: string, run: (page: Page) => Promise<void>): Promise<void> {
       const page = await createPage()
@@ -585,7 +654,10 @@ describe('blog Tenant', async () => {
         const tag = await topTag(page)
         await page.locator('.feed > li:visible .tag-chip', { hasText: new RegExp(`^${tag}$`) }).last().click()
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
-        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
+        await expect.poll(() => lineOffset(page)).toBeLessThan(2)
+        // Focus follows the jump (#4562), with no ring for a mouse click.
+        await expect.poll(() => lineFocused(page)).toBe(true)
+        expect(await lineOutline(page)).toBe('none')
         // Clearing from far down jumps to the top of the feed.
         await page.evaluate('window.scrollBy(0, 900)')
         await clickInPlace(page, allChip)
@@ -603,7 +675,19 @@ describe('blog Tenant', async () => {
         expect(await topOf(page, '.landing-feed')).toBeGreaterThan(500)
         await clickInPlace(page, `.net-tags--narrow a.tag-chip[href="/t/blog?tag=${tag}"]`)
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
-        await expect.poll(async () => Math.abs(await topOf(page, '.feed-filter'))).toBeLessThan(2)
+        await expect.poll(() => lineOffset(page)).toBeLessThan(2)
+        await expect.poll(() => lineFocused(page)).toBe(true)
+      })
+    })
+
+    it('rings the line after a keyboard tag choice, and Tab goes on from it (#4562)', async () => {
+      await withFeed('/t/blog', async (page) => {
+        const tag = await topTag(page)
+        await page.locator('.feed > li:visible .tag-chip', { hasText: new RegExp(`^${tag}$`) }).last().press('Enter')
+        await expect.poll(() => lineFocused(page)).toBe(true)
+        expect(await lineOutline(page)).toBe('solid')
+        await page.keyboard.press('Tab')
+        expect(await page.evaluate('document.activeElement.textContent.trim()')).toBe('clear filter')
       })
     })
 
@@ -614,6 +698,7 @@ describe('blog Tenant', async () => {
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
         await page.waitForTimeout(300)
         expect(await scrollY(page)).toBe(40)
+        expect(await lineFocused(page)).toBe(false)
       })
     })
 

@@ -94,7 +94,7 @@ describe('accent-coloured small text', () => {
       .filter((m) => /(?<![-\w])color: var\(--bl-accent\);/.test(m[2]!))
       .map((m) => m[1]!.trim().replace(/\s+/g, ' '))
     expect(raw).toEqual([
-      '.bl .feed .post-link:hover h2',
+      '.bl .feed .post-link:hover :is(h2, h3)',
       '.bl .prose--cap > p:first-child::first-letter, .bl .prose--cap > div > p:first-child::first-letter',
     ])
   })
