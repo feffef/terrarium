@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeNZMzAZppDZqHLwkzS
 startedAt: 2026-12-31T08:45:57Z
-endedAt: 2026-12-31T09:04:21Z
+endedAt: 2026-12-31T09:16:23Z
 kind: autonomous
 goal: Scheduled Glass Box curate run
-status: partial
-outcome: PR 4575 merged; a second run splitting the Focus management lesson is under way
-summary: A scheduled, agent-initiated glassbox-curate Loop run. The first run taught, on the GitHub REST API lesson, how to tell a pull request that closes an issue from one that only mentions it; PR 4575 passed the gate and is merged. A second run, splitting the over-long Focus management lesson, is under way.
+status: in-review
+outcome: PR 4575 merged; PR 4576, splitting the Focus management lesson, waits for the owner's merge
+summary: A scheduled, agent-initiated glassbox-curate Loop run with two runs. The first taught, on the GitHub REST API lesson, how to tell a pull request that closes an issue from one that only mentions it (PR 4575, merged). The second split the over-long Focus management lesson into three, as the workshop memory page proposed (PR 4576, open). It adds Lessons, so it waits for the owner. The touch-gesture gap was moved to the owner as a question, and the run stopped at its thirty-minute limit.
 prs:
   - "4575"
+  - "4576"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -52,6 +53,8 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/guest-build/SKILL.md
     reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
   - path: .agents/skills/glassbox-lesson/writing-pages.md
     reason: (no reason given)
   - path: .agents/skills/glassbox-lesson/owner-decisions.md
@@ -59,8 +62,6 @@ docsRead:
   - path: .agents/skills/glassbox-lesson/SKILL.md
     reason: (no reason given)
   - path: layers/midden/GLOSSARY.md
-    reason: (no reason given)
-  - path: .agents/skills/glassbox-curate/SKILL.md
     reason: (no reason given)
 skillsUsed:
   - name: glassbox-curate
@@ -72,7 +73,7 @@ skillsUsed:
   - name: close-session
     reason: PR opened
   - name: log-session
-    reason: (no reason given)
+    reason: session log
 frictions:
   - description: Ran git fetch, log and grep before reading docs/agents/git-conventions.md, against CLAUDE.md; a claim-check subagent did the same with git log.
     solution: Read the doc in step 1 before the orientation's follow-up git commands; a hint did fire.
@@ -83,23 +84,34 @@ frictions:
   - description: Claim check and code-review found overstated sentences and an Excerpt lead-in left dangling after the writer cut the Excerpt.
     solution: "Writer brief: re-read each lead-in after shortening an Excerpt."
     severity: minor
-durationSec: 1104
+  - description: Writer's split lost a cut fact and overstated modal-only behaviour; the claim check and reviews caught it, costing another round.
+    solution: "Writer brief for a split: list each fact of the old page and where it now lives."
+    severity: minor
+  - description: Reading the whole web-standards Subject before a split of one page cost seven large reads.
+    solution: For a split, let step 3 read the split page and the pages it links, as a cut-only run does.
+    severity: moderate
+durationSec: 1826
 models:
-  claude-sonnet-5-6: 126
+  claude-sonnet-5-6: 188
 toolCounts:
-  Bash: 37
-  Read: 24
-  Write: 4
-  Agent: 8
-  SendMessage: 3
-  Skill: 3
-  mcp__claude-code-remote__subscribe_pr_activity: 1
-  ReadNotifications: 2
+  Bash: 54
+  Read: 25
+  Write: 5
+  Agent: 14
+  SendMessage: 6
+  Skill: 6
+  mcp__claude-code-remote__subscribe_pr_activity: 2
+  ReadNotifications: 3
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-31T0846.yml
   - layers/glassbox/content/workshop/runs/2026-12-31T0859.yml
-  - layers/glassbox/content/guide/pages/git-github/15.github-rest-api.md
+  - layers/glassbox/content/guide/pages/web-standards/33.hidden-content.md
+  - layers/glassbox/content/guide/pages/web-standards/33.menu-and-dialog-focus.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
+  - layers/glassbox/content/guide/pages/web-standards/30.aria.md
+  - layers/glassbox/content/guide/pages/web-standards/34.skip-links.md
+  - layers/glassbox/content/guide/pages/git-github/15.github-rest-api.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -107,9 +119,9 @@ rulesGlobal:
   - .claude/rules/adr-0017.md
 docsReadBySubagents:
   - .agents/skills/guest-build/SKILL.md
+  - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/glassbox-lesson/SKILL.md
   - layers/midden/GLOSSARY.md
-  - .agents/skills/glassbox-curate/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -339,6 +351,107 @@ ruleUse:
       - rule: .claude/rules/glassbox-content.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 12
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 13
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/git-conventions.md
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Fresh reader of REST page
@@ -346,56 +459,98 @@ subagents:
     durationSec: 15
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1
   - type: general-purpose
     task: Write timeline teaching on REST page
     model: opus
     durationSec: 309
     toolCalls: 22
     modelCalls: 10
-    tokenShare: 7.8
+    tokenShare: 4.5
   - type: general-purpose
     task: Claim-check REST page changes
     model: sonnet
     durationSec: 219
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 5.2
+    tokenShare: 3
   - type: general-purpose
     task: Fresh reader re-read of REST page
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.1
+    tokenShare: 0.6
   - type: general-purpose
     task: Standards review of guide change
     durationSec: 32
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 3
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of guide change
     durationSec: 28
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 2.8
+    tokenShare: 1.6
   - type: general-purpose
     task: Fresh reader of focus page
     model: sonnet
     durationSec: 84
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 1.8
+    tokenShare: 1
   - type: general-purpose
     task: Write the Focus management split
     model: opus
-    durationSec: 324
-    toolCalls: 26
-    modelCalls: 10
-    tokenShare: 13.2
+    durationSec: 709
+    toolCalls: 34
+    modelCalls: 18
+    tokenShare: 12.5
+  - type: general-purpose
+    task: Claim-check the split pages
+    model: sonnet
+    durationSec: 828
+    toolCalls: 31
+    modelCalls: 15
+    tokenShare: 5
+  - type: general-purpose
+    task: "Fresh reader: focus management"
+    model: sonnet
+    durationSec: 521
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.9
+  - type: general-purpose
+    task: "Fresh reader: menu and dialog"
+    model: sonnet
+    durationSec: 523
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.9
+  - type: general-purpose
+    task: "Fresh reader: hidden content"
+    model: sonnet
+    durationSec: 531
+    toolCalls: 2
+    modelCalls: 2
+    tokenShare: 0.9
+  - type: general-purpose
+    task: Standards review of the split
+    durationSec: 779
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.2
+  - type: general-purpose
+    task: Spec review of the split
+    durationSec: 779
+    toolCalls: 7
+    modelCalls: 6
+    tokenShare: 2.4
 gitBranch: claude/compassionate-bardeen-mbsr0z
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: glassbox-curate
+ideas:
+  - Let a split run in glassbox-curate read only the split page, its linked pages and the Subject's index, instead of every page whole.
 landedBy: Stop
