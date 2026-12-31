@@ -1,11 +1,15 @@
 name: colour-sample-contrast-unchecked
 surface: safe
 summary: "A colour sample went to the owner without being checked in every scheme and background, costing a second round or a review finding; see: ui-sample-screenshot-hides-defect."
-cause: "clear-backlog's prototype step asks the owner to approve a colour recipe before contrast is computed on each background and colour scheme it lands on. Signals: 'approved without checking contrast', 'one mix for both colour schemes', 'second sample round'."
-status: tracked
+cause: "clear-backlog's prototype step asks the owner to approve a colour recipe before contrast is computed on each background and colour scheme it lands on. Signals: 'approved without checking contrast', 'one mix for both colour schemes', 'second sample round'. Since PR #4570, verifying-ui-changes.md says to compute a sample's contrast in each scheme and background before showing it."
+status: open
 related:
   - entry: ui-sample-screenshot-hides-defect
     rule: That entry is a capture that hides the bug; here the recipe was never checked.
+fixes:
+  - pr: 4570
+    date: "2026-12-31"
+    summary: "verifying-ui-changes.md says to compute a colour sample's contrast in each scheme and background before showing it."
 occurrences:
   - session: session_013zxzePUyLUEsWmDSSFfbKf
     date: "2026-12-30"
