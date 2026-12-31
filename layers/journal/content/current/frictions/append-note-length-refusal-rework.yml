@@ -1,6 +1,6 @@
 name: append-note-length-refusal-rework
 surface: safe
-summary: "audit-skills notes are first drafted over 500 words, so append-note.ts refuses them and each is trimmed by hand; see: audit-skills-run-cost, audit-skills-draft-notes-miss-format."
+summary: "audit-skills notes were first drafted over 500 words, so append-note.ts, since removed, refused them and each was trimmed by hand; see: audit-skills-run-cost, audit-skills-draft-notes-miss-format."
 cause: "After PR #4142 the note script refused text outside 300 to 500 words, but several hand-written first drafts still ran over, each costing a refusal, a trim and a recount. PR #4500 (2026-12-28) removed the script and its limit. Signals: 'rejected for length', 'exceeded the 500-word limit', 'trimmed each by hand'."
 status: open
 ref: "Prune Trial opened 2026-12-25, closed unjudged 2026-12-28 on the owner's word: the Skill was rewritten (#4498)"
@@ -10,7 +10,7 @@ related:
   - entry: audit-skills-draft-notes-miss-format
     rule: The drafted note has the wrong format or content shape, not the wrong length.
   - entry: audit-skills-notes-failed-review
-    rule: That entry is the run's own notes and summaries failing review; here the script refuses an over-long note.
+    rule: That entry is the run's own notes and summaries failing review; here the script refused an over-long note.
 fixes:
   - pr: 4263
     date: "2026-12-22"
