@@ -2,5 +2,28 @@ session: session_013zxzeNZMzAZppDZqHLwkzS
 mode: autonomous
 focus: "Too long, splitting Focus management into itself, Menu and dialog focus and Hidden content, as the memory page proposes. It is the first item left to take: the one gap left needs a new Lesson that is not central, so it goes to the owner as a question. No open PR touches the page."
 writer: "yes"
-changes: []
-pagesRead: []
+changes:
+  - "web-standards/33.focus-management | Cut to how focus is lost, where to move it and when to leave it; fixed unclear sentences. Re-pinned | over the soft word limit"
+  - "web-standards/33.menu-and-dialog-focus | New Lesson with the dialog and inert passage, the Tinkerfund drawer and Glass Box menu, and its own Try it | split from Focus management"
+  - "web-standards/33.hidden-content | New Lesson with truly against visually hidden content, the invisible tab stop, the Midden example and its own Try it | split from Focus management"
+  - web-standards/30.aria | Where next points to Menu and dialog focus in place of Skip links | two pages should list each new Lesson
+  - web-standards/34.skip-links | Where next points to Hidden content in place of Headless browser checks | two pages should list each new Lesson
+  - workshop/pages/index | The split deleted, the touch gap moved to the owner as a question and the placement soft decision updated | solved
+pagesRead:
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/17.scroll-anchoring
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/33.focus-management
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/36.history-api
+  - web-standards/37.redirects
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size
+  - nuxt-vue/50.vue-components
