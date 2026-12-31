@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-21"
     summary: "prune-trial search subagent skips candidates under 200 removable words (#4216)."
 occurrences:
-  - session: session_013zxzePJSLALVFRGTgnRMv3
-    date: "2026-12-16"
-    severity: minor
-    description: "Both usable candidates were a few lines already held by guards, so the run opened no trial after a full search; the criterion-1 order rewards prose that is already minimal."
-    solution: "Let the Skill name a no-trial outcome when guard-held candidates have under about 300 words of prose."
   - session: session_013zxzeQmCvndWY6b4BsuLu1
     date: "2026-12-17"
     severity: minor

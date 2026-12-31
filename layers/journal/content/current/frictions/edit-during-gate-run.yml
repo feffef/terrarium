@@ -38,16 +38,6 @@ fixes:
     date: "2026-11-13"
     summary: "gate-edit-guard.ts also denies git add, stash, checkout and reset (not only commit) while a gate runs, per worktree; scripted Bash writes are left alone."
 occurrences:
-  - session: session_013zxzeSPvKUgdFFnbeLpUVq
-    date: "2026-12-16"
-    severity: nit
-    description: "The append-note builder's review nits (a hardcoded 300-500, a stale comment) were found after its gate; the final comment rewrap came after the last gate run."
-    solution: "Tell builders to fix code-review nits before rerunning the gate."
-  - session: session_013zxzeRdsgF5QMsU66xE4Z9
-    date: "2026-12-16"
-    severity: minor
-    description: "The Karen reply's code-review found a bare issue number in a quote while the gate was already running on that head, so the gate result is wasted and must rerun after the fix."
-    solution: "blog-post step 9 could run its link and number lint before the gate, or the gate wait could follow the review."
   - session: session_013zxzeQ8Z2vNF928jSQraA4
     date: "2026-12-20"
     severity: minor

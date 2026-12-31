@@ -19,11 +19,6 @@ fixes:
     date: "2026-10-26"
     summary: "The sibling-collapse e2e waits for the digest body to render before measuring."
 occurrences:
-  - session: session_013zxzePvaTFWpSasTBqTiHQ
-    date: "2026-12-16"
-    severity: minor
-    description: "The flaky heredoc perf test in tests/unit/shell-reads.spec.ts failed the #4113 gate once (a content-only change), costing a ten-minute rerun."
-    solution: "Loosen or deflake the timing assertion; it fails under a loaded container with two gates running."
   - session: session_013zxzeNXCFh2pLwVKg4TPyP
     date: "2026-12-27"
     severity: minor

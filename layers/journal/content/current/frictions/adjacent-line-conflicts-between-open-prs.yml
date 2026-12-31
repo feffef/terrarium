@@ -9,6 +9,7 @@ related:
 notes: |-
   2026-12-26 design: no change dropped: conflicts hit both Stale-or-missing and Soft decisions; blank-line separation fixes neither reliably; Skill already recovers
   2026-12-30: split from main-moved-while-pr-open, where Niwg (2026-12-25, moderate) had reopened the entry above its accepted minor.
+  2026-12-31 design: blank-line separation, merge=union and a memory-page rule dropped: the Skill already recovers, the glassbox-curate trial covers the prose, and #4542 does not address conflicts after a PR is open
 occurrences:
   - session: session_013zxzePYEJ7kGmepjXNSZZA
     date: "2026-12-23"

@@ -37,16 +37,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeT7W88mWnJwHeqgYVe
-    date: "2026-12-16"
-    severity: minor
-    description: "The first Digest draft carried two wrong claims and loose wording (a test input credited to a run, fixes vs findings, an unsourced 140k token figure); only the fact-check caught them."
-    solution: "Quote each friction or log phrase exactly when writing prose from the gather JSON instead of paraphrasing."
-  - session: session_013zxzeQqF23sVhxze5jBbkq
-    date: "2026-12-16"
-    severity: nit
-    description: "My clear-backlog note said no run in the window although the scorecard lists four earlier uses; only the Spec reviewer caught it."
-    solution: "Say which window the data file's Runs section covers (three days) versus the scorecard's seven."
   - session: session_013zxzeRhC6pors35RgCgA8V
     date: "2026-12-17"
     severity: minor

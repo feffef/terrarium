@@ -31,11 +31,6 @@ fixes:
     date: "2026-12-29"
     summary: "A follow-up that only applies review findings and passes the simple-change test takes the author's own read."
 occurrences:
-  - session: session_013zxzeQmLcCUgtejDEMfTeg
-    date: "2026-12-16"
-    severity: minor
-    description: "Review findings needed a three-file follow-up commit, which is not a simple change, so I ran a second full code-review and two more subagents."
-    solution: "Fold review fixes the author can foresee (teaches sync, constants in prose) into the first claim-fix commit, or review once after all edits."
   - session: session_013zxzePzEV6tzh83yYnHbAi
     date: "2026-12-17"
     severity: minor

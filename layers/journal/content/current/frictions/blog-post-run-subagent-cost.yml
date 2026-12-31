@@ -8,6 +8,8 @@ related:
     rule: That entry is pr-workflow's rounds on a tiny push or follow-up; here the whole blog-post pipeline on a first draft.
   - entry: fact-check-blob-resign-rounds
     rule: That entry is repeated checker rounds to re-sign the post's blob.
+notes: |-
+  2026-12-31 design: cutting review or fact-check passes dropped: a post adds a file so merge-pr refuses an own read, review found real defects, related cost is owner-accepted (#4343); revisit if it recurs
 occurrences:
   - session: session_013zxzeQKh1bporoZ3s4Ucbg
     date: "2026-12-30"

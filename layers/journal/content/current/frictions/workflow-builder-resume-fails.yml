@@ -17,11 +17,6 @@ fixes:
     date: "2026-12-24"
     summary: "clear-backlog builders make their own git worktree, so SendMessage can resume them (#4303)."
 occurrences:
-  - session: session_013zxzePvaTFWpSasTBqTiHQ
-    date: "2026-12-16"
-    severity: moderate
-    description: "SendMessage refused all seven isolated builders (\"worktree not recorded\"), as #4091 predicts; I wrote seven plain-Agent fallback briefs by hand."
-    solution: "Merge #4146 so leads expect the refusal and take the entry from entry.json (which did exist in every branch folder)."
   - session: session_013zxzeSrdQvVL5cfGqUgqpD
     date: "2026-12-21"
     severity: minor
