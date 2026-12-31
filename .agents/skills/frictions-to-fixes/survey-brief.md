@@ -19,7 +19,8 @@ Goal: the ledger's state and every in-window Friction in front of you.
    in `layers/journal/tenant.config.ts`) holds one entry per cluster of
    Frictions with a common cause. Run
    `pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/prune-friction-ledger.ts --summary --out {SCRATCH_DIR}/summary.txt`
-   and read the file. Open an entry file only for its evidence.
+   and read the file whole (`allow_large`). Open an entry file only for its
+   evidence.
 2. Run
    `pnpm exec tsx scripts/session/extract-frictions.ts --compact --unledgered --out {SCRATCH_DIR}/frictions.json`
    and read the file, not stdout. It drops Frictions the ledger already carries

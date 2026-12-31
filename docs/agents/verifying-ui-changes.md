@@ -62,6 +62,8 @@ These facts hold for the `playwright-core` and `nuxt` versions in
 - **Before a `display: none` (or hide-at-breakpoint) rule,** check what it hides.
   If it hides the only rendering of real data at that breakpoint, say in the PR
   why losing it there is acceptable, or where it reappears.
+- **Before you show a colour sample,** compute its WCAG contrast in each scheme
+  on every background it lands on, translucent overlays included.
 
 ## The sharp edges
 
