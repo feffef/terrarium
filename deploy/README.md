@@ -12,8 +12,8 @@ output. It then polls `origin/main`; on a new commit it rebuilds *while the old
 server keeps serving*, then copies the new build over the served one and
 restarts node — the only downtime is that ~1–2s restart. A **failed build
 never swaps**, so a bad commit can't take the running site down; it self-heals on
-the next good commit. A container restart builds before it serves: the site is
-down until then, and stays down if that build fails.
+the next good commit. A container restart builds before it serves, so the site
+is down until a build succeeds.
 
 ```
 /app/repo    git checkout of main (pull + build happen here)
