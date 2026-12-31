@@ -2,5 +2,13 @@ session: session_013zxzeNZMzAZppDZqHLwkzS
 mode: autonomous
 focus: "Too long, cutting Focus management under the soft word limit instead of splitting it. The owner closed the split (#4576): \"It's not interesting enough for three lessons. Cut things to avoid the limit\"."
 writer: "yes"
-changes: []
-pagesRead: []
+changes:
+  - "web-standards/33.focus-management | Cut the invisible tab stops block, the Midden example and its Why bullet, on purpose and taught nowhere else; repaired the sentences that leaned on them | over the soft word limit, and the owner asked for cuts, not a split"
+  - workshop/pages/index | The split deleted, the Testing item changed to a cut, the touch gap moved to the owner and the owner's direction recorded as a soft decision | so no run proposes the split again
+pagesRead:
+  - web-standards/33.focus-management
+  - web-standards/31.focus-indicators
+  - web-standards/34.skip-links
+  - web-standards/30.aria
+  - web-standards/32.scrollable-regions
+  - nuxt-vue/50.vue-components
