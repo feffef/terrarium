@@ -15,4 +15,4 @@ auditSummary:
     have stood. Its deeper search has rarely been exercised in real runs.
 observations:
   - date: "2026-12-31"
-    note: "Examined: the logs of 2026-12-30; a backlog run used it and logged no Friction for it. Open suspicions: live event paging, cursor handling and the flatten and search scripts are unproven, as no audit read raw events; a long read may skip step 4's full read (session_013zxzeNwGcPRbRTCvKFaBqB). Rulings: #4260 closed not planned, its real cause being a usage limit found only in events. Look next: a posted claim that cites events (#4407) against those events."
+    note: "Examined: the logs of 2026-12-30; a backlog run used it and logged no Friction for it. Open suspicions: an audit run invoked it only after its get_session calls (session_013zxzePgTeBWHrmvvsmK1qW); live event paging, cursor handling and the flatten and search scripts are unproven, as no audit read raw events; a long read may skip step 4's full read (session_013zxzeNwGcPRbRTCvKFaBqB). Rulings: #4260 closed not planned, its real cause being a usage limit found only in events. Look next: a posted claim that cites events (#4407) against those events."
