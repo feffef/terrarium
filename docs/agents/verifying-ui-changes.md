@@ -29,7 +29,7 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 
 ## What a screenshot can't show
 
-- **Colour, tint or a missing style** (a grey passes for a tint): read the
+- **Colour, tint, scheme or a missing style** (a grey passes for a tint): read the
   computed value with `eval-in-page.ts` before you report the fix or accept a
   subagent's "green", and pin it with an e2e assert. Before you show a colour
   sample, compute its WCAG contrast in each scheme on every background it lands
@@ -73,7 +73,9 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - **A Space landing may be a custom `.vue` page**, so editing `index.md` may not
   change it: check the layer's `app/pages/` and its
   glossary's "What lives where".
-- **Hiding the only rendering of real data** at a breakpoint: say in the PR why,
-  or where it reappears.
+- **Before a `display: none` rule,** check what it hides. If it is the only
+  rendering of real data at that breakpoint, say in the PR why, or where it
+  reappears.
 
-Nuxt-layer render gotchas: `docs/agents/tenant-layers.md`.
+Nuxt-layer render gotchas: `docs/agents/tenant-layers.md`; auto-imports and
+aliases: `.claude/rules/tenant-layers.md`.
