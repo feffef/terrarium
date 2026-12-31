@@ -35,7 +35,8 @@ Terrarium applies them without reading the source.
   state, not part of the textbook.
 - **An overview, then a reference.** The guide's landing page,
   `guide/pages/index.md`, is the overview of how Terrarium works, in plain
-  words, linking the lessons for depth. It links pages only through chips, a
+  words, linking the lessons for depth. It has no diagram. It links pages only
+  through chips, a
   `::lessons` block after a paragraph or `:lessons[…]` ending a bullet, so a
   link in a sentence is always a `:term` or a `:file`. Past it there is no
   reading order: readers use the sidebar, where
@@ -96,8 +97,9 @@ page frames like design 1b (`layers/glassbox/app/utils/lesson.ts`):
 - a lede paragraph, then a skip line that links `[In Terrarium](#in-terrarium)`;
 - `## The concept`, whose last paragraph is `Full reference: [label](url)`
   (House rules and Self-improvement lessons have none);
-- `## In Terrarium`, with `### Why it's built this way` and
-  `### What to watch for`. Why it's built this way gives each reason one
+- `## In Terrarium`, the only section that may hold a diagram, with
+  `### Why it's built this way` and `### What to watch for`. Why it's built
+  this way gives each reason one
   short bullet a newcomer can follow, with no unexplained jargon. The bullet
   opens with a bold lead-in stating the reason, then says the problem, what
   Terrarium chose, and, after `The cost:`, what that costs, if anything. It may
@@ -124,7 +126,8 @@ of repeating them.
 Its body, in `walkthroughs/`, follows one contract, which the page draws like
 design 1b (`layers/glassbox/app/utils/walkthrough.ts`):
 
-- a lede paragraph, then at most one diagram (the page shows it beside the
+- a lede paragraph, then at most one diagram, only where the story branches or
+  loops (the page shows it beside the
   stops on wide screens, held in view while they scroll, and after the last
   stop elsewhere);
 - at least one numbered **stop**, each `## 1. Title`: 2–4 sentences of this

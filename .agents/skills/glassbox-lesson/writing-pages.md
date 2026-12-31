@@ -119,8 +119,11 @@ link fails the Glass Box page checks (`link ... resolves to no page`).
 With a person in the session (not a `glassbox-curate` Loop), first take the
 sample step in `.claude/rules/ui-verification.md`.
 
-Optional, and the prose carries every fact: #1985's *Diagrams* section has the
-rules. Hand each to a subagent (`dispatch-subagents`): it drafts the
+Optional, Mermaid only, and the prose carries every fact;
+`layers/glassbox/GLOSSARY.md` says which pages may hold one. Nodes are not
+links, labels name concepts, never file paths, and lanes follow
+`.claude/rules/mermaid-lanes.md`. Hand each diagram to a subagent
+(`dispatch-subagents`): it drafts the
 ` ```mermaid ` fence, runs `pnpm render:mermaid`, looks at the page after
 `pnpm build` (below, both schemes), redraws until it reads at a glance, and
 commits the fence with its SVGs. With no subagent available, run that loop
