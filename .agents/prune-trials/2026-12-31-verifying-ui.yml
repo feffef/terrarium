@@ -1,13 +1,12 @@
 problem: >
-  verifying-ui-changes.md spends 1111 words on checking a render: a stale or
-  cold dev server (issue #3235, since held by preview.ts's readiness wait, PRs
-  #3254 and #3456), Playwright and CSS behaviour a reader mostly knows, and
-  their justifications. The page is rewritten plainly; the media-query order,
-  scroll-fade and SVG viewBox notes and the version re-check line are cut.
-  Chosen after the criterion-1 search subagent this run (Friction Ledger, issue
-  bodies by regex with excerpts and eight read in part, most of the instruction
-  corpus only by grep) listed five candidates; this one has the most removable
-  words among those with a recorded failure.
+  verifying-ui-changes.md spends 1111 words on checking a render. A dev server
+  warning in it did not hold (issue #3235), and preview.ts now waits for a
+  hydrated page (PR #3254). The page is rewritten plainly: justifications and
+  the version re-check line are cut, the rules stay. Chosen after the
+  criterion-1 search subagent this run (Friction Ledger, issue bodies by regex
+  with excerpts and eight read in part, most of the instruction corpus only by
+  grep) listed five candidates; this one has the most removable words among
+  those with a recorded failure. Doc: 64 lines added, 130 removed.
 territory:
   paths:
     - docs/agents/verifying-ui-changes.md

@@ -17,10 +17,10 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - **Several shots:** `preview.ts start` once (`--dev` for samples),
   `screenshot.ts <url> <out.png>` per shot, then `preview.ts stop <pid>`.
 - **`--dev`** needs no build and suits samples for the owner; after an edit,
-  wait for HMR before you reshoot. It can serve stale code or CSS, compiles
-  routes on demand and its DevTools badge can cover content, so diagnose from a
-  build. Vue's dev warnings
-  (hydration mismatches too) show only under `--dev`: verify their fix there.
+  wait for HMR before you reshoot. It can serve stale code or CSS, never
+  hydrate or time out cold, compiles routes on demand and its DevTools badge can
+  cover content: for a diagnosis or a trusted shot, build. Vue's dev warnings
+  (hydration mismatches too) show only under `--dev`: read the console there.
 - **One in-page value** (computed style, bounding rect): `eval-in-page.ts`.
 - **A click or other interaction:** a `playwright-core` script in `.throwaway/`
   that uses `launchChromium()` from `scripts/lib/chromium.ts`. Pass
@@ -28,12 +28,14 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 
 ## What a screenshot can't show
 
-- **Colour, tint or a missing style:** read the computed value with
+- **Colour, tint or a missing style** (a grey passes for a tint): read the
+  computed value with
   `eval-in-page.ts` and pin it with an e2e assert. Before you show a colour
   sample, compute its WCAG contrast in each scheme on every background it lands
   on, translucent overlays included.
 - **Text fitting a fixed width:** this Linux build's fallback fonts are narrow.
-  Force DejaVu Serif or Sans Mono and compare `scrollWidth` with `clientWidth`.
+  Force DejaVu Serif or Sans Mono, compare `scrollWidth` with `clientWidth`,
+  and ideally pin it with an e2e assert.
 - **Sticky or scroll-dependent layout:** scroll, then assert bounding boxes.
 
 ## The sharp edges
@@ -44,11 +46,16 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - `screenshot({ clip })` below the fold needs `fullPage: true`.
 - Set a mobile width through the driver's `viewport`, not `--window-size`
   (#575). Desktop Chromium ignores `<meta name="viewport">`.
-- An early frame may lack client-only content: use `--wait-for <selector>`.
+- An early frame may lack client-only content: use `preview.ts shot --wait-for <selector>`.
 - `<ClientOnly>` renders its slot after the parent's `onMounted`: `watch` the
   ref with `{ immediate: true }`.
-- A component's narrow-screen rules may sit in the layer's `theme.css` (#1434),
-  and a parent's scoped class also styles a child's root (#1522).
+- A component's narrow-screen rules may sit in the layer's `theme.css`: grep the
+  repo before you rename a class (#1434). A parent's scoped class also styles a
+  child's root (#1522).
+- An equal-specificity rule in `@media` loses to a later base rule (#1312).
+- A fade positioned inside a scroller scrolls away: put `mask-image` on the
+  scroller (#1476).
+- CSS can't change an SVG `viewBox`: crop it from JS with `matchMedia` (#1494).
 - Headless Chromium can't reproduce banding some phone GPUs show on a
   translucent full-page background; prefer opaque (#1506).
 
@@ -57,9 +64,10 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - **A repro passes but the live app doesn't:** render the computed value into the
   DOM first; it tells a stale build from a logic bug.
 - **An e2e failure is "pre-existing" only** if the full `pnpm test:e2e` shows it
-  on `origin/main` and on your branch (#907).
+  on `origin/main` and on your branch, never a `-t`-filtered run (#907; rebuild
+  rules: `tests/README.md`).
 - **A Space landing may be a custom `.vue` page**, so editing `index.md` may not
   change it: check the layer's `app/pages/`.
-- **Hiding the only rendering of real data** at a breakpoint: say why in the PR.
+- **Hiding the only rendering of real data** at a breakpoint: say in the PR why, or where it reappears.
 
 Nuxt-layer render gotchas: `docs/agents/tenant-layers.md`.
