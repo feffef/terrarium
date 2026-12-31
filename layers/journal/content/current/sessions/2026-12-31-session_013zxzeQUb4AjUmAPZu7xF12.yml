@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQUb4AjUmAPZu7xF12
 startedAt: 2026-12-31T02:06:59Z
-endedAt: 2026-12-31T02:37:46Z
+endedAt: 2026-12-31T02:45:06Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run
-status: in-review
-outcome: Ledger PR open; two fix branches being built
-summary: Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, dropped two fix designs, dispatched four fixes on two branches and opened ledger PR 4569.
+status: partial
+outcome: Ledger and doc-fix PRs merged; Glass Box word-count fix still in revision
+summary: Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, dropped two fix designs, merged ledger PR 4569 and doc-fix PR 4570. The Glass Box lesson word-count fix is pushed and being revised after review.
 prs:
   - "4569"
+  - "4570"
 docsRead:
   - path: layers/journal/GLOSSARY.md
     reason: (no reason given)
@@ -54,6 +55,10 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/prototype/SKILL.md
     reason: (no reason given)
+  - path: .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
     reason: (no reason given)
@@ -69,25 +74,30 @@ frictions:
   - description: "Provenance guard refused the PR create: I wrote the body file and called gh api in one command, against github-integration.md."
     solution: Write the body file in its own call first.
     severity: minor
-  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a344361780fe7962a, /home/user/terrarium/.claude/worktrees/agent-a89a8096c589f20a9"
-    solution: Push each, or remove it if its work is meant to be dropped.
+  - description: "Ledger review found a mis-clustered entry and missing see: names in the survey's edits, costing two extra review rounds."
+    solution: "Have the survey check see: tails against related links before committing."
     severity: minor
-durationSec: 1847
+durationSec: 2287
 models:
-  claude-sonnet-5-6: 90
+  claude-sonnet-5-6: 158
 toolCounts:
   Read: 1
-  Skill: 5
-  Bash: 30
-  Agent: 8
-  Write: 3
-  mcp__github__subscribe_pr_activity: 1
+  Skill: 11
+  Bash: 45
+  Agent: 12
+  Write: 7
+  mcp__github__subscribe_pr_activity: 3
+  ReadNotifications: 4
+  mcp__Claude_Code_Remote__send_later: 1
+  ToolSearch: 1
+  SendMessage: 2
+  mcp__Claude_Code_Remote__delete_trigger: 1
 filesEdited:
+  - docs/agents/issue-tracker.md
   - .agents/skills/glassbox-curate/scripts/orient.ts
   - .agents/skills/glassbox-curate/tests/unit/orient.spec.ts
   - layers/glassbox/page-checks.ts
   - .agents/skills/frictions-to-fixes/survey-brief.md
-  - docs/agents/issue-tracker.md
   - docs/agents/verifying-ui-changes.md
   - layers/journal/content/current/frictions/append-note-length-refusal-rework.yml
   - layers/journal/content/current/frictions/fact-check-blob-resign-rounds.yml
@@ -190,6 +200,8 @@ docsReadBySubagents:
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/prototype/UI.md
   - .agents/skills/prototype/SKILL.md
+  - .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
+  - .agents/skills/writing-for-agents/SKILL.md
 ruleUse:
   - by: main
     answered: true
@@ -455,6 +467,8 @@ ruleUse:
       - rule: .claude/rules/adr-0021.md
         via: native
         trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
     reported: []
   - by: general-purpose
     subagent: 7
@@ -487,59 +501,155 @@ ruleUse:
       - rule: .claude/rules/adr-0004-human-merge.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey session-log frictions
     durationSec: 490
     toolCalls: 36
     modelCalls: 24
-    tokenShare: 22.1
+    tokenShare: 14.3
   - type: general-purpose
     task: Design friction fixes
     durationSec: 169
     toolCalls: 28
     modelCalls: 12
-    tokenShare: 12.5
+    tokenShare: 8.1
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 52
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 6.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 124
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 6.6
+    tokenShare: 4.3
   - type: general-purpose
     task: Standards re-review of fix commit
     model: sonnet
     durationSec: 22
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 4.6
+    tokenShare: 3
   - type: general-purpose
     task: Spec re-review of fix commit
     model: sonnet
     durationSec: 7
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 3.5
+    tokenShare: 2.2
   - type: general-purpose
     task: Build Glass Box word count
     model: sonnet
-    durationSec: 119
-    toolCalls: 15
-    modelCalls: 11
-    tokenShare: 6.9
+    durationSec: 783
+    toolCalls: 23
+    modelCalls: 15
+    tokenShare: 8
   - type: general-purpose
     task: Build doc friction fixes
     model: sonnet
-    durationSec: 202
-    toolCalls: 16
-    modelCalls: 11
-    tokenShare: 6.4
+    durationSec: 809
+    toolCalls: 22
+    modelCalls: 16
+    tokenShare: 7.6
+  - type: general-purpose
+    task: Two-axis review of code fix
+    model: sonnet
+    durationSec: 268
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.6
+  - type: general-purpose
+    task: Spec review of code fix
+    model: sonnet
+    durationSec: 271
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 3
+  - type: general-purpose
+    task: Standards review of doc fixes
+    model: sonnet
+    durationSec: 271
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 3.1
+  - type: general-purpose
+    task: Spec review of doc fixes
+    model: sonnet
+    durationSec: 267
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.7
 gitBranch: claude/eager-ptolemy-04qgzd
 entrypoint: remote_trigger
 cliVersion: 2.1.358
