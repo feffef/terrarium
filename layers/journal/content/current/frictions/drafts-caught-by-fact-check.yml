@@ -192,3 +192,18 @@ occurrences:
     severity: minor
     description: "Digest draft overstated one fix (a risk told as an event) and had two unclear phrasings; fact-check and review caught them."
     solution: "Check for a \"Not observed\" line in the issue before wording a fix."
+  - session: session_013zxzeQKh1bporoZ3s4Ucbg
+    date: "2026-12-30"
+    severity: minor
+    description: "Review found unlinked ticket claims, an overstated 'the same' loss and a Take fact absent from the post."
+    solution: "Fixed before the PR; check each sentence for its link while drafting."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: minor
+    description: "Claim check and review found overclaimed sentences in both lesson passages, including one guarantee frictions-to-fixes does not give."
+    solution: "Writer brief should ask to hedge any guarantee not traced through the code."
+  - session: session_013zxzePyHgHfdSHixtismQB
+    date: "2026-12-31"
+    severity: minor
+    description: "Fact check found two wrong claims in the Digest draft: a touch fix told too broadly, and a helper count copied from a session friction."
+    solution: "Check a number quoted from a friction against that log's recorded subagents before using it."

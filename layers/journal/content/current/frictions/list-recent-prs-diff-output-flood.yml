@@ -1,0 +1,23 @@
+name: list-recent-prs-diff-output-flood
+surface: safe
+summary: "list-recent-prs --diff prints more than a tool result holds, so runs lost context or re-read it in slices; see: required-doc-read-truncated."
+cause: "scripts/git/list-recent-prs.ts --diff caps files and lines per PR but sets no total budget: a day's window printed 42 KB (2026-12-31). PR #4516 cut each line at 300 characters, which fixed the generated-SVG line flood (2026-12-29). Signals: 'list-recent-prs --diff', 'over the output limit', 'EPIPE'."
+status: open
+related:
+  - entry: required-doc-read-truncated
+    rule: A required doc was read through a cut or head filter; here a script's own output is too large.
+fixes:
+  - pr: 4516
+    date: "2026-12-29"
+    summary: "list-recent-prs cuts each --diff line at 300 characters."
+occurrences:
+  - session: session_013zxzeS3zG5Ki2wPH7XDsLq
+    date: "2026-12-29"
+    severity: minor
+    description: "list-recent-prs --diff dumped whole generated SVG lines, so a capped call flooded context and ended in an EPIPE error."
+    solution: "Have list-recent-prs skip or truncate generated SVG diff lines."
+  - session: session_013zxzePyHgHfdSHixtismQB
+    date: "2026-12-31"
+    severity: minor
+    description: "list-recent-prs --diff for one day printed 42 KB, over the output limit, so it was reread in two slices."
+    solution: "Have the digest gather step give a short per-PR body or file summary."

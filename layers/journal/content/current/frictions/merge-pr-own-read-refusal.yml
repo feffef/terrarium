@@ -48,3 +48,23 @@ occurrences:
     severity: minor
     description: "merge-pr.ts refused an own-read verdict on a three-file follow-up, costing a second two-agent review."
     solution: "Count files against simpleChangeRefusal before choosing own-read."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: moderate
+    description: "Posted an own-read verdict on a diff that adds a file; merge-pr refused it, costing a two-axis review, another push and CI wait."
+    solution: "Check simpleChangeRefusal's no-new-file rule before choosing own read for a ledger split."
+  - session: session_013zxzePza5Hc1nWgwJr5ero
+    date: "2026-12-30"
+    severity: minor
+    description: "Posted an own-read verdict for a five-file follow-up without checking the file cap; merge-pr refused it and it needed a second review."
+    solution: "Count the follow-up against simpleChangeRefusal before choosing own read, as pr-workflow.md says; verdict-line could refuse --own-read past the caps."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: minor
+    description: "merge-pr refused an own-read verdict for PR 4549, so a second full review round was needed."
+    solution: "Say in pr-workflow that an own read is refused when a PR's later commits touch an added file."
+  - session: session_013zxzeR3UUTx96PWBGFDMjD
+    date: "2026-12-30"
+    severity: minor
+    description: "Posted an own-read verdict for a follow-up of 16 lines, over the 10-line cap; merge-pr refused and a second code review followed."
+    solution: "Count the follow-up against simpleChangeRefusal before skipping the review, as pr-workflow.md says."

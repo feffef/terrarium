@@ -36,3 +36,13 @@ occurrences:
     severity: minor
     description: "Review found the new reading window had no test, and that logs landing around an audit's start could be missed."
     solution: "Extract the window logic as a pure function and test it when first written."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: nit
+    description: "Review found the built visitor-brief line overstated the guard (any ampersand, not only a bare one); fixed before merge."
+    solution: "Check a design's claim about a guard against its source before building."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: minor
+    description: "Review found a second-finger pointercancel defect in the new Atlas touch handling; fixed and re-reviewed before landing."
+    solution: "Guard every pointer handler on isPrimary, cancel included."

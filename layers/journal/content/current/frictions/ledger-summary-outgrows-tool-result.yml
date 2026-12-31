@@ -1,0 +1,19 @@
+name: ledger-summary-outgrows-tool-result
+surface: safe
+summary: "The Friction Ledger summary is too large for one tool result, so survey agents had to re-read or force it; see: harvest-list-read-cost."
+cause: "prune-friction-ledger.ts --summary prints one long line per entry plus shared Frictions (about 56 KB at 115 entries), over the Read and Bash result limits. Signals: 'ledger summary output overflowed', 'needed allow_large'."
+status: open
+related:
+  - entry: harvest-list-read-cost
+    rule: The large read is a harvest run's ideas list, not the ledger summary.
+occurrences:
+  - session: session_013zxzeNfKuvBJMVBoHWuNnD
+    date: "2026-12-29"
+    severity: minor
+    description: "Survey agent: the ledger summary output overflowed tool results and had to be re-read and re-cut."
+    solution: "Offer a shorter summary mode."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: minor
+    description: "Survey subagent found the 56 KB ledger summary needed allow_large to read."
+    solution: "Cap or split the --summary output."

@@ -41,3 +41,8 @@ occurrences:
     severity: nit
     description: "Committed the sweep but pushed only when the Stop hook asked, against the push-early rule in ADR-0003."
     solution: "Push right after each commit."
+  - session: session_013zxzePkwmp3FPLanNYPy36
+    date: "2026-12-31"
+    severity: nit
+    description: "Committed but did not push while the gate ran, so the Stop hook flagged the unpushed commit."
+    solution: "Push right after each commit; a push opens nothing."

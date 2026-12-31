@@ -3,6 +3,9 @@ summary: "A Glass Box Why bullet's word limit shows only when the page spec runs
 cause: "glassbox-pages.spec.ts fails a Why bullet outside 12-65 own words; writers and hand edits do not see the count while editing. Signals: 'Why bullet', 'word cap', 'own words', a page test failing after a precision fix."
 surface: safe
 status: open
+related:
+  - entry: glassbox-lesson-soft-limit-found-late
+    rule: That entry is a whole Lesson's soft word limit, which no test enforces.
 fixes:
   - pr: 4481
     date: "2026-12-28"

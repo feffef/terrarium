@@ -52,3 +52,8 @@ occurrences:
     severity: minor
     description: "glassbox-curate steps 4 and 6.3 partly skipped: run 2 had no fresh reader before writing, and neither run re-read every page after its last fixes."
     solution: "Name the reader passes as a checklist in the run entry skeleton."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: nit
+    description: "Claim-check fixes were edited by the orchestrator instead of going back through the curate writer (step 6)."
+    solution: "Either send them to the writer or let the curate skill allow one-phrase checker wording."

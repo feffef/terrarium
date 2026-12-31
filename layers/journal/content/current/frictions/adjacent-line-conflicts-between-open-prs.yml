@@ -25,3 +25,8 @@ occurrences:
     severity: moderate
     description: "Two curate PRs from one session, both waiting for the owner, edit adjacent memory-page lines and conflict, so one needs a follow-up merge."
     solution: "Keep memory-page gap entries apart by a blank line, or let a later run branch on the open PR when only the workshop page overlaps."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: moderate
+    description: "Two of the session's own PRs conflicted on the memory page, costing a merge, a fresh code-review and a new verdict."
+    solution: "Let curate merge a previous run's PR, or delete memory items in one place, before the next run edits the same list."

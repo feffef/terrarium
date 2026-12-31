@@ -46,3 +46,8 @@ occurrences:
     severity: nit
     description: "First survey dispatch was blocked by the dispatch-read guard because my prompt quoted the placeholder text in curly braces; one retry."
     solution: "Guard could ignore a placeholder named in prose, or the briefs could avoid curly braces for names."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: minor
+    description: "Dispatch-read guard refused a reviewer brief that only quoted the literal SCRIPT_DIR placeholder from the spec."
+    solution: "Reword quoted placeholders in briefs."

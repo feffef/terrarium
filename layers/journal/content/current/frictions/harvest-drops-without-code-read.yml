@@ -13,6 +13,9 @@ fixes:
   - pr: 4379
     date: "2026-12-25"
     summary: "harvest no longer keeps a past unbuilt drop and reads every issue it drops a cluster on."
+  - pr: 4560
+    date: "2026-12-30"
+    summary: "Prune Trial rewrite of harvest: step 3 opens with the drop rule and the tests lose their fixed order."
 occurrences:
   - session: session_013zxzeR8WahStTwkK5UNxLB
     date: "2026-12-24"

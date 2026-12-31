@@ -70,3 +70,13 @@ occurrences:
     severity: nit
     description: "A cd into a build worktree silently moved the session's primary working directory there until the next cd back."
     solution: "Use git -C and absolute paths for worktrees."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: nit
+    description: "A Bash cd into a builder's worktree made the harness treat it as the primary directory until I cd'd back."
+    solution: "Use git -C for subagent worktrees."
+  - session: session_013zxzeTCy2r2E1wUNbdG35T
+    date: "2026-12-30"
+    severity: nit
+    description: "A cd into the Friction Ledger folder left the shell there for later calls."
+    solution: "Use absolute paths instead of cd in compound commands."

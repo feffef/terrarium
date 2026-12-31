@@ -12,6 +12,8 @@ related:
     rule: A reviewer or audit agent was handed more files than it could read.
   - entry: shell-read-detection
     rule: The warning says a doc was credited from shell output but marked not read.
+  - entry: list-recent-prs-diff-output-flood
+    rule: That entry is a script's output overflowing a tool result, not a partly read doc.
 notes: |-
   2026-12-25: reopened, a moderate occurrence is above the accepted minor.
   2026-12-25 survey: reopened; R8Wa (2026-12-24, moderate: harvest filed after reading only part of triage-labels.md through grep and issue-tracker.md through head) is above the accepted minor of #2633.

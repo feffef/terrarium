@@ -64,3 +64,8 @@ occurrences:
     severity: minor
     description: "Builder retro: clear-backlog-build's e2eCheck forces E2E_FRESH_BUILD=1, rebuilding although globalSetup rebuilds stale output (claim unmeasured)."
     solution: "Drop the variable from e2eCheck in .claude/workflows/clear-backlog-build.js unless it guards a case."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: nit
+    description: "Reviewers are sent to the code-review Skill file for its Standards section, loading two unrelated rules (reviewer's report, unverified)."
+    solution: "Carry that section in the reviewPrompt of clear-backlog-build.js."

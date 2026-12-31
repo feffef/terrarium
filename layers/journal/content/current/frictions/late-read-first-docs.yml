@@ -488,3 +488,38 @@ occurrences:
     severity: nit
     description: "CLAUDE.md read-first rule: fetched and ran git in the same command that printed git-conventions.md."
     solution: "Read the doc in a call of its own before the first git command."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: nit
+    description: "Ran gh api reads before reading github-integration.md, against CLAUDE.md; a hook hint flagged it."
+    solution: "Have the Skill name the doc before its first GitHub check."
+  - session: session_013zxzePza5Hc1nWgwJr5ero
+    date: "2026-12-30"
+    severity: nit
+    description: "Ran a gh api read before reading github-integration.md, which CLAUDE.md requires before the first GitHub operation."
+    solution: "Read the doc when a run's steps first reach GitHub."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: nit
+    description: "First git fetch and gh api call ran before git-conventions and github-integration docs were read."
+    solution: "Read both docs before the first combined state command, as CLAUDE.md says."
+  - session: session_013zxzeR3UUTx96PWBGFDMjD
+    date: "2026-12-30"
+    severity: nit
+    description: "Ran gh api and fetching git commands before reading git-conventions.md and github-integration.md, against CLAUDE.md read-first."
+    solution: "Read both in the first call, before the trial-window script."
+  - session: session_013zxzeTLPWi9C8Rh9rEqium
+    date: "2026-12-30"
+    severity: nit
+    description: "Ran git fetch and log in the same batch as reading git-conventions.md, against CLAUDE.md's read-first rule; no harm seen."
+    solution: "visitor-loop SKILL.md step 1 could name git-conventions.md, since it starts with fetched origin/main."
+  - session: session_013zxzeTCy2r2E1wUNbdG35T
+    date: "2026-12-30"
+    severity: nit
+    description: "Ran git fetch and status before reading git-conventions.md, against CLAUDE.md read-first rule; no harm seen."
+    solution: "harvest SKILL.md step 3 could name the doc beside its git fetch line."
+  - session: session_013zxzeQvX1e78uqeJWvGsXm
+    date: "2026-12-29"
+    severity: nit
+    description: "Builder retro: step 1 of the build brief lists git commands without git-conventions.md, so a hook asked for it after the first fetch."
+    solution: "Name the doc in rules() of clear-backlog-build.js."

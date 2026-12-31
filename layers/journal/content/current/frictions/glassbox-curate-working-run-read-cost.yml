@@ -15,3 +15,8 @@ occurrences:
     severity: moderate
     description: "Orientation reading (the whole guide index and a whole Subject, about 300 KB) took a large share of the run before any writing."
     solution: "Trim the index's per-page teaches text, or read the Subject in full only for pages the change touches."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: moderate
+    description: "A run that adds about 200 words still required reading every page of a sixteen-page subject, about 50k tokens."
+    solution: "Let curate step 3 read the focus page and the pages it links to when the change only adds a passage."

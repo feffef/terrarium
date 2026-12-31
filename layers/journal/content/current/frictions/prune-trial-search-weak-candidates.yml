@@ -1,7 +1,7 @@
 name: prune-trial-search-weak-candidates
 surface: safe
 summary: The prune-trial candidate search returned picks that were already minimal, ranked on titles alone, or repeated a cut the owner had reversed, so a run opened no trial or chose on unverified evidence.
-cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'. PR #4246 (2026-12-21) added a floor of 200 removable words."
+cause: "The criterion-1 search subagent in the prune-trial Skill ranks failed-prose rules by issue title, does not read issue bodies or ledger notes that record a restored prune (2026-11-14, #3425), and rewards prose already held by guards (gate-run rule, a few lines each). Signals: 'ranked on issue titles only', 'a few lines already held by guards', 'opened no trial after a full search', 'repeated a cut the owner had reversed'. PR #4246 (2026-12-21) added a floor of 200 removable words. On 2026-12-30 (R3UU) the subagent estimated 200-350 removable words and the cut removed 76, under the floor."
 status: open
 fixes:
   - pr: 4184
@@ -36,3 +36,8 @@ occurrences:
     severity: minor
     description: "Picked github-integration.md by prose mass, then found from a ledger note that PR 4112 had plainly rewritten it five days earlier, so the cut was a second pass with little left to cut (6% fewer words)."
     solution: "prune-trial section 2 could have the search subagent list each candidate's last prune from git log."
+  - session: session_013zxzeR3UUTx96PWBGFDMjD
+    date: "2026-12-30"
+    severity: minor
+    description: "The chosen harvest cut removed only 76 net words, below the 200-removable bar the criterion-1 search uses; the subagent's estimate was 200-350."
+    solution: "Have the search report removable spans as quoted text with a counted total, not an estimate."

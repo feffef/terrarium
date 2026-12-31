@@ -457,3 +457,28 @@ occurrences:
     severity: nit
     description: "A gh api comment with a shell-variable body path was blocked by the provenance guard; retried with the literal path."
     solution: "Write the absolute body path out, as github-integration.md says."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: minor
+    description: "Provenance guard refused a body passed by a shell-variable path, then by a file written in the same command."
+    solution: "Write the body with the Write tool and pass a literal path."
+  - session: session_013zxzeQGaVUd74GpqzVzRuT
+    date: "2026-12-30"
+    severity: minor
+    description: "Provenance guard refused two calls because the body file was written in the same command, losing the whole first command."
+    solution: "Write GitHub bodies with the Write tool first, as github-integration.md says."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: nit
+    description: "Provenance guard blocked a PR create because the body file was written in the same command, then retried against a missing file."
+    solution: "Write the body with the Write tool first, as github-integration says."
+  - session: session_013zxzeQKh1bporoZ3s4Ucbg
+    date: "2026-12-30"
+    severity: nit
+    description: "Provenance guard refused the PR call twice: a heredoc-built body file never gets written when the command is blocked."
+    solution: "Write the body with the Write tool first, then run gh api alone, as github-integration.md says."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: nit
+    description: "A shell command building a comment body path from $PWD was blocked by the provenance guard and redone."
+    solution: "Pass -F body=@ a literal absolute path; github-integration.md already says so."

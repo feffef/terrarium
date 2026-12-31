@@ -123,3 +123,13 @@ occurrences:
     severity: nit
     description: "Stopped a running gate to apply claim-check wording, then reran it."
     solution: "Finish the claim check before starting the gate."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: minor
+    description: "Gate started before the last claim-check verdicts arrived, so it was stopped and restarted twice."
+    solution: "Wait for every checker verdict before starting gate:scoped."
+  - session: session_013zxzePkwmp3FPLanNYPy36
+    date: "2026-12-31"
+    severity: minor
+    description: "Started the gate before the fact check returned, so its fixes needed a second full gate run."
+    solution: "Start the gate only after the fact check is applied."

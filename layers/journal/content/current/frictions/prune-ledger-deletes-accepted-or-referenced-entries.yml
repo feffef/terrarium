@@ -53,3 +53,8 @@ occurrences:
     severity: minor
     description: "Ledger prune deleted two entries but left three summaries naming them, needing a hand-written rewording script."
     solution: "prune-friction-ledger could strip the see: reference itself."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: nit
+    description: "prune-friction-ledger deleted entries still named in two summaries, so I reworded them by hand."
+    solution: "Let the prune drop the see reference itself."
