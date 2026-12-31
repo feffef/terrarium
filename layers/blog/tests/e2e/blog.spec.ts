@@ -630,7 +630,7 @@ describe('blog Tenant', async () => {
     const clickInPlace = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => (el as HTMLElement).click())
     const allChip = '.net-tags--wide a.tag-chip[href="/t/blog"]'
     // The line's scroll margin, which keeps its focus outline on screen (#4562).
-    const offLineRest = async (page: Page) => Math.abs(await topOf(page, '.feed-filter') - 12)
+    const lineOffset = async (page: Page) => Math.abs(await topOf(page, '.feed-filter') - 12)
     const lineFocused = (page: Page) => page.locator('.feed-filter').evaluate((el) => el === document.activeElement)
     const lineOutline = (page: Page) => page.locator('.feed-filter').evaluate((el) => getComputedStyle(el).outlineStyle)
 
@@ -654,7 +654,7 @@ describe('blog Tenant', async () => {
         const tag = await topTag(page)
         await page.locator('.feed > li:visible .tag-chip', { hasText: new RegExp(`^${tag}$`) }).last().click()
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
-        await expect.poll(() => offLineRest(page)).toBeLessThan(2)
+        await expect.poll(() => lineOffset(page)).toBeLessThan(2)
         // Focus follows the jump (#4562), with no ring for a mouse click.
         await expect.poll(() => lineFocused(page)).toBe(true)
         expect(await lineOutline(page)).toBe('none')
@@ -675,7 +675,7 @@ describe('blog Tenant', async () => {
         expect(await topOf(page, '.landing-feed')).toBeGreaterThan(500)
         await clickInPlace(page, `.net-tags--narrow a.tag-chip[href="/t/blog?tag=${tag}"]`)
         await expect.poll(() => page.locator('.feed-filter').count()).toBe(1)
-        await expect.poll(() => offLineRest(page)).toBeLessThan(2)
+        await expect.poll(() => lineOffset(page)).toBeLessThan(2)
         await expect.poll(() => lineFocused(page)).toBe(true)
       })
     })
