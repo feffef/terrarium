@@ -27,11 +27,12 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - Telling a pull request that closes an issue from one that only mentions it, by the issue timeline (nearest "GitHub REST API", `git-github/15.github-rest-api.md`).
+- Sharing a touch between a drag control and page scrolling and zoom: `touch-action`, `pointercancel` (nearest "Minimum target size", `web-standards/55.minimum-target-size.md`).
 
 ### Too long
 
-- "Focus management" (`web-standards/33.focus-management.md`, 1842 words): split into *Focus management* (keeps the file and URL: how focus is lost, where to move it, when to leave it; the `showAll`, Blog and Commons examples; the current Try it), a new *Menu and dialog focus* (the Dialogs paragraph, `inert`, the Drawer and Glass Box menu excerpts, the menu's Why bullet) and a new *Hidden content* (`display: none` against clipping: the invisible tab stops, the Midden Excerpt and its Why bullet), each new one with its own Try it, all cross-linked.
-- "Testing" (`verification/40.testing.md`, 1722 words): trim, don't split: drop the Blog's immutable-link rule, its Excerpt and the short-SHA sentence (Glass Box's page checks already show a content rule in a unit test), and its spec file from `teaches`.
+- "Focus management" (`web-standards/33.focus-management.md`, 1842 words): split into *Focus management* (keeps the file and URL: how focus is lost, where to move it, when to leave it; the `showAll`, Blog, Commons and Tinkerfund examples; the current Try it), a new *Menu and dialog focus* (the Dialogs paragraph, `inert`, the Drawer and Glass Box menu excerpts, the menu's Why bullet) and a new *Hidden content* (`display: none` against clipping: the invisible tab stops, the Midden Excerpt and its Why bullet), each new one with its own Try it, all cross-linked.
+- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file and URL: unit against end-to-end, where tests live, the content-rule tests, the gate) and a new *End-to-end tests* (browser tests against one built app: the shared build and freshness check, `setupL2()`, the smoke spec, fixtures and their Why and watch bullets), with its own Try it.
 
 ### Waiting for owner decision
 
