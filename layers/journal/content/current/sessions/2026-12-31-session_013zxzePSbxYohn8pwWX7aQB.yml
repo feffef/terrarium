@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePSbxYohn8pwWX7aQB
 startedAt: 2026-12-31T04:02:41Z
-endedAt: 2026-12-31T04:18:12Z
+endedAt: 2026-12-31T04:22:24Z
 kind: autonomous
 goal: Daily check of the docs against the code
-status: in-review
-outcome: Sweep PR with the confirmed doc fixes is open and waiting for CI
-summary: 'Scheduled audit-docs run; no human instructed any part of it. Three reviewers and two independent checkers: 0 CONFIRMED, 5 CONFIRMED-BUT, 4 WRONG. Fixed in PR 4573: Glass Box diagram rules that lived only in a closed issue, what a container restart does to the live site, and three untrue or unclear statements. No escalation PR, since no fix touches a Human-only file. No new issue: the ADR-0011 restart promise is already tracked by #4565. Not applied, all WRONG: the "own their recipes" sentence (still true), widening the mermaid-lanes paths (owner chose them, #3340), moving the red-gate sentence (owner chose its place, #3873) and cutting the Where next link rule (would lose a rule).'
+status: completed
+outcome: Confirmed doc fixes merged; nothing needs a human
+summary: 'Scheduled audit-docs run; no human instructed any part of it. Three reviewers and two independent checkers: 0 CONFIRMED, 5 CONFIRMED-BUT, 4 WRONG. Fixed in PR 4573, merged: Glass Box diagram rules that lived only in a closed issue, what a container restart does to the live site, and three untrue or unclear statements. No escalation PR, since no fix touches a Human-only file. No new issue: the ADR-0011 restart promise is already tracked by #4565. Not applied, all WRONG: the "own their recipes" sentence (still true), widening the mermaid-lanes paths (owner chose them, #3340), moving the red-gate sentence (owner chose its place, #3873) and cutting the Where next link rule (would lose a rule).'
 prs:
   - "4573"
 docsRead:
@@ -99,17 +99,20 @@ frictions:
   - description: A fact checker saw a timed-out foreground call moved to the background in a subagent, which the subagent background guard does not check.
     solution: Test the guard against a timeout, then adjust the guard or dispatch-subagents' claim that background runs are denied.
     severity: nit
-durationSec: 931
+durationSec: 1183
 models:
-  claude-sonnet-5-6: 73
+  claude-sonnet-5-6: 97
 toolCounts:
-  Bash: 23
+  Bash: 29
   Agent: 10
   Read: 1
-  ReadNotifications: 1
-  Skill: 3
-  Write: 2
+  ReadNotifications: 3
+  Skill: 5
+  Write: 3
   mcp__github__subscribe_pr_activity: 1
+  mcp__Claude_Code_Remote__send_later: 2
+  mcp__Claude_Code_Remote__delete_trigger: 1
+  mcp__github__unsubscribe_pr_activity: 1
 filesEdited:
   - .agents/skills/glassbox-lesson/writing-pages.md
   - deploy/README.md
@@ -518,43 +521,43 @@ subagents:
     durationSec: 109
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 12.5
+    tokenShare: 11.4
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 138
     toolCalls: 26
     modelCalls: 12
-    tokenShare: 14.7
+    tokenShare: 13.4
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 292
     toolCalls: 28
     modelCalls: 12
-    tokenShare: 15.7
+    tokenShare: 14.3
   - type: general-purpose
     task: Fact-check findings A and B
     durationSec: 420
     toolCalls: 23
     modelCalls: 12
-    tokenShare: 8.8
+    tokenShare: 8
   - type: general-purpose
     task: Fact-check findings C
     durationSec: 444
     toolCalls: 23
     modelCalls: 11
-    tokenShare: 8.1
+    tokenShare: 7.3
   - type: general-purpose
     task: Standards review of sweep diff
     durationSec: 531
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 5.6
+    tokenShare: 5.1
   - type: general-purpose
     task: Spec review of sweep diff
     durationSec: 530
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5
+    tokenShare: 4.6
 gitBranch: claude/festive-mayer-lrf82m
 entrypoint: remote_trigger
 cliVersion: 2.1.358
