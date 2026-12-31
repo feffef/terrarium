@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Telling a pull request that closes an issue from one that only mentions it, by the issue timeline (nearest "GitHub REST API", `git-github/15.github-rest-api.md`).
 - Sharing a touch between a drag control and page scrolling and zoom: `touch-action`, `pointercancel` (nearest "Minimum target size", `web-standards/55.minimum-target-size.md`).
 
 ### Too long
