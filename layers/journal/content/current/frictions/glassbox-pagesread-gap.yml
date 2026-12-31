@@ -21,3 +21,8 @@ occurrences:
     severity: nit
     description: "Code review found an unclear antecedent and a linked page missing from pagesRead on the first focus."
     solution: "Fixed before the PR opened."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: minor
+    description: "Review found pages missing from pagesRead in both curate runs."
+    solution: "List every linked page a changed paragraph holds before reviewing."

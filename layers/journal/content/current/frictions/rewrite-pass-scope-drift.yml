@@ -72,3 +72,8 @@ occurrences:
     severity: minor
     description: "Review found my prune dropped the I1 and I2 completion bars and overclaimed in the trial entry; one fix round, re-probe and re-review."
     solution: "Before cutting a Done-when line, check the step body states the same bar."
+  - session: session_013zxzeR3UUTx96PWBGFDMjD
+    date: "2026-12-30"
+    severity: minor
+    description: "Review found my harvest rewrite had dropped label examples and several phrases that prune-trial says to keep."
+    solution: "Compare old and new sentence by sentence before the first commit."

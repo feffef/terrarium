@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "clear-backlog made the owner answer whether groups may have separate branches; the owner asked for the Skill to settle it."
     solution: "State in clear-backlog that running it permits one branch per group (in this run's Skill branch)."
+  - session: session_013zxzeSb1oXohozSfAjULpJ
+    date: "2026-12-30"
+    severity: nit
+    description: "The harness says push only to the session branch, while the Skill asks for one branch per fix PR; I followed the Skill."
+    solution: "Have the Routine prompt permit the Skill's extra branches."

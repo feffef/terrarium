@@ -1,0 +1,19 @@
+name: glassbox-lesson-soft-limit-found-late
+surface: safe
+summary: "Glass Box writers added text to lessons at the soft word limit and found out only later, so the work was redone or a memory note went stale; see: glassbox-why-bullet-cap-found-at-test."
+cause: "A Lesson's soft word limit is reported by layers/glassbox/page-checks.ts --long, which runs late or not at all for the lesson being edited: a writer drafts onto a full lesson, or a claim-check fix pushes one over after the Too long list was written. Signals: 'soft word limit', 'soft limit', 'Too long no longer matched'."
+status: tracked
+related:
+  - entry: glassbox-why-bullet-cap-found-at-test
+    rule: That entry is the Why-bullet word cap that a page spec enforces.
+occurrences:
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: moderate
+    description: "Writer drafted the since-last-run passage on a lesson already at the soft word limit; redone on another page."
+    solution: "Count the target lesson's body words before briefing the writer."
+  - session: session_013zxzePza5Hc1nWgwJr5ero
+    date: "2026-12-30"
+    severity: minor
+    description: "A correction pushed the hooks Lesson one word over the soft limit; only review caught that Too long no longer matched."
+    solution: "Rerun page-checks with --long after claim-check edits, not only at step 6."

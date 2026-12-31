@@ -9,6 +9,7 @@ related:
 notes: |-
   2026-12-26 design: no change dropped: conflicts hit both Stale-or-missing and Soft decisions; blank-line separation fixes neither reliably; Skill already recovers
   2026-12-30: split from main-moved-while-pr-open, where Niwg (2026-12-25, moderate) had reopened the entry above its accepted minor.
+  2026-12-31 design: blank-line separation, merge=union and a memory-page rule dropped: the Skill already recovers, the glassbox-curate trial covers the prose, and #4542 does not address conflicts after a PR is open
 occurrences:
   - session: session_013zxzePYEJ7kGmepjXNSZZA
     date: "2026-12-23"
@@ -25,3 +26,8 @@ occurrences:
     severity: moderate
     description: "Two curate PRs from one session, both waiting for the owner, edit adjacent memory-page lines and conflict, so one needs a follow-up merge."
     solution: "Keep memory-page gap entries apart by a blank line, or let a later run branch on the open PR when only the workshop page overlaps."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: moderate
+    description: "Two of the session's own PRs conflicted on the memory page, costing a merge, a fresh code-review and a new verdict."
+    solution: "Let curate merge a previous run's PR, or delete memory items in one place, before the next run edits the same list."

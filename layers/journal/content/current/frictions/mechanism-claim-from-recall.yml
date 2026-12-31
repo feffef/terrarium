@@ -56,3 +56,8 @@ occurrences:
     severity: nit
     description: "Asked the owner to waive a Prune Trial before reading its file; it covered only survey-brief.md, not the text to change."
     solution: "Read the trial file's territory before asking for a waiver."
+  - session: session_013zxzeQKh1bporoZ3s4Ucbg
+    date: "2026-12-30"
+    severity: minor
+    description: "Wrote a guessed issue-comment id into a discarded draft before listing the comments."
+    solution: "Fetch html_url values before writing any comment link."

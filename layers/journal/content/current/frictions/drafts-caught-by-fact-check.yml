@@ -37,16 +37,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeT7W88mWnJwHeqgYVe
-    date: "2026-12-16"
-    severity: minor
-    description: "The first Digest draft carried two wrong claims and loose wording (a test input credited to a run, fixes vs findings, an unsourced 140k token figure); only the fact-check caught them."
-    solution: "Quote each friction or log phrase exactly when writing prose from the gather JSON instead of paraphrasing."
-  - session: session_013zxzeQqF23sVhxze5jBbkq
-    date: "2026-12-16"
-    severity: nit
-    description: "My clear-backlog note said no run in the window although the scorecard lists four earlier uses; only the Spec reviewer caught it."
-    solution: "Say which window the data file's Runs section covers (three days) versus the scorecard's seven."
   - session: session_013zxzeRhC6pors35RgCgA8V
     date: "2026-12-17"
     severity: minor
@@ -192,3 +182,18 @@ occurrences:
     severity: minor
     description: "Digest draft overstated one fix (a risk told as an event) and had two unclear phrasings; fact-check and review caught them."
     solution: "Check for a \"Not observed\" line in the issue before wording a fix."
+  - session: session_013zxzeQKh1bporoZ3s4Ucbg
+    date: "2026-12-30"
+    severity: minor
+    description: "Review found unlinked ticket claims, an overstated 'the same' loss and a Take fact absent from the post."
+    solution: "Fixed before the PR; check each sentence for its link while drafting."
+  - session: session_013zxzePAowQxK27jdyopYcL
+    date: "2026-12-30"
+    severity: minor
+    description: "Claim check and review found overclaimed sentences in both lesson passages, including one guarantee frictions-to-fixes does not give."
+    solution: "Writer brief should ask to hedge any guarantee not traced through the code."
+  - session: session_013zxzePyHgHfdSHixtismQB
+    date: "2026-12-31"
+    severity: minor
+    description: "Fact check found two wrong claims in the Digest draft: a touch fix told too broadly, and a helper count copied from a session friction."
+    solution: "Check a number quoted from a friction against that log's recorded subagents before using it."

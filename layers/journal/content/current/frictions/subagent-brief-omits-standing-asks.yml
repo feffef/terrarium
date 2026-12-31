@@ -43,3 +43,8 @@ occurrences:
     severity: nit
     description: "Usage subagent brief omitted the inspect-session Skill, so it was invoked after the get_session calls."
     solution: "Name the Skill in audit-skills step 1's brief."
+  - session: session_013zxzeQGaVUd74GpqzVzRuT
+    date: "2026-12-30"
+    severity: minor
+    description: "Condensed the previous-read file list and trial territories in reviewer briefs, though audit-docs says paste them verbatim."
+    solution: "A script could write the list to a file that the briefs tell reviewers to read."

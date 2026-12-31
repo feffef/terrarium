@@ -59,3 +59,13 @@ occurrences:
     severity: minor
     description: "A script split the run entry on \"changes:\", a phrase inside its focus text, truncating it; validate:content caught it."
     solution: "Split on a newline-anchored key."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: nit
+    description: "The session log YAML failed twice to parse or was truncated after scripted edits (unquoted hash, misplaced lines)."
+    solution: "Rewrite the whole YAML instead of patching it with sed."
+  - session: session_013zxzePkwmp3FPLanNYPy36
+    date: "2026-12-31"
+    severity: minor
+    description: "The note-rewrite script unwrapped every folded YAML field and failed on one missing string, so the entries were restored and rewritten."
+    solution: "Replace only the date and note lines as text."

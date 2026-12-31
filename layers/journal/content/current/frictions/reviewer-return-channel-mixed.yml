@@ -1,7 +1,7 @@
 name: reviewer-return-channel-mixed
 surface: safe
 summary: Reviewers and builders in one run were told to hand their result back through different channels, so several reported twice or could not tell which one counted.
-cause: "A review or build brief names StructuredOutput for round 1, while later messages ask for SubagentHandback plus a findings JSON file; the agent gets two contracts and reports on both or asks. Signals: 'StructuredOutput', 'SubagentHandback', 'findings file', 'reported twice'. On 2026-12-29 (QvX1) harness TaskCreate reminders and a SubagentHandback offer reached workflow agents that already return StructuredOutput."
+cause: "A review or build brief names StructuredOutput for round 1, while later messages ask for SubagentHandback plus a findings JSON file; the agent gets two contracts and reports on both or asks. Signals: 'StructuredOutput', 'SubagentHandback', 'findings file', 'reported twice'. On 2026-12-29 (QvX1) harness TaskCreate reminders and a SubagentHandback offer reached workflow agents that already return StructuredOutput. On 2026-12-30 (PUyL) clear-backlog's resume text asked for a one-line reply without naming SubagentHandback, so a plain reply was bounced."
 status: open
 related:
   - entry: subagent-brief-defects
@@ -28,3 +28,8 @@ occurrences:
     severity: nit
     description: "Retro: TaskCreate reminders and a SubagentHandback offer reached workflow agents that track no tasks and already return StructuredOutput."
     solution: "Harness noise; nothing in the repo to change."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: minor
+    description: "clear-backlog's resume text asks for a one-line reply without naming SubagentHandback, so a reviewer's plain reply was bounced (reviewer's report)."
+    solution: "Say 'through SubagentHandback' in clear-backlog SKILL.md section 3."

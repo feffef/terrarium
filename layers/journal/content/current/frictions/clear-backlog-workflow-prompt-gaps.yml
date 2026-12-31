@@ -19,11 +19,6 @@ fixes:
     date: "2026-12-12"
     summary: "rules() in clear-backlog-build.js no longer claims a guard refuses chained Bash calls (no such guard exists)"
 occurrences:
-  - session: session_013zxzePvaTFWpSasTBqTiHQ
-    date: "2026-12-16"
-    severity: minor
-    description: "Retro (builder, 4114): the workflow's rules() forbid heredocs and chained commands in a worktree, but screenshot and measurement work needs multi-line scripts; the builder broke the rule in 3 calls (no hook blocked it, unverified)."
-    solution: "In rules() of .claude/workflows/clear-backlog-build.js carve out .throwaway/ and the scratchpad from the no-heredoc bullet."
   - session: session_013zxzeSrdQvVL5cfGqUgqpD
     date: "2026-12-21"
     severity: minor
@@ -64,3 +59,8 @@ occurrences:
     severity: minor
     description: "Builder retro: clear-backlog-build's e2eCheck forces E2E_FRESH_BUILD=1, rebuilding although globalSetup rebuilds stale output (claim unmeasured)."
     solution: "Drop the variable from e2eCheck in .claude/workflows/clear-backlog-build.js unless it guards a case."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: nit
+    description: "Reviewers are sent to the code-review Skill file for its Standards section, loading two unrelated rules (reviewer's report, unverified)."
+    solution: "Carry that section in the reviewPrompt of clear-backlog-build.js."

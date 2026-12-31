@@ -22,3 +22,8 @@ occurrences:
     severity: minor
     description: "clear-backlog says a waiting turn ends with no text, but the harness repeatedly asked for visible progress, causing many filler replies."
     solution: "Let the clear-backlog Skill allow one short status line per waiting turn."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: minor
+    description: "Several messages to the owner said Q14 and Q15 were open above instead of repeating them, against clear-backlog's rule."
+    solution: "Repeat each open question in full in every message."

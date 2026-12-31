@@ -174,3 +174,13 @@ occurrences:
     severity: minor
     description: "Rule tenant-glossary: wrote Journal Skill entries without reading the Journal glossary."
     solution: "Name it in audit-skills step 7."
+  - session: session_013zxzeQGaVUd74GpqzVzRuT
+    date: "2026-12-30"
+    severity: minor
+    description: "Skipped the Glass Box guide overview that CLAUDE.md requires before a cross-cutting review."
+    solution: "audit-docs could name the overview in its first step, or CLAUDE.md could exempt it."
+  - session: session_013zxzeR3UUTx96PWBGFDMjD
+    date: "2026-12-30"
+    severity: nit
+    description: "Rule tenant-glossary skipped; edited Journal ledger entries without reading the Journal glossary."
+    solution: "ledger-set.ts callers could be told the glossary is not needed for status edits, or read it first."

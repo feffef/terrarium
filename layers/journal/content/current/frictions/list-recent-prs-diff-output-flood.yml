@@ -1,0 +1,20 @@
+name: list-recent-prs-diff-output-flood
+surface: safe
+summary: "list-recent-prs --diff printed whole generated lines, so a capped call flooded context; see: list-recent-prs-diff-total-budget, required-doc-read-truncated."
+cause: "scripts/git/list-recent-prs.ts --diff printed generated SVG lines in full (2026-12-29). PR #4516 cut each line at 300 characters. Signals: 'list-recent-prs --diff', 'whole generated SVG lines', 'EPIPE'."
+status: open
+related:
+  - entry: required-doc-read-truncated
+    rule: A required doc was read through a cut or head filter; here a script's own output is too large.
+  - entry: list-recent-prs-diff-total-budget
+    rule: That entry is the missing overall size budget; here single lines were unbounded.
+fixes:
+  - pr: 4516
+    date: "2026-12-29"
+    summary: "list-recent-prs cuts each --diff line at 300 characters."
+occurrences:
+  - session: session_013zxzeS3zG5Ki2wPH7XDsLq
+    date: "2026-12-29"
+    severity: minor
+    description: "list-recent-prs --diff dumped whole generated SVG lines, so a capped call flooded context and ended in an EPIPE error."
+    solution: "Have list-recent-prs skip or truncate generated SVG diff lines."

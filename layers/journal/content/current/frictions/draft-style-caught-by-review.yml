@@ -39,3 +39,13 @@ occurrences:
     severity: nit
     description: "Review found the Digest summary used a project term and was unclear to an outsider."
     solution: "Reread the summary alone before committing."
+  - session: session_013zxzePza5Hc1nWgwJr5ero
+    date: "2026-12-30"
+    severity: nit
+    description: "Review found two unclear sentences written while applying claim-check fixes, on the worktrees and MCP pages."
+    solution: "Reread each corrected sentence before committing."
+  - session: session_013zxzePyHgHfdSHixtismQB
+    date: "2026-12-31"
+    severity: nit
+    description: "Review found three Digest phrases too opaque for a reader who does not know the project; reworded before the pull request."
+    solution: "Reread each sentence as an outsider before review."

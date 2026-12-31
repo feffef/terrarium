@@ -39,6 +39,9 @@ fixes:
   - pr: 4279
     date: "2026-12-22"
     summary: "harvest files at most 3 Seedlings with no quota and checks every entry."
+  - pr: 4560
+    date: "2026-12-30"
+    summary: "Prune Trial rewrite of harvest: step 3 opens with the drop rule and the tests lose their fixed order."
 occurrences:
   - session: session_013zxzeQUxP5ezH8rco41aR3
     date: "2026-12-20"

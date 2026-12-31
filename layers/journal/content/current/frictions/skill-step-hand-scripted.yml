@@ -22,11 +22,6 @@ fixes:
     date: "2026-12-24"
     summary: "audit-skills append-note.ts adds a missing auditSummary and prune-observations --scorecard lists checked Skills with no note (#4344)."
 occurrences:
-  - session: session_013zxzeSGXZuW1UVhuGV3z2a
-    date: "2026-12-16"
-    severity: minor
-    description: "No harvest helper assembles a Seedling body, so I hand-wrote a generator script in .throwaway to join header, block and sources."
-    solution: "Add a harvest body subcommand that builds the fixed parts from entry numbers."
   - session: session_013zxzeRswWdtxtcCZLKpXZm
     date: "2026-12-19"
     severity: minor

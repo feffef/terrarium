@@ -1,0 +1,16 @@
+name: list-recent-prs-diff-total-budget
+surface: safe
+summary: "list-recent-prs --diff prints a whole day's pull requests with no overall size limit, so the output is read again in slices; see: list-recent-prs-diff-output-flood, required-doc-read-truncated."
+cause: "scripts/git/list-recent-prs.ts --diff caps files and lines per PR but sets no total budget: a day's window printed 42 KB (2026-12-31). Signals: 'list-recent-prs --diff', 'over the output limit', 'reread in two slices'."
+status: open
+related:
+  - entry: list-recent-prs-diff-output-flood
+    rule: That entry is whole generated lines flooding the output; here many PRs together exceed the limit.
+  - entry: required-doc-read-truncated
+    rule: A required doc was read through a cut or head filter; here a script's own output is too large.
+occurrences:
+  - session: session_013zxzePyHgHfdSHixtismQB
+    date: "2026-12-31"
+    severity: minor
+    description: "list-recent-prs --diff for one day printed 42 KB, over the output limit, so it was reread in two slices."
+    solution: "Have the digest gather step give a short per-PR body or file summary."

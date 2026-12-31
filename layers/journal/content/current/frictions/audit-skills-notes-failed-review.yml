@@ -29,3 +29,8 @@ occurrences:
     severity: minor
     description: "The fact check found wrong claims and dropped rulings in the rewritten Skill notes; fixed before the pull request."
     solution: "Diff each old note clause by clause and check each count against its log before committing."
+  - session: session_013zxzePkwmp3FPLanNYPy36
+    date: "2026-12-31"
+    severity: minor
+    description: "Fact check found three stale or wrong statements in the rewritten notes, carried over from the older text; fixed before the PR."
+    solution: "Recheck carried-over sentences about open trials and counts, not only new ones."

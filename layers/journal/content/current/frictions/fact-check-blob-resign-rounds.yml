@@ -1,6 +1,6 @@
 name: fact-check-blob-resign-rounds
 surface: safe
-summary: Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round.
+summary: "Each wording edit after a fact-check changed the blob the checker had signed, so every follow-up fix cost another checker round. see: blog-post-run-subagent-cost; drafts-caught-by-fact-check; reviewer-wording-nit-extra-rounds."
 cause: "A fact-check verdict is tied to the file's blob (the Fact-checked line), so any edit after it, even a one-word fix from the checker's own note, invalidates it and forces a fresh checker round; fixes made in separate commits multiply the rounds. Signals: 'Fact-checked blob', 'four rounds', 'five round trips', blog-post fact-check. Since PR #4226 (2026-12-20) blog-post step 9 states the goal (at most two checker passes, every note collected first) in place of the one-edit batching rule (a Prune Trial); a run started after that with more than two passes is a new occurrence."
 status: accepted
 acceptedSeverity: moderate
@@ -10,6 +10,8 @@ related:
     rule: The draft carried wrong facts; here the cost is only re-signing after each fix.
   - entry: reviewer-wording-nit-extra-rounds
     rule: That entry is reviewers contradicting each other on wording; here the cost is only re-signing the blob after each fix.
+  - entry: blog-post-run-subagent-cost
+    rule: That entry is the number of subagents a blog run dispatches at all.
 notes: |-
   2026-11-20 design: relax blob re-sign dropped: rounds came from real checker findings; relaxing removes the guard added after #2370
   2026-12-11 design: blog-post step 9 ordering line dropped: §9 already orders review before fact-check and was read in all three sessions; a re-dispatch is a few cheap rounds
@@ -24,11 +26,6 @@ fixes:
     date: "2026-12-20"
     summary: "blog-post SKILL.md step 9 states its goal (at most two checker passes, collect every note first) and drops restated text in steps 2, 5, 6, 9, 12 (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeRdsgF5QMsU66xE4Z9
-    date: "2026-12-16"
-    severity: minor
-    description: "The reply post tripped the length norm (about seven blocks) and a rewrite after the second fact-check pass needed three checker dispatches in all."
-    solution: "Draft the reply at one to four paragraphs from the start; fewer charges means fewer claims to check."
   - session: session_013zxzePgqDwLveGtTBjCR7v
     date: "2026-12-17"
     severity: minor
