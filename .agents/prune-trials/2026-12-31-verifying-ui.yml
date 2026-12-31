@@ -1,0 +1,27 @@
+problem: >
+  verifying-ui-changes.md spends 1111 words on checking a render. A dev server
+  warning in it did not hold (issue #3235), and its screenshots now
+  wait for hydration (PR #3254). The page is rewritten plainly: justifications and
+  the version re-check line are cut, the rules stay. Chosen after the
+  criterion-1 search subagent this run (Friction Ledger, issue bodies by regex
+  with excerpts and eight read in part, most of the instruction corpus only by
+  grep) listed five candidates; this one has the most removable words among
+  those with a recorded failure. Doc: 72 lines added, 130 removed.
+territory:
+  paths:
+    - docs/agents/verifying-ui-changes.md
+  keywords:
+    - verifying-ui-changes
+    - screenshot
+    - preview server
+opened: 2026-12-31
+proven: true
+check: >
+  Damage is a major or blocker Friction where a session trusted a stale or
+  unhydrated dev server, a screenshot or an HTML string and so reported or
+  merged a broken render, or lost much time on a behaviour a cut sentence
+  named. Also compare the share of sessions hitting
+  preview-dev-server-stale-or-unhydrated, ui-sample-screenshot-hides-defect and
+  colour-sample-contrast-unchecked. NOT damage: a session that shoots, probes or
+  restarts a server correctly, or a review catching a visual defect the page
+  never covered.
