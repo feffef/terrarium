@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQUb4AjUmAPZu7xF12
 startedAt: 2026-12-31T02:06:59Z
-endedAt: 2026-12-31T03:03:37Z
+endedAt: 2026-12-31T03:08:20Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run
-status: in-review
-outcome: All fix PRs merged; closing ledger PR 4572 awaiting CI
-summary: Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, dropped two fix designs, merged ledger PR 4569 and doc-fix PR 4570. Glass Box word-count PR 4571 merged; closing ledger PR 4572 is open.
+status: completed
+outcome: Four logged frictions fixed, two fix designs dropped, Friction Ledger updated
+summary: "Agent-run by schedule, with no human instruction. Surveyed 26 sessions' Frictions, pruned the Friction Ledger, dropped two designs (memory-page PR conflicts, blog-post run cost) and dispatched four fixes: a lesson word count in glassbox-curate's printout (PR 4571), and a colour-contrast bullet, a ledger-summary read note and removal of unusable gh commands from issue-tracker.md (PR 4570). Ledger PRs 4569 and 4572 are merged too. No issue was filed and nothing was escalated."
 prs:
   - "4569"
   - "4570"
@@ -79,17 +79,44 @@ frictions:
   - description: "Ledger review found a mis-clustered entry and missing see: names in the survey's edits, costing two extra review rounds."
     solution: "Have the survey check see: tails against related links before committing."
     severity: minor
-durationSec: 3399
+  - description: Survey agent ran prune-friction-ledger.ts bare, which edits in place, and had to restore and replay; survey-brief lists only --move.
+    solution: Say in survey-brief.md that the bare run belongs to the main session.
+    severity: minor
+  - description: survey-brief does not say whether a Prune Trial PR counts as a fix, nor what to do with an unmatched once-seen minor Friction.
+    solution: State both in survey-brief.md section 2.
+    severity: minor
+  - description: design-brief names neither git-conventions nor github-integration, so its agent ran git and gh before reading them.
+    solution: Name them in the brief, or leave it to the hint.
+    severity: nit
+  - description: "design-brief's 'a doc only a subagent opened counts as not opened' cannot be applied: docsRead is already folded."
+    solution: Drop the sentence or point to a field that separates them.
+    severity: nit
+  - description: close-session is demanded after each merge, but log-session refuses while a build agent's worktree has unpushed work.
+    solution: frictions-to-fixes could say to merge fix PRs after all builds hand back.
+    severity: minor
+  - description: Harness allows pushing only the session branch, while frictions-to-fixes needs a branch per fix; followed the Skill.
+    solution: Say in the Routine or Skill that fix branches are permitted.
+    severity: nit
+  - description: Skipped code-review's step of pasting the whole smell baseline into reviewer briefs; re-reviews used short sonnet briefs.
+    solution: Paste the baseline, or let small follow-up diffs take a shorter brief.
+    severity: nit
+  - description: Review found three judgement-call defects in the built word-count fix, costing a resume and a second review.
+    solution: Design brief should name the existing Lesson predicate and the limit's soft wording.
+    severity: minor
+  - description: "A second provenance-guard refusal: a PR body path held a shell variable."
+    solution: Pass a literal absolute path.
+    severity: nit
+durationSec: 3682
 models:
-  claude-sonnet-5-6: 214
+  claude-sonnet-5-6: 225
 toolCounts:
   Read: 2
-  Skill: 16
-  Bash: 60
+  Skill: 17
+  Bash: 62
   Agent: 16
-  Write: 11
+  Write: 12
   mcp__github__subscribe_pr_activity: 5
-  ReadNotifications: 8
+  ReadNotifications: 10
   mcp__Claude_Code_Remote__send_later: 1
   ToolSearch: 1
   SendMessage: 2
@@ -645,32 +672,32 @@ subagents:
     durationSec: 490
     toolCalls: 36
     modelCalls: 24
-    tokenShare: 11.1
+    tokenShare: 10.7
   - type: general-purpose
     task: Design friction fixes
     durationSec: 169
     toolCalls: 28
     modelCalls: 12
-    tokenShare: 6.3
+    tokenShare: 6.1
   - type: general-purpose
     task: Standards review of ledger diff
     durationSec: 52
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 3.2
+    tokenShare: 3.1
   - type: general-purpose
     task: Spec review of ledger diff
     durationSec: 124
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 3.3
+    tokenShare: 3.2
   - type: general-purpose
     task: Standards re-review of fix commit
     model: sonnet
     durationSec: 22
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 2.3
+    tokenShare: 2.2
   - type: general-purpose
     task: Spec re-review of fix commit
     model: sonnet
@@ -684,14 +711,14 @@ subagents:
     durationSec: 1099
     toolCalls: 24
     modelCalls: 16
-    tokenShare: 7.7
+    tokenShare: 7.5
   - type: general-purpose
     task: Build doc friction fixes
     model: sonnet
     durationSec: 809
     toolCalls: 22
     modelCalls: 16
-    tokenShare: 5.9
+    tokenShare: 5.7
   - type: general-purpose
     task: Two-axis review of code fix
     model: sonnet
@@ -712,7 +739,7 @@ subagents:
     durationSec: 271
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: Spec review of doc fixes
     model: sonnet
@@ -726,28 +753,28 @@ subagents:
     durationSec: 283
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec re-review of code follow-up
     model: sonnet
     durationSec: 291
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 2
   - type: general-purpose
     task: Standards review of closing ledger
     model: sonnet
     durationSec: 690
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2
+    tokenShare: 1.9
   - type: general-purpose
     task: Spec review of closing ledger
     model: sonnet
     durationSec: 694
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.1
+    tokenShare: 2
 gitBranch: claude/eager-ptolemy-04qgzd
 entrypoint: remote_trigger
 cliVersion: 2.1.358
