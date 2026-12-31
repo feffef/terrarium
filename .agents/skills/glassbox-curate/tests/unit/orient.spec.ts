@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { glassboxLessonWords } from '../../../../../layers/glassbox/page-checks.ts'
 import { guideIndex, guidePath, indexOrientation, subjectParts, orientation, writeSubjectParts, pageOverview, runStem, shortPath, warningLines } from '../../scripts/orient.ts'
 
 const page = `---
@@ -110,10 +111,19 @@ describe('orientation', () => {
   it('packs a Subject\'s pages whole into one part with the pagesRead lines they make', () => {
     const { parts, pagesRead } = subjectParts('claude-code', base)
     expect(parts).toHaveLength(1)
-    expect(parts[0]).toContain('# claude-code/05.blocking-hooks\n\n---\ntitle: Blocking hooks')
+    expect(parts[0]).toContain(`# claude-code/05.blocking-hooks (41 words, soft limit ${glassboxLessonWords.soft})\n\n---\ntitle: Blocking hooks`)
     expect(parts[0]).toContain('## The concept\n\nBody text.')
     expect(pagesRead).toMatch(/pagesRead:\n {2}- claude-code\/05\.blocking-hooks$/)
     expect(() => subjectParts('nope', base)).toThrow(/no guide pages under "nope"/)
+  })
+
+  it('gives a Walkthrough no word count', () => {
+    const walks = mkdtempSync(join(tmpdir(), 'orient-walks-'))
+    mkdirSync(join(walks, 'guide/pages/walkthroughs'), { recursive: true })
+    writeFileSync(join(walks, 'guide/pages/walkthroughs/10.a.md'), page)
+    const { parts } = subjectParts('walkthroughs', walks)
+    rmSync(walks, { recursive: true, force: true })
+    expect(parts[0]).toMatch(/^# walkthroughs\/10\.a\n\n---/)
   })
 
   it('splits a Subject into parts of whole pages in order, a page over the cap alone', () => {

@@ -290,7 +290,7 @@ const lessonTitleWords = 4
 // A Lesson's body, frontmatter left out (GLOSSARY.md, Lesson): over `hard` fails the tests, over `soft` asks glassbox-update for a split proposal.
 export const glassboxLessonWords = { soft: 1700, hard: 2000 }
 const rawWords = (text: string) => text.split(/\s+/).filter(Boolean).length
-const bodyWords = (source: string) => rawWords(splitFrontmatter(source).body)
+export const bodyWords = (source: string) => rawWords(splitFrontmatter(source).body)
 
 function lengthProblems(route: string, frontmatter: Record<string, unknown>, bodyWordCount: number): string[] {
   const limit = glassboxSubjectOf(route) ? lengths.lesson : glassboxWalkthroughOf(route) ? lengths.walkthrough : undefined

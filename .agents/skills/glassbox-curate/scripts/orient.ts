@@ -12,8 +12,9 @@ import { tryGit } from '../../../../scripts/lib/git.ts'
 import { splitFrontmatter } from '../../../../scripts/lib/frontmatter.ts'
 import { listAll, resolveAccess } from '../../../../scripts/lib/github-client.ts'
 import { normalizeRemoteSessionId } from '../../../../scripts/session/transcript-trace.ts'
+import { glassboxSubjectOf } from '../../../../layers/glassbox/app/utils/subjects.ts'
 import { glassboxWorkshopWordCap, glassboxWorkshopWords } from '../../../../layers/glassbox/app/utils/workshop.ts'
-import { glassboxFewNextLinks, glassboxFewNextText, glassboxMotiveWarning, glassboxOrphans, glassboxGlossaryWords, glassboxOrphanText, glassboxPageWarnings } from '../../../../layers/glassbox/page-checks.ts'
+import { bodyWords, glassboxFewNextLinks, glassboxFewNextText, glassboxLessonWords, glassboxMotiveWarning, glassboxOrphans, glassboxGlossaryWords, glassboxOrphanText, glassboxPageWarnings } from '../../../../layers/glassbox/page-checks.ts'
 
 const content = 'layers/glassbox/content'
 // The churn guard looks back this many runs (SKILL.md).
@@ -221,7 +222,8 @@ export function subjectParts(subject: string, base = join(root, content), partCa
   const parts: string[][] = [[]]
   let size = 0
   pages.forEach(([, t], i) => {
-    const block = `# ${stems[i]}\n\n${t.trim()}`
+    const words = glassboxSubjectOf(`/${stems[i]}`) ? ` (${bodyWords(t)} words, soft limit ${glassboxLessonWords.soft})` : ''
+    const block = `# ${stems[i]}${words}\n\n${t.trim()}`
     const bytes = Buffer.byteLength(block) + 2
     if (size && size + bytes > partCap) {
       parts.push([])
