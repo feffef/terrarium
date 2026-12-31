@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeSussxotQEhdLEej2S
 startedAt: 2026-12-31T07:32:45Z
-endedAt: 2026-12-31T07:47:13Z
+endedAt: 2026-12-31T07:57:27Z
 kind: autonomous
 goal: Bring the Glass Box guide up to date with main
-status: in-review
-outcome: Guide pages re-pinned and corrected; PR open, waiting for CI
-summary: "Scheduled glassbox-update run (not human-instructed beyond the Routine). Pinned the guide to ce34650662, had sonnet readers claim-check 40 flagged pages and five rotation pages, confirmed their findings against the code and corrected the pages they contradicted. Added one missing topic (sharing a touch between a drag control and page scrolling) to the workshop memory page and refreshed the split proposals for the two over-long Lessons. Code review and the local gate passed; PR #4574 is open."
+status: completed
+outcome: Guide pages re-pinned and corrected; merged as PR 4574
+summary: "Scheduled glassbox-update run (not human-instructed beyond the Routine). Pinned the guide to ce34650662, had sonnet readers claim-check 40 flagged pages and five rotation pages, confirmed their findings against the code and corrected the pages they contradicted. Added one missing topic (sharing a touch between a drag control and page scrolling) to the workshop memory page and refreshed the split proposals for the two over-long Lessons. After two review rounds and green CI, PR #4574 merged."
 prs:
   - "4574"
 docsRead:
@@ -40,17 +40,19 @@ docsRead:
     reason: (read before editing)
   - path: layers/glassbox/content/guide/pages/web-standards/15.responsive-layout.md
     reason: (read before editing)
+  - path: .agents/skills/glassbox-lesson/writing-pages.md
+    reason: (no reason given)
   - path: .agents/skills/glassbox-lesson/owner-decisions.md
     reason: (no reason given)
   - path: docs/agents/issue-tracker.md
     reason: (no reason given)
   - path: .agents/skills/harvest/SKILL.md
     reason: (no reason given)
-  - path: .agents/skills/glassbox-lesson/writing-pages.md
-    reason: (no reason given)
   - path: docs/agents/verifying-ui-changes.md
     reason: (no reason given)
   - path: .agents/skills/glassbox-update/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/wayfinder/SKILL.md
     reason: (no reason given)
   - path: docs/agents/guards.md
     reason: (no reason given)
@@ -99,22 +101,25 @@ frictions:
   - description: First code-review call lacked the head sha and was blocked by its guard.
     solution: Paste verdict-line.ts --review-call's printed args whole.
     severity: nit
-durationSec: 868
+  - description: merge-pr refused an own-read for a four-file review fix (cap two), forcing a second review round after CI.
+    solution: Run code-review, not an own read, on any follow-up over two files before posting the verdict.
+    severity: minor
+durationSec: 1482
 models:
-  claude-sonnet-5-6: 123
+  claude-sonnet-5-6: 161
 toolCounts:
   Read: 7
-  Bash: 41
-  Skill: 5
-  Agent: 10
-  ReadNotifications: 9
-  Write: 2
+  Bash: 53
+  Skill: 7
+  Agent: 12
+  ReadNotifications: 13
+  Write: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
 filesEdited:
   - layers/glassbox/content/guide/pages/hooks/20.blocking-hooks.md
+  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/guide/pages/skill-pack/40.wayfinder.md
   - layers/glassbox/content/guide/pages/web-standards/32.scrollable-regions.md
-  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/guide/pages/agents/10.subagents.md
   - layers/glassbox/content/guide/pages/agents/20.workflow-scripts.md
   - layers/glassbox/content/guide/pages/agents/30.cloud-sessions.md
@@ -225,6 +230,7 @@ docsReadBySubagents:
   - layers/glassbox/content/guide/pages/web-standards/15.responsive-layout.md
   - docs/agents/verifying-ui-changes.md
   - .agents/skills/glassbox-update/SKILL.md
+  - .agents/skills/wayfinder/SKILL.md
   - docs/agents/guards.md
   - docs/adr/0026-gate-workflow-thin-shell.md
   - docs/adr/0020-requester-trust-tiers.md
@@ -265,6 +271,10 @@ ruleUse:
       - rule: .claude/rules/glassbox-content.md
         via: native
         trigger: layers/glassbox/content/workshop/pages/index.md
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/guards.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -294,6 +304,10 @@ ruleUse:
       - path: docs/agents/pr-workflow.md
       - path: docs/agents/github-integration.md
       - path: docs/agents/git-conventions.md
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: unrelated
+      - path: .claude/rules/guards.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -509,6 +523,59 @@ ruleUse:
       - rule: .claude/rules/tenant-glossary.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-lesson/owner-decisions.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Scout new Glass Box topics
@@ -516,68 +583,80 @@ subagents:
     durationSec: 46
     toolCalls: 25
     modelCalls: 9
-    tokenShare: 9.7
+    tokenShare: 8
   - type: general-purpose
     task: "Claim check: rotation pages"
     model: sonnet
     durationSec: 266
     toolCalls: 49
     modelCalls: 25
-    tokenShare: 17.7
+    tokenShare: 14.6
   - type: general-purpose
     task: "Claim check: group 2"
     model: sonnet
     durationSec: 63
     toolCalls: 13
     modelCalls: 7
-    tokenShare: 4
+    tokenShare: 3.3
   - type: general-purpose
     task: "Claim check: group 3"
     model: sonnet
     durationSec: 51
     toolCalls: 11
     modelCalls: 6
-    tokenShare: 3.5
+    tokenShare: 2.9
   - type: general-purpose
     task: "Claim check: group 4"
     model: sonnet
     durationSec: 91
     toolCalls: 25
     modelCalls: 10
-    tokenShare: 5.4
+    tokenShare: 4.4
   - type: general-purpose
     task: "Claim check: group 5"
     model: sonnet
     durationSec: 72
     toolCalls: 17
     modelCalls: 7
-    tokenShare: 4.2
+    tokenShare: 3.5
   - type: general-purpose
     task: "Claim check: group 6"
     model: sonnet
     durationSec: 89
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 5.9
+    tokenShare: 4.9
   - type: general-purpose
     task: Propose splits for long lessons
     model: sonnet
     durationSec: 23
     toolCalls: 5
     modelCalls: 3
-    tokenShare: 1.7
+    tokenShare: 1.4
   - task: Standards review of diff
     model: sonnet
     durationSec: 47
     toolCalls: 8
     modelCalls: 5
-    tokenShare: 3.4
+    tokenShare: 2.8
   - task: Spec review of diff
     model: sonnet
     durationSec: 83
     toolCalls: 13
     modelCalls: 9
-    tokenShare: 4.8
+    tokenShare: 4
+  - task: Standards review of follow-up
+    model: sonnet
+    durationSec: 291
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 2.1
+  - task: Spec review of follow-up
+    model: sonnet
+    durationSec: 296
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.2
 gitBranch: claude/relaxed-einstein-58sgeb
 entrypoint: remote_trigger
 cliVersion: 2.1.358
