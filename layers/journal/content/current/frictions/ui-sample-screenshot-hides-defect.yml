@@ -2,7 +2,8 @@ name: ui-sample-screenshot-hides-defect
 summary: "Screenshots of a UI sample hid the bug they were meant to show, so it was reshot about six times. see: preview-dev-server-stale-or-unhydrated; colour-sample-contrast-unchecked."
 cause: "A screenshot of a layout or scroll defect does not show it: collapsed (folded) content, smooth scrolling still in motion and a composite image that looks stale each hide the state under test, so the sample is reshot repeatedly. Signals: 'reshoots', 'folded runs', 'smooth scrolling', 'composite', a phone sideways-scroll sample."
 surface: safe
-status: open
+status: on-trial
+ref: "Prune Trial opened 2026-12-31 (.agents/prune-trials/2026-12-31-verifying-ui.yml): territory docs/agents/verifying-ui-changes.md"
 related:
   - entry: preview-dev-server-stale-or-unhydrated
     rule: That entry is the dev server serving old or unhydrated code; here the page was current and the capture hid the defect.
