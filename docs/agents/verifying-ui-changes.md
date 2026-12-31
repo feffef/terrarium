@@ -17,11 +17,12 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - **Several shots:** `preview.ts start` once (`--dev` for samples),
   `screenshot.ts <url> <out.png>` per shot, then `preview.ts stop <pid>`.
 - **`--dev`** needs no build and suits samples for the owner; after an edit,
-  wait for HMR before you reshoot. It can serve stale code or CSS, never
+  curl the URL until 200 and wait for HMR before you reshoot. It can serve stale code or CSS, never
   hydrate or time out cold, compiles routes on demand and its DevTools badge can
   cover content: for a diagnosis or a trusted shot, build. Vue's dev warnings
   (hydration mismatches too) show only under `--dev`: read the console there.
-- **One in-page value** (computed style, bounding rect): `eval-in-page.ts`.
+- **One in-page value** (computed style, bounding rect): `eval-in-page.ts`,
+  before an ad-hoc script.
 - **A click or other interaction:** a `playwright-core` script in `.throwaway/`
   that uses `launchChromium()` from `scripts/lib/chromium.ts`. Pass
   `page.evaluate` a **string**: a function throws `__name is not defined`.
@@ -29,8 +30,8 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 ## What a screenshot can't show
 
 - **Colour, tint or a missing style** (a grey passes for a tint): read the
-  computed value with
-  `eval-in-page.ts` and pin it with an e2e assert. Before you show a colour
+  computed value with `eval-in-page.ts` before you report the fix or accept a
+  subagent's "green", and pin it with an e2e assert. Before you show a colour
   sample, compute its WCAG contrast in each scheme on every background it lands
   on, translucent overlays included.
 - **Text fitting a fixed width:** this Linux build's fallback fonts are narrow.
@@ -42,17 +43,20 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 
 - `isVisible()` is true off-screen; compare `getBoundingClientRect()` with the
   viewport.
-- `locator.click()` scrolls first, so geometry around a click is post-scroll.
+- `locator.click()` scrolls first, so geometry around a click is post-scroll:
+  when it matters, call `scrollIntoViewIfNeeded()` yourself first.
 - `screenshot({ clip })` below the fold needs `fullPage: true`.
 - Set a mobile width through the driver's `viewport`, not `--window-size`
   (#575). Desktop Chromium ignores `<meta name="viewport">`.
-- An early frame may lack client-only content: use `preview.ts shot --wait-for <selector>`.
+- An early frame may lack client-only content: use
+  `preview.ts shot --wait-for <selector>`.
 - `<ClientOnly>` renders its slot after the parent's `onMounted`: `watch` the
   ref with `{ immediate: true }`.
 - A component's narrow-screen rules may sit in the layer's `theme.css`: grep the
   repo before you rename a class (#1434). A parent's scoped class also styles a
   child's root (#1522).
-- An equal-specificity rule in `@media` loses to a later base rule (#1312).
+- An equal-specificity rule in `@media` loses to a later base rule: put the
+  override after it (#1312).
 - A fade positioned inside a scroller scrolls away: put `mask-image` on the
   scroller (#1476).
 - CSS can't change an SVG `viewBox`: crop it from JS with `matchMedia` (#1494).
@@ -67,7 +71,9 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
   on `origin/main` and on your branch, never a `-t`-filtered run (#907; rebuild
   rules: `tests/README.md`).
 - **A Space landing may be a custom `.vue` page**, so editing `index.md` may not
-  change it: check the layer's `app/pages/`.
-- **Hiding the only rendering of real data** at a breakpoint: say in the PR why, or where it reappears.
+  change it: check the layer's `app/pages/` and its
+  glossary's "What lives where".
+- **Hiding the only rendering of real data** at a breakpoint: say in the PR why,
+  or where it reappears.
 
 Nuxt-layer render gotchas: `docs/agents/tenant-layers.md`.
