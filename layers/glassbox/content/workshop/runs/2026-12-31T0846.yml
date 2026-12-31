@@ -2,5 +2,18 @@ session: session_013zxzeNZMzAZppDZqHLwkzS
 mode: autonomous
 focus: "Stale or missing, telling a pull request that closes an issue from one that only mentions it, by the issue timeline. It is the first gap on the memory page, no open PR touches Glass Box, and it fits the GitHub REST API Lesson."
 writer: "yes"
-changes: []
-pagesRead: []
+changes:
+  - "git-github/15.github-rest-api | Teaches the issue timeline's cross-referenced event and how to tell a closing pull request from a mention, with guest-build's check as the Excerpt, a Why and a watch bullet and a Try it command. Fixed unclear sentences the fresh reader found, shortened the pagination Excerpt and swapped a Where next row for Pull requests. Re-pinned. The claim check found sentences too strong, fixed | the memory page's gap: no page taught it"
+  - workshop/pages/index | The closing-versus-mention gap deleted | solved
+pagesRead:
+  - git-github/10.pull-requests
+  - git-github/15.github-rest-api
+  - git-github/20.author-trust
+  - git-github/30.github-actions
+  - git-github/40.dependabot-grouping
+  - git-github/50.git-worktrees
+  - git-github/60.attribution
+  - git-github/70.issue-triage-labels
+  - git-github/75.path-based-labels
+  - git-github/80.git-plumbing
+  - terrarium-practice/90.outside-contributions
