@@ -26,18 +26,18 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- Sharing a touch between a drag control and page scrolling and zoom: `touch-action`, `pointercancel` (nearest "Minimum target size", `web-standards/55.minimum-target-size.md`).
+No gap is listed.
 
 ### Too long
 
-- "Focus management" (`web-standards/33.focus-management.md`, 1842 words): split into *Focus management* (keeps the file and URL: how focus is lost, where to move it, when to leave it; the `showAll`, Blog, Commons and Tinkerfund examples; the current Try it), a new *Menu and dialog focus* (the Dialogs paragraph, `inert`, the Drawer and Glass Box menu excerpts, the menu's Why bullet) and a new *Hidden content* (`display: none` against clipping: the invisible tab stops, the Midden Excerpt and its Why bullet), each new one with its own Try it, all cross-linked.
-- "Testing" (`verification/40.testing.md`, 1722 words): split into *Testing* (keeps the file and URL: unit against end-to-end, where tests live, the content-rule tests, the gate) and a new *End-to-end tests* (browser tests against one built app: the shared build and freshness check, `setupL2()`, the smoke spec, fixtures and their Why and watch bullets), with its own Try it.
+- "Testing" (`verification/40.testing.md`, 1722 words): cut it under the soft limit. Split off *End-to-end tests* (browser tests against one built app) only if that part is interesting enough for a Lesson of its own.
 
 ### Waiting for owner decision
 
 - The Lesson on horizontal overflow sits in drafts until a usability Subject has more lessons (owner, on the PR).
 - *Scrollable regions* (`web-standards/32.scrollable-regions.md`): its Why bullet records that every code fence is `role="region"`, which MDN reserves for important sections (it points an ordinary scrolling box to `group`); whether to switch is the owner's call.
 - *ARIA* (`web-standards/30.aria.md`): no source says why the Journal's digest row is a `<div role="button">` and not a `<button>`, so the page can't give that reason or the alternative. Only the owner can say why.
+- Sharing a touch between a drag control and page scrolling and zoom (`touch-action`, `pointercancel`): no page teaches it. Only the Atlas dial uses it, so whether it is worth a Lesson in drafts is the owner's call.
 
 ### Claims to check
 
@@ -51,6 +51,7 @@ Decisions agents made (run, review, claim check). Not rules: the owner or a late
 - **Focus indicators sits in Web standards at 31, before Scrollable regions and Skip links.** Both build on the ring it explains, and it is one concept (when a ring shows, how it looks, where it goes), so neither keeps a section on it beyond its own ring.
 - **Scroll anchoring sits in Web standards at 17, after Responsive layout.** It is browser layout behaviour shared by the Atlas and the Journal, and one concept with the ways to hold a control where anchoring can't, so no other page keeps a section on it.
 - **Focus management sits in Web standards at 33, after Scrollable regions.** It is where the keyboard goes, which *Focus indicators* (how it looks) and *Skip links* (one jump) leave out.
+- **An over-long Lesson is cut, not split, unless each part is interesting enough on its own.** Owner, on #4576, a three-way split of *Focus management*: "It's not interesting enough for three lessons. Cut things to avoid the limit". No page teaches invisible tab stops, on purpose.
 - **Redirects sits in Web standards at 37, not Nuxt & Vue.** Its full reference is MDN's and Nuxt is only the means, so *File routing* links it.
 - **Page titles sits in Web standards at 38, not Nuxt & Vue.** Its full reference is WCAG 2.4.2 and Nuxt is only the means.
 - **Skip links sits in Web standards at 34, between Scrollable regions and Web storage.** It is a keyboard-access concept like the focusable scroller, and WCAG 2.4.1 is its own criterion, so ARIA keeps no section on it. ARIA's Where next gives its linting row to the new page, since the page links nothing about linting. The page says which tenants have a skip link without counting them.
