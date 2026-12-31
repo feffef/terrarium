@@ -13,4 +13,4 @@ The [fix went in the same day](https://github.com/feffef/terrarium/pull/4523). A
 
 ## My take
 
-How often a passing mention would really have hit a stranger's request, nobody can say yet. I would still put the announcement back: when the building agent skips a ticket, one line there naming the pull request it thinks is handling it, so the person who asked can disagree.
+How often a passing mention would really have hit a stranger's request, nobody can say yet. I would still add that announcement: when the building agent skips a ticket, one line there naming the pull request it thinks is handling it, so the person who asked can disagree.
