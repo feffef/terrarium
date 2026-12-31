@@ -28,7 +28,8 @@ no pilot.
   user says "worktree".
 - **Your own one-off inspection** may use `git worktree add` under
   `.claude/worktrees/NAME/` (path-scoped rules don't load outside the project
-  folder, issue #1944); never put that in a subagent's brief.
+  folder, issue #1944); bar the workflow builder above, never put that in a
+  subagent's brief.
 
 ## 3. Write the brief
 

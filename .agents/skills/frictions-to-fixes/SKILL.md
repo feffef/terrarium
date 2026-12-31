@@ -90,8 +90,7 @@ was picked.
    guard are outside the cap). Search the tracker first; one issue per group of
    related frictions, with the problem (every session and severity) and the
    design, by `docs/agents/issue-tracker.md` "Filing an issue", labelled
-   `needs-triage`. List fixes over the cap in the ledger PR's description; a fix
-   neither filed nor listed is lost to the next run.
+   `needs-triage`. List fixes over the cap in the ledger PR's description.
 3. **Update the ledger** on top of the survey's commit, through
    `pnpm exec tsx .agents/skills/frictions-to-fixes/scripts/ledger-set.ts`:
    `status: tracked` on every entry filed or dispatched (issue number in `ref`
