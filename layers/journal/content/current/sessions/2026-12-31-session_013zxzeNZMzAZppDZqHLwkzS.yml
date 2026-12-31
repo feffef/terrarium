@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeNZMzAZppDZqHLwkzS
 startedAt: 2026-12-31T08:45:57Z
-endedAt: 2026-12-31T12:50:17Z
+endedAt: 2026-12-31T12:54:38Z
 kind: autonomous
 goal: Scheduled Glass Box curate run
-status: in-review
-outcome: PR 4575 merged; the owner closed the lesson split (4576); PR 4579 trims the lesson instead
-summary: A scheduled, agent-initiated glassbox-curate Loop run. It taught, on the GitHub REST API lesson, how to tell a pull request that closes an issue from one that only mentions it (PR 4575, merged). It then split the over-long Focus management lesson into three, as the memory page proposed (PR 4576). The owner closed that PR, asking to cut instead of split, so the session cut the lesson under the soft limit on the owner's word and recorded the rule on the memory page (PR 4579, open).
+status: completed
+outcome: PRs 4575 and 4579 merged; the owner closed the lesson split (4576) and the lesson was trimmed instead
+summary: A scheduled, agent-initiated glassbox-curate Loop run. It taught, on the GitHub REST API lesson, how to tell a pull request that closes an issue from one that only mentions it (PR 4575, merged). It then split the over-long Focus management lesson into three, as the memory page proposed (PR 4576). The owner closed that PR, asking to cut instead of split, so the session cut the lesson under the soft limit on the owner's word and recorded the rule on the memory page (PR 4579, merged). The touch-gesture question is left for the owner on that page.
 prs:
   - "4575"
   - "4576"
@@ -96,19 +96,19 @@ frictions:
   - description: A three-lesson split proposed on the memory page was built in full, then closed by the owner as not interesting enough.
     solution: Ask before splitting a lesson, or cut by default; the trim run records that as a soft decision.
     severity: major
-durationSec: 14660
+durationSec: 14921
 models:
-  claude-sonnet-5-6: 233
+  claude-sonnet-5-6: 246
 toolCounts:
-  Bash: 67
+  Bash: 70
   Read: 25
-  Write: 7
+  Write: 8
   Agent: 19
   SendMessage: 6
-  Skill: 8
+  Skill: 9
   mcp__claude-code-remote__subscribe_pr_activity: 3
-  ReadNotifications: 6
-  PushNotification: 1
+  ReadNotifications: 8
+  PushNotification: 2
   ScheduleWakeup: 1
 filesEdited:
   - layers/glassbox/content/workshop/runs/2026-12-31T0846.yml
@@ -588,21 +588,21 @@ subagents:
     durationSec: 309
     toolCalls: 22
     modelCalls: 10
-    tokenShare: 3.2
+    tokenShare: 3
   - type: general-purpose
     task: Claim-check REST page changes
     model: sonnet
     durationSec: 219
     toolCalls: 16
     modelCalls: 10
-    tokenShare: 2.1
+    tokenShare: 2
   - type: general-purpose
     task: Fresh reader re-read of REST page
     model: sonnet
     durationSec: 11
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.5
+    tokenShare: 0.4
   - type: general-purpose
     task: Standards review of guide change
     durationSec: 32
@@ -628,14 +628,14 @@ subagents:
     durationSec: 709
     toolCalls: 34
     modelCalls: 18
-    tokenShare: 8.9
+    tokenShare: 8.5
   - type: general-purpose
     task: Claim-check the split pages
     model: sonnet
     durationSec: 828
     toolCalls: 31
     modelCalls: 15
-    tokenShare: 3.5
+    tokenShare: 3.4
   - type: general-purpose
     task: "Fresh reader: focus management"
     model: sonnet
@@ -649,7 +649,7 @@ subagents:
     durationSec: 523
     toolCalls: 2
     modelCalls: 2
-    tokenShare: 0.7
+    tokenShare: 0.6
   - type: general-purpose
     task: "Fresh reader: hidden content"
     model: sonnet
@@ -668,7 +668,7 @@ subagents:
     durationSec: 779
     toolCalls: 7
     modelCalls: 6
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Trim the Focus management lesson
     model: opus
@@ -695,7 +695,7 @@ subagents:
     durationSec: 13655
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 1.1
+    tokenShare: 1
   - type: general-purpose
     task: Spec review of trim
     durationSec: 13667
