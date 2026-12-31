@@ -1,0 +1,259 @@
+schemaVersion: 1
+session: session_013zxzePQGJz2LauEvn3WLFs
+startedAt: 2026-12-31T16:02:31Z
+endedAt: 2026-12-31T16:11:41Z
+kind: autonomous
+goal: Visitor loop on the Journal
+status: completed
+outcome: "Three visitors toured the Journal; filed #4583, #4584 and #4585 for triage and logged the rest as ideas"
+summary: "Scheduled visitor-loop run, focus journal (row 2). Everything was agent-run from the Routine's prompt. Served a production preview of origin/main and sent three Sonnet visitors. Filed three bug issues, each checked in source and on the rendered page: #4583 (Ideas page loses its Skill filter on Back; copy buttons announce nothing), #4584 (an unknown session link lands in the archive with no message), #4585 (Skill pages say \"1 notes\", found by all three). Yield by lens, counting each visitor's findings and ideas: content editor 1 bug (shared) and 10 ideas; blind 1 bug (shared), 2 ideas and 8 dropped as already logged or in open Seedlings; UI tester 4 bugs (one shared) and 4 ideas. Filter misses: none noticed. The blind visitor mostly re-found last week's Journal items (archive cap, history ending 11 November, explanation below the tiles, raw ids in the Friction Ledger), as expected of a lens given no context. All three visitor retros were NOTHING."
+prs: []
+docsRead:
+  - path: scripts/lib/chromium.ts
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/decisions.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: layers/journal/GLOSSARY.md
+    reason: (no reason given)
+skillsUsed:
+  - name: visitor-loop
+    reason: the scheduled task
+  - name: dispatch-subagents
+    reason: read before dispatching the three visitors
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Read docs/agents/github-integration.md only after the first gh api issue reads, against CLAUDE.md; a hook reminded me.
+    solution: visitor-loop step 2 could name the doc beside its open-issue reads.
+    severity: nit
+  - description: Read only the filing section of issue-tracker.md and 30 lines of triage-labels.md before filing, not both whole.
+    solution: CLAUDE.md's docs-first list asks for the whole doc; cat both before the first gh api write.
+    severity: minor
+  - description: "Provenance guard blocked issue filing three times over: a shell-variable body path, then body files the blocked command had never written."
+    solution: Write body files in their own call and pass literal paths; .agents/skills/visitor-loop/SKILL.md step 4 could say so.
+    severity: minor
+durationSec: 550
+models:
+  claude-sonnet-5-6: 63
+toolCounts:
+  Bash: 30
+  Skill: 3
+  Agent: 3
+  Write: 1
+  PushNotification: 1
+filesEdited:
+  - .throwaway/visitor-editor/walk.ts
+  - .throwaway/visitor-editor/open.ts
+  - .throwaway/visitor-ui/walk.ts
+  - .throwaway/visitor-ui/kb.ts
+  - .throwaway/visitor-ui/act.ts
+  - .throwaway/visitor-ui/more.ts
+  - .throwaway/visitor-ui/back.ts
+  - .throwaway/visitor-ui/cl.ts
+  - .throwaway/visitor-blind/walk.ts
+  - .throwaway/visitor-blind/probe.ts
+  - .throwaway/visitor-blind/m.ts
+  - .throwaway/visitor-blind/arch.ts
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - layers/journal/GLOSSARY.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0009.md
+        value: steered
+        why: log goes through close-session
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: run opens no branch or PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on each issue body
+      - path: .claude/rules/adr-0028.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/adr-0006.md
+        value: confirmed
+        why: "agreed: unchecked archive redirect is deliberate"
+      - path: .claude/rules/adr-0008.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: unrelated
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: steered
+        why: idea keeps old Digests unrewritten
+      - path: docs/agents/github-integration.md
+      - path: .agents/skills/visitor-loop/decisions.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+    reported: []
+subagents:
+  - task: Blind first-time visitor
+    model: sonnet
+    durationSec: 159
+    toolCalls: 33
+    modelCalls: 16
+    tokenShare: 19.6
+  - task: Informed content editor visitor
+    model: sonnet
+    durationSec: 148
+    toolCalls: 22
+    modelCalls: 11
+    tokenShare: 17.5
+  - task: Informed UI tester visitor
+    model: sonnet
+    durationSec: 280
+    toolCalls: 47
+    modelCalls: 20
+    tokenShare: 23.7
+gitBranch: claude/lucid-heisenberg-gh7ygr
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: visitor-loop
+ideas:
+  - "[content editor] /t/journal/current/skills: the harvest gist says it turns ideas into 'proposals to green-light', but a Proposal is another glossary term. Say 'Seedlings: issues that wait for the owner's green light' (layers/journal/content/current/skills/harvest.yml) so readers do not confuse the two."
+  - "[content editor] /t/journal/current/skills: the glassbox-curate gist says 'from its memory page backlog', which an outsider cannot decode. Say it works through its own to-do list, one reviewed PR at a time."
+  - "[content editor] /t/journal/current/skills and /routines: frictions-to-fixes reads 'Turns agents' logged annoyances into filed and fixed bugs', while the site calls them frictions. Say 'Fixes the problems agents keep logging, and files the ones it can't.'"
+  - "[content editor] /t/journal/current/frictions: the 'Most severe' intro ('ranked by worst severity, then how often it hit that') has no subject and unclear 'it' and 'that'. Say which problems are listed and how ties break, in two plain sentences."
+  - "[content editor] /t/journal/current: a tile says 'Ideas and lessons agents noted' while it and the linked page say 'learnings', and Lesson means a Glass Box page. Say 'Ideas and learnings agents noted' so one word means one thing."
+  - "[content editor] /t/journal/current/history: after the essay, the exit card still reads 'Start here · 2 of 2'. Label it as the end of the story, so a reader who just finished is not told to start."
+  - "[content editor] /t/journal/archived/digests/2026-07-04: older Digest titles are a bare ISO date (141 of 180 pages by their H1) while newer ones spell the weekday and date. Show the long date from the page path when rendering, without rewriting old Digests (ADR-0010), so the archive reads consistently."
+  - "[content editor] /t/journal/current/routines: it shows each Routine's cost, tokens and duration but nothing about output. Show PRs merged and issues filed over the same runs, so a visitor can judge whether the spend was worth it."
+  - "[content editor] /t/journal/current/frictions: the history essay calls Prune Trials distinctive, but no page lists them. Add a list of each trial (what was cut, when judged, verdict), showing the Platform testing its own rules."
+  - "[content editor] /t/journal: owner decisions are scattered through Digests and session cards. Add a short dated 'What the owner decided' list, each linked to its source, so a visitor can see humans steering."
+  - "[first-time visitor] /t/journal/current/ideas: filters and entries use job names such as visitor-loop and audit-skills unexplained. Say in the intro that they are the agents' scheduled jobs and link the Skills page, or show each job's one-liner on its filter."
+  - "[first-time visitor] /t/journal/current: an expanded session lists helper rows with percentages under an unlabelled segmented bar, explained only after the list. Label the bar above it ('share of session tokens per helper') and fold long helper lists."
+  - "[UI tester] /t/journal/current/frictions: opened cluster causes show classifier notes such as \"Signals: 'safety filter', ...\" (113 of 119 cluster files contain 'Signals:'). Stop showing that part to readers; moving it to its own field needs the owner's approval. Related: #4372."
+  - "[UI tester] /t/journal/current/frictions: a link to #cluster-<name> scrolls to the row but leaves it closed, and no control copies such a link. Open the targeted cluster and add the Digests' copy-link button, so an issue or PR can point at one recurring problem."
+  - "[UI tester] /t/journal/current/digests/<day>: the closing 'Sessions: N ... Problems noted: M' line is plain text. Link it to that day's session cards so a reader can go from recap to evidence."
+  - "[UI tester] /t/journal/current/frictions: two long lists offer only a time-range picker. Add a text filter over cluster sentences, so someone who just hit a problem can check whether it is already known."
+landedBy: Stop
