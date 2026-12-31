@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { glassboxLessonWords } from '../../../../../layers/glassbox/page-checks.ts'
 import { guideIndex, guidePath, indexOrientation, subjectParts, orientation, writeSubjectParts, pageOverview, runStem, shortPath, warningLines } from '../../scripts/orient.ts'
 
 const page = `---
@@ -110,10 +111,19 @@ describe('orientation', () => {
   it('packs a Subject\'s pages whole into one part with the pagesRead lines they make', () => {
     const { parts, pagesRead } = subjectParts('claude-code', base)
     expect(parts).toHaveLength(1)
-    expect(parts[0]).toContain('# claude-code/05.blocking-hooks (41 of 1700 words)\n\n---\ntitle: Blocking hooks')
+    expect(parts[0]).toContain(`# claude-code/05.blocking-hooks (41 words, soft limit ${glassboxLessonWords.soft})\n\n---\ntitle: Blocking hooks`)
     expect(parts[0]).toContain('## The concept\n\nBody text.')
     expect(pagesRead).toMatch(/pagesRead:\n {2}- claude-code\/05\.blocking-hooks$/)
     expect(() => subjectParts('nope', base)).toThrow(/no guide pages under "nope"/)
+  })
+
+  it('gives a Walkthrough no word count', () => {
+    const walks = mkdtempSync(join(tmpdir(), 'orient-walks-'))
+    mkdirSync(join(walks, 'guide/pages/walkthroughs'), { recursive: true })
+    writeFileSync(join(walks, 'guide/pages/walkthroughs/10.a.md'), page)
+    const { parts } = subjectParts('walkthroughs', walks)
+    rmSync(walks, { recursive: true, force: true })
+    expect(parts[0]).toMatch(/^# walkthroughs\/10\.a\n\n---/)
   })
 
   it('splits a Subject into parts of whole pages in order, a page over the cap alone', () => {
@@ -123,7 +133,7 @@ describe('orientation', () => {
     for (const [stem, n] of pages) writeFileSync(join(sub, `guide/pages/s/${stem}.md`), `${stem} ${'x'.repeat(n)}`)
     const { parts, pagesRead } = subjectParts('s', sub, 100)
     rmSync(sub, { recursive: true, force: true })
-    const stems = parts.map((p) => [...p.matchAll(/^# s\/(\S+)/gm)].map((m) => m[1]))
+    const stems = parts.map((p) => [...p.matchAll(/^# s\/(\S+)$/gm)].map((m) => m[1]))
     expect(stems).toEqual([['01.a', '02.b'], ['03.big'], ['04.c', '05.d']])
     expect(parts[1]).toContain('x'.repeat(500))
     expect(pagesRead.indexOf('s/01.a')).toBeLessThan(pagesRead.indexOf('s/05.d'))
@@ -133,7 +143,7 @@ describe('orientation', () => {
     const sub = mkdtempSync(join(tmpdir(), 'orient-subject-'))
     mkdirSync(join(sub, 'guide/pages/s'), { recursive: true })
     for (const stem of ['01.a', '02.b']) writeFileSync(join(sub, `guide/pages/s/${stem}.md`), 'x'.repeat(10))
-    const size = 2 * ('# s/01.a (1 of 1700 words)\n\n'.length + 10 + 2)
+    const size = 2 * ('# s/01.a\n\n'.length + 10 + 2)
     const fits = subjectParts('s', sub, size).parts.length
     const over = subjectParts('s', sub, size - 1).parts.length
     rmSync(sub, { recursive: true, force: true })

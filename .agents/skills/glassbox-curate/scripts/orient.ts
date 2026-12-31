@@ -12,6 +12,7 @@ import { tryGit } from '../../../../scripts/lib/git.ts'
 import { splitFrontmatter } from '../../../../scripts/lib/frontmatter.ts'
 import { listAll, resolveAccess } from '../../../../scripts/lib/github-client.ts'
 import { normalizeRemoteSessionId } from '../../../../scripts/session/transcript-trace.ts'
+import { glassboxSubjectOf } from '../../../../layers/glassbox/app/utils/subjects.ts'
 import { glassboxWorkshopWordCap, glassboxWorkshopWords } from '../../../../layers/glassbox/app/utils/workshop.ts'
 import { bodyWords, glassboxFewNextLinks, glassboxFewNextText, glassboxLessonWords, glassboxMotiveWarning, glassboxOrphans, glassboxGlossaryWords, glassboxOrphanText, glassboxPageWarnings } from '../../../../layers/glassbox/page-checks.ts'
 
@@ -221,7 +222,7 @@ export function subjectParts(subject: string, base = join(root, content), partCa
   const parts: string[][] = [[]]
   let size = 0
   pages.forEach(([, t], i) => {
-    const words = subject === 'walkthroughs' ? '' : ` (${bodyWords(t)} of ${glassboxLessonWords.soft} words)`
+    const words = glassboxSubjectOf(`/${stems[i]}`) ? ` (${bodyWords(t)} words, soft limit ${glassboxLessonWords.soft})` : ''
     const block = `# ${stems[i]}${words}\n\n${t.trim()}`
     const bytes = Buffer.byteLength(block) + 2
     if (size && size + bytes > partCap) {
