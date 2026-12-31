@@ -17,8 +17,9 @@ Run `pnpm exec tsx scripts/ui/<file>.ts` (flags: each script's `USAGE`).
 - **Several shots:** `preview.ts start` once (`--dev` for samples),
   `screenshot.ts <url> <out.png>` per shot, then `preview.ts stop <pid>`.
 - **`--dev`** needs no build and suits samples for the owner; after an edit,
-  wait for HMR before you reshoot. It can serve stale code or CSS and its
-  DevTools badge can cover content, so diagnose from a build. Vue's dev warnings
+  wait for HMR before you reshoot. It can serve stale code or CSS, compiles
+  routes on demand and its DevTools badge can cover content, so diagnose from a
+  build. Vue's dev warnings
   (hydration mismatches too) show only under `--dev`: verify their fix there.
 - **One in-page value** (computed style, bounding rect): `eval-in-page.ts`.
 - **A click or other interaction:** a `playwright-core` script in `.throwaway/`
