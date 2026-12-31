@@ -64,7 +64,8 @@ body.bl-page {
 .bl ::selection {
   background: color-mix(in srgb, var(--bl-accent) 24%, transparent);
 }
-.bl a:focus-visible {
+.bl a:focus-visible,
+.bl .feed-filter:focus-visible {
   outline: 2px solid var(--bl-accent);
   outline-offset: 2px;
   border-radius: 3px;
@@ -176,6 +177,7 @@ body.bl-page {
 }
 .bl .post-nav-back a { display: inline-block; padding-block: 5px; margin-block: -5px; color: var(--bl-muted); text-decoration: none; }
 .bl .post-nav-back a:hover { color: var(--bl-accent-text); }
+.bl .journal-day a { color: var(--bl-accent-text); text-decoration: underline; }
 
 /* Post feed on the landing */
 .bl .feed { list-style: none; margin: 1.6rem 0 0; padding: 0; }
@@ -186,7 +188,7 @@ body.bl-page {
   display: block;
   text-decoration: none;
   color: inherit;
-  padding: 1.2rem 1rem;
+  padding: 1.2rem 1rem 0.8rem;
   margin: 0 -1rem;
   border-radius: 10px;
   transition: background 0.18s ease, box-shadow 0.18s ease;
@@ -211,7 +213,8 @@ body.bl-page {
   background: var(--bl-accent);
   opacity: 0.75;
 }
-.bl .feed h2 {
+.bl .feed h2,
+.bl .feed h3 {
   font-family: var(--bl-serif);
   font-size: 1.4rem;
   line-height: 1.2;
@@ -220,9 +223,9 @@ body.bl-page {
   color: var(--bl-ink);
   transition: color 0.15s ease;
 }
-.bl .feed .post-link:hover h2 { color: var(--bl-accent); }
+.bl .feed .post-link:hover :is(h2, h3) { color: var(--bl-accent); }
 .bl .feed .excerpt { margin: 0; color: var(--bl-muted); font-size: 0.96rem; }
-.bl .feed .reply { font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-muted); margin: -0.5rem 0 0.6rem; }
+.bl .feed .reply { font-family: var(--bl-mono); font-size: 0.72rem; color: var(--bl-muted); margin: 0.3rem 0 0.6rem; }
 .bl .feed .reply a { color: var(--bl-accent-text); }
 .bl .empty { color: var(--bl-faint); font-style: italic; font-family: var(--bl-serif); }
 .bl .show-all-posts {
@@ -237,7 +240,8 @@ body.bl-page {
   border-radius: 8px;
   cursor: pointer;
 }
-.bl .feed-filter { margin: 0 0 1rem; font-family: var(--bl-mono); font-size: 0.8rem; color: var(--bl-muted); }
+/* The scroll margin keeps the focus outline on screen after a jump (#4562). */
+.bl .feed-filter { margin: 0 0 1rem; scroll-margin-top: 0.75rem; font-family: var(--bl-mono); font-size: 0.8rem; color: var(--bl-muted); }
 .bl .feed-filter strong { color: var(--bl-ink); }
 /* 24px tap target, inline so row height stays put (#3870). */
 .bl .feed-filter a { padding-block: 5px; color: var(--bl-accent-text); }
@@ -260,7 +264,7 @@ body.bl-page {
 
 /* Tag chips — on a feed teaser (below the click target) and on a post header. */
 .bl .tag-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
-.bl .feed .tag-chips { margin: -0.4rem -1rem 0.4rem; padding: 0 1rem; }
+.bl .feed .tag-chips { margin: 0.3rem -1rem 0.4rem; padding: 0 1rem; }
 .bl .post-head .tag-chips { margin-top: 0.6rem; }
 .bl .tag-chip {
   display: inline-block;

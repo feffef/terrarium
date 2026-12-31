@@ -90,6 +90,7 @@ useSeoMeta({ description: () => tagline.value })
               v-show="showAllPosts || i < BLOG_POSTS_VISIBLE"
               :post="post"
               :link-prefix="space"
+              title-tag="h3"
             />
           </template>
         </ul>

@@ -29,7 +29,11 @@ export function useBlogFeedPlace(feed: Readonly<Ref<HTMLElement | null>>) {
     if (!enterHistoryEntry() || tag === oldTag) return
     await nextTick()
     const top = feed.value?.getBoundingClientRect().top
-    if (top !== undefined && (top < 0 || top >= window.innerHeight)) feed.value?.scrollIntoView()
+    if (top === undefined || (top >= 0 && top < window.innerHeight)) return
+    // Focus follows the jump, or the next Tab would jump back (#4562).
+    const line = feed.value?.querySelector<HTMLElement>('.feed-filter')
+    ;(line ?? feed.value)?.scrollIntoView()
+    line?.focus({ preventScroll: true })
   }, { flush: 'post' })
 
   // The button vanishes on click; keep keyboard focus on the first new post.

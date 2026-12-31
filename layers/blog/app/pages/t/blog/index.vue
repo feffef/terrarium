@@ -146,7 +146,7 @@ useSeoMeta({
       </aside>
 
       <div ref="feed" class="landing-feed">
-        <p v-if="selectedTag" class="feed-filter">
+        <p v-if="selectedTag" class="feed-filter" tabindex="-1">
           {{ filteredPosts.length }} {{ filteredPosts.length === 1 ? 'post' : 'posts' }} tagged <strong>#{{ selectedTag }}</strong> ·
           <NuxtLink to="/t/blog">clear filter</NuxtLink>
           <span v-if="blogTagMeaning(selectedTag)" class="feed-filter-meaning">{{ blogTagMeaning(selectedTag) }}</span>

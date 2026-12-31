@@ -25,6 +25,8 @@ defineProps<{
   post: BlogFeedPost
   linkPrefix: string
   persona?: string
+  /** `h3` where the feed sits under month headings. */
+  titleTag?: 'h3'
 }>()
 
 // Router active-matching ignores the query (#4016).
@@ -38,7 +40,7 @@ const route = useRoute()
         {{ formatBlogDate(post.publishedAt) }}
         <span v-if="persona" class="who" :style="{ color: personaTextColour(persona) }">{{ personaMeta(persona).name }}</span>
       </div>
-      <h2>{{ post.title }}</h2>
+      <component :is="titleTag ?? 'h2'">{{ post.title }}</component>
       <p v-if="post.description" class="excerpt">{{ post.description }}</p>
     </NuxtLink>
     <!-- A sibling of the card link, not inside it: links can't nest. -->
