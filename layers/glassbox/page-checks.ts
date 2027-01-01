@@ -474,6 +474,10 @@ export function glassboxLongLessons(sources: Record<string, string>): { file: st
 
 export const glassboxLongText = ({ words }: { words: number }) => `${words} words, over the soft limit of ${glassboxLessonWords.soft} (hard limit ${glassboxLessonWords.hard}): propose a split, or a cut where none is logical`
 
+export function glassboxLongWarnings(sources: Record<string, string>): string[] {
+  return glassboxLongLessons(sources).map((l) => `WARNING guide/pages/${l.file}: ${glassboxLongText(l)}`)
+}
+
 /** Each guide page's title, title-word and description cap problems, a Lesson body over the hard limit and a missing teaches, by file under `pages/`. */
 export function glassboxLengthProblems(sources: Record<string, string>): string[] {
   return Object.entries(sources).flatMap(([file, source]) => lengthProblems(`/${contentRoute(file)}`, splitFrontmatter(source).frontmatter, bodyWords(source)).map((p) => `guide/pages/${file}: ${p}`)).sort()
@@ -484,29 +488,36 @@ const guideSources = () => {
   return Object.fromEntries(globSync('**/*.md', { cwd: guide }).map((f) => [f, readFileSync(join(guide, f), 'utf8')]))
 }
 
+/** Exported so a test can check the run's lines. */
+export function glassboxRunWarnings(sources = guideSources()): string[] {
+  const content = join(root, 'layers/glassbox/content')
+  const words = glassboxGlossaryWords()
+  const lines: string[] = []
+  // The glossary's capitalised headings are where agents copy a term's capital from, so its prose is scanned too.
+  for (const warning of glassboxCapitalisedTerms(readFileSync(join(root, 'layers/glassbox/GLOSSARY.md'), 'utf8'), words)) lines.push(`layers/glassbox/GLOSSARY.md: ${warning}`)
+  for (const file of globSync('*/pages/**/*.md', { cwd: content }).sort()) {
+    for (const warning of glassboxPageWarnings(readFileSync(join(content, file), 'utf8'), file.startsWith('guide/') ? words : [])) lines.push(`${file}: ${warning}`)
+  }
+  for (const file of glassboxOrphans(sources)) lines.push(`guide/pages/${file}: ${glassboxOrphanText}`)
+  for (const { file, count } of glassboxFewNextLinks(sources)) lines.push(`guide/pages/${file}: ${glassboxFewNextText(count)}`)
+  lines.push(...glassboxLongWarnings(sources))
+  return lines
+}
+
 // Usage: pnpm exec tsx layers/glassbox/page-checks.ts [--lengths | --long]: with --long, prints each Lesson over the soft word limit
 // (glassbox-update runs it); otherwise prints every page's warnings, the guide's
-// orphans and the Glass Box glossary's capitalised terms; with --lengths, fails on a title or description over its cap, a Lesson body over the hard limit or a missing teaches, so `pnpm validate:content` catches it.
+// orphans, the Glass Box glossary's capitalised terms and the --long lines; with --lengths, fails on a title or description over its cap, a Lesson body over the hard limit or a missing teaches, so `pnpm validate:content` catches it.
 runIfMain(import.meta.url, () => {
-  const content = join(root, 'layers/glassbox/content')
   if (process.argv.includes('--lengths')) {
     const problems = glassboxLengthProblems(guideSources())
     for (const p of problems) console.error(p)
     process.exit(problems.length ? 1 : 0)
   }
   if (process.argv.includes('--long')) {
-    for (const lesson of glassboxLongLessons(guideSources())) console.log(`WARNING guide/pages/${lesson.file}: ${glassboxLongText(lesson)}`)
+    for (const warning of glassboxLongWarnings(guideSources())) console.log(warning)
     return
   }
-  const words = glassboxGlossaryWords()
-  // The glossary's capitalised headings are where agents copy a term's capital from, so its prose is scanned too.
-  for (const warning of glassboxCapitalisedTerms(readFileSync(join(root, 'layers/glassbox/GLOSSARY.md'), 'utf8'), words)) console.log(`layers/glassbox/GLOSSARY.md: ${warning}`)
-  for (const file of globSync('*/pages/**/*.md', { cwd: content }).sort()) {
-    for (const warning of glassboxPageWarnings(readFileSync(join(content, file), 'utf8'), file.startsWith('guide/') ? words : [])) console.log(`${file}: ${warning}`)
-  }
-  const sources = guideSources()
-  for (const file of glassboxOrphans(sources)) console.log(`guide/pages/${file}: ${glassboxOrphanText}`)
-  for (const { file, count } of glassboxFewNextLinks(sources)) console.log(`guide/pages/${file}: ${glassboxFewNextText(count)}`)
+  for (const line of glassboxRunWarnings()) console.log(line)
 })
 
 interface GlassboxTermEntry { term?: string, source?: string, lesson?: string }

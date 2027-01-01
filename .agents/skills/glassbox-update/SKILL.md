@@ -101,7 +101,8 @@ that one commit, never a later fetch.
    if absent; page title, file, word count, the proposal), replacing the Lesson's
    earlier bullet and deleting the bullets of Lessons no longer warned. Done when
    *Too long* matches the warnings.
-7. **Check** (writing-pages.md).
+7. **Check** (writing-pages.md); a length warning not yet under *Too long*
+   goes back to step 6.
 8. **Land.** If nothing changed, `update.yml` included, invoke `close-session`
    and stop. Otherwise follow "Closing a scheduled run's PR" in
    `docs/agents/pr-workflow.md`, one PR titled `glassbox-update: <YYYY-MM-DD>`
