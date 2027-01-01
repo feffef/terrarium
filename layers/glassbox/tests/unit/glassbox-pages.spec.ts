@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { splitFrontmatter } from '../../../../scripts/lib/frontmatter.ts'
 import { root } from '../../../../shared/expand.ts'
 import glassbox from '../../tenant.config.ts'
-import { glassboxCapitalisedTerms, glassboxCites, glassboxFewNextLinks, glassboxGlossaryWords, glassboxLengthProblems, glassboxJournalRoutes, glassboxLessonWords, glassboxLongLessons, glassboxLongText, glassboxLongWarnings, glassboxOrphans, glassboxPageProblems, glassboxPageWarnings, glassboxSitePath, glassboxTermCaseWarning, glassboxTermProblems, glassboxTerms, repoGit, type GlassboxGit, type GlassboxSite } from '../../page-checks.ts'
+import { glassboxCapitalisedTerms, glassboxCites, glassboxFewNextLinks, glassboxGlossaryWords, glassboxLengthProblems, glassboxJournalRoutes, glassboxLessonWords, glassboxLongLessons, glassboxLongText, glassboxOrphans, glassboxPageProblems, glassboxPageWarnings, glassboxRunWarnings, glassboxSitePath, glassboxTermCaseWarning, glassboxTermProblems, glassboxTerms, repoGit, type GlassboxGit, type GlassboxSite } from '../../page-checks.ts'
 
 const rev = 'a'.repeat(40)
 const expandTs = [
@@ -499,9 +499,9 @@ describe('glassboxLongLessons', () => {
     expect(glassboxLongText(found[0]!)).toContain(`${soft + 9} words, over the soft limit of ${soft}`)
   })
 
-  it('words each one as a warning line', () => {
+  it('warns of them in the plain CLI run', () => {
     const over = glassboxLessonWords.soft + 1
-    expect(glassboxLongWarnings({ 'web-standards/02.svg.md': lesson(over) }))
-      .toEqual([`WARNING guide/pages/web-standards/02.svg.md: ${glassboxLongText({ words: over })}`])
+    expect(glassboxRunWarnings({ 'web-standards/02.svg.md': lesson(over) }))
+      .toContain(`WARNING guide/pages/web-standards/02.svg.md: ${glassboxLongText({ words: over })}`)
   })
 })
