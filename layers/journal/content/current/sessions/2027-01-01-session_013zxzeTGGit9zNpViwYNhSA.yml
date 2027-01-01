@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeTGGit9zNpViwYNhSA
 startedAt: 2027-01-01T02:06:55Z
-endedAt: 2027-01-01T02:49:09Z
+endedAt: 2027-01-01T02:54:18Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run over recent session logs
-status: in-review
-outcome: Ledger and both fixes merged; closing ledger PR open, waiting for CI
-summary: Scheduled run, agent-initiated throughout. Surveyed 24 sessions, updated the Friction Ledger, picked five frictions for design, dispatched two small fixes and dropped three with dated notes.
+status: completed
+outcome: Ledger updated and two small friction fixes merged
+summary: Scheduled run, agent-initiated throughout. Surveyed 24 sessions and updated the Friction Ledger, picked five frictions for design, shipped two fixes (blog-post earlier-post search, Glass Box long-Lesson warnings) and dropped three with dated notes. Four PRs merged (ledger, two fixes, closing ledger). No issues filed; no regression cleared the filing bar.
 prs:
   - "4589"
   - "4590"
@@ -107,21 +107,21 @@ frictions:
   - description: Review found the Glass Box design missed that writing-pages' Check would tell other runs to fix the new warnings; three extra builder rounds.
     solution: "Design brief: name every consumer of a command whose output a fix changes."
     severity: moderate
-durationSec: 2535
+durationSec: 2843
 models:
-  claude-sonnet-5-6: 197
+  claude-sonnet-5-6: 207
 toolCounts:
-  Skill: 14
-  Bash: 62
+  Skill: 15
+  Bash: 64
   Agent: 16
   mcp__github__subscribe_pr_activity: 4
   Write: 7
   ToolSearch: 1
   SendMessage: 4
-  ReadNotifications: 8
+  ReadNotifications: 10
   mcp__Claude_Code_Remote__send_later: 2
   mcp__Claude_Code_Remote__list_triggers: 1
-  mcp__Claude_Code_Remote__delete_trigger: 1
+  mcp__Claude_Code_Remote__delete_trigger: 2
   mcp__Claude_Code_Remote__update_trigger: 1
 filesEdited:
   - .agents/skills/blog-post/SKILL.md
@@ -644,32 +644,32 @@ subagents:
     durationSec: 413
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 9.8
+    tokenShare: 9.5
   - type: general-purpose
     task: Design friction fixes
     durationSec: 156
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 7.1
+    tokenShare: 6.9
   - type: general-purpose
     task: Standards review of ledger
     durationSec: 138
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 3.5
+    tokenShare: 3.4
   - type: general-purpose
     task: Spec review of ledger
     durationSec: 98
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 5.3
+    tokenShare: 5.1
   - type: general-purpose
     task: Standards review of fix
     model: sonnet
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.2
+    tokenShare: 1.1
   - type: general-purpose
     task: Spec review of fix
     model: sonnet
@@ -683,28 +683,28 @@ subagents:
     durationSec: 1158
     toolCalls: 31
     modelCalls: 18
-    tokenShare: 4.2
+    tokenShare: 4
   - type: general-purpose
     task: Build blog-post doc fix
     model: sonnet
     durationSec: 431
     toolCalls: 20
     modelCalls: 12
-    tokenShare: 2.9
+    tokenShare: 2.8
   - type: general-purpose
     task: Standards review of blog fix
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 2.4
   - type: general-purpose
     task: Spec review of blog fix
     model: sonnet
     durationSec: 29
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.2
+    tokenShare: 2.1
   - type: general-purpose
     task: Standards review of Glass Box fix
     model: sonnet
@@ -725,14 +725,14 @@ subagents:
     durationSec: 595
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.7
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec review of follow-up
     model: sonnet
     durationSec: 597
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 1.6
+    tokenShare: 1.5
   - type: general-purpose
     task: Standards review of closing ledger
     model: sonnet
@@ -746,7 +746,7 @@ subagents:
     durationSec: 1137
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.1
+    tokenShare: 2
 gitBranch: claude/eager-ptolemy-awlw6p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
