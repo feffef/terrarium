@@ -19,16 +19,17 @@ the owner about whatever it can't settle.
 
 ## Before you act on an issue
 
-- **Triaging any open issue:** first search for an existing implementation, even
-  if the issue can't be acted on yet (say, a proposal awaiting approval). It can
-  ship through another issue or PR while this one stays open and unlabeled.
+- **Any open issue, before you triage or act on it:** search for an existing
+  implementation, even if it isn't actionable by design (say, a proposal
+  awaiting approval). It can ship through another issue or PR while this one
+  stays open and unlabeled.
 - **Implementing a `ready-for-agent` issue:** check that no merged PR or commit
   already solved it another way (`scripts/git/list-merges-since.ts` or a tracker
-  search), and that no open Prune Trial (`.agents/prune-trials/`, ADR-0027)
-  covers the text you would change.
+  search), and that its territory doesn't overlap an open Prune Trial
+  (`.agents/prune-trials/`, ADR-0027).
 - **Merging, moving or deleting a file:** before you lock the design, grep for
   its importers and imports, to rule out an import cycle (#865).
-- **Several issues pinned to one branch the caller set:** before you push, ask
+- **Several issues pinned to one branch the caller set:** flag it upfront and ask
   whether they may have separate branches, unless the Skill that started the
   session settles it. Don't put unrelated issues in one PR and wait for an
   objection.
@@ -41,9 +42,10 @@ A spec is an ordinary issue with no dedicated label (example: #64).
   sub-issues endpoint), and start its body with `Part of #<spec>`.
 - **Hold:** a spec that can't be built yet says so in its body, e.g. *"On hold:
   implementation starts only after \[condition] — read, discuss, refine the idea,
-  don't build."* Each sub-issue repeats that line at its top. There is no "on
-  hold" label, and a held spec gets neither `needs-triage` nor `ready-for-agent`.
-  Once the condition clears, label the spec and its sub-issues as usual.
+  don't build."* Each sub-issue repeats that line at its top. A held spec carries
+  no label, neither `needs-triage` nor `ready-for-agent`; there is no "on hold"
+  label, and the body text is the source of truth. Once the condition clears,
+  label the spec and its sub-issues as usual.
 
 ## Pull requests as a triage surface
 
@@ -57,7 +59,7 @@ as issues.
 - **The `trusted` label** is added automatically to same-repo PRs from OWNER,
   MEMBER or COLLABORATOR authors
   (`.github/workflows/pr-authorassociation-label.yml`). There is no `public` label, and fork PRs stay
-  unlabeled, so judge Public by `author_association`.
+  unlabeled on purpose, so judge Public by `author_association`.
 - Issues and PRs share one number space.
   `gh api repos/{owner}/{repo}/issues/<n> --jq .pull_request` prints something
   only for a PR.
@@ -80,19 +82,21 @@ Used by `/wayfinder`. The **map** is one issue; its **children** are tickets.
   task-list entry in the map plus `Part of #<map>` atop the child. Label it
   `wayfinder:<type>` (`research`, `prototype`, `grilling` or `task`). Claiming it
   assigns it to the driving dev.
-- **Labels:** `wayfinder:*` is outside the curated set. Create a missing one
-  first, unstyled: GitHub errors on a missing label.
+- **Labels:** `wayfinder:*` is outside the set in `triage-labels.md`. Their
+  `#ededed` color and empty description are expected: GitHub errors on a missing
+  label, so they were created unstyled.
 - **Blocking:** use native issue dependencies:
   `gh api --method POST repos/<owner>/<repo>/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`,
   where the id is the blocker's database id (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`),
   not its number. Write each command out literally: the provenance guard refuses
-  a stdin or variable-built body. `issue_dependencies_summary.blocked_by` counts
-  open blockers only. Without dependencies, put `Blocked by: #<n>, #<n>` atop the
+  a stdin or variable-built body (#1900). `issue_dependencies_summary.blocked_by`
+  counts open blockers only and is the live gate. Where dependencies aren't
+  available, put `Blocked by: #<n>, #<n>` atop the
   child. A ticket is unblocked when every blocker is closed.
 - **Frontier:** the map's open children, minus any blocked or assigned. The first
   in map order wins.
 - **Claim:** assign the ticket to the driving dev, as the session's first write.
 - **Resolve:** comment the answer, close, then add a gist and link to the map's
   Decisions-so-far.
-- **Rewriting a map or spec body:** replace the copied header with this session's
+- **Rewriting a map or spec body wholesale:** replace the copied header with this session's
   (ADR-0017).
