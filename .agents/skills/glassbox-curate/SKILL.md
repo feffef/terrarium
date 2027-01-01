@@ -57,6 +57,9 @@ it found.
    or a move between Subjects, a change to this Skill, the `glassbox-lesson`
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
+   But a split to shorten a Lesson is not built until the owner says yes: in a
+   Loop, move the item to *Waiting for owner decision* (step 7) and take the
+   next; in Instruction mode, ask in I2.
    Write a new Lesson that isn't central (it goes in drafts) only if the owner
    asked for or confirmed it.
 7. Every run does every step that applies to its change; a small change skips
@@ -101,8 +104,8 @@ what to link.
    open PR touches, in this order:
    1. the owner's direction;
    2. gaps: topics no page teaches yet (*Stale or missing*, if the page has it);
-   3. lessons that are too long (*Too long*), split as proposed, or cut or
-      trimmed where there is no logical split;
+   3. lessons that are too long (*Too long*): cut first, as the *Soft
+      decisions* say; a split needs the owner's yes (rule 6);
    4. weak spots;
    5. everything else: open ideas, wording problems, claims to check and other
       topics.
@@ -273,8 +276,11 @@ docs, until you can name every page the instruction affects.
 ### I2. Grill
 
 Run the `grilling` Skill with the person. Ask until you understand exactly what
-they want, then outline what this session will do: the changes and the PRs. Ask
-them to confirm the outline, and change nothing until they do.
+they want, then outline what this session will do: the changes and the PRs. For
+each diagram the outline adds or redraws, agree its reader and the question it
+answers, and show a rendered sample. Ask them to confirm the outline and each
+sample, and change nothing but uncommitted samples until they do. A diagram you
+find you need only later stays out of that PR; name it in your final message.
 
 ### I3. Finish
 
