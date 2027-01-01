@@ -88,8 +88,8 @@ attributed. `trial-territory.ts <files or words>` names the trial covering each.
 
 **"Nothing clears the bar" is a result you earn, not one you inherit.** Say it
 only after criterion 1's subagent search ran this run, and name what it
-searched in the trial entry; earlier ones prove nothing about today (the
-tracker and logs have moved). Any other claim in the trial entry or PR (a file
+searched in the trial entry or, with no trial, the session log; earlier ones
+prove nothing about today (the tracker and logs have moved). Any other claim in the trial entry or PR (a file
 has no recorded failures, only whole-file inbound pointers) must come from a
 source read this run, with the Read tool so the log shows it, or be left out.
 

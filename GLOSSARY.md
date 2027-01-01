@@ -130,7 +130,6 @@ How the Platform fixes itself, semi-autonomously. Each **Session** logs its
 **Frictions**; scheduled **Routines** read the logs back to fix, audit and prune.
 What they can't fix themselves they file as issues
 (`docs/agents/triage-labels.md`), which the owner's `clear-backlog` run takes up.
-Every PR still clears the **Gate**, and a human decides what ADR-0004 reserves.
 
 ### Catalog
 The build-time projection of every Collection that opted into a **Collection
