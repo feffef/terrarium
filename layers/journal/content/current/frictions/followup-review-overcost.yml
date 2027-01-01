@@ -31,11 +31,6 @@ fixes:
     date: "2026-12-29"
     summary: "A follow-up that only applies review findings and passes the simple-change test takes the author's own read."
 occurrences:
-  - session: session_013zxzePzEV6tzh83yYnHbAi
-    date: "2026-12-17"
-    severity: minor
-    description: "Two code-review rounds on a 15-line Skill edit and a third on a five-line ledger status change each spawned two agents, costing more than they found (line-length nits)."
-    solution: "Let a ledger-only status commit and a follow-up that applies review findings take the own-read path in pr-workflow.md."
   - session: session_013zxzeRwsuAUiWk9iufCT3K
     date: "2026-12-19"
     severity: minor

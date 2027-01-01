@@ -16,11 +16,6 @@ fixes:
     date: "2026-12-26"
     summary: "glassbox-curate step 1 runs orient.ts and picks an item before the long reads."
 occurrences:
-  - session: session_013zxzePrEGHkbp78CoUBiZQ
-    date: "2026-12-17"
-    severity: minor
-    description: "Step 1 has me read about a dozen docs in full before step 2 can find the backlog empty; the empty check comes last."
-    solution: "Have orient.ts print an 'items: 0' line first, or let step 1 stop early when the memory page has no items."
   - session: session_013zxzeS5AwfUQYvYRzxaLZy
     date: "2026-12-18"
     severity: minor

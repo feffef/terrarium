@@ -56,11 +56,6 @@ fixes:
     date: "2026-12-26"
     summary: "Prune Trial: the survey brief confirms only the labels the run acts on."
 occurrences:
-  - session: session_013zxzePzEV6tzh83yYnHbAi
-    date: "2026-12-17"
-    severity: minor
-    description: "Survey brief §3 says to confirm every never-fixed or regression label, but the script labels 93 candidates, so the survey agent could confirm only the ones it ranked high."
-    solution: "In survey-brief.md §3, limit confirmation to the top-ranked candidates and say the rest stay unconfirmed."
   - session: session_013zxzeQSRa7rX29RbY99ybZ
     date: "2026-12-18"
     severity: minor

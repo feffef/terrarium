@@ -6,6 +6,8 @@ status: open
 related:
   - entry: subagent-brief-omits-standing-asks
     rule: That entry is a brief without the standing asks of CLAUDE.md or dispatch-subagents; here the code-review Skill's smell baseline was cut.
+notes: |-
+  2027-01-01 design: a pr-workflow line waiving the smell baseline for prose diffs dropped: nits with no harm; not worth a line that relaxes an installed Skill's step
 occurrences:
   - session: session_013zxzeQUb4AjUmAPZu7xF12
     date: "2026-12-31"

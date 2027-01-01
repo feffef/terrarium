@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-18"
     summary: "check-states.ts skips 'open' before trial, question or loop, so ordinary phrases near an issue number no longer flag."
 occurrences:
-  - session: session_013zxzeSeNiobFdAML6psWNy
-    date: "2026-12-17"
-    severity: nit
-    description: "check-states flagged three ordinary-prose mentions (merged, open) next to issue numbers in notes, needing rewording and two reruns."
-    solution: "Tighten the check to claims that name the number directly, or list its triggers in step 4."
   - session: session_013zxzePisWRKJoSK47mBaUP
     date: "2026-12-19"
     severity: nit

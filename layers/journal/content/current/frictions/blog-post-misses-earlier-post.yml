@@ -2,7 +2,7 @@ name: blog-post-misses-earlier-post
 surface: safe
 summary: "A Blog draft repeated, or failed to link, an earlier post on the same thing, and only review caught it; see: blog-post-skill-steps-skipped."
 cause: "The blog-post Skill's search of earlier posts goes by topic words, so a post that shares the file or ticket the draft links is missed. Signals: 'nearly repeated', 'search missed it', 'did not link the previous post'."
-status: open
+status: tracked
 related:
   - entry: blog-post-skill-steps-skipped
     rule: That entry is a required blog-post step not done; here the search ran and missed a related post.

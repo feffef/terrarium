@@ -23,11 +23,6 @@ fixes:
     date: "2026-12-27"
     summary: "The close-session hint also fires after a PR opened with gh api."
 occurrences:
-  - session: session_013zxzeSeNiobFdAML6psWNy
-    date: "2026-12-17"
-    severity: nit
-    description: "Ran log-session after the merge without re-invoking close-session first; log-session refused a completed log until close-session ran again."
-    solution: "The post-merge hook says invoke close-session; follow it before authoring, as the guard enforces."
   - session: session_013zxzePzmy76Rc3GtB6EZmb
     date: "2026-12-21"
     severity: nit

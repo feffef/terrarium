@@ -10,11 +10,6 @@ fixes:
     date: "2026-12-19"
     summary: "glassbox-update step 3: the Scout runs git show for each non-journal, non-merge commit in the range and returns how many it read; the main session checks that count before accepting none"
 occurrences:
-  - session: session_013zxzeP17HqnnzxegZq7sJn
-    date: "2026-12-17"
-    severity: minor
-    description: "The Scout, told to read every commit, only read subjects and --stat for nine, so its none-found result is unverified."
-    solution: "The Skill should have the Scout brief demand diffs of non-journal commits and a per-commit checked list."
   - session: session_013zxzePW8Yacdvqwep2aVcR
     date: "2026-12-18"
     severity: minor

@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-21"
     summary: "prune-trial search subagent skips candidates under 200 removable words (#4216)."
 occurrences:
-  - session: session_013zxzeQmCvndWY6b4BsuLu1
-    date: "2026-12-17"
-    severity: minor
-    description: "The subagent search ranked on issue titles only; its failure evidence for the chosen problem is unverified and the gate-run candidate had almost no prose left to cut."
-    solution: "Have the criterion-1 brief require reading bodies of the top candidate's issues before ranking."
   - session: session_013zxzeNwSmjD2eU8hRRXNc5
     date: "2026-12-18"
     severity: nit
