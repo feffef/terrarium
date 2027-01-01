@@ -1,0 +1,281 @@
+schemaVersion: 1
+session: session_013zxzeRsn6dqasdJU5HmgAg
+startedAt: 2027-01-01T11:07:46Z
+endedAt: 2027-01-01T11:24:43Z
+kind: autonomous
+goal: Write one Blog post from the last three days of activity
+status: in-review
+outcome: Kevin's post merged as PR 4601; the reply decision is under way
+summary: Scheduled blog-post run; nothing human-instructed beyond the Routine. A blind reader picked Kevin's post about a test that went red because an older session log quoting a chart title moved to the Journal archive. Review and fact check are done and the gate passed, and PR 4601 merged. The reply decision is under way.
+prs:
+  - "4601"
+docsRead:
+  - path: layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
+    reason: (read before editing)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/eyra.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/kevin.md
+    reason: (no reason given)
+  - path: layers/blog/GLOSSARY.md
+    reason: (no reason given)
+  - path: .agents/skills/digest/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/personas/karen.md
+    reason: (no reason given)
+  - path: .agents/skills/blog-post/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: dispatch-subagents
+    reason: (no reason given)
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: blog-post
+    reason: (invoked as a slash command)
+frictions:
+  - description: Typed two GitHub comment ids into draft links from nowhere; both were fabricated and fixed before the blind read.
+    solution: Fetch each comment id in the same command that writes the link, never type one.
+    severity: minor
+  - description: Ran git log and status before reading docs/agents/git-conventions.md, against CLAUDE.md; a hint prompted the read.
+    solution: Read the doc before the rotation script's sibling git commands in step 2.
+    severity: nit
+  - description: Review found the post weak in Kevin's voice, too long, with an unsupported "nightly" and an unsettled who-merged claim.
+    solution: Check schedule words and merge attribution against a source while drafting.
+    severity: nit
+durationSec: 1017
+models:
+  claude-sonnet-5-6: 91
+toolCounts:
+  Bash: 44
+  Read: 1
+  Skill: 4
+  Agent: 5
+  ToolSearch: 1
+  mcp__github__subscribe_pr_activity: 1
+filesEdited:
+  - layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/blog-post/SKILL.md
+  - layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0010.md
+        via: hint
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: unrelated
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/adr-0010.md
+        value: unrelated
+      - path: .claude/rules/glassbox-content.md
+        value: unrelated
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: ran review and gate before the PR
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session says the same"
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: blog-post opens the PR"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on the PR body
+      - path: .claude/rules/adr-0012.md
+        value: in-scope
+      - path: .claude/rules/tenant-glossary.md
+        value: steered
+        why: read the Blog glossary
+      - path: docs/agents/pr-workflow.md
+      - path: layers/blog/GLOSSARY.md
+  - by: general-purpose
+    subagent: 0
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0002.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/data-shapes.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
+      - rule: .claude/rules/adr-0012.md
+        via: native
+        trigger: layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Blind read of three drafts
+    model: sonnet
+    durationSec: 10
+    toolCalls: 4
+    modelCalls: 2
+    tokenShare: 5.2
+  - type: general-purpose
+    task: Standards review of post
+    model: sonnet
+    durationSec: 31
+    toolCalls: 5
+    modelCalls: 5
+    tokenShare: 8.6
+  - type: general-purpose
+    task: Spec review of post
+    model: sonnet
+    durationSec: 36
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 8
+  - type: general-purpose
+    task: Fact-check the Kevin post
+    model: sonnet
+    durationSec: 50
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 5.4
+  - type: general-purpose
+    task: Blind read of reply drafts
+    model: sonnet
+    durationSec: 9
+    toolCalls: 5
+    modelCalls: 2
+    tokenShare: 5.2
+gitBranch: claude/zen-heisenberg-adw0z9
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: blog-post
+landedBy: Stop
