@@ -9,10 +9,17 @@ changes:
     more than colour (WCAG 1.4.1), with underlined prose links across tenants and
     the Midden's colour-only ones (issue 4597) as the watch item. Cut the Try it
     canvas snippet and other detail to stay within the soft limit, and fixed
-    unclear sentences a fresh reader found. Re-pinned | the memory page's gap: no
+    unclear sentences a fresh reader found. Cut on purpose and now taught on no
+    guide page: the console snippet's 127 result, getComputedStyle()'s other
+    notations such as oklch(), the Tinkerfund spec's message for a token that
+    is not a light-dark() pair, its 4.48 reference value, the Atlas reader
+    needing selectors at the start of a line, and the Atlas stripes the footer
+    test can't see. The just-under-the-threshold watch item went, as The
+    concept keeps the fact. Re-pinned | the memory page's gap: no
     page taught it"
   - "workshop/pages/index | The link-colour gap deleted | solved"
 pagesRead:
+  - verification/40.testing
   - web-standards/10.css-custom-properties
   - web-standards/15.responsive-layout
   - web-standards/17.scroll-anchoring
