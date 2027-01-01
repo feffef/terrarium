@@ -835,7 +835,8 @@ describe('journal Tenant', async () => {
   })
 
   it('shows no KPI tiles or Frictions chart on archived', async () => {
-    const html = await $fetch<string>('/t/journal/archived')
+    // Markup only: the serialized payload carries session-log text, which may quote the chart title.
+    const html = (await $fetch<string>('/t/journal/archived')).replace(/<script[\s\S]*?<\/script>/g, '')
     expect(html).not.toContain('class="tiles')
     expect(html).not.toContain('Frictions per session, by day')
     expect(html).toContain('Recent activity')
