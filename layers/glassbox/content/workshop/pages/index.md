@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- No page teaches moving focus along with a script's scroll jump (`tabindex="-1"`, `scroll-margin-top`); nearest: *Focus management* (`web-standards/33.focus-management.md`).
 - No page teaches heading levels as a page's outline; nearest: *ARIA* (`web-standards/30.aria.md`).
 
 ### Too long
