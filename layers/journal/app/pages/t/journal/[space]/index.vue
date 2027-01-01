@@ -75,9 +75,15 @@ const onrampCards = computed(() => {
 // the composable (auto-imported from app/composables/accordionDeepLink.ts).
 // A Digest or session link copied on `current` follows it into `archived` once swept
 // (ADR-0010), unchecked: a page reads only its own Space (ADR-0006).
+// Elsewhere the page says so until the hash changes (#4584).
+const missedAnchor = ref('')
 const { openAnchor, isOpen, toggle } = useAccordionDeepLink(() => route.path, (anchor) => {
-  if (space === 'current' && /^(digest|session)-/.test(anchor))
-    navigateTo(`/t/journal/archived#${anchor}`, { replace: true })
+  if (!/^(digest|session)-/.test(anchor)) return
+  if (space === 'current') navigateTo(`/t/journal/archived#${anchor}`, { replace: true })
+  else missedAnchor.value = anchor
+})
+watch(() => route.hash, (hash) => {
+  if (hash !== `#${missedAnchor.value}`) missedAnchor.value = ''
 })
 
 // No cast: `collections.skills`/`collections.sessions` are this Tenant's own
@@ -89,6 +95,11 @@ const skills = computed<SkillDoc[]>(() => data.value?.skills ?? [])
 const sessions = computed<SessionDoc[]>(() => data.value?.sessions ?? [])
 const routines = computed<RoutineDoc[]>(() => data.value?.routines ?? [])
 const sessionTotal = computed(() => data.value?.sessionTotal ?? 0)
+const missNotice = computed(() =>
+  missedAnchor.value && missedAnchor.value === openAnchor.value
+    ? hashMissNotice(missedAnchor.value, sessions.value.length, sessionTotal.value)
+    : '',
+)
 const sessionsCappedLabel = computed(() =>
   sessionTotal.value > sessions.value.length ? `newest ${sessions.value.length} of ${sessionTotal.value}` : '',
 )
@@ -197,6 +208,9 @@ useSeoMeta({
         </div>
       </div>
     </header>
+
+    <!-- Always rendered: a live region is only announced if it was there before its text. -->
+    <p class="hash-miss" role="status">{{ missNotice }}</p>
 
     <template v-if="kpiTiles.length">
       <p class="tiles-headline">{{ tilesHeadline }}</p>
@@ -520,6 +534,14 @@ h1 {
    intercept a click meant for the toggle (issue #450). */
 .drow-wrap { position: relative; padding-right: 1.5rem; }
 .drow-copy { position: absolute; right: 0; top: 0.72rem; }
+.hash-miss { margin: 0; }
+.hash-miss:not(:empty) {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--jd-line);
+  border-radius: var(--jd-radius);
+  font-size: 0.9rem;
+}
 .drow {
   display: grid;
   grid-template-columns: max-content 1fr max-content;

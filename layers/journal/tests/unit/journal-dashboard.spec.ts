@@ -20,6 +20,7 @@ import {
   frictionsByDay,
   summaryParagraphs,
   countOf,
+  hashMissNotice,
   ideaGrillPrompt,
   learningDocsPrompt,
   sessionNotes,
@@ -800,6 +801,14 @@ describe('digestNeighbours', () => {
     expect(digestNeighbours(days, '2026-07-04').older).toBeNull()
     expect(digestNeighbours(days, '2026-07-06').newer).toBeNull()
     expect(digestNeighbours(days, '1999-01-01')).toEqual({ older: null, newer: null })
+  })
+})
+
+describe('hashMissNotice', () => {
+  it('words a miss by what is missing, with the counts only when the session list is capped', () => {
+    expect(hashMissNotice('session-x', 1000, 2046)).toBe("That session log isn't here. This page shows the newest 1000 of 2046.")
+    expect(hashMissNotice('session-x', 12, 12)).toBe('No session log here matches that link.')
+    expect(hashMissNotice('digest-2026-01-01', 1000, 2046)).toBe('No Digest for that date is here.')
   })
 })
 

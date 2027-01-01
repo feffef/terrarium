@@ -92,7 +92,7 @@ useSeoMeta({ title: journalTabTitle(space, name), robots: journalRobots(space) }
     <details v-if="allObservations.length" class="block observations">
       <summary class="section-head">
         <h2>Audit observations</h2>
-        <span class="count">{{ allObservations.length }} notes</span>
+        <span class="count">{{ countOf(allObservations.length, 'note') }}</span>
       </summary>
       <p class="panel-intro">Internal notes that agents wrote down while auditing this Skill; newest first.</p>
       <ul class="rows">

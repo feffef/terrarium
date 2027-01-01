@@ -79,6 +79,7 @@ body:has(.jd) { margin: 0; }
 }
 .jd .jd-skip:focus { top: 8px; }
 .jd #jd-content:focus { outline: none; }
+.jd .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-color-scheme: dark) {
   .jd {

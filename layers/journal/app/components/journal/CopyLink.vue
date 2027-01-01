@@ -14,52 +14,41 @@
 const { anchor, what } = defineProps<{ anchor: string, what: string }>()
 
 const route = useRoute()
-const copied = ref(false)
-let resetTimer: ReturnType<typeof setTimeout> | null = null
-
-const copy = async () => {
-  try {
-    await navigator.clipboard.writeText(`${window.location.origin}${route.path}#${anchor}`)
-    copied.value = true
-    if (resetTimer) clearTimeout(resetTimer)
-    resetTimer = setTimeout(() => (copied.value = false), 1600)
-  } catch {
-    // Clipboard unavailable (insecure origin, denied permission) — the control
-    // just doesn't confirm rather than surfacing an error, matching the idea
-    // copy button on the Ideas & learnings page.
-  }
-}
-
-onBeforeUnmount(() => {
-  if (resetTimer) clearTimeout(resetTimer)
-})
+const { status, copy } = useJournalCopyStatus()
+const copied = computed(() => status.value?.ok === true)
+const copyLink = () => copy(`${window.location.origin}${route.path}#${anchor}`)
 </script>
 
 <template>
-  <button
-    type="button"
-    :class="{ copied }"
-    :aria-label="copied ? `Link to this ${what} copied` : `Copy a link to this ${what}`"
-    :title="copied ? 'Link copied' : 'Copy link'"
-    @click="copy"
-  >
-    <span v-if="copied" class="flash" aria-hidden="true">Copied</span>
-    <svg
-      class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+  <!-- One root, so the host's positioning class lands on it. -->
+  <span class="copy-link">
+    <button
+      type="button"
+      :class="{ copied }"
+      :aria-label="copied ? `Link to this ${what} copied` : `Copy a link to this ${what}`"
+      :title="copied ? 'Link copied' : 'Copy link'"
+      @click="copyLink"
     >
-      <template v-if="copied">
-        <path d="M4 12.5 9.5 18 20 6.5" />
-      </template>
-      <template v-else>
-        <rect x="9" y="9" width="11" height="11" rx="2" style="fill: var(--jd-surface)" />
-        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
-      </template>
-    </svg>
-  </button>
+      <span v-if="status" class="flash" aria-hidden="true">{{ status.text }}</span>
+      <svg
+        class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+      >
+        <template v-if="copied">
+          <path d="M4 12.5 9.5 18 20 6.5" />
+        </template>
+        <template v-else>
+          <rect x="9" y="9" width="11" height="11" rx="2" style="fill: var(--jd-surface)" />
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        </template>
+      </svg>
+    </button>
+    <span class="vh" role="status">{{ status?.text }}</span>
+  </span>
 </template>
 
 <style scoped>
+.copy-link { display: flex; }
 button {
   display: inline-flex;
   align-items: center;
@@ -81,12 +70,14 @@ button:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 3px;
    positions this control out of the head's flow for the same reason. */
 .flash {
   position: absolute;
-  right: calc(100% - 0.28rem);
+  right: 100%;
   margin-right: 0.3rem;
   font-family: var(--jd-mono);
   font-size: 0.66rem;
   letter-spacing: 0.06em;
   color: var(--jd-accent);
   white-space: nowrap;
+  /* "Couldn't copy" reaches the card's disclosure mark. */
+  background: var(--jd-surface);
 }
 </style>
