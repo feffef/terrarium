@@ -91,17 +91,17 @@ that one commit, never a later fetch.
    every checked page's reports are confirmed or rejected and `update.yml` is
    rewritten.
 6. **Long lessons.** Run `pnpm exec tsx layers/glassbox/page-checks.ts --long`:
-   it prints a `WARNING` for each Lesson over the soft word limit. Give each
-   such Lesson to a fresh sonnet reader (`dispatch-subagents`, at most 8 pages
-   each) to read it whole and propose how to get it under the limit, following
-   the memory page's soft decision on over-long Lessons (quote it in the
-   brief). A proposed split names the new Lessons, each with one concept and a
-   title, and which sections move where. The reader only proposes.
+   it prints a `WARNING` for each Lesson over the soft word limit. Skip a Lesson
+   already under the memory page's *Waiting for owner decision* for its length.
+   Give each other one to a fresh sonnet reader (`dispatch-subagents`, at most 8
+   pages each) to read it whole and propose how to get it under the limit,
+   following the memory page's soft decision on over-long Lessons (quote it in
+   the brief). A proposed split names the new Lessons, each with one concept and
+   a title, and which sections move where. The reader only proposes.
    Write one bullet per Lesson in the memory page's *Too long* section (add it
    if absent; page title, file, word count, the proposal), replacing the Lesson's
-   earlier bullet and deleting the bullets of Lessons no longer warned. A Lesson
-   already under *Waiting for owner decision* for its length gets no bullet. Done
-   when every other warning, and no more, is under *Too long*.
+   earlier bullet and deleting the bullets of Lessons no longer warned. Done when
+   *Too long* matches the warnings not skipped.
 7. **Check** (writing-pages.md); a length warning that step 6 has not yet
    handled goes back to it.
 8. **Land.** If nothing changed, `update.yml` included, invoke `close-session`
