@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeTGGit9zNpViwYNhSA
 startedAt: 2027-01-01T02:06:55Z
-endedAt: 2027-01-01T02:40:57Z
+endedAt: 2027-01-01T02:46:01Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run over recent session logs
 status: in-review
-outcome: Ledger and blog fix merged; Glass Box fix PR open, waiting for CI
+outcome: Ledger and both fixes merged; closing ledger update being gated
 summary: Scheduled run, agent-initiated throughout. Surveyed 24 sessions, updated the Friction Ledger, picked five frictions for design, dispatched two small fixes and dropped three with dated notes.
 prs:
   - "4589"
@@ -106,21 +106,23 @@ frictions:
   - description: Review found the Glass Box design missed that writing-pages' Check would tell other runs to fix the new warnings; three extra builder rounds.
     solution: "Design brief: name every consumer of a command whose output a fix changes."
     severity: moderate
-durationSec: 2042
+durationSec: 2347
 models:
-  claude-sonnet-5-6: 162
+  claude-sonnet-5-6: 183
 toolCounts:
-  Skill: 11
-  Bash: 54
-  Agent: 14
+  Skill: 13
+  Bash: 60
+  Agent: 16
   mcp__github__subscribe_pr_activity: 3
   Write: 5
   ToolSearch: 1
   SendMessage: 4
-  ReadNotifications: 5
+  ReadNotifications: 7
   mcp__Claude_Code_Remote__send_later: 2
 filesEdited:
   - .agents/skills/blog-post/SKILL.md
+  - layers/journal/content/current/frictions/blog-post-misses-earlier-post.yml
+  - layers/journal/content/current/frictions/glassbox-lesson-over-limit-after-correction.yml
   - .agents/skills/glassbox-lesson/writing-pages.md
   - layers/glassbox/page-checks.ts
   - layers/glassbox/tests/unit/glassbox-pages.spec.ts
@@ -132,7 +134,6 @@ filesEdited:
   - layers/journal/content/current/frictions/adr-read-after-edit.yml
   - layers/journal/content/current/frictions/audit-skills-run-cost.yml
   - layers/journal/content/current/frictions/blocked-waiting.yml
-  - layers/journal/content/current/frictions/blog-post-misses-earlier-post.yml
   - layers/journal/content/current/frictions/blog-post-run-subagent-cost.yml
   - layers/journal/content/current/frictions/check-states-flags-ordinary-phrase.yml
   - layers/journal/content/current/frictions/close-session-reminded-by-stop-hook.yml
@@ -145,7 +146,6 @@ filesEdited:
   - layers/journal/content/current/frictions/frictions-to-fixes-briefs-mismatch.yml
   - layers/journal/content/current/frictions/gh-api-body-path-refused-by-provenance-guard.yml
   - layers/journal/content/current/frictions/glassbox-curate-orientation-read-cost.yml
-  - layers/journal/content/current/frictions/glassbox-lesson-over-limit-after-correction.yml
   - layers/journal/content/current/frictions/glassbox-update-scout-reads-subjects-only.yml
   - layers/journal/content/current/frictions/harvest-dropped-cluster-evidence-cost.yml
   - layers/journal/content/current/frictions/late-read-first-docs.yml
@@ -592,101 +592,157 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 14
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 15
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey window frictions
     durationSec: 413
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 11.5
+    tokenShare: 10.2
   - type: general-purpose
     task: Design friction fixes
     durationSec: 156
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 8.4
+    tokenShare: 7.4
   - type: general-purpose
     task: Standards review of ledger
     durationSec: 138
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 4.1
+    tokenShare: 3.6
   - type: general-purpose
     task: Spec review of ledger
     durationSec: 98
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 6.2
+    tokenShare: 5.5
   - type: general-purpose
     task: Standards review of fix
     model: sonnet
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.2
   - type: general-purpose
     task: Spec review of fix
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.1
+    tokenShare: 0.9
   - type: general-purpose
     task: Build Glass Box warning fix
     model: sonnet
     durationSec: 1158
     toolCalls: 31
     modelCalls: 18
-    tokenShare: 4.9
+    tokenShare: 4.3
   - type: general-purpose
     task: Build blog-post doc fix
     model: sonnet
     durationSec: 431
     toolCalls: 20
     modelCalls: 12
-    tokenShare: 3.4
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of blog fix
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 2.9
+    tokenShare: 2.6
   - type: general-purpose
     task: Spec review of blog fix
     model: sonnet
     durationSec: 29
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.5
+    tokenShare: 2.3
   - type: general-purpose
     task: Standards review of Glass Box fix
     model: sonnet
     durationSec: 314
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: general-purpose
     task: Spec review of Glass Box fix
     model: sonnet
     durationSec: 327
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Standards review of follow-up
     model: sonnet
     durationSec: 595
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 1.9
+    tokenShare: 1.7
   - type: general-purpose
     task: Spec review of follow-up
     model: sonnet
     durationSec: 597
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 1.8
+    tokenShare: 1.6
+  - type: general-purpose
+    task: Standards review of closing ledger
+    model: sonnet
+    durationSec: 1138
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2.4
+  - type: general-purpose
+    task: Spec review of closing ledger
+    model: sonnet
+    durationSec: 1137
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 2.2
 gitBranch: claude/eager-ptolemy-awlw6p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
