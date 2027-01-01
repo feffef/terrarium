@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeRrXBvrrhEyt4hchEf
 startedAt: 2027-01-01T04:02:38Z
-endedAt: 2027-01-01T04:20:48Z
+endedAt: 2027-01-01T04:22:09Z
 kind: autonomous
 goal: Daily audit of the Platform's docs
 status: in-review
-outcome: Doc fixes merged; three rule and ADR wording fixes still need a human merge
-summary: "Scheduled audit-docs run, agent-initiated throughout. Three reviewers and two fact-checkers; verdicts: 15 CONFIRMED, 3 CONFIRMED-BUT, 2 WRONG, plus one real ambiguity no source settles (filed as #4593) and one ADR fact confirmed on a later check and left to #4565. The sweep, PR 4594, is merged. The ADR and rule wording fixes are committed and reviewed, going into a second PR for a human."
+outcome: Doc fixes merged; PR 4595 with rule and ADR wording fixes waits for a human merge
+summary: "Scheduled audit-docs run, agent-initiated throughout. Three reviewers and two fact-checkers; verdicts: 15 CONFIRMED, 3 CONFIRMED-BUT, 2 WRONG, plus one real ambiguity no source settles (filed as #4593) and one ADR fact confirmed on a later check and left to #4565. The sweep, PR 4594, is merged. PR 4595 holds the three ADR and rule wording fixes and waits for a human merge."
 prs:
   - "4594"
+  - "4595"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -169,17 +170,20 @@ frictions:
   - description: Provenance guard refused a gh api call whose body file was written in the same command.
     solution: Write the body file first, as github-integration.md says.
     severity: nit
-durationSec: 1090
+durationSec: 1172
 models:
-  claude-sonnet-5-6: 111
+  claude-sonnet-5-6: 129
 toolCounts:
   Read: 5
-  Skill: 6
-  Bash: 41
+  Skill: 7
+  Bash: 47
   Agent: 9
   SendMessage: 2
   ToolSearch: 1
-  mcp__github__subscribe_pr_activity: 1
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 1
+  mcp__Claude_Code_Remote__send_later: 1
+  PushNotification: 1
 filesEdited:
   - .claude/rules/adr-0003.md
   - .claude/rules/adr-0022.md
@@ -753,55 +757,55 @@ subagents:
     durationSec: 95
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 7.8
+    tokenShare: 7.4
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 167
     toolCalls: 36
     modelCalls: 13
-    tokenShare: 11.8
+    tokenShare: 11.1
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 206
     toolCalls: 43
     modelCalls: 16
-    tokenShare: 17.6
+    tokenShare: 16.7
   - type: general-purpose
     task: Fact-check audit findings A and B
     durationSec: 122
     toolCalls: 19
     modelCalls: 10
-    tokenShare: 6.3
+    tokenShare: 6
   - type: general-purpose
     task: Fact-check audit findings C
     durationSec: 190
     toolCalls: 34
     modelCalls: 25
-    tokenShare: 12.9
+    tokenShare: 12.2
   - type: general-purpose
     task: Standards review of sweep diff
     durationSec: 67
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.3
+    tokenShare: 4.1
   - type: general-purpose
     task: Spec review of sweep diff
     durationSec: 44
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3.1
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of escalation diff
     durationSec: 581
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Spec review of escalation diff
     durationSec: 572
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3
+    tokenShare: 2.9
 gitBranch: claude/festive-mayer-63hz3f
 entrypoint: remote_trigger
 cliVersion: 2.1.358
