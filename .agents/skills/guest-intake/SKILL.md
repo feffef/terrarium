@@ -129,8 +129,8 @@ through a series of issues, each escalated in turn (issue #604).
 
 - **Recognize it**: among one GitHub login's issues of one UTC day, open or
   closed, count how many in a row were escalated (`ready-for-human`, on a
-  security/dependency/defacement concern). An escalation later released still
-  counts.
+  security/dependency/defacement concern). One whose `ready-for-human` label
+  was later removed still counts.
 - **Threshold: 3 consecutive escalations.** Below it, keep negotiating each new
   issue per the bounded interview.
 - **At or above the threshold**: don't open another round of negotiation with that account. Apply `ready-for-human` on the triggering issue (if not already there) and post one comment naming the pattern — the specific prior issue numbers — so the owner sees a login worth watching, not just one more escalated idea. Don't block or disengage from the account yourself beyond that; that account-level call is the owner's (ADR-0023).
