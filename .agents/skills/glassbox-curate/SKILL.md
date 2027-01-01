@@ -278,10 +278,11 @@ docs, until you can name every page the instruction affects.
 Run the `grilling` Skill with the person. Ask until you understand exactly what
 they want, then outline what this session will do: the changes and the PRs. For
 each diagram the outline adds or redraws, take the sample step in
-`.claude/rules/ui-verification.md`. Ask them to confirm the outline with those
-samples, and change nothing but uncommitted samples until they do. The PR uses
-the confirmed sample, not a redraw. A diagram you find you need only later stays
-out of that PR; name it in your final message.
+`.claude/rules/ui-verification.md`, with a sample that meets writing-pages.md's
+*Diagrams*. Ask them to confirm the outline with those samples, and change
+nothing but uncommitted samples until they do. The PR uses the confirmed sample,
+not a redraw. A diagram you find you need only later stays out of that PR; name
+it in your final message.
 
 ### I3. Finish
 
