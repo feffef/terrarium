@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRbRapS9VjRgW7QV3u
 startedAt: 2027-01-01T00:15:34Z
-endedAt: 2027-01-01T00:28:48Z
+endedAt: 2027-01-01T08:16:00Z
 kind: autonomous
 goal: Write the Journal Digest for 2026-12-31 and archive aged-out content
-status: in-review
-outcome: Digest PR 4586 is open and waits for the owner, because it also carries a test fix
-summary: "Scheduled digest run. Wrote the 2026-12-31 Digest and ran the archive sweep. The gate then failed: a moved session log quotes a dashboard chart title, and a test of the archive page matched it in the serialized page data. On its own initiative the agent narrowed that test to the visible markup. That is outside what a digest run may merge, so PR 4586 is left for the owner, who was notified. Nothing was human-instructed beyond the schedule."
+status: completed
+outcome: Digest, archive move and test fix merged after the owner took the pull request
+summary: "Scheduled digest run. Wrote the 2026-12-31 Digest and ran the archive sweep. The gate then failed: a moved session log quotes a dashboard chart title, and a test of the archive page matched it in the serialized page data. On its own initiative the agent narrowed that test to the visible markup. That is outside what a digest run may merge, so PR 4586 is left for the owner, who was notified. PR 4586 was merged at 08:15 UTC. Nothing was human-instructed in the session beyond the schedule."
 prs:
   - "4586"
 docsRead:
@@ -56,17 +56,25 @@ frictions:
   - description: Gave the standards reviewers a condensed smell baseline instead of pasting it in full, against code-review.
     solution: Paste the baseline as the Skill writes it.
     severity: nit
-durationSec: 794
+  - description: The failing journal e2e assertion printed whole page HTML, a 15 MB gate log to wade through for one failure.
+    solution: Assert a boolean or a short excerpt with a message, not toContain on a whole page.
+    severity: minor
+  - description: Piped one log-session --author call into head -0, against the log-session Skill's rule; reran it unfiltered.
+    solution: Run log-session unfiltered, as the Skill says.
+    severity: nit
+durationSec: 28825
 models:
-  claude-sonnet-5-6: 59
+  claude-sonnet-5-6: 86
 toolCounts:
-  Bash: 21
+  Bash: 26
   Read: 2
   Write: 3
   Agent: 6
-  Skill: 4
+  Skill: 6
   mcp__github__subscribe_pr_activity: 1
   PushNotification: 1
+  ReadNotifications: 5
+  mcp__Claude_Code_Remote__send_later: 2
 filesEdited:
   - layers/journal/content/current/pages/digests/2026-12-31.md
   - layers/journal/tests/e2e/journal.spec.ts
@@ -296,31 +304,31 @@ subagents:
     durationSec: 86
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 16.9
+    tokenShare: 11.4
   - task: Standards review of digest
     model: sonnet
     durationSec: 141
     toolCalls: 7
     modelCalls: 7
-    tokenShare: 8.7
+    tokenShare: 5.9
   - task: Spec review of digest
     model: sonnet
     durationSec: 144
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 6.5
+    tokenShare: 4.4
   - task: Standards review of fixes
     model: sonnet
     durationSec: 464
     toolCalls: 6
     modelCalls: 4
-    tokenShare: 6.6
+    tokenShare: 4.5
   - task: Spec review of fixes
     model: sonnet
     durationSec: 470
     toolCalls: 11
     modelCalls: 7
-    tokenShare: 10.5
+    tokenShare: 7.1
 gitBranch: claude/compassionate-lovelace-x1t3pu
 entrypoint: remote_trigger
 cliVersion: 2.1.358
