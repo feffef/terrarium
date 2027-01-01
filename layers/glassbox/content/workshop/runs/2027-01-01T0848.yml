@@ -1,0 +1,38 @@
+session: session_013zxzeQKf2AbRRd29TfQBck
+mode: autonomous
+focus: "Stale or missing, a link in running text needs more than colour (WCAG
+  1.4.1): no page teaches it. It is the first gap on the memory page, no open PR
+  touches Glass Box, and it fits the Colour contrast Lesson's Subject."
+writer: yes
+changes:
+  - "web-standards/50.colour-contrast | Teaches that a link in running text needs
+    more than colour (WCAG 1.4.1), with underlined prose links across tenants and
+    the Midden's colour-only ones (issue 4597) as the watch item. Cut the Try it
+    canvas snippet and other detail to stay within the soft limit, and fixed
+    unclear sentences a fresh reader found. Cut on purpose and now taught on no
+    guide page: the console snippet's 127 result, getComputedStyle()'s other
+    notations such as oklch(), the Tinkerfund spec's message for a token that
+    is not a light-dark() pair, its 4.48 reference value, the Atlas reader
+    needing selectors at the start of a line, and the Atlas stripes the footer
+    test can't see. The just-under-the-threshold watch item went, as The
+    concept keeps the fact. Re-pinned | the memory page's gap: no
+    page taught it"
+  - "workshop/pages/index | The link-colour gap deleted | solved"
+pagesRead:
+  - verification/40.testing
+  - web-standards/10.css-custom-properties
+  - web-standards/15.responsive-layout
+  - web-standards/17.scroll-anchoring
+  - web-standards/20.svg
+  - web-standards/30.aria
+  - web-standards/31.focus-indicators
+  - web-standards/32.scrollable-regions
+  - web-standards/33.focus-management
+  - web-standards/34.skip-links
+  - web-standards/35.web-storage
+  - web-standards/36.history-api
+  - web-standards/37.redirects
+  - web-standards/38.page-titles
+  - web-standards/40.colour-and-motion-settings
+  - web-standards/50.colour-contrast
+  - web-standards/55.minimum-target-size

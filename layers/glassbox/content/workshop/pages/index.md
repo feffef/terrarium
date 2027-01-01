@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- No page teaches that a link in running text needs more than colour (WCAG 1.4.1); nearest: *Colour contrast* (`web-standards/50.colour-contrast.md`).
 - No page teaches heading levels as a page's outline; nearest: *ARIA* (`web-standards/30.aria.md`).
 
 ### Too long
