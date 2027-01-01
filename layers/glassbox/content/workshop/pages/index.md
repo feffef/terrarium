@@ -26,11 +26,13 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-No gap is listed.
+- No page teaches that a link in running text needs more than colour (WCAG 1.4.1); nearest: *Colour contrast* (`web-standards/50.colour-contrast.md`).
+- No page teaches moving focus along with a script's scroll jump (`tabindex="-1"`, `scroll-margin-top`); nearest: *Focus management* (`web-standards/33.focus-management.md`).
+- No page teaches heading levels as a page's outline; nearest: *ARIA* (`web-standards/30.aria.md`).
 
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): cut it under the soft limit. Split off *End-to-end tests* (browser tests against one built app) only if that part is interesting enough for a Lesson of its own.
+- "Testing" (`verification/40.testing.md`, 1722 words): cut it under the soft limit. Split off *Browser tests* (the shared build, the qa fixtures and the setup around them) only if that part is interesting enough for a Lesson of its own.
 
 ### Waiting for owner decision
 
