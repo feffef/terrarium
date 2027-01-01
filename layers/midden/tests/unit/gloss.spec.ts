@@ -27,6 +27,27 @@ describe('middenGlossParts', () => {
     ])
   })
 
+  // #4604: a cut code span would show its backticks.
+  it('takes the whole code span around a glossed word', () => {
+    expect(middenGlossParts('Run `pnpm gate:drift` first.', new Set())).toEqual([
+      'Run ', { key: 'gate', text: '`pnpm gate:drift`' }, ' first.',
+    ])
+  })
+
+  it('leaves code spans without a glossed word in place', () => {
+    expect(middenGlossParts('`a` then the Gate `b`, a gate.', new Set())).toEqual([
+      '`a` then the Gate `b`, a ', { key: 'gate', text: 'gate' }, '.',
+    ])
+  })
+
+  it('keeps a possessive on the term, so the definition follows it', () => {
+    for (const term of ['Platform\'s', 'Platform’s', 'Tenants\'', 'Tenants’']) {
+      const [, hit] = middenGlossParts(`The ${term} own.`, new Set())
+      expect(hit).toMatchObject({ text: term })
+    }
+    expect(middenGlossParts('`sync`\'s end', new Set())[0]).toEqual({ key: 'job', text: '`sync`\'s' })
+  })
+
   // Known limit (see issue-ref.ts): a find note is glossed before its links are
   // parsed, so a term in link text cuts the link in two.
   it('cuts a [link](/path) whose text holds a term', () => {

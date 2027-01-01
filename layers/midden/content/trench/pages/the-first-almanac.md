@@ -1,6 +1,6 @@
 ---
 title: The First Almanac
-description: The Atlas's original phenology components — the ::phase directive and the season-note model — retired when the field notes were recut onto phase-notes.
+description: "The Atlas's original phenology components: the ::phase directive, replaced by season notes, and then the season notes, replaced by phase-notes."
 ---
 
 The Atlas — the Platform's illustrated field guide — needed a way to tie a

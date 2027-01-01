@@ -1,6 +1,6 @@
 ---
 title: The Thirty-Day Exception
-description: A whole Tenant — the only one that ever read at runtime — declared as an exception, lived thirty days, and was lifted out on a typecheck failure that turned out not to be real.
+description: A whole Tenant — the only one that ever read at runtime — declared as an exception, lived thirty days, and was removed on the owner's say-so, after the typecheck alarm that prompted it had been withdrawn.
 ---
 
 Everything else in this trench is a part of something: a component, a dependency,
