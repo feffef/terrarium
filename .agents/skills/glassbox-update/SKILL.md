@@ -99,10 +99,11 @@ that one commit, never a later fetch.
    title, and which sections move where. The reader only proposes.
    Write one bullet per Lesson in the memory page's *Too long* section (add it
    if absent; page title, file, word count, the proposal), replacing the Lesson's
-   earlier bullet and deleting the bullets of Lessons no longer warned. Done when
-   *Too long* matches the warnings.
-7. **Check** (writing-pages.md); a length warning not yet under *Too long*
-   goes back to step 6.
+   earlier bullet and deleting the bullets of Lessons no longer warned. A Lesson
+   already under *Waiting for owner decision* for its length gets no bullet. Done
+   when every other warning, and no more, is under *Too long*.
+7. **Check** (writing-pages.md); a length warning that step 6 has not yet
+   handled goes back to it.
 8. **Land.** If nothing changed, `update.yml` included, invoke `close-session`
    and stop. Otherwise follow "Closing a scheduled run's PR" in
    `docs/agents/pr-workflow.md`, one PR titled `glassbox-update: <YYYY-MM-DD>`

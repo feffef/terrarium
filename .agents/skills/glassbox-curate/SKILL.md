@@ -57,11 +57,11 @@ it found.
    or a move between Subjects, a change to this Skill, the `glassbox-lesson`
    docs or the page checks. Build it, say in the PR body that it waits for the
    owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
-   But a split to shorten a Lesson is not built until the owner says yes: in a
-   Loop, move the item to *Waiting for owner decision* (step 7) and take the
-   next; in Instruction mode, ask in I2.
    Write a new Lesson that isn't central (it goes in drafts) only if the owner
    asked for or confirmed it.
+   A split to shorten a Lesson is not built until the owner says yes: in a
+   Loop, move the item to *Waiting for owner decision* (step 7) and take the
+   next; in Instruction mode, ask in I2.
 7. Every run does every step that applies to its change; a small change skips
    none. Only two lanes skip anything, one step each. A rename or move-only run skips the writer and records
    `writer: "no: rename-only"`; it owes a word-level diff showing only link
@@ -277,10 +277,11 @@ docs, until you can name every page the instruction affects.
 
 Run the `grilling` Skill with the person. Ask until you understand exactly what
 they want, then outline what this session will do: the changes and the PRs. For
-each diagram the outline adds or redraws, agree its reader and the question it
-answers, and show a rendered sample. Ask them to confirm the outline and each
-sample, and change nothing but uncommitted samples until they do. A diagram you
-find you need only later stays out of that PR; name it in your final message.
+each diagram the outline adds or redraws, take the sample step in
+`.claude/rules/ui-verification.md`. Ask them to confirm the outline with those
+samples, and change nothing but uncommitted samples until they do. The PR uses
+the confirmed sample, not a redraw. A diagram you find you need only later stays
+out of that PR; name it in your final message.
 
 ### I3. Finish
 
