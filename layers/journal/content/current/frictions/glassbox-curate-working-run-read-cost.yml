@@ -20,3 +20,8 @@ occurrences:
     severity: moderate
     description: "A run that adds about 200 words still required reading every page of a sixteen-page subject, about 50k tokens."
     solution: "Let curate step 3 read the focus page and the pages it links to when the change only adds a passage."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: moderate
+    description: "Reading the whole web-standards Subject before a split of one page cost seven large reads."
+    solution: "For a split, let step 3 read the split page and the pages it links, as a cut-only run does."

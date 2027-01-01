@@ -1,6 +1,6 @@
 name: flaky-e2e-matcher-timeouts
 summary: >-
-  Browser, timing or test-setup steps fail at random in a gate on diffs that do not touch them (Journal session-card tests, the shell-reads wall-clock ratio test, 10-second hook timeouts), and pass on a rerun. see: unit-suite-shared-module-mock-leak.
+  Browser, timing or test-setup steps fail at random in a gate on diffs that do not touch them (Journal session-card tests, the shell-reads wall-clock ratio test, 10-second hook timeouts), and pass on a rerun. see: unit-suite-shared-module-mock-leak, e2e-raw-html-assertion-matches-session-log-text.
 cause: >-
   The Journal accordion e2e test (journal.spec.ts, the session-card head toggle) times out in gate:scoped or CI on diffs that do not touch it and passes on re-run; raising expect.poll's timeout to 10 s (PR #1919) did not stop it. The sibling-collapse layout check (a displacement measured before the digest body renders, PR #2565) flakes the same way. Signals: 'Journal accordion e2e', journal.spec.ts:393, 'displacement ... < 30px', 'sibling-collapse', a gate red on an unrelated Journal test that passes on rerun. Most likely (issue #2231; not reproduced, 120 throttled Chromium runs passed, commit 19077ebc): the test clicked a session card while the digest it had just opened was still expanding, so the card moved under the click. Also tests/unit/shell-reads.spec.ts, whose wall-clock ratio assertion fails under load on unrelated or content-only diffs (signals: 'shell-reads.spec.ts', 'wall-clock ratio', 'timing test'); a rerun passes. On 2026-12-27 (NXCF) beforeAll/beforeEach hit the 10 s hook timeout in the gate-shallow-base and fresh-output specs on a first gate run; both passed alone. Signals: 'hook timeout', 'both pass alone'.
 surface: safe
@@ -8,6 +8,8 @@ status: open
 related:
   - entry: unit-suite-shared-module-mock-leak
     rule: That entry is a unit spec failing on another spec's leftover mocks.
+  - entry: e2e-raw-html-assertion-matches-session-log-text
+    rule: That entry is a random failure; here a deterministic raw-HTML assertion matched session log text.
 fixes:
   - pr: 1919
     date: "2026-10-14"

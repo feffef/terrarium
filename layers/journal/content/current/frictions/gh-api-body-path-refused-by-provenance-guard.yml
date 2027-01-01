@@ -22,31 +22,11 @@ fixes:
     date: "2026-12-14"
     summary: "github-integration.md rewritten plainly, same rules and headings, 1503 to 1382 words (a Prune Trial)."
 occurrences:
-  - session: session_013zxzeSeNiobFdAML6psWNy
-    date: "2026-12-17"
-    severity: minor
-    description: "The provenance guard blocked gh api three times: a shell-variable body path twice and a body file written in the same command once."
-    solution: "Repeat the literal-path and write-first rule in the audit-skills step 4 and 6 text, where the issue and PR posts are made."
-  - session: session_013zxzeQjB99rjPTkMCRNGA5
-    date: "2026-12-17"
-    severity: minor
-    description: "The provenance guard blocked my issue-filing gh api call twice: first for a shell variable in the body path, then because the first block meant the body file was never written (same command wrote it)."
-    solution: "Add to visitor-loop step 4: write the issue body with the Write tool first, then run gh api -F body=@ABSOLUTE_PATH alone."
-  - session: session_013zxzeSH8XvjA1NphFVm3E6
-    date: "2026-12-17"
-    severity: nit
-    description: "First gh api issue calls used a shell variable in the body path and the provenance guard refused them; redone with literal paths."
-    solution: "Harvest step 4 could say the -F body path must be a literal absolute path."
   - session: session_013zxzeQacwUeMDzHTsh4mR2
     date: "2026-12-18"
     severity: nit
     description: "The provenance guard blocked a gh api call whose body path used a shell variable; reran with a literal path."
     solution: "Use literal absolute body paths from the start (github-integration.md)."
-  - session: session_013zxzePzEV6tzh83yYnHbAi
-    date: "2026-12-17"
-    severity: nit
-    description: "The provenance guard blocked my first PR-create call because I wrote the body file in the same command."
-    solution: "Write the body file in its own call first, as github-integration.md says."
   - session: session_013zxzeQSRa7rX29RbY99ybZ
     date: "2026-12-18"
     severity: nit
@@ -457,3 +437,38 @@ occurrences:
     severity: nit
     description: "A shell command building a comment body path from $PWD was blocked by the provenance guard and redone."
     solution: "Pass -F body=@ a literal absolute path; github-integration.md already says so."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: minor
+    description: "Provenance guard refused the PR create: I wrote the body file and called gh api in one command, against github-integration.md."
+    solution: "Write the body file in its own call first."
+  - session: session_013zxzePSbxYohn8pwWX7aQB
+    date: "2026-12-31"
+    severity: nit
+    description: "PR creation was blocked because the body file was written in the same command, a trap github-integration.md already names."
+    solution: "Write the body with the Write tool first, then run gh api alone."
+  - session: session_013zxzeSussxotQEhdLEej2S
+    date: "2026-12-31"
+    severity: nit
+    description: "PR creation blocked twice by the provenance guard: body path held in a variable, then file never written."
+    solution: "Write the body with the Write tool first and pass its literal absolute path."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: nit
+    description: "Provenance guard blocked a PR body written by heredoc in the same command as gh api; retried with the Write tool."
+    solution: "Write the body file first, as github-integration.md says."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: minor
+    description: "A gh loop with shell variables was blocked by the provenance guard, although the GitHub doc I had read says so."
+    solution: "Write one literal gh api command per issue."
+  - session: session_013zxzePQGJz2LauEvn3WLFs
+    date: "2026-12-31"
+    severity: minor
+    description: "Provenance guard blocked issue filing three times over: a shell-variable body path, then body files the blocked command had never written."
+    solution: "Write body files in their own call and pass literal paths; .agents/skills/visitor-loop/SKILL.md step 4 could say so."
+  - session: session_013zxzeNXAGTo5Dmgd8iRj9t
+    date: "2027-01-01"
+    severity: nit
+    description: "Provenance guard blocked the PR create: body written and passed through a shell variable in one command."
+    solution: "Write the body with the Write tool, then pass its literal path."

@@ -46,3 +46,8 @@ occurrences:
     severity: minor
     description: "Review found a second-finger pointercancel defect in the new Atlas touch handling; fixed and re-reviewed before landing."
     solution: "Guard every pointer handler on isPrimary, cancel included."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: minor
+    description: "Review found three judgement-call defects in the built word-count fix, costing a resume and a second review."
+    solution: "Design brief should name the existing Lesson predicate and the limit's soft wording."

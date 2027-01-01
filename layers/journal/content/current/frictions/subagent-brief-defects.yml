@@ -53,11 +53,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzePzEV6tzh83yYnHbAi
-    date: "2026-12-17"
-    severity: minor
-    description: "The dispatch-read guard blocked my first subagent brief for want of a dispatch-subagents read, then again for an unfilled {SCRATCH_DIR}, each time costing a full brief resend."
-    solution: "Have the Skill's briefs name the placeholder values up front, or let the guard list all of its blockers in one denial."
   - session: session_013zxzeSEtbdoi1h42V7m96y
     date: "2026-12-18"
     severity: minor

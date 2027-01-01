@@ -37,11 +37,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeRhC6pors35RgCgA8V
-    date: "2026-12-17"
-    severity: minor
-    description: "My first draft carried five wrong or overstated claims plus an unsourced cadence word; only the fact-check caught them."
-    solution: "Draft from the gather and diff facts only; keep claims no stronger than the session outcome lines."
   - session: session_013zxzeRkU3he3jY1BWQNqTY
     date: "2026-12-18"
     severity: minor
@@ -197,3 +192,18 @@ occurrences:
     severity: minor
     description: "Fact check found two wrong claims in the Digest draft: a touch fix told too broadly, and a helper count copied from a session friction."
     solution: "Check a number quoted from a friction against that log's recorded subagents before using it."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: minor
+    description: "Claim check and code-review found overstated sentences and an Excerpt lead-in left dangling after the writer cut the Excerpt."
+    solution: "Writer brief: re-read each lead-in after shortening an Excerpt."
+  - session: session_013zxzeRYBsPeZz536ggT2p1
+    date: "2026-12-31"
+    severity: minor
+    description: "Fact check found Karen's reply misstated what the builder waits for and said only a document protected requests."
+    solution: "Check absolute claims about guards against merge-pr.ts before drafting."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: minor
+    description: "Fact check found two Digest claims wrong or too broad (who fixed the blog issues; when keyboard focus moves)."
+    solution: "Check user-facing behaviour claims against the diff, not the PR summary line, while drafting."

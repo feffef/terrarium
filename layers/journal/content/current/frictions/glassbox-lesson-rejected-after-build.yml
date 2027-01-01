@@ -1,15 +1,24 @@
 name: glassbox-lesson-rejected-after-build
 surface: safe
-summary: A whole lesson was written, checked and reviewed before the owner closed it as not interesting or relevant.
-cause: "A glassbox-curate run takes a gap that needs a new Lesson and runs the whole write, check and review cycle before the owner is asked whether the topic is wanted (rule 6 only holds the PR for their merge). Signals: 'closed as not interesting or relevant', a new Lesson PR closed unmerged, a gap only one Tenant uses. PR #4460 (2026-12-27) has a run hold an unasked non-central Lesson as an owner question instead of building it."
-status: open
+summary: A new lesson, or a split into several, was written, checked and reviewed before the owner closed it as not interesting enough.
+cause: "A glassbox-curate run takes a gap that needs a new Lesson, or splits an over-long one, and runs the whole write, check and review cycle before the owner is asked whether it is wanted. Signals: 'closed as not interesting', a new or split Lesson PR closed unmerged. PR #4460 (2026-12-27) holds an unasked non-central new Lesson as an owner question; it did not reach splits, and on 2026-12-31 a three-way split was built and closed. PR #4579 recorded cut-not-split on the memory page; the glassbox-update and glassbox-curate Skills still prefer a split (#4587)."
+status: tracked
+ref: "#4587"
 fixes:
   - pr: 4460
     date: "2026-12-27"
     summary: "glassbox-curate no longer builds an unasked non-central Lesson; it lists it under Waiting for owner decision."
+  - pr: 4579
+    date: "2026-12-31"
+    summary: "Records on the Glass Box memory page that an over-long Lesson is cut, not split, unless each part stands on its own."
 occurrences:
   - session: session_013zxzeNwL59x6Drj341cDcG
     date: "2026-12-26"
     severity: major
     description: "A full write, check and review cycle went into a lesson the owner closed as not interesting or relevant."
     solution: "For a gap one tenant alone uses, ask the owner under Waiting for owner decision before writing a Lesson."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: major
+    description: "A three-lesson split proposed on the memory page was built in full, then closed by the owner as not interesting enough."
+    solution: "Ask before splitting a lesson, or cut by default; the trim run records that as a soft decision."

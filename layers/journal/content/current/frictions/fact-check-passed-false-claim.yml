@@ -14,11 +14,6 @@ fixes:
     date: "2026-12-24"
     summary: "The Glass Box claim check compares claims with the code beyond the cited file and hunts a counter-example to any 'only', 'every' or 'never' (#4336)."
 occurrences:
-  - session: session_013zxzeQB8KpcUMNzc5HV5dc
-    date: "2026-12-17"
-    severity: minor
-    description: "The first fix I applied (issue-tracker cloud note) was fact-checker CONFIRMED-BUT but the code-review Standards axis found it duplicated its home and cited retired MCP tools; checker did not test one-home or tool availability."
-    solution: "Tell fact-checkers to also test a pointer fix against one-home and the cloud MCP retirement."
   - session: session_013zxzeRkU3he3jY1BWQNqTY
     date: "2026-12-18"
     severity: nit

@@ -34,3 +34,8 @@ occurrences:
     severity: minor
     description: "Fact check found three stale or wrong statements in the rewritten notes, carried over from the older text; fixed before the PR."
     solution: "Recheck carried-over sentences about open trials and counts, not only new ones."
+  - session: session_013zxzeNXAGTo5Dmgd8iRj9t
+    date: "2027-01-01"
+    severity: minor
+    description: "Fact check found a wrong date and an unsupported claim in the new audit notes, and two suspicions dropped."
+    solution: "Diff each rewritten note against the old one for lost clauses before the fact check."

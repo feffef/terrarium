@@ -51,3 +51,8 @@ occurrences:
     severity: nit
     description: "The harness says push only to the session branch, while the Skill asks for one branch per fix PR; I followed the Skill."
     solution: "Have the Routine prompt permit the Skill's extra branches."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: nit
+    description: "Harness allows pushing only the session branch, while frictions-to-fixes needs a branch per fix; followed the Skill."
+    solution: "Say in the Routine or Skill that fix branches are permitted."

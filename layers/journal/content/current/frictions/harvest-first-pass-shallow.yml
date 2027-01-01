@@ -58,3 +58,8 @@ occurrences:
     severity: minor
     description: "Skipped harvest step 3's trial-territory check until after filing; run late, it found no open Prune Trial on either Seedling."
     solution: "Run trial-territory.ts for passing clusters before writing the unrejected line."
+  - session: session_013zxzeP4t1HygWjzt3f7Tob
+    date: "2026-12-31"
+    severity: nit
+    description: "Skipped retro step 1, calling the writing-for-agents Skill, during harvest's retro; nothing was written for agents."
+    solution: "harvest step 6 could say the style guide is needed only when a retro Seedling is filed."

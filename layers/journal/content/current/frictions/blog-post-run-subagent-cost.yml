@@ -10,9 +10,15 @@ related:
     rule: That entry is repeated checker rounds to re-sign the post's blob.
 notes: |-
   2026-12-31 design: cutting review or fact-check passes dropped: a post adds a file so merge-pr refuses an own read, review found real defects, related cost is owner-accepted (#4343); revisit if it recurs
+  2027-01-01 design: cutting review passes dropped: review again found real defects and merge-pr refuses an own read of an added file (Human-only to change)
 occurrences:
   - session: session_013zxzeQKh1bporoZ3s4Ucbg
     date: "2026-12-30"
     severity: moderate
     description: "The reply needed two reviewers, a second reader and two fact-check passes; thirteen subagents for two short posts."
     solution: "Let one reviewer plus the fact checker cover a short reply."
+  - session: session_013zxzeRYBsPeZz536ggT2p1
+    date: "2026-12-31"
+    severity: moderate
+    description: "Two short posts took nine subagents and two resumes, the cost earlier blog runs logged."
+    solution: "Let one reviewer cover both axes on a single-post diff."

@@ -63,3 +63,13 @@ occurrences:
     severity: minor
     description: "Posted an own-read verdict for a follow-up of 16 lines, over the 10-line cap; merge-pr refused and a second code review followed."
     solution: "Count the follow-up against simpleChangeRefusal before skipping the review, as pr-workflow.md says."
+  - session: session_013zxzeSussxotQEhdLEej2S
+    date: "2026-12-31"
+    severity: minor
+    description: "merge-pr refused an own-read for a four-file review fix (cap two), forcing a second review round after CI."
+    solution: "Run code-review, not an own read, on any follow-up over two files before posting the verdict."
+  - session: session_013zxzeNuqY6v2DWnZWRshcw
+    date: "2026-12-31"
+    severity: minor
+    description: "merge-pr refused an own-read of the second review's fixes, over the 10-line cap, costing another review round."
+    solution: "Count the follow-up's changed lines against the cap before choosing an own read."

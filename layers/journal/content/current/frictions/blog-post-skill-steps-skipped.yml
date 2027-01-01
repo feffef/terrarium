@@ -1,11 +1,13 @@
 name: blog-post-skill-steps-skipped
 surface: safe
-summary: A blog-post run skipped a step the Skill requires, such as reading other Personas' newest posts or adding the reply line, and someone else had to catch it.
+summary: "A blog-post run skipped a step the Skill requires, such as reading other Personas' newest posts or adding the reply line, and someone else had to catch it; see: glassbox-curate-steps-skipped, blog-post-misses-earlier-post."
 cause: "blog-post SKILL.md steps 2 and 12 are skipped on the agent's own reading of the ask ('the owner asked for one post'), noted in the PR body or log but never put to the owner, so the owner finds the gap afterwards. Signals: 'skipped blog-post step 12', 'a scope limit I invented', 'grepping post names instead of reading the newest posts'. PR #4466 (2026-12-27T13:26Z, a Prune Trial) rewrote SKILL.md plainly; step 2 now says to read the three posts whole. On 2026-12-28 (RaLb, after it) a run skipped step 8's required reply line."
 status: open
 related:
   - entry: glassbox-curate-steps-skipped
     rule: The skipped Skill is glassbox-curate, not blog-post.
+  - entry: blog-post-misses-earlier-post
+    rule: That entry is a skipped step; here the earlier-post search ran and missed a related post.
 notes: |-
   2026-12-24 survey: the blog-post Prune Trial was judged held and deleted by PR #4316; status reset from on-trial.
   2026-12-30: blog-post Prune Trial (2026-12-27) judged held: no major or blocker; blog-post runs hitting this went 3 of 5 (12-23 to 12-27) to 2 of 3 (12-28 to 12-30), nit and minor.

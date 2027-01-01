@@ -1,0 +1,15 @@
+name: e2e-raw-html-assertion-matches-session-log-text
+surface: safe
+summary: "Archiving old session logs turned the gate red, because a Journal browser test matched words quoted inside one of the moved logs; see: flaky-e2e-matcher-timeouts."
+cause: "An e2e assertion in journal.spec.ts searches the whole served HTML, serialized log data included, so a session log quoting a chart title fails a not.toContain check on the archived Space. Deterministic, not flaky. Signals: 'Shows no KPI tiles or Frictions chart on archived', 'raw HTML', a red gate on an archive sweep. PR #4586 strips script blocks before the check; other raw-HTML not.toContain checks may share the trap."
+status: tracked
+ref: "PR #4586 (open, waits for a human merge)"
+related:
+  - entry: flaky-e2e-matcher-timeouts
+    rule: That entry is a test that fails at random; here the assertion fails every time on moved content.
+occurrences:
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: moderate
+    description: "Archive sweep turned the gate red, since an e2e assertion on raw HTML matched a moved session log's quoted chart title."
+    solution: "Assert on markup with script blocks stripped (in PR 4586); other raw-HTML not.toContain checks may share the trap."

@@ -1,0 +1,26 @@
+name: smell-baseline-not-pasted-into-reviewer-brief
+surface: safe
+summary: "Sessions gave code reviewers a shortened version of the code smell list that the review Skill says to paste in full; see: subagent-brief-omits-standing-asks."
+cause: "The installed code-review Skill says to paste its whole smell baseline into the Standards reviewer's brief; sessions pass names only, a condensed list or a short brief on a follow-up or prose diff. Signals: 'smell baseline', 'condensed', 'names only', 'short sonnet briefs'. The Skill is installed, so its text is not ours to edit (ADR-0015)."
+status: open
+related:
+  - entry: subagent-brief-omits-standing-asks
+    rule: That entry is a brief without the standing asks of CLAUDE.md or dispatch-subagents; here the code-review Skill's smell baseline was cut.
+notes: |-
+  2027-01-01 design: a pr-workflow line waiving the smell baseline for prose diffs dropped: nits with no harm; not worth a line that relaxes an installed Skill's step
+occurrences:
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: nit
+    description: "Skipped code-review's step of pasting the whole smell baseline into reviewer briefs; re-reviews used short sonnet briefs."
+    solution: "Paste the baseline, or let small follow-up diffs take a shorter brief."
+  - session: session_013zxzeRYBsPeZz536ggT2p1
+    date: "2026-12-31"
+    severity: nit
+    description: "Passed the code-review smell baseline to the Standards reviewer as names only, not pasted in full."
+    solution: "For a prose-only diff the Skill could drop the code smells."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: nit
+    description: "Gave the standards reviewers a condensed smell baseline instead of pasting it in full, against code-review."
+    solution: "Paste the baseline as the Skill writes it."

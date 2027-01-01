@@ -17,3 +17,8 @@ occurrences:
     severity: moderate
     description: "The phone sideways-scroll sample took about six reshoots: folded runs, smooth scrolling and a stale-looking composite hid the bug."
     solution: "Note in verifying-ui-changes.md to open the element, scroll instantly and check the raw shot first."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "The first focus sample had its outline cut off and a stray hover, so it needed two retakes."
+    solution: "Move the mouse away and leave a scroll margin before shooting focus states."

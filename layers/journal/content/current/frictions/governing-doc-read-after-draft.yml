@@ -2,7 +2,7 @@ name: governing-doc-read-after-draft
 summary: >-
   A doc that governs what an agent writes or plans (a Tenant's glossary or content, the Platform overview, a full ADR) is read only after the agent drafted the text or built the plan it governs, or not at all. see: adr-read-after-edit; late-read-first-docs; glassbox-curate-read-first-skipped.
 cause: >-
-  A doc that governs new text (a Tenant Skill's voice or title rule, the Tenant's own GLOSSARY.md or ADR, docs/agents/domain.md for a glossary term, the Glass Box overview CLAUDE.md names before explaining the Platform) is read after the agent drafted or added the text, or not at all, and a reviewer, a hint or the rule's late load finds the miss. Signals: 'without first reading', 'plain-words voice rule', 'domain.md', a Tenant GLOSSARY.md read after the draft, a reviewer correcting wording or a term the doc already settles, 'explained X without reading the overview'. Since PR #3753 (2026-11-28) the digest, audit-skills and frictions-to-fixes Skills (and the survey brief) say to read the Journal glossary first, covering script and Bash writes the guard misses. The same happens to what a plan must read first: on 2026-12-25 (NbWT) builds were planned without the full ADRs they touched.
+  A doc that governs new text (a Tenant Skill's voice or title rule, the Tenant's own GLOSSARY.md or ADR, docs/agents/domain.md for a glossary term, the Glass Box overview CLAUDE.md names before explaining the Platform) is read after the agent drafted or added the text, or not at all, and a reviewer, a hint or the rule's late load finds the miss. Signals: 'without first reading', 'plain-words voice rule', 'domain.md', a Tenant GLOSSARY.md read after the draft, a reviewer correcting wording or a term the doc already settles, 'explained X without reading the overview'. Since PR #3753 (2026-11-28) the digest, audit-skills and frictions-to-fixes Skills (and the survey brief) say to read the Journal glossary first, covering script and Bash writes the guard misses. The same happens to what a plan must read first: on 2026-12-25 (NbWT) builds were planned without the full ADRs they touched. tenant-glossary-guard also denies a builder's first edit under a layer when the brief names no glossary read, one retry each (2026-12-30 PUyL, 2026-12-31 R4TF).
 surface: safe
 status: open
 related:
@@ -184,3 +184,18 @@ occurrences:
     severity: nit
     description: "Rule tenant-glossary skipped; edited Journal ledger entries without reading the Journal glossary."
     solution: "ledger-set.ts callers could be told the glossary is not needed for status edits, or read it first."
+  - session: session_013zxzeNuqY6v2DWnZWRshcw
+    date: "2026-12-31"
+    severity: nit
+    description: "Did not read the Glass Box overview that CLAUDE.md asks for before cross-cutting instruction work."
+    solution: "prune-trial could name it, or CLAUDE.md could narrow the trigger."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: minor
+    description: "Retro, builder: the glossary guard blocked parallel test edits while a queued e2e build still ran on unchanged tests."
+    solution: "Name the Tenant glossary as a first read in the build brief."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: nit
+    description: "The tenant-glossary guard blocked a builder's Edit only after script-made edits there had passed (builder's report, unverified)."
+    solution: "Have the guard cover script writes, or note the gap."

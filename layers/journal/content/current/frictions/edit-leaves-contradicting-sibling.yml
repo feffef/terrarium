@@ -82,3 +82,8 @@ occurrences:
     severity: minor
     description: "A confirmed CLAUDE.md trigger rewrite broke a spec, because a Human-only hook quotes the trigger; only code review caught it."
     solution: "audit-docs checkers should grep scripts/hooks for a quoted sentence; read-first-hint.ts quotes CLAUDE.md triggers."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: minor
+    description: "Review found a header comment in FeedItem.vue that the builder's change had made false."
+    solution: "Fixed before the gate; the builder should reread the header of each component it changes."

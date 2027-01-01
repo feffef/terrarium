@@ -26,21 +26,6 @@ fixes:
     date: "2026-11-28"
     summary: "dispatch-read-guard credits a SKILL.md read made through the .claude/skills symlink."
 occurrences:
-  - session: session_013zxzeRhC6pors35RgCgA8V
-    date: "2026-12-17"
-    severity: nit
-    description: "First fact-check Agent call was blocked by the dispatch-read guard because I had not read dispatch-subagents; digest SKILL.md does not name it."
-    solution: "Name dispatch-subagents in the digest Skill's fact-check step."
-  - session: session_013zxzeQmCvndWY6b4BsuLu1
-    date: "2026-12-17"
-    severity: nit
-    description: "Called the Agent tool before reading dispatch-subagents; the dispatch-read guard blocked it and cost one call."
-    solution: "Read the Skill before the first brief, as CLAUDE.md says."
-  - session: session_013zxzePzEV6tzh83yYnHbAi
-    date: "2026-12-17"
-    severity: minor
-    description: "The dispatch-read guard blocked my first subagent brief for want of a dispatch-subagents read, then again for an unfilled {SCRATCH_DIR}, each time costing a full brief resend."
-    solution: "Have the Skill's briefs name the placeholder values up front, or let the guard list all of its blockers in one denial."
   - session: session_013zxzeQDWCCpL7yRuKRQUR7
     date: "2026-12-19"
     severity: nit
@@ -111,3 +96,13 @@ occurrences:
     severity: nit
     description: "First fact-check dispatch was blocked: had not read dispatch-subagents before writing the brief."
     solution: "The digest Skill's fact-check step could name dispatch-subagents."
+  - session: session_013zxzePSbxYohn8pwWX7aQB
+    date: "2026-12-31"
+    severity: nit
+    description: "Briefed three reviewers before reading dispatch-subagents, against CLAUDE.md; the dispatch-read guard blocked all three calls."
+    solution: "audit-docs step 1.2 could name dispatch-subagents, so the read comes before the briefs."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: nit
+    description: "Briefed a fact checker before reading dispatch-subagents, against CLAUDE.md; the dispatch-read guard blocked it."
+    solution: "digest step 3 could name dispatch-subagents next to its subagent instruction."

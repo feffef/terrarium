@@ -1,6 +1,6 @@
 name: close-session-rerun-per-merge
 summary: "merge-pr.ts refused to merge until close-session had run again, so sessions lost a call to the refusal and repeated the log work for each pull request. see: close-session-reminded-by-stop-hook."
-cause: "Comes from the forgotten close-session (issue #4164) and PR #4245 (2026-12-21): merge-pr.ts returns a no-close refusal when the session opened a PR and no close-session followed the last opening. A run that opens or merges several PRs re-runs close-session and the log for each, and a session that forgot learns it only at the merge. Signals: 'no-close', 'merge-pr.ts refused because close-session had not run', 'close-session had to be re-run after each merge'."
+cause: "Comes from the forgotten close-session (issue #4164) and PR #4245 (2026-12-21): merge-pr.ts returns a no-close refusal when the session opened a PR and no close-session followed the last opening. A run that opens or merges several PRs re-runs close-session and the log for each, and a session that forgot learns it only at the merge. Signals: 'no-close', 'merge-pr.ts refused because close-session had not run', 'close-session had to be re-run after each merge'. On 2026-12-31 (QUb4) a close-session due after a merge was refused by log-session while a build agent's worktree held unpushed work."
 surface: guard-or-hook
 status: accepted
 acceptedSeverity: moderate
@@ -41,3 +41,8 @@ occurrences:
     severity: nit
     description: "merge-pr refused PR 4528 because close-session had not been invoked since it opened, though the log was freshly authored."
     solution: "Invoke the close-session Skill right after opening each PR."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: minor
+    description: "close-session is demanded after each merge, but log-session refuses while a build agent's worktree has unpushed work."
+    solution: "frictions-to-fixes could say to merge fix PRs after all builds hand back."
