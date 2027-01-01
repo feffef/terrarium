@@ -79,6 +79,13 @@ describe('midden Tenant', async () => {
         expect(lines.length, `${route} ${selector}`).toBeGreaterThan(0)
         expect(new Set(lines), `${route} ${selector}`).toEqual(new Set([line]))
       }
+      // No Stores note or latest-find hook holds a link today, so add one.
+      for (const [route, selector] of [['/t/midden/stores', '.midden-entry__note'], ['/t/midden', '.midden-latest__hook']] as const) {
+        await page.goto(url(route), { waitUntil: 'hydration' })
+        expect(await page.locator(selector).first().evaluate((el) =>
+          getComputedStyle(el.appendChild(Object.assign(document.createElement('a'), { href: '/' }))).textDecorationLine,
+        ), route).toBe('underline')
+      }
     } finally {
       await page.close()
     }
@@ -301,6 +308,9 @@ describe('midden Tenant', async () => {
     expect(html).toContain('Nearly gone')
     expect(html).not.toContain('Discarded so recently the edges are still sharp')
     expect(html).not.toContain('Gone without trace')
+    // The Dissolved footnote shows only where the key lists Dissolved (#4606).
+    expect(html).toContain('A Dissolved find’s remains links')
+    expect(await $fetch('/t/midden/trench/built-never-fired')).not.toContain('A Dissolved find’s remains links')
   })
 
   // The stores register (GLOSSARY.md's "The Stores"): the Midden's second Space,
