@@ -39,9 +39,17 @@ export function middenGlossParts(text: string, seen: Set<MiddenGlossKey>): Midde
     }
     if (!hit) break
     seen.add(hit.key)
-    if (hit.index) parts.push(rest.slice(0, hit.index))
-    parts.push({ key: hit.key, text: hit.text })
-    rest = rest.slice(hit.index + hit.text.length)
+    // A word inside code takes the whole span: cut, its backticks would show (#4604).
+    const { index } = hit
+    const code = [...rest.matchAll(/`[^`]+`/g)].find((c) => c.index <= index && index < c.index + c[0].length)
+    const start = code ? code.index : index
+    let end = code ? code.index + code[0].length : index + hit.text.length
+    const possessive = /['’]s\b|(?<=s)['’]/y
+    possessive.lastIndex = end
+    end += possessive.exec(rest)?.[0].length ?? 0
+    if (start) parts.push(rest.slice(0, start))
+    parts.push({ key: hit.key, text: rest.slice(start, end) })
+    rest = rest.slice(end)
   }
   if (rest) parts.push(rest)
   return parts

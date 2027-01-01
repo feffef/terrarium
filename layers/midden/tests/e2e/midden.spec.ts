@@ -43,6 +43,47 @@ describe('midden Tenant', async () => {
     }
   })
 
+  // #4605
+  it('makes each landing row title an h3, and wraps the dig reports\' note below on a phone', async () => {
+    for (const path of ['/t/midden', '/t/midden/trench']) {
+      const html = await $fetch<string>(path)
+      const titles = [...html.matchAll(/<(\w+) class="midden-(?:sites|latest)__title"/g)].map((m) => m[1])
+      expect(titles.length).toBeGreaterThan(0)
+      expect(new Set(titles)).toEqual(new Set(['h3']))
+    }
+    const page = await createPage()
+    try {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(url('/t/midden/trench'), { waitUntil: 'hydration' })
+      const box = (sel: string) => page.locator(`#midden-sites-head ${sel}`).boundingBox()
+      expect((await box('~ .midden-sechead__aside'))!.y)
+        .toBeGreaterThanOrEqual((await box(''))!.y + (await box(''))!.height)
+    } finally {
+      await page.close()
+    }
+  })
+
+  // WCAG 1.4.1 (#4597): colour alone does not tell a link from the text around it.
+  it('underlines the links in running text, but not navigation', async () => {
+    const page = await createPage()
+    try {
+      for (const [route, selector, line] of [
+        ['/t/midden/trench', '.midden-landing__foreword p a', 'underline'],
+        ['/t/midden/trench/toward-the-defaults', '.midden-report__prose p:not([class]) a', 'underline'],
+        ['/t/midden/trench/the-generated-map', '.midden-find__note a', 'underline'],
+        ['/t/midden/trench', '.midden-sites__link, .midden-causes__chip, .midden-landing__stores a', 'none'],
+      ] as const) {
+        await page.goto(url(route), { waitUntil: 'hydration' })
+        const lines = await page.locator(selector)
+          .evaluateAll((els) => els.map((el) => getComputedStyle(el).textDecorationLine))
+        expect(lines.length, `${route} ${selector}`).toBeGreaterThan(0)
+        expect(new Set(lines), `${route} ${selector}`).toEqual(new Set([line]))
+      }
+    } finally {
+      await page.close()
+    }
+  })
+
   // `/t/midden` is the front door (foreword + a doorway per Space) and
   // `/t/midden/trench` the trench landing (its own intro + the dig reports) —
   // distinct pages, like the Atlas front door and its wings. Neither carries

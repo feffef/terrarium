@@ -68,7 +68,7 @@ const { data } = await useAsyncData(`midden-landing-${props.front ? 'front' : 't
 const START_HERE = [
   { slug: 'tried-and-left-alone', title: 'Tried and Left Alone', blurb: 'An upgrade that passed every check and was closed anyway.' },
   { slug: 'built-never-fired', title: 'Built and Never Fired', blurb: 'Finished things that were never once put to use.' },
-  { slug: 'the-thirty-day-exception', title: 'The Thirty-Day Exception', blurb: 'A whole wing of the site, lifted out on an error that was not real.' },
+  { slug: 'the-thirty-day-exception', title: 'The Thirty-Day Exception', blurb: 'A whole wing of the site, removed after an alarm that had already been withdrawn.' },
 ]
 
 const count = computed(() => data.value?.count ?? 0)
@@ -145,10 +145,10 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
           <li v-for="(s, i) in START_HERE" :key="s.slug" class="midden-sites__item">
             <NuxtLink :to="`/t/midden/trench/${s.slug}`" class="midden-sites__link">
               <span class="mono midden-sites__num">{{ i + 1 }}</span>
-              <span class="midden-sites__body">
-                <span class="midden-sites__title">{{ s.title }}</span>
+              <div class="midden-sites__body">
+                <h3 class="midden-sites__title">{{ s.title }}</h3>
                 <span class="midden-sites__blurb">{{ s.blurb }}</span>
-              </span>
+              </div>
               <span class="midden-sites__arrow" aria-hidden="true">→</span>
             </NuxtLink>
           </li>
@@ -176,11 +176,11 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
           <li v-for="site in rows" :key="site.href" class="midden-sites__item">
             <NuxtLink :to="site.href" class="midden-sites__link">
               <span class="mono midden-sites__num">{{ site.num }}</span>
-              <span class="midden-sites__body">
-                <span class="midden-sites__title">{{ site.title }}</span>
+              <div class="midden-sites__body">
+                <h3 class="midden-sites__title">{{ site.title }}</h3>
                 <span v-if="site.description" class="midden-sites__blurb">{{ site.description }}</span>
                 <span v-if="'meta' in site && site.meta" class="tech midden-sites__meta">{{ site.meta }}</span>
-              </span>
+              </div>
               <span class="midden-sites__arrow" aria-hidden="true">→</span>
             </NuxtLink>
           </li>
@@ -196,7 +196,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
           <ul class="midden-latest" aria-labelledby="midden-latest-head">
             <li v-for="f in data.latest" :key="f.href" class="midden-latest__item">
               <NuxtLink :to="f.href" class="midden-latest__link">
-                <span class="midden-latest__title">{{ f.title }}</span>
+                <h3 class="midden-latest__title">{{ f.title }}</h3>
                 <span class="tech midden-latest__meta">{{ f.grade }} · {{ f.cause }} · in {{ f.report }} · assessed {{ f.assessed }}</span>
               </NuxtLink>
               <p v-if="f.hook" class="midden-latest__hook"><MiddenGlossedText :text="f.hook" /></p>
@@ -324,6 +324,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 .midden-sites__body { min-width: 0; }
 .midden-sites__title {
   display: block;
+  margin: 0;
   font-size: 1.24rem;
   font-weight: 500;
   line-height: 1.25;
@@ -361,7 +362,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 .midden-latest__item:last-child { border-bottom: 1px solid var(--midden-rule); }
 .midden-latest__link { display: block; padding-top: 0.9rem; color: inherit; }
 .midden-latest__hook { margin: 0.4rem 0 0; color: var(--midden-muted); }
-.midden-latest__title { display: block; font-size: 1.08rem; color: var(--midden-accent); }
+.midden-latest__title { display: block; margin: 0; font-size: 1.08rem; font-weight: normal; color: var(--midden-accent); }
 .midden-latest__meta { display: block; margin-top: 0.25rem; color: var(--midden-faint); }
 .midden-latest__link:hover .midden-latest__title { color: var(--midden-accent-2); }
 

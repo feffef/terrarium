@@ -74,7 +74,7 @@ useHead({ title: 'The Stores · The Midden' })
 
       <div class="midden-stores__foreword">
         <p>
-          Most of what a dig recovers never goes on display. These finds passed the
+          Not everything a dig recovers goes on display. These finds passed the
           same bar as everything in the trench — each is truly over, each is dated
           and graded — but a catalogue that shows everything shows nothing. So they
           are held back here: not narrated, not ranked, and not abridged.
