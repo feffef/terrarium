@@ -1,0 +1,25 @@
+problem: >
+  issue-tracker.md is a read-before-filing doc of 1018 words, and sessions read
+  only parts of it. No rule failure with 200 or more removable words was found by
+  the criterion-1 search subagent this run (tracker issue bodies filtered by
+  regex and about 25 read in part, Friction Ledger in part, most Skills and
+  docs only by word count or grep, guard script headers not read), so the doc
+  is rewritten plainly. Rules for filing and for acting on an issue are grouped
+  under headings; justifications, some pointers (#1176, #443) and
+  the pointers to pr-workflow.md and github-integration.md's write traps are cut.
+  Doc: 76 lines added, 74 removed.
+territory:
+  paths:
+    - docs/agents/issue-tracker.md
+  keywords:
+    - issue-tracker
+opened: 2027-01-01
+proven: true
+check: >
+  Damage is a major or blocker Friction where a session filed, triaged or
+  implemented an issue wrongly because this doc dropped or blurred a rule: a
+  mislabelled or built-while-held spec, an implementation of an already solved
+  or trial-covered issue, unrelated issues bundled in one PR, a filing that
+  mixed guesses with facts, or a wrong Wayfinder operation. NOT damage: a late
+  or partial read of the doc on its own, or a check catching the slip before
+  anything was written.
