@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeQKf2AbRRd29TfQBck
 startedAt: 2027-01-01T08:46:04Z
-endedAt: 2027-01-01T09:12:16Z
+endedAt: 2027-01-01T09:28:16Z
 kind: autonomous
 goal: Clear gaps in the Glass Box guide's backlog
-status: partial
-outcome: Link-colour gap merged as PR 4598; a second gap is still being written
-summary: Scheduled glassbox-curate run. Taught WCAG 1.4.1 (a link in running text needs more than colour) in the Colour contrast lesson, cutting detail to stay at the soft word limit, and opened PR 4598. A browser check showed the Midden's dig-report links are marked by colour alone; filed as issue 4597 (agent-initiated). No work here was human-instructed beyond the routine itself.
+status: in-review
+outcome: One gap merged as PR 4598; a second waits on CI in PR 4600
+summary: Scheduled glassbox-curate run with two gaps. PR 4598 (merged) teaches that a link in running text needs more than colour. PR 4600 teaches moving focus along with a scripted scroll. Browser checks turned up two accessibility bugs, filed (agent-initiated) as issues 4597 (Midden links) and 4599 (Journal hidden entry link). No work was human-instructed beyond the routine itself.
 prs:
   - "4598"
+  - "4600"
 docsRead:
   - path: layers/glassbox/GLOSSARY.md
     reason: (no reason given)
@@ -86,24 +87,28 @@ frictions:
   - description: Code review found the run entry did not name the cut facts and pagesRead lacked a page a rewritten sentence described.
     solution: Name each cut fact and read linked pages before completing the run entry.
     severity: minor
-durationSec: 1572
+  - description: Second run's writer overstated two claims (a page jumping back, Back finding the list open) that the claim check corrected.
+    solution: Have the writer state the conditions it tested.
+    severity: minor
+durationSec: 2533
 models:
-  claude-sonnet-5-6: 166
+  claude-sonnet-5-6: 228
 toolCounts:
-  Bash: 42
+  Bash: 59
   Read: 22
-  Write: 5
-  Skill: 5
-  Agent: 8
-  ReadNotifications: 12
+  Write: 7
+  Skill: 6
+  Agent: 12
+  ReadNotifications: 20
   ScheduleWakeup: 1
-  SendMessage: 3
-  mcp__claude-code-remote__subscribe_pr_activity: 1
+  SendMessage: 5
+  mcp__claude-code-remote__subscribe_pr_activity: 2
 filesEdited:
   - layers/glassbox/content/workshop/runs/2027-01-01T0848.yml
+  - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
   - layers/glassbox/content/workshop/runs/2027-01-01T0906.yml
-  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
   - layers/glassbox/content/workshop/pages/index.md
+  - layers/glassbox/content/guide/pages/web-standards/50.colour-contrast.md
 rulesGlobal:
   - .claude/rules/adr-0004.md
   - .claude/rules/adr-0009.md
@@ -161,7 +166,7 @@ ruleUse:
       - rule: .claude/rules/adr-0016.md
         via: hint
       - rule: .claude/rules/glassbox-content.md
-        via: read
+        via: hint
     reported:
       - path: .claude/rules/adr-0004.md
         value: steered
@@ -413,6 +418,115 @@ ruleUse:
       - rule: .claude/rules/adr-0025.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/glassbox-content.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0008.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 9
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .claude/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .claude/skills/glassbox-lesson/writing-pages.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .claude/rules/glassbox-content.md
+      - rule: .claude/rules/glossary-terms.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/tenant-glossary.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+      - rule: .claude/rules/adr-0021.md
+        via: native
+        trigger: layers/glassbox/GLOSSARY.md
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/adr-0006.md
+        via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0016.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
+    reported: []
 subagents:
   - type: general-purpose
     task: "Fresh reader: Colour contrast"
@@ -420,54 +534,80 @@ subagents:
     durationSec: 10
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.4
+    tokenShare: 0.9
   - type: general-purpose
     task: "Writer: link cue in Colour contrast"
     model: opus
     durationSec: 647
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 12.3
+    tokenShare: 8.2
   - type: general-purpose
     task: Claim check Colour contrast diff
     model: sonnet
     durationSec: 534
     toolCalls: 22
     modelCalls: 17
-    tokenShare: 6.6
+    tokenShare: 4.4
   - type: general-purpose
     task: Fresh re-read of Colour contrast
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.4
+    tokenShare: 0.9
   - type: general-purpose
     task: Standards review
     durationSec: 26
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.2
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review
     durationSec: 45
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 3.7
+    tokenShare: 2.4
   - type: general-purpose
     task: "Fresh reader: Focus management"
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.5
+    tokenShare: 1
   - type: general-purpose
     task: "Writer: focus with scroll jumps"
     model: opus
-    durationSec: 321
-    toolCalls: 19
-    modelCalls: 11
+    durationSec: 621
+    toolCalls: 25
+    modelCalls: 15
+    tokenShare: 4.8
+  - type: general-purpose
+    task: Claim check Focus management diff
+    model: sonnet
+    durationSec: 533
+    toolCalls: 20
+    modelCalls: 17
     tokenShare: 5.8
+  - type: general-purpose
+    task: Fresh re-read Focus management
+    model: sonnet
+    durationSec: 16
+    toolCalls: 3
+    modelCalls: 2
+    tokenShare: 0.9
+  - type: general-purpose
+    task: Standards review
+    durationSec: 25
+    toolCalls: 7
+    modelCalls: 4
+    tokenShare: 1.5
+  - type: general-purpose
+    task: Spec review plus claim check
+    durationSec: 209
+    toolCalls: 15
+    modelCalls: 13
+    tokenShare: 3.4
 gitBranch: claude/compassionate-bardeen-n3ke4f
 entrypoint: remote_trigger
 cliVersion: 2.1.358
