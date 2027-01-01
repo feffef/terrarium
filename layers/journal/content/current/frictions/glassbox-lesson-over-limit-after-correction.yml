@@ -1,11 +1,15 @@
 name: glassbox-lesson-over-limit-after-correction
 surface: safe
 summary: "A Glass Box claim-check fix pushed a lesson over the soft word limit and only review noticed; see: glassbox-lesson-soft-limit-found-late."
-cause: "A correction after writing changes a Lesson's length, and layers/glassbox/page-checks.ts --long is not rerun, so the Too long list goes stale. Signals: 'one word over the soft limit', 'Too long no longer matched'."
-status: tracked
+cause: "A correction after writing changes a Lesson's length, and layers/glassbox/page-checks.ts --long is not rerun, so the Too long list goes stale. Signals: 'one word over the soft limit', 'Too long no longer matched'. PR #4591 (2027-01-01) makes the plain page-checks run, which every Check runs, print these warnings."
+status: open
 related:
   - entry: glassbox-lesson-soft-limit-found-late
     rule: That entry is a writer drafting onto an already full lesson; here a later correction tips one over.
+fixes:
+  - pr: 4591
+    date: "2027-01-01"
+    summary: "The plain page-checks run prints long-Lesson warnings; glassbox-update's Check sends an unlisted one back to Too long"
 occurrences:
   - session: session_013zxzePza5Hc1nWgwJr5ero
     date: "2026-12-30"
