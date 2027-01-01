@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeQKf2AbRRd29TfQBck
 startedAt: 2027-01-01T08:46:04Z
-endedAt: 2027-01-01T09:28:16Z
+endedAt: 2027-01-01T09:33:24Z
 kind: autonomous
 goal: Clear gaps in the Glass Box guide's backlog
-status: in-review
-outcome: One gap merged as PR 4598; a second waits on CI in PR 4600
-summary: Scheduled glassbox-curate run with two gaps. PR 4598 (merged) teaches that a link in running text needs more than colour. PR 4600 teaches moving focus along with a scripted scroll. Browser checks turned up two accessibility bugs, filed (agent-initiated) as issues 4597 (Midden links) and 4599 (Journal hidden entry link). No work was human-instructed beyond the routine itself.
+status: completed
+outcome: Two guide gaps closed, both merged; two accessibility bugs filed
+summary: Scheduled glassbox-curate run with two gaps. PR 4598 (merged) teaches that a link in running text needs more than colour. PR 4600 (merged) teaches moving focus along with a scripted scroll. Browser checks turned up two accessibility bugs, filed (agent-initiated) as issues 4597 (Midden links) and 4599 (Journal hidden entry link). No work was human-instructed beyond the routine itself.
 prs:
   - "4598"
   - "4600"
@@ -90,19 +90,23 @@ frictions:
   - description: Second run's writer overstated two claims (a page jumping back, Back finding the list open) that the claim check corrected.
     solution: Have the writer state the conditions it tested.
     severity: minor
-durationSec: 2533
+  - description: merge-pr refused PR 4600 because close-session had only authored a log, not been invoked, after opening it.
+    solution: Invoke the close-session Skill itself right after each PR opens, as the hook says.
+    severity: minor
+durationSec: 2840
 models:
-  claude-sonnet-5-6: 228
+  claude-sonnet-5-6: 248
 toolCounts:
-  Bash: 59
+  Bash: 65
   Read: 22
-  Write: 7
-  Skill: 6
+  Write: 8
+  Skill: 8
   Agent: 12
-  ReadNotifications: 20
+  ReadNotifications: 22
   ScheduleWakeup: 1
   SendMessage: 5
   mcp__claude-code-remote__subscribe_pr_activity: 2
+  PushNotification: 1
 filesEdited:
   - layers/glassbox/content/workshop/runs/2027-01-01T0848.yml
   - layers/glassbox/content/guide/pages/web-standards/33.focus-management.md
@@ -534,80 +538,80 @@ subagents:
     durationSec: 10
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: "Writer: link cue in Colour contrast"
     model: opus
     durationSec: 647
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 8.2
+    tokenShare: 7.6
   - type: general-purpose
     task: Claim check Colour contrast diff
     model: sonnet
     durationSec: 534
     toolCalls: 22
     modelCalls: 17
-    tokenShare: 4.4
+    tokenShare: 4.1
   - type: general-purpose
     task: Fresh re-read of Colour contrast
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review
     durationSec: 26
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Spec review
     durationSec: 45
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 2.4
+    tokenShare: 2.3
   - type: general-purpose
     task: "Fresh reader: Focus management"
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1
+    tokenShare: 0.9
   - type: general-purpose
     task: "Writer: focus with scroll jumps"
     model: opus
     durationSec: 621
     toolCalls: 25
     modelCalls: 15
-    tokenShare: 4.8
+    tokenShare: 4.5
   - type: general-purpose
     task: Claim check Focus management diff
     model: sonnet
     durationSec: 533
     toolCalls: 20
     modelCalls: 17
-    tokenShare: 5.8
+    tokenShare: 5.4
   - type: general-purpose
     task: Fresh re-read Focus management
     model: sonnet
     durationSec: 16
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 0.9
+    tokenShare: 0.8
   - type: general-purpose
     task: Standards review
     durationSec: 25
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Spec review plus claim check
     durationSec: 209
     toolCalls: 15
     modelCalls: 13
-    tokenShare: 3.4
+    tokenShare: 3.2
 gitBranch: claude/compassionate-bardeen-n3ke4f
 entrypoint: remote_trigger
 cliVersion: 2.1.358
