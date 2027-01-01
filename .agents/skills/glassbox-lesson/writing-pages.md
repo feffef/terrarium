@@ -155,7 +155,9 @@ warnings that never fail (`glassboxPageWarnings` and `glassboxOrphans` list
 them): fix each, or keep what the page needs, such as a "so" clause that
 states mechanism or an Excerpt the decision needs. A capitalised-term warning
 skips code, a "quoted" word and an *italic* title, so a name that must keep its
-capital gets one of those marks: a key as `Space`, a page title in quotes.
+capital gets one of those marks: a key as `Space`, a page title in quotes. A
+long-Lesson warning is not fixed here: `glassbox-update` lists it under *Too
+long*, and `glassbox-curate` takes it from there.
 
 After `pnpm build`, for a page whose layout, feature
 or diagram changed, shoot it with `scripts/ui/preview.ts review <route>

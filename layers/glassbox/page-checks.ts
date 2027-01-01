@@ -474,7 +474,6 @@ export function glassboxLongLessons(sources: Record<string, string>): { file: st
 
 export const glassboxLongText = ({ words }: { words: number }) => `${words} words, over the soft limit of ${glassboxLessonWords.soft} (hard limit ${glassboxLessonWords.hard}): propose a split, or a cut where none is logical`
 
-/** One warning line per `glassboxLongLessons` entry. */
 export function glassboxLongWarnings(sources: Record<string, string>): string[] {
   return glassboxLongLessons(sources).map((l) => `WARNING guide/pages/${l.file}: ${glassboxLongText(l)}`)
 }
@@ -489,7 +488,7 @@ const guideSources = () => {
   return Object.fromEntries(globSync('**/*.md', { cwd: guide }).map((f) => [f, readFileSync(join(guide, f), 'utf8')]))
 }
 
-/** What the plain CLI run prints. `sources` are the guide's pages. */
+/** Exported so a test can check the run's lines. */
 export function glassboxRunWarnings(sources = guideSources()): string[] {
   const content = join(root, 'layers/glassbox/content')
   const words = glassboxGlossaryWords()
@@ -501,7 +500,7 @@ export function glassboxRunWarnings(sources = guideSources()): string[] {
   }
   for (const file of glassboxOrphans(sources)) lines.push(`guide/pages/${file}: ${glassboxOrphanText}`)
   for (const { file, count } of glassboxFewNextLinks(sources)) lines.push(`guide/pages/${file}: ${glassboxFewNextText(count)}`)
-  for (const warning of glassboxLongWarnings(sources)) lines.push(warning)
+  lines.push(...glassboxLongWarnings(sources))
   return lines
 }
 
