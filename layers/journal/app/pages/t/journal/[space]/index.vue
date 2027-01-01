@@ -75,7 +75,7 @@ const onrampCards = computed(() => {
 // the composable (auto-imported from app/composables/accordionDeepLink.ts).
 // A Digest or session link copied on `current` follows it into `archived` once swept
 // (ADR-0010), unchecked: a page reads only its own Space (ADR-0006).
-// Elsewhere a miss is said so, until the hash moves on (#4584).
+// Elsewhere the page says so until the hash changes (#4584).
 const missedAnchor = ref('')
 const { openAnchor, isOpen, toggle } = useAccordionDeepLink(() => route.path, (anchor) => {
   if (!/^(digest|session)-/.test(anchor)) return
