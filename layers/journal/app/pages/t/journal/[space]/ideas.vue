@@ -105,33 +105,36 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
       </div>
       <ol v-if="notes.ideas.length" id="ideas-list" class="notes">
         <li v-for="{ item, i, match, rank } in ideaRows" v-show="match && (showAllIdeas || rank < NOTES_VISIBLE)" :key="i">
-          <span class="copy-cell"><span v-if="copyStatus?.key === `idea-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span><button
-            type="button"
-            class="note-copy"
-            :class="{ copied: copiedKey === `idea-${i}` }"
-            :aria-label="`Copy a grill-with-docs prompt to refine this idea (from session ${item.session})`"
-            :title="copiedKey === `idea-${i}` ? 'Copied grill prompt' : 'Copy grill prompt for this idea'"
-            @click="copyPrompt(ideaGrillPrompt(item), `idea-${i}`)"
-          >
-            <!-- A lightbulb doubled like the copy icon's two-sheet motif: "copy this idea". -->
-            <svg
-              viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          <span class="copy-cell">
+            <span v-if="copyStatus?.key === `idea-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span>
+            <button
+              type="button"
+              class="note-copy"
+              :class="{ copied: copiedKey === `idea-${i}` }"
+              :aria-label="`Copy a grill-with-docs prompt to refine this idea (from session ${item.session})`"
+              :title="copiedKey === `idea-${i}` ? 'Copied grill prompt' : 'Copy grill prompt for this idea'"
+              @click="copyPrompt(ideaGrillPrompt(item), `idea-${i}`)"
             >
-              <g transform="translate(5 0.5) scale(0.7)">
-                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
-                <path d="M9 18h6" />
-              </g>
-              <g transform="translate(-0.5 5) scale(0.7)">
-                <path
-                  d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
-                  style="fill: var(--jd-surface)"
-                />
-                <path d="M9 18h6" />
-                <path d="M10 21h4" />
-              </g>
-            </svg>
-          </button></span>
+              <!-- A lightbulb doubled like the copy icon's two-sheet motif: "copy this idea". -->
+              <svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+              >
+                <g transform="translate(5 0.5) scale(0.7)">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                  <path d="M9 18h6" />
+                </g>
+                <g transform="translate(-0.5 5) scale(0.7)">
+                  <path
+                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                    style="fill: var(--jd-surface)"
+                  />
+                  <path d="M9 18h6" />
+                  <path d="M10 21h4" />
+                </g>
+              </svg>
+            </button>
+          </span>
           <span>{{ item.note }}</span>
           <NuxtLink class="src" :to="`/t/journal/${space}#${item.anchor}`" :aria-label="`Source session, ${item.date}`">{{ item.date }} →</NuxtLink>
         </li>
@@ -144,23 +147,26 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
       <h2 id="learnings-h">Learnings <span class="n">{{ notes.learnings.length }}</span></h2>
       <ul v-if="notes.learnings.length" id="learnings-list" class="notes">
         <li v-for="(item, i) in notes.learnings" v-show="showAllLearnings || i < NOTES_VISIBLE" :key="i">
-          <span class="copy-cell"><span v-if="copyStatus?.key === `learning-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span><button
-            type="button"
-            class="note-copy"
-            :class="{ copied: copiedKey === `learning-${i}` }"
-            :aria-label="`Copy a prompt to place this learning in the docs (from session ${item.session})`"
-            :title="copiedKey === `learning-${i}` ? 'Copied docs prompt' : 'Copy prompt: where should this learning live?'"
-            @click="copyPrompt(learningDocsPrompt(item), `learning-${i}`)"
-          >
-            <!-- An open book: "put this learning in the docs". -->
-            <svg
-              viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          <span class="copy-cell">
+            <span v-if="copyStatus?.key === `learning-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span>
+            <button
+              type="button"
+              class="note-copy"
+              :class="{ copied: copiedKey === `learning-${i}` }"
+              :aria-label="`Copy a prompt to place this learning in the docs (from session ${item.session})`"
+              :title="copiedKey === `learning-${i}` ? 'Copied docs prompt' : 'Copy prompt: where should this learning live?'"
+              @click="copyPrompt(learningDocsPrompt(item), `learning-${i}`)"
             >
-              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
-              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
-            </svg>
-          </button></span>
+              <!-- An open book: "put this learning in the docs". -->
+              <svg
+                viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+              >
+                <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </button>
+          </span>
           <span>{{ item.note }}</span>
           <NuxtLink class="src" :to="`/t/journal/${space}#${item.anchor}`" :aria-label="`Source session, ${item.date}`">{{ item.date }} →</NuxtLink>
         </li>
@@ -228,7 +234,6 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
   margin-block: -0.35rem;
 }
 .jd-prose .src:hover { color: var(--jd-accent); text-decoration: underline; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .copy-cell { position: relative; display: flex; align-self: start; }
 .copy-status {
   position: absolute;

@@ -666,6 +666,23 @@ describe('journal Tenant', async () => {
     })
   })
 
+  // "other (no trigger)" has an empty key, so it needs a URL value of its own (#4583).
+  it('keeps the "other (no trigger)" chip in the URL', async () => {
+    for (const space of ['current', 'archived']) {
+      let found = false
+      await withRendered(`/t/journal/${space}/ideas`, async (page) => {
+        const chip = page.locator('.trigger-chips button', { hasText: 'other (no trigger)' })
+        found = await chip.count() > 0
+        if (!found) return
+        await chip.click()
+        await page.waitForURL(/\?trigger=none$/)
+        await page.goto(page.url(), { waitUntil: 'hydration' })
+        expect(await chip.getAttribute('aria-pressed')).toBe('true')
+      })
+      if (found) return
+    }
+  })
+
   it('says "Copied" or "Couldn\'t copy" beside a copy button and announces it', async () => {
     const cases = [
       { route: '/t/journal/current/ideas', button: '.note-copy', label: '.copy-status' },
@@ -694,6 +711,11 @@ describe('journal Tenant', async () => {
         await page.getByRole('status').filter({ hasText: text }).waitFor()
       }
       await page.evaluate(() => { location.hash = '' })
+      await expect.poll(() => notice(page).textContent()).toBe('')
+      // A router link drops the hash without a `hashchange`.
+      await page.evaluate(() => { location.hash = 'session-swept' })
+      await notice(page).filter({ hasText: 'No session log' }).waitFor()
+      await page.locator('.space-toggle a[aria-current="page"]').click()
       await expect.poll(() => notice(page).textContent()).toBe('')
     })
     if (total <= JOURNAL_SESSIONS_LOADED) return

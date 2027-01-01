@@ -49,7 +49,6 @@ const copyLink = () => copy(`${window.location.origin}${route.path}#${anchor}`)
 
 <style scoped>
 .copy-link { display: flex; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 button {
   display: inline-flex;
   align-items: center;
@@ -78,5 +77,7 @@ button:focus-visible { outline: 2px solid var(--jd-accent); outline-offset: 3px;
   letter-spacing: 0.06em;
   color: var(--jd-accent);
   white-space: nowrap;
+  /* "Couldn't copy" reaches the card's disclosure mark. */
+  background: var(--jd-surface);
 }
 </style>

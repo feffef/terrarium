@@ -251,7 +251,6 @@ details[open] .summary::before { content: '▾'; }
 .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .strip { position: relative; margin-left: 0.2rem; }
 .cells { display: inline-flex; align-items: flex-end; gap: 2px; height: 1.1rem; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .day { position: relative; display: flex; align-items: flex-end; width: 5px; height: 100%; border-bottom: 1px solid var(--jd-line); }
 .day.fix { border-bottom: 2px solid var(--jd-accent); }
 .bar { display: block; width: 100%; background: var(--jd-muted); }
