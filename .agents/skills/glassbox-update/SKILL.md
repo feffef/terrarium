@@ -1,6 +1,6 @@
 ---
 name: glassbox-update
-description: Bring every Glass Box guide page (drafts opt-in) up to date with main, claim-check flagged pages and a daily rotation, list new topics no page teaches and Lessons to split on the memory page, then land it as one self-merging gated PR.
+description: Bring every Glass Box guide page (drafts opt-in) up to date with main, claim-check flagged pages and a daily rotation, list new topics no page teaches and Lessons to shorten on the memory page, then land it as one self-merging gated PR.
 disable-model-invocation: true
 ---
 
@@ -91,18 +91,19 @@ that one commit, never a later fetch.
    every checked page's reports are confirmed or rejected and `update.yml` is
    rewritten.
 6. **Long lessons.** Run `pnpm exec tsx layers/glassbox/page-checks.ts --long`:
-   it prints a `WARNING` for each Lesson over the soft word limit. Give each
-   such Lesson to a fresh sonnet reader (`dispatch-subagents`, at most 8 pages
-   each) to read it whole and propose a split: the new Lessons, each with one
-   concept and a title, and which sections move where. A split is the
-   preferred way under the limit; where the Lesson has no logical split, it
-   proposes what to cut or trim instead. It only proposes.
+   it prints a `WARNING` for each Lesson over the soft word limit. Skip a Lesson
+   already under the memory page's *Waiting for owner decision* for its length.
+   Give each other one to a fresh sonnet reader (`dispatch-subagents`, at most 8
+   pages each) to read it whole and propose how to get it under the limit,
+   following the memory page's soft decision on over-long Lessons (quote it in
+   the brief). A proposed split names the new Lessons, each with one concept and
+   a title, and which sections move where. The reader only proposes.
    Write one bullet per Lesson in the memory page's *Too long* section (add it
    if absent; page title, file, word count, the proposal), replacing the Lesson's
    earlier bullet and deleting the bullets of Lessons no longer warned. Done when
-   *Too long* matches the warnings.
-7. **Check** (writing-pages.md); a length warning not yet under *Too long*
-   goes back to step 6.
+   *Too long* matches the warnings not skipped.
+7. **Check** (writing-pages.md); a length warning that step 6 has not yet
+   handled goes back to it.
 8. **Land.** If nothing changed, `update.yml` included, invoke `close-session`
    and stop. Otherwise follow "Closing a scheduled run's PR" in
    `docs/agents/pr-workflow.md`, one PR titled `glassbox-update: <YYYY-MM-DD>`

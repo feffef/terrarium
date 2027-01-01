@@ -478,14 +478,14 @@ describe('glassboxLengthProblems', () => {
   it('fails a Lesson body over the hard limit, not counting frontmatter, and leaves a walkthrough alone', () => {
     expect(glassboxLengthProblems({ 'web-standards/02.svg.md': lesson(glassboxLessonWords.hard) })).toEqual([])
     expect(glassboxLengthProblems({ 'web-standards/02.svg.md': lesson(glassboxLessonWords.hard + 1) }))
-      .toEqual([`guide/pages/web-standards/02.svg.md: body is ${glassboxLessonWords.hard + 1} words, more than ${glassboxLessonWords.hard}: split the lesson`])
+      .toEqual([`guide/pages/web-standards/02.svg.md: body is ${glassboxLessonWords.hard + 1} words, more than ${glassboxLessonWords.hard}: shorten the lesson`])
     expect(glassboxLengthProblems({ 'walkthroughs/10.story.md': lesson(glassboxLessonWords.hard + 1) })).toEqual([])
   })
 
   it('every guide Lesson is within the hard word limit', () => {
     const dir = join(root, 'layers/glassbox/content/guide/pages')
     const sources = Object.fromEntries(globSync('**/*.md', { cwd: dir }).map((f) => [f, readFileSync(join(dir, f), 'utf8')]))
-    expect(glassboxLengthProblems(sources).filter((p) => p.includes('split the lesson'))).toEqual([])
+    expect(glassboxLengthProblems(sources).filter((p) => p.includes('shorten the lesson'))).toEqual([])
   })
 })
 

@@ -287,7 +287,7 @@ function nextProblems(prose: string, lesson: boolean): string[] {
 // Caps keep each `title` and `description` short wherever pages are listed (writing-pages.md, Pin).
 const lengths = { lesson: { title: 28, description: 120 }, walkthrough: { title: 36, description: 140 } }
 const lessonTitleWords = 4
-// A Lesson's body, frontmatter left out (GLOSSARY.md, Lesson): over `hard` fails the tests, over `soft` asks glassbox-update for a split proposal.
+// A Lesson's body, frontmatter left out (GLOSSARY.md, Lesson): over `hard` fails the tests, over `soft` asks glassbox-update for a proposal to shorten it.
 export const glassboxLessonWords = { soft: 1700, hard: 2000 }
 const rawWords = (text: string) => text.split(/\s+/).filter(Boolean).length
 export const bodyWords = (source: string) => rawWords(splitFrontmatter(source).body)
@@ -298,7 +298,7 @@ function lengthProblems(route: string, frontmatter: Record<string, unknown>, bod
   const titleWords = rawWords(String(frontmatter.title ?? ''))
   const wordProblems = [
     ...(glassboxSubjectOf(route) && titleWords > lessonTitleWords ? [`title "${frontmatter.title}" is ${titleWords} words, more than ${lessonTitleWords}`] : []),
-    ...(glassboxSubjectOf(route) && bodyWordCount > glassboxLessonWords.hard ? [`body is ${bodyWordCount} words, more than ${glassboxLessonWords.hard}: split the lesson`] : []),
+    ...(glassboxSubjectOf(route) && bodyWordCount > glassboxLessonWords.hard ? [`body is ${bodyWordCount} words, more than ${glassboxLessonWords.hard}: shorten the lesson`] : []),
   ]
   const missing = frontmatter.teaches === undefined ? ['no teaches'] : []
   return [...wordProblems, ...missing, ...(['title', 'description'] as const).flatMap((field) => {
@@ -472,7 +472,7 @@ export function glassboxLongLessons(sources: Record<string, string>): { file: st
     .sort((a, b) => b.words - a.words || a.file.localeCompare(b.file))
 }
 
-export const glassboxLongText = ({ words }: { words: number }) => `${words} words, over the soft limit of ${glassboxLessonWords.soft} (hard limit ${glassboxLessonWords.hard}): propose a split, or a cut where none is logical`
+export const glassboxLongText = ({ words }: { words: number }) => `${words} words, over the soft limit of ${glassboxLessonWords.soft} (hard limit ${glassboxLessonWords.hard}): propose how to shorten it`
 
 export function glassboxLongWarnings(sources: Record<string, string>): string[] {
   return glassboxLongLessons(sources).map((l) => `WARNING guide/pages/${l.file}: ${glassboxLongText(l)}`)
