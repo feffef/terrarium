@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzePnn9TsGRde3pkiPy7
 startedAt: 2027-01-01T13:08:49Z
-endedAt: 2027-01-01T13:22:24Z
+endedAt: 2027-01-01T13:26:36Z
 kind: autonomous
 goal: Scheduled Prune Trial run
-status: in-review
-outcome: glassbox-curate trial held; issue-tracker doc rewritten plainly in PR 4603, awaiting CI
+status: completed
+outcome: glassbox-curate trial held; issue-tracker doc rewritten plainly and merged in PR 4603
 summary: "Agent-initiated scheduled run. The glassbox-curate trial was judged held: no major or blocker damage traces to the cut. A search subagent found no failed rule with clearly 200 removable words, so docs/agents/issue-tracker.md was rewritten plainly as the new trial. The first rewrite weakened several rules; two review rounds restored them, and a second Sonnet probe ran on the final head."
 prs:
   - "4603"
@@ -74,16 +74,19 @@ frictions:
   - description: Rewrote issue-tracker.md before reading ADR-0027 and the other ADRs it names; hooks asked only after the write.
     solution: prune-trial section 3 could say to read ADR-0027 before writing the cut.
     severity: nit
-durationSec: 815
+durationSec: 1067
 models:
-  claude-sonnet-5-6: 90
+  claude-sonnet-5-6: 105
 toolCounts:
-  Bash: 30
+  Bash: 35
   Read: 9
   Agent: 7
   Write: 4
-  Skill: 4
+  Skill: 5
   mcp__claude-code-remote__subscribe_pr_activity: 1
+  ReadNotifications: 1
+  mcp__claude-code-remote__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - docs/agents/issue-tracker.md
   - .agents/prune-trials/2027-01-01-issue-tracker.yml
@@ -391,43 +394,43 @@ subagents:
     durationSec: 182
     toolCalls: 29
     modelCalls: 12
-    tokenShare: 22
+    tokenShare: 20.3
   - task: Probe rewritten issue tracker doc
     model: sonnet
     durationSec: 23
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.5
+    tokenShare: 2.3
   - task: Standards review of prune diff
     model: sonnet
     durationSec: 38
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 5.7
+    tokenShare: 5.3
   - task: Spec review of prune diff
     model: sonnet
     durationSec: 93
     toolCalls: 14
     modelCalls: 8
-    tokenShare: 8
+    tokenShare: 7.4
   - task: Standards re-review of restored rules
     model: sonnet
     durationSec: 26
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 5.7
+    tokenShare: 5.3
   - task: Spec re-review of restored rules
     model: sonnet
     durationSec: 26
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.9
+    tokenShare: 2.6
   - task: Re-probe final tracker doc
     model: sonnet
     durationSec: 13
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 2.4
+    tokenShare: 2.3
 gitBranch: claude/practical-rubin-kt0fw6
 entrypoint: remote_trigger
 cliVersion: 2.1.358
