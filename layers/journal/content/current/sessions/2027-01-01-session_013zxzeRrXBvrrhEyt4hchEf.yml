@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRrXBvrrhEyt4hchEf
 startedAt: 2027-01-01T04:02:38Z
-endedAt: 2027-01-01T04:22:09Z
+endedAt: 2027-01-01T08:16:18Z
 kind: autonomous
 goal: Daily audit of the Platform's docs
-status: in-review
-outcome: Doc fixes merged; PR 4595 with rule and ADR wording fixes waits for a human merge
-summary: "Scheduled audit-docs run, agent-initiated throughout. Three reviewers and two fact-checkers; verdicts: 15 CONFIRMED, 3 CONFIRMED-BUT, 2 WRONG, plus one real ambiguity no source settles (filed as #4593) and one ADR fact confirmed on a later check and left to #4565. The sweep, PR 4594, is merged. PR 4595 holds the three ADR and rule wording fixes and waits for a human merge."
+status: completed
+outcome: Both doc-fix PRs merged, 4594 by the audit and 4595 by a human
+summary: "Scheduled audit-docs run, agent-initiated throughout. Three reviewers and two fact-checkers; verdicts: 15 CONFIRMED, 3 CONFIRMED-BUT, 2 WRONG, plus one real ambiguity no source settles (filed as #4593) and one ADR fact confirmed on a later check and left to #4565. The sweep, PR 4594, was merged by the run. PR 4595, with three ADR and rule wording fixes, has since been merged."
 prs:
   - "4594"
   - "4595"
@@ -170,19 +170,25 @@ frictions:
   - description: Provenance guard refused a gh api call whose body file was written in the same command.
     solution: Write the body file first, as github-integration.md says.
     severity: nit
-durationSec: 1172
+  - description: Chained git add with commit, and fetch with checkout -B, against git-conventions' one-command-per-call rule; nothing went wrong.
+    solution: Run each state-changing git command alone, as git-conventions.md says.
+    severity: nit
+  - description: Paraphrased code-review's smell baseline in the Standards reviewer briefs instead of pasting it in full, as the Skill requires.
+    solution: Paste the baseline block, or have the Skill give it as a file a brief can point to.
+    severity: minor
+durationSec: 15220
 models:
-  claude-sonnet-5-6: 129
+  claude-sonnet-5-6: 150
 toolCounts:
   Read: 5
-  Skill: 7
-  Bash: 47
+  Skill: 8
+  Bash: 50
   Agent: 9
   SendMessage: 2
   ToolSearch: 1
   mcp__github__subscribe_pr_activity: 2
-  ReadNotifications: 1
-  mcp__Claude_Code_Remote__send_later: 1
+  ReadNotifications: 6
+  mcp__Claude_Code_Remote__send_later: 2
   PushNotification: 1
 filesEdited:
   - .claude/rules/adr-0003.md
@@ -757,55 +763,55 @@ subagents:
     durationSec: 95
     toolCalls: 21
     modelCalls: 10
-    tokenShare: 7.4
+    tokenShare: 6.3
   - type: general-purpose
     task: "Audit docs: single-home lens"
     durationSec: 167
     toolCalls: 36
     modelCalls: 13
-    tokenShare: 11.1
+    tokenShare: 9.5
   - type: general-purpose
     task: "Audit docs: coherence lens"
     durationSec: 206
     toolCalls: 43
     modelCalls: 16
-    tokenShare: 16.7
+    tokenShare: 14.1
   - type: general-purpose
     task: Fact-check audit findings A and B
     durationSec: 122
     toolCalls: 19
     modelCalls: 10
-    tokenShare: 6
+    tokenShare: 5.1
   - type: general-purpose
     task: Fact-check audit findings C
     durationSec: 190
     toolCalls: 34
     modelCalls: 25
-    tokenShare: 12.2
+    tokenShare: 10.4
   - type: general-purpose
     task: Standards review of sweep diff
     durationSec: 67
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 4.1
+    tokenShare: 3.5
   - type: general-purpose
     task: Spec review of sweep diff
     durationSec: 44
     toolCalls: 4
     modelCalls: 3
-    tokenShare: 3
+    tokenShare: 2.5
   - type: general-purpose
     task: Standards review of escalation diff
     durationSec: 581
     toolCalls: 6
     modelCalls: 6
-    tokenShare: 4.1
+    tokenShare: 3.5
   - type: general-purpose
     task: Spec review of escalation diff
     durationSec: 572
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 2.9
+    tokenShare: 2.4
 gitBranch: claude/festive-mayer-63hz3f
 entrypoint: remote_trigger
 cliVersion: 2.1.358
