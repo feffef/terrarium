@@ -7,7 +7,7 @@ This doc is ours: don't re-sync it with the installed setup Skill's template
 
 ## Filing an issue
 
-Verified reference material goes in `docs/research/`. An unbuilt idea, proposal
+Verified, primary-source reference material goes in `docs/research/`. An unbuilt idea, proposal
 or open question is an issue: a spec (below) if it splits into several user
 stories with their own sub-issues, else a plain issue. Labels:
 [`triage-labels.md`](./triage-labels.md).
@@ -55,7 +55,8 @@ as issues.
   keeping those whose `author_association` is in `PUBLIC_ASSOCIATIONS`
   (`scripts/lib/author-trust.ts`; ADR-0020 says what follows).
 - **The `trusted` label** is added automatically to same-repo PRs from OWNER,
-  MEMBER or COLLABORATOR authors. There is no `public` label, and fork PRs stay
+  MEMBER or COLLABORATOR authors
+  (`.github/workflows/pr-authorassociation-label.yml`). There is no `public` label, and fork PRs stay
   unlabeled, so judge Public by `author_association`.
 - Issues and PRs share one number space.
   `gh api repos/{owner}/{repo}/issues/<n> --jq .pull_request` prints something
