@@ -1,0 +1,158 @@
+schemaVersion: 1
+session: session_013zxzeNxWWVpK2DWjVouQDe
+startedAt: 2027-01-01T17:05:39Z
+endedAt: 2027-01-01T17:09:18Z
+kind: autonomous
+goal: Weekly-window harvest of ideas and learnings into Seedlings
+status: completed
+outcome: No Seedling filed and no comment posted; nothing cleared the bar
+summary: |
+  Scheduled harvest Routine, no human prompt; all work agent-initiated under the harvest Skill.
+  Extracted 134 entries (118 ideas, 16 learnings) and put every one in 27 clusters. No Seedling was
+  filed and no comment posted. The "1 passed (1 then refuted)" below is the 2026-12-31 run's refuter
+  verdict on Output per Routine, carried over; no subagent ran today. Today's new entries were the Midden
+  visitor ideas, dropped on worth after reading the landing, four reports and five finds, and the e2e
+  absence-check learning and ideas, which an existing Ledger entry owns. Older worth drops rest on the
+  2026-12-31 run's verdicts. Retro: no candidate was sent to a refuter, none refuted, none filed. The one
+  candidate, that past drop lists name clusters and not entries, is held by the open Ledger entries
+  harvest-list-read-cost and harvest-dropped-cluster-evidence-cost.
+
+  check-clusters: ok
+  clusters: 27 checked, 1 passed (1 then refuted), 27 dropped in all
+  - Absence checks in e2e tests that match serialized payload: dropped ledger
+  - Midden never-activated grade wording: dropped worth
+  - Midden wording slips: dropped worth
+  - Midden random find: dropped worth
+  - Midden highlight on the arrived-at find: dropped worth
+  - Midden owner quotes and corrections lists: dropped worth
+  - Midden Latest finds label: dropped worth
+  - Midden field-words key: dropped worth
+  - Guest story skipped on a mention: dropped unfiled
+  - Guest-build skip comment and negation: dropped worth
+  - Blog one-visit ideas: dropped worth
+  - Blog thread previews: dropped unrejected
+  - Blog stories ranking line: dropped worth
+  - Dependabot comment filter: dropped ledger
+  - Glass Box split run reading: dropped ledger
+  - Ask before a new Lesson: dropped unfiled
+  - New process checks and records: dropped simplifying
+  - Older workflow ideas: dropped worth
+  - Rendering learnings: dropped worth
+  - One-session tool and visit learnings: dropped worth
+  - Journal one-visit ideas: dropped worth
+  - Output per Routine: dropped refuter
+  - Journal story card date: dropped worth
+  - Atlas one-visit ideas: dropped worth
+  - Home page one-visit ideas: dropped worth
+  - Glass Box one-visit ideas: dropped worth
+  - Tinkerfund one-visit ideas: dropped worth
+prs: []
+docsRead:
+  - path: .agents/skills/harvest/body-template.md
+    reason: (no reason given)
+  - path: layers/midden/GLOSSARY.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: .agents/skills/retro/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: harvest
+    reason: the scheduled run itself
+  - name: retro
+    reason: harvest step 6, read from its file
+  - name: writing-for-agents
+    reason: retro step 1
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+frictions:
+  - description: Ran gh api issue reads before reading docs/agents/github-integration.md, which CLAUDE.md requires first; the calls were right.
+    solution: Read the doc at the start of a harvest, before the first tracker call.
+    severity: nit
+  - description: Ran git fetch and git log before reading docs/agents/git-conventions.md, which CLAUDE.md requires first; the calls were right.
+    solution: Read the doc when harvest step 3 names the fetch.
+    severity: nit
+  - description: The run read the whole 134-entry list and the digest, then hand-mapped entries to past drop lines, and filed nothing.
+    solution: Past drop lines name clusters, not entry keys; extract could omit entries an earlier run already dropped on worth or refuter.
+    severity: moderate
+  - description: check-clusters counted an earlier run's refuter drop as '1 passed (1 then refuted)', though this run refuted nothing.
+    solution: Count refuter verdicts carried from earlier runs apart from this run's.
+    severity: nit
+durationSec: 218
+models:
+  claude-sonnet-5-6: 32
+toolCounts:
+  Bash: 12
+  Read: 5
+  Skill: 3
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/github-integration.md
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/tenant-layers.md
+        via: hint
+      - rule: .claude/rules/ui-verification.md
+        via: hint
+      - rule: .claude/rules/mdc-when-to-use.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+    reported:
+      - path: .claude/rules/adr-0009.md
+        value: steered
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: harvest states what it may change"
+      - path: .claude/rules/adr-0004.md
+        value: unrelated
+      - path: .claude/rules/adr-0017.md
+        value: unrelated
+      - path: .claude/rules/adr-0005.md
+        value: unrelated
+      - path: .claude/rules/adr-0027.md
+        value: duplicate
+        why: "skill: harvest names trial-territory"
+      - path: .claude/rules/glossary-terms.md
+        value: unrelated
+      - path: .claude/rules/tenant-glossary.md
+        value: in-scope
+      - path: .claude/rules/tenant-layers.md
+        value: unrelated
+      - path: .claude/rules/ui-verification.md
+        value: unrelated
+      - path: .claude/rules/mdc-when-to-use.md
+        value: unrelated
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .agents/skills/harvest/body-template.md
+gitBranch: claude/eager-cerf-ixbxbu
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: harvest
+landedBy: Stop
