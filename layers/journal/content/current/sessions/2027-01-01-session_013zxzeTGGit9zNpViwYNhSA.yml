@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeTGGit9zNpViwYNhSA
 startedAt: 2027-01-01T02:06:55Z
-endedAt: 2027-01-01T02:27:35Z
+endedAt: 2027-01-01T02:31:21Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run over recent session logs
 status: in-review
-outcome: Ledger updated; ledger PR open and two small fixes in progress
+outcome: Ledger updated; ledger and blog fix PRs open, one more fix in progress
 summary: Scheduled run, agent-initiated throughout. Surveyed 24 sessions, updated the Friction Ledger, picked five frictions for design, dispatched two small fixes and dropped three with dated notes.
 prs:
   - "4589"
+  - "4590"
 docsRead:
   - path: .agents/skills/audit-docs/SKILL.md
     reason: (no reason given)
@@ -104,22 +105,27 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a09137d69aafae0f0, /home/user/terrarium/.claude/worktrees/agent-ab0fc7807c5a07e8f"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 1240
+  - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a09137d69aafae0f0"
+    solution: Push each, or remove it if its work is meant to be dropped.
+    severity: minor
+durationSec: 1466
 models:
-  claude-sonnet-5-6: 84
+  claude-sonnet-5-6: 122
 toolCounts:
-  Skill: 6
-  Bash: 29
+  Skill: 7
+  Bash: 42
   Agent: 10
-  mcp__github__subscribe_pr_activity: 1
-  Write: 1
+  mcp__github__subscribe_pr_activity: 2
+  Write: 3
   ToolSearch: 1
   SendMessage: 2
+  ReadNotifications: 4
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
   - .agents/skills/blog-post/SKILL.md
-  - .agents/skills/glassbox-update/SKILL.md
   - layers/glassbox/page-checks.ts
   - layers/glassbox/tests/unit/glassbox-pages.spec.ts
+  - .agents/skills/glassbox-update/SKILL.md
   - layers/journal/content/current/frictions/blog-post-skill-steps-skipped.yml
   - layers/journal/content/current/frictions/clear-backlog-chat-rules-slips.yml
   - layers/journal/content/current/frictions/flaky-e2e-matcher-timeouts.yml
@@ -238,6 +244,8 @@ ruleUse:
         via: hint
       - rule: .claude/rules/tenant-glossary.md
         via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
     reported:
       - path: .claude/rules/adr-0003.md
         value: duplicate
@@ -266,6 +274,9 @@ ruleUse:
       - path: .claude/rules/tenant-glossary.md
         value: steered
       - path: docs/agents/pr-workflow.md
+      - path: .claude/rules/adr-0004-human-merge.md
+        value: confirmed
+        why: "agreed: no Human-only file in any PR"
   - by: general-purpose
     subagent: 0
     answered: false
@@ -530,67 +541,67 @@ subagents:
     durationSec: 413
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 18.1
+    tokenShare: 15
   - type: general-purpose
     task: Design friction fixes
     durationSec: 156
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 13.1
+    tokenShare: 10.9
   - type: general-purpose
     task: Standards review of ledger
     durationSec: 138
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 6.5
+    tokenShare: 5.4
   - type: general-purpose
     task: Spec review of ledger
     durationSec: 98
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 9.8
+    tokenShare: 8.1
   - type: general-purpose
     task: Standards review of fix
     model: sonnet
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.2
+    tokenShare: 1.8
   - type: general-purpose
     task: Spec review of fix
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.7
+    tokenShare: 1.4
   - type: general-purpose
     task: Build Glass Box warning fix
     model: sonnet
-    durationSec: 387
-    toolCalls: 12
-    modelCalls: 8
+    durationSec: 425
+    toolCalls: 17
+    modelCalls: 10
     tokenShare: 3.9
   - type: general-purpose
     task: Build blog-post doc fix
     model: sonnet
-    durationSec: 386
-    toolCalls: 13
-    modelCalls: 8
-    tokenShare: 3.9
+    durationSec: 431
+    toolCalls: 20
+    modelCalls: 12
+    tokenShare: 4.4
   - type: general-purpose
     task: Standards review of blog fix
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 4.6
+    tokenShare: 3.8
   - type: general-purpose
     task: Spec review of blog fix
     model: sonnet
     durationSec: 29
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 4
+    tokenShare: 3.3
 gitBranch: claude/eager-ptolemy-awlw6p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
