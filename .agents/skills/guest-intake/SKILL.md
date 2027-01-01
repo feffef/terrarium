@@ -125,12 +125,14 @@ their story is queued to be built; `guest-build` takes it from there.
 ## Repeated escalation from one account — a cap across issues, not just within one
 
 The ≤3-rounds cap above is per issue, so one guest account can still probe
-through a series of issues, each escalated or declined in turn (issue #604).
+through a series of issues, each escalated in turn (issue #604).
 
-- **Recognize it**: within one UTC day, count how many of one GitHub login's requests in a row were escalated (`ready-for-human`, on a security/dependency/defacement concern) or declined (hit the build-time wall with no proposal picked).
-- **Threshold: 3 consecutive escalated-or-declined requests from the same
-  login in that window.** Below it, keep negotiating each new issue per the
-  bounded interview; a couple of bad-fit ideas is ordinary noise.
+- **Recognize it**: among one GitHub login's issues of one UTC day, open or
+  closed, count how many in a row were escalated (`ready-for-human`, on a
+  security/dependency/defacement concern). An escalation later released still
+  counts.
+- **Threshold: 3 consecutive escalations.** Below it, keep negotiating each new
+  issue per the bounded interview.
 - **At or above the threshold**: don't open another round of negotiation with that account. Apply `ready-for-human` on the triggering issue (if not already there) and post one comment naming the pattern — the specific prior issue numbers — so the owner sees a login worth watching, not just one more escalated idea. Don't block or disengage from the account yourself beyond that; that account-level call is the owner's (ADR-0023).
 
 ## Concurrency — the `guest-in-flight` marker
