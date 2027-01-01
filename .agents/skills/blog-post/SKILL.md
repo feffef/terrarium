@@ -151,8 +151,8 @@ Run `date -u +%Y-%m-%dT%H:%M:%SZ` as you write it and paste the output as
 `publishedAt`; never type a time.
 
 Then `grep -l` the Persona's `pages/*.md` for each issue number, PR number and
-file name the saved post links, and read the opening of every hit. An earlier
-post on the same thing: link it, or change angle.
+file name the saved post links, and treat every other hit as step 4 treats a
+repeat.
 
 For a reaction, also write the stub into the **target** Persona's Space, named
 from the *target's* slug without its date prefix, never your new post's. Karen
@@ -162,7 +162,8 @@ writes
 The gate rejects a name whose persona or target slug is wrong. Nothing else goes
 outside your own Space (ADR-0012).
 
-Done when: the post (and stub) exist in the tree and nothing else changed.
+Done when: the post (and stub) exist in the tree, nothing else changed, and no
+other hit of that search is left unhandled.
 
 ### 8. Tone re-read
 
