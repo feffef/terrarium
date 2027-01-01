@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeQKf2AbRRd29TfQBck
 startedAt: 2027-01-01T08:46:04Z
-endedAt: 2027-01-01T09:06:52Z
+endedAt: 2027-01-01T09:12:16Z
 kind: autonomous
 goal: Clear gaps in the Glass Box guide's backlog
-status: in-review
-outcome: Colour contrast lesson now teaches that links need more than colour; PR 4598 open
+status: partial
+outcome: Link-colour gap merged as PR 4598; a second gap is still being written
 summary: Scheduled glassbox-curate run. Taught WCAG 1.4.1 (a link in running text needs more than colour) in the Colour contrast lesson, cutting detail to stay at the soft word limit, and opened PR 4598. A browser check showed the Midden's dig-report links are marked by colour alone; filed as issue 4597 (agent-initiated). No work here was human-instructed beyond the routine itself.
 prs:
   - "4598"
@@ -60,6 +60,8 @@ docsRead:
     reason: (no reason given)
   - path: layers/midden/GLOSSARY.md
     reason: (no reason given)
+  - path: docs/agents/verifying-ui-changes.md
+    reason: (no reason given)
 skillsUsed:
   - name: dispatch-subagents
     reason: (no reason given)
@@ -84,16 +86,16 @@ frictions:
   - description: Code review found the run entry did not name the cut facts and pagesRead lacked a page a rewritten sentence described.
     solution: Name each cut fact and read linked pages before completing the run entry.
     severity: minor
-durationSec: 1248
+durationSec: 1572
 models:
-  claude-sonnet-5-6: 141
+  claude-sonnet-5-6: 166
 toolCounts:
-  Bash: 34
+  Bash: 42
   Read: 22
-  Write: 3
-  Skill: 4
+  Write: 5
+  Skill: 5
   Agent: 8
-  ReadNotifications: 9
+  ReadNotifications: 12
   ScheduleWakeup: 1
   SendMessage: 3
   mcp__claude-code-remote__subscribe_pr_activity: 1
@@ -111,6 +113,7 @@ docsReadBySubagents:
   - .agents/skills/glassbox-curate/SKILL.md
   - layers/tinkerfund/GLOSSARY.md
   - layers/midden/GLOSSARY.md
+  - docs/agents/verifying-ui-changes.md
 ruleUse:
   - by: main
     answered: true
@@ -202,6 +205,10 @@ ruleUse:
       - path: docs/agents/pr-workflow.md
       - path: docs/agents/issue-tracker.md
       - path: docs/agents/triage-labels.md
+      - path: .claude/rules/adr-0006.md
+        value: unrelated
+      - path: .claude/rules/adr-0016.md
+        value: unrelated
   - by: general-purpose
     subagent: 0
     answered: false
@@ -401,6 +408,10 @@ ruleUse:
         via: hint
       - rule: .claude/rules/glassbox-content.md
         via: hint
+      - rule: .claude/rules/adr-0012.md
+        via: hint
+      - rule: .claude/rules/adr-0025.md
+        via: hint
     reported: []
 subagents:
   - type: general-purpose
@@ -409,54 +420,54 @@ subagents:
     durationSec: 10
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: "Writer: link cue in Colour contrast"
     model: opus
     durationSec: 647
     toolCalls: 26
     modelCalls: 16
-    tokenShare: 14.5
+    tokenShare: 12.3
   - type: general-purpose
     task: Claim check Colour contrast diff
     model: sonnet
     durationSec: 534
     toolCalls: 22
     modelCalls: 17
-    tokenShare: 7.7
+    tokenShare: 6.6
   - type: general-purpose
     task: Fresh re-read of Colour contrast
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.6
+    tokenShare: 1.4
   - type: general-purpose
     task: Standards review
     durationSec: 26
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 2.5
+    tokenShare: 2.2
   - type: general-purpose
     task: Spec review
     durationSec: 45
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 4.3
+    tokenShare: 3.7
   - type: general-purpose
     task: "Fresh reader: Focus management"
     model: sonnet
     durationSec: 6
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.7
+    tokenShare: 1.5
   - type: general-purpose
     task: "Writer: focus with scroll jumps"
     model: opus
-    durationSec: 6
-    toolCalls: 3
-    modelCalls: 1
-    tokenShare: 1.3
+    durationSec: 321
+    toolCalls: 19
+    modelCalls: 11
+    tokenShare: 5.8
 gitBranch: claude/compassionate-bardeen-n3ke4f
 entrypoint: remote_trigger
 cliVersion: 2.1.358
