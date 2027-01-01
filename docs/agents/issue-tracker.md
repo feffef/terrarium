@@ -32,7 +32,7 @@ the owner about whatever it can't settle.
 - **Several issues pinned to one branch the caller set:** flag it upfront and ask
   whether they may have separate branches, unless the Skill that started the
   session settles it. Don't put unrelated issues in one PR and wait for an
-  objection.
+  objection after the push.
 
 ## Specs
 
@@ -78,7 +78,7 @@ Used by `/wayfinder`. The **map** is one issue; its **children** are tickets.
 
 - **Map:** an issue labelled `wayfinder:map` with a Notes / Decisions-so-far / Fog
   body.
-- **Child ticket:** a GitHub sub-issue of the map, or, where sub-issues are off, a
+- **Child ticket:** a sub-issue of the map (added as under Specs), or, where sub-issues are off, a
   task-list entry in the map plus `Part of #<map>` atop the child. Label it
   `wayfinder:<type>` (`research`, `prototype`, `grilling` or `task`). Claiming it
   assigns it to the driving dev.
