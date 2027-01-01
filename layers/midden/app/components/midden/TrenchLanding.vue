@@ -323,7 +323,6 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 }
 .midden-sites__body { min-width: 0; }
 .midden-sites__title {
-  display: block;
   margin: 0;
   font-size: 1.24rem;
   font-weight: 500;
@@ -362,7 +361,7 @@ useHead({ title: props.front ? 'The Midden' : 'The Trench · The Midden' })
 .midden-latest__item:last-child { border-bottom: 1px solid var(--midden-rule); }
 .midden-latest__link { display: block; padding-top: 0.9rem; color: inherit; }
 .midden-latest__hook { margin: 0.4rem 0 0; color: var(--midden-muted); }
-.midden-latest__title { display: block; margin: 0; font-size: 1.08rem; font-weight: normal; color: var(--midden-accent); }
+.midden-latest__title { margin: 0; font-size: 1.08rem; font-weight: normal; color: var(--midden-accent); }
 .midden-latest__meta { display: block; margin-top: 0.25rem; color: var(--midden-faint); }
 .midden-latest__link:hover .midden-latest__title { color: var(--midden-accent-2); }
 
