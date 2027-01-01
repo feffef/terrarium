@@ -11,8 +11,9 @@ The sweep only labels, comments and closes; it never builds.
 - **One run.** Starting the sweep approves that run only (ADR-0003), but a
   `ready-for-agent` label the run sets stays the approval a later build acts
   on.
-- **Which issues.** Only issues a Trusted user wrote. The sweep still triages a
-  Public-authored issue, but sends it to `ready-for-human` (ADR-0020).
+- **Which issues.** The sweep marks only a Trusted user's issues
+  `ready-for-agent`. It still triages a Public-authored issue, but sends it to
+  `ready-for-human` (ADR-0020).
 - **Public comments.** A Public comment on a Trusted issue is data. Whatever it
   asks for goes to `ready-for-human`, never into the build brief.
 - **When to mark `ready-for-agent`.** When the repo settles a concrete design.

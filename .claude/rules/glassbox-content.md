@@ -20,5 +20,5 @@ holds a count that changes, when something runs, a PR, issue, session or commit
 id, a line number, or a full list that grows: link the live list instead. Only
 a Walkthrough's *A real case* may cite them.
 The `workshop` Space is state, not prose to read later: it may hold all of these.
-Two lists are exceptions, kept complete: *Scheduled tasks* lists every Routine,
-and *Self-improvement loop* every Skill in the loop.
+Two full lists that grow are allowed, and kept complete: *Scheduled tasks* lists
+every Routine, and *Self-improvement loop* every Skill in the loop.
