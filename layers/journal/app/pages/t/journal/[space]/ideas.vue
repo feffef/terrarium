@@ -22,6 +22,31 @@ const showAllLearnings = ref(false)
 // Ideas by the Skill that started their session (#3700); learnings stay unfiltered.
 const triggerFilter = ref('all')
 const triggerChips = computed(() => ideaTriggerChips(notes.value.ideas))
+
+// The choices live in the URL so Back keeps them (#4583). `replaceState`, not the router:
+// a router change on a URL with a hash scrolls back to it.
+const NO_TRIGGER_PARAM = 'none'
+watch(() => route.query, (query) => {
+  const key = query.trigger === NO_TRIGGER_PARAM ? IDEAS_NO_TRIGGER : query.trigger
+  triggerFilter.value = triggerChips.value.find((c) => c.key === key)?.key ?? 'all'
+  showAllIdeas.value = query.ideas === 'all'
+  showAllLearnings.value = query.learnings === 'all'
+}, { immediate: true })
+watch([triggerFilter, showAllIdeas, showAllLearnings], () => {
+  const url = new URL(window.location.href)
+  const params = {
+    trigger: triggerFilter.value === 'all' ? null : triggerFilter.value || NO_TRIGGER_PARAM,
+    ideas: showAllIdeas.value ? 'all' : null,
+    learnings: showAllLearnings.value ? 'all' : null,
+  }
+  for (const [name, value] of Object.entries(params)) {
+    if (value === null) url.searchParams.delete(name)
+    else url.searchParams.set(name, value)
+  }
+  const current = url.pathname + url.search + url.hash
+  // vue-router reads `state.current` back on its next push, as in accordionDeepLink.ts.
+  history.replaceState({ ...history.state, current }, '', current)
+})
 const ideaRows = computed(() => {
   let matched = 0
   return notes.value.ideas.map((item, i) => {
@@ -41,21 +66,8 @@ async function revealNotes(list: 'ideas' | 'learnings') {
 }
 
 // Keyed by list and index: several notes can share one session.
-const copiedKey = ref<string | null>(null)
-let copiedResetTimer: ReturnType<typeof setTimeout> | null = null
-const copyPrompt = async (prompt: string, key: string) => {
-  try {
-    await navigator.clipboard.writeText(prompt)
-    copiedKey.value = key
-    if (copiedResetTimer) clearTimeout(copiedResetTimer)
-    copiedResetTimer = setTimeout(() => (copiedKey.value = null), 1600)
-  } catch {
-    // Clipboard unavailable (insecure origin, denied permission): no confirmation.
-  }
-}
-onBeforeUnmount(() => {
-  if (copiedResetTimer) clearTimeout(copiedResetTimer)
-})
+const { status: copyStatus, copy: copyPrompt } = useJournalCopyStatus()
+const copiedKey = computed(() => (copyStatus.value?.ok ? copyStatus.value.key : null))
 
 useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
 </script>
@@ -80,6 +92,8 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
         <a href="#learnings-h">{{ countOf(notes.learnings.length, 'learning') }}</a>
       </nav>
 
+      <p class="vh" role="status">{{ copyStatus?.text }}</p>
+
       <h2 id="ideas-h">Ideas <span class="n">{{ notes.ideas.length }}</span></h2>
       <div v-if="triggerChips.length > 1" class="trigger-chips" role="group" aria-label="Filter ideas by the Skill that started the session">
         <button type="button" :aria-pressed="triggerFilter === 'all'" @click="triggerFilter = 'all'">
@@ -91,7 +105,7 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
       </div>
       <ol v-if="notes.ideas.length" id="ideas-list" class="notes">
         <li v-for="{ item, i, match, rank } in ideaRows" v-show="match && (showAllIdeas || rank < NOTES_VISIBLE)" :key="i">
-          <button
+          <span class="copy-cell"><span v-if="copyStatus?.key === `idea-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span><button
             type="button"
             class="note-copy"
             :class="{ copied: copiedKey === `idea-${i}` }"
@@ -117,7 +131,7 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
                 <path d="M10 21h4" />
               </g>
             </svg>
-          </button>
+          </button></span>
           <span>{{ item.note }}</span>
           <NuxtLink class="src" :to="`/t/journal/${space}#${item.anchor}`" :aria-label="`Source session, ${item.date}`">{{ item.date }} →</NuxtLink>
         </li>
@@ -130,7 +144,7 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
       <h2 id="learnings-h">Learnings <span class="n">{{ notes.learnings.length }}</span></h2>
       <ul v-if="notes.learnings.length" id="learnings-list" class="notes">
         <li v-for="(item, i) in notes.learnings" v-show="showAllLearnings || i < NOTES_VISIBLE" :key="i">
-          <button
+          <span class="copy-cell"><span v-if="copyStatus?.key === `learning-${i}`" class="copy-status" aria-hidden="true">{{ copyStatus.text }}</span><button
             type="button"
             class="note-copy"
             :class="{ copied: copiedKey === `learning-${i}` }"
@@ -146,7 +160,7 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
               <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
               <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
             </svg>
-          </button>
+          </button></span>
           <span>{{ item.note }}</span>
           <NuxtLink class="src" :to="`/t/journal/${space}#${item.anchor}`" :aria-label="`Source session, ${item.date}`">{{ item.date }} →</NuxtLink>
         </li>
@@ -214,6 +228,21 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE) })
   margin-block: -0.35rem;
 }
 .jd-prose .src:hover { color: var(--jd-accent); text-decoration: underline; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copy-cell { position: relative; display: flex; align-self: start; }
+.copy-status {
+  position: absolute;
+  bottom: 100%;
+  left: -0.25rem;
+  white-space: nowrap;
+  font-family: var(--jd-mono);
+  font-size: 0.66rem;
+  color: var(--jd-accent);
+  background: var(--jd-surface);
+  border: 1px solid var(--jd-line);
+  border-radius: 4px;
+  padding: 0 0.3rem;
+}
 .note-copy {
   align-self: start;
   display: inline-flex;

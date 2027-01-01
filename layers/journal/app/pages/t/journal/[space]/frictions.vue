@@ -78,9 +78,7 @@ const sections = computed(() => [
 const SECTION_LIMIT = 10
 const expanded = ref(new Set<string>())
 const expand = (id: string) => (expanded.value = new Set(expanded.value).add(id))
-function shownEntries<T>(sec: { id: string; entries: T[] }): T[] {
-  return expanded.value.has(sec.id) ? sec.entries : sec.entries.slice(0, SECTION_LIMIT)
-}
+const isShown = (id: string, index: number) => expanded.value.has(id) || index < SECTION_LIMIT
 // A link to a hidden cluster (`#cluster-<name>`) opens its section, then scrolls to it.
 onMounted(async () => {
   const target = route.hash.slice(1)
@@ -122,8 +120,9 @@ useSeoMeta({ title: () => journalTabTitle(space, PAGE_TITLE), robots: journalRob
         <h2 :id="sec.id">{{ sec.title }} <span class="n">{{ sec.entries.length }}</span></h2>
         <p class="intro">{{ sec.intro }}</p>
         <ul v-if="sec.entries.length" class="ledger">
-          <li v-for="e in shownEntries(sec)" :id="`cluster-${e.name}`" :key="e.name">
-            <details>
+          <!-- Hidden, not sliced off: the browser starts the next Tab at a linked row only if it is there at load (#4599). -->
+          <li v-for="(e, n) in sec.entries" v-show="isShown(sec.id, n)" :id="`cluster-${e.name}`" :key="e.name">
+            <details v-if="isShown(sec.id, n)">
               <summary>
                 <span class="count">{{ e.count }}<small>{{ e.count === 1 ? 'session' : 'sessions' }}</small></span>
                 <span class="summary">{{ e.summary }}</span>

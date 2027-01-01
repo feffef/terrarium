@@ -541,6 +541,10 @@ describe('journal Tenant', async () => {
     }
   }
 
+  it('counts a single audit observation as "1 note"', async () => {
+    expect(await $fetch<string>('/t/journal/qa/skills/qa-code-note')).toMatch(/>1 note</)
+  })
+
   it('keeps a Skill page inside the viewport at 390px when an entry holds an unbreakable token', async () => {
     await withRendered('/t/journal/qa/skills/qa-long-token', async (page) => {
       await page.setViewportSize({ width: 390, height: 844 })
@@ -578,7 +582,7 @@ describe('journal Tenant', async () => {
 
   // Live ledger: neither test may need a minimum count; each checks what it can.
   const LEDGER_SECTIONS = ['severe-h', 'frequent-h']
-  const sectionRows = (page: Page, id: string) => page.locator(`h2#${id} + .intro + .ledger > li`)
+  const sectionRows = (page: Page, id: string) => page.locator(`h2#${id} + .intro + .ledger > li:visible`)
   const sectionTotal = async (page: Page, id: string) => Number(await page.locator(`h2#${id} .n`).textContent())
 
   it('lists ten Friction Ledger clusters per section until its button shows all', async () => {
@@ -610,6 +614,91 @@ describe('journal Tenant', async () => {
     expect(hidden).toMatch(/^cluster-/)
     await withRendered(`/t/journal/current/frictions?days=90#${hidden}`, async (page) => {
       await page.locator(`#${hidden}`).waitFor({ state: 'visible' })
+    })
+  })
+
+  // The browser starts the next Tab at the fragment target only if it was in the HTML at load (#4599).
+  it('goes on from a linked Friction Ledger cluster that "Show all" hid, even after the on-mount re-rank', async () => {
+    await withRendered('/t/journal/current/frictions?days=90', async (page) => {
+      // A later client clock moves the window past the server's, so the ledger re-ranks on mount.
+      for (const later of [0, 30]) {
+        await page.clock.setFixedTime(Date.now() + later * 86_400_000)
+        await page.goto(url('/t/journal/current/frictions?days=90'), { waitUntil: 'hydration' })
+        let hidden = ''
+        for (const id of LEDGER_SECTIONS) {
+          if (await sectionTotal(page, id) <= 10) continue
+          await page.locator(`h2#${id} + .intro + .ledger + button.show-all`).click()
+          hidden = (await sectionRows(page, id).nth(10).getAttribute('id'))!
+          break
+        }
+        if (!hidden) continue // content-poor ledger: nothing is hidden
+        await page.goto('about:blank')
+        await page.goto(url(`/t/journal/current/frictions?days=90#${hidden}`), { waitUntil: 'hydration' })
+        await page.locator(`#${hidden}`).waitFor({ state: 'visible' })
+        await page.keyboard.press('Tab')
+        expect(await page.evaluate(() => document.activeElement?.closest('.ledger > li')?.id), `${later} days on`).toBe(hidden)
+      }
+    })
+  })
+
+  it('keeps the chip and both "Show all" lists of the Ideas page across Back', async () => {
+    const top = currentIdeaTrigger()
+    if (!top) return
+    await withRendered('/t/journal/current/ideas', async (page) => {
+      const chip = page.locator('.trigger-chips button', { hasText: top.trigger })
+      await chip.click()
+      const more = page.locator('button.show-all')
+      while (await more.count()) await more.first().click()
+      await page.locator('#ideas-list a.src:visible').first().click()
+      await page.waitForURL('**/t/journal/current#session-*')
+      await page.goBack()
+      await page.waitForURL((u) => u.pathname.endsWith('/ideas'))
+      await chip.waitFor()
+      expect(await chip.getAttribute('aria-pressed')).toBe('true')
+      expect(await more.count()).toBe(0)
+      // Dropping the choice drops its parameter, and the hash stays.
+      await page.goto(url('/t/journal/current/ideas?trigger=gone#learnings-h'), { waitUntil: 'hydration' })
+      const all = page.locator('.trigger-chips button').first()
+      expect(await all.getAttribute('aria-pressed')).toBe('true')
+      await chip.click()
+      await all.click()
+      expect(page.url()).toBe(url('/t/journal/current/ideas#learnings-h'))
+    })
+  })
+
+  it('says "Copied" or "Couldn\'t copy" beside a copy button and announces it', async () => {
+    const cases = [
+      { route: '/t/journal/current/ideas', button: '.note-copy', label: '.copy-status' },
+      { route: '/t/journal/current', button: '.head-copy button', label: '.flash' },
+    ]
+    for (const { route, button, label } of cases) {
+      await withRendered(route, async (page) => {
+        for (const [script, text] of [['async () => {}', 'Copied'], ['async () => { throw new Error() }', "Couldn't copy"]]) {
+          await page.evaluate(`Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: ${script} } })`)
+          await page.locator(button).first().click()
+          await page.locator(label, { hasText: text }).waitFor()
+          expect(await page.getByRole('status').filter({ hasText: text }).count()).toBe(1)
+          await page.locator(label).waitFor({ state: 'detached' })
+        }
+      })
+    }
+  })
+
+  it('says what is missing when an archived or qa hash names nothing', async () => {
+    const total = readdirSync(join(repoRoot, ARCHIVED_SESSIONS_DIR)).filter((f) => f.endsWith('.yml')).length
+    const notice = (page: Page) => page.locator('.hash-miss')
+    await withRendered('/t/journal/qa', async (page) => {
+      expect(await notice(page).textContent()).toBe('')
+      for (const [hash, text] of [['#session-swept', 'No session log here matches that link.'], ['#digest-2000-01-01', 'No Digest for that date is here.']]) {
+        await page.evaluate((h) => { location.hash = h }, hash!)
+        await page.getByRole('status').filter({ hasText: text }).waitFor()
+      }
+      await page.evaluate(() => { location.hash = '' })
+      await expect.poll(() => notice(page).textContent()).toBe('')
+    })
+    if (total <= JOURNAL_SESSIONS_LOADED) return
+    await withRendered('/t/journal/archived#session-swept', async (page) => {
+      await notice(page).filter({ hasText: `That session log isn't here. This page shows the newest ${JOURNAL_SESSIONS_LOADED} of ${total}.` }).waitFor()
     })
   })
 

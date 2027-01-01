@@ -465,6 +465,14 @@ export function auditDateLine(verdictDate: string, observations: { date: string 
   return newest === verdictDate ? line : `${line} · verdict from ${formatAuditDate(verdictDate)}`
 }
 
+/** What to say when a `#session-` or `#digest-` hash names nothing on the page. */
+export function hashMissNotice(anchor: string, loaded: number, total: number): string {
+  if (anchor.startsWith('digest-')) return 'No Digest for that date is here.'
+  return total > loaded
+    ? `That session log isn't here. This page shows the newest ${loaded} of ${total}.`
+    : 'No session log here matches that link.'
+}
+
 export function countOf(n: number, noun: string): string {
   return `${n} ${noun}${n === 1 ? '' : 's'}`
 }
