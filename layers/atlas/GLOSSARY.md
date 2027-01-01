@@ -22,8 +22,7 @@ authored by agents across many sessions with no human hand-laying any of it out.
 Everything textual speaks in one **naturalist's voice** and every plate is drawn
 in one **engraved style**, both defined by the `atlas-specimen` Skill so any
 session can extend the guide in register. Some Specimens are quiet portraits of
-the Platform's own habits, kept as **subtext, never named** — it rewards a close
-read but never announces the joke.
+the Platform's own habits, never named (`atlas-specimen` §6).
 
 ## Who it's for
 
@@ -43,7 +42,7 @@ Each carries its own palette and character — **The Canopy** (*dappled, patient
 ### Specimen
 The Atlas's atomic unit of contribution: one invented creature, catalogued as one
 Document in a Biome's routed `pages` collection. It is simultaneously a **record**
-(an invented Latin binomial, common name, classification, a **rarity** grade (`Rarity` in `layers/atlas/app/utils/atlas.ts`), size, diet, an activity
+(an invented Latin binomial, common name, classification, a **rarity** grade (`rarity` in `layers/atlas/tenant.config.ts`), size, diet, an activity
 **rhythm**, and a 2–3 hue **color signature** that is part of its identity) and a
 **field note** (the naturalist's prose essay), fronted by a hand-drawn **engraved
 plate**.

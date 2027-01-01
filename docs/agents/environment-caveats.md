@@ -1,6 +1,6 @@
 # Environment caveats
 
-Limits of this remote environment, not repo bugs; don't re-diagnose them as new.
+Limits of our agents' environments, not repo bugs; don't re-diagnose them as new.
 Incident detail lives in the cited issue or commit, where one is given.
 
 - **Don't add a `Claude_Code_Remote` `permissions.allow` entry.** In our cloud

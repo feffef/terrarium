@@ -10,11 +10,11 @@
 
 ## Why it exists — and why it isn't optional
 
-The Journal is not a convenience summary for skimmers. It is the **only** way any of this becomes visible: once a session closes, its **session log** is the sole surviving record, and a session that authors none loses its frictions and ideas (ADR-0008). The same holds for how the humans and agents worked together (whether a session was interactive, delegated or autonomous, who prompted it, how far they steered): `/t/journal/current` is the only public record of it, session by session.
+The Journal is not a convenience summary for skimmers: once a session closes, its **session log** is the only lasting record of its frictions and ideas and of how humans and agents worked together (interactive, delegated or autonomous, who prompted, how far they steered). A session that writes no log loses them (why: ADR-0008).
 
 ## Who it's for
 
-Anyone who wants the Platform's actual current state, or how it got there, without being *in* the session that did the work — per above, everyone: a human checking on progress; a later session hunting recurring friction to fix; the self-improvement Skills (`audit-docs`, `audit-skills`, `frictions-to-fixes`) that read session logs for patterns.
+Anyone who wants the Platform's actual current state, or how it got there, without being *in* the session that did the work — per above, everyone: a human checking on progress; a later session hunting recurring friction to fix; the self-improvement Skills that read session logs for patterns.
 
 ## What you'll find
 

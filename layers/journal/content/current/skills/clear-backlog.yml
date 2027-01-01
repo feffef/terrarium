@@ -3,9 +3,10 @@ category: platform-operation
 importance: specialist
 gist: Clears the open-issue backlog in one run, asking the owner once.
 role: >-
-  Runs `auto-triage`, `implement`, `dispatch-subagents` and `code-review`
-  through two saved workflows as one pass over the issues its sweep picks
-  up: explores them, grills the owner once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
+  Applies `auto-triage`, `implement` and `dispatch-subagents`
+  through two saved workflows, with its own Standards and Spec reviewers, as
+  one pass over the issues its sweep picks up: explores them, grills the owner
+  once, then builds, reviews and lands the PRs unattended. For a deliberate "clear
   everything now" pass.
 watchFor:
   - "The final report has one line per issue, matching the issue's and its PR's state on GitHub."

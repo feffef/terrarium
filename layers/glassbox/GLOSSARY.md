@@ -90,7 +90,7 @@ A page about one concept. It opens with a short general summary that links the
 official docs, then shows how and why Terrarium uses the concept.
 
 Its body, frontmatter not counted, has a hard word limit that fails the tests and
-a soft one past which `glassbox-update` asks for a proposal to split it
+a soft one past which `glassbox-update` asks for a proposal to shorten it
 (`glassboxLessonWords` in `page-checks.ts`). It follows one contract, which the
 page frames like design 1b (`layers/glassbox/app/utils/lesson.ts`):
 

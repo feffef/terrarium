@@ -41,7 +41,7 @@ A curator-declared date range, named for what the Platform was mostly doing or
 discarding during it (e.g. "the Routing Excavation", never a bare "Q1 2026";
 #519). The canonical, ordered list is single-homed (see What lives where
 below). One season stays open-ended, "the Current Midden", for freshly-discarded, not-yet-seasoned finds. An Artifact's `stratum` field
-references a season by slug. A season also labels each inline find on a Site page (via the condition word).
+references a season by slug. A season also labels each inline find on a Site page.
 
 ### Artifact
 The Midden's atomic unit of contribution: one catalogued discarded thing, a
