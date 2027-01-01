@@ -104,3 +104,8 @@ occurrences:
     severity: nit
     description: "Ran a no-op shell call while waiting on background work instead of ending the turn."
     solution: "End the turn; the notification wakes the session."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "The orchestrator ran empty placeholder commands while waiting on agents, to have something to show."
+    solution: "End a waiting turn with one short line and no tool call."

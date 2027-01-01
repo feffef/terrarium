@@ -97,3 +97,13 @@ occurrences:
     severity: nit
     description: "Editing a docs/research note for audit-docs forced a full ADR-0027 read (.claude/rules/adr-0027.md paths)."
     solution: "Drop docs/research/** from that rule's paths."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "Retro, builder: after one-line page edits a hook asked for four full ADR reads that changed nothing."
+    solution: "Narrow when the read-the-full-ADR hint fires for small page edits."
+  - session: session_013zxzeNuqY6v2DWnZWRshcw
+    date: "2026-12-31"
+    severity: nit
+    description: "Edited a doc under trial scope before reading ADR-0027 in full; the hook asked for it after the write."
+    solution: "Read the ADR when choosing the prune target."

@@ -12,3 +12,8 @@ occurrences:
     severity: minor
     description: "A correction pushed the hooks Lesson one word over the soft limit; only review caught that Too long no longer matched."
     solution: "Rerun page-checks with --long after claim-check edits, not only at step 6."
+  - session: session_013zxzeSussxotQEhdLEej2S
+    date: "2026-12-31"
+    severity: minor
+    description: "A claim correction pushed Colour contrast over the Lesson soft word limit; code review caught it, not the run."
+    solution: "Rerun page-checks --long after step 5's corrections, or move step 6 after them."

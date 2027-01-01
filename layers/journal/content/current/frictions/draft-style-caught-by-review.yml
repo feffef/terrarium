@@ -49,3 +49,18 @@ occurrences:
     severity: nit
     description: "Review found three Digest phrases too opaque for a reader who does not know the project; reworded before the pull request."
     solution: "Reread each sentence as an outsider before review."
+  - session: session_013zxzePSbxYohn8pwWX7aQB
+    date: "2026-12-31"
+    severity: nit
+    description: "Code review found checker-confirmed diagram text restating a glassbox-content rule and leaving \"each\" without a clear noun."
+    solution: "Fixed before the PR; checkers could be told to check new text against rules that load for the target file."
+  - session: session_013zxzeSussxotQEhdLEej2S
+    date: "2026-12-31"
+    severity: nit
+    description: "Code review found a lost antecedent and awkward wording in sentences this run rewrote."
+    solution: "Reread each corrected paragraph whole before committing (writing-pages.md Check)."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: nit
+    description: "Review found Digest links wrapped round phrases instead of numbers, against the digest Skill."
+    solution: "Follow the Skill's link form when drafting."

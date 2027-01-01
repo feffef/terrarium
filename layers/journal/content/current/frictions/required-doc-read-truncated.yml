@@ -68,3 +68,13 @@ occurrences:
     severity: minor
     description: "Read only excerpts of issue-tracker.md and triage-labels.md before filing an issue, against CLAUDE.md."
     solution: "Read both whole before filing."
+  - session: session_013zxzePQGJz2LauEvn3WLFs
+    date: "2026-12-31"
+    severity: minor
+    description: "Read only the filing section of issue-tracker.md and 30 lines of triage-labels.md before filing, not both whole."
+    solution: "CLAUDE.md's docs-first list asks for the whole doc; cat both before the first gh api write."
+  - session: session_013zxzeNXAGTo5Dmgd8iRj9t
+    date: "2027-01-01"
+    severity: minor
+    description: "Read only parts of issue-tracker.md and triage-labels.md before filing an issue, against CLAUDE.md's read-first rule."
+    solution: "Read both whole before the first issue write; audit-skills step 6 names only the filing section."

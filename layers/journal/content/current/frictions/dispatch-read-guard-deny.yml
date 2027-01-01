@@ -111,3 +111,13 @@ occurrences:
     severity: nit
     description: "First fact-check dispatch was blocked: had not read dispatch-subagents before writing the brief."
     solution: "The digest Skill's fact-check step could name dispatch-subagents."
+  - session: session_013zxzePSbxYohn8pwWX7aQB
+    date: "2026-12-31"
+    severity: nit
+    description: "Briefed three reviewers before reading dispatch-subagents, against CLAUDE.md; the dispatch-read guard blocked all three calls."
+    solution: "audit-docs step 1.2 could name dispatch-subagents, so the read comes before the briefs."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: nit
+    description: "Briefed a fact checker before reading dispatch-subagents, against CLAUDE.md; the dispatch-read guard blocked it."
+    solution: "digest step 3 could name dispatch-subagents next to its subagent instruction."

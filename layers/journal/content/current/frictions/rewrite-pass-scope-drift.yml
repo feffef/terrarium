@@ -77,3 +77,13 @@ occurrences:
     severity: minor
     description: "Review found my harvest rewrite had dropped label examples and several phrases that prune-trial says to keep."
     solution: "Compare old and new sentence by sentence before the first commit."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: minor
+    description: "Writer's split lost a cut fact and overstated modal-only behaviour; the claim check and reviews caught it, costing another round."
+    solution: "Writer brief for a split: list each fact of the old page and where it now lives."
+  - session: session_013zxzeNuqY6v2DWnZWRshcw
+    date: "2026-12-31"
+    severity: moderate
+    description: "My first plain rewrite of the UI verification guide dropped about a dozen rules; two review rounds and two re-probes followed."
+    solution: "prune-trial section 3 could say to tick off every rule in the old file before committing a rewrite."

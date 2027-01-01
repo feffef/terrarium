@@ -8,6 +8,8 @@ related:
     rule: The brief held a wrong path, value or placeholder; here a required ask is missing.
   - entry: relayed-subagent-claims
     rule: A helper's claim was passed on unchecked.
+  - entry: smell-baseline-not-pasted-into-reviewer-brief
+    rule: That entry is a standing ask left out; here the code-review Skill's smell baseline was shortened.
 fixes:
   - pr: 4379
     date: "2026-12-25"

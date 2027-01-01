@@ -136,3 +136,8 @@ occurrences:
     severity: moderate
     description: "Two short posts took twelve subagents; a few clarity edits to the reply needed a further two-reviewer round plus a fact re-check."
     solution: "Let a blog post's reader-note edits take the fact checker alone, without a second two-axis code-review."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "Retro, reviewers: re-checks of a comment fix and a helper rename caught nothing but cost two agent resumes."
+    solution: "In clear-backlog section 3, skip the re-check when fixes only touch comments or names."

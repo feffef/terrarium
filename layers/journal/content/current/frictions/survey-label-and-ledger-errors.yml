@@ -50,3 +50,8 @@ occurrences:
     severity: minor
     description: "Survey wrote fixes into entry causes as appended history, leaving stale present-tense text that review had to catch."
     solution: "survey-brief step 4 says rewrite; a length or shape check would hold it."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: minor
+    description: "Ledger review found a mis-clustered entry and missing see: names in the survey's edits, costing two extra review rounds."
+    solution: "Have the survey check see: tails against related links before committing."

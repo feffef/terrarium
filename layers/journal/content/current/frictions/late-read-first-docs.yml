@@ -483,3 +483,43 @@ occurrences:
     severity: nit
     description: "Builder retro: step 1 of the build brief lists git commands without git-conventions.md, so a hook asked for it after the first fetch."
     solution: "Name the doc in rules() of clear-backlog-build.js."
+  - session: session_013zxzeNZMzAZppDZqHLwkzS
+    date: "2026-12-31"
+    severity: nit
+    description: "Ran git fetch, log and grep before reading docs/agents/git-conventions.md, against CLAUDE.md; a claim-check subagent did the same with git log."
+    solution: "Read the doc in step 1 before the orientation's follow-up git commands; a hint did fire."
+  - session: session_013zxzeRYBsPeZz536ggT2p1
+    date: "2026-12-31"
+    severity: nit
+    description: "Ran git status and log in the same call that printed git-conventions.md, against CLAUDE.md's read-first rule."
+    solution: "Read the docs in their own call first."
+  - session: session_013zxzeNuqY6v2DWnZWRshcw
+    date: "2026-12-31"
+    severity: nit
+    description: "Ran git log and git fetch before reading git-conventions.md, against CLAUDE.md's read-first rule."
+    solution: "Read the doc before the first git command."
+  - session: session_013zxzePQGJz2LauEvn3WLFs
+    date: "2026-12-31"
+    severity: nit
+    description: "Read docs/agents/github-integration.md only after the first gh api issue reads, against CLAUDE.md; a hook reminded me."
+    solution: "visitor-loop step 2 could name the doc beside its open-issue reads."
+  - session: session_013zxzeP4t1HygWjzt3f7Tob
+    date: "2026-12-31"
+    severity: minor
+    description: "Read git-conventions.md and github-integration.md only after the first git and gh commands, against CLAUDE.md; hooks reminded me."
+    solution: "harvest step 1 could name both docs before its first git and gh commands."
+  - session: session_013zxzeNXAGTo5Dmgd8iRj9t
+    date: "2027-01-01"
+    severity: nit
+    description: "First git log and status ran in the same call that first printed git-conventions.md, against CLAUDE.md."
+    solution: "Read the doc in its own call first."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "Retro, reviewer: a read-only git log made a hook ask for the whole git conventions doc."
+    solution: "Tell reviewers in reviewPrompt() to use only the exempt read-only git commands."
+  - session: session_013zxzeQUb4AjUmAPZu7xF12
+    date: "2026-12-31"
+    severity: nit
+    description: "design-brief names neither git-conventions nor github-integration, so its agent ran git and gh before reading them."
+    solution: "Name them in the brief, or leave it to the hint."

@@ -8,6 +8,8 @@ status: open
 related:
   - entry: unit-suite-shared-module-mock-leak
     rule: That entry is a unit spec failing on another spec's leftover mocks.
+  - entry: e2e-raw-html-assertion-matches-session-log-text
+    rule: That entry is a random failure; here a deterministic raw-HTML assertion matched session log text.
 fixes:
   - pr: 1919
     date: "2026-10-14"

@@ -104,3 +104,8 @@ occurrences:
     severity: nit
     description: "First code-review call omitted the head sha and the guard blocked it."
     solution: "Paste the args verdict-line.ts --review-call prints, whole."
+  - session: session_013zxzeSussxotQEhdLEej2S
+    date: "2026-12-31"
+    severity: nit
+    description: "First code-review call lacked the head sha and was blocked by its guard."
+    solution: "Paste verdict-line.ts --review-call's printed args whole."

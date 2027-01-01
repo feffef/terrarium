@@ -80,3 +80,8 @@ occurrences:
     severity: nit
     description: "A cd into the Friction Ledger folder left the shell there for later calls."
     solution: "Use absolute paths instead of cd in compound commands."
+  - session: session_013zxzeR4TFYQ56NVma5qvnN
+    date: "2026-12-31"
+    severity: nit
+    description: "A cd into a build worktree moved the session's working directory there, and log-session then needed pnpm --dir."
+    solution: "Use git -C and absolute paths; clear-backlog section 3 could say so for the orchestrator."
