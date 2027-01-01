@@ -1,11 +1,11 @@
 schemaVersion: 1
 session: session_013zxzeTGGit9zNpViwYNhSA
 startedAt: 2027-01-01T02:06:55Z
-endedAt: 2027-01-01T02:31:21Z
+endedAt: 2027-01-01T02:32:26Z
 kind: autonomous
 goal: Scheduled frictions-to-fixes run over recent session logs
 status: in-review
-outcome: Ledger updated; ledger and blog fix PRs open, one more fix in progress
+outcome: Ledger and blog fix merged; one Glass Box fix still being built
 summary: Scheduled run, agent-initiated throughout. Surveyed 24 sessions, updated the Friction Ledger, picked five frictions for design, dispatched two small fixes and dropped three with dated notes.
 prs:
   - "4589"
@@ -37,9 +37,9 @@ docsRead:
     reason: (read before editing)
   - path: .agents/skills/glassbox-lesson/writing-pages.md
     reason: (no reason given)
-  - path: .agents/skills/glassbox-lesson/SKILL.md
-    reason: (no reason given)
   - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
     reason: (no reason given)
   - path: .agents/skills/code-review/SKILL.md
     reason: (no reason given)
@@ -108,17 +108,17 @@ frictions:
   - description: "Linked worktree(s) left with uncommitted or unpushed work at close: /home/user/terrarium/.claude/worktrees/agent-a09137d69aafae0f0"
     solution: Push each, or remove it if its work is meant to be dropped.
     severity: minor
-durationSec: 1466
+durationSec: 1532
 models:
-  claude-sonnet-5-6: 122
+  claude-sonnet-5-6: 134
 toolCounts:
-  Skill: 7
-  Bash: 42
-  Agent: 10
+  Skill: 9
+  Bash: 45
+  Agent: 12
   mcp__github__subscribe_pr_activity: 2
   Write: 3
   ToolSearch: 1
-  SendMessage: 2
+  SendMessage: 3
   ReadNotifications: 4
   mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
@@ -207,11 +207,11 @@ docsReadBySubagents:
   - layers/glassbox/GLOSSARY.md
   - .agents/skills/glassbox-update/SKILL.md
   - .agents/skills/glassbox-lesson/writing-pages.md
+  - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/audit-docs/SKILL.md
   - .agents/skills/writing-for-agents/SKILL.md
   - .agents/skills/blog-post/SKILL.md
   - .agents/skills/glassbox-lesson/SKILL.md
-  - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/code-review/SKILL.md
   - docs/adr/0004-objective-safety-gate.md
   - docs/adr/0005-skill-model.md
@@ -535,73 +535,115 @@ ruleUse:
       - rule: .claude/rules/adr-0017.md
         via: start
     reported: []
+  - by: general-purpose
+    subagent: 10
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 11
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
 subagents:
   - type: general-purpose
     task: Survey window frictions
     durationSec: 413
     toolCalls: 26
     modelCalls: 18
-    tokenShare: 15
+    tokenShare: 13.5
   - type: general-purpose
     task: Design friction fixes
     durationSec: 156
     toolCalls: 27
     modelCalls: 17
-    tokenShare: 10.9
+    tokenShare: 9.8
   - type: general-purpose
     task: Standards review of ledger
     durationSec: 138
     toolCalls: 9
     modelCalls: 8
-    tokenShare: 5.4
+    tokenShare: 4.8
   - type: general-purpose
     task: Spec review of ledger
     durationSec: 98
     toolCalls: 15
     modelCalls: 11
-    tokenShare: 8.1
+    tokenShare: 7.3
   - type: general-purpose
     task: Standards review of fix
     model: sonnet
     durationSec: 13
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.8
+    tokenShare: 1.6
   - type: general-purpose
     task: Spec review of fix
     model: sonnet
     durationSec: 7
     toolCalls: 3
     modelCalls: 3
-    tokenShare: 1.4
+    tokenShare: 1.3
   - type: general-purpose
     task: Build Glass Box warning fix
     model: sonnet
-    durationSec: 425
-    toolCalls: 17
-    modelCalls: 10
-    tokenShare: 3.9
+    durationSec: 679
+    toolCalls: 19
+    modelCalls: 12
+    tokenShare: 4
   - type: general-purpose
     task: Build blog-post doc fix
     model: sonnet
     durationSec: 431
     toolCalls: 20
     modelCalls: 12
-    tokenShare: 4.4
+    tokenShare: 4
   - type: general-purpose
     task: Standards review of blog fix
     model: sonnet
     durationSec: 30
     toolCalls: 7
     modelCalls: 4
-    tokenShare: 3.8
+    tokenShare: 3.5
   - type: general-purpose
     task: Spec review of blog fix
     model: sonnet
     durationSec: 29
     toolCalls: 4
     modelCalls: 4
-    tokenShare: 3.3
+    tokenShare: 3
+  - type: general-purpose
+    task: Standards review of Glass Box fix
+    model: sonnet
+    durationSec: 314
+    toolCalls: 4
+    modelCalls: 4
+    tokenShare: 2
+  - type: general-purpose
+    task: Spec review of Glass Box fix
+    model: sonnet
+    durationSec: 327
+    toolCalls: 8
+    modelCalls: 6
+    tokenShare: 2.2
 gitBranch: claude/eager-ptolemy-awlw6p
 entrypoint: remote_trigger
 cliVersion: 2.1.358
