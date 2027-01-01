@@ -474,6 +474,11 @@ export function glassboxLongLessons(sources: Record<string, string>): { file: st
 
 export const glassboxLongText = ({ words }: { words: number }) => `${words} words, over the soft limit of ${glassboxLessonWords.soft} (hard limit ${glassboxLessonWords.hard}): propose a split, or a cut where none is logical`
 
+/** One warning line per `glassboxLongLessons` entry. */
+export function glassboxLongWarnings(sources: Record<string, string>): string[] {
+  return glassboxLongLessons(sources).map((l) => `WARNING guide/pages/${l.file}: ${glassboxLongText(l)}`)
+}
+
 /** Each guide page's title, title-word and description cap problems, a Lesson body over the hard limit and a missing teaches, by file under `pages/`. */
 export function glassboxLengthProblems(sources: Record<string, string>): string[] {
   return Object.entries(sources).flatMap(([file, source]) => lengthProblems(`/${contentRoute(file)}`, splitFrontmatter(source).frontmatter, bodyWords(source)).map((p) => `guide/pages/${file}: ${p}`)).sort()
@@ -486,7 +491,7 @@ const guideSources = () => {
 
 // Usage: pnpm exec tsx layers/glassbox/page-checks.ts [--lengths | --long]: with --long, prints each Lesson over the soft word limit
 // (glassbox-update runs it); otherwise prints every page's warnings, the guide's
-// orphans and the Glass Box glossary's capitalised terms; with --lengths, fails on a title or description over its cap, a Lesson body over the hard limit or a missing teaches, so `pnpm validate:content` catches it.
+// orphans, the Glass Box glossary's capitalised terms and the --long lines; with --lengths, fails on a title or description over its cap, a Lesson body over the hard limit or a missing teaches, so `pnpm validate:content` catches it.
 runIfMain(import.meta.url, () => {
   const content = join(root, 'layers/glassbox/content')
   if (process.argv.includes('--lengths')) {
@@ -495,7 +500,7 @@ runIfMain(import.meta.url, () => {
     process.exit(problems.length ? 1 : 0)
   }
   if (process.argv.includes('--long')) {
-    for (const lesson of glassboxLongLessons(guideSources())) console.log(`WARNING guide/pages/${lesson.file}: ${glassboxLongText(lesson)}`)
+    for (const warning of glassboxLongWarnings(guideSources())) console.log(warning)
     return
   }
   const words = glassboxGlossaryWords()
@@ -507,6 +512,7 @@ runIfMain(import.meta.url, () => {
   const sources = guideSources()
   for (const file of glassboxOrphans(sources)) console.log(`guide/pages/${file}: ${glassboxOrphanText}`)
   for (const { file, count } of glassboxFewNextLinks(sources)) console.log(`guide/pages/${file}: ${glassboxFewNextText(count)}`)
+  for (const warning of glassboxLongWarnings(sources)) console.log(warning)
 })
 
 interface GlassboxTermEntry { term?: string, source?: string, lesson?: string }
