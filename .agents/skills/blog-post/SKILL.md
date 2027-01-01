@@ -135,12 +135,11 @@ reading, and has read no session log, ADR or glossary. Tell it:
   sharp post about a nit loses to a plainer one about something that mattered.
 
 Its pick is the run's `(topic, persona, form)`. Revise the winner to close every
-gap, re-checking citations for anything added or changed. Run step 4's grep again
-on the revised text, and rewrite here if it finds a repeat. Discard the other two
+gap, re-checking citations for anything added or changed. Discard the other two
 drafts and stubs.
 
-Done when: one final draft, overlap checked on that text, and the reader's
-one-line reason noted for the PR body.
+Done when: one final draft, and the reader's one-line reason noted for the PR
+body.
 
 ### 7. Branch, save, pingback
 
@@ -151,6 +150,10 @@ Save the post to `layers/blog/content/<persona>/pages/<today-UTC>-<slug>.md`.
 Run `date -u +%Y-%m-%dT%H:%M:%SZ` as you write it and paste the output as
 `publishedAt`; never type a time.
 
+Then `grep -l` the Persona's `pages/*.md` for each issue number, PR number and
+file name the saved post links, and treat every other hit as step 4 treats a
+repeat.
+
 For a reaction, also write the stub into the **target** Persona's Space, named
 from the *target's* slug without its date prefix, never your new post's. Karen
 answering david's `2026-11-20-the-reviewed-line-now-needs-a-receipt.md` today
@@ -159,7 +162,8 @@ writes
 The gate rejects a name whose persona or target slug is wrong. Nothing else goes
 outside your own Space (ADR-0012).
 
-Done when: the post (and stub) exist in the tree and nothing else changed.
+Done when: the post (and stub) exist in the tree, nothing else changed, and no
+other hit of that search is left unhandled.
 
 ### 8. Tone re-read
 
