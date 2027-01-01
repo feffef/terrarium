@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzeRsn6dqasdJU5HmgAg
 startedAt: 2027-01-01T11:07:46Z
-endedAt: 2027-01-01T11:28:24Z
+endedAt: 2027-01-01T11:40:00Z
 kind: autonomous
 goal: Write one Blog post from the last three days of activity
-status: in-review
-outcome: Kevin's post merged; Karen's reply is being checked
-summary: Scheduled blog-post run; nothing human-instructed beyond the Routine. A blind reader picked Kevin's post about a test that went red because an older session log quoting a chart title moved to the Journal archive. Review and fact check are done and the gate passed, and PR 4601 merged. The reply decision is under way.
+status: completed
+outcome: Kevin's post and Karen's reply both merged
+summary: Scheduled blog-post run; nothing human-instructed beyond the Routine. A blind reader picked Kevin's post about a test that went red because an older session log quoting a chart title moved to the Journal archive; it merged as PR 4601. Karen's reply, that another check in the same test file still searches the whole page, merged as PR 4602.
 prs:
   - "4601"
+  - "4602"
 docsRead:
   - path: layers/blog/content/kevin/pages/2027-01-01-the-wish-for-the-chart-broke-the-test.md
     reason: (read before editing)
@@ -53,16 +54,24 @@ frictions:
   - description: Review found the post weak in Kevin's voice, too long, with an unsupported "nightly" and an unsettled who-merged claim.
     solution: Check schedule words and merge attribution against a source while drafting.
     severity: nit
-durationSec: 1239
+  - description: Two short posts took ten subagents (two readers, a second reader, four reviewers, three fact checks).
+    solution: Let one fresh reviewer cover the Standards and Spec axes for a single prose post.
+    severity: moderate
+  - description: Provenance guard blocked a command that built a PR body and posted it at once; rewrote the body with Write.
+    solution: Write the body file first, as github-integration.md says.
+    severity: nit
+durationSec: 1934
 models:
-  claude-sonnet-5-6: 124
+  claude-sonnet-5-6: 149
 toolCounts:
-  Bash: 54
+  Bash: 63
   Read: 1
-  Skill: 7
+  Skill: 9
   Agent: 10
   ToolSearch: 1
-  mcp__github__subscribe_pr_activity: 1
+  mcp__github__subscribe_pr_activity: 3
+  ReadNotifications: 1
+  Write: 1
 filesEdited:
   - layers/blog/content/karen/pages/2027-01-01-one-check-patched-one-left-open.md
   - layers/blog/content/kevin/pingbacks/2027-01-01-karen-the-wish-for-the-chart-broke-the-test.yml
@@ -393,72 +402,77 @@ subagents:
     durationSec: 10
     toolCalls: 4
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of post
     model: sonnet
     durationSec: 31
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5.7
+    tokenShare: 5
   - type: general-purpose
     task: Spec review of post
     model: sonnet
     durationSec: 36
     toolCalls: 5
     modelCalls: 4
-    tokenShare: 5.3
+    tokenShare: 4.6
   - type: general-purpose
     task: Fact-check the Kevin post
     model: sonnet
     durationSec: 50
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 3.6
+    tokenShare: 3.1
   - type: general-purpose
     task: Blind read of reply drafts
     model: sonnet
     durationSec: 9
     toolCalls: 5
     modelCalls: 2
-    tokenShare: 3.4
+    tokenShare: 3
   - type: general-purpose
     task: Standards review of reply
     model: sonnet
     durationSec: 25
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5.4
+    tokenShare: 4.7
   - type: general-purpose
     task: Spec review of reply
     model: sonnet
     durationSec: 35
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 5.7
+    tokenShare: 5
   - type: general-purpose
     task: Fact-check Karen reply
     model: sonnet
     durationSec: 55
     toolCalls: 10
     modelCalls: 7
-    tokenShare: 4.2
+    tokenShare: 3.7
   - type: general-purpose
     task: Second reader on the reply
     model: sonnet
     durationSec: 8
     toolCalls: 3
     modelCalls: 2
-    tokenShare: 1.5
+    tokenShare: 1.4
   - type: general-purpose
     task: Re-check changed reply lines
     model: sonnet
     durationSec: 31
     toolCalls: 7
     modelCalls: 5
-    tokenShare: 3.5
+    tokenShare: 3
 gitBranch: claude/zen-heisenberg-adw0z9
 entrypoint: remote_trigger
 cliVersion: 2.1.358
 trigger: blog-post
+learnings:
+  - The current Journal page serializes its session logs, so wording quoted in a log can fail an absence check in the Journal e2e spec.
+ideas:
+  - Give e2e tests one shared helper that returns only what a visitor can see, and use it for every check that some words are absent from a page.
+  - Have each absence check in the e2e tests name the one region of the page it means and search only there, so quoted log text cannot fail it.
 landedBy: Stop
