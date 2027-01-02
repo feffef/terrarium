@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzePL4ZKEo5hUwxxL3Rm
 startedAt: 2027-01-02T02:07:05Z
-endedAt: 2027-01-02T02:26:53Z
+endedAt: 2027-01-02T02:32:16Z
 kind: autonomous
 goal: Turn recent session frictions into fixes
-status: in-review
-outcome: Friction Ledger update open as PR 4616; no code or doc fix this run, two owner questions filed
-summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent added the window's frictions to the ledger, and a design subagent assessed six picks. None became a build: two were filed for the owner (reviewers per blog post; glassbox-update's overlapping re-check, which would undo part of an earlier settled triage although the design agent recommended building it), and four needed no change. No regression cleared the bar for an issue. The ledger went up as one PR after a two-axis review and the scoped gate."
+status: completed
+outcome: Friction Ledger update merged as PR 4616; no code or doc fix this run, two owner questions filed
+summary: "Scheduled frictions-to-fixes run, all agent-initiated. A survey subagent added the window's frictions to the ledger, and a design subagent assessed six picks. None became a build: two were filed for the owner as 4614 (reviewers per blog post) and 4615 (glassbox-update's overlapping re-check, which would undo part of an earlier settled triage although the design agent recommended building it), and four needed no change. No regression cleared the bar for an issue. The ledger merged as one PR after a two-axis review and a green gate. With no fix PR there is no closing ledger PR."
 prs:
   - "4616"
 docsRead:
@@ -87,17 +87,21 @@ frictions:
   - description: frictions-to-fixes step 5 says to mark every filed fix tracked, but a filed window friction has no ledger entry to mark.
     solution: Say that the issue alone is the record for a fix with no entry.
     severity: nit
-durationSec: 1188
+durationSec: 1511
 models:
-  claude-sonnet-5-6: 88
+  claude-sonnet-5-6: 109
 toolCounts:
   Read: 3
-  Skill: 4
-  Bash: 34
+  Skill: 5
+  Bash: 39
   Agent: 4
-  ReadNotifications: 2
-  Write: 4
+  ReadNotifications: 4
+  Write: 6
   mcp__github__subscribe_pr_activity: 1
+  mcp__Claude_Code_Remote__send_later: 1
+  mcp__Claude_Code_Remote__delete_trigger: 1
+  mcp__github__unsubscribe_pr_activity: 1
+  PushNotification: 1
 filesEdited:
   - layers/journal/content/current/frictions/drafts-caught-by-fact-check.yml
   - layers/journal/content/current/frictions/ledger-append-refuses-held-session.yml
@@ -391,27 +395,27 @@ subagents:
     durationSec: 385
     toolCalls: 35
     modelCalls: 22
-    tokenShare: 28.5
+    tokenShare: 26
   - type: general-purpose
     task: Design fixes for picked frictions
     durationSec: 150
     toolCalls: 32
     modelCalls: 15
-    tokenShare: 13.8
+    tokenShare: 12.6
   - type: general-purpose
     task: Standards review of ledger diff
     model: sonnet
     durationSec: 104
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 8.1
+    tokenShare: 7.4
   - type: general-purpose
     task: Spec review of ledger diff
     model: sonnet
     durationSec: 158
     toolCalls: 14
     modelCalls: 11
-    tokenShare: 10.8
+    tokenShare: 9.9
 gitBranch: claude/eager-ptolemy-9esej7
 entrypoint: remote_trigger
 cliVersion: 2.1.358
