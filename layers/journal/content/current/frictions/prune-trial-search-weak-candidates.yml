@@ -11,11 +11,6 @@ fixes:
     date: "2026-12-21"
     summary: "prune-trial search subagent skips candidates under 200 removable words (#4216)."
 occurrences:
-  - session: session_013zxzeNwSmjD2eU8hRRXNc5
-    date: "2026-12-18"
-    severity: nit
-    description: "Drafted and reverted a github-integration.md cut that removed only about 12 lines; the weak candidate ranking cost a detour."
-    solution: "Ask the search subagent to estimate removable words per candidate, not just prose mass."
   - session: session_013zxzeQTGRaN3c45d71vxpK
     date: "2026-12-19"
     severity: minor

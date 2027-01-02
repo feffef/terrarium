@@ -35,11 +35,6 @@ fixes:
     date: "2026-10-31"
     summary: "CLAUDE.md and the clear-backlog workflows' shared brief line ask each subagent to give every count, id or attribution with its source (command or file:line) or mark it unverified."
 occurrences:
-  - session: session_013zxzeNwSmjD2eU8hRRXNc5
-    date: "2026-12-18"
-    severity: minor
-    description: "Search subagent ranked the proxy rule by issue bodies, which I did not read myself, so the trial entry admits the issues are unverified."
-    solution: "Have the prune-trial search brief return a short quote per failure issue so the orchestrator can cite it."
   - session: session_013zxzeSrdQvVL5cfGqUgqpD
     date: "2026-12-21"
     severity: nit

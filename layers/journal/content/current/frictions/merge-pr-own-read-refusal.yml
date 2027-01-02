@@ -18,11 +18,6 @@ fixes:
     date: "2026-12-15"
     summary: "pr-workflow.md's simple-change paragraph cut to a pointer at merge-pr.ts's simpleChangeRefusal, which now holds the caps and refused paths."
 occurrences:
-  - session: session_013zxzeQacwUeMDzHTsh4mR2
-    date: "2026-12-18"
-    severity: minor
-    description: "merge-pr.ts refused my own-read verdict because the review-fix commit changed 10 files (cap 2), so I paid a second full code-review round on wording fixes."
-    solution: "Keep review-fix commits under the own-read cap, or batch all wording fixes before the first review; pr-workflow.md could state the 2-file cap near step 4."
   - session: session_013zxzeQkJbfVuwo8FjtsiZs
     date: "2026-12-24"
     severity: minor

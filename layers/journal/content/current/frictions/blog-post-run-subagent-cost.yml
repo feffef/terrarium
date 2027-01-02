@@ -2,7 +2,8 @@ name: blog-post-run-subagent-cost
 surface: safe
 summary: "A blog run spent many subagents, each reading tens of thousands of tokens, to produce one or two short posts; see: followup-review-overcost, fact-check-blob-resign-rounds."
 cause: "A blog-post run adds a reader, two-axis code review and fact-check passes for every post, whatever its length. Signals: 'seven subagents for one short post', 'thirteen subagents for two short posts'."
-status: open
+status: tracked
+ref: "#4614"
 related:
   - entry: followup-review-overcost
     rule: That entry is pr-workflow's rounds on a tiny push or follow-up; here the whole blog-post pipeline on a first draft.

@@ -17,21 +17,6 @@ fixes:
     date: "2026-10-16"
     summary: "The double-background guard's deny message now says the whole call was denied and nothing in it ran."
 occurrences:
-  - session: session_013zxzeQSRa7rX29RbY99ybZ
-    date: "2026-12-18"
-    severity: nit
-    description: "Brief placeholder guard blocked a subagent brief that named the scratch-dir placeholder token, and backgrounding with a trailing ampersand was blocked; each cost a retry."
-    solution: "Fill briefs fully; use run_in_background alone."
-  - session: session_013zxzePW8Yacdvqwep2aVcR
-    date: "2026-12-18"
-    severity: nit
-    description: "Started gate:scoped with a trailing & plus run_in_background; the double-background guard blocked it and I resent it."
-    solution: "Skill/CLAUDE.md say run_in_background alone; no change needed beyond reading it."
-  - session: session_013zxzeP7w3kmsN5XPjgArRn
-    date: "2026-12-18"
-    severity: nit
-    description: "Backgrounded the gate with a trailing & inside a run_in_background call; the double-background guard blocked it and I resent it."
-    solution: "None needed beyond the guard's own message; the CLAUDE.md line already says run_in_background alone."
   - session: session_013zxzeRwsuAUiWk9iufCT3K
     date: "2026-12-19"
     severity: nit

@@ -22,12 +22,8 @@ notes: |-
   2026-12-28 design: no change dropped: BdeaCj (moderate) was still caught by review before merge, and both sessions had opened the prune-trial and writing-for-agents rules; revisit if drift ships past review
   2026-12-30 design: line telling a rewrite to tick each old rule dropped: StPL (moderate), PXFW and RmAE still caught by review; all 10 sessions opened prune-trial; revisit if drift ships past review
   2027-01-01 design: no change dropped: NuqY (moderate) and NZMz caught by review before merge, NZMz's home is in an open trial; revisit if drift ships past review
+  2027-01-02 design: no change dropped: kiPy7 (moderate) again caught by review before merge, and it had opened prune-trial; revisit if drift ships past review
 occurrences:
-  - session: session_013zxzeNwSmjD2eU8hRRXNc5
-    date: "2026-12-18"
-    severity: minor
-    description: "The first prune dropped provenance pointers and three qualifiers (autonomous, full, registered/alive/intact); only code-review caught them."
-    solution: "Diff the old and new doc bullet by bullet for dropped qualifiers before committing a plain rewrite."
   - session: session_013zxzeNuNW4S3Zj6u3stQrY
     date: "2026-12-22"
     severity: minor

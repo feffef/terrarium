@@ -56,11 +56,6 @@ fixes:
     date: "2026-12-26"
     summary: "Prune Trial: the survey brief confirms only the labels the run acts on."
 occurrences:
-  - session: session_013zxzeQSRa7rX29RbY99ybZ
-    date: "2026-12-18"
-    severity: minor
-    description: "Survey brief omits --surface for ledger-set --create and archived session logs, and design brief gave only a vague trial-territory path; subagents reported each."
-    solution: "Add the --surface flag, the archived path and the real trial-territory.ts path to the briefs."
   - session: session_013zxzeRwsuAUiWk9iufCT3K
     date: "2026-12-19"
     severity: minor

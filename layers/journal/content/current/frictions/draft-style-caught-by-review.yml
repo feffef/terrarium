@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeQacwUeMDzHTsh4mR2
-    date: "2026-12-18"
-    severity: nit
-    description: "The first review's fixes were incomplete (a harvest summary used the wrong glossary term and some bare closure uses stayed), so a second review and a third commit were needed."
-    solution: "Grep the glossary terms used in summaries and notes before the first review."
   - session: session_013zxzeS2m5bdSkr5abusVyT
     date: "2026-12-20"
     severity: minor

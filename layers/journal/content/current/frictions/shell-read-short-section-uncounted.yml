@@ -8,6 +8,8 @@ related:
     rule: That entry is a warning about a doc credited from shell output but marked not read; here a short real read is not credited.
   - entry: shell-read-brace-glob-uncounted
     rule: That entry is a brace list the parser cannot follow; here the output shows too few distinct lines.
+notes: |-
+  2027-01-02 design: lowering MIN_LINES_SHOWN dropped: 8 distinctive lines of one section are not a read of the doc, and a lower threshold credits glances
 occurrences:
   - session: session_013zxzeRzBoaqJkEYPCdp8Lq
     date: "2027-01-01"

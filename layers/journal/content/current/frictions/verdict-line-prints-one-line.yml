@@ -8,11 +8,6 @@ fixes:
     date: "2026-12-20"
     summary: "verdict-line.ts prints the Reviewed plus Own-read pair for --own-read with a non-head --sha and a PR number"
 occurrences:
-  - session: session_013zxzeNwSmjD2eU8hRRXNc5
-    date: "2026-12-18"
-    severity: nit
-    description: "verdict-line.ts needed three calls (--sha, --own-read, plain) to build the Reviewed plus Own-read pair for a follow-up commit."
-    solution: "Let verdict-line.ts print both lines when given --sha and --own-read together."
   - session: session_013zxzeRwsuAUiWk9iufCT3K
     date: "2026-12-19"
     severity: nit

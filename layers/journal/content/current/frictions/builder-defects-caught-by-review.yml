@@ -10,6 +10,7 @@ related:
     rule: That entry is a reviewer unable to confirm what the builder checked; here review found the change itself defective.
 notes: |-
   2026-12-26 design: no change dropped: review caught all four before landing; no shared cause
+  2027-01-02 design: no change dropped: each defect differs, review caught all before merge, no shared cause
 occurrences:
   - session: session_013zxzeNbWTmD617otNvHXCn
     date: "2026-12-25"
