@@ -62,8 +62,8 @@ it found.
    - A split to shorten a Lesson is not built until the owner says yes: in a
      Loop, move the item to *Waiting for owner decision* (step 7) and take the
      next; in Instruction mode, ask in I2.
-7. A small change skips no step that applies to it. Only two lanes skip
-   anything:
+7. Every run does every step that applies to its change; a small change skips
+   none. Only two lanes skip anything, one step each:
    - A rename or move-only run skips the writer and records
      `writer: "no: rename-only"`. It still owes a word-level diff showing only
      link lines changed, a link grep, the gate and a review.
@@ -122,10 +122,10 @@ link.
    7 deletes or moves it.
 3. **Nothing to pick.** If open PRs block every item left, and one of those PRs
    is yours with checks still running or is a `glassbox-update` PR (it touches
-   every page), subscribe to its activity and end your turn. This is a pause:
+   every page), subscribe to its activity and end your turn. This is a pause, not a stop:
    when its activity wakes you, start this step again. Otherwise stop (step 8)
    and say in your final message which items are left and which PR blocks each.
-   If items only wait for an owner answer, first move them to *Waiting for owner
+   If the items left only wait for an owner answer, first move them to *Waiting for owner
    decision* in a small PR from a fresh branch (never straight to `main`),
    reading step 1's three `docs/agents/` docs first, then stop.
 
@@ -171,8 +171,8 @@ aside (step 7.4), and quotes the `path:line` behind each one. Give it:
 - the limits `layers/glassbox/page-checks.ts` enforces: title, description and
   Why bullet lengths; a capitalised link's text is its target's title; a glossary
   term is lowercase mid-sentence;
-- two rules: each `The cost:` clause needs a source that states that cost; it
-  runs a command before it says what the command does.
+- two rules: each `The cost:` clause needs a source that states that cost; the
+  writer runs a command before it says what the command does.
 
 Fix every reader finding you can in this PR. A finding you can't fix goes on the
 memory page only as State allows; otherwise drop it.
