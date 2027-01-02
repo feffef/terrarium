@@ -2,5 +2,17 @@ session: session_013zxzeQ5Ka23Ky2X8ymBPmR
 mode: autonomous
 focus: "Too long, cutting Testing under the soft word limit. The clipboard gap waits: its nearest page, ARIA, is in my open PR 4622."
 writer: yes
-changes: []
-pagesRead: []
+changes:
+  - "verification/40.testing | Cut the fresh-output.ts excerpt and its intro, naming the file and the modification time instead, so the page no longer teaches how the git file list is gathered (cut on purpose, no other page does). Cut the L0 to L3 numbering on purpose. Fixed unclear sentences two fresh readers found. Re-pinned | over the soft word limit"
+  - workshop/pages/index | The Testing cut deleted | solved
+pagesRead:
+  - verification/10.merge-gate
+  - verification/20.type-checking
+  - verification/30.content-validation
+  - verification/40.testing
+  - verification/50.linting
+  - verification/60.zod-refinements
+  - verification/65.utc-timestamps
+  - verification/70.schema-evolution
+  - verification/80.headless-browser-checks
+  - verification/85.usability-testing
