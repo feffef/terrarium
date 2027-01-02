@@ -26,7 +26,6 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Stale or missing
 
-- No page teaches heading levels as a page's outline; nearest: *ARIA* (`web-standards/30.aria.md`).
 - No page teaches copying to the clipboard (`navigator.clipboard.writeText`, why it can fail, announcing the result); nearest: *ARIA* (`web-standards/30.aria.md`).
 
 ### Too long
