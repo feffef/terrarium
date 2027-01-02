@@ -4,7 +4,7 @@ importance: routine
 gist: Keeps every Glass Box guide page pinned to what the code does.
 role: >-
   One-way code-to-pages sync for the Glass Box textbook: re-pins every guide
-  page and term to a commit, flags possibly stale pages, fully re-checks the
+  page to a commit, flags possibly stale pages and terms, fully re-checks the
   five oldest-checked pages, and lands a self-merging PR. Its Scout lists
   untaught topics for glassbox-curate. Fired by a Routine.
 watchFor:

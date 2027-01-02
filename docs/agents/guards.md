@@ -60,7 +60,7 @@ until it passes. If it is wrong, say so on the guard's issue (roster below).
 - **No unattended or scheduled session changes a guard** or `.claude/settings.json`
   hook wiring: the edit raises a permission prompt nobody is present to grant. A
   routine that finds such a fix files a `needs-triage` issue and stops; an
-  attended session builds it. An issue with a settled design is still
+  attended session builds it. Triage still labels a settled design
   `ready-for-agent`.
 - **Tests assert the property, not hand-picked substrings:** cover multi-line and
   adversarial inputs (a negated-class regex can match across newlines), and

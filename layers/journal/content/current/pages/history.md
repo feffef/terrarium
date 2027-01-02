@@ -186,7 +186,7 @@ once the prune trial mechanism below had teeth.
 
 Rules also drift away from the machinery meant to enforce them. The instructions
 promised that a guard backstops calling *any* deferred tool with the wrong shape,
-and a comment in the guard's own source still says it fires for any tool; the
+and a comment in the guard's own source said it fired for any tool; the
 hook is in fact wired to exactly two. The instructions were accurate when
 written, but the sentence disclosing the narrow scope was deleted the same day by
 a tidying pass whose commit message reads "drop the restated matcher scope…
