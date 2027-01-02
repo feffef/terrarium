@@ -1,14 +1,15 @@
 schemaVersion: 1
 session: session_013zxzePunLQKs6QLyyfGRos
 startedAt: 2027-01-02T04:02:45Z
-endedAt: 2027-01-02T04:16:12Z
+endedAt: 2027-01-02T04:25:46Z
 kind: autonomous
 goal: Daily docs audit
 status: in-review
-outcome: Six doc fixes in review, one decision-record fix still to open, one hook problem filed
-summary: "Scheduled audit-docs run. Three reviewers and two checkers. Final verdicts over 11 findings: 6 CONFIRMED, 2 CONFIRMED-BUT, 3 WRONG. Six fixes are in the sweep PR #4618. The ADR-0011 fix (a failed build during a container restart leaves the site down) goes into a separate human-merged PR after it. The create_session guard spelling gap was filed as issue #4617. Not applied: the Routine-trigger sentence move and the pr-workflow sentence move (both WRONG, earlier PRs chose those placements) and the move of visitor-loop rulings into Tenant glossaries (WRONG on the second check, it only duplicates). All work was agent-initiated under the schedule."
+outcome: Six doc fixes merged, one decision-record fix waits for a human merge, one hook problem filed
+summary: "Scheduled audit-docs run. Three reviewers and two checkers. Final verdicts over 11 findings: 6 CONFIRMED, 2 CONFIRMED-BUT, 3 WRONG. Six fixes merged in the sweep PR #4618. The ADR-0011 fix (a failed build during a container restart leaves the site down) is PR #4619 and waits for a human merge. The create_session guard spelling gap was filed as issue #4617. Not applied: the Routine-trigger sentence move and the pr-workflow sentence move (both WRONG, earlier PRs chose those placements) and the move of visitor-loop rulings into Tenant glossaries (WRONG on the second check, it only duplicates). All work was agent-initiated under the schedule."
 prs:
   - "4618"
+  - "4619"
 docsRead:
   - path: docs/agents/git-conventions.md
     reason: (no reason given)
@@ -98,6 +99,10 @@ docsRead:
     reason: (no reason given)
   - path: .agents/skills/audit-docs/SKILL.md
     reason: (no reason given)
+  - path: docs/adr/0011-poc-self-updating-deploy-container.md
+    reason: (read before editing)
+  - path: docs/design/08-converged-decisions.md
+    reason: (no reason given)
   - path: GLOSSARY.md
     reason: (no reason given)
   - path: docs/adr/0005-skill-model.md
@@ -136,8 +141,6 @@ docsRead:
     reason: (no reason given)
   - path: docs/agents/verifying-ui-changes.md
     reason: (no reason given)
-  - path: docs/adr/0011-poc-self-updating-deploy-container.md
-    reason: (no reason given)
   - path: docs/adr/0003-agent-operating-model-and-governance.md
     reason: (no reason given)
   - path: docs/adr/0023-guest-driven-demo-pipeline.md
@@ -147,6 +150,10 @@ docsRead:
   - path: .agents/skills/frictions-to-fixes/design-brief.md
     reason: (no reason given)
   - path: .agents/skills/triage/SKILL.md
+    reason: (no reason given)
+  - path: docs/adr/0030-adrs-document-a-decision-not-its-history.md
+    reason: (no reason given)
+  - path: docs/adr/TEMPLATE.md
     reason: (no reason given)
 skillsUsed:
   - name: code-review
@@ -167,17 +174,26 @@ frictions:
   - description: First checker pass on the ruling moves said partly confirmed, second said wrong for every line; one extra round.
     solution: Tell checkers to judge a move on whether duplication goes down, in the first brief.
     severity: minor
-durationSec: 808
+  - description: The checker-confirmed ADR-0011 sentence contradicted its bullet's bold lead; both review axes caught it.
+    solution: Ask checkers to read the whole bullet or paragraph a replacement lands in.
+    severity: minor
+durationSec: 1382
 models:
-  claude-sonnet-5-6: 72
+  claude-sonnet-5-6: 119
 toolCounts:
-  Bash: 25
-  Agent: 7
+  Bash: 42
+  Agent: 9
   SendMessage: 1
-  Skill: 3
-  Write: 3
-  mcp__github__subscribe_pr_activity: 1
+  Skill: 5
+  Write: 4
+  mcp__github__subscribe_pr_activity: 2
+  ReadNotifications: 3
+  mcp__github__unsubscribe_pr_activity: 1
+  PushNotification: 1
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
+  - .claude/rules/adr-0011.md
+  - docs/adr/0011-poc-self-updating-deploy-container.md
   - .agents/skills/glassbox-curate/SKILL.md
   - .agents/skills/tinkerfund-campaign/SKILL.md
   - docs/agents/guards.md
@@ -236,6 +252,8 @@ docsReadBySubagents:
   - docs/adr/0021-multi-context-domain-docs.md
   - .agents/skills/glassbox-lesson/owner-decisions.md
   - .agents/skills/audit-docs/SKILL.md
+  - docs/adr/0011-poc-self-updating-deploy-container.md
+  - docs/design/08-converged-decisions.md
   - GLOSSARY.md
   - docs/adr/0005-skill-model.md
   - .agents/skills/visitor-loop/SKILL.md
@@ -255,12 +273,13 @@ docsReadBySubagents:
   - .agents/skills/frictions-to-fixes/impl-brief.md
   - .agents/skills/auto-triage/SKILL.md
   - docs/agents/verifying-ui-changes.md
-  - docs/adr/0011-poc-self-updating-deploy-container.md
   - docs/adr/0003-agent-operating-model-and-governance.md
   - docs/adr/0023-guest-driven-demo-pipeline.md
   - docs/adr/0027-prune-trials.md
   - .agents/skills/frictions-to-fixes/design-brief.md
   - .agents/skills/triage/SKILL.md
+  - docs/adr/0030-adrs-document-a-decision-not-its-history.md
+  - docs/adr/TEMPLATE.md
 ruleUse:
   - by: main
     answered: true
@@ -696,42 +715,104 @@ ruleUse:
       - rule: .claude/rules/guards.md
         via: hint
     reported: []
+  - by: general-purpose
+    subagent: 7
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 8
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0001.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+      - rule: .claude/rules/adr-0011.md
+        via: hint
+      - rule: .claude/rules/adr-0021.md
+        via: hint
+      - rule: .claude/rules/adr-0026.md
+        via: hint
+      - rule: .claude/rules/adr-0027.md
+        via: hint
+      - rule: .claude/rules/glossary-terms.md
+        via: hint
+    reported: []
 subagents:
   - task: Freshness review of docs
     durationSec: 103
     toolCalls: 30
     modelCalls: 14
-    tokenShare: 12.4
+    tokenShare: 10.1
   - task: Single-home review of docs
     durationSec: 152
     toolCalls: 34
     modelCalls: 9
-    tokenShare: 12.3
+    tokenShare: 10.1
   - task: Coherence review of docs
     durationSec: 152
     toolCalls: 47
     modelCalls: 14
-    tokenShare: 17.5
+    tokenShare: 14.2
   - task: Fact-check pool A and B
     durationSec: 108
     toolCalls: 21
     modelCalls: 14
-    tokenShare: 9.4
+    tokenShare: 7.7
   - task: Fact-check pool B5-6 and C
     durationSec: 232
     toolCalls: 31
     modelCalls: 19
-    tokenShare: 14.2
+    tokenShare: 11.6
   - task: Standards review of sweep
     durationSec: 32
     toolCalls: 9
     modelCalls: 6
-    tokenShare: 5.3
+    tokenShare: 4.3
   - task: Spec review of sweep
     durationSec: 31
     toolCalls: 6
     modelCalls: 5
-    tokenShare: 4.8
+    tokenShare: 3.9
+  - task: Standards review of ADR fix
+    durationSec: 703
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 3.1
+  - task: Spec review of ADR fix
+    durationSec: 705
+    toolCalls: 6
+    modelCalls: 5
+    tokenShare: 2.1
 gitBranch: claude/festive-mayer-yqwpsz
 entrypoint: remote_trigger
 cliVersion: 2.1.358
