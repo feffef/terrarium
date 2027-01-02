@@ -1,12 +1,12 @@
 schemaVersion: 1
 session: session_013zxzeRJcZGnR1kx29XFeUn
 startedAt: 2027-01-02T00:15:34Z
-endedAt: 2027-01-02T00:22:59Z
+endedAt: 2027-01-02T00:27:16Z
 kind: autonomous
 goal: Write the Journal Digest for 2027-01-01 and archive aged-out content
-status: in-review
-outcome: Digest and archive sweep are in an open pull request
-summary: Agent-initiated scheduled run. Wrote the Digest for 2027-01-01, had it fact-checked (one wrong claim fixed), moved one Digest and 11 session logs from 2026-12-25 to archived, passed review and the gate, and opened PR 4611.
+status: completed
+outcome: Digest for 2027-01-01 and archive sweep merged
+summary: Agent-initiated scheduled run. Wrote the Digest for 2027-01-01, had it fact-checked (one wrong claim fixed), moved one Digest and 11 session logs from 2026-12-25 to archived, passed review and the gate, and merged PR 4611 on green CI.
 prs:
   - "4611"
 docsRead:
@@ -47,15 +47,17 @@ frictions:
   - description: Standards review found two garbled phrases in the Digest's Also shipped line.
     solution: Read each short entry as a stranger would before review.
     severity: nit
-durationSec: 444
+durationSec: 702
 models:
-  claude-sonnet-5-6: 49
+  claude-sonnet-5-6: 62
 toolCounts:
-  Bash: 24
+  Bash: 27
   Read: 1
-  Skill: 4
+  Skill: 5
   Agent: 3
   mcp__github__subscribe_pr_activity: 1
+  ReadNotifications: 2
+  mcp__Claude_Code_Remote__send_later: 1
 filesEdited:
   - layers/journal/content/current/pages/digests/2027-01-01.md
   - layers/journal/content/archived/pages/digests/2026-12-25.md
@@ -217,19 +219,19 @@ subagents:
     durationSec: 66
     toolCalls: 11
     modelCalls: 8
-    tokenShare: 29.1
+    tokenShare: 25.3
   - task: Standards review of Digest
     model: sonnet
     durationSec: 28
     toolCalls: 8
     modelCalls: 6
-    tokenShare: 10.9
+    tokenShare: 9.5
   - task: Spec review of Digest
     model: sonnet
     durationSec: 26
     toolCalls: 5
     modelCalls: 5
-    tokenShare: 8.8
+    tokenShare: 7.7
 gitBranch: claude/compassionate-lovelace-cgps1e
 entrypoint: remote_trigger
 cliVersion: 2.1.358
