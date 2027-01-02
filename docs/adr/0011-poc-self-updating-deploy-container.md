@@ -15,7 +15,8 @@ on the server, and only a change to `deploy/` needs a new image.
   changes. A merged change to `deploy/` reaches the server only when the
   operator rebuilds the image by hand.
 - **A failed install or build changes nothing.** The last good build stays
-  live, and the next commit tries again.
+  live, and the next commit tries again. A container restart builds before it
+  serves, so a failure then leaves the site down.
 - **A merge is where code reaches the server.** Whoever can merge to `main` can
   run code there. This is why the merge is the step to guard: who may merge
   what is set by ADR-0004, ADR-0020 and ADR-0023.
@@ -28,7 +29,7 @@ the serving container keeps the site current with no step per merge: no
 pipeline that builds and publishes an image, and no redeploy.
 
 Building beside the live copy and switching only on success means a bad
-commit cannot take the site down.
+commit cannot take the running site down.
 
 The owner chose this for one server that already hosts other apps behind a
 shared proxy.
