@@ -102,3 +102,8 @@ occurrences:
     severity: nit
     description: "Edited a doc under trial scope before reading ADR-0027 in full; the hook asked for it after the write."
     solution: "Read the ADR when choosing the prune target."
+  - session: session_013zxzePnn9TsGRde3pkiPy7
+    date: "2027-01-01"
+    severity: nit
+    description: "Rewrote issue-tracker.md before reading ADR-0027 and the other ADRs it names; hooks asked only after the write."
+    solution: "prune-trial section 3 could say to read ADR-0027 before writing the cut."

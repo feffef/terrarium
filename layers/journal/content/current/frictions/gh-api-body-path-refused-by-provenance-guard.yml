@@ -472,3 +472,33 @@ occurrences:
     severity: nit
     description: "Provenance guard blocked the PR create: body written and passed through a shell variable in one command."
     solution: "Write the body with the Write tool, then pass its literal path."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Passed a shell-variable body path to gh api; the provenance guard refused it and the call was redone."
+    solution: "Write the absolute path literally in -F body=@."
+  - session: session_013zxzeRrXBvrrhEyt4hchEf
+    date: "2027-01-01"
+    severity: nit
+    description: "Provenance guard refused a gh api call whose body file was written in the same command."
+    solution: "Write the body file first, as github-integration.md says."
+  - session: session_013zxzePj9sDM723zSRyCkS6
+    date: "2027-01-01"
+    severity: nit
+    description: "Provenance guard blocked a gh api body passed by a $VAR path, which github-integration.md already warns against."
+    solution: "Pass -F body=@ with a literal absolute path."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Provenance guard blocked a command that built a PR body and posted it at once; rewrote the body with Write."
+    solution: "Write the body file first, as github-integration.md says."
+  - session: session_013zxzeRzBoaqJkEYPCdp8Lq
+    date: "2027-01-01"
+    severity: nit
+    description: "First gh api issue filing used heredocs and a shell function; the provenance guard blocked it, so I rewrote the bodies as files."
+    solution: "Write bodies with the Write tool and pass literal -F body=@ paths, as github-integration.md says."
+  - session: session_013zxzePD38ymP6wpuLMagN9
+    date: "2027-01-02"
+    severity: nit
+    description: "Provenance guard blocked a comment whose body file was written by a heredoc in the same command."
+    solution: "Write the body with the Write tool, then pass its literal path."

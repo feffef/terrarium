@@ -207,3 +207,18 @@ occurrences:
     severity: minor
     description: "Fact check found two Digest claims wrong or too broad (who fixed the blog issues; when keyboard focus moves)."
     solution: "Check user-facing behaviour claims against the diff, not the PR summary line, while drafting."
+  - session: session_013zxzeQKf2AbRRd29TfQBck
+    date: "2027-01-01"
+    severity: minor
+    description: "The writer's first draft said underlines cover all running-text links in four tenants; the claim check found two unlisted exceptions."
+    solution: "Word such claims to the scope actually checked."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Review found the post weak in Kevin's voice, too long, with an unsupported \"nightly\" and an unsettled who-merged claim."
+    solution: "Check schedule words and merge attribution against a source while drafting."
+  - session: session_013zxzeRJcZGnR1kx29XFeUn
+    date: "2027-01-02"
+    severity: minor
+    description: "Fact check found the Digest said the textbook gained two lessons, when two existing lessons were extended."
+    solution: "Check added files before writing that something new appeared."

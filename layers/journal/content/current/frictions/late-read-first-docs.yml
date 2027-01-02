@@ -503,3 +503,38 @@ occurrences:
     severity: nit
     description: "design-brief names neither git-conventions nor github-integration, so its agent ran git and gh before reading them."
     solution: "Name them in the brief, or leave it to the hint."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Design subagent ran git log and gh api before the git and GitHub docs; design-brief names neither."
+    solution: "Have design-brief name both docs."
+  - session: session_013zxzePj9sDM723zSRyCkS6
+    date: "2027-01-01"
+    severity: nit
+    description: "First fetch ran in the same command that printed git-conventions.md, before it was read."
+    solution: "Read the doc in its own call before any git command."
+  - session: session_013zxzeQKf2AbRRd29TfQBck
+    date: "2027-01-01"
+    severity: nit
+    description: "Ran git fetch and log before reading git-conventions.md, as CLAUDE.md asks; the hint caught it."
+    solution: "Have glassbox-curate step 1 list the three agent docs before any command."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Ran git log and status before reading docs/agents/git-conventions.md, against CLAUDE.md; a hint prompted the read."
+    solution: "Read the doc before the rotation script's sibling git commands in step 2."
+  - session: session_013zxzeRzBoaqJkEYPCdp8Lq
+    date: "2027-01-01"
+    severity: nit
+    description: "Took an element screenshot without first reading docs/agents/verifying-ui-changes.md, as ui-verification.md requires."
+    solution: "visitor-loop step 3 could point to that doc where it asks for a rendered check."
+  - session: session_013zxzeNxWWVpK2DWjVouQDe
+    date: "2027-01-01"
+    severity: nit
+    description: "Ran gh api issue reads before reading docs/agents/github-integration.md, which CLAUDE.md requires first; the calls were right."
+    solution: "Read the doc at the start of a harvest, before the first tracker call."
+  - session: session_013zxzePD38ymP6wpuLMagN9
+    date: "2027-01-02"
+    severity: nit
+    description: "First git status and log ran in the same call that first printed git-conventions.md, against CLAUDE.md."
+    solution: "Read the doc in its own call first."

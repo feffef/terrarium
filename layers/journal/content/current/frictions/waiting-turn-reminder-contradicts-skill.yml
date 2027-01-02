@@ -28,3 +28,8 @@ occurrences:
     severity: nit
     description: "clear-backlog asks for silent waiting turns, but the harness demanded visible text on each, producing many filler status lines."
     solution: "Harness behaviour; the Skill already allows one short line."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: nit
+    description: "Wrote short status lines while only waiting on agents: clear-backlog says end with no text, the harness re-prompts for visible output."
+    solution: "clear-backlog could allow one short status line without a question."

@@ -53,3 +53,13 @@ occurrences:
     severity: nit
     description: "Piped one log-session --author call into head, against the log-session Skill's rule; reran it unfiltered."
     solution: "Run log-session.ts bare, every time."
+  - session: session_013zxzeRbRapS9VjRgW7QV3u
+    date: "2027-01-01"
+    severity: nit
+    description: "Piped one log-session --author call into head -0, against the log-session Skill's rule; reran it unfiltered."
+    solution: "Run log-session unfiltered, as the Skill says."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: minor
+    description: "I cut log-session.ts output with head several times, against log-session's rule, and once missed its missing-ratings refusal until retrying."
+    solution: "Run it unfiltered."

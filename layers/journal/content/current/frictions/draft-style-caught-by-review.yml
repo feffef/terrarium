@@ -64,3 +64,13 @@ occurrences:
     severity: nit
     description: "Review found Digest links wrapped round phrases instead of numbers, against the digest Skill."
     solution: "Follow the Skill's link form when drafting."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Review found the post weak in Kevin's voice, too long, with an unsupported \"nightly\" and an unsettled who-merged claim."
+    solution: "Check schedule words and merge attribution against a source while drafting."
+  - session: session_013zxzeRJcZGnR1kx29XFeUn
+    date: "2027-01-02"
+    severity: nit
+    description: "Standards review found two garbled phrases in the Digest's Also shipped line."
+    solution: "Read each short entry as a stranger would before review."

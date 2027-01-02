@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "Review found four unclear or incomplete sentences and uneven publishedAt updates in this run's corrections."
     solution: "Fixed before the PR; rereading each changed passage whole, as writing-pages' Check says, catches these."
+  - session: session_013zxzePj9sDM723zSRyCkS6
+    date: "2027-01-01"
+    severity: minor
+    description: "Code review found a missed counter-example and an unbumped publishedAt in my corrections."
+    solution: "Before committing, check each corrected page's other absolute claims and the publishedAt rule."

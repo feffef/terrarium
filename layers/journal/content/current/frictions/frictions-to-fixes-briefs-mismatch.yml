@@ -126,3 +126,8 @@ occurrences:
     severity: minor
     description: "Survey agent ran prune-friction-ledger.ts bare, which edits in place, and had to restore and replay; survey-brief lists only --move."
     solution: "Say in survey-brief.md that the bare run belongs to the main session."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Survey brief 2.2 is ambiguous for a once-seen nit or minor that only nearly matches an entry."
+    solution: "State whether such a Friction opens an entry."

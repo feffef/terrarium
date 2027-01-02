@@ -1,7 +1,7 @@
 name: ledger-append-refuses-held-session
 surface: safe
-summary: The ledger append script refused a whole call because one session was already in the entry, so the survey had to retry without it.
-cause: "print-ledger-occurrence.ts --append writes through ledger-set.ts, which refuses a session the entry already holds or the call repeats (PR #2366's content test, PR #2567's named refusal); extract-frictions --unledgered still offers that session's other Frictions, so one call fails whole and is re-run. Signals: '--append fails whole', 'refuses a session already in an entry', 'no way to upgrade its severity'. On 2026-12-08 (RwLe) --skip-held dropped two held occurrences without naming them, so the survey inferred the skips from git diff."
+summary: The ledger append script takes one Friction per session and entry, so a second one fails the call or is skipped, even when it is worse.
+cause: "print-ledger-occurrence.ts --append writes through ledger-set.ts, which refuses a session the entry already holds or the call repeats (PR #2366's content test, PR #2567's named refusal); extract-frictions --unledgered still offers that session's other Frictions, so one call fails whole and is re-run. Signals: '--append fails whole', 'refuses a session already in an entry', 'no way to upgrade its severity'. On 2026-12-08 (RwLe) --skip-held dropped two held occurrences without naming them, so the survey inferred the skips from git diff. On 2027-01-01 (TGGi) --skip-held dropped a worse Friction from a held session, and no script raises the stored severity."
 status: open
 related:
   - entry: ledger-yaml-hand-edit-errors
@@ -21,3 +21,8 @@ occurrences:
     severity: minor
     description: "Survey brief gaps the subagents hit: ledger-set --create needs --surface but the brief never says so; --append refuses a second Friction of one session; design brief named a session suffix absent from the entry."
     solution: "Mention --surface and the one-per-session append rule in survey-brief step 2; give suffixes only from the entry file."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: minor
+    description: "print-ledger-occurrence --skip-held drops a worse Friction from a held session; no tool raises the stored severity."
+    solution: "Let append raise a held occurrence's severity."

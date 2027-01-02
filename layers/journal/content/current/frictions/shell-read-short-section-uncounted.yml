@@ -1,0 +1,16 @@
+name: shell-read-short-section-uncounted
+surface: safe
+summary: "A doc section read through the shell was not counted as a read, because fewer than ten of its lines were long enough to identify it. see: shell-read-detection; shell-read-brace-glob-uncounted."
+cause: "scripts/session/shell-reads.ts credits a doc only when a command's output shows at least MIN_LINES_SHOWN (10) distinct lines of MIN_DISTINCTIVE_LINE (30) characters or more, so printing one short section (sed -n '/Filing an issue/,/^## [A-Z]/p' docs/agents/issue-tracker.md, 8 such lines on 2027-01-01) counts as a glance. This is the threshold's design, not a parser miss. Signals: 'SHELL-READ-DETECTION', a sed address range or short slice of a short section, 'showed the whole section but was not counted'."
+status: open
+related:
+  - entry: shell-read-detection
+    rule: That entry is a warning about a doc credited from shell output but marked not read; here a short real read is not credited.
+  - entry: shell-read-brace-glob-uncounted
+    rule: That entry is a brace list the parser cannot follow; here the output shows too few distinct lines.
+occurrences:
+  - session: session_013zxzeRzBoaqJkEYPCdp8Lq
+    date: "2027-01-01"
+    severity: moderate
+    description: "SHELL-READ-DETECTION: `sed -n '/Filing an issue/,/^## [A-Z]/p' docs/agents/issue-tracker.md` showed the whole section but was not counted; path docs/agents/issue-tracker.md."
+    solution: "scripts/session/shell-reads.ts should count a sed address-range print that shows a section."

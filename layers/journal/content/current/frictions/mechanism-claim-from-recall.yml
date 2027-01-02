@@ -61,3 +61,8 @@ occurrences:
     severity: minor
     description: "Wrote a guessed issue-comment id into a discarded draft before listing the comments."
     solution: "Fetch html_url values before writing any comment link."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: minor
+    description: "Typed two GitHub comment ids into draft links from nowhere; both were fabricated and fixed before the blind read."
+    solution: "Fetch each comment id in the same command that writes the link, never type one."

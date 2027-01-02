@@ -73,3 +73,8 @@ occurrences:
     severity: minor
     description: "merge-pr refused an own-read of the second review's fixes, over the 10-line cap, costing another review round."
     solution: "Count the follow-up's changed lines against the cap before choosing an own read."
+  - session: session_013zxzePj9sDM723zSRyCkS6
+    date: "2027-01-01"
+    severity: minor
+    description: "merge-pr.ts refused an own-read of a three-file review fix (cap two), costing a second review round."
+    solution: "Count simpleChangeRefusal's caps before choosing an own read over code-review."

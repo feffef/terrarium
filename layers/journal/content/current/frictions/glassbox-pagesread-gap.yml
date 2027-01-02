@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "Review found pages missing from pagesRead in both curate runs."
     solution: "List every linked page a changed paragraph holds before reviewing."
+  - session: session_013zxzeQKf2AbRRd29TfQBck
+    date: "2027-01-01"
+    severity: minor
+    description: "Code review found the run entry did not name the cut facts and pagesRead lacked a page a rewritten sentence described."
+    solution: "Name each cut fact and read linked pages before completing the run entry."

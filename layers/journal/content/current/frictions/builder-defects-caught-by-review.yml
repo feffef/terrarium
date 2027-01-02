@@ -51,3 +51,8 @@ occurrences:
     severity: minor
     description: "Review found three judgement-call defects in the built word-count fix, costing a resume and a second review."
     solution: "Design brief should name the existing Lesson predicate and the limit's soft wording."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: minor
+    description: "Review found two defects on the Glass Box branch (parked split items re-listed, sample not carried into the PR) that the brief did not foresee."
+    solution: "When a brief moves items between lists, name every Skill that rewrites those lists."

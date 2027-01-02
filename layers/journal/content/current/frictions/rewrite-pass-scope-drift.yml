@@ -88,3 +88,8 @@ occurrences:
     severity: moderate
     description: "My first plain rewrite of the UI verification guide dropped about a dozen rules; two review rounds and two re-probes followed."
     solution: "prune-trial section 3 could say to tick off every rule in the old file before committing a rewrite."
+  - session: session_013zxzePnn9TsGRde3pkiPy7
+    date: "2027-01-01"
+    severity: moderate
+    description: "My first plain rewrite of issue-tracker.md weakened about eight rules; two review rounds and a second probe followed."
+    solution: "List each old rule and check it against the rewrite before committing."

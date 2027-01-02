@@ -87,3 +87,8 @@ occurrences:
     severity: minor
     description: "Review found a header comment in FeedItem.vue that the builder's change had made false."
     solution: "Fixed before the gate; the builder should reread the header of each component it changes."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: moderate
+    description: "Review found the Glass Box design missed that writing-pages' Check would tell other runs to fix the new warnings; three extra builder rounds."
+    solution: "Design brief: name every consumer of a command whose output a fix changes."

@@ -75,3 +75,8 @@ occurrences:
     severity: minor
     description: "audit-skills step 2: verified only the findings escalated, not every subagent finding against its source."
     solution: "Verify each finding or record it as unverified in its note."
+  - session: session_013zxzePD38ymP6wpuLMagN9
+    date: "2027-01-02"
+    severity: minor
+    description: "Fact check found a false claim, copied unverified from a subagent, and lost suspicions in the rewritten audit notes."
+    solution: "Check each subagent claim against current files and diff old against new notes before the fact check."
