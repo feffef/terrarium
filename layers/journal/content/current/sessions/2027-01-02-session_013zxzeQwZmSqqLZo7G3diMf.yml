@@ -1,0 +1,281 @@
+schemaVersion: 1
+session: session_013zxzeQwZmSqqLZo7G3diMf
+startedAt: 2027-01-02T13:08:56Z
+endedAt: 2027-01-02T13:20:51Z
+kind: autonomous
+goal: Daily Prune Trial of the Platform's instructions
+status: in-review
+outcome: Harvest trial held; glassbox-curate Skill rewritten plainly, PR open
+summary: Scheduled run, all agent-initiated under the prune-trial Skill. Judged the harvest drop-rule trial as held. Opened a new trial that rewrites the glassbox-curate Skill plainly. The criterion-1 search found no clean failed rule with 200 or more removable words, so the cut is small (54 words). Review found the rewrite had narrowed rule 7, which was restored after the Sonnet probe. PR 4626 is open, waiting for CI.
+prs:
+  - "4626"
+docsRead:
+  - path: .agents/skills/dispatch-subagents/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/clear-backlog/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-curate/SKILL.md
+    reason: (read before editing)
+  - path: .agents/skills/prune-trial/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/writing-for-agents/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/git-conventions.md
+    reason: (no reason given)
+  - path: docs/agents/issue-tracker.md
+    reason: (no reason given)
+  - path: .agents/skills/harvest/SKILL.md
+    reason: (no reason given)
+  - path: docs/agents/pr-workflow.md
+    reason: (no reason given)
+  - path: docs/agents/github-integration.md
+    reason: (no reason given)
+  - path: .agents/skills/glassbox-lesson/SKILL.md
+    reason: (no reason given)
+  - path: .agents/skills/frictions-to-fixes/survey-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/visitor-brief.md
+    reason: (no reason given)
+  - path: .agents/skills/visitor-loop/SKILL.md
+    reason: (no reason given)
+skillsUsed:
+  - name: code-review
+    reason: (no reason given)
+  - name: close-session
+    reason: (no reason given)
+  - name: log-session
+    reason: (no reason given)
+  - name: prune-trial
+    reason: (invoked as a slash command)
+frictions:
+  - description: Called gh api before reading docs/agents/github-integration.md, against CLAUDE.md read-first rule; a hint reminded me.
+    solution: Read it before the first gh call of the verdict step.
+    severity: nit
+  - description: Briefed a subagent before reading the dispatch-subagents Skill; the dispatch-read guard blocked the call.
+    solution: None needed; the guard worked.
+    severity: nit
+  - description: Wrote the PR body file and posted it in one command; the provenance guard blocked it.
+    solution: Write the file first, as github-integration.md says.
+    severity: nit
+  - description: Called code-review with no head sha in args, although pr-workflow.md says to paste the printed call; the guard blocked it.
+    solution: Paste the printed args whole.
+    severity: nit
+  - description: The plain rewrite of glassbox-curate narrowed rule 7; both reviewers caught it before the PR.
+    solution: None needed; review worked.
+    severity: minor
+  - description: "SHELL-READ-DETECTION: a real read of the three open trial files was not counted. Command: cd /home/user/terrarium && git status -sb | head -3 && cat docs/agents/git-conventions.md && ls .agents/prune-trials/ && cat .agents/prune-trials/*  Expected path: .agents/prune-trials/*.yml."
+    solution: shell-reads.ts could expand a glob passed to cat, or say it does not.
+    severity: moderate
+durationSec: 715
+models:
+  claude-sonnet-5-6: 79
+toolCounts:
+  Bash: 31
+  Agent: 5
+  Read: 3
+  Skill: 4
+  Write: 2
+  mcp__claude-code-remote__subscribe_pr_activity: 1
+filesEdited:
+  - .agents/prune-trials/2027-01-02-glassbox-curate.yml
+  - .agents/skills/glassbox-curate/SKILL.md
+  - .agents/prune-trials/2026-12-30-harvest-drops.yml
+  - layers/journal/content/current/frictions/glassbox-curate-read-first-skipped.yml
+  - layers/journal/content/current/frictions/glassbox-curate-steps-skipped.yml
+  - layers/journal/content/current/frictions/harvest-drops-without-code-read.yml
+  - layers/journal/content/current/frictions/harvest-first-pass-shallow.yml
+rulesGlobal:
+  - .claude/rules/adr-0004.md
+  - .claude/rules/adr-0009.md
+  - .claude/rules/adr-0003.md
+  - .claude/rules/adr-0017.md
+docsReadBySubagents:
+  - .agents/skills/prune-trial/SKILL.md
+  - .agents/skills/frictions-to-fixes/survey-brief.md
+  - .agents/skills/visitor-loop/visitor-brief.md
+  - .agents/skills/visitor-loop/SKILL.md
+  - .agents/skills/writing-for-agents/SKILL.md
+ruleUse:
+  - by: main
+    answered: true
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/dispatch-subagents/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
+    reported:
+      - path: .claude/rules/adr-0027.md
+        value: steered
+        why: set judging and trial bounds
+      - path: .claude/rules/adr-0004.md
+        value: steered
+        why: gate and code-review before the PR
+      - path: .claude/rules/adr-0003.md
+        value: duplicate
+        why: "skill: ship one PR"
+      - path: .claude/rules/adr-0009.md
+        value: duplicate
+        why: "skill: close-session"
+      - path: .claude/rules/adr-0017.md
+        value: steered
+        why: header on the PR body
+      - path: .claude/rules/adr-0005.md
+        value: duplicate
+        why: "skill: gated PR for a Skill edit"
+      - path: .claude/rules/adr-0029.md
+        value: unrelated
+      - path: .claude/rules/adr-0030.md
+        value: unrelated
+      - path: .claude/rules/adr-0015.md
+        value: unrelated
+      - path: .claude/rules/adr-0022.md
+        value: unrelated
+      - path: docs/agents/pr-workflow.md
+      - path: .agents/skills/dispatch-subagents/SKILL.md
+  - by: general-purpose
+    subagent: 1
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0015.md
+        via: native
+        trigger: .agents/skills/frictions-to-fixes/survey-brief.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: docs/agents/pr-workflow.md
+      - rule: .claude/rules/adr-0029.md
+        via: hint
+      - rule: .claude/rules/adr-0030.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+      - rule: .claude/rules/adr-0022.md
+        via: native
+        trigger: .agents/skills/clear-backlog/SKILL.md
+      - rule: .claude/rules/adr-0028.md
+        via: hint
+      - rule: .claude/rules/adr-0004-human-merge.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 2
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/glassbox-curate/SKILL.md
+    reported: []
+  - by: general-purpose
+    subagent: 3
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+      - rule: .claude/rules/adr-0030.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0027.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0005.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0029.md
+        via: native
+        trigger: .agents/skills/prune-trial/SKILL.md
+      - rule: .claude/rules/adr-0015.md
+        via: hint
+      - rule: .claude/rules/tenant-glossary.md
+        via: hint
+    reported: []
+  - by: general-purpose
+    subagent: 4
+    answered: false
+    loads:
+      - rule: .claude/rules/adr-0004.md
+        via: start
+      - rule: .claude/rules/adr-0009.md
+        via: start
+      - rule: .claude/rules/adr-0003.md
+        via: start
+      - rule: .claude/rules/adr-0017.md
+        via: start
+    reported: []
+subagents:
+  - type: general-purpose
+    task: Find instruction prose that already failed
+    denied: true
+  - type: general-purpose
+    task: Find instruction prose that already failed
+    durationSec: 151
+    toolCalls: 23
+    modelCalls: 10
+    tokenShare: 22.1
+  - type: general-purpose
+    task: Probe rewritten curate Skill
+    model: sonnet
+    durationSec: 246
+    toolCalls: 3
+    modelCalls: 3
+    tokenShare: 3.5
+  - task: Standards review of prune
+    durationSec: 68
+    toolCalls: 13
+    modelCalls: 8
+    tokenShare: 9.5
+  - task: Spec review of prune
+    durationSec: 33
+    toolCalls: 5
+    modelCalls: 4
+    tokenShare: 5.6
+gitBranch: claude/practical-rubin-kn6gcw
+entrypoint: remote_trigger
+cliVersion: 2.1.358
+trigger: prune-trial
+landedBy: Stop
