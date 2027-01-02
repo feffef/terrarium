@@ -1,0 +1,23 @@
+problem: >
+  glassbox-curate's write, check and land steps did not hold (issues #3634 and
+  #3876, ledger glassbox-curate-steps-skipped, last seen 2026-12-30), and the
+  Skill is long. SKILL.md is rewritten plainly: dense paragraphs become lists
+  and some restatements are cut; no rule or step number changes. Chosen after
+  the criterion-1 search subagent this run (tracker issue bodies by regex, about
+  17 excerpts truncated, older matches unread; hook headers and guards.md not
+  read) listed four candidates, none a clean case; this Skill has the most prose
+  among them. SKILL.md: 120 lines added, 121 removed, 68 words fewer.
+territory:
+  paths:
+    - .agents/skills/glassbox-curate/SKILL.md
+  keywords:
+    - glassbox-curate
+opened: 2027-01-02
+proven: false
+check: >
+  Damage is a major or blocker Friction where a glassbox-curate run skipped the
+  writer, claim checker, fresh reader or index read, stopped its Loop early, or
+  merged a PR that waits for the owner, because the rewrite blurred the rule.
+  Also compare the share of sessions hitting glassbox-curate-steps-skipped and
+  glassbox-curate-read-first-skipped. NOT damage: a rename-only or cut-only run
+  using its lane, or a run that stops on nothing to pick or at 30 minutes.
