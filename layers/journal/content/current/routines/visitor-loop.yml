@@ -1,13 +1,5 @@
 name: visitor-loop
 runs:
-  - session: session_013zxzeRvus1zEAfrkw12ymR
-    startedAt: 2026-12-02T16:02:52Z
-    durationSeconds: 324
-    inputTokens: 145
-    outputTokens: 39205
-    cacheReadTokens: 4375879
-    cacheWriteTokens: 281633
-    costUsd: 1.6688919
   - session: session_013zxzeSpq1XUaNowBYKM1r8
     startedAt: 2026-12-03T16:02:43Z
     durationSeconds: 309
@@ -240,3 +232,11 @@ runs:
     cacheReadTokens: 5659978
     cacheWriteTokens: 437632
     costUsd: 2.4752108
+  - session: session_013zxzeRzBoaqJkEYPCdp8Lq
+    startedAt: 2027-01-01T16:02:44Z
+    durationSeconds: 452
+    inputTokens: 141
+    outputTokens: 56685
+    cacheReadTokens: 4508251
+    cacheWriteTokens: 407278
+    costUsd: 2.1711716
