@@ -1,7 +1,7 @@
 name: clear-backlog-section-2-steps-skipped
 surface: safe
 summary: "Clear-backlog runs skipped required steps of the grilling section, such as calling the grilling Skill or relabelling approved issues. see: clear-backlog-chat-rules-slips (The slip is what the orchestrator wrote in chat, not a skipped step.)"
-cause: "The orchestrator runs clear-backlog SKILL.md section 2 from memory and skips a step: the Done step (never calls the grilling Skill or reads it), or setting ready-for-agent once a sample is approved, which merge-pr.ts then refuses at merge. Signals: 'skipped the section 2', 'not relabelled ready-for-agent'."
+cause: "The orchestrator runs clear-backlog SKILL.md section 2 from memory and skips a step: the Done step (never calls the grilling Skill or reads it), or setting ready-for-agent once a sample is approved, which merge-pr.ts then refuses at merge. Signals: 'skipped the section 2', 'not relabelled ready-for-agent'. On 2027-01-01 (QNFJ) the grilling Skill was read only after the questions were asked."
 status: open
 related:
   - entry: clear-backlog-chat-rules-slips
@@ -15,3 +15,8 @@ occurrences:
     severity: minor
     description: "Skipped the clear-backlog section 2 Done step: never called the grilling Skill or read its SKILL.md."
     solution: "Put the grilling Skill call as the first step of section 2, not in its Done line."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: nit
+    description: "Read the grilling Skill only after asking the questions, though clear-backlog step 2 says to run it for the list."
+    solution: "Call it before writing Q1."

@@ -56,11 +56,6 @@ fixes:
     date: "2026-12-26"
     summary: "Prune Trial: the survey brief confirms only the labels the run acts on."
 occurrences:
-  - session: session_013zxzeQSRa7rX29RbY99ybZ
-    date: "2026-12-18"
-    severity: minor
-    description: "Survey brief omits --surface for ledger-set --create and archived session logs, and design brief gave only a vague trial-territory path; subagents reported each."
-    solution: "Add the --surface flag, the archived path and the real trial-territory.ts path to the briefs."
   - session: session_013zxzeRwsuAUiWk9iufCT3K
     date: "2026-12-19"
     severity: minor
@@ -126,3 +121,8 @@ occurrences:
     severity: minor
     description: "Survey agent ran prune-friction-ledger.ts bare, which edits in place, and had to restore and replay; survey-brief lists only --move."
     solution: "Say in survey-brief.md that the bare run belongs to the main session."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Survey brief 2.2 is ambiguous for a once-seen nit or minor that only nearly matches an entry."
+    solution: "State whether such a Friction opens an entry."

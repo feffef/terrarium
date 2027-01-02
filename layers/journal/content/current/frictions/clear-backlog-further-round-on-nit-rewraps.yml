@@ -1,7 +1,7 @@
 name: clear-backlog-further-round-on-nit-rewraps
 surface: safe
 summary: "clear-backlog started another full review round because nit fixes changed more than ten lines, and the round found little. see: followup-review-overcost."
-cause: "clear-backlog SKILL.md section 3 started a new review round whenever a round's fix commits together changed more than 10 raw lines, whatever the findings, so nit rewraps set off rounds on prose branches. PR #4492 (2026-12-28T11:28Z, issue #4477) starts one only after a defect, spec-mismatch or missing-test finding; a session started after it that runs another round after a nit-only one is a new occurrence. Signals: 'over-10-changed-lines', 'round two', 'second review round after nit-only fixes'. On 2026-12-29 (QvX1, after #4492) a test-only fix for an earlier finding passed the changed-line count and started a second round that found one comment nit (about 190k subagent tokens)."
+cause: "clear-backlog SKILL.md section 3 started a new review round whenever a round's fix commits together changed more than 10 raw lines, whatever the findings, so nit rewraps set off rounds on prose branches. PR #4492 (2026-12-28T11:28Z, issue #4477) starts one only after a defect, spec-mismatch or missing-test finding; a session started after it that runs another round after a nit-only one is a new occurrence. Signals: 'over-10-changed-lines', 'round two', 'second review round after nit-only fixes'. On 2026-12-29 (QvX1, after #4492) a test-only fix for an earlier finding passed the changed-line count and started a second round that found one comment nit (about 190k subagent tokens). On 2027-01-01 (QNFJ) the one-reviewer size escalation (10 changed lines) counted rewrapped prose."
 status: open
 related:
   - entry: followup-review-overcost
@@ -31,3 +31,8 @@ occurrences:
     severity: minor
     description: "The home-page branch's second review round, triggered by changed-line count after a test-only fix, found one comment nit at about 190k subagent tokens."
     solution: "clear-backlog section 3 step 4 could ignore test-only lines when counting toward a further round."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: nit
+    description: "Retro, Both reviewer: size escalation counted rewrapped prose, the brief named one BOTH reviewer yet described separate axes, and a script path was wrong (unverified)."
+    solution: "Count changed words for single-file prose diffs and fix the brief wording in clear-backlog-build.js."

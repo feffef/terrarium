@@ -26,3 +26,8 @@ occurrences:
     severity: minor
     description: "Retro, reviewers: a re-check ran only to confirm two wording nits, and on a two-file prose diff Spec and Standards raised the same two findings."
     solution: "clear-backlog: skip re-checks for nit-only fixes, and set small for small prose-only branches or widen the small bar."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: nit
+    description: "Retro, Standards and Spec reviewers: the two axes repeated each other (2 of 3 findings on Glass Box, 2 on Journal)."
+    solution: "clear-backlog-build.js could give small instruction-only diffs one combined reviewer; the Glass Box review still caught two real gaps."

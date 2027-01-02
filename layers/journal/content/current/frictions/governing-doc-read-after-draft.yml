@@ -199,3 +199,8 @@ occurrences:
     severity: nit
     description: "The tenant-glossary guard blocked a builder's Edit only after script-made edits there had passed (builder's report, unverified)."
     solution: "Have the guard cover script writes, or note the gap."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: nit
+    description: "Skipped the tenant-glossary rule: wrote Midden and Journal sample code and build briefs without reading either Tenant's glossary."
+    solution: "Read the layer glossary when first editing a sample under layers/."

@@ -17,11 +17,6 @@ notes: |-
   2026-12-18 design: no change: every lever is a Human-only hook or rule path and the late read is the designed backstop; revisit only if a human wants the hint scoped
   2026-12-21 design: no change dropped: every lever is a Human-only hook or rule path; new angle is ADR-0012 firing on every blog post (paths layers/blog/content/**), a one-call cost
 occurrences:
-  - session: session_013zxzeNwSmjD2eU8hRRXNc5
-    date: "2026-12-18"
-    severity: nit
-    description: "The ADR-0017 read the hook asked for was skipped; the edit did not touch its subject, so no harm."
-    solution: "Let the hook skip an ADR the edited text only mentions in passing."
   - session: session_013zxzePisWRKJoSK47mBaUP
     date: "2026-12-19"
     severity: nit
@@ -102,3 +97,8 @@ occurrences:
     severity: nit
     description: "Edited a doc under trial scope before reading ADR-0027 in full; the hook asked for it after the write."
     solution: "Read the ADR when choosing the prune target."
+  - session: session_013zxzePnn9TsGRde3pkiPy7
+    date: "2027-01-01"
+    severity: nit
+    description: "Rewrote issue-tracker.md before reading ADR-0027 and the other ADRs it names; hooks asked only after the write."
+    solution: "prune-trial section 3 could say to read ADR-0027 before writing the cut."

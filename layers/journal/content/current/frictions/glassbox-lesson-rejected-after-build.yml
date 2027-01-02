@@ -1,9 +1,8 @@
 name: glassbox-lesson-rejected-after-build
 surface: safe
 summary: A new lesson, or a split into several, was written, checked and reviewed before the owner closed it as not interesting enough.
-cause: "A glassbox-curate run takes a gap that needs a new Lesson, or splits an over-long one, and runs the whole write, check and review cycle before the owner is asked whether it is wanted. Signals: 'closed as not interesting', a new or split Lesson PR closed unmerged. PR #4460 (2026-12-27) holds an unasked non-central new Lesson as an owner question; it did not reach splits, and on 2026-12-31 a three-way split was built and closed. PR #4579 recorded cut-not-split on the memory page; the glassbox-update and glassbox-curate Skills still prefer a split (#4587)."
-status: tracked
-ref: "#4587"
+cause: "A glassbox-curate run takes a gap that needs a new Lesson, or splits an over-long one, and runs the whole write, check and review cycle before the owner is asked whether it is wanted. Signals: 'closed as not interesting', a new or split Lesson PR closed unmerged. PR #4460 (2026-12-27) holds an unasked non-central new Lesson as an owner question; PR #4579 recorded cut-not-split on the memory page; PR #4608 (2027-01-01T19:48Z) makes both Skills cut first and ask before a length split. A split or unasked Lesson built by a run started after that is a new occurrence."
+status: open
 fixes:
   - pr: 4460
     date: "2026-12-27"
@@ -11,6 +10,9 @@ fixes:
   - pr: 4579
     date: "2026-12-31"
     summary: "Records on the Glass Box memory page that an over-long Lesson is cut, not split, unless each part stands on its own."
+  - pr: 4608
+    date: "2027-01-01"
+    summary: "The glassbox-curate and glassbox-update Skills cut an over-long Lesson before splitting it and ask the owner before a length split."
 occurrences:
   - session: session_013zxzeNwL59x6Drj341cDcG
     date: "2026-12-26"

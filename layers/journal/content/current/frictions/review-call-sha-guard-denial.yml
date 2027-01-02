@@ -14,11 +14,6 @@ notes: |-
   2026-12-20 design: auto-fill sha or reword printed call dropped: fix is in the Human-only guard, cost one retry; newer nit occurrences since, same cause
   2026-12-21 design: no change dropped: guard is Human-only, caught before any review runs; two more nits (T9oH, PzXL), rate flat at 1-3 a day
 occurrences:
-  - session: session_013zxzeP7w3kmsN5XPjgArRn
-    date: "2026-12-18"
-    severity: nit
-    description: "Called code-review with args origin/main only; the Review-call sha guard blocked it and I reran with the printed args."
-    solution: "blog-post step 9 could name verdict-line.ts --review-call as the source of the args."
   - session: session_013zxzeS2L3bWEnBWMvMBaTx
     date: "2026-12-19"
     severity: nit

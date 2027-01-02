@@ -2,7 +2,8 @@ name: blog-post-run-subagent-cost
 surface: safe
 summary: "A blog run spent many subagents, each reading tens of thousands of tokens, to produce one or two short posts; see: followup-review-overcost, fact-check-blob-resign-rounds."
 cause: "A blog-post run adds a reader, two-axis code review and fact-check passes for every post, whatever its length. Signals: 'seven subagents for one short post', 'thirteen subagents for two short posts'."
-status: open
+status: tracked
+ref: "#4614"
 related:
   - entry: followup-review-overcost
     rule: That entry is pr-workflow's rounds on a tiny push or follow-up; here the whole blog-post pipeline on a first draft.
@@ -22,3 +23,8 @@ occurrences:
     severity: moderate
     description: "Two short posts took nine subagents and two resumes, the cost earlier blog runs logged."
     solution: "Let one reviewer cover both axes on a single-post diff."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: moderate
+    description: "Two short posts took ten subagents (two readers, a second reader, four reviewers, three fact checks)."
+    solution: "Let one fresh reviewer cover the Standards and Spec axes for a single prose post."

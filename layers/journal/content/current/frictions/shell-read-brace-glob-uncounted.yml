@@ -1,11 +1,13 @@
 name: shell-read-brace-glob-uncounted
 surface: safe
-summary: "A doc read through the shell was not counted because the command named it with a brace list. see: shell-read-detection."
+summary: "A doc read through the shell was not counted because the command named it with a brace list. see: shell-read-detection; shell-read-short-section-uncounted."
 cause: "scripts/session/shell-reads.ts scanShellReadsByOutput credits a doc under a QUOTING_SURFACE command (one containing git log/show/diff, gh, or a Journal path) only when the command names it literally; a brace list such as personas/{a,b,c}.md is a glob (GLOB_OR_VAR), so a real read in the same compound command goes uncounted. Signals: 'SHELL-READ-DETECTION', brace list, 'Not counted as read via shell'."
 status: open
 related:
   - entry: shell-read-detection
     rule: That entry is a warning about a doc credited from shell output but marked not read; here a real read is not credited at all.
+  - entry: shell-read-short-section-uncounted
+    rule: That entry is a short section below the line threshold; here a brace list hides a real read.
 fixes:
   - pr: 4410
     date: "2026-12-26"

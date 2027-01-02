@@ -78,3 +78,13 @@ occurrences:
     severity: minor
     description: "Read only parts of issue-tracker.md and triage-labels.md before filing an issue, against CLAUDE.md's read-first rule."
     solution: "Read both whole before the first issue write; audit-skills step 6 names only the filing section."
+  - session: session_013zxzeRzBoaqJkEYPCdp8Lq
+    date: "2027-01-01"
+    severity: minor
+    description: "Filed issues without reading docs/agents/triage-labels.md and only one section of issue-tracker.md, against CLAUDE.md's docs-first rule."
+    solution: "visitor-loop step 4 already names the filing section; naming triage-labels.md there would prompt the read."
+  - session: session_013zxzePD38ymP6wpuLMagN9
+    date: "2027-01-02"
+    severity: minor
+    description: "Read only issue-tracker.md from its filing section onward before filing, against CLAUDE.md's read-first rule."
+    solution: "Read it whole; audit-skills step 6 names only the filing section."

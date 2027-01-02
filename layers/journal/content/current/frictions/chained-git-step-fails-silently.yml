@@ -58,3 +58,18 @@ occurrences:
     severity: nit
     description: "Chained git add and git commit in one call, against git-conventions."
     solution: "One state-changing git command per call."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Chained git commit to add and push with && against git-conventions; nothing failed."
+    solution: "One state-changing git command per call."
+  - session: session_013zxzeRrXBvrrhEyt4hchEf
+    date: "2027-01-01"
+    severity: nit
+    description: "Chained git add with commit, and fetch with checkout -B, against git-conventions' one-command-per-call rule; nothing went wrong."
+    solution: "Run each state-changing git command alone, as git-conventions.md says."
+  - session: session_013zxzeRJcZGnR1kx29XFeUn
+    date: "2027-01-02"
+    severity: nit
+    description: "Chained state-changing git commands (fetch with merge, sed with add, log with push) against git-conventions' one-per-call rule."
+    solution: "Give each add, merge and push its own call; nothing failed."

@@ -136,3 +136,8 @@ occurrences:
     severity: nit
     description: "Retro, reviewers: re-checks of a comment fix and a helper rename caught nothing but cost two agent resumes."
     solution: "In clear-backlog section 3, skip the re-check when fixes only touch comments or names."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: minor
+    description: "A four-line, findings-only ledger follow-up needed a fresh two-reviewer code-review because the own-read file cap is two."
+    solution: "Let a findings-only data follow-up in the ledger take an own read."

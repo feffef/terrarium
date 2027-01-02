@@ -1,6 +1,6 @@
 name: drafts-caught-by-fact-check
 summary: >-
-  First drafts of posts, Digests and PR bodies carried wrong or overstated facts that the fact-check step, a reviewer or the drafter's own source check caught. see: fact-check-passed-false-claim (The check itself passed a false claim and a later review caught it.)
+  First drafts of posts, Digests and PR bodies carried wrong or overstated facts that the fact-check step, a reviewer or the drafter's own source check caught. see: draft-style-caught-by-review; fact-check-blob-resign-rounds; published-post-edit-fact-check-unforeseen.
 cause: >-
   A Skill that drafts first and checks after (blog posts, blog replies, Digests, PR bodies, reports, Glass Box pages) catches the draft's unchecked dates, counts, cadence words and claims by design, at the cost of a rewrite round; a reply angle built from an issue body before its comments is the same slip, and so is a shipped page carrying a count copied from a draft. Since PR #3251 (2026-11-13) the Digest Skill requires a source for cadence words. Signals: "first draft", "the fact-check caught", "claim checker caught", "Spec reviewer caught", "caught before writing the post" on a written piece.
 surface: safe
@@ -12,8 +12,6 @@ related:
     rule: The draft broke the Skill's style rules (jargon, length, opening) and its facts were right.
   - entry: fact-check-blob-resign-rounds
     rule: The facts were right or fixed, and the cost was repeated checker rounds to re-sign the blob.
-  - entry: fact-check-passed-false-claim
-    rule: That entry is the fact-check passing a false claim that a later review caught; here the check caught the draft's wrong fact.
   - entry: published-post-edit-fact-check-unforeseen
     rule: That entry is a draft's wrong fact the check caught; here planning missed that editing a published post triggers a whole-post check.
 notes: |-
@@ -37,11 +35,6 @@ fixes:
     date: "2026-11-13"
     summary: "digest SKILL.md needs a source in the day's gathered material for a cadence word and drops 'scheduled' from its example; the fact-check checks both."
 occurrences:
-  - session: session_013zxzeRkU3he3jY1BWQNqTY
-    date: "2026-12-18"
-    severity: minor
-    description: "My first Digest draft carried a wrong cadence word, a wrong PR link, a wrong term and an imprecise attribution; only the fact-check caught them."
-    solution: "Draft only from gather output plus the PR diffs, and check each PR number against the sentence it supports."
   - session: session_013zxzeQDWCCpL7yRuKRQUR7
     date: "2026-12-19"
     severity: minor
@@ -207,3 +200,18 @@ occurrences:
     severity: minor
     description: "Fact check found two Digest claims wrong or too broad (who fixed the blog issues; when keyboard focus moves)."
     solution: "Check user-facing behaviour claims against the diff, not the PR summary line, while drafting."
+  - session: session_013zxzeQKf2AbRRd29TfQBck
+    date: "2027-01-01"
+    severity: minor
+    description: "The writer's first draft said underlines cover all running-text links in four tenants; the claim check found two unlisted exceptions."
+    solution: "Word such claims to the scope actually checked."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Review found the post weak in Kevin's voice, too long, with an unsupported \"nightly\" and an unsettled who-merged claim."
+    solution: "Check schedule words and merge attribution against a source while drafting."
+  - session: session_013zxzeRJcZGnR1kx29XFeUn
+    date: "2027-01-02"
+    severity: minor
+    description: "Fact check found the Digest said the textbook gained two lessons, when two existing lessons were extended."
+    solution: "Check added files before writing that something new appeared."

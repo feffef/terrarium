@@ -24,3 +24,13 @@ occurrences:
     severity: nit
     description: "Gave the standards reviewers a condensed smell baseline instead of pasting it in full, against code-review."
     solution: "Paste the baseline as the Skill writes it."
+  - session: session_013zxzeTGGit9zNpViwYNhSA
+    date: "2027-01-01"
+    severity: nit
+    description: "Code-review briefs to Standards reviewers left out or shortened the smell baseline code-review says to paste."
+    solution: "Let pr-workflow or the Skill waive the baseline for data-only diffs."
+  - session: session_013zxzeRrXBvrrhEyt4hchEf
+    date: "2027-01-01"
+    severity: minor
+    description: "Paraphrased code-review's smell baseline in the Standards reviewer briefs instead of pasting it in full, as the Skill requires."
+    solution: "Paste the baseline block, or have the Skill give it as a file a brief can point to."

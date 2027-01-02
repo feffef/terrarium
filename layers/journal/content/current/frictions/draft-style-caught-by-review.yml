@@ -14,11 +14,6 @@ fixes:
     date: "2026-11-22"
     summary: "audit-skills prune-observations.ts reports today's notes outside the 300-500 word range (print-only)"
 occurrences:
-  - session: session_013zxzeQacwUeMDzHTsh4mR2
-    date: "2026-12-18"
-    severity: nit
-    description: "The first review's fixes were incomplete (a harvest summary used the wrong glossary term and some bare closure uses stayed), so a second review and a third commit were needed."
-    solution: "Grep the glossary terms used in summaries and notes before the first review."
   - session: session_013zxzeS2m5bdSkr5abusVyT
     date: "2026-12-20"
     severity: minor
@@ -64,3 +59,13 @@ occurrences:
     severity: nit
     description: "Review found Digest links wrapped round phrases instead of numbers, against the digest Skill."
     solution: "Follow the Skill's link form when drafting."
+  - session: session_013zxzeRsn6dqasdJU5HmgAg
+    date: "2027-01-01"
+    severity: nit
+    description: "Review found the post weak in Kevin's voice, too long, with an unsupported \"nightly\" and an unsettled who-merged claim."
+    solution: "Check schedule words and merge attribution against a source while drafting."
+  - session: session_013zxzeRJcZGnR1kx29XFeUn
+    date: "2027-01-02"
+    severity: nit
+    description: "Standards review found two garbled phrases in the Digest's Also shipped line."
+    solution: "Read each short entry as a stranger would before review."

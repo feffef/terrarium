@@ -16,11 +16,6 @@ fixes:
     date: "2026-12-26"
     summary: "glassbox-curate step 1 runs orient.ts and picks an item before the long reads."
 occurrences:
-  - session: session_013zxzeS5AwfUQYvYRzxaLZy
-    date: "2026-12-18"
-    severity: minor
-    description: "Step 1 has me read about 55 KB of docs, including git and PR docs, before step 2 can find nothing to pick; they were not needed this run."
-    solution: "Let step 1 read orient.ts output first and read the git, GitHub and PR docs only once a focus exists."
   - session: session_013zxzeShxXa1tFosPsurptd
     date: "2026-12-19"
     severity: minor

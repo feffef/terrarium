@@ -2,7 +2,7 @@ name: subagent-brief-defects
 summary: >-
   Briefs for helper agents carried a wrong path, value or unfilled placeholder that the orchestrator wrote from memory, which cost a wasted run or a review catch; see: placeholder-guard-denies-quoted-placeholder, relayed-subagent-claims, visitor-loop-brief-gaps, reviewer-return-channel-mixed, clear-backlog-workflow-prompt-gaps, subagent-brief-omits-standing-asks.
 cause: >-
-  Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script. PR #4323 (2026-12-23) has audit-docs paste open trial territory into reviewer briefs and frictions-to-fixes fill each brief in a scratchpad copy checked for placeholders. On 2026-12-25 (NbWT) a builder brief asked for no test where pr-workflow step 1 needs one, forcing a second commit, re-check and gate. On 2026-12-26 a brief pasted prototype CSS whose text-decoration shorthand older Safari drops (NwGc), and another gave a Scout the newest page revision instead of the oldest (RH9V). On 2026-12-26 and 27 briefs summarised text a Skill says to paste verbatim: the code-review baseline smells listed by name (QPTE) and audit-docs' already-read list passed as a file pointer (QQ3D).
+  Orchestrators write briefs from memory instead of copying from the source, and send them without re-reading: an unfilled {PAGES} placeholder, paths relative to a Skill folder or missing the Collection folder, a status value, ADR level or scope claim restated wrongly. The agent runs on the bad brief before anyone notices. PR #2643 fixed two sources (the inspect-session Selector placeholder, layer-relative paths in the Glass Box GLOSSARY) and added no general rule. PR #3064 (2026-11-11) makes dispatch-read-guard.ts deny an Agent prompt or SendMessage message that still holds an unfilled @@NAME@@ or {UPPER_CASE} placeholder (a Workflow script is not inspected), and since PR #3250 (2026-11-13) also a bare all-caps NAME_PLACEHOLDER token; PR #3063 (2026-11-11) has clear-backlog-explore's brief name the sources its triage agents must learn (ledger, Skill Inventory, open prune trials, older file history). Signals: 'brief', 'placeholder', 'path did not exist', a value in a brief that differs from its source, a builder told no path for a script. PR #4323 (2026-12-23) has audit-docs paste open trial territory into reviewer briefs and frictions-to-fixes fill each brief in a scratchpad copy checked for placeholders. On 2026-12-25 (NbWT) a builder brief asked for no test where pr-workflow step 1 needs one, forcing a second commit, re-check and gate. On 2026-12-26 a brief pasted prototype CSS whose text-decoration shorthand older Safari drops (NwGc), and another gave a Scout the newest page revision instead of the oldest (RH9V). On 2026-12-26 and 27 briefs summarised text a Skill says to paste verbatim: the code-review baseline smells listed by name (QPTE) and audit-docs' already-read list passed as a file pointer (QQ3D). On 2027-01-01 (QNFJ) a build brief's list of running text omitted a hook the builder then missed.
 surface: safe
 status: open
 related:
@@ -53,11 +53,6 @@ notes: |-
   Prune Trial on dispatch-subagents/SKILL.md judged 2026-12-01: cut holds.
   Prune Trial 2026-12-08 judged 2026-12-11: prune held; share 13/131 before, 3/26 after, no major damage.
 occurrences:
-  - session: session_013zxzeSEtbdoi1h42V7m96y
-    date: "2026-12-18"
-    severity: minor
-    description: "My brief-assembly script left a literal BLOCK placeholder in the two informed briefs; I caught it and pasted the briefs by hand instead, costing a script and a diff."
-    solution: "visitor-loop SKILL.md step 2: ship a brief template with named access blocks, or a script that assembles the three briefs."
   - session: session_013zxzeQS6EiXVzvDpewKVto
     date: "2026-12-21"
     severity: minor
@@ -108,3 +103,23 @@ occurrences:
     severity: nit
     description: "audit-docs step 1: gave reviewers the read-list and trial territory as a file path, not pasted verbatim."
     solution: "Let the Skill accept a shared brief file."
+  - session: session_013zxzePUyLUEsWmDSSFfbKf
+    date: "2026-12-30"
+    severity: minor
+    description: "The Blog pick said dots keep the raw accent while the approved sample script mixed them; builder and reviewer had to settle it."
+    solution: "Write the pick from the sample script itself."
+  - session: session_013zxzePSbxYohn8pwWX7aQB
+    date: "2026-12-31"
+    severity: nit
+    description: "Put audit-docs skip list and trial territory in scratchpad files the reviewers read, instead of pasting them into the briefs as the Skill says."
+    solution: "Let audit-docs accept a file path for both, which keeps them verbatim without retyping."
+  - session: session_013zxzeQKf2AbRRd29TfQBck
+    date: "2027-01-01"
+    severity: minor
+    description: "My writer brief asserted from memory that G183 needs a hover and focus cue; the writer checked the W3C page and corrected it."
+    solution: "Put only checked facts in a brief, or mark them unverified."
+  - session: session_013zxzeQNFJ8ctog5uaoSyGD
+    date: "2027-01-01"
+    severity: minor
+    description: "Review found Midden underlines missed the Latest finds hooks, which the brief's list of running text omitted."
+    solution: "Brief running-text fixes by the renderer that creates links, not by page section."
