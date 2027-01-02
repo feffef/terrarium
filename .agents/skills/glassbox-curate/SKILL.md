@@ -23,51 +23,53 @@ it found.
 
 ## Pick the mode
 
-- **No argument: Loop.** You decide everything and ask nothing, whoever
-  started you. Do step 1 once, then steps 2 to 8 per run; step 8 decides
-  whether another run starts. Run entry `mode`: `autonomous`.
-- **An argument: Instruction.** Ask the person questions only in I2. Do steps
-  1, I1 and I2; then for each PR in the outline (one run each) do *Merging your
-  PRs* and steps 3 to 7 without waiting for the person; then I3 (also when your
+- **No argument: Loop.** Whoever started you, you decide everything and ask
+  nothing. Do step 1 once, then steps 2 to 8 per run. Run entry `mode`:
+  `autonomous`.
+- **An argument: Instruction.** Ask the person questions only in I2. Do steps 1,
+  I1 and I2. Then, for each PR in the outline (one run each), do *Merging your
+  PRs* and steps 3 to 7 without waiting for the person. Then I3 (also when your
   context is full after a run). Run entry `mode`: `interactive`.
 
 ## Rules for every run
 
-1. Never make a page false. A claim the source contradicts at the page's
-   `revision` is fixed with the smallest correction, once confirmed in the
-   source. If you can't fix it in this run (an open PR touches the page), add
-   it to the memory page's *Claims to check*.
+1. Never make a page false. If the source at the page's `revision` contradicts a
+   claim, confirm it there and make the smallest correction. If you can't in this
+   run (an open PR touches the page), add it to the memory page's *Claims to
+   check*.
 2. Never go against a line of
    [`../glassbox-lesson/owner-decisions.md`](../glassbox-lesson/owner-decisions.md).
-3. Leave alone every guide page an open PR touches: the ones step 1's
-   orientation lists, and your own unmerged PRs.
+3. Leave alone every guide page an open PR touches, your own unmerged PRs
+   included (step 1's orientation lists the open ones).
 4. Before a structural change or a retitle, run
    `git log --oneline origin/main -- <page>` and read the run entries that name
-   the page. Never reverse a change from the last 5 runs unless it made the
-   page false.
+   the page. Never reverse a change from the last 5 runs unless it made the page
+   false.
 5. Edit only `layers/glassbox/content/guide/`,
-   `layers/glassbox/content/drafts/`, the diagram SVGs you re-render,
-   the memory page, your run entries, a moved page's name in
-   `layers/glassbox/content/workshop/checks/update.yml` (step 5; that file
-   is otherwise `glassbox-update`'s), and, in a PR that waits for the owner
-   (rule 6), `layers/glassbox/app/utils/subjects.ts`, this Skill, the
+   `layers/glassbox/content/drafts/`, the diagram SVGs you re-render, the memory
+   page, your run entries and a moved page's name in
+   `layers/glassbox/content/workshop/checks/update.yml` (step 5; that file is
+   otherwise `glassbox-update`'s). A PR that waits for the owner (rule 6) may
+   also edit `layers/glassbox/app/utils/subjects.ts`, this Skill, the
    `glassbox-lesson` docs and the page checks.
-6. A PR that holds any of these waits for the owner's merge: a new Lesson, a
-   new Subject (with its `layers/glassbox/app/utils/subjects.ts` entry), a split
-   or a move between Subjects, a change to this Skill, the `glassbox-lesson`
-   docs or the page checks. Build it, say in the PR body that it waits for the
-   owner, and don't merge it. The same goes for any PR `merge-pr.ts` refuses.
-   Write a new Lesson that isn't central (it goes in drafts) only if the owner
-   asked for or confirmed it.
-   A split to shorten a Lesson is not built until the owner says yes: in a
-   Loop, move the item to *Waiting for owner decision* (step 7) and take the
-   next; in Instruction mode, ask in I2.
+6. **Waits for the owner's merge:** a PR with a new Lesson, a new Subject (with
+   its `subjects.ts` entry), a split or a move between Subjects, or a change to
+   this Skill, the `glassbox-lesson` docs or the page checks; and any PR
+   `merge-pr.ts` refuses. Build it, say in the PR body that it waits, and don't
+   merge it.
+   - A new Lesson that isn't central goes in drafts. Write it only if the owner
+     asked for or confirmed it.
+   - A split to shorten a Lesson is not built until the owner says yes: in a
+     Loop, move the item to *Waiting for owner decision* (step 7) and take the
+     next; in Instruction mode, ask in I2.
 7. Every run does every step that applies to its change; a small change skips
-   none. Only two lanes skip anything, one step each. A rename or move-only run skips the writer and records
-   `writer: "no: rename-only"`; it owes a word-level diff showing only link
-   lines changed, a link grep, the gate and a review. A cut-only run (it only
-   removes text) skips step 3's whole-Subject read: it reads the focus page and
-   the pages it links to, and lists only those in `pagesRead`.
+   none. Only two lanes skip anything, one step each:
+   - A rename or move-only run skips the writer and records
+     `writer: "no: rename-only"`. It still owes a word-level diff showing only
+     link lines changed, a link grep, the gate and a review.
+   - A cut-only run (it only removes text) skips step 3's whole-Subject read: it
+     reads the focus page and the pages it links to, and lists only those in
+     `pagesRead`.
 
 ## Steps
 
@@ -78,8 +80,8 @@ It prints the run entry's skeleton, the open PRs, the memory page, the recent
 runs and the page-check warnings. Read its output whole, never through `head`
 (if it is saved to a file, read that file).
 
-Loop only: now do step 2, then come back with its focus for the reads below and
-go on to step 3. A run with nothing to pick skips them.
+Loop only: do step 2 now, then come back with its focus for the reads below and
+go on to step 3. With nothing to pick, skip them.
 
 Read these in full:
 - `layers/glassbox/GLOSSARY.md`;
@@ -93,15 +95,15 @@ Read these in full:
 
 Loop only: run `date -u +%s` and note it; step 8's clock starts here.
 
-Then read each guide index file the orientation names whole, one Read per file.
-Never skip or shorten the index read: the whole guide must be in view to decide
-what to link.
+Then read each guide index file the orientation names, whole, one Read per file.
+Never skip or shorten this: you need the whole guide in view to decide what to
+link.
 
 ### 2. Choose the focus (Loop only)
 
 1. **Your open PRs.** Do *Merging your PRs*.
-2. **Pick.** Take the most important item on the memory page whose pages no
-   open PR touches, in this order:
+2. **Pick** the first item, in the most important group below, whose pages no
+   open PR touches:
    1. the owner's direction;
    2. gaps: topics no page teaches yet (*Stale or missing*, if the page has it);
    3. lessons that are too long (*Too long*): cut first, as the *Soft
@@ -110,25 +112,22 @@ what to link.
    5. everything else: open ideas, wording problems, claims to check and other
       topics.
 
-   An item is a bullet or numbered entry under the memory page's *Agent
-   notes*; *Soft decisions* and *Waiting for owner decision* are not items.
-
-   Within a group, take the first item. Skip one that carries a line saying an
-   earlier run failed on it. Take one that needs a new Lesson; one rule 6
-   doesn't let you write is a question for the owner. Check the item still
-   stands: grep the guide for its key terms and read where they appear. If it
-   no longer stands, doesn't suit a guide page (a Skill-detail gap, say), or
-   only a question for the owner is left, note it and take the next; step 7
-   deletes or moves it.
-3. **Nothing to pick.** If items are left but open PRs block all of them, and
-   one of those PRs is yours with checks still running or is a
-   `glassbox-update` PR (it touches every page), subscribe to its activity and
-   end your turn. This is a pause, not a stop: when its activity wakes you, start
-   this step again. Otherwise stop (step 8) and say in your final message which
-   items are left and which PR blocks each. If items left only wait for an
-   owner answer, first move them to *Waiting for owner decision* in a small PR
-   from a fresh branch (never straight to `main`), reading step 1's three
-   `docs/agents/` docs before you start it, then stop.
+   An item is a bullet or numbered entry under the memory page's *Agent notes*;
+   *Soft decisions* and *Waiting for owner decision* are not items. Skip one that
+   says an earlier run failed on it. One that needs a new Lesson still counts; if
+   rule 6 doesn't let you write it, it is a question for the owner. Check the
+   item still stands: grep the guide for its key terms and read where they
+   appear. If it no longer stands, doesn't suit a guide page (a Skill-detail gap,
+   say) or only a question for the owner is left, note it and take the next; step
+   7 deletes or moves it.
+3. **Nothing to pick.** If open PRs block every item left, and one of those PRs
+   is yours with checks still running or is a `glassbox-update` PR (it touches
+   every page), subscribe to its activity and end your turn. This is a pause, not a stop:
+   when its activity wakes you, start this step again. Otherwise stop (step 8)
+   and say in your final message which items are left and which PR blocks each.
+   If the items left only wait for an owner answer, first move them to *Waiting for owner
+   decision* in a small PR from a fresh branch (never straight to `main`),
+   reading step 1's three `docs/agents/` docs first, then stop.
 
 ### 3. Start the run and read
 
@@ -166,17 +165,17 @@ bullet is checked.
 
 ### 5. Write
 
-An opus writer subagent writes every sentence that states a fact (review fixes
-aside, step 7.4) and quotes the `path:line` behind each one. Give it:
+An opus writer subagent writes every sentence that states a fact, review fixes
+aside (step 7.4), and quotes the `path:line` behind each one. Give it:
 - the focus, the reports from step 4 and the pages it will edit;
 - the limits `layers/glassbox/page-checks.ts` enforces: title, description and
-  Why bullet lengths; a capitalised link's text is its target's title; a
-  glossary term is lowercase mid-sentence;
-- the rule that each `The cost:` clause needs a source that states that cost;
-- the rule that it runs a command before it says what the command does.
+  Why bullet lengths; a capitalised link's text is its target's title; a glossary
+  term is lowercase mid-sentence;
+- two rules: each `The cost:` clause needs a source that states that cost; the
+  writer runs a command before it says what the command does.
 
-Fix every reader finding you can in this PR. A finding you can't fix goes on
-the memory page only as State allows; otherwise drop it.
+Fix every reader finding you can in this PR. A finding you can't fix goes on the
+memory page only as State allows; otherwise drop it.
 
 If a page you edit has a `teaches`, `description` or bold lead-ins that fall
 short of writing-pages.md's Pin rule, rewrite them in the same change. A new
@@ -186,52 +185,54 @@ writer its path and the guide index files, and have it report each step's Done.
 When a page moves or is renamed, rename its `page` in
 `layers/glassbox/content/workshop/checks/update.yml` and keep its date.
 
-When a question only the owner can answer comes up (where a topic belongs,
-whether a practice is recorded), build the option you recommend and put the
-question in the PR body, with each move or retitle and its effect on URLs and
-links.
+For a question only the owner can answer (where a topic belongs, whether a
+practice is recorded), build the option you recommend and put the question in the
+PR body, with each move or retitle and its effect on URLs and links.
 
 ### 6. Check
 
 1. A separate sonnet claim checker checks every changed sentence against its
-   source (run a browser-behaviour claim in Chromium), and a promoted draft's whole page. Unchanged text is `glassbox-update`'s job.
+   source (a browser-behaviour claim: run it in Chromium), and the whole page of
+   a promoted draft. Unchanged text is `glassbox-update`'s job.
 2. Run writing-pages.md's Check on every changed page.
 3. A fresh reader re-reads every changed page, as in step 4.
 4. If the change cuts text or a page: grep the guide for links, slugs and terms
-   that pointed at it, and re-read each sentence next to a cut, since it may now
+   that pointed at it, and re-read each sentence next to a cut, which may now
    point at nothing. For each fact you cut, grep the guide: if no other page
-   teaches it, either cut it on purpose (say so in the run entry) or teach it on
-   the page where it fits, back through step 5.
+   teaches it, cut it on purpose (say so in the run entry) or teach it where it
+   fits, back through step 5.
 
-Fix what the checks find, back through step 5. One retry; if it still fails,
-drop that change. If every change of the run is dropped, keep the memory page
-item, add one line to it saying what failed, and land only the memory page and
-run entry.
+Fix what the checks find, back through step 5. Retry once; if it still fails,
+drop that change. If every change is dropped, keep the memory page item, add a
+line to it saying what failed, and land only the memory page and run entry.
 
 **Done when** the claim checker, the page checks and the fresh reader pass on
 every changed page.
 
 ### 7. Land
 
-1. Merge `origin/main` into the branch and keep the newer pin. If `main`
-   changed the memory page, keep every item from both versions except those
-   either side deleted.
+1. Merge `origin/main` into the branch and keep the newer pin. If `main` changed
+   the memory page, keep every item from both versions except those either side
+   deleted.
 2. Update the memory page (State): delete every item this run solved or step 2
-   found no longer stands, and move the rest step 2 noted to *Waiting for
-   owner decision*. Add only what State allows.
+   found no longer stands, and move the others step 2 noted to *Waiting for owner
+   decision*. Add only what State allows.
 3. Complete the run entry: `changes`, `pagesRead` and `writer` (`yes`, or
    `"no: rename-only"` per rule 7; quote it, a bare colon breaks YAML). First
-   read in full any guide page the change now links that `pagesRead` lacks, and add it.
-4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening the PR", always
-   with the `code-review` call, never the own read of a simple change. Its
-   standards are the Lesson contract, writing-pages.md, owner-decisions.md and
-   the glassbox-content rule, without the code-smell baseline; say the page
-   checks already ran. If its Spec reviewer names a
-   page the change needed read that `pagesRead` lacks, read it, recheck the
-   change against it and add it. Fix review findings yourself, without the
-   writer, and commit; then run step 6.1 on the lines
-   `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>`
-   lists, fixing what it rejects the same way until it passes.
+   read in full any guide page the change now links that `pagesRead` lacks, and
+   add it.
+4. Follow every step of `docs/agents/pr-workflow.md`, "Review before opening the
+   PR", always with the `code-review` call, never the own read of a simple
+   change.
+   - Its standards are the Lesson contract, writing-pages.md, owner-decisions.md
+     and the glassbox-content rule, without the code-smell baseline; say the page
+     checks already ran.
+   - If its Spec reviewer names a page the change needed read that `pagesRead`
+     lacks, read it, recheck the change against it and add it.
+   - Fix review findings yourself, without the writer, and commit. Then run step
+     6.1 on the lines
+     `pnpm exec tsx .agents/skills/glassbox-curate/scripts/changed.ts <commit the review ran on>`
+     lists, and fix what it rejects the same way until it passes.
 5. Open one PR and subscribe to its activity. Don't wait for its checks:
    *Merging your PRs* merges it once they are green.
 
@@ -240,26 +241,24 @@ since it passed the claim check, and the memory page and run entry are current.
 
 ### 8. Next (Loop only)
 
-After a run ends, go to step 2 at once, without waiting for CI or a merge.
-
-Stop only when step 2 finds nothing to pick, or 30 minutes have passed
-(`date -u +%s` now minus the value you noted in step 1). Nothing else is a
-reason.
+After a run ends, go to step 2 at once, without waiting for CI or a merge. Stop
+only when step 2 finds nothing to pick, or 30 minutes have passed (`date -u +%s`
+now minus the value from step 1). Nothing else is a reason.
 
 **To stop:** do *Merging your PRs* until none of your PRs has checks still
 running (between passes, end your turn; the PR's activity wakes you). Then
-invoke `close-session`, and in your final message say why you stopped and
-name each PR left open.
+invoke `close-session`, and in your final message say why you stopped and name
+each PR left open.
 
 ## Merging your PRs
 
-Go through each PR you opened in this session that is still open:
-- **Checks green:** merge it with `pr-workflow.md`'s recipe. If rule 6 says it
-  waits for the owner, leave it open for a human merge.
-- **Checks red:** if the cause is in your change, fix it on its branch, review
-  the fix (`pr-workflow.md`, "Review before opening the PR", step 4),
-  claim-check the guide lines it changed (step 6.1) and push.
-  If the cause isn't yours, leave it open for a human and name it in your final
+For each PR you opened in this session that is still open:
+- **Checks green:** merge it with `pr-workflow.md`'s recipe, unless it waits for
+  the owner (rule 6).
+- **Checks red, your change's fault:** fix it on its branch, review the fix
+  (`pr-workflow.md`, "Review before opening the PR", step 4), claim-check the
+  guide lines it changed (step 6.1) and push.
+- **Checks red, not your fault:** leave it for a human and name it in your final
   message.
 - **No checks appear:** it likely has a merge conflict. Merge `origin/main` into
   its branch, resolve it and push.
@@ -314,22 +313,22 @@ never a deficit.
 
 All in `layers/glassbox/content/workshop/`.
 
-**The memory page** (`pages/index.md`) is the backlog. Write it in simple,
-plain words. State a count only after counting its items in their source.
+**The memory page** (`pages/index.md`) is the backlog. Write it in simple, plain
+words. State a count only after counting its items in their source.
 - Delete an item once it is solved. Never mark one done.
 - You may add a weak spot, gap or idea you find outside your focus, and, under
-  *Waiting for owner decision*, a question only the owner can answer; only what
+  *Waiting for owner decision*, a question only the owner can answer: only what
   you can't fix now and clearly matters.
 - A fact the next run still needs stays as a plain current fact under a fitting
   heading. What a run did goes in its run entry.
-- The word cap (`glassboxWorkshopWordCap` in `layers/glassbox/app/utils/workshop.ts`)
-  is a ceiling, not a target. At the cap, never squeeze wording: cut whole items
-  not worth pursuing, longest-standing untaken ones first (`git log -S`), the
-  last few runs' additions last.
+- The word cap (`glassboxWorkshopWordCap` in
+  `layers/glassbox/app/utils/workshop.ts`) is a ceiling, not a target. At the
+  cap, never squeeze wording: cut whole items not worth pursuing, longest-standing
+  untaken ones first (`git log -S`), the last few runs' additions last.
 - **Soft decisions** (its heading): decisions you, a reviewer or a claim checker
-  made that a later run would otherwise redo or reverse. Write each as it is
-  made, with what decided it. They are not rules: overrule or delete one with
-  evidence, or when changed content makes it obsolete. Never put one in
+  made that a later run would otherwise redo or reverse. Write each as it is made,
+  with what decided it. They are not rules: overrule or delete one with evidence,
+  or when changed content makes it obsolete. Never put one in
   `owner-decisions.md`.
 
 **`../glassbox-lesson/owner-decisions.md`** holds the owner's hard rules; its

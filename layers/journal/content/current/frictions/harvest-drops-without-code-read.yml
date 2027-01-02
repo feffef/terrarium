@@ -2,13 +2,14 @@ name: harvest-drops-without-code-read
 surface: safe
 summary: "A harvest run dropped ideas as already built or filed on the word of earlier runs' digest lines and issue titles, without reading the code; see: harvest-first-pass-shallow (a short, padded or step-skipping run), summary-from-narrow-evidence-span."
 cause: "harvest SKILL.md step 3's Unbuilt test says to search the code and read the whole component, but a run with dozens of clusters takes a drop from an earlier run's digest line or an issue title, so a wanted idea can be dropped unchecked. Signals: 'rested on earlier runs' digest lines', 'dropped unbuilt', 'not a fresh code read'. On 2026-12-25 (SZFe, after #4379) drops under the unfiled test were judged on issue titles in the digest, not each closed issue's body."
-status: on-trial
-ref: "Prune Trial opened 2026-12-30 (.agents/prune-trials/2026-12-30-harvest-drops.yml): territory .agents/skills/harvest/SKILL.md"
+status: open
 related:
   - entry: harvest-first-pass-shallow
     rule: The run stopped early, padded or skipped a step; here every cluster got a verdict on second-hand evidence.
   - entry: summary-from-narrow-evidence-span
     rule: A summary or draft was built from a slice; here a harvest drop verdict was.
+notes: |-
+  2027-01-02: Prune Trial of 2026-12-30 judged and held: before 6/127, after 0/26.
 fixes:
   - pr: 4379
     date: "2026-12-25"
