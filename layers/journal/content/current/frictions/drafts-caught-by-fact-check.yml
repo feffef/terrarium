@@ -1,6 +1,6 @@
 name: drafts-caught-by-fact-check
 summary: >-
-  First drafts of posts, Digests and PR bodies carried wrong or overstated facts that the fact-check step, a reviewer or the drafter's own source check caught.
+  First drafts of posts, Digests and PR bodies carried wrong or overstated facts that the fact-check step, a reviewer or the drafter's own source check caught. see: draft-style-caught-by-review; fact-check-blob-resign-rounds; published-post-edit-fact-check-unforeseen.
 cause: >-
   A Skill that drafts first and checks after (blog posts, blog replies, Digests, PR bodies, reports, Glass Box pages) catches the draft's unchecked dates, counts, cadence words and claims by design, at the cost of a rewrite round; a reply angle built from an issue body before its comments is the same slip, and so is a shipped page carrying a count copied from a draft. Since PR #3251 (2026-11-13) the Digest Skill requires a source for cadence words. Signals: "first draft", "the fact-check caught", "claim checker caught", "Spec reviewer caught", "caught before writing the post" on a written piece.
 surface: safe

@@ -1,6 +1,6 @@
 name: ledger-append-refuses-held-session
 surface: safe
-summary: The ledger append script takes one Friction per session and entry, so a second one fails the call or is skipped, even when it is worse.
+summary: "The ledger append script takes one Friction per session and entry, so a second one fails the call or is skipped, even when it is worse. see: ledger-yaml-hand-edit-errors."
 cause: "print-ledger-occurrence.ts --append writes through ledger-set.ts, which refuses a session the entry already holds or the call repeats (PR #2366's content test, PR #2567's named refusal); extract-frictions --unledgered still offers that session's other Frictions, so one call fails whole and is re-run. Signals: '--append fails whole', 'refuses a session already in an entry', 'no way to upgrade its severity'. On 2026-12-08 (RwLe) --skip-held dropped two held occurrences without naming them, so the survey inferred the skips from git diff. On 2027-01-01 (TGGi) --skip-held dropped a worse Friction from a held session, and no script raises the stored severity."
 status: open
 related:
