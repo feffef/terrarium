@@ -14,9 +14,9 @@ on the server, and only a change to `deploy/` needs a new image.
 - **The image holds tools, not the app.** It changes only when `deploy/`
   changes. A merged change to `deploy/` reaches the server only when the
   operator rebuilds the image by hand.
-- **A failed install or build changes nothing.** The last good build stays
-  live, and the next commit tries again. A container restart builds before it
-  serves, so a failure then leaves the site down.
+- **A failed update changes nothing on the running site.** The last good build
+  stays live, and the next commit tries again. A container restart builds before
+  it serves, so a failure then leaves the site down.
 - **A merge is where code reaches the server.** Whoever can merge to `main` can
   run code there. This is why the merge is the step to guard: who may merge
   what is set by ADR-0004, ADR-0020 and ADR-0023.
