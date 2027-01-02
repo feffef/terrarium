@@ -333,9 +333,8 @@ plain words. State a count only after counting its items in their source.
   `owner-decisions.md`.
 
 **`../glassbox-lesson/owner-decisions.md`** holds the owner's hard rules; its
-"Adding" says who may add one. If your change
-would go against a line, don't make it: log a Friction if that seriously hurts
-the outcome, or an idea if you have a good proposal that clashes with it.
+"Adding" says who may add one. When rule 2 stops a change, log a Friction if that
+seriously hurts the outcome, or an idea if your good proposal clashes with the line.
 
 **Run entries** (`runs/<YYYY-MM-DDTHHMM>.yml`, UTC): one per run. Their shape is
 the `runs` Collection in `layers/glassbox/tenant.config.ts`. A `changes` entry
