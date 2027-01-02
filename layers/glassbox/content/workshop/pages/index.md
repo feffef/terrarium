@@ -27,10 +27,11 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 ### Stale or missing
 
 - No page teaches heading levels as a page's outline; nearest: *ARIA* (`web-standards/30.aria.md`).
+- No page teaches copying to the clipboard (`navigator.clipboard.writeText`, why it can fail, announcing the result); nearest: *ARIA* (`web-standards/30.aria.md`).
 
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): cut it under the soft limit. Split off *Browser tests* (the shared build, the qa fixtures and the setup around them) only if that part is interesting enough for a Lesson of its own.
+- "Testing" (`verification/40.testing.md`, 1722 words): cut, don't split. Drop the `fresh-output.ts` excerpt and the sentence introducing it (about 110 words); name the file with `:file[…]` and say "by modification time" in the sentence before.
 
 ### Waiting for owner decision
 
