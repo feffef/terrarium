@@ -31,7 +31,7 @@ No missing topic is named now. A PR that adds a Lesson, changes a Subject or cha
 
 ### Too long
 
-- "Testing" (`verification/40.testing.md`, 1722 words): cut, don't split. Drop the `fresh-output.ts` excerpt and the sentence introducing it (about 110 words); name the file with `:file[…]` and say "by modification time" in the sentence before.
+No Lesson is listed now.
 
 ### Waiting for owner decision
 
